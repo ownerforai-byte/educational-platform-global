@@ -1,237 +1,283 @@
 {
-  "unitSlug": "calculus",
-  "title": "Derivatives: Inverse Trigonometric, Exponential and Logarithmic",
-  "topicTitle": "Derivatives: inverse trig, exponential and logarithmic",
-  "topicSlug": "derivatives-inverse-trig-exp-log",
-  "relevance": 100,
-  "notes": [
-    "## 1. Topic Introduction — The Companion Doorway to Inverse Trig, Exp and Log Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of inverse trigonometric, exponential and logarithmic functions: the inverse-engine rule and the base-e story in one page. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
-    "## 2. Theorem Mirror\n\n- **Inverse-engine rule:** if f is invertible and differentiable with f′ ≠ 0, then (f⁻¹)′(f(x)) = 1/f′(x) — differentiate the identity f⁻¹(f(x)) = x by the chain rule.\n- **Inverse trig table:** (sin⁻¹x)′ = 1/√(1−x²); (cos⁻¹x)′ = −1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); (cot⁻¹x)′ = −1/(1+x²); (sec⁻¹x)′ = 1/(|x|√(x²−1)); (cosec⁻¹x)′ = −1/(|x|√(x²−1)).\n- **Exp/log table:** (eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a).\n- **Domains:** inverse trig entries valid on their interiors (|x| < 1 for sin/cos⁻¹; |x| > 1 for sec/cosec⁻¹).",
-    "## 3. Deep Conceptual — One Engine, Six Derivatives\n\n- The inverse-engine rule derives the **entire inverse trig table**: sin⁻¹ via 1/cos y = 1/√(1−x²) (the positive root forced by the principal branch); tan⁻¹ via 1/sec²y = cos²y = 1/(1+x²). One theorem plus branch discipline replaces six memorisations.\n- **Every inverse singularity is a horizontal tangent:** sin⁻¹x's derivative blows up at x = ±1 exactly where sin y has f′ = 0 (y = ±π/2). The f′ ≠ 0 hypothesis is where the rule's licence expires — and the blow-up points are visible on the original graph.\n- **e is the unique self-replicating base:** (aˣ)′ = aˣ ln a, so self-replication forces ln a = 1. The natural base pays no tax; every other base is e wearing a constant — which is why natural logs are natural.",
-    "## 4. Deep Conceptual — Branches Supply the Signs\n\n- The inverse trig derivatives' signs come from the **principal branches**: on y ∈ [−π/2, π/2], cos y ≥ 0, so the square root in (sin⁻¹)′ is positive; the co-function minus signs are the branch's mirror. Sign errors in this table are almost always branch errors.\n- **The log's two tables:** (ln x)′ = 1/x on (0, ∞); the f′/f pattern ∫ later extends it to ln|f| — the absolute value is the domain repair that lets one formula serve both signs.",
-    "## 5. Worked Example Types\n\n- **Type A — engine derivation:** derive one inverse trig entry from the rule, stating the branch.\n- **Type B — base conversions:** (aˣ)′ and (log_a x)′ with the ln a tax made explicit.\n- **Type C — chain-wrapped entries:** sin⁻¹(u), ln(u), eᵘ with the inner derivative attached.\n- **Type D — singularity reading:** locate where an inverse derivative blows up and match to the original's horizontal tangents.",
-    "## 6. Common Confusions\n\n**\"1/√(1−x²) needs a ±\":** the branch decides — principal branches make it positive. **\"(aˣ)′ = aˣ\":** only for a = e; the ln a tax is otherwise mandatory.",
-    "**Derivative families for inverse, exponential and log — classified**\n\n| Family | Derivative | Domain note |\n|---|---|---|\n| arcsin / arccos | 1/sqrt(1-x^2) and its negative | Only on (-1, 1) |\n| arctan / arccot | 1/(1+x^2) and its negative | All real x |\n| exp | (e^x)' = e^x | Fixed point of differentiation |\n| General exponential | (a^x)' = a^x ln a | ln a factor is the exam trap |\n| Logarithm | (ln x)' = 1/x | x > 0 only; (log_a x)' = 1/(x ln a) |",
-    "## Calculus",
-    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-    "### Diagram: Derivatives inverse trig exp log - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives inverse trig exp log - figure 1</text>\n</svg>\n```",
-    "### Diagram: Derivatives inverse trig exp log - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives inverse trig exp log - figure 2</text>\n</svg>\n```",
-    "### Diagram: Derivatives inverse trig exp log - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives inverse trig exp log - figure 3</text>\n</svg>\n```",
-    "### Diagram: Derivatives inverse trig exp log - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives inverse trig exp log - figure 4</text>\n</svg>\n```",
-    "### Diagram: Derivatives inverse trig exp log - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives inverse trig exp log - figure 5</text>\n</svg>\n```"
-  ],
-  "confusion": [
-    "Omitting the minus sign on the arccos derivative — it is the one inverse trig derivative that is negative among the three principal ones.",
-    "Writing $\\frac{d}{dx}a^x = a^x$ instead of $a^x\\ln a$; only the natural exponential is self-derivative.",
-    "Dropping the absolute value in the arcsec and arccsc derivatives."
-  ],
-  "practice": [
-    "Derive (tan⁻¹x)′ = 1/(1 + x²) from the inverse-engine rule.",
-    "Differentiate y = 5ˣ and y = log₃x.",
-    "Differentiate y = sin⁻¹(3x)."
-  ],
-  "universalFacts": [
-    "The ln a factor is the general-base tax; e is the unique base that pays none."
-  ],
-  "animation3D": "calculus",
-  "motionGraphics": "calculus",
-  "examples": [
-    "***The branch decides the sign*** - on y in [-pi/2, pi/2], cos y >= 0 forces the positive root in (sin^-1)' - the ± temptation dies at the branch."
-  ],
-  "practiceQuestions": [
-    "**NEB-style (6m): Derive (tan⁻¹x)′ = 1/(1 + x²) using the inverse-engine rule, stating the branch.** — **Setup:** y = tan⁻¹x ⟹ x = tan y with y ∈ (−π/2, π/2) — the principal branch, on which tan is one-to-one and sec y > 0. **Engine:** (tan⁻¹)′(x) = 1/(tan)′(y) = 1/sec²y. **Express in x:** sec²y = 1 + tan²y = **1 + x²** (the Pythagorean identity). **Result: 1/(1 + x²)** — valid for all real x (the branch covers ℝ). **Deep point:** the Pythagorean identities are the engine's translation dictionary — each inverse trig derivative is 1/(the partner's derivative), rewritten in x by the matching identity; no memorisation survives the derivation.",
-    "**NEB-style (5m): Differentiate y = 5ˣ and y = log₃x, making each base tax explicit.** — **Exponential:** (5ˣ)′ = 5ˣ·ln 5 — the general-base tax ln 5 ≈ 1.609; only e pays none. **Logarithm:** (log₃x)′ = 1/(x·ln 3) — the same tax in the denominator; equivalently log₃x = ln x/ln 3 and the constant multiple rule delivers it. **Cross-check:** the two taxes are reciprocals' mirrors — each is ln of the base, because aˣ = e^{x ln a} and log_a x = ln x/ln a are the same conversion worn outside-in. **Deep point:** base conversions are e's algebra in disguise: rewrite in base e, differentiate with the natural rules, and the ln a factors appear mechanically.",
-    "**NEB-style (5m): Differentiate y = sin⁻¹(3x) and state the domain of the answer.** — **Chain rule (outer table, inner derivative):** (sin⁻¹)′(u) = 1/√(1 − u²) with u = 3x, u′ = 3 ⟹ y′ = 3/√(1 − 9x²). **Domain:** the outer table needs |u| < 1 ⟹ |3x| < 1 ⟹ **|x| < 1/3**; at x = ±1/3 the derivative blows up (the original's horizontal tangents at y = ±π/2). **Deep point:** the chain rule wraps every table entry — write both factors (outer evaluated at u, inner derivative) explicitly and the composition can never be forgotten; the domain shrinks with the inner function's range.",
-    "**NEB-style (6m): Using the inverse-engine rule, derive (sec⁻¹x)′ = 1/(|x|√(x² − 1)) and explain the absolute value.** — **Setup:** y = sec⁻¹x ⟹ x = sec y, y ∈ [0, π] \\\\ {π/2} (the principal branch). **Engine:** (sec⁻¹)′(x) = 1/(sec)′(y) = 1/(sec y·tan y) = 1/(x·tan y). **Express tan y:** sec²y − 1 = tan²y ⟹ |tan y| = √(x² − 1) (x = sec y satisfies |x| ≥ 1). **The absolute value:** on the branch, tan y is positive for y ∈ [0, π/2) and negative for y ∈ (π/2, π] — so x·tan y = |x|·√(x²−1) in both halves (the signs of x and tan y match on the branch) ⟹ **(sec⁻¹x)′ = 1/(|x|√(x² − 1))**, valid for |x| > 1. **Deep point:** the absolute value is not decoration — it is the branch's sign bookkeeping compressed into one symbol; dropping it halves the table's correctness on the negative side."
-  ],
-  "formulas": [
-    "(f⁻¹)′(f(x)) = 1/f′(x)",
-    "(tan⁻¹x)′ = 1/(1 + x²); (aˣ)′ = aˣ·ln a"
-  ],
-  "keyPoints": [
-    "Inverse-engine rule: (f^-1)'(f(x)) = 1/f'(x), f' != 0 - derives the whole inverse trig table. Entries: sin^-1 -> 1/sqrt(1-x^2); tan^-1 -> 1/(1+x^2); sec^-1 -> 1/(|x|sqrt(x^2-1)); co-functions carry minus signs; branches supply positivity. Exp/log: (e^x)' = e^x; (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Every inverse singularity is a horizontal tangent of the original."
-  ],
-  "summary": "Inverse trigonometric, exponential and logarithmic derivatives come from one engine — (f⁻¹)′ = 1/f′ — plus branch discipline and the Pythagorean dictionary; every singularity of an inverse derivative is the original's horizontal tangent made visible. The exponential family orbits e: the self-replicating base pays no ln a tax, every other base wears one, and the log's reciprocal rule completes the inverse pair. Derive rather than recall, and state the domain with every answer.",
-  "specialNotes": [
-    "Where a formula is quoted it is valid only under the conditions stated; Omitting the minus sign on the arccos derivative — it is the one inverse trig derivative that is negative among the three principal ones.",
-    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
-  ],
-  "importantStatements": [
-    "Every singularity of an inverse derivative is a horizontal tangent of the original function."
-  ],
-  "importantNotes": [
-    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-  ],
-  "examShortTricks": [
-    "Derive, do not recall: state the engine, name the branch, read the sign."
-  ],
-  "examNotes": [
-    "State domains with inverse trig derivatives - |x| < 1 or |x| > 1 is part of the answer."
-  ],
-  "mcs": [
-    {
-      "question": "$\\frac{d}{dx}\\arccos x$ is:",
-      "options": [
-        "$\\frac1{\\sqrt{1-x^2}}$",
-        "$-\\frac1{\\sqrt{1-x^2}}$",
-        "$\\frac1{1+x^2}$",
-        "$-\\frac1{1+x^2}$"
-      ],
-      "answer": "B",
-      "explanation": "Arccos is the one principal inverse trig function with a negative derivative."
-    },
-    {
-      "question": "$\\frac{d}{dx}2^x$ is:",
-      "options": [
-        "$2^x$",
-        "$2^x\\ln2$",
-        "$\\frac{2^x}{\\ln2}$",
-        "$x2^{x-1}$"
-      ],
-      "answer": "B",
-      "explanation": "Only the natural exponential is self-derivative; $a^x$ needs the $\\ln a$ factor."
-    },
-    {
-      "question": "If $y=\\ln(3x)$, then $y'$ simplifies to:",
-      "options": [
-        "$\\frac{1}{3x}$",
-        "$\\frac{3}{x}$",
-        "$\\frac{1}{x}$",
-        "$\\frac{x}{3}$"
-      ],
-      "answer": "C",
-      "explanation": "By the chain rule, $y'=\\frac{1}{3x}\\times 3 = \\frac{3}{3x} = \\frac{1}{x}$. The inner derivative 3 must be multiplied in, then cancelled against the 3 in the denominator."
-    }
-  ],
-  "importantConcepts": [
-    "One engine and branch discipline replace six memorisations; e is the unique base whose derivative is itself."
-  ],
-  "importantTasks": [
-    "Work through the authored practice problems and re-derive each key formula from the definition."
-  ],
-  "duplicateType": 1,
-  "visualType": "derivative",
-  "numericals": [
-    "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\\newline\\newline**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f'(5)=1$.\\newline\\newline**Domain analysis:** $f$ is undefined at $x=3$, so $f'(3)$ does not exist — this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f'(3)=1$.\\newline\\newline**Answer:** $f'(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ — the same trap, just slower.",
-    "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f'(4)$.\\newline\\newline**Solution:**$^{\\bullet}$ $f'(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\\newline\\newline$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\\newline\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\\newline\\newline$^{\\bullet}$ Letting $h\\to0$: $f'(x)=\\dfrac{1}{2\\sqrt{x}}$.\\newline\\newline**Answer:** $f'(x)=\\frac{1}{2\\sqrt{x}}$ for $x>0$, so $f'(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ — the square-root function has an infinite slope there, a vertical tangent, consistent with $f'(x)\\to\\infty$.",
-    "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\\newline\\newline**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\\newline\\newline**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\\newline\\newline**Why the formula is not a constant slope:** the circle is not a graph of a single function globally — the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\\newline\\newline**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
-    "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\\newline\\newline**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\\newline\\newline**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\\newline\\newline**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
-    "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\\newline\\newline**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction — do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\\newline\\newline$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\\newline\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\\newline\\newline$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\\newline\\newline**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\\newline\\newline**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f''|=\\frac{1}{5}$ — exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
-    "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\\newline\\newline**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\\newline\\newline**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\\newline\\newlineSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
-  ],
-  "enrichedContent": {
-    "notes": [
-      "## 1. Topic Introduction — The Companion Doorway to Inverse Trig, Exp and Log Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of inverse trigonometric, exponential and logarithmic functions: the inverse-engine rule and the base-e story in one page. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
-      "## 2. Theorem Mirror\n\n- **Inverse-engine rule:** if f is invertible and differentiable with f′ ≠ 0, then (f⁻¹)′(f(x)) = 1/f′(x) — differentiate the identity f⁻¹(f(x)) = x by the chain rule.\n- **Inverse trig table:** (sin⁻¹x)′ = 1/√(1−x²); (cos⁻¹x)′ = −1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); (cot⁻¹x)′ = −1/(1+x²); (sec⁻¹x)′ = 1/(|x|√(x²−1)); (cosec⁻¹x)′ = −1/(|x|√(x²−1)).\n- **Exp/log table:** (eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a).\n- **Domains:** inverse trig entries valid on their interiors (|x| < 1 for sin/cos⁻¹; |x| > 1 for sec/cosec⁻¹).",
-      "## 3. Deep Conceptual — One Engine, Six Derivatives\n\n- The inverse-engine rule derives the **entire inverse trig table**: sin⁻¹ via 1/cos y = 1/√(1−x²) (the positive root forced by the principal branch); tan⁻¹ via 1/sec²y = cos²y = 1/(1+x²). One theorem plus branch discipline replaces six memorisations.\n- **Every inverse singularity is a horizontal tangent:** sin⁻¹x's derivative blows up at x = ±1 exactly where sin y has f′ = 0 (y = ±π/2). The f′ ≠ 0 hypothesis is where the rule's licence expires — and the blow-up points are visible on the original graph.\n- **e is the unique self-replicating base:** (aˣ)′ = aˣ ln a, so self-replication forces ln a = 1. The natural base pays no tax; every other base is e wearing a constant — which is why natural logs are natural.",
-      "## 4. Deep Conceptual — Branches Supply the Signs\n\n- The inverse trig derivatives' signs come from the **principal branches**: on y ∈ [−π/2, π/2], cos y ≥ 0, so the square root in (sin⁻¹)′ is positive; the co-function minus signs are the branch's mirror. Sign errors in this table are almost always branch errors.\n- **The log's two tables:** (ln x)′ = 1/x on (0, ∞); the f′/f pattern ∫ later extends it to ln|f| — the absolute value is the domain repair that lets one formula serve both signs.",
-      "## 5. Worked Example Types\n\n- **Type A — engine derivation:** derive one inverse trig entry from the rule, stating the branch.\n- **Type B — base conversions:** (aˣ)′ and (log_a x)′ with the ln a tax made explicit.\n- **Type C — chain-wrapped entries:** sin⁻¹(u), ln(u), eᵘ with the inner derivative attached.\n- **Type D — singularity reading:** locate where an inverse derivative blows up and match to the original's horizontal tangents.",
-      "## 6. Common Confusions\n\n**\"1/√(1−x²) needs a ±\":** the branch decides — principal branches make it positive. **\"(aˣ)′ = aˣ\":** only for a = e; the ln a tax is otherwise mandatory.",
-      "**Derivative families for inverse, exponential and log — classified**\n\n| Family | Derivative | Domain note |\n|---|---|---|\n| arcsin / arccos | 1/sqrt(1-x^2) and its negative | Only on (-1, 1) |\n| arctan / arccot | 1/(1+x^2) and its negative | All real x |\n| exp | (e^x)' = e^x | Fixed point of differentiation |\n| General exponential | (a^x)' = a^x ln a | ln a factor is the exam trap |\n| Logarithm | (ln x)' = 1/x | x > 0 only; (log_a x)' = 1/(x ln a) |"
-    ],
-    "keyPoints": [
-      "Inverse-engine rule: (f^-1)'(f(x)) = 1/f'(x), f' != 0 - derives the whole inverse trig table. Entries: sin^-1 -> 1/sqrt(1-x^2); tan^-1 -> 1/(1+x^2); sec^-1 -> 1/(|x|sqrt(x^2-1)); co-functions carry minus signs; branches supply positivity. Exp/log: (e^x)' = e^x; (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Every inverse singularity is a horizontal tangent of the original."
-    ],
-    "importantConcepts": [
-      "One engine and branch discipline replace six memorisations; e is the unique base whose derivative is itself."
-    ],
-    "examples": [
-      "***The branch decides the sign*** - on y in [-pi/2, pi/2], cos y >= 0 forces the positive root in (sin^-1)' - the ± temptation dies at the branch."
-    ],
-    "universalFacts": [
-      "The ln a factor is the general-base tax; e is the unique base that pays none."
-    ],
-    "importantStatements": [
-      "Every singularity of an inverse derivative is a horizontal tangent of the original function."
-    ],
-    "importantNotes": [
-      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-    ],
-    "examShortTricks": [
-      "Derive, do not recall: state the engine, name the branch, read the sign."
-    ],
-    "examNotes": [
-      "State domains with inverse trig derivatives - |x| < 1 or |x| > 1 is part of the answer."
-    ],
-    "formulas": [
-      "- (f⁻¹)′(f(x)) = 1/f′(x)\n- (tan⁻¹x)′ = 1/(1 + x²); (aˣ)′ = aˣ·ln a"
-    ],
-    "practice": [
-      "Derive (tan⁻¹x)′ = 1/(1 + x²) from the inverse-engine rule.",
-      "Differentiate y = 5ˣ and y = log₃x.",
-      "Differentiate y = sin⁻¹(3x)."
-    ],
-    "practiceQuestions": [
-      "**NEB-style (6m): Derive (tan⁻¹x)′ = 1/(1 + x²) using the inverse-engine rule, stating the branch.** — **Setup:** y = tan⁻¹x ⟹ x = tan y with y ∈ (−π/2, π/2) — the principal branch, on which tan is one-to-one and sec y > 0. **Engine:** (tan⁻¹)′(x) = 1/(tan)′(y) = 1/sec²y. **Express in x:** sec²y = 1 + tan²y = **1 + x²** (the Pythagorean identity). **Result: 1/(1 + x²)** — valid for all real x (the branch covers ℝ). **Deep point:** the Pythagorean identities are the engine's translation dictionary — each inverse trig derivative is 1/(the partner's derivative), rewritten in x by the matching identity; no memorisation survives the derivation.",
-      "**NEB-style (5m): Differentiate y = 5ˣ and y = log₃x, making each base tax explicit.** — **Exponential:** (5ˣ)′ = 5ˣ·ln 5 — the general-base tax ln 5 ≈ 1.609; only e pays none. **Logarithm:** (log₃x)′ = 1/(x·ln 3) — the same tax in the denominator; equivalently log₃x = ln x/ln 3 and the constant multiple rule delivers it. **Cross-check:** the two taxes are reciprocals' mirrors — each is ln of the base, because aˣ = e^{x ln a} and log_a x = ln x/ln a are the same conversion worn outside-in. **Deep point:** base conversions are e's algebra in disguise: rewrite in base e, differentiate with the natural rules, and the ln a factors appear mechanically.",
-      "**NEB-style (5m): Differentiate y = sin⁻¹(3x) and state the domain of the answer.** — **Chain rule (outer table, inner derivative):** (sin⁻¹)′(u) = 1/√(1 − u²) with u = 3x, u′ = 3 ⟹ y′ = 3/√(1 − 9x²). **Domain:** the outer table needs |u| < 1 ⟹ |3x| < 1 ⟹ **|x| < 1/3**; at x = ±1/3 the derivative blows up (the original's horizontal tangents at y = ±π/2). **Deep point:** the chain rule wraps every table entry — write both factors (outer evaluated at u, inner derivative) explicitly and the composition can never be forgotten; the domain shrinks with the inner function's range.",
-      "**NEB-style (6m): Using the inverse-engine rule, derive (sec⁻¹x)′ = 1/(|x|√(x² − 1)) and explain the absolute value.** — **Setup:** y = sec⁻¹x ⟹ x = sec y, y ∈ [0, π] \\\\ {π/2} (the principal branch). **Engine:** (sec⁻¹)′(x) = 1/(sec)′(y) = 1/(sec y·tan y) = 1/(x·tan y). **Express tan y:** sec²y − 1 = tan²y ⟹ |tan y| = √(x² − 1) (x = sec y satisfies |x| ≥ 1). **The absolute value:** on the branch, tan y is positive for y ∈ [0, π/2) and negative for y ∈ (π/2, π] — so x·tan y = |x|·√(x²−1) in both halves (the signs of x and tan y match on the branch) ⟹ **(sec⁻¹x)′ = 1/(|x|√(x² − 1))**, valid for |x| > 1. **Deep point:** the absolute value is not decoration — it is the branch's sign bookkeeping compressed into one symbol; dropping it halves the table's correctness on the negative side."
-    ]
-  },
-  "exercises": [
-    {
-      "id": "1",
-      "question": "Define the derivative from first principles.",
-      "steps": [
-        "f′(x) = lim(h→0) [f(x+h) − f(x)]/h",
-        "Rate of change / slope of tangent",
-        "Exists only when the limit exists"
-      ],
-      "answer": "f′(x) = lim(h→0) Δf/Δx."
-    },
-    {
-      "id": "2",
-      "question": "Differentiate x² from first principles.",
-      "steps": [
-        "[(x+h)² − x²]/h = (2xh + h²)/h",
-        "= 2x + h",
-        "h → 0"
-      ],
-      "answer": "2x."
-    },
-    {
-      "id": "3",
-      "question": "Differentiate sin x and eˣ.",
-      "steps": [
-        "(sin x)′ = cos x (standard)",
-        "(eˣ)′ = eˣ — the fixed point of differentiation"
-      ],
-      "answer": "cos x and eˣ."
-    }
-  ],
-  "mcqs": [
-    {
-      "question": "$\\frac{d}{dx}\\arccos x$ is:",
-      "options": [
-        "$\\frac1{\\sqrt{1-x^2}}$",
-        "$-\\frac1{\\sqrt{1-x^2}}$",
-        "$\\frac1{1+x^2}$",
-        "$-\\frac1{1+x^2}$"
-      ],
-      "answer": "B",
-      "explanation": "Arccos is the one principal inverse trig function with a negative derivative."
-    },
-    {
-      "question": "$\\frac{d}{dx}2^x$ is:",
-      "options": [
-        "$2^x$",
-        "$2^x\\ln2$",
-        "$\\frac{2^x}{\\ln2}$",
-        "$x2^{x-1}$"
-      ],
-      "answer": "B",
-      "explanation": "Only the natural exponential is self-derivative; $a^x$ needs the $\\ln a$ factor."
-    },
-    {
-      "question": "If $y=\\ln(3x)$, then $y'$ simplifies to:",
-      "options": [
-        "$\\frac{1}{3x}$",
-        "$\\frac{3}{x}$",
-        "$\\frac{1}{x}$",
-        "$\\frac{x}{3}$"
-      ],
-      "answer": "C",
-      "explanation": "By the chain rule, $y'=\\frac{1}{3x}\\times 3 = \\frac{3}{3x} = \\frac{1}{x}$. The inner derivative 3 must be multiplied in, then cancelled against the 3 in the denominator."
-    }
-  ]
+    "unitSlug":  "calculus",
+    "title":  "Derivatives: Inverse Trigonometric, Exponential and Logarithmic",
+    "topicTitle":  "Derivatives: inverse trig, exponential and logarithmic",
+    "topicSlug":  "derivatives-inverse-trig-exp-log",
+    "relevance":  100,
+    "notes":  [
+                  "## 1. Topic Introduction â€” The Companion Doorway to Inverse Trig, Exp and Log Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of inverse trigonometric, exponential and logarithmic functions: the inverse-engine rule and the base-e story in one page. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
+                  "## 2. Theorem Mirror\n\n- **Inverse-engine rule:** if f is invertible and differentiable with fâ€² â‰  0, then (fâ»Â¹)â€²(f(x)) = 1/fâ€²(x) â€” differentiate the identity fâ»Â¹(f(x)) = x by the chain rule.\n- **Inverse trig table:** (sinâ»Â¹x)â€² = 1/âˆš(1âˆ’xÂ²); (cosâ»Â¹x)â€² = âˆ’1/âˆš(1âˆ’xÂ²); (tanâ»Â¹x)â€² = 1/(1+xÂ²); (cotâ»Â¹x)â€² = âˆ’1/(1+xÂ²); (secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ²âˆ’1)); (cosecâ»Â¹x)â€² = âˆ’1/(|x|âˆš(xÂ²âˆ’1)).\n- **Exp/log table:** (eË£)â€² = eË£; (aË£)â€² = aË£ ln a; (ln x)â€² = 1/x; (log_a x)â€² = 1/(x ln a).\n- **Domains:** inverse trig entries valid on their interiors (|x| \u003c 1 for sin/cosâ»Â¹; |x| \u003e 1 for sec/cosecâ»Â¹).",
+                  "## 3. Deep Conceptual â€” One Engine, Six Derivatives\n\n- The inverse-engine rule derives the **entire inverse trig table**: sinâ»Â¹ via 1/cos y = 1/âˆš(1âˆ’xÂ²) (the positive root forced by the principal branch); tanâ»Â¹ via 1/secÂ²y = cosÂ²y = 1/(1+xÂ²). One theorem plus branch discipline replaces six memorisations.\n- **Every inverse singularity is a horizontal tangent:** sinâ»Â¹x\u0027s derivative blows up at x = Â±1 exactly where sin y has fâ€² = 0 (y = Â±Ï€/2). The fâ€² â‰  0 hypothesis is where the rule\u0027s licence expires â€” and the blow-up points are visible on the original graph.\n- **e is the unique self-replicating base:** (aË£)â€² = aË£ ln a, so self-replication forces ln a = 1. The natural base pays no tax; every other base is e wearing a constant â€” which is why natural logs are natural.",
+                  "## 4. Deep Conceptual â€” Branches Supply the Signs\n\n- The inverse trig derivatives\u0027 signs come from the **principal branches**: on y âˆˆ [âˆ’Ï€/2, Ï€/2], cos y â‰¥ 0, so the square root in (sinâ»Â¹)â€² is positive; the co-function minus signs are the branch\u0027s mirror. Sign errors in this table are almost always branch errors.\n- **The log\u0027s two tables:** (ln x)â€² = 1/x on (0, âˆž); the fâ€²/f pattern âˆ« later extends it to ln|f| â€” the absolute value is the domain repair that lets one formula serve both signs.",
+                  "## 5. Worked Example Types\n\n- **Type A â€” engine derivation:** derive one inverse trig entry from the rule, stating the branch.\n- **Type B â€” base conversions:** (aË£)â€² and (log_a x)â€² with the ln a tax made explicit.\n- **Type C â€” chain-wrapped entries:** sinâ»Â¹(u), ln(u), eáµ˜ with the inner derivative attached.\n- **Type D â€” singularity reading:** locate where an inverse derivative blows up and match to the original\u0027s horizontal tangents.",
+                  "## 6. Common Confusions\n\n**\"1/âˆš(1âˆ’xÂ²) needs a Â±\":** the branch decides â€” principal branches make it positive. **\"(aË£)â€² = aË£\":** only for a = e; the ln a tax is otherwise mandatory.",
+                  "**Derivative families for inverse, exponential and log â€” classified**\n\n| Family | Derivative | Domain note |\n|---|---|---|\n| arcsin / arccos | 1/sqrt(1-x^2) and its negative | Only on (-1, 1) |\n| arctan / arccot | 1/(1+x^2) and its negative | All real x |\n| exp | (e^x)\u0027 = e^x | Fixed point of differentiation |\n| General exponential | (a^x)\u0027 = a^x ln a | ln a factor is the exam trap |\n| Logarithm | (ln x)\u0027 = 1/x | x \u003e 0 only; (log_a x)\u0027 = 1/(x ln a) |",
+                  "## Calculus",
+                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+                  "### Diagram: Derivatives inverse trig exp log - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives inverse trig exp log - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Derivatives inverse trig exp log - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives inverse trig exp log - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Derivatives inverse trig exp log - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives inverse trig exp log - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Derivatives inverse trig exp log - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives inverse trig exp log - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Derivatives inverse trig exp log - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives inverse trig exp log - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives inverse trig exp log - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
+              ],
+    "confusion":  [
+                      "Omitting the minus sign on the arccos derivative â€” it is the one inverse trig derivative that is negative among the three principal ones.",
+                      "Writing $\\frac{d}{dx}a^x = a^x$ instead of $a^x\\ln a$; only the natural exponential is self-derivative.",
+                      "Dropping the absolute value in the arcsec and arccsc derivatives."
+                  ],
+    "practice":  [
+                     "Derive (tanâ»Â¹x)â€² = 1/(1 + xÂ²) from the inverse-engine rule.",
+                     "Differentiate y = 5Ë£ and y = logâ‚ƒx.",
+                     "Differentiate y = sinâ»Â¹(3x)."
+                 ],
+    "universalFacts":  [
+                           "The ln a factor is the general-base tax; e is the unique base that pays none."
+                       ],
+    "animation3D":  "calculus",
+    "motionGraphics":  "calculus",
+    "examples":  [
+                     "***The branch decides the sign*** - on y in [-pi/2, pi/2], cos y \u003e= 0 forces the positive root in (sin^-1)\u0027 - the Â± temptation dies at the branch."
+                 ],
+    "practiceQuestions":  [
+                              "**NEB-style (6m): Derive (tanâ»Â¹x)â€² = 1/(1 + xÂ²) using the inverse-engine rule, stating the branch.** â€” **Setup:** y = tanâ»Â¹x âŸ¹ x = tan y with y âˆˆ (âˆ’Ï€/2, Ï€/2) â€” the principal branch, on which tan is one-to-one and sec y \u003e 0. **Engine:** (tanâ»Â¹)â€²(x) = 1/(tan)â€²(y) = 1/secÂ²y. **Express in x:** secÂ²y = 1 + tanÂ²y = **1 + xÂ²** (the Pythagorean identity). **Result: 1/(1 + xÂ²)** â€” valid for all real x (the branch covers â„). **Deep point:** the Pythagorean identities are the engine\u0027s translation dictionary â€” each inverse trig derivative is 1/(the partner\u0027s derivative), rewritten in x by the matching identity; no memorisation survives the derivation.",
+                              "**NEB-style (5m): Differentiate y = 5Ë£ and y = logâ‚ƒx, making each base tax explicit.** â€” **Exponential:** (5Ë£)â€² = 5Ë£Â·ln 5 â€” the general-base tax ln 5 â‰ˆ 1.609; only e pays none. **Logarithm:** (logâ‚ƒx)â€² = 1/(xÂ·ln 3) â€” the same tax in the denominator; equivalently logâ‚ƒx = ln x/ln 3 and the constant multiple rule delivers it. **Cross-check:** the two taxes are reciprocals\u0027 mirrors â€” each is ln of the base, because aË£ = e^{x ln a} and log_a x = ln x/ln a are the same conversion worn outside-in. **Deep point:** base conversions are e\u0027s algebra in disguise: rewrite in base e, differentiate with the natural rules, and the ln a factors appear mechanically.",
+                              "**NEB-style (5m): Differentiate y = sinâ»Â¹(3x) and state the domain of the answer.** â€” **Chain rule (outer table, inner derivative):** (sinâ»Â¹)â€²(u) = 1/âˆš(1 âˆ’ uÂ²) with u = 3x, uâ€² = 3 âŸ¹ yâ€² = 3/âˆš(1 âˆ’ 9xÂ²). **Domain:** the outer table needs |u| \u003c 1 âŸ¹ |3x| \u003c 1 âŸ¹ **|x| \u003c 1/3**; at x = Â±1/3 the derivative blows up (the original\u0027s horizontal tangents at y = Â±Ï€/2). **Deep point:** the chain rule wraps every table entry â€” write both factors (outer evaluated at u, inner derivative) explicitly and the composition can never be forgotten; the domain shrinks with the inner function\u0027s range.",
+                              "**NEB-style (6m): Using the inverse-engine rule, derive (secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ² âˆ’ 1)) and explain the absolute value.** â€” **Setup:** y = secâ»Â¹x âŸ¹ x = sec y, y âˆˆ [0, Ï€] \\\\ {Ï€/2} (the principal branch). **Engine:** (secâ»Â¹)â€²(x) = 1/(sec)â€²(y) = 1/(sec yÂ·tan y) = 1/(xÂ·tan y). **Express tan y:** secÂ²y âˆ’ 1 = tanÂ²y âŸ¹ |tan y| = âˆš(xÂ² âˆ’ 1) (x = sec y satisfies |x| â‰¥ 1). **The absolute value:** on the branch, tan y is positive for y âˆˆ [0, Ï€/2) and negative for y âˆˆ (Ï€/2, Ï€] â€” so xÂ·tan y = |x|Â·âˆš(xÂ²âˆ’1) in both halves (the signs of x and tan y match on the branch) âŸ¹ **(secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ² âˆ’ 1))**, valid for |x| \u003e 1. **Deep point:** the absolute value is not decoration â€” it is the branch\u0027s sign bookkeeping compressed into one symbol; dropping it halves the table\u0027s correctness on the negative side."
+                          ],
+    "formulas":  [
+                     "(fâ»Â¹)â€²(f(x)) = 1/fâ€²(x)",
+                     "(tanâ»Â¹x)â€² = 1/(1 + xÂ²); (aË£)â€² = aË£Â·ln a"
+                 ],
+    "keyPoints":  [
+                      "Inverse-engine rule: (f^-1)\u0027(f(x)) = 1/f\u0027(x), f\u0027 != 0 - derives the whole inverse trig table. Entries: sin^-1 -\u003e 1/sqrt(1-x^2); tan^-1 -\u003e 1/(1+x^2); sec^-1 -\u003e 1/(|x|sqrt(x^2-1)); co-functions carry minus signs; branches supply positivity. Exp/log: (e^x)\u0027 = e^x; (a^x)\u0027 = a^x ln a; (ln x)\u0027 = 1/x; (log_a x)\u0027 = 1/(x ln a). Every inverse singularity is a horizontal tangent of the original."
+                  ],
+    "summary":  "Inverse trigonometric, exponential and logarithmic derivatives come from one engine â€” (fâ»Â¹)â€² = 1/fâ€² â€” plus branch discipline and the Pythagorean dictionary; every singularity of an inverse derivative is the original\u0027s horizontal tangent made visible. The exponential family orbits e: the self-replicating base pays no ln a tax, every other base wears one, and the log\u0027s reciprocal rule completes the inverse pair. Derive rather than recall, and state the domain with every answer.",
+    "specialNotes":  [
+                         "Where a formula is quoted it is valid only under the conditions stated; Omitting the minus sign on the arccos derivative â€” it is the one inverse trig derivative that is negative among the three principal ones.",
+                         "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+                     ],
+    "importantStatements":  [
+                                "Every singularity of an inverse derivative is a horizontal tangent of the original function."
+                            ],
+    "importantNotes":  [
+                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                       ],
+    "examShortTricks":  [
+                            "Derive, do not recall: state the engine, name the branch, read the sign."
+                        ],
+    "examNotes":  [
+                      "State domains with inverse trig derivatives - |x| \u003c 1 or |x| \u003e 1 is part of the answer."
+                  ],
+    "mcs":  [
+                {
+                    "question":  "$\\frac{d}{dx}\\arccos x$ is:",
+                    "options":  [
+                                    "$\\frac1{\\sqrt{1-x^2}}$",
+                                    "$-\\frac1{\\sqrt{1-x^2}}$",
+                                    "$\\frac1{1+x^2}$",
+                                    "$-\\frac1{1+x^2}$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "Arccos is the one principal inverse trig function with a negative derivative."
+                },
+                {
+                    "question":  "$\\frac{d}{dx}2^x$ is:",
+                    "options":  [
+                                    "$2^x$",
+                                    "$2^x\\ln2$",
+                                    "$\\frac{2^x}{\\ln2}$",
+                                    "$x2^{x-1}$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "Only the natural exponential is self-derivative; $a^x$ needs the $\\ln a$ factor."
+                },
+                {
+                    "question":  "If $y=\\ln(3x)$, then $y\u0027$ simplifies to:",
+                    "options":  [
+                                    "$\\frac{1}{3x}$",
+                                    "$\\frac{3}{x}$",
+                                    "$\\frac{1}{x}$",
+                                    "$\\frac{x}{3}$"
+                                ],
+                    "answer":  "C",
+                    "explanation":  "By the chain rule, $y\u0027=\\frac{1}{3x}\\times 3 = \\frac{3}{3x} = \\frac{1}{x}$. The inner derivative 3 must be multiplied in, then cancelled against the 3 in the denominator."
+                }
+            ],
+    "importantConcepts":  [
+                              "One engine and branch discipline replace six memorisations; e is the unique base whose derivative is itself."
+                          ],
+    "importantTasks":  [
+                           "Work through the authored practice problems and re-derive each key formula from the definition."
+                       ],
+    "duplicateType":  1,
+    "visualType":  "derivative",
+    "numericals":  [
+                       "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\\newline\\newline**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f\u0027(5)=1$.\\newline\\newline**Domain analysis:** $f$ is undefined at $x=3$, so $f\u0027(3)$ does not exist â€” this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f\u0027(3)=1$.\\newline\\newline**Answer:** $f\u0027(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ â€” the same trap, just slower.",
+                       "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f\u0027(4)$.\\newline\\newline**Solution:**$^{\\bullet}$ $f\u0027(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\\newline\\newline$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\\newline\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\\newline\\newline$^{\\bullet}$ Letting $h\\to0$: $f\u0027(x)=\\dfrac{1}{2\\sqrt{x}}$.\\newline\\newline**Answer:** $f\u0027(x)=\\frac{1}{2\\sqrt{x}}$ for $x\u003e0$, so $f\u0027(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ â€” the square-root function has an infinite slope there, a vertical tangent, consistent with $f\u0027(x)\\to\\infty$.",
+                       "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\\newline\\newline**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\\newline\\newline**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\\newline\\newline**Why the formula is not a constant slope:** the circle is not a graph of a single function globally â€” the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\\newline\\newline**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
+                       "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\\newline\\newline**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\\newline\\newline**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\\newline\\newline**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
+                       "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\\newline\\newline**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction â€” do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\\newline\\newline$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\\newline\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\\newline\\newline$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\\newline\\newline**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\\newline\\newline**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f\u0027\u0027|=\\frac{1}{5}$ â€” exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
+                       "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x\u003e0$.\\newline\\newline**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\\newline\\newline**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\\newline\\newlineSo $g\u0027(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g\u0027 = g\\ln x$ changes from negative ($x\u003c1$) to positive ($x\u003e1$), confirming a minimum."
+                   ],
+    "enrichedContent":  {
+                            "notes":  [
+                                          "## 1. Topic Introduction â€” The Companion Doorway to Inverse Trig, Exp and Log Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of inverse trigonometric, exponential and logarithmic functions: the inverse-engine rule and the base-e story in one page. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
+                                          "## 2. Theorem Mirror\n\n- **Inverse-engine rule:** if f is invertible and differentiable with fâ€² â‰  0, then (fâ»Â¹)â€²(f(x)) = 1/fâ€²(x) â€” differentiate the identity fâ»Â¹(f(x)) = x by the chain rule.\n- **Inverse trig table:** (sinâ»Â¹x)â€² = 1/âˆš(1âˆ’xÂ²); (cosâ»Â¹x)â€² = âˆ’1/âˆš(1âˆ’xÂ²); (tanâ»Â¹x)â€² = 1/(1+xÂ²); (cotâ»Â¹x)â€² = âˆ’1/(1+xÂ²); (secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ²âˆ’1)); (cosecâ»Â¹x)â€² = âˆ’1/(|x|âˆš(xÂ²âˆ’1)).\n- **Exp/log table:** (eË£)â€² = eË£; (aË£)â€² = aË£ ln a; (ln x)â€² = 1/x; (log_a x)â€² = 1/(x ln a).\n- **Domains:** inverse trig entries valid on their interiors (|x| \u003c 1 for sin/cosâ»Â¹; |x| \u003e 1 for sec/cosecâ»Â¹).",
+                                          "## 3. Deep Conceptual â€” One Engine, Six Derivatives\n\n- The inverse-engine rule derives the **entire inverse trig table**: sinâ»Â¹ via 1/cos y = 1/âˆš(1âˆ’xÂ²) (the positive root forced by the principal branch); tanâ»Â¹ via 1/secÂ²y = cosÂ²y = 1/(1+xÂ²). One theorem plus branch discipline replaces six memorisations.\n- **Every inverse singularity is a horizontal tangent:** sinâ»Â¹x\u0027s derivative blows up at x = Â±1 exactly where sin y has fâ€² = 0 (y = Â±Ï€/2). The fâ€² â‰  0 hypothesis is where the rule\u0027s licence expires â€” and the blow-up points are visible on the original graph.\n- **e is the unique self-replicating base:** (aË£)â€² = aË£ ln a, so self-replication forces ln a = 1. The natural base pays no tax; every other base is e wearing a constant â€” which is why natural logs are natural.",
+                                          "## 4. Deep Conceptual â€” Branches Supply the Signs\n\n- The inverse trig derivatives\u0027 signs come from the **principal branches**: on y âˆˆ [âˆ’Ï€/2, Ï€/2], cos y â‰¥ 0, so the square root in (sinâ»Â¹)â€² is positive; the co-function minus signs are the branch\u0027s mirror. Sign errors in this table are almost always branch errors.\n- **The log\u0027s two tables:** (ln x)â€² = 1/x on (0, âˆž); the fâ€²/f pattern âˆ« later extends it to ln|f| â€” the absolute value is the domain repair that lets one formula serve both signs.",
+                                          "## 5. Worked Example Types\n\n- **Type A â€” engine derivation:** derive one inverse trig entry from the rule, stating the branch.\n- **Type B â€” base conversions:** (aË£)â€² and (log_a x)â€² with the ln a tax made explicit.\n- **Type C â€” chain-wrapped entries:** sinâ»Â¹(u), ln(u), eáµ˜ with the inner derivative attached.\n- **Type D â€” singularity reading:** locate where an inverse derivative blows up and match to the original\u0027s horizontal tangents.",
+                                          "## 6. Common Confusions\n\n**\"1/âˆš(1âˆ’xÂ²) needs a Â±\":** the branch decides â€” principal branches make it positive. **\"(aË£)â€² = aË£\":** only for a = e; the ln a tax is otherwise mandatory.",
+                                          "**Derivative families for inverse, exponential and log â€” classified**\n\n| Family | Derivative | Domain note |\n|---|---|---|\n| arcsin / arccos | 1/sqrt(1-x^2) and its negative | Only on (-1, 1) |\n| arctan / arccot | 1/(1+x^2) and its negative | All real x |\n| exp | (e^x)\u0027 = e^x | Fixed point of differentiation |\n| General exponential | (a^x)\u0027 = a^x ln a | ln a factor is the exam trap |\n| Logarithm | (ln x)\u0027 = 1/x | x \u003e 0 only; (log_a x)\u0027 = 1/(x ln a) |"
+                                      ],
+                            "keyPoints":  [
+                                              "Inverse-engine rule: (f^-1)\u0027(f(x)) = 1/f\u0027(x), f\u0027 != 0 - derives the whole inverse trig table. Entries: sin^-1 -\u003e 1/sqrt(1-x^2); tan^-1 -\u003e 1/(1+x^2); sec^-1 -\u003e 1/(|x|sqrt(x^2-1)); co-functions carry minus signs; branches supply positivity. Exp/log: (e^x)\u0027 = e^x; (a^x)\u0027 = a^x ln a; (ln x)\u0027 = 1/x; (log_a x)\u0027 = 1/(x ln a). Every inverse singularity is a horizontal tangent of the original."
+                                          ],
+                            "importantConcepts":  [
+                                                      "One engine and branch discipline replace six memorisations; e is the unique base whose derivative is itself."
+                                                  ],
+                            "examples":  [
+                                             "***The branch decides the sign*** - on y in [-pi/2, pi/2], cos y \u003e= 0 forces the positive root in (sin^-1)\u0027 - the Â± temptation dies at the branch."
+                                         ],
+                            "universalFacts":  [
+                                                   "The ln a factor is the general-base tax; e is the unique base that pays none."
+                                               ],
+                            "importantStatements":  [
+                                                        "Every singularity of an inverse derivative is a horizontal tangent of the original function."
+                                                    ],
+                            "importantNotes":  [
+                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                                               ],
+                            "examShortTricks":  [
+                                                    "Derive, do not recall: state the engine, name the branch, read the sign."
+                                                ],
+                            "examNotes":  [
+                                              "State domains with inverse trig derivatives - |x| \u003c 1 or |x| \u003e 1 is part of the answer."
+                                          ],
+                            "formulas":  [
+                                             "- (fâ»Â¹)â€²(f(x)) = 1/fâ€²(x)\n- (tanâ»Â¹x)â€² = 1/(1 + xÂ²); (aË£)â€² = aË£Â·ln a"
+                                         ],
+                            "practice":  [
+                                             "Derive (tanâ»Â¹x)â€² = 1/(1 + xÂ²) from the inverse-engine rule.",
+                                             "Differentiate y = 5Ë£ and y = logâ‚ƒx.",
+                                             "Differentiate y = sinâ»Â¹(3x)."
+                                         ],
+                            "practiceQuestions":  [
+                                                      "**NEB-style (6m): Derive (tanâ»Â¹x)â€² = 1/(1 + xÂ²) using the inverse-engine rule, stating the branch.** â€” **Setup:** y = tanâ»Â¹x âŸ¹ x = tan y with y âˆˆ (âˆ’Ï€/2, Ï€/2) â€” the principal branch, on which tan is one-to-one and sec y \u003e 0. **Engine:** (tanâ»Â¹)â€²(x) = 1/(tan)â€²(y) = 1/secÂ²y. **Express in x:** secÂ²y = 1 + tanÂ²y = **1 + xÂ²** (the Pythagorean identity). **Result: 1/(1 + xÂ²)** â€” valid for all real x (the branch covers â„). **Deep point:** the Pythagorean identities are the engine\u0027s translation dictionary â€” each inverse trig derivative is 1/(the partner\u0027s derivative), rewritten in x by the matching identity; no memorisation survives the derivation.",
+                                                      "**NEB-style (5m): Differentiate y = 5Ë£ and y = logâ‚ƒx, making each base tax explicit.** â€” **Exponential:** (5Ë£)â€² = 5Ë£Â·ln 5 â€” the general-base tax ln 5 â‰ˆ 1.609; only e pays none. **Logarithm:** (logâ‚ƒx)â€² = 1/(xÂ·ln 3) â€” the same tax in the denominator; equivalently logâ‚ƒx = ln x/ln 3 and the constant multiple rule delivers it. **Cross-check:** the two taxes are reciprocals\u0027 mirrors â€” each is ln of the base, because aË£ = e^{x ln a} and log_a x = ln x/ln a are the same conversion worn outside-in. **Deep point:** base conversions are e\u0027s algebra in disguise: rewrite in base e, differentiate with the natural rules, and the ln a factors appear mechanically.",
+                                                      "**NEB-style (5m): Differentiate y = sinâ»Â¹(3x) and state the domain of the answer.** â€” **Chain rule (outer table, inner derivative):** (sinâ»Â¹)â€²(u) = 1/âˆš(1 âˆ’ uÂ²) with u = 3x, uâ€² = 3 âŸ¹ yâ€² = 3/âˆš(1 âˆ’ 9xÂ²). **Domain:** the outer table needs |u| \u003c 1 âŸ¹ |3x| \u003c 1 âŸ¹ **|x| \u003c 1/3**; at x = Â±1/3 the derivative blows up (the original\u0027s horizontal tangents at y = Â±Ï€/2). **Deep point:** the chain rule wraps every table entry â€” write both factors (outer evaluated at u, inner derivative) explicitly and the composition can never be forgotten; the domain shrinks with the inner function\u0027s range.",
+                                                      "**NEB-style (6m): Using the inverse-engine rule, derive (secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ² âˆ’ 1)) and explain the absolute value.** â€” **Setup:** y = secâ»Â¹x âŸ¹ x = sec y, y âˆˆ [0, Ï€] \\\\ {Ï€/2} (the principal branch). **Engine:** (secâ»Â¹)â€²(x) = 1/(sec)â€²(y) = 1/(sec yÂ·tan y) = 1/(xÂ·tan y). **Express tan y:** secÂ²y âˆ’ 1 = tanÂ²y âŸ¹ |tan y| = âˆš(xÂ² âˆ’ 1) (x = sec y satisfies |x| â‰¥ 1). **The absolute value:** on the branch, tan y is positive for y âˆˆ [0, Ï€/2) and negative for y âˆˆ (Ï€/2, Ï€] â€” so xÂ·tan y = |x|Â·âˆš(xÂ²âˆ’1) in both halves (the signs of x and tan y match on the branch) âŸ¹ **(secâ»Â¹x)â€² = 1/(|x|âˆš(xÂ² âˆ’ 1))**, valid for |x| \u003e 1. **Deep point:** the absolute value is not decoration â€” it is the branch\u0027s sign bookkeeping compressed into one symbol; dropping it halves the table\u0027s correctness on the negative side."
+                                                  ]
+                        },
+    "exercises":  [
+                      {
+                          "id":  "1",
+                          "question":  "Define the derivative from first principles.",
+                          "steps":  [
+                                        "fâ€²(x) = lim(hâ†’0) [f(x+h) âˆ’ f(x)]/h",
+                                        "Rate of change / slope of tangent",
+                                        "Exists only when the limit exists"
+                                    ],
+                          "answer":  "fâ€²(x) = lim(hâ†’0) Î”f/Î”x."
+                      },
+                      {
+                          "id":  "2",
+                          "question":  "Differentiate xÂ² from first principles.",
+                          "steps":  [
+                                        "[(x+h)Â² âˆ’ xÂ²]/h = (2xh + hÂ²)/h",
+                                        "= 2x + h",
+                                        "h â†’ 0"
+                                    ],
+                          "answer":  "2x."
+                      },
+                      {
+                          "id":  "3",
+                          "question":  "Differentiate sin x and eË£.",
+                          "steps":  [
+                                        "(sin x)â€² = cos x (standard)",
+                                        "(eË£)â€² = eË£ â€” the fixed point of differentiation"
+                                    ],
+                          "answer":  "cos x and eË£."
+                      }
+                  ],
+    "mcqs":  [
+                 {
+                     "question":  "$\\frac{d}{dx}\\arccos x$ is:",
+                     "options":  [
+                                     "$\\frac1{\\sqrt{1-x^2}}$",
+                                     "$-\\frac1{\\sqrt{1-x^2}}$",
+                                     "$\\frac1{1+x^2}$",
+                                     "$-\\frac1{1+x^2}$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "Arccos is the one principal inverse trig function with a negative derivative."
+                 },
+                 {
+                     "question":  "$\\frac{d}{dx}2^x$ is:",
+                     "options":  [
+                                     "$2^x$",
+                                     "$2^x\\ln2$",
+                                     "$\\frac{2^x}{\\ln2}$",
+                                     "$x2^{x-1}$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "Only the natural exponential is self-derivative; $a^x$ needs the $\\ln a$ factor."
+                 },
+                 {
+                     "question":  "If $y=\\ln(3x)$, then $y\u0027$ simplifies to:",
+                     "options":  [
+                                     "$\\frac{1}{3x}$",
+                                     "$\\frac{3}{x}$",
+                                     "$\\frac{1}{x}$",
+                                     "$\\frac{x}{3}$"
+                                 ],
+                     "answer":  "C",
+                     "explanation":  "By the chain rule, $y\u0027=\\frac{1}{3x}\\times 3 = \\frac{3}{3x} = \\frac{1}{x}$. The inner derivative 3 must be multiplied in, then cancelled against the 3 in the denominator."
+                 }
+             ],
+    "diagrams":  [
+                     {
+                         "caption":  "Derivative as tangent slope",
+                         "searchQuery":  "derivative tangent slope secant line graph"
+                     },
+                     {
+                         "caption":  "Chain rule composite function",
+                         "searchQuery":  "chain rule composite function differentiation diagram"
+                     },
+                     {
+                         "caption":  "Increasing decreasing function",
+                         "searchQuery":  "increasing decreasing function f prime positive negative"
+                     },
+                     {
+                         "caption":  "Local maxima and minima",
+                         "searchQuery":  "local maxima minima critical points derivative zero graph"
+                     },
+                     {
+                         "caption":  "Concavity and inflection point",
+                         "searchQuery":  "concavity inflection point second derivative graph"
+                     },
+                     {
+                         "caption":  "Limit approaching from left and right",
+                         "searchQuery":  "limit left right approach graph function"
+                     },
+                     {
+                         "caption":  "Discontinuity types",
+                         "searchQuery":  "types discontinuity removable jump infinite graph"
+                     },
+                     {
+                         "caption":  "Rolle\u0027s theorem and MVT",
+                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
+                     },
+                     {
+                         "caption":  "L Hopital rule form",
+                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
+                     },
+                     {
+                         "caption":  "Tangent and normal to a curve",
+                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
+                     },
+                     {
+                         "caption":  "Fundamental theorem of calculus area",
+                         "searchQuery":  "fundamental theorem calculus area under curve integral"
+                     }
+                 ]
 }

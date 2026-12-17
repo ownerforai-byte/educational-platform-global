@@ -1,290 +1,336 @@
 {
-  "unitSlug": "calculus",
-  "title": "Continuity of Function",
-  "topicTitle": "Continuity of function",
-  "topicSlug": "graphs-of-discontinuous-function",
-  "relevance": 100,
-  "notes": [
-    "## 1. Topic Introduction — The Companion Doorway to Discontinuity Graphs\n\nThis canonical is the **short-form doorway** to graphs of discontinuous functions: how each break type looks on paper and how to read a graph back into a classification. The parent canonical carries the full gallery; this companion mirrors the visual vocabulary, adds the graph-reading discipline, and drills four heavy-mark problems.",
-    "## 2. Theorem Mirror — The Visual Vocabulary\n\n- **Hole (removable, value missing):** open dot on an otherwise continuous curve — the branches meet where the point should be.\n- **Detached dot (removable, mismatch):** open dot at the limit's height plus a filled dot elsewhere at x = a — the value was assigned away from the approach.\n- **Jump:** two branches ending at different heights; the dot sits on the side that owns f(a) (filled), the other end open.\n- **Wall (infinite):** branches hugging a vertical line, arrows up/down; odd-power zeros send arrows opposite ways, even-power zeros send them the same way.\n- **Oscillatory:** infinitely dense folding near the point — the graph never settles (sin(1/x) at 0).",
-    "## 3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration\n\n- A graph is a **witness**: every classification claim should be checkable against it. The hole says \"limit exists, value missing\"; the detached dot says \"limit exists, value moved\"; the gap says \"sides disagree\"; the wall says \"a side is unbounded.\" Each visual feature maps to exactly one line of the decision tree.\n- **Dots are assignments, branches are approaches:** filled/open dots record f(a); the branches' endpoints record the one-sided limits. Confusing the two is how students \"see\" continuity where there is a removable break — the branch can meet the dot's x-position without matching its height.\n- **The floor function's lesson:** infinitely many jumps can still be drawable — the discontinuity set ℤ is infinite but orderly (isolated breaks). Graphs scale: zoom in anywhere and the local picture is one of the standard types.",
-    "## 4. Deep Conceptual — Sketching Strategy: Skeleton First, Suspects Last\n\n- **Draw the continuous skeleton first** (the formula's curve on its domain intervals), then decorate the suspects: holes, dots, gaps, walls. This ordering prevents the classic error of drawing the exception and forgetting the rule.\n- **Walls need side arrows:** a wall without arrows is unfinished evidence — the arrows encode which side goes to +∞ and which to −∞, i.e. the sign reading that classifies splitting vs unifying.\n- **Piecewise graphs are branch-and-weld pictures:** draw each branch on its condition's interval, then mark the seam with the three quantities (LHL endpoint, RHL endpoint, f(a) dot). The seam's visual is the entire continuity verdict.",
-    "## 5. Worked Example Types\n\n- **Type A — sketch from formula:** rational function ⟹ skeleton + holes at cancelled roots + walls at surviving roots with side arrows.\n- **Type B — read from graph:** given the picture, name each feature's type and the side continuity of each dot.\n- **Type C — piecewise sketch:** branches on their intervals, seam annotated with LHL/RHL/dot.\n- **Type D — repair the picture:** state which dot to move to make the graph continuous.",
-    "## 6. Common Confusions\n\n**\"Open dot means discontinuous\":** yes at that point — but the *type* depends on whether the branches meet (removable) or not (jump). **\"The curve touching the wall means the limit exists\":** hugging a vertical line is blow-up, not approach to a value.",
-    "**Reading discontinuity off a graph — visual signatures, classified**\n\n| Graph signature | Diagnosis | Continuity verdict |\n|---|---|---|\n| Hole in the curve | Point missing, neighbours connected | Removable discontinuity |\n| Filled dot off the curve | f(a) defined but != limit | Removable by redefining f(a) |\n| Vertical break | Two pieces at different heights | Jump discontinuity |\n| Vertical line the curve approaches | y -> +-inf | Infinite discontinuity, asymptote |\n| Fury of oscillation | Graph never settles near a | No limit, no continuity |",
-    "## Calculus",
-    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-    "### Diagram: Graphs of discontinuous function - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Graphs of discontinuous function - figure 1</text>\n</svg>\n```",
-    "### Diagram: Graphs of discontinuous function - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Graphs of discontinuous function - figure 2</text>\n</svg>\n```",
-    "### Diagram: Graphs of discontinuous function - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Graphs of discontinuous function - figure 3</text>\n</svg>\n```",
-    "### Diagram: Graphs of discontinuous function - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Graphs of discontinuous function - figure 4</text>\n</svg>\n```",
-    "### Diagram: Graphs of discontinuous function - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Graphs of discontinuous function - figure 5</text>\n</svg>\n```"
-  ],
-  "confusion": [
-    "Checking only that $f(a)$ is defined and declaring continuity — the limit must exist and match.",
-    "Conflating continuity with differentiability — $|x|$ at 0 is continuous but not differentiable.",
-    "Using a one-sided limit in place of the two-sided one at a join point."
-  ],
-  "practice": [
-    "Sketch-reason f(x) = (x² − 4)/(x − 2) and mark the feature at x = 2.",
-    "Describe the graph of f(x) = 1/(x − 3)² near x = 3.",
-    "For f(x) = ⌊x⌋, describe the graph's behaviour at each integer."
-  ],
-  "universalFacts": [
-    "Zooming into any neighbourhood of any discontinuity shows exactly one of the standard types."
-  ],
-  "animation3D": "calculus",
-  "motionGraphics": "calculus",
-  "examples": [
-    "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
-  ],
-  "practiceQuestions": [
-    "**NEB-style (5m): Describe the graph of f(x) = (x² − 4)/(x − 2) near x = 2, including the feature's type and coordinates.** — **Simplify:** f(x) = x + 2 for x ≠ 2 ⟹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined ⟹ **removable discontinuity, value missing** — an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly — the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
-    "**NEB-style (6m): Describe the graph of f(x) = 1/(x − 3)² near x = 3, and contrast with 1/(x − 3).** — **For 1/(x−3)²:** the denominator is a square ⟹ positive from **both** sides ⟹ both branches rise along the vertical line x = 3 toward **+∞** — a **unifying wall** (arrows both up). **For 1/(x−3):** the denominator changes sign across 3 ⟹ the right branch rises to +∞ while the left branch dives to −∞ — a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator's zero decides the geometry. **Deep point:** the side arrows are the classification — same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question.",
-    "**NEB-style (6m): For f(x) = x + 1 for x < 1, f(x) = 5 − x for x ≥ 1: sketch-reason the seam at x = 1 and give the continuity verdict.** — **Left branch:** y = x + 1 on (−∞, 1), approaching height **2** at x = 1⁻ (open end — the branch's condition excludes 1). **Right branch:** y = 5 − x on [1, ∞), starting at height **4** at x = 1 (filled dot — the ≥ condition owns the point, f(1) = 4). **Seam picture:** the left branch ends at (1, 2) open, the right branch begins at (1, 4) filled ⟹ a **jump** of size 2. **Verdict:** discontinuous at 1 (sides disagree), right-continuous (dot matches RHL). **Deep point:** the three seam quantities — LHL endpoint 2, RHL endpoint 4, dot at 4 — are the entire verdict; the graph's geometry and the decision tree are the same audit.",
-    "**NEB-style (5m): A graph shows a curve with an open dot at (1, 3), a filled dot at (1, 5), and continuous branches meeting at the open dot. Classify and give the repair.** — **Reading the features:** branches meeting at height 3 ⟹ LHL = RHL = **3** (limit exists); filled dot at (1, 5) ⟹ f(1) = 5. **Classification:** limit exists, value differs ⟹ **removable discontinuity (mismatch)**. **Repair:** move the dot to (1, 3), i.e. redefine f(1) = 3 ⟹ continuous. **Deep point:** this is the detached-dot signature — the *approaches* are healthy and meet; only the *assignment* is away from them. The graph reading (branches vs dots) is exactly the two-question tree: sides first, value second."
-  ],
-  "formulas": [
-    "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
-    "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
-  ],
-  "keyPoints": [
-    "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last."
-  ],
-  "summary": "Discontinuity graphs speak the decision tree's language: holes and detached dots for the removable pair, branch-end gaps for jumps, arrowed vertical walls for infinities, dense folding for oscillation. Dots record assignments, branch endpoints record approaches — reading them separately is the whole skill. Sketch the continuous skeleton first and decorate the suspects with labelled coordinates and side arrows; a finished graph is an audit trail in which every feature testifies to one line of the classification.",
-  "specialNotes": [
-    "Where a formula is quoted it is valid only under the conditions stated; Checking only that $f(a)$ is defined and declaring continuity — the limit must exist and match.",
-    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
-  ],
-  "importantStatements": [
-    "Walls are unfinished without their side arrows."
-  ],
-  "importantNotes": [
-    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-  ],
-  "examShortTricks": [
-    "Skeleton first, suspects last; arrows on every wall; dots on every seam."
-  ],
-  "examNotes": [
-    "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks."
-  ],
-  "mcs": [
-    {
-      "question": "At $x=0$, $f(x)=|x|$ is:",
-      "options": [
-        "continuous and differentiable",
-        "continuous but not differentiable",
-        "discontinuous",
-        "differentiable but not continuous"
-      ],
-      "answer": "B",
-      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
-    },
-    {
-      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
-      "options": [
-        "the limit does not exist",
-        "$f(2)$ is undefined",
-        "the limit is infinite",
-        "none fails"
-      ],
-      "answer": "B",
-      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
-    },
-    {
-      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
-      "options": [
-        "it is differentiable",
-        "it is bounded",
-        "it is increasing",
-        "it is linear"
-      ],
-      "answer": "B",
-      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
-    }
-  ],
-  "importantConcepts": [
-    "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
-  ],
-  "importantTasks": [
-    "Work through the authored practice problems and re-derive each key formula from the definition."
-  ],
-  "duplicateType": 1,
-  "visualType": "continuity",
-  "tabGroup": "limits-of-function",
-  "numericals": [
-    "**1. [Idea: a parameter must make the limit finite, and the point must then be defined]** Find all $a$ for which $f(x) = \\dfrac{x^2+ax+3}{x-1}$ has a removable discontinuity at $x = 1$, and give the repaired value.\\newline\\newline**Solution:** For the limit to be finite the numerator must also vanish at 1:$^{\\bullet}$ $1 + a + 3 = 0 \\Rightarrow a = -4$.\\newline\\newline**Check:** with $a=-4$, $x^2-4x+3 = (x-1)(x-3)$, so $f(x)=x-3$ for $x\\ne1$, giving $\\lim_{x\\to1}f = -2$.\\newline\\newline$f(1)$ is still undefined, but the break is removable: assign $f(1)=-2$.\\newline\\newline**Answer:** $a=-4$, repaired value $f(1)=-2$. **Trap:** cancelling the denominator makes the limit finite, but the function is not continuous until the point itself is defined.",
-    "**2. [Idea: fewer equations than unknowns — parameterise the family]** The function $f(x)=\\dfrac{ax^2+bx+c}{x-1}$ has a finite limit at $x=1$ equal to 2. Find $a,b,c$.\\newline\\newline**Solution:** Finite limit requires the numerator to vanish at 1:$^{\\bullet}$ $a+b+c=0 \\quad (i)$.\\newline\\newlineThe removable value equals the derivative ratio, set equal to 2:$^{\\bullet}$ $2a+b = 2 \\quad (ii)$.\\newline\\newlineTwo equations in three unknowns — the question is deliberately **under-determined**. From (ii) $b=2-2a$; from (i) $c=-a-b = a-2$.\\newline\\newline**Answer:** $a$ arbitrary, $b=2-2a$, $c=a-2$. **Check with $a=1$:** $\\dfrac{x^2+3}{x-1}$, and $\\lim_{x\\to1}\\frac{(x-1)(x+1)}{x-1}=2$. ✓ **Lesson:** recognising under-determination and giving a one-parameter family is the skill tested.",
-    "**3. [Idea: exhibit both one-sided limits rather than assert them]** Show that $f(x)=\\dfrac{2^{1/x}-1}{2^{-1/x}+1}$ has no limit as $x \\to 0$, and classify the discontinuity.\\newline\\newline**Solution:** Put $u = 1/x$.$^{\\bullet}$ **$x\\to0^+$: $u\\to+\\infty$**, so $2^u \\to \\infty$. Divide numerator and denominator by $2^u$:$\\newline\\lim_{x\\to0^+}\\dfrac{2^u-1}{2^{-u}+1} = \\lim\\dfrac{1-2^{-u}}{2^{-u}+1} = \\dfrac{1-0}{0+1} = 1$.$^{\\bullet}$ **$x\\to0^-$: $u\\to-\\infty$**, so $2^u \\to 0$. Numerator $\\to -1$, denominator $\\to 2$, giving $-\\frac12$.\\newline\\newlineThe one-sided limits are $1$ and $-\\frac12$ — both finite but UNEQUAL.\\newline\\newline**Answer:** no limit; a **JUMP** discontinuity of size $\\left|1+\\frac12\\right| = \\frac32$.",
-    "**4. [Idea: the derivative test resolves $0/0$ at any point where the numerator also vanishes]** Classify the discontinuity of $g(x)=\\dfrac{\\sin(\\pi x)}{x(x-1)}$ at $x=0$ and at $x=1$.\\newline\\newline**Solution:** The form is $\\frac00$ at both, so apply the ratio-of-derivatives test.$^{\\bullet}$ **At 0:** $\\lim_{x\\to0}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{\\pi}{1} = \\pi$. Finite ⇒ **removable**, $g(0)=\\pi$.$^{\\bullet}$ **At 1:** $\\lim_{x\\to1}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{-\\pi}{1} = -\\pi$. Finite ⇒ **removable**, $g(1)=-\\pi$.\\newline\\newline**Answer:** removable at both, repaired values $\\pi$ and $-\\pi$. **Note:** the test succeeds at both points only because $\\sin(\\pi x)$ vanishes at BOTH $0$ and $1$; had it vanished at 0 but not 1, $x=1$ would have been an infinite discontinuity.",
-    "**5. [Idea: compose the two limit statements, and notice where the hypothesis is used]** $f$ is continuous on $[a,b]$, $g$ is continuous on $[c,d]$, and $f([a,b])\\subseteq[c,d]$. Prove $g\\circ f$ is continuous on $[a,b]$.\\newline\\newline**Solution:** Fix $x_0\\in[a,b]$.$^{\\bullet}$ $f$ continuous at $x_0$: $\\lim_{x\\to x_0}f(x)=f(x_0)$.$^{\\bullet}$ $f(x_0)\\in[c,d]$ and $g$ continuous there: $\\lim_{u\\to f(x_0)}g(u)=g(f(x_0))$.\\newline\\newline$^{\\bullet}$ As $x\\to x_0$, $f(x)\\to f(x_0)$, so substituting $u=f(x)$ in the second statement gives$\\newline\\lim_{x\\to x_0}g(f(x)) = g(f(x_0))$.\\newline\\newlineThat is precisely continuity of $g\\circ f$ at $x_0$, and $x_0$ was arbitrary.\\newline\\newline**Answer:** $g\\circ f$ continuous on $[a,b]$. **Where the hypothesis matters:** the inclusion $f([a,b])\\subseteq[c,d]$ ensures the second limit is taken where $g$ is actually continuous — otherwise $f(x_0)$ could land on a hole in $g$."
-  ],
-  "mindmap": {
-    "centralConcept": "Reading discontinuity from a graph",
-    "branches": [
-      {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Visual signatures",
-            "points": [
-              "A hole means removable discontinuity",
-              "A break with a vertical gap means jump discontinuity",
-              "A vertical asymptote means infinite discontinuity"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Reading the graph",
-            "points": [
-              "Trace from the left and from the right separately",
-              "Note whether the two traces meet, miss, or diverge",
-              "Check whether a solid dot fills the gap"
-            ]
-          },
-          {
-            "name": "Piecewise functions",
-            "points": [
-              "Piecewise definitions are the commonest source of jumps",
-              "Check the boundary point of each piece",
-              "Continuity at the boundary requires matching one-sided limits"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Graph to formula",
-            "points": [
-              "A graph with a hole suggests a cancelled common factor",
-              "A vertical asymptote suggests a zero in the denominator",
-              "A jump suggests a piecewise definition with mismatched pieces"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "enrichedContent": {
-    "notes": [
-      "## 1. Topic Introduction — The Companion Doorway to Discontinuity Graphs\n\nThis canonical is the **short-form doorway** to graphs of discontinuous functions: how each break type looks on paper and how to read a graph back into a classification. The parent canonical carries the full gallery; this companion mirrors the visual vocabulary, adds the graph-reading discipline, and drills four heavy-mark problems.",
-      "## 2. Theorem Mirror — The Visual Vocabulary\n\n- **Hole (removable, value missing):** open dot on an otherwise continuous curve — the branches meet where the point should be.\n- **Detached dot (removable, mismatch):** open dot at the limit's height plus a filled dot elsewhere at x = a — the value was assigned away from the approach.\n- **Jump:** two branches ending at different heights; the dot sits on the side that owns f(a) (filled), the other end open.\n- **Wall (infinite):** branches hugging a vertical line, arrows up/down; odd-power zeros send arrows opposite ways, even-power zeros send them the same way.\n- **Oscillatory:** infinitely dense folding near the point — the graph never settles (sin(1/x) at 0).",
-      "## 3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration\n\n- A graph is a **witness**: every classification claim should be checkable against it. The hole says \"limit exists, value missing\"; the detached dot says \"limit exists, value moved\"; the gap says \"sides disagree\"; the wall says \"a side is unbounded.\" Each visual feature maps to exactly one line of the decision tree.\n- **Dots are assignments, branches are approaches:** filled/open dots record f(a); the branches' endpoints record the one-sided limits. Confusing the two is how students \"see\" continuity where there is a removable break — the branch can meet the dot's x-position without matching its height.\n- **The floor function's lesson:** infinitely many jumps can still be drawable — the discontinuity set ℤ is infinite but orderly (isolated breaks). Graphs scale: zoom in anywhere and the local picture is one of the standard types.",
-      "## 4. Deep Conceptual — Sketching Strategy: Skeleton First, Suspects Last\n\n- **Draw the continuous skeleton first** (the formula's curve on its domain intervals), then decorate the suspects: holes, dots, gaps, walls. This ordering prevents the classic error of drawing the exception and forgetting the rule.\n- **Walls need side arrows:** a wall without arrows is unfinished evidence — the arrows encode which side goes to +∞ and which to −∞, i.e. the sign reading that classifies splitting vs unifying.\n- **Piecewise graphs are branch-and-weld pictures:** draw each branch on its condition's interval, then mark the seam with the three quantities (LHL endpoint, RHL endpoint, f(a) dot). The seam's visual is the entire continuity verdict.",
-      "## 5. Worked Example Types\n\n- **Type A — sketch from formula:** rational function ⟹ skeleton + holes at cancelled roots + walls at surviving roots with side arrows.\n- **Type B — read from graph:** given the picture, name each feature's type and the side continuity of each dot.\n- **Type C — piecewise sketch:** branches on their intervals, seam annotated with LHL/RHL/dot.\n- **Type D — repair the picture:** state which dot to move to make the graph continuous.",
-      "## 6. Common Confusions\n\n**\"Open dot means discontinuous\":** yes at that point — but the *type* depends on whether the branches meet (removable) or not (jump). **\"The curve touching the wall means the limit exists\":** hugging a vertical line is blow-up, not approach to a value.",
-      "**Reading discontinuity off a graph — visual signatures, classified**\n\n| Graph signature | Diagnosis | Continuity verdict |\n|---|---|---|\n| Hole in the curve | Point missing, neighbours connected | Removable discontinuity |\n| Filled dot off the curve | f(a) defined but != limit | Removable by redefining f(a) |\n| Vertical break | Two pieces at different heights | Jump discontinuity |\n| Vertical line the curve approaches | y -> +-inf | Infinite discontinuity, asymptote |\n| Fury of oscillation | Graph never settles near a | No limit, no continuity |"
-    ],
-    "keyPoints": [
-      "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last."
-    ],
-    "importantConcepts": [
-      "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
-    ],
-    "examples": [
-      "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
-    ],
-    "universalFacts": [
-      "Zooming into any neighbourhood of any discontinuity shows exactly one of the standard types."
-    ],
-    "importantStatements": [
-      "Walls are unfinished without their side arrows."
-    ],
-    "importantNotes": [
-      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-    ],
-    "examShortTricks": [
-      "Skeleton first, suspects last; arrows on every wall; dots on every seam."
-    ],
-    "examNotes": [
-      "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks."
-    ],
-    "formulas": [
-      "- Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)\n- Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
-    ],
-    "practice": [
-      "Sketch-reason f(x) = (x² − 4)/(x − 2) and mark the feature at x = 2.",
-      "Describe the graph of f(x) = 1/(x − 3)² near x = 3.",
-      "For f(x) = ⌊x⌋, describe the graph's behaviour at each integer."
-    ],
-    "practiceQuestions": [
-      "**NEB-style (5m): Describe the graph of f(x) = (x² − 4)/(x − 2) near x = 2, including the feature's type and coordinates.** — **Simplify:** f(x) = x + 2 for x ≠ 2 ⟹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined ⟹ **removable discontinuity, value missing** — an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly — the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
-      "**NEB-style (6m): Describe the graph of f(x) = 1/(x − 3)² near x = 3, and contrast with 1/(x − 3).** — **For 1/(x−3)²:** the denominator is a square ⟹ positive from **both** sides ⟹ both branches rise along the vertical line x = 3 toward **+∞** — a **unifying wall** (arrows both up). **For 1/(x−3):** the denominator changes sign across 3 ⟹ the right branch rises to +∞ while the left branch dives to −∞ — a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator's zero decides the geometry. **Deep point:** the side arrows are the classification — same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question.",
-      "**NEB-style (6m): For f(x) = x + 1 for x < 1, f(x) = 5 − x for x ≥ 1: sketch-reason the seam at x = 1 and give the continuity verdict.** — **Left branch:** y = x + 1 on (−∞, 1), approaching height **2** at x = 1⁻ (open end — the branch's condition excludes 1). **Right branch:** y = 5 − x on [1, ∞), starting at height **4** at x = 1 (filled dot — the ≥ condition owns the point, f(1) = 4). **Seam picture:** the left branch ends at (1, 2) open, the right branch begins at (1, 4) filled ⟹ a **jump** of size 2. **Verdict:** discontinuous at 1 (sides disagree), right-continuous (dot matches RHL). **Deep point:** the three seam quantities — LHL endpoint 2, RHL endpoint 4, dot at 4 — are the entire verdict; the graph's geometry and the decision tree are the same audit.",
-      "**NEB-style (5m): A graph shows a curve with an open dot at (1, 3), a filled dot at (1, 5), and continuous branches meeting at the open dot. Classify and give the repair.** — **Reading the features:** branches meeting at height 3 ⟹ LHL = RHL = **3** (limit exists); filled dot at (1, 5) ⟹ f(1) = 5. **Classification:** limit exists, value differs ⟹ **removable discontinuity (mismatch)**. **Repair:** move the dot to (1, 3), i.e. redefine f(1) = 3 ⟹ continuous. **Deep point:** this is the detached-dot signature — the *approaches* are healthy and meet; only the *assignment* is away from them. The graph reading (branches vs dots) is exactly the two-question tree: sides first, value second."
-    ]
-  },
-  "exercises": [
-    {
-      "id": "1",
-      "question": "Define continuity of f at x = a.",
-      "steps": [
-        "f(a) defined",
-        "lim(x→a) f(x) exists (LHL = RHL)",
-        "Limit equals f(a)"
-      ],
-      "answer": "All three conditions together."
-    },
-    {
-      "id": "2",
-      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
-      "steps": [
-        "f(3) undefined → not continuous as given",
-        "But the limit exists: x+3 → 6",
-        "Removable discontinuity — redefine f(3) = 6"
-      ],
-      "answer": "Removable discontinuity at x = 3."
-    },
-    {
-      "id": "3",
-      "question": "Name the three types of discontinuity with one example each.",
-      "steps": [
-        "Removable — hole: (x²−1)/(x−1)",
-        "Jump — LHL ≠ RHL: greatest integer / sign function",
-        "Infinite — vertical asymptote: 1/x at 0"
-      ],
-      "answer": "Removable, jump, infinite."
-    }
-  ],
-  "mcqs": [
-    {
-      "question": "At $x=0$, $f(x)=|x|$ is:",
-      "options": [
-        "continuous and differentiable",
-        "continuous but not differentiable",
-        "discontinuous",
-        "differentiable but not continuous"
-      ],
-      "answer": "B",
-      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
-    },
-    {
-      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
-      "options": [
-        "the limit does not exist",
-        "$f(2)$ is undefined",
-        "the limit is infinite",
-        "none fails"
-      ],
-      "answer": "B",
-      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
-    },
-    {
-      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
-      "options": [
-        "it is differentiable",
-        "it is bounded",
-        "it is increasing",
-        "it is linear"
-      ],
-      "answer": "B",
-      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
-    }
-  ]
+    "unitSlug":  "calculus",
+    "title":  "Continuity of Function",
+    "topicTitle":  "Continuity of function",
+    "topicSlug":  "graphs-of-discontinuous-function",
+    "relevance":  100,
+    "notes":  [
+                  "## 1. Topic Introduction â€” The Companion Doorway to Discontinuity Graphs\n\nThis canonical is the **short-form doorway** to graphs of discontinuous functions: how each break type looks on paper and how to read a graph back into a classification. The parent canonical carries the full gallery; this companion mirrors the visual vocabulary, adds the graph-reading discipline, and drills four heavy-mark problems.",
+                  "## 2. Theorem Mirror â€” The Visual Vocabulary\n\n- **Hole (removable, value missing):** open dot on an otherwise continuous curve â€” the branches meet where the point should be.\n- **Detached dot (removable, mismatch):** open dot at the limit\u0027s height plus a filled dot elsewhere at x = a â€” the value was assigned away from the approach.\n- **Jump:** two branches ending at different heights; the dot sits on the side that owns f(a) (filled), the other end open.\n- **Wall (infinite):** branches hugging a vertical line, arrows up/down; odd-power zeros send arrows opposite ways, even-power zeros send them the same way.\n- **Oscillatory:** infinitely dense folding near the point â€” the graph never settles (sin(1/x) at 0).",
+                  "## 3. Deep Conceptual â€” Reading Graphs as Evidence, Not Decoration\n\n- A graph is a **witness**: every classification claim should be checkable against it. The hole says \"limit exists, value missing\"; the detached dot says \"limit exists, value moved\"; the gap says \"sides disagree\"; the wall says \"a side is unbounded.\" Each visual feature maps to exactly one line of the decision tree.\n- **Dots are assignments, branches are approaches:** filled/open dots record f(a); the branches\u0027 endpoints record the one-sided limits. Confusing the two is how students \"see\" continuity where there is a removable break â€” the branch can meet the dot\u0027s x-position without matching its height.\n- **The floor function\u0027s lesson:** infinitely many jumps can still be drawable â€” the discontinuity set â„¤ is infinite but orderly (isolated breaks). Graphs scale: zoom in anywhere and the local picture is one of the standard types.",
+                  "## 4. Deep Conceptual â€” Sketching Strategy: Skeleton First, Suspects Last\n\n- **Draw the continuous skeleton first** (the formula\u0027s curve on its domain intervals), then decorate the suspects: holes, dots, gaps, walls. This ordering prevents the classic error of drawing the exception and forgetting the rule.\n- **Walls need side arrows:** a wall without arrows is unfinished evidence â€” the arrows encode which side goes to +âˆž and which to âˆ’âˆž, i.e. the sign reading that classifies splitting vs unifying.\n- **Piecewise graphs are branch-and-weld pictures:** draw each branch on its condition\u0027s interval, then mark the seam with the three quantities (LHL endpoint, RHL endpoint, f(a) dot). The seam\u0027s visual is the entire continuity verdict.",
+                  "## 5. Worked Example Types\n\n- **Type A â€” sketch from formula:** rational function âŸ¹ skeleton + holes at cancelled roots + walls at surviving roots with side arrows.\n- **Type B â€” read from graph:** given the picture, name each feature\u0027s type and the side continuity of each dot.\n- **Type C â€” piecewise sketch:** branches on their intervals, seam annotated with LHL/RHL/dot.\n- **Type D â€” repair the picture:** state which dot to move to make the graph continuous.",
+                  "## 6. Common Confusions\n\n**\"Open dot means discontinuous\":** yes at that point â€” but the *type* depends on whether the branches meet (removable) or not (jump). **\"The curve touching the wall means the limit exists\":** hugging a vertical line is blow-up, not approach to a value.",
+                  "**Reading discontinuity off a graph â€” visual signatures, classified**\n\n| Graph signature | Diagnosis | Continuity verdict |\n|---|---|---|\n| Hole in the curve | Point missing, neighbours connected | Removable discontinuity |\n| Filled dot off the curve | f(a) defined but != limit | Removable by redefining f(a) |\n| Vertical break | Two pieces at different heights | Jump discontinuity |\n| Vertical line the curve approaches | y -\u003e +-inf | Infinite discontinuity, asymptote |\n| Fury of oscillation | Graph never settles near a | No limit, no continuity |",
+                  "## Calculus",
+                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+                  "### Diagram: Graphs of discontinuous function - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eGraphs of discontinuous function - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Graphs of discontinuous function - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eGraphs of discontinuous function - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Graphs of discontinuous function - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eGraphs of discontinuous function - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Graphs of discontinuous function - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eGraphs of discontinuous function - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Graphs of discontinuous function - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Graphs of discontinuous function - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eGraphs of discontinuous function - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
+              ],
+    "confusion":  [
+                      "Checking only that $f(a)$ is defined and declaring continuity â€” the limit must exist and match.",
+                      "Conflating continuity with differentiability â€” $|x|$ at 0 is continuous but not differentiable.",
+                      "Using a one-sided limit in place of the two-sided one at a join point."
+                  ],
+    "practice":  [
+                     "Sketch-reason f(x) = (xÂ² âˆ’ 4)/(x âˆ’ 2) and mark the feature at x = 2.",
+                     "Describe the graph of f(x) = 1/(x âˆ’ 3)Â² near x = 3.",
+                     "For f(x) = âŒŠxâŒ‹, describe the graph\u0027s behaviour at each integer."
+                 ],
+    "universalFacts":  [
+                           "Zooming into any neighbourhood of any discontinuity shows exactly one of the standard types."
+                       ],
+    "animation3D":  "calculus",
+    "motionGraphics":  "calculus",
+    "examples":  [
+                     "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
+                 ],
+    "practiceQuestions":  [
+                              "**NEB-style (5m): Describe the graph of f(x) = (xÂ² âˆ’ 4)/(x âˆ’ 2) near x = 2, including the feature\u0027s type and coordinates.** â€” **Simplify:** f(x) = x + 2 for x â‰  2 âŸ¹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined âŸ¹ **removable discontinuity, value missing** â€” an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly â€” the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
+                              "**NEB-style (6m): Describe the graph of f(x) = 1/(x âˆ’ 3)Â² near x = 3, and contrast with 1/(x âˆ’ 3).** â€” **For 1/(xâˆ’3)Â²:** the denominator is a square âŸ¹ positive from **both** sides âŸ¹ both branches rise along the vertical line x = 3 toward **+âˆž** â€” a **unifying wall** (arrows both up). **For 1/(xâˆ’3):** the denominator changes sign across 3 âŸ¹ the right branch rises to +âˆž while the left branch dives to âˆ’âˆž â€” a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator\u0027s zero decides the geometry. **Deep point:** the side arrows are the classification â€” same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question.",
+                              "**NEB-style (6m): For f(x) = x + 1 for x \u003c 1, f(x) = 5 âˆ’ x for x â‰¥ 1: sketch-reason the seam at x = 1 and give the continuity verdict.** â€” **Left branch:** y = x + 1 on (âˆ’âˆž, 1), approaching height **2** at x = 1â» (open end â€” the branch\u0027s condition excludes 1). **Right branch:** y = 5 âˆ’ x on [1, âˆž), starting at height **4** at x = 1 (filled dot â€” the â‰¥ condition owns the point, f(1) = 4). **Seam picture:** the left branch ends at (1, 2) open, the right branch begins at (1, 4) filled âŸ¹ a **jump** of size 2. **Verdict:** discontinuous at 1 (sides disagree), right-continuous (dot matches RHL). **Deep point:** the three seam quantities â€” LHL endpoint 2, RHL endpoint 4, dot at 4 â€” are the entire verdict; the graph\u0027s geometry and the decision tree are the same audit.",
+                              "**NEB-style (5m): A graph shows a curve with an open dot at (1, 3), a filled dot at (1, 5), and continuous branches meeting at the open dot. Classify and give the repair.** â€” **Reading the features:** branches meeting at height 3 âŸ¹ LHL = RHL = **3** (limit exists); filled dot at (1, 5) âŸ¹ f(1) = 5. **Classification:** limit exists, value differs âŸ¹ **removable discontinuity (mismatch)**. **Repair:** move the dot to (1, 3), i.e. redefine f(1) = 3 âŸ¹ continuous. **Deep point:** this is the detached-dot signature â€” the *approaches* are healthy and meet; only the *assignment* is away from them. The graph reading (branches vs dots) is exactly the two-question tree: sides first, value second."
+                          ],
+    "formulas":  [
+                     "Hole at (a, L): lim = L, f(a) undefined âŸ¹ open dot at (a, L)",
+                     "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL â‰  RHL"
+                 ],
+    "keyPoints":  [
+                      "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last."
+                  ],
+    "summary":  "Discontinuity graphs speak the decision tree\u0027s language: holes and detached dots for the removable pair, branch-end gaps for jumps, arrowed vertical walls for infinities, dense folding for oscillation. Dots record assignments, branch endpoints record approaches â€” reading them separately is the whole skill. Sketch the continuous skeleton first and decorate the suspects with labelled coordinates and side arrows; a finished graph is an audit trail in which every feature testifies to one line of the classification.",
+    "specialNotes":  [
+                         "Where a formula is quoted it is valid only under the conditions stated; Checking only that $f(a)$ is defined and declaring continuity â€” the limit must exist and match.",
+                         "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+                     ],
+    "importantStatements":  [
+                                "Walls are unfinished without their side arrows."
+                            ],
+    "importantNotes":  [
+                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                       ],
+    "examShortTricks":  [
+                            "Skeleton first, suspects last; arrows on every wall; dots on every seam."
+                        ],
+    "examNotes":  [
+                      "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks."
+                  ],
+    "mcs":  [
+                {
+                    "question":  "At $x=0$, $f(x)=|x|$ is:",
+                    "options":  [
+                                    "continuous and differentiable",
+                                    "continuous but not differentiable",
+                                    "discontinuous",
+                                    "differentiable but not continuous"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+                },
+                {
+                    "question":  "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+                    "options":  [
+                                    "the limit does not exist",
+                                    "$f(2)$ is undefined",
+                                    "the limit is infinite",
+                                    "none fails"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+                },
+                {
+                    "question":  "If $f$ is continuous on $[a,b]$, which must be true?",
+                    "options":  [
+                                    "it is differentiable",
+                                    "it is bounded",
+                                    "it is increasing",
+                                    "it is linear"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+                }
+            ],
+    "importantConcepts":  [
+                              "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
+                          ],
+    "importantTasks":  [
+                           "Work through the authored practice problems and re-derive each key formula from the definition."
+                       ],
+    "duplicateType":  1,
+    "visualType":  "continuity",
+    "tabGroup":  "limits-of-function",
+    "numericals":  [
+                       "**1. [Idea: a parameter must make the limit finite, and the point must then be defined]** Find all $a$ for which $f(x) = \\dfrac{x^2+ax+3}{x-1}$ has a removable discontinuity at $x = 1$, and give the repaired value.\\newline\\newline**Solution:** For the limit to be finite the numerator must also vanish at 1:$^{\\bullet}$ $1 + a + 3 = 0 \\Rightarrow a = -4$.\\newline\\newline**Check:** with $a=-4$, $x^2-4x+3 = (x-1)(x-3)$, so $f(x)=x-3$ for $x\\ne1$, giving $\\lim_{x\\to1}f = -2$.\\newline\\newline$f(1)$ is still undefined, but the break is removable: assign $f(1)=-2$.\\newline\\newline**Answer:** $a=-4$, repaired value $f(1)=-2$. **Trap:** cancelling the denominator makes the limit finite, but the function is not continuous until the point itself is defined.",
+                       "**2. [Idea: fewer equations than unknowns â€” parameterise the family]** The function $f(x)=\\dfrac{ax^2+bx+c}{x-1}$ has a finite limit at $x=1$ equal to 2. Find $a,b,c$.\\newline\\newline**Solution:** Finite limit requires the numerator to vanish at 1:$^{\\bullet}$ $a+b+c=0 \\quad (i)$.\\newline\\newlineThe removable value equals the derivative ratio, set equal to 2:$^{\\bullet}$ $2a+b = 2 \\quad (ii)$.\\newline\\newlineTwo equations in three unknowns â€” the question is deliberately **under-determined**. From (ii) $b=2-2a$; from (i) $c=-a-b = a-2$.\\newline\\newline**Answer:** $a$ arbitrary, $b=2-2a$, $c=a-2$. **Check with $a=1$:** $\\dfrac{x^2+3}{x-1}$, and $\\lim_{x\\to1}\\frac{(x-1)(x+1)}{x-1}=2$. âœ“ **Lesson:** recognising under-determination and giving a one-parameter family is the skill tested.",
+                       "**3. [Idea: exhibit both one-sided limits rather than assert them]** Show that $f(x)=\\dfrac{2^{1/x}-1}{2^{-1/x}+1}$ has no limit as $x \\to 0$, and classify the discontinuity.\\newline\\newline**Solution:** Put $u = 1/x$.$^{\\bullet}$ **$x\\to0^+$: $u\\to+\\infty$**, so $2^u \\to \\infty$. Divide numerator and denominator by $2^u$:$\\newline\\lim_{x\\to0^+}\\dfrac{2^u-1}{2^{-u}+1} = \\lim\\dfrac{1-2^{-u}}{2^{-u}+1} = \\dfrac{1-0}{0+1} = 1$.$^{\\bullet}$ **$x\\to0^-$: $u\\to-\\infty$**, so $2^u \\to 0$. Numerator $\\to -1$, denominator $\\to 2$, giving $-\\frac12$.\\newline\\newlineThe one-sided limits are $1$ and $-\\frac12$ â€” both finite but UNEQUAL.\\newline\\newline**Answer:** no limit; a **JUMP** discontinuity of size $\\left|1+\\frac12\\right| = \\frac32$.",
+                       "**4. [Idea: the derivative test resolves $0/0$ at any point where the numerator also vanishes]** Classify the discontinuity of $g(x)=\\dfrac{\\sin(\\pi x)}{x(x-1)}$ at $x=0$ and at $x=1$.\\newline\\newline**Solution:** The form is $\\frac00$ at both, so apply the ratio-of-derivatives test.$^{\\bullet}$ **At 0:** $\\lim_{x\\to0}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{\\pi}{1} = \\pi$. Finite â‡’ **removable**, $g(0)=\\pi$.$^{\\bullet}$ **At 1:** $\\lim_{x\\to1}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{-\\pi}{1} = -\\pi$. Finite â‡’ **removable**, $g(1)=-\\pi$.\\newline\\newline**Answer:** removable at both, repaired values $\\pi$ and $-\\pi$. **Note:** the test succeeds at both points only because $\\sin(\\pi x)$ vanishes at BOTH $0$ and $1$; had it vanished at 0 but not 1, $x=1$ would have been an infinite discontinuity.",
+                       "**5. [Idea: compose the two limit statements, and notice where the hypothesis is used]** $f$ is continuous on $[a,b]$, $g$ is continuous on $[c,d]$, and $f([a,b])\\subseteq[c,d]$. Prove $g\\circ f$ is continuous on $[a,b]$.\\newline\\newline**Solution:** Fix $x_0\\in[a,b]$.$^{\\bullet}$ $f$ continuous at $x_0$: $\\lim_{x\\to x_0}f(x)=f(x_0)$.$^{\\bullet}$ $f(x_0)\\in[c,d]$ and $g$ continuous there: $\\lim_{u\\to f(x_0)}g(u)=g(f(x_0))$.\\newline\\newline$^{\\bullet}$ As $x\\to x_0$, $f(x)\\to f(x_0)$, so substituting $u=f(x)$ in the second statement gives$\\newline\\lim_{x\\to x_0}g(f(x)) = g(f(x_0))$.\\newline\\newlineThat is precisely continuity of $g\\circ f$ at $x_0$, and $x_0$ was arbitrary.\\newline\\newline**Answer:** $g\\circ f$ continuous on $[a,b]$. **Where the hypothesis matters:** the inclusion $f([a,b])\\subseteq[c,d]$ ensures the second limit is taken where $g$ is actually continuous â€” otherwise $f(x_0)$ could land on a hole in $g$."
+                   ],
+    "mindmap":  {
+                    "centralConcept":  "Reading discontinuity from a graph",
+                    "branches":  [
+                                     {
+                                         "topic":  "Level 1 â€” Foundation",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Visual signatures",
+                                                               "points":  [
+                                                                              "A hole means removable discontinuity",
+                                                                              "A break with a vertical gap means jump discontinuity",
+                                                                              "A vertical asymptote means infinite discontinuity"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 2 â€” Core",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Reading the graph",
+                                                               "points":  [
+                                                                              "Trace from the left and from the right separately",
+                                                                              "Note whether the two traces meet, miss, or diverge",
+                                                                              "Check whether a solid dot fills the gap"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Piecewise functions",
+                                                               "points":  [
+                                                                              "Piecewise definitions are the commonest source of jumps",
+                                                                              "Check the boundary point of each piece",
+                                                                              "Continuity at the boundary requires matching one-sided limits"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 3 â€” Upgraded",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Graph to formula",
+                                                               "points":  [
+                                                                              "A graph with a hole suggests a cancelled common factor",
+                                                                              "A vertical asymptote suggests a zero in the denominator",
+                                                                              "A jump suggests a piecewise definition with mismatched pieces"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     }
+                                 ]
+                },
+    "enrichedContent":  {
+                            "notes":  [
+                                          "## 1. Topic Introduction â€” The Companion Doorway to Discontinuity Graphs\n\nThis canonical is the **short-form doorway** to graphs of discontinuous functions: how each break type looks on paper and how to read a graph back into a classification. The parent canonical carries the full gallery; this companion mirrors the visual vocabulary, adds the graph-reading discipline, and drills four heavy-mark problems.",
+                                          "## 2. Theorem Mirror â€” The Visual Vocabulary\n\n- **Hole (removable, value missing):** open dot on an otherwise continuous curve â€” the branches meet where the point should be.\n- **Detached dot (removable, mismatch):** open dot at the limit\u0027s height plus a filled dot elsewhere at x = a â€” the value was assigned away from the approach.\n- **Jump:** two branches ending at different heights; the dot sits on the side that owns f(a) (filled), the other end open.\n- **Wall (infinite):** branches hugging a vertical line, arrows up/down; odd-power zeros send arrows opposite ways, even-power zeros send them the same way.\n- **Oscillatory:** infinitely dense folding near the point â€” the graph never settles (sin(1/x) at 0).",
+                                          "## 3. Deep Conceptual â€” Reading Graphs as Evidence, Not Decoration\n\n- A graph is a **witness**: every classification claim should be checkable against it. The hole says \"limit exists, value missing\"; the detached dot says \"limit exists, value moved\"; the gap says \"sides disagree\"; the wall says \"a side is unbounded.\" Each visual feature maps to exactly one line of the decision tree.\n- **Dots are assignments, branches are approaches:** filled/open dots record f(a); the branches\u0027 endpoints record the one-sided limits. Confusing the two is how students \"see\" continuity where there is a removable break â€” the branch can meet the dot\u0027s x-position without matching its height.\n- **The floor function\u0027s lesson:** infinitely many jumps can still be drawable â€” the discontinuity set â„¤ is infinite but orderly (isolated breaks). Graphs scale: zoom in anywhere and the local picture is one of the standard types.",
+                                          "## 4. Deep Conceptual â€” Sketching Strategy: Skeleton First, Suspects Last\n\n- **Draw the continuous skeleton first** (the formula\u0027s curve on its domain intervals), then decorate the suspects: holes, dots, gaps, walls. This ordering prevents the classic error of drawing the exception and forgetting the rule.\n- **Walls need side arrows:** a wall without arrows is unfinished evidence â€” the arrows encode which side goes to +âˆž and which to âˆ’âˆž, i.e. the sign reading that classifies splitting vs unifying.\n- **Piecewise graphs are branch-and-weld pictures:** draw each branch on its condition\u0027s interval, then mark the seam with the three quantities (LHL endpoint, RHL endpoint, f(a) dot). The seam\u0027s visual is the entire continuity verdict.",
+                                          "## 5. Worked Example Types\n\n- **Type A â€” sketch from formula:** rational function âŸ¹ skeleton + holes at cancelled roots + walls at surviving roots with side arrows.\n- **Type B â€” read from graph:** given the picture, name each feature\u0027s type and the side continuity of each dot.\n- **Type C â€” piecewise sketch:** branches on their intervals, seam annotated with LHL/RHL/dot.\n- **Type D â€” repair the picture:** state which dot to move to make the graph continuous.",
+                                          "## 6. Common Confusions\n\n**\"Open dot means discontinuous\":** yes at that point â€” but the *type* depends on whether the branches meet (removable) or not (jump). **\"The curve touching the wall means the limit exists\":** hugging a vertical line is blow-up, not approach to a value.",
+                                          "**Reading discontinuity off a graph â€” visual signatures, classified**\n\n| Graph signature | Diagnosis | Continuity verdict |\n|---|---|---|\n| Hole in the curve | Point missing, neighbours connected | Removable discontinuity |\n| Filled dot off the curve | f(a) defined but != limit | Removable by redefining f(a) |\n| Vertical break | Two pieces at different heights | Jump discontinuity |\n| Vertical line the curve approaches | y -\u003e +-inf | Infinite discontinuity, asymptote |\n| Fury of oscillation | Graph never settles near a | No limit, no continuity |"
+                                      ],
+                            "keyPoints":  [
+                                              "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last."
+                                          ],
+                            "importantConcepts":  [
+                                                      "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
+                                                  ],
+                            "examples":  [
+                                             "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
+                                         ],
+                            "universalFacts":  [
+                                                   "Zooming into any neighbourhood of any discontinuity shows exactly one of the standard types."
+                                               ],
+                            "importantStatements":  [
+                                                        "Walls are unfinished without their side arrows."
+                                                    ],
+                            "importantNotes":  [
+                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                                               ],
+                            "examShortTricks":  [
+                                                    "Skeleton first, suspects last; arrows on every wall; dots on every seam."
+                                                ],
+                            "examNotes":  [
+                                              "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks."
+                                          ],
+                            "formulas":  [
+                                             "- Hole at (a, L): lim = L, f(a) undefined âŸ¹ open dot at (a, L)\n- Jump at a: branch ends at (a, LHL) and (a, RHL), LHL â‰  RHL"
+                                         ],
+                            "practice":  [
+                                             "Sketch-reason f(x) = (xÂ² âˆ’ 4)/(x âˆ’ 2) and mark the feature at x = 2.",
+                                             "Describe the graph of f(x) = 1/(x âˆ’ 3)Â² near x = 3.",
+                                             "For f(x) = âŒŠxâŒ‹, describe the graph\u0027s behaviour at each integer."
+                                         ],
+                            "practiceQuestions":  [
+                                                      "**NEB-style (5m): Describe the graph of f(x) = (xÂ² âˆ’ 4)/(x âˆ’ 2) near x = 2, including the feature\u0027s type and coordinates.** â€” **Simplify:** f(x) = x + 2 for x â‰  2 âŸ¹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined âŸ¹ **removable discontinuity, value missing** â€” an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly â€” the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
+                                                      "**NEB-style (6m): Describe the graph of f(x) = 1/(x âˆ’ 3)Â² near x = 3, and contrast with 1/(x âˆ’ 3).** â€” **For 1/(xâˆ’3)Â²:** the denominator is a square âŸ¹ positive from **both** sides âŸ¹ both branches rise along the vertical line x = 3 toward **+âˆž** â€” a **unifying wall** (arrows both up). **For 1/(xâˆ’3):** the denominator changes sign across 3 âŸ¹ the right branch rises to +âˆž while the left branch dives to âˆ’âˆž â€” a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator\u0027s zero decides the geometry. **Deep point:** the side arrows are the classification â€” same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question.",
+                                                      "**NEB-style (6m): For f(x) = x + 1 for x \u003c 1, f(x) = 5 âˆ’ x for x â‰¥ 1: sketch-reason the seam at x = 1 and give the continuity verdict.** â€” **Left branch:** y = x + 1 on (âˆ’âˆž, 1), approaching height **2** at x = 1â» (open end â€” the branch\u0027s condition excludes 1). **Right branch:** y = 5 âˆ’ x on [1, âˆž), starting at height **4** at x = 1 (filled dot â€” the â‰¥ condition owns the point, f(1) = 4). **Seam picture:** the left branch ends at (1, 2) open, the right branch begins at (1, 4) filled âŸ¹ a **jump** of size 2. **Verdict:** discontinuous at 1 (sides disagree), right-continuous (dot matches RHL). **Deep point:** the three seam quantities â€” LHL endpoint 2, RHL endpoint 4, dot at 4 â€” are the entire verdict; the graph\u0027s geometry and the decision tree are the same audit.",
+                                                      "**NEB-style (5m): A graph shows a curve with an open dot at (1, 3), a filled dot at (1, 5), and continuous branches meeting at the open dot. Classify and give the repair.** â€” **Reading the features:** branches meeting at height 3 âŸ¹ LHL = RHL = **3** (limit exists); filled dot at (1, 5) âŸ¹ f(1) = 5. **Classification:** limit exists, value differs âŸ¹ **removable discontinuity (mismatch)**. **Repair:** move the dot to (1, 3), i.e. redefine f(1) = 3 âŸ¹ continuous. **Deep point:** this is the detached-dot signature â€” the *approaches* are healthy and meet; only the *assignment* is away from them. The graph reading (branches vs dots) is exactly the two-question tree: sides first, value second."
+                                                  ]
+                        },
+    "exercises":  [
+                      {
+                          "id":  "1",
+                          "question":  "Define continuity of f at x = a.",
+                          "steps":  [
+                                        "f(a) defined",
+                                        "lim(xâ†’a) f(x) exists (LHL = RHL)",
+                                        "Limit equals f(a)"
+                                    ],
+                          "answer":  "All three conditions together."
+                      },
+                      {
+                          "id":  "2",
+                          "question":  "Is f(x) = (xÂ²âˆ’9)/(xâˆ’3) continuous at x = 3?",
+                          "steps":  [
+                                        "f(3) undefined â†’ not continuous as given",
+                                        "But the limit exists: x+3 â†’ 6",
+                                        "Removable discontinuity â€” redefine f(3) = 6"
+                                    ],
+                          "answer":  "Removable discontinuity at x = 3."
+                      },
+                      {
+                          "id":  "3",
+                          "question":  "Name the three types of discontinuity with one example each.",
+                          "steps":  [
+                                        "Removable â€” hole: (xÂ²âˆ’1)/(xâˆ’1)",
+                                        "Jump â€” LHL â‰  RHL: greatest integer / sign function",
+                                        "Infinite â€” vertical asymptote: 1/x at 0"
+                                    ],
+                          "answer":  "Removable, jump, infinite."
+                      }
+                  ],
+    "mcqs":  [
+                 {
+                     "question":  "At $x=0$, $f(x)=|x|$ is:",
+                     "options":  [
+                                     "continuous and differentiable",
+                                     "continuous but not differentiable",
+                                     "discontinuous",
+                                     "differentiable but not continuous"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+                 },
+                 {
+                     "question":  "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+                     "options":  [
+                                     "the limit does not exist",
+                                     "$f(2)$ is undefined",
+                                     "the limit is infinite",
+                                     "none fails"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+                 },
+                 {
+                     "question":  "If $f$ is continuous on $[a,b]$, which must be true?",
+                     "options":  [
+                                     "it is differentiable",
+                                     "it is bounded",
+                                     "it is increasing",
+                                     "it is linear"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+                 }
+             ],
+    "diagrams":  [
+                     {
+                         "caption":  "Derivative as tangent slope",
+                         "searchQuery":  "derivative tangent slope secant line graph"
+                     },
+                     {
+                         "caption":  "Chain rule composite function",
+                         "searchQuery":  "chain rule composite function differentiation diagram"
+                     },
+                     {
+                         "caption":  "Increasing decreasing function",
+                         "searchQuery":  "increasing decreasing function f prime positive negative"
+                     },
+                     {
+                         "caption":  "Local maxima and minima",
+                         "searchQuery":  "local maxima minima critical points derivative zero graph"
+                     },
+                     {
+                         "caption":  "Concavity and inflection point",
+                         "searchQuery":  "concavity inflection point second derivative graph"
+                     },
+                     {
+                         "caption":  "Limit approaching from left and right",
+                         "searchQuery":  "limit left right approach graph function"
+                     },
+                     {
+                         "caption":  "Discontinuity types",
+                         "searchQuery":  "types discontinuity removable jump infinite graph"
+                     },
+                     {
+                         "caption":  "Rolle\u0027s theorem and MVT",
+                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
+                     },
+                     {
+                         "caption":  "L Hopital rule form",
+                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
+                     },
+                     {
+                         "caption":  "Tangent and normal to a curve",
+                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
+                     },
+                     {
+                         "caption":  "Fundamental theorem of calculus area",
+                         "searchQuery":  "fundamental theorem calculus area under curve integral"
+                     }
+                 ]
 }

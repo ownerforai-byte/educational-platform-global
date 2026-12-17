@@ -1,305 +1,351 @@
 {
-  "unitSlug": "calculus",
-  "title": "Anti-derivatives: Integration",
-  "topicTitle": "Anti-derivatives: integration",
-  "topicSlug": "anti-derivatives-integration",
-  "relevance": 100,
-  "notes": [
-    "## 1. Topic Introduction — The Companion Doorway to Anti-Derivatives and Integration\n\nThis canonical is the **short-form doorway** to anti-derivatives and basic integration: the reverse of differentiation, the standard integral table, and the constant of integration in one page. The parent canonical carries the full treatment; this companion mirrors the theorems, adds the deep readings, and drills four heavy-mark problems.",
-    "## 2. Theorem Mirror\n\n- **Definition:** F is an anti-derivative of f on an interval if F′ = f there; ∫f(x)dx = F(x) + C.\n- **Constant of integration:** all anti-derivatives differ by a constant (MVT corollary: equal derivatives ⟹ equal up to constant) — the indefinite integral is a *family* of parallel curves.\n- **Linearity:** ∫(af + bg) = a∫f + b∫g — integration inherits differentiation's linearity.\n- **Standard table (mirror of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫dx/(1+x²) = tan⁻¹x + C; ∫dx/√(1−x²) = sin⁻¹x + C.",
-    "## 3. Deep Conceptual — Integration Is Differentiation Read Backwards\n\n- Every integral table entry is a derivative table entry reversed: ∫cos = sin because (sin)′ = cos. The table is not new mathematics but the old table with the arrows flipped — and the + C is the price of reversing (derivatives erase constants, so anti-differentiation must restore a whole family).\n- **The verification habit:** every integral is checked by differentiating the answer — the Fundamental Theorem's daily use before it is formally met. d/dx[answer] = integrand is the proof; no integration answer is complete without it.\n- **The n = −1 gap:** the power rule fails at n = −1 because x⁰ = 1's derivative is 0 — the logarithm fills the gap, and the |x| in ln|x| is the domain repair letting one formula serve both signs.",
-    "## 4. Deep Conceptual — The Family Picture and Initial Conditions\n\n- ∫f dx = F + C draws **parallel curves**: vertical translates sharing one slope field. An initial condition (F(0) = 3) selects one member — this is exactly how velocity + initial position determines position, the first differential equation every student solves.\n- **Differential equations in embryo:** given f′ = 2x and f(1) = 4, integrate to f = x² + C, then C = 3 — one constant, one condition. Each further derivative condition would pin further constants, the pattern that generalises to higher-order equations.",
-    "## 5. Worked Example Types\n\n- **Type A — table direct:** single entries with + C written every time.\n- **Type B — linearity splits:** polynomials and sums term by term.\n- **Type C — initial conditions:** integrate, then pin C from given data.\n- **Type D — verification by differentiation:** prove the answer, don't assert it.",
-    "## 6. Common Confusions\n\n**\"Forgetting + C\":** the family is the answer; one curve is not. **\"∫x⁻¹dx = x⁰/0\":** the gap is real — the logarithm is a different species, not a special case.",
-    "**Anti-derivatives — classified by what they answer**\n\n| Question | Object | Bookkeeping |\n|---|---|---|\n| Which F has F' = f? | Indefinite integral + C | Family of curves, one per constant |\n| How much accumulates? | Definite integral a to b | F(b) - F(a); constant cancels |\n| What reverses differentiation? | The integral as inverse operation | Check by differentiating the answer |\n| Area under a rate | Integral of the rate | Net change, not total unless rate >= 0 |",
-    "## Calculus",
-    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-    "### Diagram: Anti derivatives integration - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration - figure 1</text>\n</svg>\n```",
-    "### Diagram: Anti derivatives integration - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration - figure 2</text>\n</svg>\n```",
-    "### Diagram: Anti derivatives integration - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration - figure 3</text>\n</svg>\n```",
-    "### Diagram: Anti derivatives integration - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration - figure 4</text>\n</svg>\n```",
-    "### Diagram: Anti derivatives integration - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration - figure 5</text>\n</svg>\n```"
-  ],
-  "confusion": [
-    "Omitting the constant of integration on a definite integral, where it must be absent because the bounds cancel it.",
-    "Forgetting that $\\int x^{-1}\\,dx = \\ln|x|$, which breaks the power rule's pattern.",
-    "Sign error when reversing $\\frac{d}{dx}\\cos x=-\\sin x$."
-  ],
-  "practice": [
-    "Evaluate ∫(3x² − 4x + 5)dx.",
-    "Evaluate ∫(2eˣ + 1/x)dx for x > 0.",
-    "Find f given f′(x) = 6x² − 2 and f(1) = 3."
-  ],
-  "universalFacts": [
-    "The |x| in ln|x| is the domain repair that lets one antiderivative serve both half-lines."
-  ],
-  "animation3D": "calculus",
-  "motionGraphics": "calculus",
-  "examples": [
-    "***The pinning*** - f' = 2x, f(1) = 4: integrate to x^2 + C, then C = 3 - one condition selects one curve from the parallel family."
-  ],
-  "practiceQuestions": [
-    "**NEB-style (5m): Evaluate ∫(3x² − 4x + 5)dx and verify by differentiation.** — **Linearity + power rule (n + 1 over n + 1):** ∫3x²dx = x³; ∫4x dx = 2x²; ∫5dx = 5x ⟹ **x³ − 2x² + 5x + C**. **Verification:** d/dx[x³ − 2x² + 5x + C] = 3x² − 4x + 5 ✓ — the integrand returns exactly. **Deep point:** the power rule reversed divides by the new exponent because differentiation multiplied by it; the verification line is the Fundamental Theorem in daily clothes — every indefinite integral is a claimed anti-derivative until differentiated.",
-    "**NEB-style (5m): Evaluate ∫(2eˣ + 1/x)dx for x > 0.** — **Table entries:** ∫2eˣdx = 2eˣ (the exponential's self-replication); ∫dx/x = ln x on x > 0 (the |x| unnecessary on a positive domain) ⟹ **2eˣ + ln x + C**. **Verification:** 2eˣ + 1/x ✓. **Deep point:** the domain statement travels with the answer — on x < 0 the same integral reads 2eˣ + ln|x|; the absolute value is not pedantry but the record of which half-line the antiderivative lives on.",
-    "**NEB-style (6m): Find f(x) given f′(x) = 6x² − 2 and f(1) = 3.** — **Integrate:** f(x) = ∫(6x² − 2)dx = 2x³ − 2x + C — the parallel family. **Pin C:** f(1) = 2 − 2 + C = 3 ⟹ **C = 3** ⟹ f(x) = **2x³ − 2x + 3**. **Verification:** f′ = 6x² − 2 ✓ and f(1) = 2 − 2 + 3 = 3 ✓ — both conditions check. **Deep point:** the two-step (integrate, then pin) is the first boundary-value problem: the derivative condition narrowed the answer to a family, the value condition selected the member; every initial-value problem in later mathematics is this pattern with more constants.",
-    "**NEB-style (6m): A particle moves with velocity v(t) = 3t² − 6t (m/s) and s(0) = 2 m. Find s(t) and the times when the particle is at rest.** — **Integrate:** s(t) = ∫(3t² − 6t)dt = t³ − 3t² + C; s(0) = 2 ⟹ **C = 2** ⟹ s(t) = t³ − 3t² + 2. **At rest:** v = 3t² − 6t = 3t(t − 2) = 0 ⟹ **t = 0 and t = 2 s**. **Verification:** s′ = 3t² − 6t = v ✓. **Deep point:** the physical reading — velocity is the derivative of position, so position is the anti-derivative of velocity with the initial position as the pinning condition; the rest times are the velocity's zeros, the same critical-point machinery from monotonicity now narrating a journey."
-  ],
-  "formulas": [
-    "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C",
-    "∫dx/(1+x²) = tan⁻¹x + C; ∫dx/√(1−x²) = sin⁻¹x + C"
-  ],
-  "keyPoints": [
-    "Anti-derivative: F' = f; the indefinite integral is a FAMILY F + C (equal derivatives differ by a constant - MVT corollary). Linearity carries over. Table = derivative table reversed: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, -cos, sin, sec^2, tan^-1, sin^-1. The n = -1 gap is filled by the logarithm. Verify every integral by differentiating the answer. Initial conditions pin C - the first differential equations."
-  ],
-  "summary": "Anti-differentiation is differentiation with the arrows flipped: the table is the derivative table reversed, the + C restores the family that differentiation erased, and linearity carries over intact. The n = −1 gap is the logarithm's home, initial conditions pin the family to a single curve, and every answer is verified by differentiating it back. Position from velocity is the pattern's physical face — the first differential equation, solved with one integration and one condition.",
-  "specialNotes": [
-    "Where a formula is quoted it is valid only under the conditions stated; Omitting the constant of integration on a definite integral, where it must be absent because the bounds cancel it.",
-    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
-  ],
-  "importantStatements": [
-    "No integral answer is complete until its derivative reproduces the integrand."
-  ],
-  "importantNotes": [
-    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-  ],
-  "examShortTricks": [
-    "Write + C on every indefinite integral - it is a mark, not a decoration."
-  ],
-  "examNotes": [
-    "Check answers by differentiation; the check line doubles as your error detector."
-  ],
-  "mcs": [
-    {
-      "question": "$\\int\\frac{1}{x}\\,dx$ is:",
-      "options": [
-        "$\\frac{x^2}{2}+C$",
-        "$\\ln|x|+C$",
-        "$\\frac1{x^2}+C$",
-        "$\\ln x^2+C$"
-      ],
-      "answer": "B",
-      "explanation": "The power rule fails at $n=-1$ and the antiderivative is the natural logarithm of the absolute value."
-    },
-    {
-      "question": "$\\int_{-1}^{1}x\\,dx$ equals:",
-      "options": [
-        "1",
-        "0",
-        "2",
-        "$\\frac12$"
-      ],
-      "answer": "B",
-      "explanation": "$x$ is odd and the interval is symmetric, so the signed contributions on the two halves cancel exactly."
-    },
-    {
-      "question": "$\\int\\sin x\\,dx$ is:",
-      "options": [
-        "$\\cos x+C$",
-        "$-\\cos x+C$",
-        "$\\sin x+C$",
-        "$-\\frac{\\cos x}{x}+C$"
-      ],
-      "answer": "B",
-      "explanation": "Reversing $\\frac{d}{dx}\\cos x=-\\sin x$ gives $-\\cos x$; the minus sign is the detail most often lost."
-    }
-  ],
-  "importantConcepts": [
-    "Integration is differentiation with the arrows flipped; + C is the price of reversing."
-  ],
-  "importantTasks": [
-    "Work through the authored practice problems and re-derive each key formula from the definition."
-  ],
-  "duplicateType": 1,
-  "visualType": "integration",
-  "numericals": [
-    "**1. [Idea: an integral with a shifted inner function where the bounds must transform]** Evaluate $\\int_0^1 \\dfrac{2x}{(x^2+1)^3}\\,dx$.\\newline\\newline**Solution:** Let $u = x^2+1$, so $du = 2x\\,dx$. The limits transform: $x=0 \\Rightarrow u=1$, and $x=1 \\Rightarrow u=2$.\\newline\\newlineThe integral becomes$\\newline\\int_1^2 u^{-3}du = \\left[\\frac{u^{-2}}{-2}\\right]_1^2 = -\\frac12\\left[\\frac{1}{u^2}\\right]_1^2 = -\\frac12\\left(\\frac14 - 1\\right) = \\frac{3}{8}$.\\newline\\newline**Answer:** $\\frac38$.\\newline\\newline**Trap:** keeping limits $0$ and $1$ while integrating with respect to $u$. That gives $\\left[-\\frac{1}{2u^2}\\right]_0^1$, which is undefined at $u=0$ — the tell-tale sign that the substitution was mishandled.",
-    "**2. [Idea: by parts where the LIATE rule chooses the log term as $u$]** Evaluate $\\int x\\ln x\\,dx$.\\newline\\newline**Solution:** By parts, $\\int u\\,dv = uv - \\int v\\,du$.$^{\\bullet}$ **LIATE** orders: Logarithmic before Algebraic, so take $u=\\ln x$ and $dv=x\\,dx$. Then $du=\\frac{dx}{x}$ and $v=\\frac{x^2}{2}$.\\newline\\newline$\\newline\\int x\\ln x\\,dx = \\frac{x^2}{2}\\ln x - \\int \\frac{x^2}{2}\\cdot\\frac{dx}{x} = \\frac{x^2}{2}\\ln x - \\frac12\\int x\\,dx = \\frac{x^2}{2}\\ln x - \\frac{x^2}{4} + C$.\\newline\\newline**Answer:** $\\frac{x^2}{2}\\ln x - \\frac{x^2}{4}+C$, for $x>0$.\\newline\\newline**What went wrong if $u$ is chosen wrongly:** taking $u=x$, $dv=\\ln x\\,dx$ needs $\\int \\ln x\\,dx$ first, which is itself an integral by parts — the problem gets strictly harder. **Also note:** on $[0,1]$ this integral is a proper one and $\\int_0^1 x\\ln x\\,dx$ converges even though $\\ln 0$ is undefined, since $x\\ln x \\to 0$.",
-    "**3. [Idea: repeated by parts that must be stopped at a vanishing term]** Evaluate $\\int x^2 e^x\\,dx$.\\newline\\newline**Solution:**$^{\\bullet}$ 1st application, $u=x^2$, $dv=e^x dx$, $du=2x\\,dx$, $v=e^x$:$\\newline I = x^2e^x - 2\\int xe^x\\,dx$.$^{\\bullet}$ 2nd application to the remaining integral, $u=x$, $dv=e^x dx$:$\\newline\\int xe^x dx = xe^x - e^x$.\\newline\\newlineSubstitute back:$^{\\newline}I = x^2e^x - 2(xe^x - e^x) = x^2e^x - 2xe^x + 2e^x = e^x(x^2 - 2x + 2) + C$.\\newline\\newline**Verify by differentiating:** $\\frac{d}{dx}\\left[e^x(x^2-2x+2)\\right] = e^x(x^2-2x+2) + e^x(2x-2) = e^x\\cdot x^2$. ✓\\newline\\newline**Answer:** $e^x(x^2-2x+2)+C$. **The stopping rule:** stop as soon as a term becomes $0$; had a fourth application been attempted it would be meaningless.",
-    "**4. [Idea: symmetry collapses the work before any integration happens]** Evaluate $\\int_{-2}^{2}\\left(x^3\\cos x + \\sqrt{4-x^2}\\right)dx$.\\newline\\newline**Solution: split by parity first.**$^{\\bullet}$ $x^3$ is ODD and $\\cos x$ is EVEN, so $x^3\\cos x$ is ODD. An odd function integrates to $0$ over $[-2,2]$:$\\newline\\int_{-2}^2 x^3\\cos x\\,dx = 0$.$^{\\bullet}$ $\\sqrt{4-x^2}$ is EVEN, so by King's rule $\\int_{-2}^{2}\\sqrt{4-x^2}\\,dx = 2\\int_0^2 \\sqrt{4-x^2}\\,dx$.\\newline\\newlineThis remaining integral is the area of a quarter circle of radius 2:$\\newline\\int_0^2\\sqrt{4-x^2}\\,dx = \\frac14 \\pi(2)^2 = \\pi$.\\newline\\newlineSo the total is $0 + 2\\pi$.\\newline\\newline**Answer:** $2\\pi$. **The idea:** the odd part was dispatched with no calculus at all. Attempting to integrate $x^3\\cos x$ directly needs repeated by parts for nothing.",
-    "**5. [Idea: the bounds do not determine the top curve — solve the intersection first]** Find the area bounded by $y=x^2$ and $y=\\sqrt{x}$ for $x \\ge 0$.\\newline\\newline**Solution:** Find the intersections: $x^2 = \\sqrt{x} \\Rightarrow x^4 = x \\Rightarrow x(x^3-1)=0$, so $x=0$ and $x=1$.\\newline\\newline**Determine which is on top.** At $x=\\frac12$: $y_1 = x^2 = \\frac14$ and $y_2 = \\sqrt{x} = \\frac{1}{\\sqrt2} \\approx 0.707$. Since $\\sqrt{x} > x^2$ there, $\\sqrt{x}$ is the TOP curve.\\newline\\newline**Area:**$^{\\bullet}$ $\\displaystyle A = \\int_0^1 \\left(\\sqrt{x} - x^2\\right)dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{x^3}{3}\\right]_0^1 = \\frac23 - \\frac13 = \\frac13$.\\newline\\newline**Answer:** $\\frac13$ square units. **Trap:** integrating $x^2-\\sqrt{x}$ and getting $-\\frac13$. The top-minus-bottom convention means a negative answer signals the curves were named backwards, not that the area is negative.",
-    "**6. [Idea: the region is split because the bounding curve changes]** Find the area enclosed by $y=2x+1$, $y=x^2+2$ and the $y$-axis.\\newline\\newline**Solution:**$^{\\bullet}$ The two curves meet where $2x+1 = x^2+2$, i.e. $x^2-2x+1=0$, i.e. $(x-1)^2=0$, so they are **tangent at $x=1$**, meeting at $(1,3)$.\\newline\\newline$^{\\bullet}$ At $x=0$ the line gives $1$ and the parabola $2$, so the LINE is on top for $0\\le x \\le 1$ (tangent means they only just touch at $x=1$).$^{\\bullet}$ The $y$-axis closes the region at $x=0$.\\newline\\newline**Area:**$^{\\bullet}$ $\\displaystyle A = \\int_0^1 \\left[(2x+1)-(x^2+2)\\right]dx = \\int_0^1\\left(-x^2+2x-1\\right)dx = \\left[-\\frac{x^3}{3}+x^2-x\\right]_0^1 = -\\frac13+1-1 = -\\frac13$.\\newline\\newline**Answer:** area $= \\frac13$ square units (the negative integral confirms the curves were named the wrong way round, so the true area is $\\frac13$). **Note:** tangency gives a single intersection, so only one integral is needed — but the sign check is what catches the reversal."
-  ],
-  "mindmap": {
-    "centralConcept": "Integration as anti-differentiation",
-    "branches": [
-      {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "The indefinite integral",
-            "points": [
-              "Integration reverses differentiation",
-              "Integral of f(x) dx is F(x) + C where F'(x) = f(x)",
-              "The constant C is essential — infinitely many antiderivatives exist"
-            ]
-          },
-          {
-            "name": "Standard integrals",
-            "points": [
-              "Integral of x^n dx = x^(n+1)/(n+1) + C for n not equal to -1",
-              "Integral of 1/x dx = log|x| + C",
-              "Integral of e^x dx = e^x + C"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 2 — Core: techniques",
-        "subtopics": [
-          {
-            "name": "Substitution",
-            "points": [
-              "Choose u so that du appears in the integrand",
-              "Rewrite the whole integral in terms of u",
-              "Always convert back to the original variable for indefinite integrals"
-            ]
-          },
-          {
-            "name": "By parts",
-            "points": [
-              "Integral of u dv = uv - integral of v du",
-              "Choose u by the ILATE order: inverse trig, log, algebraic, trig, exponential",
-              "Works when the integrand is a product of unlike functions"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Partial fractions",
-            "points": [
-              "Decompose a rational function before integrating",
-              "Distinct linear factors, repeated factors and quadratic factors each have a standard form",
-              "Reduces complex rational integrals to logs and arctangents"
-            ]
-          },
-          {
-            "name": "Choosing a technique",
-            "points": [
-              "Look for a function and its derivative — substitution",
-              "Look for a product of unlike types — by parts",
-              "Look for a rational function — partial fractions"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "enrichedContent": {
-    "notes": [
-      "## 1. Topic Introduction — The Companion Doorway to Anti-Derivatives and Integration\n\nThis canonical is the **short-form doorway** to anti-derivatives and basic integration: the reverse of differentiation, the standard integral table, and the constant of integration in one page. The parent canonical carries the full treatment; this companion mirrors the theorems, adds the deep readings, and drills four heavy-mark problems.",
-      "## 2. Theorem Mirror\n\n- **Definition:** F is an anti-derivative of f on an interval if F′ = f there; ∫f(x)dx = F(x) + C.\n- **Constant of integration:** all anti-derivatives differ by a constant (MVT corollary: equal derivatives ⟹ equal up to constant) — the indefinite integral is a *family* of parallel curves.\n- **Linearity:** ∫(af + bg) = a∫f + b∫g — integration inherits differentiation's linearity.\n- **Standard table (mirror of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫dx/(1+x²) = tan⁻¹x + C; ∫dx/√(1−x²) = sin⁻¹x + C.",
-      "## 3. Deep Conceptual — Integration Is Differentiation Read Backwards\n\n- Every integral table entry is a derivative table entry reversed: ∫cos = sin because (sin)′ = cos. The table is not new mathematics but the old table with the arrows flipped — and the + C is the price of reversing (derivatives erase constants, so anti-differentiation must restore a whole family).\n- **The verification habit:** every integral is checked by differentiating the answer — the Fundamental Theorem's daily use before it is formally met. d/dx[answer] = integrand is the proof; no integration answer is complete without it.\n- **The n = −1 gap:** the power rule fails at n = −1 because x⁰ = 1's derivative is 0 — the logarithm fills the gap, and the |x| in ln|x| is the domain repair letting one formula serve both signs.",
-      "## 4. Deep Conceptual — The Family Picture and Initial Conditions\n\n- ∫f dx = F + C draws **parallel curves**: vertical translates sharing one slope field. An initial condition (F(0) = 3) selects one member — this is exactly how velocity + initial position determines position, the first differential equation every student solves.\n- **Differential equations in embryo:** given f′ = 2x and f(1) = 4, integrate to f = x² + C, then C = 3 — one constant, one condition. Each further derivative condition would pin further constants, the pattern that generalises to higher-order equations.",
-      "## 5. Worked Example Types\n\n- **Type A — table direct:** single entries with + C written every time.\n- **Type B — linearity splits:** polynomials and sums term by term.\n- **Type C — initial conditions:** integrate, then pin C from given data.\n- **Type D — verification by differentiation:** prove the answer, don't assert it.",
-      "## 6. Common Confusions\n\n**\"Forgetting + C\":** the family is the answer; one curve is not. **\"∫x⁻¹dx = x⁰/0\":** the gap is real — the logarithm is a different species, not a special case.",
-      "**Anti-derivatives — classified by what they answer**\n\n| Question | Object | Bookkeeping |\n|---|---|---|\n| Which F has F' = f? | Indefinite integral + C | Family of curves, one per constant |\n| How much accumulates? | Definite integral a to b | F(b) - F(a); constant cancels |\n| What reverses differentiation? | The integral as inverse operation | Check by differentiating the answer |\n| Area under a rate | Integral of the rate | Net change, not total unless rate >= 0 |"
-    ],
-    "keyPoints": [
-      "Anti-derivative: F' = f; the indefinite integral is a FAMILY F + C (equal derivatives differ by a constant - MVT corollary). Linearity carries over. Table = derivative table reversed: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, -cos, sin, sec^2, tan^-1, sin^-1. The n = -1 gap is filled by the logarithm. Verify every integral by differentiating the answer. Initial conditions pin C - the first differential equations."
-    ],
-    "importantConcepts": [
-      "Integration is differentiation with the arrows flipped; + C is the price of reversing."
-    ],
-    "examples": [
-      "***The pinning*** - f' = 2x, f(1) = 4: integrate to x^2 + C, then C = 3 - one condition selects one curve from the parallel family."
-    ],
-    "universalFacts": [
-      "The |x| in ln|x| is the domain repair that lets one antiderivative serve both half-lines."
-    ],
-    "importantStatements": [
-      "No integral answer is complete until its derivative reproduces the integrand."
-    ],
-    "importantNotes": [
-      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-    ],
-    "examShortTricks": [
-      "Write + C on every indefinite integral - it is a mark, not a decoration."
-    ],
-    "examNotes": [
-      "Check answers by differentiation; the check line doubles as your error detector."
-    ],
-    "formulas": [
-      "- ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C\n- ∫dx/(1+x²) = tan⁻¹x + C; ∫dx/√(1−x²) = sin⁻¹x + C"
-    ],
-    "practice": [
-      "Evaluate ∫(3x² − 4x + 5)dx.",
-      "Evaluate ∫(2eˣ + 1/x)dx for x > 0.",
-      "Find f given f′(x) = 6x² − 2 and f(1) = 3."
-    ],
-    "practiceQuestions": [
-      "**NEB-style (5m): Evaluate ∫(3x² − 4x + 5)dx and verify by differentiation.** — **Linearity + power rule (n + 1 over n + 1):** ∫3x²dx = x³; ∫4x dx = 2x²; ∫5dx = 5x ⟹ **x³ − 2x² + 5x + C**. **Verification:** d/dx[x³ − 2x² + 5x + C] = 3x² − 4x + 5 ✓ — the integrand returns exactly. **Deep point:** the power rule reversed divides by the new exponent because differentiation multiplied by it; the verification line is the Fundamental Theorem in daily clothes — every indefinite integral is a claimed anti-derivative until differentiated.",
-      "**NEB-style (5m): Evaluate ∫(2eˣ + 1/x)dx for x > 0.** — **Table entries:** ∫2eˣdx = 2eˣ (the exponential's self-replication); ∫dx/x = ln x on x > 0 (the |x| unnecessary on a positive domain) ⟹ **2eˣ + ln x + C**. **Verification:** 2eˣ + 1/x ✓. **Deep point:** the domain statement travels with the answer — on x < 0 the same integral reads 2eˣ + ln|x|; the absolute value is not pedantry but the record of which half-line the antiderivative lives on.",
-      "**NEB-style (6m): Find f(x) given f′(x) = 6x² − 2 and f(1) = 3.** — **Integrate:** f(x) = ∫(6x² − 2)dx = 2x³ − 2x + C — the parallel family. **Pin C:** f(1) = 2 − 2 + C = 3 ⟹ **C = 3** ⟹ f(x) = **2x³ − 2x + 3**. **Verification:** f′ = 6x² − 2 ✓ and f(1) = 2 − 2 + 3 = 3 ✓ — both conditions check. **Deep point:** the two-step (integrate, then pin) is the first boundary-value problem: the derivative condition narrowed the answer to a family, the value condition selected the member; every initial-value problem in later mathematics is this pattern with more constants.",
-      "**NEB-style (6m): A particle moves with velocity v(t) = 3t² − 6t (m/s) and s(0) = 2 m. Find s(t) and the times when the particle is at rest.** — **Integrate:** s(t) = ∫(3t² − 6t)dt = t³ − 3t² + C; s(0) = 2 ⟹ **C = 2** ⟹ s(t) = t³ − 3t² + 2. **At rest:** v = 3t² − 6t = 3t(t − 2) = 0 ⟹ **t = 0 and t = 2 s**. **Verification:** s′ = 3t² − 6t = v ✓. **Deep point:** the physical reading — velocity is the derivative of position, so position is the anti-derivative of velocity with the initial position as the pinning condition; the rest times are the velocity's zeros, the same critical-point machinery from monotonicity now narrating a journey."
-    ]
-  },
-  "exercises": [
-    {
-      "id": "1",
-      "question": "Evaluate ∫(3x² + 2x + 1) dx.",
-      "steps": [
-        "Term-by-term power rule",
-        "x³ + x² + x + C",
-        "Always add C for indefinite integrals"
-      ],
-      "answer": "x³ + x² + x + C."
-    },
-    {
-      "id": "2",
-      "question": "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
-      "steps": [
-        "u = x² + 1 → du = 2x dx",
-        "∫u³ du = u⁴/4"
-      ],
-      "answer": "(x² + 1)⁴/4 + C."
-    },
-    {
-      "id": "3",
-      "question": "Evaluate ∫x·eˣ dx.",
-      "steps": [
-        "By parts: ∫u dv = uv − ∫v du",
-        "u = x, dv = eˣ dx",
-        "x·eˣ − ∫eˣ dx"
-      ],
-      "answer": "x eˣ − eˣ + C."
-    }
-  ],
-  "mcqs": [
-    {
-      "question": "$\\int\\frac{1}{x}\\,dx$ is:",
-      "options": [
-        "$\\frac{x^2}{2}+C$",
-        "$\\ln|x|+C$",
-        "$\\frac1{x^2}+C$",
-        "$\\ln x^2+C$"
-      ],
-      "answer": "B",
-      "explanation": "The power rule fails at $n=-1$ and the antiderivative is the natural logarithm of the absolute value."
-    },
-    {
-      "question": "$\\int_{-1}^{1}x\\,dx$ equals:",
-      "options": [
-        "1",
-        "0",
-        "2",
-        "$\\frac12$"
-      ],
-      "answer": "B",
-      "explanation": "$x$ is odd and the interval is symmetric, so the signed contributions on the two halves cancel exactly."
-    },
-    {
-      "question": "$\\int\\sin x\\,dx$ is:",
-      "options": [
-        "$\\cos x+C$",
-        "$-\\cos x+C$",
-        "$\\sin x+C$",
-        "$-\\frac{\\cos x}{x}+C$"
-      ],
-      "answer": "B",
-      "explanation": "Reversing $\\frac{d}{dx}\\cos x=-\\sin x$ gives $-\\cos x$; the minus sign is the detail most often lost."
-    }
-  ]
+    "unitSlug":  "calculus",
+    "title":  "Anti-derivatives: Integration",
+    "topicTitle":  "Anti-derivatives: integration",
+    "topicSlug":  "anti-derivatives-integration",
+    "relevance":  100,
+    "notes":  [
+                  "## 1. Topic Introduction â€” The Companion Doorway to Anti-Derivatives and Integration\n\nThis canonical is the **short-form doorway** to anti-derivatives and basic integration: the reverse of differentiation, the standard integral table, and the constant of integration in one page. The parent canonical carries the full treatment; this companion mirrors the theorems, adds the deep readings, and drills four heavy-mark problems.",
+                  "## 2. Theorem Mirror\n\n- **Definition:** F is an anti-derivative of f on an interval if Fâ€² = f there; âˆ«f(x)dx = F(x) + C.\n- **Constant of integration:** all anti-derivatives differ by a constant (MVT corollary: equal derivatives âŸ¹ equal up to constant) â€” the indefinite integral is a *family* of parallel curves.\n- **Linearity:** âˆ«(af + bg) = aâˆ«f + bâˆ«g â€” integration inherits differentiation\u0027s linearity.\n- **Standard table (mirror of the derivative table):** âˆ«xâ¿dx = xâ¿âºÂ¹/(n+1) + C (n â‰  âˆ’1); âˆ«dx/x = ln|x| + C; âˆ«eË£dx = eË£ + C; âˆ«sin x dx = âˆ’cos x + C; âˆ«cos x dx = sin x + C; âˆ«secÂ²x dx = tan x + C; âˆ«dx/(1+xÂ²) = tanâ»Â¹x + C; âˆ«dx/âˆš(1âˆ’xÂ²) = sinâ»Â¹x + C.",
+                  "## 3. Deep Conceptual â€” Integration Is Differentiation Read Backwards\n\n- Every integral table entry is a derivative table entry reversed: âˆ«cos = sin because (sin)â€² = cos. The table is not new mathematics but the old table with the arrows flipped â€” and the + C is the price of reversing (derivatives erase constants, so anti-differentiation must restore a whole family).\n- **The verification habit:** every integral is checked by differentiating the answer â€” the Fundamental Theorem\u0027s daily use before it is formally met. d/dx[answer] = integrand is the proof; no integration answer is complete without it.\n- **The n = âˆ’1 gap:** the power rule fails at n = âˆ’1 because xâ° = 1\u0027s derivative is 0 â€” the logarithm fills the gap, and the |x| in ln|x| is the domain repair letting one formula serve both signs.",
+                  "## 4. Deep Conceptual â€” The Family Picture and Initial Conditions\n\n- âˆ«f dx = F + C draws **parallel curves**: vertical translates sharing one slope field. An initial condition (F(0) = 3) selects one member â€” this is exactly how velocity + initial position determines position, the first differential equation every student solves.\n- **Differential equations in embryo:** given fâ€² = 2x and f(1) = 4, integrate to f = xÂ² + C, then C = 3 â€” one constant, one condition. Each further derivative condition would pin further constants, the pattern that generalises to higher-order equations.",
+                  "## 5. Worked Example Types\n\n- **Type A â€” table direct:** single entries with + C written every time.\n- **Type B â€” linearity splits:** polynomials and sums term by term.\n- **Type C â€” initial conditions:** integrate, then pin C from given data.\n- **Type D â€” verification by differentiation:** prove the answer, don\u0027t assert it.",
+                  "## 6. Common Confusions\n\n**\"Forgetting + C\":** the family is the answer; one curve is not. **\"âˆ«xâ»Â¹dx = xâ°/0\":** the gap is real â€” the logarithm is a different species, not a special case.",
+                  "**Anti-derivatives â€” classified by what they answer**\n\n| Question | Object | Bookkeeping |\n|---|---|---|\n| Which F has F\u0027 = f? | Indefinite integral + C | Family of curves, one per constant |\n| How much accumulates? | Definite integral a to b | F(b) - F(a); constant cancels |\n| What reverses differentiation? | The integral as inverse operation | Check by differentiating the answer |\n| Area under a rate | Integral of the rate | Net change, not total unless rate \u003e= 0 |",
+                  "## Calculus",
+                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+                  "### Diagram: Anti derivatives integration - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Anti derivatives integration - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Anti derivatives integration - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Anti derivatives integration - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Anti derivatives integration - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
+              ],
+    "confusion":  [
+                      "Omitting the constant of integration on a definite integral, where it must be absent because the bounds cancel it.",
+                      "Forgetting that $\\int x^{-1}\\,dx = \\ln|x|$, which breaks the power rule\u0027s pattern.",
+                      "Sign error when reversing $\\frac{d}{dx}\\cos x=-\\sin x$."
+                  ],
+    "practice":  [
+                     "Evaluate âˆ«(3xÂ² âˆ’ 4x + 5)dx.",
+                     "Evaluate âˆ«(2eË£ + 1/x)dx for x \u003e 0.",
+                     "Find f given fâ€²(x) = 6xÂ² âˆ’ 2 and f(1) = 3."
+                 ],
+    "universalFacts":  [
+                           "The |x| in ln|x| is the domain repair that lets one antiderivative serve both half-lines."
+                       ],
+    "animation3D":  "calculus",
+    "motionGraphics":  "calculus",
+    "examples":  [
+                     "***The pinning*** - f\u0027 = 2x, f(1) = 4: integrate to x^2 + C, then C = 3 - one condition selects one curve from the parallel family."
+                 ],
+    "practiceQuestions":  [
+                              "**NEB-style (5m): Evaluate âˆ«(3xÂ² âˆ’ 4x + 5)dx and verify by differentiation.** â€” **Linearity + power rule (n + 1 over n + 1):** âˆ«3xÂ²dx = xÂ³; âˆ«4x dx = 2xÂ²; âˆ«5dx = 5x âŸ¹ **xÂ³ âˆ’ 2xÂ² + 5x + C**. **Verification:** d/dx[xÂ³ âˆ’ 2xÂ² + 5x + C] = 3xÂ² âˆ’ 4x + 5 âœ“ â€” the integrand returns exactly. **Deep point:** the power rule reversed divides by the new exponent because differentiation multiplied by it; the verification line is the Fundamental Theorem in daily clothes â€” every indefinite integral is a claimed anti-derivative until differentiated.",
+                              "**NEB-style (5m): Evaluate âˆ«(2eË£ + 1/x)dx for x \u003e 0.** â€” **Table entries:** âˆ«2eË£dx = 2eË£ (the exponential\u0027s self-replication); âˆ«dx/x = ln x on x \u003e 0 (the |x| unnecessary on a positive domain) âŸ¹ **2eË£ + ln x + C**. **Verification:** 2eË£ + 1/x âœ“. **Deep point:** the domain statement travels with the answer â€” on x \u003c 0 the same integral reads 2eË£ + ln|x|; the absolute value is not pedantry but the record of which half-line the antiderivative lives on.",
+                              "**NEB-style (6m): Find f(x) given fâ€²(x) = 6xÂ² âˆ’ 2 and f(1) = 3.** â€” **Integrate:** f(x) = âˆ«(6xÂ² âˆ’ 2)dx = 2xÂ³ âˆ’ 2x + C â€” the parallel family. **Pin C:** f(1) = 2 âˆ’ 2 + C = 3 âŸ¹ **C = 3** âŸ¹ f(x) = **2xÂ³ âˆ’ 2x + 3**. **Verification:** fâ€² = 6xÂ² âˆ’ 2 âœ“ and f(1) = 2 âˆ’ 2 + 3 = 3 âœ“ â€” both conditions check. **Deep point:** the two-step (integrate, then pin) is the first boundary-value problem: the derivative condition narrowed the answer to a family, the value condition selected the member; every initial-value problem in later mathematics is this pattern with more constants.",
+                              "**NEB-style (6m): A particle moves with velocity v(t) = 3tÂ² âˆ’ 6t (m/s) and s(0) = 2 m. Find s(t) and the times when the particle is at rest.** â€” **Integrate:** s(t) = âˆ«(3tÂ² âˆ’ 6t)dt = tÂ³ âˆ’ 3tÂ² + C; s(0) = 2 âŸ¹ **C = 2** âŸ¹ s(t) = tÂ³ âˆ’ 3tÂ² + 2. **At rest:** v = 3tÂ² âˆ’ 6t = 3t(t âˆ’ 2) = 0 âŸ¹ **t = 0 and t = 2 s**. **Verification:** sâ€² = 3tÂ² âˆ’ 6t = v âœ“. **Deep point:** the physical reading â€” velocity is the derivative of position, so position is the anti-derivative of velocity with the initial position as the pinning condition; the rest times are the velocity\u0027s zeros, the same critical-point machinery from monotonicity now narrating a journey."
+                          ],
+    "formulas":  [
+                     "âˆ«xâ¿dx = xâ¿âºÂ¹/(n+1) + C (n â‰  âˆ’1); âˆ«dx/x = ln|x| + C",
+                     "âˆ«dx/(1+xÂ²) = tanâ»Â¹x + C; âˆ«dx/âˆš(1âˆ’xÂ²) = sinâ»Â¹x + C"
+                 ],
+    "keyPoints":  [
+                      "Anti-derivative: F\u0027 = f; the indefinite integral is a FAMILY F + C (equal derivatives differ by a constant - MVT corollary). Linearity carries over. Table = derivative table reversed: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, -cos, sin, sec^2, tan^-1, sin^-1. The n = -1 gap is filled by the logarithm. Verify every integral by differentiating the answer. Initial conditions pin C - the first differential equations."
+                  ],
+    "summary":  "Anti-differentiation is differentiation with the arrows flipped: the table is the derivative table reversed, the + C restores the family that differentiation erased, and linearity carries over intact. The n = âˆ’1 gap is the logarithm\u0027s home, initial conditions pin the family to a single curve, and every answer is verified by differentiating it back. Position from velocity is the pattern\u0027s physical face â€” the first differential equation, solved with one integration and one condition.",
+    "specialNotes":  [
+                         "Where a formula is quoted it is valid only under the conditions stated; Omitting the constant of integration on a definite integral, where it must be absent because the bounds cancel it.",
+                         "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+                     ],
+    "importantStatements":  [
+                                "No integral answer is complete until its derivative reproduces the integrand."
+                            ],
+    "importantNotes":  [
+                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                       ],
+    "examShortTricks":  [
+                            "Write + C on every indefinite integral - it is a mark, not a decoration."
+                        ],
+    "examNotes":  [
+                      "Check answers by differentiation; the check line doubles as your error detector."
+                  ],
+    "mcs":  [
+                {
+                    "question":  "$\\int\\frac{1}{x}\\,dx$ is:",
+                    "options":  [
+                                    "$\\frac{x^2}{2}+C$",
+                                    "$\\ln|x|+C$",
+                                    "$\\frac1{x^2}+C$",
+                                    "$\\ln x^2+C$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "The power rule fails at $n=-1$ and the antiderivative is the natural logarithm of the absolute value."
+                },
+                {
+                    "question":  "$\\int_{-1}^{1}x\\,dx$ equals:",
+                    "options":  [
+                                    "1",
+                                    "0",
+                                    "2",
+                                    "$\\frac12$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "$x$ is odd and the interval is symmetric, so the signed contributions on the two halves cancel exactly."
+                },
+                {
+                    "question":  "$\\int\\sin x\\,dx$ is:",
+                    "options":  [
+                                    "$\\cos x+C$",
+                                    "$-\\cos x+C$",
+                                    "$\\sin x+C$",
+                                    "$-\\frac{\\cos x}{x}+C$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "Reversing $\\frac{d}{dx}\\cos x=-\\sin x$ gives $-\\cos x$; the minus sign is the detail most often lost."
+                }
+            ],
+    "importantConcepts":  [
+                              "Integration is differentiation with the arrows flipped; + C is the price of reversing."
+                          ],
+    "importantTasks":  [
+                           "Work through the authored practice problems and re-derive each key formula from the definition."
+                       ],
+    "duplicateType":  1,
+    "visualType":  "integration",
+    "numericals":  [
+                       "**1. [Idea: an integral with a shifted inner function where the bounds must transform]** Evaluate $\\int_0^1 \\dfrac{2x}{(x^2+1)^3}\\,dx$.\\newline\\newline**Solution:** Let $u = x^2+1$, so $du = 2x\\,dx$. The limits transform: $x=0 \\Rightarrow u=1$, and $x=1 \\Rightarrow u=2$.\\newline\\newlineThe integral becomes$\\newline\\int_1^2 u^{-3}du = \\left[\\frac{u^{-2}}{-2}\\right]_1^2 = -\\frac12\\left[\\frac{1}{u^2}\\right]_1^2 = -\\frac12\\left(\\frac14 - 1\\right) = \\frac{3}{8}$.\\newline\\newline**Answer:** $\\frac38$.\\newline\\newline**Trap:** keeping limits $0$ and $1$ while integrating with respect to $u$. That gives $\\left[-\\frac{1}{2u^2}\\right]_0^1$, which is undefined at $u=0$ â€” the tell-tale sign that the substitution was mishandled.",
+                       "**2. [Idea: by parts where the LIATE rule chooses the log term as $u$]** Evaluate $\\int x\\ln x\\,dx$.\\newline\\newline**Solution:** By parts, $\\int u\\,dv = uv - \\int v\\,du$.$^{\\bullet}$ **LIATE** orders: Logarithmic before Algebraic, so take $u=\\ln x$ and $dv=x\\,dx$. Then $du=\\frac{dx}{x}$ and $v=\\frac{x^2}{2}$.\\newline\\newline$\\newline\\int x\\ln x\\,dx = \\frac{x^2}{2}\\ln x - \\int \\frac{x^2}{2}\\cdot\\frac{dx}{x} = \\frac{x^2}{2}\\ln x - \\frac12\\int x\\,dx = \\frac{x^2}{2}\\ln x - \\frac{x^2}{4} + C$.\\newline\\newline**Answer:** $\\frac{x^2}{2}\\ln x - \\frac{x^2}{4}+C$, for $x\u003e0$.\\newline\\newline**What went wrong if $u$ is chosen wrongly:** taking $u=x$, $dv=\\ln x\\,dx$ needs $\\int \\ln x\\,dx$ first, which is itself an integral by parts â€” the problem gets strictly harder. **Also note:** on $[0,1]$ this integral is a proper one and $\\int_0^1 x\\ln x\\,dx$ converges even though $\\ln 0$ is undefined, since $x\\ln x \\to 0$.",
+                       "**3. [Idea: repeated by parts that must be stopped at a vanishing term]** Evaluate $\\int x^2 e^x\\,dx$.\\newline\\newline**Solution:**$^{\\bullet}$ 1st application, $u=x^2$, $dv=e^x dx$, $du=2x\\,dx$, $v=e^x$:$\\newline I = x^2e^x - 2\\int xe^x\\,dx$.$^{\\bullet}$ 2nd application to the remaining integral, $u=x$, $dv=e^x dx$:$\\newline\\int xe^x dx = xe^x - e^x$.\\newline\\newlineSubstitute back:$^{\\newline}I = x^2e^x - 2(xe^x - e^x) = x^2e^x - 2xe^x + 2e^x = e^x(x^2 - 2x + 2) + C$.\\newline\\newline**Verify by differentiating:** $\\frac{d}{dx}\\left[e^x(x^2-2x+2)\\right] = e^x(x^2-2x+2) + e^x(2x-2) = e^x\\cdot x^2$. âœ“\\newline\\newline**Answer:** $e^x(x^2-2x+2)+C$. **The stopping rule:** stop as soon as a term becomes $0$; had a fourth application been attempted it would be meaningless.",
+                       "**4. [Idea: symmetry collapses the work before any integration happens]** Evaluate $\\int_{-2}^{2}\\left(x^3\\cos x + \\sqrt{4-x^2}\\right)dx$.\\newline\\newline**Solution: split by parity first.**$^{\\bullet}$ $x^3$ is ODD and $\\cos x$ is EVEN, so $x^3\\cos x$ is ODD. An odd function integrates to $0$ over $[-2,2]$:$\\newline\\int_{-2}^2 x^3\\cos x\\,dx = 0$.$^{\\bullet}$ $\\sqrt{4-x^2}$ is EVEN, so by King\u0027s rule $\\int_{-2}^{2}\\sqrt{4-x^2}\\,dx = 2\\int_0^2 \\sqrt{4-x^2}\\,dx$.\\newline\\newlineThis remaining integral is the area of a quarter circle of radius 2:$\\newline\\int_0^2\\sqrt{4-x^2}\\,dx = \\frac14 \\pi(2)^2 = \\pi$.\\newline\\newlineSo the total is $0 + 2\\pi$.\\newline\\newline**Answer:** $2\\pi$. **The idea:** the odd part was dispatched with no calculus at all. Attempting to integrate $x^3\\cos x$ directly needs repeated by parts for nothing.",
+                       "**5. [Idea: the bounds do not determine the top curve â€” solve the intersection first]** Find the area bounded by $y=x^2$ and $y=\\sqrt{x}$ for $x \\ge 0$.\\newline\\newline**Solution:** Find the intersections: $x^2 = \\sqrt{x} \\Rightarrow x^4 = x \\Rightarrow x(x^3-1)=0$, so $x=0$ and $x=1$.\\newline\\newline**Determine which is on top.** At $x=\\frac12$: $y_1 = x^2 = \\frac14$ and $y_2 = \\sqrt{x} = \\frac{1}{\\sqrt2} \\approx 0.707$. Since $\\sqrt{x} \u003e x^2$ there, $\\sqrt{x}$ is the TOP curve.\\newline\\newline**Area:**$^{\\bullet}$ $\\displaystyle A = \\int_0^1 \\left(\\sqrt{x} - x^2\\right)dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{x^3}{3}\\right]_0^1 = \\frac23 - \\frac13 = \\frac13$.\\newline\\newline**Answer:** $\\frac13$ square units. **Trap:** integrating $x^2-\\sqrt{x}$ and getting $-\\frac13$. The top-minus-bottom convention means a negative answer signals the curves were named backwards, not that the area is negative.",
+                       "**6. [Idea: the region is split because the bounding curve changes]** Find the area enclosed by $y=2x+1$, $y=x^2+2$ and the $y$-axis.\\newline\\newline**Solution:**$^{\\bullet}$ The two curves meet where $2x+1 = x^2+2$, i.e. $x^2-2x+1=0$, i.e. $(x-1)^2=0$, so they are **tangent at $x=1$**, meeting at $(1,3)$.\\newline\\newline$^{\\bullet}$ At $x=0$ the line gives $1$ and the parabola $2$, so the LINE is on top for $0\\le x \\le 1$ (tangent means they only just touch at $x=1$).$^{\\bullet}$ The $y$-axis closes the region at $x=0$.\\newline\\newline**Area:**$^{\\bullet}$ $\\displaystyle A = \\int_0^1 \\left[(2x+1)-(x^2+2)\\right]dx = \\int_0^1\\left(-x^2+2x-1\\right)dx = \\left[-\\frac{x^3}{3}+x^2-x\\right]_0^1 = -\\frac13+1-1 = -\\frac13$.\\newline\\newline**Answer:** area $= \\frac13$ square units (the negative integral confirms the curves were named the wrong way round, so the true area is $\\frac13$). **Note:** tangency gives a single intersection, so only one integral is needed â€” but the sign check is what catches the reversal."
+                   ],
+    "mindmap":  {
+                    "centralConcept":  "Integration as anti-differentiation",
+                    "branches":  [
+                                     {
+                                         "topic":  "Level 1 â€” Foundation",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "The indefinite integral",
+                                                               "points":  [
+                                                                              "Integration reverses differentiation",
+                                                                              "Integral of f(x) dx is F(x) + C where F\u0027(x) = f(x)",
+                                                                              "The constant C is essential â€” infinitely many antiderivatives exist"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Standard integrals",
+                                                               "points":  [
+                                                                              "Integral of x^n dx = x^(n+1)/(n+1) + C for n not equal to -1",
+                                                                              "Integral of 1/x dx = log|x| + C",
+                                                                              "Integral of e^x dx = e^x + C"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 2 â€” Core: techniques",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Substitution",
+                                                               "points":  [
+                                                                              "Choose u so that du appears in the integrand",
+                                                                              "Rewrite the whole integral in terms of u",
+                                                                              "Always convert back to the original variable for indefinite integrals"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "By parts",
+                                                               "points":  [
+                                                                              "Integral of u dv = uv - integral of v du",
+                                                                              "Choose u by the ILATE order: inverse trig, log, algebraic, trig, exponential",
+                                                                              "Works when the integrand is a product of unlike functions"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 3 â€” Upgraded",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Partial fractions",
+                                                               "points":  [
+                                                                              "Decompose a rational function before integrating",
+                                                                              "Distinct linear factors, repeated factors and quadratic factors each have a standard form",
+                                                                              "Reduces complex rational integrals to logs and arctangents"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Choosing a technique",
+                                                               "points":  [
+                                                                              "Look for a function and its derivative â€” substitution",
+                                                                              "Look for a product of unlike types â€” by parts",
+                                                                              "Look for a rational function â€” partial fractions"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     }
+                                 ]
+                },
+    "enrichedContent":  {
+                            "notes":  [
+                                          "## 1. Topic Introduction â€” The Companion Doorway to Anti-Derivatives and Integration\n\nThis canonical is the **short-form doorway** to anti-derivatives and basic integration: the reverse of differentiation, the standard integral table, and the constant of integration in one page. The parent canonical carries the full treatment; this companion mirrors the theorems, adds the deep readings, and drills four heavy-mark problems.",
+                                          "## 2. Theorem Mirror\n\n- **Definition:** F is an anti-derivative of f on an interval if Fâ€² = f there; âˆ«f(x)dx = F(x) + C.\n- **Constant of integration:** all anti-derivatives differ by a constant (MVT corollary: equal derivatives âŸ¹ equal up to constant) â€” the indefinite integral is a *family* of parallel curves.\n- **Linearity:** âˆ«(af + bg) = aâˆ«f + bâˆ«g â€” integration inherits differentiation\u0027s linearity.\n- **Standard table (mirror of the derivative table):** âˆ«xâ¿dx = xâ¿âºÂ¹/(n+1) + C (n â‰  âˆ’1); âˆ«dx/x = ln|x| + C; âˆ«eË£dx = eË£ + C; âˆ«sin x dx = âˆ’cos x + C; âˆ«cos x dx = sin x + C; âˆ«secÂ²x dx = tan x + C; âˆ«dx/(1+xÂ²) = tanâ»Â¹x + C; âˆ«dx/âˆš(1âˆ’xÂ²) = sinâ»Â¹x + C.",
+                                          "## 3. Deep Conceptual â€” Integration Is Differentiation Read Backwards\n\n- Every integral table entry is a derivative table entry reversed: âˆ«cos = sin because (sin)â€² = cos. The table is not new mathematics but the old table with the arrows flipped â€” and the + C is the price of reversing (derivatives erase constants, so anti-differentiation must restore a whole family).\n- **The verification habit:** every integral is checked by differentiating the answer â€” the Fundamental Theorem\u0027s daily use before it is formally met. d/dx[answer] = integrand is the proof; no integration answer is complete without it.\n- **The n = âˆ’1 gap:** the power rule fails at n = âˆ’1 because xâ° = 1\u0027s derivative is 0 â€” the logarithm fills the gap, and the |x| in ln|x| is the domain repair letting one formula serve both signs.",
+                                          "## 4. Deep Conceptual â€” The Family Picture and Initial Conditions\n\n- âˆ«f dx = F + C draws **parallel curves**: vertical translates sharing one slope field. An initial condition (F(0) = 3) selects one member â€” this is exactly how velocity + initial position determines position, the first differential equation every student solves.\n- **Differential equations in embryo:** given fâ€² = 2x and f(1) = 4, integrate to f = xÂ² + C, then C = 3 â€” one constant, one condition. Each further derivative condition would pin further constants, the pattern that generalises to higher-order equations.",
+                                          "## 5. Worked Example Types\n\n- **Type A â€” table direct:** single entries with + C written every time.\n- **Type B â€” linearity splits:** polynomials and sums term by term.\n- **Type C â€” initial conditions:** integrate, then pin C from given data.\n- **Type D â€” verification by differentiation:** prove the answer, don\u0027t assert it.",
+                                          "## 6. Common Confusions\n\n**\"Forgetting + C\":** the family is the answer; one curve is not. **\"âˆ«xâ»Â¹dx = xâ°/0\":** the gap is real â€” the logarithm is a different species, not a special case.",
+                                          "**Anti-derivatives â€” classified by what they answer**\n\n| Question | Object | Bookkeeping |\n|---|---|---|\n| Which F has F\u0027 = f? | Indefinite integral + C | Family of curves, one per constant |\n| How much accumulates? | Definite integral a to b | F(b) - F(a); constant cancels |\n| What reverses differentiation? | The integral as inverse operation | Check by differentiating the answer |\n| Area under a rate | Integral of the rate | Net change, not total unless rate \u003e= 0 |"
+                                      ],
+                            "keyPoints":  [
+                                              "Anti-derivative: F\u0027 = f; the indefinite integral is a FAMILY F + C (equal derivatives differ by a constant - MVT corollary). Linearity carries over. Table = derivative table reversed: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, -cos, sin, sec^2, tan^-1, sin^-1. The n = -1 gap is filled by the logarithm. Verify every integral by differentiating the answer. Initial conditions pin C - the first differential equations."
+                                          ],
+                            "importantConcepts":  [
+                                                      "Integration is differentiation with the arrows flipped; + C is the price of reversing."
+                                                  ],
+                            "examples":  [
+                                             "***The pinning*** - f\u0027 = 2x, f(1) = 4: integrate to x^2 + C, then C = 3 - one condition selects one curve from the parallel family."
+                                         ],
+                            "universalFacts":  [
+                                                   "The |x| in ln|x| is the domain repair that lets one antiderivative serve both half-lines."
+                                               ],
+                            "importantStatements":  [
+                                                        "No integral answer is complete until its derivative reproduces the integrand."
+                                                    ],
+                            "importantNotes":  [
+                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                                               ],
+                            "examShortTricks":  [
+                                                    "Write + C on every indefinite integral - it is a mark, not a decoration."
+                                                ],
+                            "examNotes":  [
+                                              "Check answers by differentiation; the check line doubles as your error detector."
+                                          ],
+                            "formulas":  [
+                                             "- âˆ«xâ¿dx = xâ¿âºÂ¹/(n+1) + C (n â‰  âˆ’1); âˆ«dx/x = ln|x| + C\n- âˆ«dx/(1+xÂ²) = tanâ»Â¹x + C; âˆ«dx/âˆš(1âˆ’xÂ²) = sinâ»Â¹x + C"
+                                         ],
+                            "practice":  [
+                                             "Evaluate âˆ«(3xÂ² âˆ’ 4x + 5)dx.",
+                                             "Evaluate âˆ«(2eË£ + 1/x)dx for x \u003e 0.",
+                                             "Find f given fâ€²(x) = 6xÂ² âˆ’ 2 and f(1) = 3."
+                                         ],
+                            "practiceQuestions":  [
+                                                      "**NEB-style (5m): Evaluate âˆ«(3xÂ² âˆ’ 4x + 5)dx and verify by differentiation.** â€” **Linearity + power rule (n + 1 over n + 1):** âˆ«3xÂ²dx = xÂ³; âˆ«4x dx = 2xÂ²; âˆ«5dx = 5x âŸ¹ **xÂ³ âˆ’ 2xÂ² + 5x + C**. **Verification:** d/dx[xÂ³ âˆ’ 2xÂ² + 5x + C] = 3xÂ² âˆ’ 4x + 5 âœ“ â€” the integrand returns exactly. **Deep point:** the power rule reversed divides by the new exponent because differentiation multiplied by it; the verification line is the Fundamental Theorem in daily clothes â€” every indefinite integral is a claimed anti-derivative until differentiated.",
+                                                      "**NEB-style (5m): Evaluate âˆ«(2eË£ + 1/x)dx for x \u003e 0.** â€” **Table entries:** âˆ«2eË£dx = 2eË£ (the exponential\u0027s self-replication); âˆ«dx/x = ln x on x \u003e 0 (the |x| unnecessary on a positive domain) âŸ¹ **2eË£ + ln x + C**. **Verification:** 2eË£ + 1/x âœ“. **Deep point:** the domain statement travels with the answer â€” on x \u003c 0 the same integral reads 2eË£ + ln|x|; the absolute value is not pedantry but the record of which half-line the antiderivative lives on.",
+                                                      "**NEB-style (6m): Find f(x) given fâ€²(x) = 6xÂ² âˆ’ 2 and f(1) = 3.** â€” **Integrate:** f(x) = âˆ«(6xÂ² âˆ’ 2)dx = 2xÂ³ âˆ’ 2x + C â€” the parallel family. **Pin C:** f(1) = 2 âˆ’ 2 + C = 3 âŸ¹ **C = 3** âŸ¹ f(x) = **2xÂ³ âˆ’ 2x + 3**. **Verification:** fâ€² = 6xÂ² âˆ’ 2 âœ“ and f(1) = 2 âˆ’ 2 + 3 = 3 âœ“ â€” both conditions check. **Deep point:** the two-step (integrate, then pin) is the first boundary-value problem: the derivative condition narrowed the answer to a family, the value condition selected the member; every initial-value problem in later mathematics is this pattern with more constants.",
+                                                      "**NEB-style (6m): A particle moves with velocity v(t) = 3tÂ² âˆ’ 6t (m/s) and s(0) = 2 m. Find s(t) and the times when the particle is at rest.** â€” **Integrate:** s(t) = âˆ«(3tÂ² âˆ’ 6t)dt = tÂ³ âˆ’ 3tÂ² + C; s(0) = 2 âŸ¹ **C = 2** âŸ¹ s(t) = tÂ³ âˆ’ 3tÂ² + 2. **At rest:** v = 3tÂ² âˆ’ 6t = 3t(t âˆ’ 2) = 0 âŸ¹ **t = 0 and t = 2 s**. **Verification:** sâ€² = 3tÂ² âˆ’ 6t = v âœ“. **Deep point:** the physical reading â€” velocity is the derivative of position, so position is the anti-derivative of velocity with the initial position as the pinning condition; the rest times are the velocity\u0027s zeros, the same critical-point machinery from monotonicity now narrating a journey."
+                                                  ]
+                        },
+    "exercises":  [
+                      {
+                          "id":  "1",
+                          "question":  "Evaluate âˆ«(3xÂ² + 2x + 1) dx.",
+                          "steps":  [
+                                        "Term-by-term power rule",
+                                        "xÂ³ + xÂ² + x + C",
+                                        "Always add C for indefinite integrals"
+                                    ],
+                          "answer":  "xÂ³ + xÂ² + x + C."
+                      },
+                      {
+                          "id":  "2",
+                          "question":  "Evaluate âˆ«2xÂ·(xÂ² + 1)Â³ dx by substitution.",
+                          "steps":  [
+                                        "u = xÂ² + 1 â†’ du = 2x dx",
+                                        "âˆ«uÂ³ du = uâ´/4"
+                                    ],
+                          "answer":  "(xÂ² + 1)â´/4 + C."
+                      },
+                      {
+                          "id":  "3",
+                          "question":  "Evaluate âˆ«xÂ·eË£ dx.",
+                          "steps":  [
+                                        "By parts: âˆ«u dv = uv âˆ’ âˆ«v du",
+                                        "u = x, dv = eË£ dx",
+                                        "xÂ·eË£ âˆ’ âˆ«eË£ dx"
+                                    ],
+                          "answer":  "x eË£ âˆ’ eË£ + C."
+                      }
+                  ],
+    "mcqs":  [
+                 {
+                     "question":  "$\\int\\frac{1}{x}\\,dx$ is:",
+                     "options":  [
+                                     "$\\frac{x^2}{2}+C$",
+                                     "$\\ln|x|+C$",
+                                     "$\\frac1{x^2}+C$",
+                                     "$\\ln x^2+C$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "The power rule fails at $n=-1$ and the antiderivative is the natural logarithm of the absolute value."
+                 },
+                 {
+                     "question":  "$\\int_{-1}^{1}x\\,dx$ equals:",
+                     "options":  [
+                                     "1",
+                                     "0",
+                                     "2",
+                                     "$\\frac12$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "$x$ is odd and the interval is symmetric, so the signed contributions on the two halves cancel exactly."
+                 },
+                 {
+                     "question":  "$\\int\\sin x\\,dx$ is:",
+                     "options":  [
+                                     "$\\cos x+C$",
+                                     "$-\\cos x+C$",
+                                     "$\\sin x+C$",
+                                     "$-\\frac{\\cos x}{x}+C$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "Reversing $\\frac{d}{dx}\\cos x=-\\sin x$ gives $-\\cos x$; the minus sign is the detail most often lost."
+                 }
+             ],
+    "diagrams":  [
+                     {
+                         "caption":  "Derivative as tangent slope",
+                         "searchQuery":  "derivative tangent slope secant line graph"
+                     },
+                     {
+                         "caption":  "Chain rule composite function",
+                         "searchQuery":  "chain rule composite function differentiation diagram"
+                     },
+                     {
+                         "caption":  "Increasing decreasing function",
+                         "searchQuery":  "increasing decreasing function f prime positive negative"
+                     },
+                     {
+                         "caption":  "Local maxima and minima",
+                         "searchQuery":  "local maxima minima critical points derivative zero graph"
+                     },
+                     {
+                         "caption":  "Concavity and inflection point",
+                         "searchQuery":  "concavity inflection point second derivative graph"
+                     },
+                     {
+                         "caption":  "Limit approaching from left and right",
+                         "searchQuery":  "limit left right approach graph function"
+                     },
+                     {
+                         "caption":  "Discontinuity types",
+                         "searchQuery":  "types discontinuity removable jump infinite graph"
+                     },
+                     {
+                         "caption":  "Rolle\u0027s theorem and MVT",
+                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
+                     },
+                     {
+                         "caption":  "L Hopital rule form",
+                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
+                     },
+                     {
+                         "caption":  "Tangent and normal to a curve",
+                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
+                     },
+                     {
+                         "caption":  "Fundamental theorem of calculus area",
+                         "searchQuery":  "fundamental theorem calculus area under curve integral"
+                     }
+                 ]
 }

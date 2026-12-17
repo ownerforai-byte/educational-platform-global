@@ -1,321 +1,367 @@
 {
-  "unitSlug": "calculus",
-  "title": "Rules of Differentiation",
-  "topicTitle": "Rules of differentiation",
-  "topicSlug": "rules-of-differentiation",
-  "relevance": 100,
-  "notes": [
-    "## 1. Topic Introduction — The Companion Doorway to the Rules of Differentiation\n\nThis canonical is the **short-form doorway** to the rules of differentiation: product, quotient, chain, and the log-differentiation power tool in one page. The parent canonical carries the full treatment; this companion mirrors the rules, adds the deep readings, and drills four heavy-mark problems.",
-    "## 2. Theorem Mirror\n\n- **Product rule:** (fg)′ = f′g + fg′ — each factor differentiated while the other stands.\n- **Quotient rule:** (f/g)′ = (f′g − fg′)/g² — the product rule with a minus and a square.\n- **Chain rule:** (f∘g)′ = f′(g(x))·g′(x), i.e. dy/dx = dy/du·du/dx — outer table evaluated at u, times the inner derivative.\n- **Logarithmic differentiation:** for y = u(x)^{v(x)}: ln y = v ln u ⟹ y′ = y(v′ ln u + v·u′/u).\n- **Higher orders:** repeat the operation; Leibniz: (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾.",
-    "## 3. Deep Conceptual — The Rules as Rate Algebra\n\n- The product rule is **rate composition for products**: a small change in f contributes f′·g, a small change in g contributes f·g′, and the cross-term dies in the limit. Leibniz's binomial coefficients are the same algebra iterated — the operator D behaves like a number in (D + A)ⁿ = Σ C(n,k) Dⁿ⁻ᵏAᵏ.\n- **The chain rule is the master:** every composite answer has the shape (outer table entry at u) × u′. Writing both factors explicitly is the discipline that makes dropped-inner-derivative errors impossible.\n- **Log-differentiation linearises:** ln converts powers to products and products to sums — the hardest differentiation problems become product-rule problems after one logarithm, with the universal shape y′ = y·(d/dx ln y).",
-    "## 4. Deep Conceptual — Choosing the Rule Is the Decision Procedure\n\n- **Triage:** a sum ⟹ term by term; a product of unlike types ⟹ product rule; a quotient ⟹ quotient rule; a composite ⟹ chain rule; a variable base **and** exponent ⟹ logs first.\n- **The power-tool's trigger:** u(x)^{v(x)} — both base and exponent varying — defeats the power rule (needs constant exponent) and the exponential rule (needs constant base) individually; ln y = v ln u is the only bridge.\n- **Rule stacking:** complicated functions are nestings of the four structures; differentiate outside-in, one rule per layer, and label each layer's rule in the working.",
-    "## 5. Worked Example Types\n\n- **Type A — product rule with a trig cross-term:** sin x·cos x → cos 2x patterns.\n- **Type B — quotient rule:** (u/v) with the minus sign audited.\n- **Type C — chain stacks:** √(1 + sin 2x)-type nestings.\n- **Type D — log differentiation:** xˣ, (sin x)^{cos x}, (1+x)^{1/x}.",
-    "## 6. Common Confusions\n\n**\"The derivative of a product is the product of derivatives\":** the classic error — the product rule has two terms. **\"Dropping the inner derivative\":** the chain rule's second factor is not optional.",
-    "**Differentiation rules — classified by the shape of the input**\n\n| Input shape | Rule | Memory hook |\n|---|---|---|\n| Sum/difference | Differentiate term by term | Linearity |\n| Product | (uv)' = u'v + uv' | Both partners take a turn |\n| Quotient | (u/v)' = (u'v - uv')/v^2 | Minus sign and square are the losses |\n| Chain | dy/dx = dy/du * du/dx | Outside-inside; peel like an onion |\n| Constant multiple | (cu)' = c u' | Constants ride along |",
-    "## Calculus",
-    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-    "### Diagram: Rules of differentiation - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation - figure 1</text>\n</svg>\n```",
-    "### Diagram: Rules of differentiation - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation - figure 2</text>\n</svg>\n```",
-    "### Diagram: Rules of differentiation - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation - figure 3</text>\n</svg>\n```",
-    "### Diagram: Rules of differentiation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation - figure 4</text>\n</svg>\n```",
-    "### Diagram: Rules of differentiation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation - figure 5</text>\n</svg>\n```"
-  ],
-  "confusion": [
-    "Differentiating only the outer function of a composite and forgetting the inner derivative.",
-    "In implicit differentiation, treating $y$ as a constant instead of a function of $x$.",
-    "Writing $\\frac{d}{dx}(u^n)=nu^{n-1}$ for a general $u(x)$, which silently assumes $u$ is constant — the power rule only applies directly to $x^n$."
-  ],
-  "practice": [
-    "Differentiate y = x²·sin x.",
-    "Differentiate y = (x² + 1)/(x − 1).",
-    "Differentiate y = x^x for x > 0."
-  ],
-  "universalFacts": [
-    "The chain rule is the master rule: product, quotient and inverse rules all follow from it."
-  ],
-  "animation3D": "calculus",
-  "motionGraphics": "calculus",
-  "examples": [
-    "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
-  ],
-  "practiceQuestions": [
-    "**NEB-style (5m): Differentiate y = x²·sin x and simplify the answer.** — **Product rule:** y′ = (x²)′·sin x + x²·(sin x)′ = 2x·sin x + x²·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products — each term differentiated one factor while the other stood, exactly the rule's anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule's two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
-    "**NEB-style (6m): Differentiate y = (x² + 1)/(x − 1) and find the stationary points.** — **Quotient rule:** y′ = [(2x)(x − 1) − (x² + 1)(1)]/(x − 1)² = [2x² − 2x − x² − 1]/(x − 1)² = **(x² − 2x − 1)/(x − 1)²**. **Stationary points:** y′ = 0 ⟹ x² − 2x − 1 = 0 ⟹ x = 1 ± √2 (both ≠ 1, so both legal). **Audit:** the minus sign placed the −2x correctly — the classic quotient-rule error is flipping it; the cross-check is that y′(0) = −1/1 = −1, and indeed y is decreasing at 0 (from y(−1) = −1 to y(0.5) = −5). **Deep point:** the stationary-point hunt is the quotient rule's natural sequel — differentiate, set to zero, solve; the rule's minus sign is where every error in the chain lives.",
-    "**NEB-style (6m): Differentiate y = √(1 + sin 2x) and show the answer simplifies elegantly.** — **Outer (chain):** (1 + sin 2x)^{1/2} ⟹ (1/2)(1 + sin 2x)^{−1/2}·(inner). **Inner (chain again):** (sin 2x)′ = cos 2x·2 = 2cos 2x. **Assemble:** y′ = cos 2x/√(1 + sin 2x). **Simplify:** cos 2x = cos²x − sin²x; 1 + sin 2x = (sin x + cos x)² ⟹ y′ = (cos x − sin x)(cos x + sin x)/|sin x + cos x| — on intervals where sin x + cos x > 0: y′ = **cos x − sin x**. **Deep point:** two chain rules stacked, then an algebraic miracle — recognising 1 + sin 2x as a perfect square collapsed the radical; differentiation finds the rate, algebra makes it readable.",
-    "**NEB-style (6m): Differentiate y = (sin x)^{cos x} for 0 < x < π/2 using logarithmic differentiation.** — **Log bridge:** ln y = cos x·ln(sin x). **Differentiate both sides:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x). **Solve:** y′ = y[sin x·(cot²x − ln(sin x))] = **(sin x)^{cos x}·[cos²x/sin x − sin x·ln(sin x)]**. **Verification at x = π/4:** sin = cos = 1/√2 ⟹ bracket = (1/2)/(1/√2) − (1/√2)·ln(1/√2) = √2/2 + (ln 2)/(2√2) > 0 ⟹ y increasing at π/4 — plausible since the base is near 1 and shrinking the exponent toward 0 raises the value. **Deep point:** the log bridge converted a variable-power into a product rule problem; the answer's shape y·(stuff) is universal for u^v — the function itself times the log-derivative, exactly as xˣ yields xˣ(1 + ln x)."
-  ],
-  "formulas": [
-    "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
-    "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
-  ],
-  "keyPoints": [
-    "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first."
-  ],
-  "summary": "The differentiation rules are rate algebra: products add two contributions, quotients subtract and divide, chains multiply outer-at-u by inner, and logarithms linearise the variable-power forms that defeat every other rule. Triage names the outermost structure, one rule applies per layer, and labels in the working make the algebra auditable. The chain rule is the master — product, quotient and inverse rules all follow from it — and log differentiation is its bridge to u^v.",
-  "specialNotes": [
-    "Where a formula is quoted it is valid only under the conditions stated; Differentiating only the outer function of a composite and forgetting the inner derivative.",
-    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
-  ],
-  "importantStatements": [
-    "Differentiate outside-in, one rule per layer, and label each rule in the working."
-  ],
-  "importantNotes": [
-    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-  ],
-  "examShortTricks": [
-    "Triage first: name the outermost structure, apply its rule, recurse inward."
-  ],
-  "examNotes": [
-    "For u^v forms, write y' = y (d/dx ln y) - the universal shape saves the final line."
-  ],
-  "mcs": [
-    {
-      "question": "$\\frac{d}{dx}(2x+1)^4$ is:",
-      "options": [
-        "$4(2x+1)^3$",
-        "$8(2x+1)^3$",
-        "$4(2x+1)^5$",
-        "$2(2x+1)^3$"
-      ],
-      "answer": "B",
-      "explanation": "Chain rule: $4(2x+1)^3\\cdot 2 = 8(2x+1)^3$. The inner derivative 2 must be included."
-    },
-    {
-      "question": "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
-      "options": [
-        "$\\frac{x}{y}$",
-        "$-\\frac{x}{y}$",
-        "$\\frac{y}{x}$",
-        "$-\\frac{y}{x}$"
-      ],
-      "answer": "B",
-      "explanation": "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$."
-    },
-    {
-      "question": "To differentiate $y=x^x$, first:",
-      "options": [
-        "use the power rule",
-        "take logarithms",
-        "use the quotient rule",
-        "assume $x$ is constant"
-      ],
-      "answer": "B",
-      "explanation": "A variable exponent is outside the power rule. Logarithms give $\\ln y = x\\ln x$, which is differentiable by ordinary rules."
-    }
-  ],
-  "importantConcepts": [
-    "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
-  ],
-  "importantTasks": [
-    "Work through the authored practice problems and re-derive each key formula from the definition."
-  ],
-  "duplicateType": 1,
-  "visualType": "derivative",
-  "numericals": [
-    "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\\newline\\newline**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f'(5)=1$.\\newline\\newline**Domain analysis:** $f$ is undefined at $x=3$, so $f'(3)$ does not exist — this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f'(3)=1$.\\newline\\newline**Answer:** $f'(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ — the same trap, just slower.",
-    "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f'(4)$.\\newline\\newline**Solution:**$^{\\bullet}$ $f'(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\\newline\\newline$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\\newline\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\\newline\\newline$^{\\bullet}$ Letting $h\\to0$: $f'(x)=\\dfrac{1}{2\\sqrt{x}}$.\\newline\\newline**Answer:** $f'(x)=\\frac{1}{2\\sqrt{x}}$ for $x>0$, so $f'(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ — the square-root function has an infinite slope there, a vertical tangent, consistent with $f'(x)\\to\\infty$.",
-    "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\\newline\\newline**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\\newline\\newline**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\\newline\\newline**Why the formula is not a constant slope:** the circle is not a graph of a single function globally — the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\\newline\\newline**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
-    "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\\newline\\newline**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\\newline\\newline**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\\newline\\newline**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
-    "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\\newline\\newline**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction — do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\\newline\\newline$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\\newline\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\\newline\\newline$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\\newline\\newline**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\\newline\\newline**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f''|=\\frac{1}{5}$ — exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
-    "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\\newline\\newline**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\\newline\\newline**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\\newline\\newlineSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
-  ],
-  "mindmap": {
-    "centralConcept": "Rules for differentiating combinations of functions",
-    "branches": [
-      {
-        "topic": "Level 1 — Foundation: the basic rules",
-        "subtopics": [
-          {
-            "name": "Power and constant rules",
-            "points": [
-              "d/dx (x^n) = n x^(n-1) for any real n",
-              "Derivative of a constant is zero",
-              "Derivative of a constant multiple is the constant times the derivative"
-            ]
-          },
-          {
-            "name": "Sum and difference",
-            "points": [
-              "The derivative of a sum is the sum of derivatives",
-              "Same for difference",
-              "Differentiation is linear"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 2 — Core: product, quotient, chain",
-        "subtopics": [
-          {
-            "name": "Product rule",
-            "points": [
-              "d/dx (uv) = u dv/dx + v du/dx",
-              "First times derivative of second plus second times derivative of first",
-              "Extends to three factors by repeated application"
-            ]
-          },
-          {
-            "name": "Quotient rule",
-            "points": [
-              "d/dx (u/v) = (v du/dx - u dv/dx) / v^2",
-              "Order matters — reversing the numerator sign is the classic error",
-              "Memory aid: low d-high minus high d-low over low squared"
-            ]
-          },
-          {
-            "name": "Chain rule",
-            "points": [
-              "d/dx f(g(x)) = f'(g(x)) x g'(x)",
-              "Differentiate the outside, keep the inside, multiply by the inside's derivative",
-              "The most used rule in the whole course"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Standard derivatives to memorise",
-            "points": [
-              "d/dx (tan x) = sec^2 x, d/dx (cot x) = -cosec^2 x",
-              "d/dx (sec x) = sec x tan x, d/dx (cosec x) = -cosec x cot x",
-              "d/dx (sin^-1 x) = 1/sqrt(1-x^2), d/dx (tan^-1 x) = 1/(1+x^2)"
-            ]
-          },
-          {
-            "name": "Logarithmic differentiation",
-            "points": [
-              "Take log of both sides before differentiating when the function is a variable power",
-              "Essential for f(x)^g(x) forms",
-              "Also simplifies long products and quotients"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "enrichedContent": {
-    "notes": [
-      "## 1. Topic Introduction — The Companion Doorway to the Rules of Differentiation\n\nThis canonical is the **short-form doorway** to the rules of differentiation: product, quotient, chain, and the log-differentiation power tool in one page. The parent canonical carries the full treatment; this companion mirrors the rules, adds the deep readings, and drills four heavy-mark problems.",
-      "## 2. Theorem Mirror\n\n- **Product rule:** (fg)′ = f′g + fg′ — each factor differentiated while the other stands.\n- **Quotient rule:** (f/g)′ = (f′g − fg′)/g² — the product rule with a minus and a square.\n- **Chain rule:** (f∘g)′ = f′(g(x))·g′(x), i.e. dy/dx = dy/du·du/dx — outer table evaluated at u, times the inner derivative.\n- **Logarithmic differentiation:** for y = u(x)^{v(x)}: ln y = v ln u ⟹ y′ = y(v′ ln u + v·u′/u).\n- **Higher orders:** repeat the operation; Leibniz: (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾.",
-      "## 3. Deep Conceptual — The Rules as Rate Algebra\n\n- The product rule is **rate composition for products**: a small change in f contributes f′·g, a small change in g contributes f·g′, and the cross-term dies in the limit. Leibniz's binomial coefficients are the same algebra iterated — the operator D behaves like a number in (D + A)ⁿ = Σ C(n,k) Dⁿ⁻ᵏAᵏ.\n- **The chain rule is the master:** every composite answer has the shape (outer table entry at u) × u′. Writing both factors explicitly is the discipline that makes dropped-inner-derivative errors impossible.\n- **Log-differentiation linearises:** ln converts powers to products and products to sums — the hardest differentiation problems become product-rule problems after one logarithm, with the universal shape y′ = y·(d/dx ln y).",
-      "## 4. Deep Conceptual — Choosing the Rule Is the Decision Procedure\n\n- **Triage:** a sum ⟹ term by term; a product of unlike types ⟹ product rule; a quotient ⟹ quotient rule; a composite ⟹ chain rule; a variable base **and** exponent ⟹ logs first.\n- **The power-tool's trigger:** u(x)^{v(x)} — both base and exponent varying — defeats the power rule (needs constant exponent) and the exponential rule (needs constant base) individually; ln y = v ln u is the only bridge.\n- **Rule stacking:** complicated functions are nestings of the four structures; differentiate outside-in, one rule per layer, and label each layer's rule in the working.",
-      "## 5. Worked Example Types\n\n- **Type A — product rule with a trig cross-term:** sin x·cos x → cos 2x patterns.\n- **Type B — quotient rule:** (u/v) with the minus sign audited.\n- **Type C — chain stacks:** √(1 + sin 2x)-type nestings.\n- **Type D — log differentiation:** xˣ, (sin x)^{cos x}, (1+x)^{1/x}.",
-      "## 6. Common Confusions\n\n**\"The derivative of a product is the product of derivatives\":** the classic error — the product rule has two terms. **\"Dropping the inner derivative\":** the chain rule's second factor is not optional.",
-      "**Differentiation rules — classified by the shape of the input**\n\n| Input shape | Rule | Memory hook |\n|---|---|---|\n| Sum/difference | Differentiate term by term | Linearity |\n| Product | (uv)' = u'v + uv' | Both partners take a turn |\n| Quotient | (u/v)' = (u'v - uv')/v^2 | Minus sign and square are the losses |\n| Chain | dy/dx = dy/du * du/dx | Outside-inside; peel like an onion |\n| Constant multiple | (cu)' = c u' | Constants ride along |"
-    ],
-    "keyPoints": [
-      "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first."
-    ],
-    "importantConcepts": [
-      "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
-    ],
-    "examples": [
-      "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
-    ],
-    "universalFacts": [
-      "The chain rule is the master rule: product, quotient and inverse rules all follow from it."
-    ],
-    "importantStatements": [
-      "Differentiate outside-in, one rule per layer, and label each rule in the working."
-    ],
-    "importantNotes": [
-      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-    ],
-    "examShortTricks": [
-      "Triage first: name the outermost structure, apply its rule, recurse inward."
-    ],
-    "examNotes": [
-      "For u^v forms, write y' = y (d/dx ln y) - the universal shape saves the final line."
-    ],
-    "formulas": [
-      "- (fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²\n- y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
-    ],
-    "practice": [
-      "Differentiate y = x²·sin x.",
-      "Differentiate y = (x² + 1)/(x − 1).",
-      "Differentiate y = x^x for x > 0."
-    ],
-    "practiceQuestions": [
-      "**NEB-style (5m): Differentiate y = x²·sin x and simplify the answer.** — **Product rule:** y′ = (x²)′·sin x + x²·(sin x)′ = 2x·sin x + x²·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products — each term differentiated one factor while the other stood, exactly the rule's anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule's two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
-      "**NEB-style (6m): Differentiate y = (x² + 1)/(x − 1) and find the stationary points.** — **Quotient rule:** y′ = [(2x)(x − 1) − (x² + 1)(1)]/(x − 1)² = [2x² − 2x − x² − 1]/(x − 1)² = **(x² − 2x − 1)/(x − 1)²**. **Stationary points:** y′ = 0 ⟹ x² − 2x − 1 = 0 ⟹ x = 1 ± √2 (both ≠ 1, so both legal). **Audit:** the minus sign placed the −2x correctly — the classic quotient-rule error is flipping it; the cross-check is that y′(0) = −1/1 = −1, and indeed y is decreasing at 0 (from y(−1) = −1 to y(0.5) = −5). **Deep point:** the stationary-point hunt is the quotient rule's natural sequel — differentiate, set to zero, solve; the rule's minus sign is where every error in the chain lives.",
-      "**NEB-style (6m): Differentiate y = √(1 + sin 2x) and show the answer simplifies elegantly.** — **Outer (chain):** (1 + sin 2x)^{1/2} ⟹ (1/2)(1 + sin 2x)^{−1/2}·(inner). **Inner (chain again):** (sin 2x)′ = cos 2x·2 = 2cos 2x. **Assemble:** y′ = cos 2x/√(1 + sin 2x). **Simplify:** cos 2x = cos²x − sin²x; 1 + sin 2x = (sin x + cos x)² ⟹ y′ = (cos x − sin x)(cos x + sin x)/|sin x + cos x| — on intervals where sin x + cos x > 0: y′ = **cos x − sin x**. **Deep point:** two chain rules stacked, then an algebraic miracle — recognising 1 + sin 2x as a perfect square collapsed the radical; differentiation finds the rate, algebra makes it readable.",
-      "**NEB-style (6m): Differentiate y = (sin x)^{cos x} for 0 < x < π/2 using logarithmic differentiation.** — **Log bridge:** ln y = cos x·ln(sin x). **Differentiate both sides:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x). **Solve:** y′ = y[sin x·(cot²x − ln(sin x))] = **(sin x)^{cos x}·[cos²x/sin x − sin x·ln(sin x)]**. **Verification at x = π/4:** sin = cos = 1/√2 ⟹ bracket = (1/2)/(1/√2) − (1/√2)·ln(1/√2) = √2/2 + (ln 2)/(2√2) > 0 ⟹ y increasing at π/4 — plausible since the base is near 1 and shrinking the exponent toward 0 raises the value. **Deep point:** the log bridge converted a variable-power into a product rule problem; the answer's shape y·(stuff) is universal for u^v — the function itself times the log-derivative, exactly as xˣ yields xˣ(1 + ln x)."
-    ]
-  },
-  "exercises": [
-    {
-      "id": "1",
-      "question": "Differentiate y = x²·sin x.",
-      "steps": [
-        "Product rule: (uv)′ = u′v + uv′",
-        "u = x², v = sin x",
-        "2x·sin x + x²·cos x"
-      ],
-      "answer": "2x sin x + x² cos x."
-    },
-    {
-      "id": "2",
-      "question": "Differentiate y = sin(x²) — state the rule used.",
-      "steps": [
-        "Chain rule: outer′ × inner′",
-        "cos(x²) · 2x"
-      ],
-      "answer": "2x cos(x²)."
-    },
-    {
-      "id": "3",
-      "question": "Differentiate y = x/(x+1).",
-      "steps": [
-        "Quotient rule: (u′v − uv′)/v²",
-        "[1·(x+1) − x·1]/(x+1)²"
-      ],
-      "answer": "1/(x+1)²."
-    },
-    {
-      "id": "4",
-      "question": "If x = t², y = 2t, find dy/dx.",
-      "steps": [
-        "dy/dt = 2, dx/dt = 2t",
-        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
-      ],
-      "answer": "1/t (parametric rule)."
-    }
-  ],
-  "mcqs": [
-    {
-      "question": "$\\frac{d}{dx}(2x+1)^4$ is:",
-      "options": [
-        "$4(2x+1)^3$",
-        "$8(2x+1)^3$",
-        "$4(2x+1)^5$",
-        "$2(2x+1)^3$"
-      ],
-      "answer": "B",
-      "explanation": "Chain rule: $4(2x+1)^3\\cdot 2 = 8(2x+1)^3$. The inner derivative 2 must be included."
-    },
-    {
-      "question": "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
-      "options": [
-        "$\\frac{x}{y}$",
-        "$-\\frac{x}{y}$",
-        "$\\frac{y}{x}$",
-        "$-\\frac{y}{x}$"
-      ],
-      "answer": "B",
-      "explanation": "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$."
-    },
-    {
-      "question": "To differentiate $y=x^x$, first:",
-      "options": [
-        "use the power rule",
-        "take logarithms",
-        "use the quotient rule",
-        "assume $x$ is constant"
-      ],
-      "answer": "B",
-      "explanation": "A variable exponent is outside the power rule. Logarithms give $\\ln y = x\\ln x$, which is differentiable by ordinary rules."
-    }
-  ]
+    "unitSlug":  "calculus",
+    "title":  "Rules of Differentiation",
+    "topicTitle":  "Rules of differentiation",
+    "topicSlug":  "rules-of-differentiation",
+    "relevance":  100,
+    "notes":  [
+                  "## 1. Topic Introduction â€” The Companion Doorway to the Rules of Differentiation\n\nThis canonical is the **short-form doorway** to the rules of differentiation: product, quotient, chain, and the log-differentiation power tool in one page. The parent canonical carries the full treatment; this companion mirrors the rules, adds the deep readings, and drills four heavy-mark problems.",
+                  "## 2. Theorem Mirror\n\n- **Product rule:** (fg)â€² = fâ€²g + fgâ€² â€” each factor differentiated while the other stands.\n- **Quotient rule:** (f/g)â€² = (fâ€²g âˆ’ fgâ€²)/gÂ² â€” the product rule with a minus and a square.\n- **Chain rule:** (fâˆ˜g)â€² = fâ€²(g(x))Â·gâ€²(x), i.e. dy/dx = dy/duÂ·du/dx â€” outer table evaluated at u, times the inner derivative.\n- **Logarithmic differentiation:** for y = u(x)^{v(x)}: ln y = v ln u âŸ¹ yâ€² = y(vâ€² ln u + vÂ·uâ€²/u).\n- **Higher orders:** repeat the operation; Leibniz: (fg)â½â¿â¾ = Î£ C(n,k) fâ½â¿â»áµâ¾gâ½áµâ¾.",
+                  "## 3. Deep Conceptual â€” The Rules as Rate Algebra\n\n- The product rule is **rate composition for products**: a small change in f contributes fâ€²Â·g, a small change in g contributes fÂ·gâ€², and the cross-term dies in the limit. Leibniz\u0027s binomial coefficients are the same algebra iterated â€” the operator D behaves like a number in (D + A)â¿ = Î£ C(n,k) Dâ¿â»áµAáµ.\n- **The chain rule is the master:** every composite answer has the shape (outer table entry at u) Ã— uâ€². Writing both factors explicitly is the discipline that makes dropped-inner-derivative errors impossible.\n- **Log-differentiation linearises:** ln converts powers to products and products to sums â€” the hardest differentiation problems become product-rule problems after one logarithm, with the universal shape yâ€² = yÂ·(d/dx ln y).",
+                  "## 4. Deep Conceptual â€” Choosing the Rule Is the Decision Procedure\n\n- **Triage:** a sum âŸ¹ term by term; a product of unlike types âŸ¹ product rule; a quotient âŸ¹ quotient rule; a composite âŸ¹ chain rule; a variable base **and** exponent âŸ¹ logs first.\n- **The power-tool\u0027s trigger:** u(x)^{v(x)} â€” both base and exponent varying â€” defeats the power rule (needs constant exponent) and the exponential rule (needs constant base) individually; ln y = v ln u is the only bridge.\n- **Rule stacking:** complicated functions are nestings of the four structures; differentiate outside-in, one rule per layer, and label each layer\u0027s rule in the working.",
+                  "## 5. Worked Example Types\n\n- **Type A â€” product rule with a trig cross-term:** sin xÂ·cos x â†’ cos 2x patterns.\n- **Type B â€” quotient rule:** (u/v) with the minus sign audited.\n- **Type C â€” chain stacks:** âˆš(1 + sin 2x)-type nestings.\n- **Type D â€” log differentiation:** xË£, (sin x)^{cos x}, (1+x)^{1/x}.",
+                  "## 6. Common Confusions\n\n**\"The derivative of a product is the product of derivatives\":** the classic error â€” the product rule has two terms. **\"Dropping the inner derivative\":** the chain rule\u0027s second factor is not optional.",
+                  "**Differentiation rules â€” classified by the shape of the input**\n\n| Input shape | Rule | Memory hook |\n|---|---|---|\n| Sum/difference | Differentiate term by term | Linearity |\n| Product | (uv)\u0027 = u\u0027v + uv\u0027 | Both partners take a turn |\n| Quotient | (u/v)\u0027 = (u\u0027v - uv\u0027)/v^2 | Minus sign and square are the losses |\n| Chain | dy/dx = dy/du * du/dx | Outside-inside; peel like an onion |\n| Constant multiple | (cu)\u0027 = c u\u0027 | Constants ride along |",
+                  "## Calculus",
+                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+                  "### Diagram: Rules of differentiation - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Rules of differentiation - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Rules of differentiation - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Rules of differentiation - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
+                  "### Diagram: Rules of differentiation - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
+              ],
+    "confusion":  [
+                      "Differentiating only the outer function of a composite and forgetting the inner derivative.",
+                      "In implicit differentiation, treating $y$ as a constant instead of a function of $x$.",
+                      "Writing $\\frac{d}{dx}(u^n)=nu^{n-1}$ for a general $u(x)$, which silently assumes $u$ is constant â€” the power rule only applies directly to $x^n$."
+                  ],
+    "practice":  [
+                     "Differentiate y = xÂ²Â·sin x.",
+                     "Differentiate y = (xÂ² + 1)/(x âˆ’ 1).",
+                     "Differentiate y = x^x for x \u003e 0."
+                 ],
+    "universalFacts":  [
+                           "The chain rule is the master rule: product, quotient and inverse rules all follow from it."
+                       ],
+    "animation3D":  "calculus",
+    "motionGraphics":  "calculus",
+    "examples":  [
+                     "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
+                 ],
+    "practiceQuestions":  [
+                              "**NEB-style (5m): Differentiate y = xÂ²Â·sin x and simplify the answer.** â€” **Product rule:** yâ€² = (xÂ²)â€²Â·sin x + xÂ²Â·(sin x)â€² = 2xÂ·sin x + xÂ²Â·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products â€” each term differentiated one factor while the other stood, exactly the rule\u0027s anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule\u0027s two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
+                              "**NEB-style (6m): Differentiate y = (xÂ² + 1)/(x âˆ’ 1) and find the stationary points.** â€” **Quotient rule:** yâ€² = [(2x)(x âˆ’ 1) âˆ’ (xÂ² + 1)(1)]/(x âˆ’ 1)Â² = [2xÂ² âˆ’ 2x âˆ’ xÂ² âˆ’ 1]/(x âˆ’ 1)Â² = **(xÂ² âˆ’ 2x âˆ’ 1)/(x âˆ’ 1)Â²**. **Stationary points:** yâ€² = 0 âŸ¹ xÂ² âˆ’ 2x âˆ’ 1 = 0 âŸ¹ x = 1 Â± âˆš2 (both â‰  1, so both legal). **Audit:** the minus sign placed the âˆ’2x correctly â€” the classic quotient-rule error is flipping it; the cross-check is that yâ€²(0) = âˆ’1/1 = âˆ’1, and indeed y is decreasing at 0 (from y(âˆ’1) = âˆ’1 to y(0.5) = âˆ’5). **Deep point:** the stationary-point hunt is the quotient rule\u0027s natural sequel â€” differentiate, set to zero, solve; the rule\u0027s minus sign is where every error in the chain lives.",
+                              "**NEB-style (6m): Differentiate y = âˆš(1 + sin 2x) and show the answer simplifies elegantly.** â€” **Outer (chain):** (1 + sin 2x)^{1/2} âŸ¹ (1/2)(1 + sin 2x)^{âˆ’1/2}Â·(inner). **Inner (chain again):** (sin 2x)â€² = cos 2xÂ·2 = 2cos 2x. **Assemble:** yâ€² = cos 2x/âˆš(1 + sin 2x). **Simplify:** cos 2x = cosÂ²x âˆ’ sinÂ²x; 1 + sin 2x = (sin x + cos x)Â² âŸ¹ yâ€² = (cos x âˆ’ sin x)(cos x + sin x)/|sin x + cos x| â€” on intervals where sin x + cos x \u003e 0: yâ€² = **cos x âˆ’ sin x**. **Deep point:** two chain rules stacked, then an algebraic miracle â€” recognising 1 + sin 2x as a perfect square collapsed the radical; differentiation finds the rate, algebra makes it readable.",
+                              "**NEB-style (6m): Differentiate y = (sin x)^{cos x} for 0 \u003c x \u003c Ï€/2 using logarithmic differentiation.** â€” **Log bridge:** ln y = cos xÂ·ln(sin x). **Differentiate both sides:** yâ€²/y = (âˆ’sin x)Â·ln(sin x) + cos xÂ·(cos x/sin x). **Solve:** yâ€² = y[sin xÂ·(cotÂ²x âˆ’ ln(sin x))] = **(sin x)^{cos x}Â·[cosÂ²x/sin x âˆ’ sin xÂ·ln(sin x)]**. **Verification at x = Ï€/4:** sin = cos = 1/âˆš2 âŸ¹ bracket = (1/2)/(1/âˆš2) âˆ’ (1/âˆš2)Â·ln(1/âˆš2) = âˆš2/2 + (ln 2)/(2âˆš2) \u003e 0 âŸ¹ y increasing at Ï€/4 â€” plausible since the base is near 1 and shrinking the exponent toward 0 raises the value. **Deep point:** the log bridge converted a variable-power into a product rule problem; the answer\u0027s shape yÂ·(stuff) is universal for u^v â€” the function itself times the log-derivative, exactly as xË£ yields xË£(1 + ln x)."
+                          ],
+    "formulas":  [
+                     "(fg)â€² = fâ€²g + fgâ€²; (f/g)â€² = (fâ€²g âˆ’ fgâ€²)/gÂ²",
+                     "y = uáµ› âŸ¹ yâ€² = y(vâ€² ln u + vÂ·uâ€²/u)"
+                 ],
+    "keyPoints":  [
+                      "Product rule (fg)\u0027 = f\u0027g + fg\u0027; quotient rule (f\u0027g - fg\u0027)/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u =\u003e y\u0027 = y(v\u0027 ln u + v u\u0027/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -\u003e term by term; product -\u003e product rule; quotient -\u003e quotient rule; composite -\u003e chain; variable base and exponent -\u003e logs first."
+                  ],
+    "summary":  "The differentiation rules are rate algebra: products add two contributions, quotients subtract and divide, chains multiply outer-at-u by inner, and logarithms linearise the variable-power forms that defeat every other rule. Triage names the outermost structure, one rule applies per layer, and labels in the working make the algebra auditable. The chain rule is the master â€” product, quotient and inverse rules all follow from it â€” and log differentiation is its bridge to u^v.",
+    "specialNotes":  [
+                         "Where a formula is quoted it is valid only under the conditions stated; Differentiating only the outer function of a composite and forgetting the inner derivative.",
+                         "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+                     ],
+    "importantStatements":  [
+                                "Differentiate outside-in, one rule per layer, and label each rule in the working."
+                            ],
+    "importantNotes":  [
+                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                       ],
+    "examShortTricks":  [
+                            "Triage first: name the outermost structure, apply its rule, recurse inward."
+                        ],
+    "examNotes":  [
+                      "For u^v forms, write y\u0027 = y (d/dx ln y) - the universal shape saves the final line."
+                  ],
+    "mcs":  [
+                {
+                    "question":  "$\\frac{d}{dx}(2x+1)^4$ is:",
+                    "options":  [
+                                    "$4(2x+1)^3$",
+                                    "$8(2x+1)^3$",
+                                    "$4(2x+1)^5$",
+                                    "$2(2x+1)^3$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "Chain rule: $4(2x+1)^3\\cdot 2 = 8(2x+1)^3$. The inner derivative 2 must be included."
+                },
+                {
+                    "question":  "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+                    "options":  [
+                                    "$\\frac{x}{y}$",
+                                    "$-\\frac{x}{y}$",
+                                    "$\\frac{y}{x}$",
+                                    "$-\\frac{y}{x}$"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$."
+                },
+                {
+                    "question":  "To differentiate $y=x^x$, first:",
+                    "options":  [
+                                    "use the power rule",
+                                    "take logarithms",
+                                    "use the quotient rule",
+                                    "assume $x$ is constant"
+                                ],
+                    "answer":  "B",
+                    "explanation":  "A variable exponent is outside the power rule. Logarithms give $\\ln y = x\\ln x$, which is differentiable by ordinary rules."
+                }
+            ],
+    "importantConcepts":  [
+                              "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
+                          ],
+    "importantTasks":  [
+                           "Work through the authored practice problems and re-derive each key formula from the definition."
+                       ],
+    "duplicateType":  1,
+    "visualType":  "derivative",
+    "numericals":  [
+                       "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\\newline\\newline**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f\u0027(5)=1$.\\newline\\newline**Domain analysis:** $f$ is undefined at $x=3$, so $f\u0027(3)$ does not exist â€” this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f\u0027(3)=1$.\\newline\\newline**Answer:** $f\u0027(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ â€” the same trap, just slower.",
+                       "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f\u0027(4)$.\\newline\\newline**Solution:**$^{\\bullet}$ $f\u0027(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\\newline\\newline$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\\newline\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\\newline\\newline$^{\\bullet}$ Letting $h\\to0$: $f\u0027(x)=\\dfrac{1}{2\\sqrt{x}}$.\\newline\\newline**Answer:** $f\u0027(x)=\\frac{1}{2\\sqrt{x}}$ for $x\u003e0$, so $f\u0027(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ â€” the square-root function has an infinite slope there, a vertical tangent, consistent with $f\u0027(x)\\to\\infty$.",
+                       "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\\newline\\newline**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\\newline\\newline**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\\newline\\newline**Why the formula is not a constant slope:** the circle is not a graph of a single function globally â€” the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\\newline\\newline**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
+                       "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\\newline\\newline**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\\newline\\newline**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\\newline\\newline**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
+                       "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\\newline\\newline**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction â€” do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\\newline\\newline$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\\newline\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\\newline\\newline$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\\newline\\newline**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\\newline\\newline**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f\u0027\u0027|=\\frac{1}{5}$ â€” exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
+                       "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x\u003e0$.\\newline\\newline**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\\newline\\newline**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\\newline\\newlineSo $g\u0027(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g\u0027 = g\\ln x$ changes from negative ($x\u003c1$) to positive ($x\u003e1$), confirming a minimum."
+                   ],
+    "mindmap":  {
+                    "centralConcept":  "Rules for differentiating combinations of functions",
+                    "branches":  [
+                                     {
+                                         "topic":  "Level 1 â€” Foundation: the basic rules",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Power and constant rules",
+                                                               "points":  [
+                                                                              "d/dx (x^n) = n x^(n-1) for any real n",
+                                                                              "Derivative of a constant is zero",
+                                                                              "Derivative of a constant multiple is the constant times the derivative"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Sum and difference",
+                                                               "points":  [
+                                                                              "The derivative of a sum is the sum of derivatives",
+                                                                              "Same for difference",
+                                                                              "Differentiation is linear"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 2 â€” Core: product, quotient, chain",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Product rule",
+                                                               "points":  [
+                                                                              "d/dx (uv) = u dv/dx + v du/dx",
+                                                                              "First times derivative of second plus second times derivative of first",
+                                                                              "Extends to three factors by repeated application"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Quotient rule",
+                                                               "points":  [
+                                                                              "d/dx (u/v) = (v du/dx - u dv/dx) / v^2",
+                                                                              "Order matters â€” reversing the numerator sign is the classic error",
+                                                                              "Memory aid: low d-high minus high d-low over low squared"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Chain rule",
+                                                               "points":  [
+                                                                              "d/dx f(g(x)) = f\u0027(g(x)) x g\u0027(x)",
+                                                                              "Differentiate the outside, keep the inside, multiply by the inside\u0027s derivative",
+                                                                              "The most used rule in the whole course"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     },
+                                     {
+                                         "topic":  "Level 3 â€” Upgraded",
+                                         "subtopics":  [
+                                                           {
+                                                               "name":  "Standard derivatives to memorise",
+                                                               "points":  [
+                                                                              "d/dx (tan x) = sec^2 x, d/dx (cot x) = -cosec^2 x",
+                                                                              "d/dx (sec x) = sec x tan x, d/dx (cosec x) = -cosec x cot x",
+                                                                              "d/dx (sin^-1 x) = 1/sqrt(1-x^2), d/dx (tan^-1 x) = 1/(1+x^2)"
+                                                                          ]
+                                                           },
+                                                           {
+                                                               "name":  "Logarithmic differentiation",
+                                                               "points":  [
+                                                                              "Take log of both sides before differentiating when the function is a variable power",
+                                                                              "Essential for f(x)^g(x) forms",
+                                                                              "Also simplifies long products and quotients"
+                                                                          ]
+                                                           }
+                                                       ]
+                                     }
+                                 ]
+                },
+    "enrichedContent":  {
+                            "notes":  [
+                                          "## 1. Topic Introduction â€” The Companion Doorway to the Rules of Differentiation\n\nThis canonical is the **short-form doorway** to the rules of differentiation: product, quotient, chain, and the log-differentiation power tool in one page. The parent canonical carries the full treatment; this companion mirrors the rules, adds the deep readings, and drills four heavy-mark problems.",
+                                          "## 2. Theorem Mirror\n\n- **Product rule:** (fg)â€² = fâ€²g + fgâ€² â€” each factor differentiated while the other stands.\n- **Quotient rule:** (f/g)â€² = (fâ€²g âˆ’ fgâ€²)/gÂ² â€” the product rule with a minus and a square.\n- **Chain rule:** (fâˆ˜g)â€² = fâ€²(g(x))Â·gâ€²(x), i.e. dy/dx = dy/duÂ·du/dx â€” outer table evaluated at u, times the inner derivative.\n- **Logarithmic differentiation:** for y = u(x)^{v(x)}: ln y = v ln u âŸ¹ yâ€² = y(vâ€² ln u + vÂ·uâ€²/u).\n- **Higher orders:** repeat the operation; Leibniz: (fg)â½â¿â¾ = Î£ C(n,k) fâ½â¿â»áµâ¾gâ½áµâ¾.",
+                                          "## 3. Deep Conceptual â€” The Rules as Rate Algebra\n\n- The product rule is **rate composition for products**: a small change in f contributes fâ€²Â·g, a small change in g contributes fÂ·gâ€², and the cross-term dies in the limit. Leibniz\u0027s binomial coefficients are the same algebra iterated â€” the operator D behaves like a number in (D + A)â¿ = Î£ C(n,k) Dâ¿â»áµAáµ.\n- **The chain rule is the master:** every composite answer has the shape (outer table entry at u) Ã— uâ€². Writing both factors explicitly is the discipline that makes dropped-inner-derivative errors impossible.\n- **Log-differentiation linearises:** ln converts powers to products and products to sums â€” the hardest differentiation problems become product-rule problems after one logarithm, with the universal shape yâ€² = yÂ·(d/dx ln y).",
+                                          "## 4. Deep Conceptual â€” Choosing the Rule Is the Decision Procedure\n\n- **Triage:** a sum âŸ¹ term by term; a product of unlike types âŸ¹ product rule; a quotient âŸ¹ quotient rule; a composite âŸ¹ chain rule; a variable base **and** exponent âŸ¹ logs first.\n- **The power-tool\u0027s trigger:** u(x)^{v(x)} â€” both base and exponent varying â€” defeats the power rule (needs constant exponent) and the exponential rule (needs constant base) individually; ln y = v ln u is the only bridge.\n- **Rule stacking:** complicated functions are nestings of the four structures; differentiate outside-in, one rule per layer, and label each layer\u0027s rule in the working.",
+                                          "## 5. Worked Example Types\n\n- **Type A â€” product rule with a trig cross-term:** sin xÂ·cos x â†’ cos 2x patterns.\n- **Type B â€” quotient rule:** (u/v) with the minus sign audited.\n- **Type C â€” chain stacks:** âˆš(1 + sin 2x)-type nestings.\n- **Type D â€” log differentiation:** xË£, (sin x)^{cos x}, (1+x)^{1/x}.",
+                                          "## 6. Common Confusions\n\n**\"The derivative of a product is the product of derivatives\":** the classic error â€” the product rule has two terms. **\"Dropping the inner derivative\":** the chain rule\u0027s second factor is not optional.",
+                                          "**Differentiation rules â€” classified by the shape of the input**\n\n| Input shape | Rule | Memory hook |\n|---|---|---|\n| Sum/difference | Differentiate term by term | Linearity |\n| Product | (uv)\u0027 = u\u0027v + uv\u0027 | Both partners take a turn |\n| Quotient | (u/v)\u0027 = (u\u0027v - uv\u0027)/v^2 | Minus sign and square are the losses |\n| Chain | dy/dx = dy/du * du/dx | Outside-inside; peel like an onion |\n| Constant multiple | (cu)\u0027 = c u\u0027 | Constants ride along |"
+                                      ],
+                            "keyPoints":  [
+                                              "Product rule (fg)\u0027 = f\u0027g + fg\u0027; quotient rule (f\u0027g - fg\u0027)/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u =\u003e y\u0027 = y(v\u0027 ln u + v u\u0027/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -\u003e term by term; product -\u003e product rule; quotient -\u003e quotient rule; composite -\u003e chain; variable base and exponent -\u003e logs first."
+                                          ],
+                            "importantConcepts":  [
+                                                      "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
+                                                  ],
+                            "examples":  [
+                                             "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
+                                         ],
+                            "universalFacts":  [
+                                                   "The chain rule is the master rule: product, quotient and inverse rules all follow from it."
+                                               ],
+                            "importantStatements":  [
+                                                        "Differentiate outside-in, one rule per layer, and label each rule in the working."
+                                                    ],
+                            "importantNotes":  [
+                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+                                               ],
+                            "examShortTricks":  [
+                                                    "Triage first: name the outermost structure, apply its rule, recurse inward."
+                                                ],
+                            "examNotes":  [
+                                              "For u^v forms, write y\u0027 = y (d/dx ln y) - the universal shape saves the final line."
+                                          ],
+                            "formulas":  [
+                                             "- (fg)â€² = fâ€²g + fgâ€²; (f/g)â€² = (fâ€²g âˆ’ fgâ€²)/gÂ²\n- y = uáµ› âŸ¹ yâ€² = y(vâ€² ln u + vÂ·uâ€²/u)"
+                                         ],
+                            "practice":  [
+                                             "Differentiate y = xÂ²Â·sin x.",
+                                             "Differentiate y = (xÂ² + 1)/(x âˆ’ 1).",
+                                             "Differentiate y = x^x for x \u003e 0."
+                                         ],
+                            "practiceQuestions":  [
+                                                      "**NEB-style (5m): Differentiate y = xÂ²Â·sin x and simplify the answer.** â€” **Product rule:** yâ€² = (xÂ²)â€²Â·sin x + xÂ²Â·(sin x)â€² = 2xÂ·sin x + xÂ²Â·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products â€” each term differentiated one factor while the other stood, exactly the rule\u0027s anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule\u0027s two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
+                                                      "**NEB-style (6m): Differentiate y = (xÂ² + 1)/(x âˆ’ 1) and find the stationary points.** â€” **Quotient rule:** yâ€² = [(2x)(x âˆ’ 1) âˆ’ (xÂ² + 1)(1)]/(x âˆ’ 1)Â² = [2xÂ² âˆ’ 2x âˆ’ xÂ² âˆ’ 1]/(x âˆ’ 1)Â² = **(xÂ² âˆ’ 2x âˆ’ 1)/(x âˆ’ 1)Â²**. **Stationary points:** yâ€² = 0 âŸ¹ xÂ² âˆ’ 2x âˆ’ 1 = 0 âŸ¹ x = 1 Â± âˆš2 (both â‰  1, so both legal). **Audit:** the minus sign placed the âˆ’2x correctly â€” the classic quotient-rule error is flipping it; the cross-check is that yâ€²(0) = âˆ’1/1 = âˆ’1, and indeed y is decreasing at 0 (from y(âˆ’1) = âˆ’1 to y(0.5) = âˆ’5). **Deep point:** the stationary-point hunt is the quotient rule\u0027s natural sequel â€” differentiate, set to zero, solve; the rule\u0027s minus sign is where every error in the chain lives.",
+                                                      "**NEB-style (6m): Differentiate y = âˆš(1 + sin 2x) and show the answer simplifies elegantly.** â€” **Outer (chain):** (1 + sin 2x)^{1/2} âŸ¹ (1/2)(1 + sin 2x)^{âˆ’1/2}Â·(inner). **Inner (chain again):** (sin 2x)â€² = cos 2xÂ·2 = 2cos 2x. **Assemble:** yâ€² = cos 2x/âˆš(1 + sin 2x). **Simplify:** cos 2x = cosÂ²x âˆ’ sinÂ²x; 1 + sin 2x = (sin x + cos x)Â² âŸ¹ yâ€² = (cos x âˆ’ sin x)(cos x + sin x)/|sin x + cos x| â€” on intervals where sin x + cos x \u003e 0: yâ€² = **cos x âˆ’ sin x**. **Deep point:** two chain rules stacked, then an algebraic miracle â€” recognising 1 + sin 2x as a perfect square collapsed the radical; differentiation finds the rate, algebra makes it readable.",
+                                                      "**NEB-style (6m): Differentiate y = (sin x)^{cos x} for 0 \u003c x \u003c Ï€/2 using logarithmic differentiation.** â€” **Log bridge:** ln y = cos xÂ·ln(sin x). **Differentiate both sides:** yâ€²/y = (âˆ’sin x)Â·ln(sin x) + cos xÂ·(cos x/sin x). **Solve:** yâ€² = y[sin xÂ·(cotÂ²x âˆ’ ln(sin x))] = **(sin x)^{cos x}Â·[cosÂ²x/sin x âˆ’ sin xÂ·ln(sin x)]**. **Verification at x = Ï€/4:** sin = cos = 1/âˆš2 âŸ¹ bracket = (1/2)/(1/âˆš2) âˆ’ (1/âˆš2)Â·ln(1/âˆš2) = âˆš2/2 + (ln 2)/(2âˆš2) \u003e 0 âŸ¹ y increasing at Ï€/4 â€” plausible since the base is near 1 and shrinking the exponent toward 0 raises the value. **Deep point:** the log bridge converted a variable-power into a product rule problem; the answer\u0027s shape yÂ·(stuff) is universal for u^v â€” the function itself times the log-derivative, exactly as xË£ yields xË£(1 + ln x)."
+                                                  ]
+                        },
+    "exercises":  [
+                      {
+                          "id":  "1",
+                          "question":  "Differentiate y = xÂ²Â·sin x.",
+                          "steps":  [
+                                        "Product rule: (uv)â€² = uâ€²v + uvâ€²",
+                                        "u = xÂ², v = sin x",
+                                        "2xÂ·sin x + xÂ²Â·cos x"
+                                    ],
+                          "answer":  "2x sin x + xÂ² cos x."
+                      },
+                      {
+                          "id":  "2",
+                          "question":  "Differentiate y = sin(xÂ²) â€” state the rule used.",
+                          "steps":  [
+                                        "Chain rule: outerâ€² Ã— innerâ€²",
+                                        "cos(xÂ²) Â· 2x"
+                                    ],
+                          "answer":  "2x cos(xÂ²)."
+                      },
+                      {
+                          "id":  "3",
+                          "question":  "Differentiate y = x/(x+1).",
+                          "steps":  [
+                                        "Quotient rule: (uâ€²v âˆ’ uvâ€²)/vÂ²",
+                                        "[1Â·(x+1) âˆ’ xÂ·1]/(x+1)Â²"
+                                    ],
+                          "answer":  "1/(x+1)Â²."
+                      },
+                      {
+                          "id":  "4",
+                          "question":  "If x = tÂ², y = 2t, find dy/dx.",
+                          "steps":  [
+                                        "dy/dt = 2, dx/dt = 2t",
+                                        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+                                    ],
+                          "answer":  "1/t (parametric rule)."
+                      }
+                  ],
+    "mcqs":  [
+                 {
+                     "question":  "$\\frac{d}{dx}(2x+1)^4$ is:",
+                     "options":  [
+                                     "$4(2x+1)^3$",
+                                     "$8(2x+1)^3$",
+                                     "$4(2x+1)^5$",
+                                     "$2(2x+1)^3$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "Chain rule: $4(2x+1)^3\\cdot 2 = 8(2x+1)^3$. The inner derivative 2 must be included."
+                 },
+                 {
+                     "question":  "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+                     "options":  [
+                                     "$\\frac{x}{y}$",
+                                     "$-\\frac{x}{y}$",
+                                     "$\\frac{y}{x}$",
+                                     "$-\\frac{y}{x}$"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$."
+                 },
+                 {
+                     "question":  "To differentiate $y=x^x$, first:",
+                     "options":  [
+                                     "use the power rule",
+                                     "take logarithms",
+                                     "use the quotient rule",
+                                     "assume $x$ is constant"
+                                 ],
+                     "answer":  "B",
+                     "explanation":  "A variable exponent is outside the power rule. Logarithms give $\\ln y = x\\ln x$, which is differentiable by ordinary rules."
+                 }
+             ],
+    "diagrams":  [
+                     {
+                         "caption":  "Derivative as tangent slope",
+                         "searchQuery":  "derivative tangent slope secant line graph"
+                     },
+                     {
+                         "caption":  "Chain rule composite function",
+                         "searchQuery":  "chain rule composite function differentiation diagram"
+                     },
+                     {
+                         "caption":  "Increasing decreasing function",
+                         "searchQuery":  "increasing decreasing function f prime positive negative"
+                     },
+                     {
+                         "caption":  "Local maxima and minima",
+                         "searchQuery":  "local maxima minima critical points derivative zero graph"
+                     },
+                     {
+                         "caption":  "Concavity and inflection point",
+                         "searchQuery":  "concavity inflection point second derivative graph"
+                     },
+                     {
+                         "caption":  "Limit approaching from left and right",
+                         "searchQuery":  "limit left right approach graph function"
+                     },
+                     {
+                         "caption":  "Discontinuity types",
+                         "searchQuery":  "types discontinuity removable jump infinite graph"
+                     },
+                     {
+                         "caption":  "Rolle\u0027s theorem and MVT",
+                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
+                     },
+                     {
+                         "caption":  "L Hopital rule form",
+                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
+                     },
+                     {
+                         "caption":  "Tangent and normal to a curve",
+                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
+                     },
+                     {
+                         "caption":  "Fundamental theorem of calculus area",
+                         "searchQuery":  "fundamental theorem calculus area under curve integral"
+                     }
+                 ]
 }
