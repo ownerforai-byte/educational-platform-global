@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Functions
@@ -57,6 +58,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -492,21 +494,31 @@ private fun SubjectHubSurface(
 ) {
     val basePath = "/${entry.classSlug}/${entry.subjectSlug}"
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
-    val tabLabels = listOf("Chapters", "Syllabus", "Theory & PYQs", "Mind Map", "Practicals")
+    val tabLabels = listOf("Chapters", "Syllabus", "Theory & PYQs", "Books", "Mind Map", "Practicals")
     val isScienceSubject = entry.subjectSlug.orEmpty() in SCIENCE_SUBJECTS
-    // Tabs 2/3 (and 4 for science subjects) are navigation triggers, not
-    // content tabs: tapping them leaves this screen for the existing
-    // Theory / Mindmap / Practical surfaces, so they must never become the
-    // rendered tab. displayTab coerces any such index (e.g. restored from a
-    // saved state written by the placeholder version) back to Chapters.
+    // Tabs 2/4/5 are navigation triggers, not content tabs: tapping them
+    // leaves this screen for the existing Theory / Mindmap / Practical
+    // surfaces, so they must never become the rendered tab. displayTab
+    // coerces any such index (e.g. restored from a saved state written by
+    // the placeholder version) back to Chapters. Books (3) is a real tab.
     val displayTab = when {
         selectedTab == 1 -> 1
-        selectedTab == 4 && !isScienceSubject -> 4
+        selectedTab == 3 -> 3
+        selectedTab == 5 && !isScienceSubject -> 5
         else -> 0
     }
     LaunchedEffect(selectedTab, isScienceSubject) {
         if (selectedTab != displayTab) selectedTab = displayTab
     }
+    // Books tab: load the subject's filed documents once the units are in.
+    LaunchedEffect(displayTab, state.units.size) {
+        if (displayTab == 3 && !state.booksLoading && state.books.isEmpty() && state.booksError == null) {
+            val cls = entry.classSlug
+            val subj = entry.subjectSlug
+            if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
+        }
+    }
+    val context = LocalContext.current
     SurfaceScaffold(
         title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" } ?: "Subject",
         eyebrow = "NEB Curriculum Subject Hub",
@@ -530,10 +542,10 @@ private fun SubjectHubSurface(
                         selected = displayTab == index,
                         onClick = {
                             when (index) {
-                                0, 1 -> selectedTab = index
+                                0, 1, 3 -> selectedTab = index
                                 2 -> onNavigatePath("$basePath/theory")
-                                3 -> onNavigatePath("$basePath/mindmap")
-                                4 -> if (isScienceSubject) {
+                                4 -> onNavigatePath("$basePath/mindmap")
+                                5 -> if (isScienceSubject) {
                                     onNavigatePath("/practical/${entry.subjectSlug}")
                                 } else {
                                     selectedTab = index
@@ -588,9 +600,121 @@ private fun SubjectHubSurface(
                                     onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
                                 },
                             )
-                            // displayTab only reaches index 4 for non-science
+                            3 -> BooksTabBody(
+                                state = state,
+                                onRetry = {
+                                    val cls = entry.classSlug
+                                    val subj = entry.subjectSlug
+                                    if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
+                                },
+                                onOpen = { book ->
+                                    // Site-relative documents open through the in-app
+                                    // web PDF viewer (same route the chapter
+                                    // Resources section uses); external Drive links
+                                    // open in the system handler.
+                                    if (book.url.startsWith("/")) {
+                                        val encodedSrc = android.net.Uri.encode(book.url)
+                                        val encodedTitle = android.net.Uri.encode(book.title)
+                                        val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
+                                        onNavigatePath("/web-page?path=" + android.net.Uri.encode(viewerPath))
+                                    } else {
+                                        runCatching {
+                                            context.startActivity(
+                                                android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(book.url)),
+                                            )
+                                        }
+                                    }
+                                },
+                            )
+                            // displayTab only reaches index 5 for non-science
                             // subjects (science taps navigate away above).
                             else -> Text("Practicals are not available for this subject.")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ── Books tab (subject hub) ───────────────────────────────────────────────────
+//
+// Every document filed under the subject's units (the chapter-resources
+// endpoint aggregated across the unit list), grouped by the unit it belongs
+// to. Same open behaviour as the chapter screen's Resources section:
+// site-relative documents open in the in-app web viewer, external links in
+// the system handler.
+
+@Composable
+private fun BooksTabBody(
+    state: SyllabusUiState,
+    onRetry: () -> Unit,
+    onOpen: (MobileBookEntry) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column {
+            SectionHeading("Books & Resources (${state.books.size})")
+            Text(
+                "Every document filed under this subject's units — textbook solutions, note PDFs and practice packs, grouped by unit.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        when {
+            state.booksLoading -> LoadingMessage("Loading books…")
+            state.booksError != null -> ErrorMessage(state.booksError, onRetry)
+            state.books.isEmpty() -> EmptyMessage(
+                "No books filed yet",
+                "Documents for this subject's units will appear here once they are filed on the platform.",
+            )
+            else -> state.books.groupBy { it.unitTitle }.forEach { (unitTitle, entries) ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            unitTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        entries.forEach { book ->
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onOpen(book) }
+                                    .padding(vertical = 5.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    Icons.Default.LibraryBooks,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        book.title,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    val meta = listOfNotNull(
+                                        book.kind.ifBlank { null },
+                                        book.source.ifBlank { null },
+                                    ).joinToString(" · ")
+                                    val sub = if (book.description.isNotBlank()) book.description else meta
+                                    if (sub.isNotBlank()) {
+                                        Text(
+                                            sub,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                                Text("Open", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            }
                         }
                     }
                 }

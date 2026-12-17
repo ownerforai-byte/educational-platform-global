@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
 import com.ravikisan.platform.compose.core.contract.MobileNoteItemDto
+import com.ravikisan.platform.compose.core.contract.MobileTopicResourceDto
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
 import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
 import com.ravikisan.platform.compose.core.contract.UserDto
@@ -52,6 +53,21 @@ data class SyllabusUiState(
     val pyqLoading: Boolean = false,
     val pyqError: String? = null,
     val pyqFromCache: Boolean = false,
+    // ── Books tab (chapter documents aggregated across the subject's units) ──
+    val books: List<MobileBookEntry> = emptyList(),
+    val booksLoading: Boolean = false,
+    val booksError: String? = null,
+    val booksFromCache: Boolean = false,
+)
+
+/** One filed document on the subject hub's Books tab. */
+data class MobileBookEntry(
+    val unitTitle: String,
+    val title: String,
+    val url: String,
+    val kind: String,
+    val description: String,
+    val source: String,
 )
 
 /**
@@ -104,6 +120,7 @@ class SyllabusViewModel @Inject constructor(
     private var unitsRequestId = 0L
     private var notesJob: Job? = null
     private var theoryJob: Job? = null
+    private var booksJob: Job? = null
 
     init {
         refreshAccess()
@@ -275,6 +292,66 @@ class SyllabusViewModel @Inject constructor(
                 pyqLoading = false,
                 pyqFromCache = fromCache,
                 pyqError = if (banks.isEmpty() && pyqPaths.isNotEmpty() && !fromCache) "Couldn't reach the server" else null,
+            )
+        }
+    }
+
+    /**
+     * Books tab: the documents filed under every unit of the subject, via the
+     * same chapter-resources endpoint the chapter screen's Resources section
+     * uses. Bounded concurrency, deduplicated by URL, grouped under the unit
+     * title the row came from. Offline-tolerant (Room cache per unit).
+     */
+    fun loadBooks(trackSlug: String?, subjectSlug: String) {
+        val track = trackSlug.orEmpty()
+        booksJob?.cancel()
+        _state.value = _state.value.copy(
+            books = emptyList(), booksLoading = true, booksError = null, booksFromCache = false,
+        )
+        booksJob = scope.launch {
+            val units = _state.value.units
+            if (units.isEmpty() || track.isBlank() || subjectSlug.isBlank()) {
+                _state.value = _state.value.copy(booksLoading = false, booksError = "Units are still loading")
+                return@launch
+            }
+            val seen = mutableSetOf<String>()
+            val entries = mutableListOf<MobileBookEntry>()
+            var fromCache = false
+            var anySuccess = false
+            coroutineScope {
+                for (chunk in units.chunked(CONCURRENCY)) {
+                    val results = chunk.map { unit -> async { unit to repository.loadTopicResources(track, subjectSlug, unit.slug) } }.awaitAll()
+                    for ((unit, result) in results) {
+                        val items = when (result) {
+                            is SyllabusRepository.Result.Fresh -> {
+                                anySuccess = true
+                                (result.payload as? SyllabusRepository.Payload.TopicResources)?.items
+                            }
+                            is SyllabusRepository.Result.Cached -> {
+                                fromCache = true
+                                (result.payload as? SyllabusRepository.Payload.TopicResources)?.items
+                            }
+                            is SyllabusRepository.Result.Unavailable -> null
+                        }
+                        for (item in items.orEmpty()) {
+                            if (item.url.isBlank() || !seen.add(item.url)) continue
+                            entries += MobileBookEntry(
+                                unitTitle = unit.title,
+                                title = item.title,
+                                url = item.url,
+                                kind = item.kind,
+                                description = item.description,
+                                source = item.source,
+                            )
+                        }
+                    }
+                }
+            }
+            _state.value = _state.value.copy(
+                books = entries,
+                booksLoading = false,
+                booksFromCache = fromCache,
+                booksError = if (!anySuccess && entries.isEmpty()) "Couldn't reach the server" else null,
             )
         }
     }
