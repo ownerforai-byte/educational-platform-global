@@ -6,8 +6,8 @@
  * from dist and every corpus catalog answered 500 on the deployed function.
  * Same relative path, so the routes' fileURLToPath-based lookups keep working.
  */
-import { cpSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { cpSync, readdirSync, statSync, mkdirSync } from "node:fs";
+import { join, relative, dirname } from "node:path";
 
 const root = process.cwd();
 const src = join(root, "src");
@@ -26,7 +26,8 @@ function walk(dir) {
 let copied = 0;
 for (const file of walk(src)) {
   const target = join(dist, relative(src, file));
-  cpSync(file, target, { recursive: false });
+  mkdirSync(dirname(target), { recursive: true });
+  cpSync(file, target);
   copied += 1;
 }
 console.log(`[copy-src-json] copied ${copied} JSON data file(s) into dist/`);
