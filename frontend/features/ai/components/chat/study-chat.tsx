@@ -30,6 +30,7 @@ import { VoiceMicButton } from "@/components/ai/voice-mic-button";
 import { useVoiceInput } from "@/lib/hooks/use-voice-input";
 import { VOICE_AUTO_SEND_MS } from "@/lib/chat/silence-trigger";
 import { PLATFORM_SYSTEM_PROMPT } from "@/lib/ai/prompts";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { StepCards } from "@/components/chat/step-cards";
 import { splitStepBlocks } from "@/lib/content/steps-blocks";
@@ -71,6 +72,7 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
   ]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [replyType, setReplyType] = useReplyType();
   const abortRef = useRef<AbortController | null>(null);
   const voiceSendRef = useRef<(spoken: string) => void>(() => {});
   const {
@@ -176,7 +178,16 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
       };
       setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
-      for await (const chunk of streamChat([...messages, userMsg], undefined, { isGuest: !isLoggedIn, signal: controller.signal })) {
+      // Reply-type instruction rides right after the system prompt (never
+      // persisted — re-injected fresh on every send).
+      const payload: AIChatMessage[] = [
+        ...messages.slice(0, 1),
+        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+        ...messages.slice(1),
+        userMsg,
+      ];
+
+      for await (const chunk of streamChat(payload, undefined, { isGuest: !isLoggedIn, signal: controller.signal })) {
         if (typeof chunk === "string") {
           accumulated += chunk;
           setStreamPhase(null);
@@ -411,6 +422,13 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
 
       {/* Input */}
       <div className="border-t border-border px-4 sm:px-6 py-3 shrink-0">
+        {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+        <FloatingReplyTypeChips
+          visible={input.trim().length > 0 && !sending}
+          value={replyType}
+          onChange={setReplyType}
+          className="max-w-2xl mx-auto"
+        />
         <div className="max-w-2xl mx-auto flex gap-2">
           <input
             ref={inputRef}

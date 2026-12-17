@@ -53,6 +53,7 @@ import {
   type QuadLaneReply,
 } from "@/lib/api/ai";
 import { recordAccountChatTurn } from "@/features/ai/account-chat";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { isOwnerAccount } from "@/lib/owner";
 import {
@@ -181,6 +182,7 @@ export function QuadArena() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [replyType, setReplyType] = useReplyType();
   const [error, setError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [lanes, setLanes] = useState<QuadLaneReply[]>([]);
@@ -290,6 +292,7 @@ export function QuadArena() {
         session,
         messages: [
           { role: "system", content: `${PLATFORM_SYSTEM_PROMPT}${classroom.focus}` },
+          { role: "developer", content: getReplyTypeInfo(replyType).instruction },
           ...flat,
         ],
       });
@@ -621,6 +624,12 @@ export function QuadArena() {
       )}
 
       {/* ── Composer — one prompt, owner depth ─────────────────────────── */}
+      {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <FloatingReplyTypeChips
+        visible={input.trim().length > 0 && !sending}
+        value={replyType}
+        onChange={setReplyType}
+      />
       <div className="rounded-2xl border-2 border-border/80 bg-card p-3">
         <textarea
           value={input}

@@ -418,7 +418,7 @@ export async function quadReply(input: {
   prompt: string;
   subject?: string;
   session?: string;
-  messages?: Array<{ role: "user" | "assistant" | "system"; content: string }>;
+  messages?: Array<{ role: "user" | "assistant" | "system" | "developer"; content: string }>;
 }): Promise<QuadReplyResponse> {
   return apiFetch<QuadReplyResponse>("/api/ai/quad", {
     method: "POST",

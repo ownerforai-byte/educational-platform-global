@@ -155,7 +155,7 @@ object Routes {
     const val LEARN = "learn"
     const val STUDY_UNIT = "study/{unitId}"
     const val CHAPTER_DETAIL = "chapter-detail/{classSlug}/{subjectSlug}/{unitId}"
-    const val TOPIC = "topic/{classSlug}/{subjectSlug}/{unitId}/{topicSlug}"
+    const val TOPIC = "topic/{classSlug}/{subjectSlug}/{unitId}/{topicSlug}?tab={tab}"
     const val SEARCH = "search"
     const val PRACTICE = "practice"
     const val QUIZ = "quiz/{quizId}"
@@ -312,8 +312,8 @@ object Routes {
         "chapter-detail/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}"
 
     /** Helper for opening a topic screen inside a chapter (chapter-detail topic card). */
-    fun topic(classSlug: String, subjectSlug: String, unitId: String, topicSlug: String) =
-        "topic/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}"
+    fun topic(classSlug: String, subjectSlug: String, unitId: String, topicSlug: String, tab: String? = null) =
+        "topic/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}?tab=${android.net.Uri.encode(tab ?: "")}"
 
     /** Helper for the native reset-password screen with its recovery proof. */
     fun resetPassword(code: String? = null, oobCode: String? = null): String {
@@ -760,8 +760,13 @@ fun RnNavHost() {
             href == "/" -> Routes.HOME
             // Chapter/topic web hrefs open the native detail screens (D2/D3/D4),
             // not the legacy unit reader. Routes helpers Uri-encode each segment.
-            parts.size == 6 && parts[2] == "chapters" && parts[4] == "topics" ->
-                Routes.topic(parts[0], parts[1], parts[3], parts[5])
+            parts.size == 6 && parts[2] == "chapters" && parts[4] == "topics" -> {
+                // Carry a `?tab=<id>` through so deep links open directly in
+                // that tab; unknown ids resolve to Details on the screen side.
+                val tabId = rawHref.substringAfter("tab=", "").substringBefore('&')
+                    .let { runCatching { java.net.URLDecoder.decode(it, "UTF-8") }.getOrDefault(it) }
+                Routes.topic(parts[0], parts[1], parts[3], parts[5], tabId.ifBlank { null })
+            }
             parts.size == 4 && parts[2] == "chapters" ->
                 Routes.chapterDetail(parts[0], parts[1], parts[3])
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
@@ -1388,21 +1393,25 @@ fun RnNavHost() {
                     navArgument("subjectSlug") { type = NavType.StringType },
                     navArgument("unitId") { type = NavType.StringType },
                     navArgument("topicSlug") { type = NavType.StringType },
+                    navArgument("tab") { type = NavType.StringType; defaultValue = "" },
                 ),
                 deepLinks = listOf(
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/{classSlug}/{subjectSlug}/chapters/{unitId}/topics/{topicSlug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/{classSlug}/{subjectSlug}/chapters/{unitId}/topics/{topicSlug}?tab={tab}" },
                 ),
             ) { backStackEntry ->
                 val classSlug = backStackEntry.arguments?.getString("classSlug").orEmpty()
                 val subjectSlug = backStackEntry.arguments?.getString("subjectSlug").orEmpty()
                 val unitId = backStackEntry.arguments?.getString("unitId").orEmpty()
                 val topicSlug = backStackEntry.arguments?.getString("topicSlug").orEmpty()
+                val requestedTab = backStackEntry.arguments?.getString("tab").orEmpty()
                 tierGate(Routes.TOPIC, "Topic") {
                     TopicScreen(
                         classSlug = classSlug,
                         subjectSlug = subjectSlug,
                         unitId = unitId,
                         topicSlug = topicSlug,
+                        requestedTab = requestedTab,
                         onBack = { navController.popBackSafely() },
                         onNavigatePath = openPath,
                         accessLevel = shellState.access,
@@ -1410,9 +1419,14 @@ fun RnNavHost() {
                 }
             }
             composable(Routes.SEARCH) {
-                SearchScreen(onOpenUnit = { unitId ->
-                    navController.navigateSafely(Routes.studyUnit(unitId))
-                })
+                SearchScreen(
+                    onOpenUnit = { unitId ->
+                        navController.navigateSafely(Routes.studyUnit(unitId))
+                    },
+                    onOpenChapter = { classSlug, subjectSlug, unitSlug ->
+                        navController.navigateSafely(Routes.chapterDetail(classSlug, subjectSlug, unitSlug))
+                    },
+                )
             }
             composable(Routes.PRACTICE) {
                 PracticeHubScreen(
@@ -1739,7 +1753,9 @@ fun RnNavHost() {
             ) {
                 // Task 2: indexed library. Bundled theory notes read offline;
                 // the concept corpus stays indexed-only (106 MB is not shippable).
-                com.ravikisan.platform.compose.ui.screens.notes.NoteLibraryScreen()
+                com.ravikisan.platform.compose.ui.screens.notes.NoteLibraryScreen(
+                    onNavigatePath = openPath,
+                )
             }
             composable(
                 route = Routes.REVISION,

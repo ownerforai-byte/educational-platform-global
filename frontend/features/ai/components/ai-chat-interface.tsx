@@ -85,6 +85,7 @@ import {
   PHOTO_ONLY_PROMPT,
   writeQuizSeed,
 } from "@/lib/ai/chat-actions";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 
 // ── Rotating suggestion deck (owner request 2026-09-28): the starter
 // questions must never feel fixed — a wide pool of DEEP, idea-walk prompts
@@ -238,6 +239,7 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
   );
   const [homeSeed, setHomeSeed] = useState(0);
   const [restoredCount, setRestoredCount] = useState<number | null>(null);
+  const [replyType, setReplyType] = useReplyType();
 
   const [thinkIdx, setThinkIdx] = useState(0);
 
@@ -500,7 +502,15 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
     const userMsg: AIChatMessage = images.length
       ? { role: "user", content: textToSend, images }
       : { role: "user", content: textToSend };
-    const outbound = [...history, userMsg];
+    // Reply-type instruction rides at position 1 (right after the system
+    // prompt) so it reaches the model without polluting the visible thread
+    // or the saved history — it is re-injected fresh on every send.
+    const outbound = [
+      ...history.slice(0, 1),
+      { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+      ...history.slice(1),
+      userMsg,
+    ] as AIChatMessage[];
     setMessages(outbound);
     setInput("");
     setPendingImages([]);
@@ -1247,6 +1257,15 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
             images={pendingImages}
             onRemove={(i) => setPendingImages((prev) => prev.filter((_, idx) => idx !== i))}
             className="max-w-3xl mx-auto mb-2"
+          />
+          {/* FLOATING REPLY TYPES: the four answer formats float in the moment
+              typing starts and fade out when the draft empties — the next send
+              answers in the highlighted type. */}
+          <FloatingReplyTypeChips
+            visible={input.trim().length > 0 && !sending && !composerLocked}
+            value={replyType}
+            onChange={setReplyType}
+            className="max-w-3xl mx-auto"
           />
           {/* FLOATING IDEA CHIPS (owner 2026-10-12): float in the moment typing
               starts, fade out the moment the draft empties. Picking one extends

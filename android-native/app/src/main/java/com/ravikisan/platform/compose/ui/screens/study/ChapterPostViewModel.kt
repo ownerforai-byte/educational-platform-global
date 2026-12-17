@@ -38,11 +38,16 @@ class ChapterPostViewModel @Inject constructor(
     val state: StateFlow<ChapterPostUiState> = _state.asStateFlow()
 
     private var loadedScope: String? = null
+    private var inFlight = false
 
     fun load(scope: String, force: Boolean = false) {
-        if (!force && scope == loadedScope && _state.value.paper != null) return
-        if (!force && scope == loadedScope && _state.value.loading) return
+        // Reload on every open: the paper is a daily-generated document, so a
+        // re-open must show the CURRENT saved paper, not one cached by an
+        // earlier visit. The in-flight guard only stops duplicate concurrent
+        // loads for the same scope (retry storms, tab flicker).
+        if (scope == loadedScope && inFlight) return
         loadedScope = scope
+        inFlight = true
         _state.value = ChapterPostUiState(loading = true)
         viewModelScope.launch {
             runCatching {
@@ -64,6 +69,7 @@ class ChapterPostViewModel @Inject constructor(
                         ?: "Could not load the saved paper.",
                 )
             }
+            inFlight = false
         }
     }
 }

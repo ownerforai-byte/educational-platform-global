@@ -131,7 +131,9 @@
     "native:notes:check": "node content-tools/native-note-library.mjs --check",
     "native:rails": "node content-tools/native-rails-catalog.mjs",
     "native:rails:check": "node content-tools/native-rails-catalog.mjs --check",
-    "notes:enrich": "node content-tools/apply-note-enrichment.mjs"
+    "notes:enrich": "node content-tools/apply-note-enrichment.mjs",
+    "native:search-index": "node content-tools/native-search-index.mjs",
+    "native:search-index:check": "node content-tools/native-search-index.mjs --check"
   },
   "overrides": {
     "body-parser": "1.20.9",

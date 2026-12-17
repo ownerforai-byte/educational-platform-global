@@ -58,7 +58,10 @@ import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
  *  3. the note reader, whose tabs are the website's tabs.
  */
 @Composable
-fun NoteLibraryScreen(modifier: Modifier = Modifier) {
+fun NoteLibraryScreen(
+    onNavigatePath: (String) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val index = remember { loadNoteIndex(context) }
 
@@ -96,6 +99,7 @@ fun NoteLibraryScreen(modifier: Modifier = Modifier) {
             note = opened.first,
             unitGuide = opened.second,
             onBack = { openTopic = null },
+            onNavigatePath = onNavigatePath,
             modifier = modifier,
         )
         return

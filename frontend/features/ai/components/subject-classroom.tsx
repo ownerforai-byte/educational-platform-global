@@ -46,6 +46,7 @@ import {
 import { PLATFORM_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { recordAiSparkUse } from "@/components/ai/ai-spark-badge";
 import { AiToolShell } from "@/components/ai/ai-tool-shell";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 
 /**
  * THE SUBJECT CLASSROOM (owner 2026-10-25: "one interface per subject with
@@ -113,6 +114,7 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [guestCount, setGuestCount] = useState(0);
+  const [replyType, setReplyType] = useReplyType();
 
   const sessionRef = useRef(sessionName);
   sessionRef.current = sessionName;
@@ -286,6 +288,7 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
           role: "system",
           content: `${PLATFORM_SYSTEM_PROMPT}${classroom.focus}`,
         },
+        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
         ...outbound,
       ];
 
@@ -555,6 +558,12 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
       )}
 
       {/* ── Composer (normal chat box + enhancer) ──────────────────────── */}
+      {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <FloatingReplyTypeChips
+        visible={input.trim().length > 0 && !sending}
+        value={replyType}
+        onChange={setReplyType}
+      />
       <div className="rounded-2xl border-2 border-border/80 bg-card p-3">
         <textarea
           value={input}

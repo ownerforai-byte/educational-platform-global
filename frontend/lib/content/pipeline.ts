@@ -125,10 +125,62 @@ function rehypeWrapTables() {
   };
 }
 
+/**
+ * Math written INSIDE raw HTML (`<p>slope $m = 1$</p>`).
+ *
+ * remark-math only tokenizes markdown text, so `$…$` inside an `html` node
+ * (common in exported notes) never becomes a math node and renders as raw
+ * dollar text. This plugin runs right after remarkMath and splits each html
+ * node around `$…$` / `$$…$$`, re-emitting the math parts as real math nodes
+ * (with `mdast-util-math` helpers) so rehype-katex renders them.
+ */
+function remarkMathInHtml() {
+  const splitHtml = (value: string): Array<{ type: "html" | "math"; value: string }> => {
+    const out: Array<{ type: "html" | "math"; value: string }> = [];
+    const re = /\$\$([^$]+?)\$\$|\$([^$\n]+?)\$/g;
+    let last = 0;
+    for (const match of value.matchAll(re)) {
+      const index = match.index ?? 0;
+      if (index > last) out.push({ type: "html", value: value.slice(last, index) });
+      out.push({ type: "math", value: (match[1] ?? match[2] ?? "").trim() });
+      last = index + match[0].length;
+    }
+    if (last < value.length) out.push({ type: "html", value: value.slice(last) });
+    return out;
+  };
+
+  return (tree: { children?: unknown[] }) => {
+    const visit = (parent: { children: unknown[] }) => {
+      const next: unknown[] = [];
+      for (const node of parent.children as Array<{ type?: string; value?: string; children?: unknown[] }>) {
+        if (node?.type === "html" && typeof node.value === "string" && node.value.includes("$")) {
+          const parts = splitHtml(node.value);
+          if (parts.some((p) => p.type === "math")) {
+            for (const part of parts) {
+              if (part.type === "html") next.push({ type: "html", value: part.value });
+              // remark-rehype's math handler reads the inline flag from data.
+              else if (part.value) next.push({ type: "math", value: part.value, data: { hName: "math", hProperties: {}, hChildren: [], meta: null } });
+            }
+            continue;
+          }
+          next.push(node);
+          continue;
+        }
+        if (Array.isArray(node?.children)) visit(node as { children: unknown[] });
+        next.push(node);
+      }
+      parent.children = next;
+    };
+    if (Array.isArray(tree.children)) visit(tree as { children: unknown[] });
+  };
+}
+
 export const noteProcessor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkMath, { singleDollarTextMath: true })
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  .use(remarkMathInHtml as any)
   .use(remarkEduCallouts)
   .use(remarkVisuals)
   .use(remarkArtifacts)

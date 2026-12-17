@@ -255,8 +255,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideSearchIndexSource(repository: SyllabusRepository): SearchIndexSource =
-        SyllabusSearchIndexSource(repository)
+    fun provideSearchIndexSource(source: com.ravikisan.platform.compose.data.repository.AssetSearchIndexSource): SearchIndexSource =
+        source
 
     @Provides
     @Singleton

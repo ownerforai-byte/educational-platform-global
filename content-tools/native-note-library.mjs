@@ -232,6 +232,23 @@ function diagramFor(title, subject, cls) {
   };
 }
 
+/**
+ * Read authored diagram slots from the concept file's `diagrams` field.
+ * Each entry must have at least a `searchQuery` or `imageUrl`.
+ * Falls back to the auto-generated single slot only when none are authored.
+ */
+function diagramsFor(d, title, subject, cls) {
+  const authored = asList(d.diagrams)
+    .map((item) => ({
+      caption: asText(item?.caption) || `Diagram for ${title}`,
+      imageUrl: item?.imageUrl ?? null,
+      searchQuery: asText(item?.searchQuery) || "",
+    }))
+    .filter((item) => item.searchQuery.trim().length > 0 || item.imageUrl);
+  if (authored.length > 0) return authored;
+  return [diagramFor(title, subject, cls)];
+}
+
 /* ───────────────────────────── build ───────────────────────────── */
 
 const shards = new Map(); // "class-11/physics" -> { class, subject, notes: [] }
@@ -303,7 +320,7 @@ for (const file of walk(conceptsRoot)) {
     filledTabs: [...filled],
     sections,
     tables,
-    diagrams: [diagramFor(title, subject, cls)],
+    diagrams: diagramsFor(d, title, subject, cls),
     mcqs,
     exercises,
     mindmap,

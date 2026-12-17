@@ -47,11 +47,13 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -75,6 +77,7 @@ import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.screens.ai.AiHistorySessions
+import com.ravikisan.platform.compose.ui.screens.study.ChapterPostPanel
 import com.ravikisan.platform.compose.ui.screens.ai.AiStatusDot
 import com.ravikisan.platform.compose.ui.screens.ai.ChatRole
 import com.ravikisan.platform.compose.ui.screens.ai.GO_DEEPER_INSTRUCTION
@@ -122,6 +125,8 @@ fun TopicScreen(
     subjectSlug: String,
     unitId: String,
     topicSlug: String,
+    /** Tab id to open directly in (deep-link `?tab=`); unknown ids fall back to Details. */
+    requestedTab: String = "",
     onBack: () -> Unit = {},
     onNavigatePath: (String) -> Unit = {},
     /**
@@ -140,6 +145,45 @@ fun TopicScreen(
     // process restore for the same topic keeps the chosen tab.
     var selectedTab by rememberSaveable(classSlug, subjectSlug, unitId, topicSlug) {
         mutableIntStateOf(0)
+    }
+
+    // A deep link may name the tab to open directly (`?tab=post`, `?tab=mcq`,
+    // … — the shared registry ids). The id is resolved once the tab registry
+    // and access level are in scope (below); unknown ids keep the default tab.
+
+    // ── Tab state history (last 15 seconds) ────────────────────────────────
+    // Every tab switch inside the last 15 seconds becomes an in-screen undo
+    // step: back returns to the previous tab instead of leaving the topic.
+    // Older steps expire, so the history always covers the recent past.
+    val tabHistory = remember(classSlug, subjectSlug, unitId, topicSlug) {
+        mutableStateListOf<Pair<Int, Long>>()
+    }
+    var initialTabObserved by remember(classSlug, subjectSlug, unitId, topicSlug) {
+        mutableStateOf(false)
+    }
+    LaunchedEffect(selectedTab) {
+        // Skip the effect the (topic, 0) initial state triggers, and re-shows
+        // of the tab we just restored (selectedTab was set by BackHandler).
+        if (selectedTab == 0 && tabHistory.isEmpty() && !initialTabObserved) {
+            initialTabObserved = true
+            return@LaunchedEffect
+        }
+        initialTabObserved = true
+        if (selectedTab == 0 && tabHistory.isNotEmpty() &&
+            tabHistory.last().first == 0
+        ) return@LaunchedEffect
+        tabHistory.add(selectedTab to System.currentTimeMillis())
+        val cutoff = System.currentTimeMillis() - 15_000
+        while (tabHistory.isNotEmpty() && tabHistory.first().second < cutoff) {
+            tabHistory.removeAt(0)
+        }
+    }
+    BackHandler(enabled = tabHistory.isNotEmpty()) {
+        val (previousTab, previousAt) = tabHistory.removeAt(tabHistory.lastIndex)
+        // Re-arm only while this step is still recent.
+        if (previousAt >= System.currentTimeMillis() - 15_000) {
+            selectedTab = previousTab
+        }
     }
 
     LaunchedEffect(classSlug, subjectSlug, unitId, topicSlug) {
@@ -211,6 +255,17 @@ fun TopicScreen(
             val resolvedAccess = accessLevel ?: studyAccessLevelFor(
                 SessionManager(LocalContext.current.applicationContext).getUser(),
             )
+            // A deep-linked tab opens directly (`?tab=post`, `?tab=mcq`, …):
+            // resolve the registry id once, but only when this user may see
+            // the tab — a locked id keeps the default Details tab.
+            LaunchedEffect(topicSlug, subjectSlug, requestedTab, resolvedAccess) {
+                if (requestedTab.isBlank()) return@LaunchedEffect
+                val available = topicTabsFor(subjectSlug)
+                val index = available.indexOfFirst { it.id == requestedTab }
+                if (index >= 0 && hasStudyLevel(resolvedAccess, available[index].minTier)) {
+                    selectedTab = index
+                }
+            }
             // Entrance bank for this unit (website: getEntranceQuestions),
             // mapped onto the shared MCQ card shape so one runner serves both.
             val entranceMcqs = remember(subjectSlug, unitId) {
@@ -1439,224 +1494,24 @@ private fun CuratedNotesTab(
 // ── Post (owner-only chapter paper) ──────────────────────────────────────────
 
 /**
- * Native counterpart of the website's Post tab (`ChapterPostPanel`): the
- * daily AI-written 75-mark NEB model paper + solved answer key for this
- * chapter, served by `GET /api/ai/chapter-post?scope=` (owner-only
- * server-side; the shared [AccessGate] owner rung above this body keeps
- * everyone else on the locked card — the same double gate as the web).
- * Template sections render first when the paper carries one, else the
- * flat question list; a null paper is the web's honest "queued" state.
+ * Native counterpart of the website's Post tab: the shared [ChapterPostPanel]
+ * (the daily AI-written 75-mark NEB model paper + solved answer key for this
+ * chapter, `GET /api/ai/chapter-post?scope=`, owner-only server-side; the
+ * shared [AccessGate] owner rung above this body keeps everyone else on the
+ * locked card — the same double gate as the web).
  */
 @Composable
 private fun PostTab(
     chapterTitle: String,
     scope: String,
-    viewModel: ChapterPostViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    var retryKey by remember(scope) { mutableIntStateOf(0) }
-    LaunchedEffect(scope, retryKey) {
-        viewModel.load(scope, force = retryKey > 0)
-    }
-    when {
-        state.loading -> Box(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            CircularProgressIndicator()
-        }
-        state.error != null -> Box(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = "Chapter model paper",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = state.error.orEmpty(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    OutlinedButton(onClick = { retryKey++ }) {
-                        Text("Retry")
-                    }
-                }
-            }
-        }
-        state.paper == null -> EmptyTabState(
-            "No paper is ready for $chapterTitle yet — the daily chapter set is queued and will appear here once generated.",
-        )
-        else -> {
-            val paper = state.paper!!
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            text = listOfNotNull(
-                                paper.subjectName.ifBlank { null },
-                                paper.chapterTitle.ifBlank { chapterTitle },
-                            ).joinToString(" · "),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = buildString {
-                                append("NEB model paper")
-                                paper.totalMarks?.let { append(" · ${it.toInt()} marks") }
-                                if (paper.generatedAt.isNotBlank()) {
-                                    append(" · ${paper.generatedAt.take(10)}")
-                                }
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                val template = paper.template
-                if (template != null && template.sections.isNotEmpty()) {
-                    template.sections.forEach { section ->
-                        item(key = "section-${section.id}") {
-                            Text(
-                                text = section.title,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        itemsIndexed(section.items) { index, item ->
-                            Card(modifier = Modifier.fillMaxWidth()) {
-                                Column(
-                                    modifier = Modifier.padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    MathText(
-                                        text = "${index + 1}. ${item.question}",
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                        ),
-                                    )
-                                    item.options.forEachIndexed { optionIndex, option ->
-                                        Text(
-                                            text = "${'A' + optionIndex}. $option",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                    val answerText = item.answer.ifBlank { item.correctAnswer }
-                                    if (answerText.isNotBlank() || item.explanation.isNotBlank() || item.hint.isNotBlank()) {
-                                        Surface(
-                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-                                            shape = RoundedCornerShape(10.dp),
-                                            modifier = Modifier.fillMaxWidth(),
-                                        ) {
-                                            Column(
-                                                modifier = Modifier.padding(12.dp),
-                                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                                            ) {
-                                                if (answerText.isNotBlank()) {
-                                                    MathText(
-                                                        text = "Answer: $answerText",
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            fontWeight = FontWeight.SemiBold,
-                                                        ),
-                                                    )
-                                                }
-                                                if (item.explanation.isNotBlank()) {
-                                                    MathText(
-                                                        text = item.explanation,
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                    )
-                                                }
-                                                if (item.hint.isNotBlank()) {
-                                                    Text(
-                                                        text = "Hint: ${item.hint}",
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                    item.diagrams.forEach { diagram ->
-                                        if (diagram.caption.isNotBlank()) {
-                                            Text(
-                                                text = diagram.caption,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    itemsIndexed(paper.questions) { index, question ->
-                        Card(modifier = Modifier.fillMaxWidth()) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                MathText(
-                                    text = "${index + 1}. ${question.prompt}",
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
-                                )
-                                question.options.forEachIndexed { optionIndex, option ->
-                                    Text(
-                                        text = "${'A' + optionIndex}. $option",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                val answerText = question.correctAnswer.ifBlank { question.modelAnswer }
-                                if (answerText.isNotBlank() || question.explanation.isNotBlank()) {
-                                    Surface(
-                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-                                        shape = RoundedCornerShape(10.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(12.dp),
-                                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            if (answerText.isNotBlank()) {
-                                                MathText(
-                                                    text = "Answer: $answerText",
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontWeight = FontWeight.SemiBold,
-                                                    ),
-                                                )
-                                            }
-                                            if (question.explanation.isNotBlank()) {
-                                                MathText(
-                                                    text = question.explanation,
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    ChapterPostPanel(
+        chapterTitle = chapterTitle,
+        scope = scope,
+        modifier = Modifier.fillMaxSize(),
+    )
 }
+
 
 // ── Tier gate (Exam Tips & Journal = plus, Post = owner, per content-tabs.tsx) ──
 

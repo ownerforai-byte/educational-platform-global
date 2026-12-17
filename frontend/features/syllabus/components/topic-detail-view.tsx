@@ -4,6 +4,7 @@ import { TopicComingSoonBanner } from "@/components/content/topic-coming-soon-ba
 import { hasTopicManifestNotes } from "@/lib/topic-content-index";
 import { MindmapInterface } from "@/features/mindmap/components/mindmap-interface";
 import { getTopicMindmap, buildSyllabusTopicMindmap } from "@/features/mindmap/queries";
+import { buildClassificationTree } from "@/features/mindmap/classification-tree";
 import { OfficialSyllabusPanel } from "./official-syllabus-panel";
 import { SubjectSectionNav } from "./subject-section-nav";
 import { getUnitTopic } from "../queries";
@@ -14,6 +15,41 @@ import { hasLanguageProTrack } from "../language-pro";
 import { TopicSupplementalMaterials } from "@/components/content/topic-supplemental-materials";
 import { getTopicSupplementalContent } from "@/lib/content/topic-supplemental";
 import { ChevronRight, ArrowLeft, Lightbulb, NotebookPen } from "lucide-react";
+
+/**
+ * The topic's concept-JSON payload from the shared content manifest — used
+ * only for the classification tree's `related` branch. Server-side (the
+ * manifest is ~8 MB); returns undefined on any miss or load failure.
+ */
+async function mindmapConceptFor(
+  classSlug: string,
+  subjectSlug: string,
+  unitId: string,
+  topicSlug: string,
+): Promise<{ related?: string[] } | undefined> {
+  try {
+    const { loadData } = await import("@/lib/data-loader");
+    const { normalizeClassDir, classDirOfTrack, parseContentPath } = await import("@/lib/content/paths");
+    const manifest = await loadData<Array<{ path: string; data?: Record<string, unknown> }>>(
+      "content/manifest.json",
+    );
+    if (!Array.isArray(manifest)) return undefined;
+    const classDir = normalizeClassDir(classDirOfTrack(classSlug));
+    const match = manifest.find((entry) => {
+      const parsed = parseContentPath(entry.path);
+      if (parsed?.kind !== "concepts") return false;
+      if (parsed.classDir !== classDir || parsed.subjectSlug !== subjectSlug || parsed.unitSlug !== unitId) {
+        return false;
+      }
+      const data = entry.data as { topicSlug?: unknown } | undefined;
+      return typeof data?.topicSlug === "string" && data.topicSlug === topicSlug;
+    });
+    const data = match?.data as { related?: unknown } | undefined;
+    return Array.isArray(data?.related) ? { related: data!.related as string[] } : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export async function TopicDetailView({
   classSlug,
@@ -52,6 +88,15 @@ export async function TopicDetailView({
   });
 
   const hasNotes = await hasTopicManifestNotes(subjectSlug, unitId, topic.slug, classSlug);
+  // The topic's concept JSON (for the classification tree's `related` branch).
+  const topicConcept = await mindmapConceptFor(classSlug, subjectSlug, unitId, topic.slug);
+  const classificationTree = buildClassificationTree({
+    topicTitle: topic.title,
+    unitTitle: unit.title,
+    unitTopics: unit.topicEntries.map((entry) => entry.title),
+    related: topicConcept?.related,
+    subjectSlug,
+  });
   let mindmap: Awaited<ReturnType<typeof getTopicMindmap>> | undefined;
   try {
     mindmap = await getTopicMindmap({
@@ -163,6 +208,27 @@ export async function TopicDetailView({
           source={mindmap.source}
         />
       </section>
+
+      {/* Classification Tree Block — under the mindmap: the syllabus's own
+          types for this topic plus the chapter's classification order and any
+          authored related topics (deterministic, from the syllabus + concept
+          JSON; renders nothing when the topic carries no classification). */}
+      {classificationTree && (
+        <section aria-labelledby="topic-classification-heading" className="rounded-2xl border border-border/70 bg-card p-4 shadow-sm space-y-4 sm:rounded-3xl sm:p-6">
+          <div>
+            <h2 id="topic-classification-heading" className="text-base font-bold text-foreground sm:text-lg">Classification tree</h2>
+            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+              The topic's own types, the chapter's classification order and related topics — all types in curriculum order.
+            </p>
+          </div>
+          <MindmapInterface
+            title={`${topic.title} — classification tree`}
+            root={classificationTree}
+            source="syllabus"
+            initialDepth={2}
+          />
+        </section>
+      )}
 
       {/* Companion pages for this topic: its exercise set (अभ्यास) and its
           Concepts, Legends & Facts sheet (exam shortcuts, time-saving notes and

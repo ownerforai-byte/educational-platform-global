@@ -42,13 +42,12 @@ class ChapterExtrasViewModel @Inject constructor(
 
     fun open(classSlug: String, subjectSlug: String, unitId: String) {
         val key = "$classSlug/$subjectSlug/$unitId"
-        if (key == journalKey) return
+        // Always re-read: reopening the chapter shows the CURRENT saved
+        // state, not what an earlier visit left in this ViewModel instance.
         journalKey = key
         loadJournal()
-        if (key != resourcesKey) {
-            resourcesKey = key
-            loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId)
-        }
+        resourcesKey = key
+        loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId)
     }
 
     fun loadJournal() {

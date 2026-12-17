@@ -164,12 +164,23 @@ data class NoteFlowData(
 val TopicNote.availableTabs: List<String>
     get() = tabs.ifEmpty { sections.map { it.tab }.filter { it.isNotBlank() }.distinct() }
 
+/**
+ * Everything the reader's chip row shows: the bundled corpus tabs plus the
+ * chapter-level `Resources` shelf and the owner-only `Post` model paper,
+ * which load from the API instead of the shard.
+ */
+fun TopicNote.readerTabs(includePost: Boolean): List<String> =
+    availableTabs + "Resources" + if (includePost) listOf("Post") else emptyList()
+
 fun TopicNote.hasContent(tab: String): Boolean = when (tab) {
     "MCQs" -> mcqs.isNotEmpty()
     "Numericals" -> exercises.isNotEmpty() || sections.any { it.tab == "Numericals" && it.items.isNotEmpty() }
     "Tables" -> tables.isNotEmpty()
     "Diagrams" -> diagrams.isNotEmpty()
     "Mindmap" -> mindmap != null
+    // API-backed tabs always render their own surface (shelf, paper or its
+    // honest empty state), so they never carry the "·" unfilled marker.
+    "Resources", "Post" -> true
     else -> sections.any { it.tab == tab && it.items.isNotEmpty() }
 }
 

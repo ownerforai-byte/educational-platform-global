@@ -54,6 +54,7 @@ private val searchExamples = listOf(
 @Composable
 fun SearchScreen(
     onOpenUnit: (unitId: String) -> Unit = {},
+    onOpenChapter: (classSlug: String, subjectSlug: String, unitSlug: String) -> Unit = { _, _, _ -> },
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val query by viewModel.query.collectAsState()
@@ -176,7 +177,16 @@ fun SearchScreen(
                             Text(kind.label(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         }
                         items(entries, key = { "${it.kind}:${it.unitId}:${it.matchText}" }) { result ->
-                            SearchResultCard(result = result, onClick = { onOpenUnit(result.unitId) })
+                            SearchResultCard(
+                                result = result,
+                                onClick = {
+                                    // "<class>:<subject>:<unit>" -> the chapter screen
+                                    // (a unit result used to navigate to a dead id).
+                                    val parts = result.unitId.split(":")
+                                    if (parts.size == 3) onOpenChapter(parts[0], parts[1], parts[2])
+                                    else onOpenUnit(result.unitId)
+                                },
+                            )
                         }
                     }
                 }
@@ -240,7 +250,7 @@ private fun SearchResultCard(result: SearchResult, onClick: () -> Unit) {
                 KindBadge(result.kind)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "${result.className} · ${result.subjectName} · ${result.unitTitle}",
+                    "${result.kind.label().removeSuffix("s")} · ${result.className} · ${result.subjectName} · ${result.unitTitle}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

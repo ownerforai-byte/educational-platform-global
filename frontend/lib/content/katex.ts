@@ -114,9 +114,72 @@ export function prepareKatexExpression(expression: string): string {
   return normalizeLatexExpression(expression);
 }
 
+/** Named HTML entities that appear inside exported math (KaTeX reads the real character). */
+const MATH_ENTITIES: Record<string, string> = {
+  sqrt: "√", sup2: "²", sup3: "³", nbsp: " ", deg: "°", times: "×", divide: "÷",
+  plusmn: "±", minus: "−", theta: "θ", alpha: "α", beta: "β", gamma: "γ",
+  delta: "δ", lambda: "λ", mu: "μ", pi: "π", sigma: "σ", omega: "ω", phi: "φ",
+  le: "≤", ge: "≥", ne: "≠", asymp: "≈", infin: "∞", rarr: "→", larr: "←",
+  harr: "↔", rArr: "⇒", hArr: "⇔", frac12: "½", frac14: "¼", frac34: "¾",
+  ndash: "–", mdash: "—", hellip: "…", prime: "′", Prime: "″", ang: "∠",
+  perp: "⊥", there4: "∴", sum: "∑", int: "∫", part: "∂", nabla: "∇",
+};
+
+/**
+ * Decode HTML entities that leaked into math (`&#178;` → ², `&theta;` → θ).
+ * KaTeX renders the real characters, but chokes on the raw entity text.
+ */
+function decodeMathEntities(expr: string): string {
+  if (!expr.includes("&")) return expr;
+  return expr
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&([A-Za-z][A-Za-z0-9]*);/g, (whole, name: string) => MATH_ENTITIES[name] ?? whole);
+}
+
+/**
+ * The command a mangled fragment belongs to: the fragment itself when it is a
+ * known command, else the one known command that is the fragment plus the
+ * single character the control code replaced (`rac` → `frac`, `ar` → `bar`).
+ */
+function commandForFragment(fragment: string): string | null {
+  if (LATEX_COMMANDS.has(fragment)) return fragment;
+  for (const command of LATEX_COMMANDS) {
+    if (command.length === fragment.length + 1 && command.endsWith(fragment)) return command;
+  }
+  return null;
+}
+
+/**
+ * Control characters in math mean a backslash was lost or a letter was
+ * replaced in an earlier export (`\frac` → form-feed + "rac", `\bar` →
+ * backslash + backspace + "ar"). Rebuild the command, then drop what is left.
+ */
+function repairLostBackslashes(expr: string): string {
+  const CTRL = "\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f";
+  const ctrlRe = new RegExp(`[${CTRL}]`);
+  if (!ctrlRe.test(expr)) return expr;
+  return expr
+    // backslash + control + letters: the control code ate a letter of the command
+    .replace(new RegExp(`\\\\[${CTRL}]+([A-Za-z]+)`, "g"), (_m, word: string) => {
+      const command = commandForFragment(word);
+      return command ? `\\${command}` : `\\${word}`;
+    })
+    // control + letters: the control code ate the backslash
+    .replace(new RegExp(`[${CTRL}]+([A-Za-z]+)`, "g"), (_m, word: string) => {
+      const command = commandForFragment(word);
+      return command ? `\\${command}` : word;
+    })
+    .replace(new RegExp(`[${CTRL}]`, "g"), "");
+}
+
 export function normalizeLatexExpression(expression: string): string {
   if (!expression) return expression;
-  
+
+  // 0. Export damage first: HTML entities and control characters standing in
+  //    for ², √, θ and lost backslashes (see the helpers above).
+  expression = repairLostBackslashes(decodeMathEntities(expression));
+
   // 1. Fix triple+ backslashes -> single
   let result = expression.replace(/\\{3,}(?=[A-Za-z])/g, "\\");
   
@@ -237,7 +300,15 @@ export function normalizeMathDelimiters(text: string): string {
         /(?<!\$)\$(?!\$)((?:\\.|[^$\\])+)\$/g,
         (_m, body) => `$${sanitizeMathContent(String(body).trim())}$`,
       );
-      
+
+      // 4b. Merge a span that is only a dangling script into the span before
+      // it: "$x_1$$^2$" came from a superscript written outside its span, and
+      // KaTeX cannot render "^2" without a base. Merging keeps the base.
+      normalized = normalized.replace(
+        /\$([^$\n]+)\$(\$[\^_][^$\n]*\$)/g,
+        (_m, base: string, script: string) => `$${base}${script.slice(1, -1)}$`,
+      );
+
       // 5. Handle stray single $ that are not part of a valid math block
       // This is tricky. If we have $x$ y $z$, it's fine.
       // If we have $x y$, it might be treated as text.

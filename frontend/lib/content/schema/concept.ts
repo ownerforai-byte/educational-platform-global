@@ -215,6 +215,26 @@ const ExtendedFields = z.object({
         .passthrough(),
     )
     .optional(),
+
+  /**
+   * Diagram slots authored by the diagram pass (scripts/add-chapter-diagrams):
+   * `{ caption, imageUrl, searchQuery }` — `imageUrl` stays null until a real
+   * figure is attached, and `searchQuery` is what a resolver searches later.
+   * Producer-side placeholder metadata; the key is declared, not stripped,
+   * per the Extended-fields doctrine above.
+   */
+  diagrams: z
+    .array(
+      z
+        .object({
+          caption: z.string().max(300),
+          imageUrl: z.string().max(500).nullable().optional(),
+          searchQuery: z.string().max(300).optional(),
+        })
+        .passthrough(),
+    )
+    .max(60)
+    .optional(),
 });
 
 /** The MCQ object shape used by `mcs` (the primary, consistent field). */

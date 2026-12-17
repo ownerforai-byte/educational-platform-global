@@ -40,6 +40,7 @@ import { recordAiSparkUse } from "@/components/ai/ai-spark-badge";
 import { AiToolShell } from "@/components/ai/ai-tool-shell";
 import { PracticalExperiment } from "@/lib/practical-syllabus";
 import { SubjectSlug } from "@/types/content";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 
 /**
  * PRACTICAL ASSISTANT — per-experiment Veer AI tutor.
@@ -138,6 +139,7 @@ export function PracticalAssistant({
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [restored, setRestored] = useState(false);
+  const [replyType, setReplyType] = useReplyType();
 
   const sessionRef = useRef(sessionName);
   sessionRef.current = sessionName;
@@ -317,6 +319,7 @@ Answer the student's question in the context of this experiment. Reference the a
 
       const payload: AIChatMessage[] = [
         { role: "system", content: `${PLATFORM_SYSTEM_PROMPT}\n\n${experimentContext}` },
+        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
         ...outbound,
       ];
 
@@ -589,6 +592,12 @@ Answer the student's question in the context of this experiment. Reference the a
       )}
 
       {/* ── Composer ───────────────────────────────────────────── */}
+      {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <FloatingReplyTypeChips
+        visible={input.trim().length > 0 && !sending}
+        value={replyType}
+        onChange={setReplyType}
+      />
       <div className="rounded-2xl border-2 border-border/80 bg-card p-3">
         <textarea
           value={input}

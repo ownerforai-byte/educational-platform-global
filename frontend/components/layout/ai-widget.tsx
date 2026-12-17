@@ -23,6 +23,7 @@ import {
   Square,
 } from "lucide-react";
 import { CaptainAvatar } from "@/components/ai/captain-logo";
+import { useReplyType, getReplyTypeInfo } from "@/features/ai/reply-types";
 import { useQuickToolOpen } from "@/features/shell/quick-tools";
 import {
   AiSparkBadge,
@@ -546,6 +547,7 @@ export function AIWidget() {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useQuickToolOpen("veer-workspace");
   const [mode, setMode] = useState<Mode>("teach");
+  const [replyType] = useReplyType();
   const [view, setView] = useState<"home" | "thread">("home");
   const [classSlug, setClassSlug] = useState("class-11-notes");
   const [subjectSlug, setSubjectSlug] = useState("physics");
@@ -652,6 +654,7 @@ export function AIWidget() {
         role: "system",
         content: `You are teaching inside the Veer Professor workspace with the FULL conversation history as context — do not truncate ideas or skip earlier threads. The learner selected Class ${classLevel} ${subjectSlug}. Teach as a rigorous but beginner-friendly professor: clear language, full of concrete ideas and examples, build the concept, show reasoning or working, connect it to the syllabus, and finish with a useful checkpoint when appropriate. When asked for plans, summaries, habits, weak points, or key terms, ground the answer in this chat history subject by subject. Do not redirect the learner to another interface.`,
       },
+      { role: "developer", content: getReplyTypeInfo(replyType).instruction },
       ...lines.map((line) => ({ role: line.role, content: line.content })),
       { role: "user", content: text },
     ];

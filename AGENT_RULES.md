@@ -75,6 +75,17 @@ repository.
 - Entries are written for students: what changed and why it helps them, no
   internal file names or agent jargon.
 
+## Search Index Rule (mandatory)
+- Every addition or change of study content (a note, unit, subject or class in
+  `content/notes/concepts/**`) must be followed by regenerating the native
+  search index used by `AssetSearchIndexSource`:
+  `npm run native:notes` then `npm run native:search-index`
+  (asset: `android-native/app/src/main/assets/search/index.json`).
+- Verify with `npm run native:search-index:check` before finishing; a stale
+  index means students cannot find the new content by search.
+- Never edit `search/index.json` by hand - it is generated from the bundled
+  corpus (`content-tools/native-search-index.mjs`).
+
 ## Branches
 - `main` is the only deployable branch (push = Vercel production deploy; the backend
   deploys with `firebase deploy --only functions:api`).

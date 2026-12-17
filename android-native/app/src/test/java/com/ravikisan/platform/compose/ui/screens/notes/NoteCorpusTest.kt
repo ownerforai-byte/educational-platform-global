@@ -137,6 +137,23 @@ class NoteCorpusTest {
     }
 
     @Test
+    fun `resources and the owner post tab close the reader row`() {
+        val note = json.decodeFromString(NoteShard.serializer(), shardJson).notes.single()
+        // Resources is chapter-level and always offered; Post only to owners.
+        assertEquals(
+            note.availableTabs + listOf("Resources"),
+            note.readerTabs(includePost = false),
+        )
+        assertEquals(
+            note.availableTabs + listOf("Resources", "Post"),
+            note.readerTabs(includePost = true),
+        )
+        // API-backed tabs render their own surface, never the unfilled marker.
+        assertTrue(note.hasContent("Resources"))
+        assertTrue(note.hasContent("Post"))
+    }
+
+    @Test
     fun `hasContent follows the real data, not the tab name`() {
         val note = json.decodeFromString(NoteShard.serializer(), shardJson).notes.single()
         assertTrue(note.hasContent("Notes"))

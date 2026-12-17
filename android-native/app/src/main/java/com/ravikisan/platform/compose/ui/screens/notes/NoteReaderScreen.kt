@@ -1,7 +1,10 @@
 package com.ravikisan.platform.compose.ui.screens.notes
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,18 +12,22 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,9 +41,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.core.contract.MobileTopicResourceDto
 import com.ravikisan.platform.compose.core.design.RnDesign
+import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
+import com.ravikisan.platform.compose.ui.screens.study.ChapterExtrasState
+import com.ravikisan.platform.compose.ui.screens.study.ChapterExtrasViewModel
+import com.ravikisan.platform.compose.ui.screens.study.ChapterPostPanel
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
 
 /**
  * One note, in the website's own tab order.
@@ -45,15 +62,31 @@ import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
  * Bounds & Limits`) plus the two app-only extras that come from generated data
  * (`Tables`, `Diagrams`) and `Mindmap`. Every tab stays visible; a tab this note
  * cannot fill says so instead of disappearing, so the surface never contradicts
- * the site.
+ * the site. `Resources` (the chapter's filed documents) and the owner-only
+ * `Post` model paper close the row, loaded from the API rather than the shard.
  */
 @Composable
 fun NoteReader(
     note: TopicNote,
     unitGuide: UnitGuide?,
     onBack: () -> Unit,
+    onNavigatePath: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    // The shard id is `<class>/<subject>/<unit>/<topic>` (content dir slugs),
+    // which is the chapter scope the resources and Post endpoints resolve.
+    val parts = remember(note.id) { note.id.split("/") }
+    val classDir = parts.getOrElse(0) { "" }
+    val subjectSlug = parts.getOrElse(1) { "" }
+    val unitSlug = note.unitSlug.ifBlank { parts.getOrElse(2) { "" } }
+    val track = if (classDir.endsWith("-notes")) classDir else "$classDir-notes"
+    val isOwner = remember(context) {
+        studyAccessLevelFor(SessionManager(context.applicationContext).getUser()) == StudyAccessLevel.OWNER
+    }
+    val extrasViewModel: ChapterExtrasViewModel = hiltViewModel()
+    val extras by extrasViewModel.state.collectAsStateWithLifecycle()
+
     val paperScheme = MaterialTheme.colorScheme.copy(
         background = androidx.compose.ui.graphics.Color.White,
         onBackground = androidx.compose.ui.graphics.Color(0xFF09090B),
@@ -66,6 +99,20 @@ fun NoteReader(
         primary = androidx.compose.ui.graphics.Color(0xFF09090B),
     )
     var activeTab by rememberSaveable(note.id) { mutableStateOf(note.tabs.firstOrNull().orEmpty()) }
+
+    // The Resources shelf is chapter-scoped and comes from the API, so it is
+    // fetched when its tab is first opened; a loaded shelf (or one still
+    // loading) is not refetched on every re-open, and a failed load retries
+    // from the tab's own button or by re-opening it.
+    LaunchedEffect(note.id, activeTab) {
+        if (
+            activeTab == "Resources" &&
+            classDir.isNotBlank() && subjectSlug.isNotBlank() && unitSlug.isNotBlank() &&
+            extras.resources.isEmpty() && !extras.resourcesLoading
+        ) {
+            extrasViewModel.loadResources(classDir, subjectSlug, unitSlug)
+        }
+    }
 
     val sections = remember(note, activeTab) {
         note.sections.filter { it.tab == activeTab }
@@ -140,7 +187,7 @@ fun NoteReader(
 
             item(key = "tabs") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(note.availableTabs) { tab ->
+                    items(note.readerTabs(includePost = isOwner)) { tab ->
                         FilterChip(
                             selected = activeTab == tab,
                             onClick = { activeTab = tab },
@@ -191,6 +238,40 @@ fun NoteReader(
                         item(key = "no-mindmap") { EmptyTabNotice(activeTab) }
                     } else {
                         item(key = "mindmap") { MindmapCard(mindmap) }
+                    }
+                }
+
+                activeTab == "Resources" -> {
+                    item(key = "resources") {
+                        NoteResourcesShelf(
+                            state = extras,
+                            onRetry = { extrasViewModel.loadResources(classDir, subjectSlug, unitSlug) },
+                            onOpen = { resource ->
+                                when {
+                                    resource.url.startsWith("/") && resource.kind.equals("docx", ignoreCase = true) ->
+                                        onNavigatePath(resource.url)
+                                    resource.url.startsWith("/") ->
+                                        onNavigatePath(
+                                            "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                                        )
+                                    else -> runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url)))
+                                    }
+                                }
+                            },
+                        )
+                    }
+                }
+
+                activeTab == "Post" -> {
+                    item(key = "post") {
+                        ChapterPostPanel(
+                            chapterTitle = note.title,
+                            scope = "$track/$subjectSlug/$unitSlug",
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(560.dp),
+                        )
                     }
                 }
 
@@ -401,6 +482,82 @@ private fun MindmapCard(mindmap: NoteMindmap) {
                             )
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The chapter's filed documents (`/api/mobile/notes/resources`) inside the
+ * offline reader — the same shelf the chapter screen and the routed topic
+ * Resources tab show. Site-relative documents open through the web PDF
+ * viewer (or their own route for docx); external Drive previews go to the
+ * system handler, [onOpen] decides which.
+ */
+@Composable
+private fun NoteResourcesShelf(
+    state: ChapterExtrasState,
+    onRetry: () -> Unit,
+    onOpen: (MobileTopicResourceDto) -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(RnDesign.Hairline, scheme.outlineVariant, RnDesign.CardShape)
+            .padding(RnDesign.CardPadding),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            "Chapter Books & Resources",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        when {
+            state.resourcesLoading -> Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                Text("Loading documents…", style = MaterialTheme.typography.bodySmall)
+            }
+            state.resourcesError != null -> {
+                Text(
+                    state.resourcesError,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.error,
+                )
+                OutlinedButton(onClick = onRetry) { Text("Try again") }
+            }
+            state.resources.isEmpty() -> Text(
+                "No documents are filed under this chapter yet.",
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+            )
+            else -> state.resources.forEach { doc ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpen(doc) }
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(doc.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                        val meta = listOfNotNull(doc.kind.ifBlank { null }, doc.source.ifBlank { null }).joinToString(" · ")
+                        if (meta.isNotEmpty() || doc.description.isNotBlank()) {
+                            Text(
+                                if (doc.description.isNotBlank()) doc.description else meta,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = scheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    Text("Open", style = MaterialTheme.typography.labelMedium, color = scheme.primary)
                 }
             }
         }

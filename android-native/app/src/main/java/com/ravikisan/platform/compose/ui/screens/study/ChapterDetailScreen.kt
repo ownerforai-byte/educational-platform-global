@@ -28,6 +28,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Tab
+import android.content.Intent
+import android.net.Uri
+import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.data.local.JournalEntry
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -104,6 +109,8 @@ fun ChapterDetailScreen(
         match.topics.filter { it.slug.isNotBlank() && it.slug != "_placeholder" }
     }
     var openedTopic by rememberSaveable(unitId) { mutableStateOf<String?>(null) }
+    // Selected Documents/Post section tab (persisted per chapter).
+    var selectedSectionId by rememberSaveable(unitId) { mutableStateOf("resources") }
     val subjectShard = remember(noteIndex, classDir, subjectSlug) {
         noteIndex.classes.firstOrNull { it.slug == classDir }
             ?.subjects?.firstOrNull { it.slug == subjectSlug }
@@ -120,6 +127,7 @@ fun ChapterDetailScreen(
             note = openedNote,
             unitGuide = null,
             onBack = { openedTopic = null },
+            onNavigatePath = onNavigatePath,
         )
         return
     }
@@ -299,7 +307,94 @@ fun ChapterDetailScreen(
                         }
                     }
 
-                    // ── This chapter's own Journal and Books ──────────────
+                    // ── This chapter's Resources & Post sections ───────────
+                    item(key = "chapter-sections-header") {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = "Documents & Post",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = "Filed chapter documents and the daily model paper.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    item(key = "chapter-sections-tabs") {
+                        val isOwner = studyAccessLevelFor(
+                            SessionManager(context.applicationContext).getUser(),
+                        ) == StudyAccessLevel.OWNER
+                        // Post is owner-only, exactly like the website's tab rung;
+                        // non-owners never see the tab (the endpoint is owner-gated
+                        // server-side anyway).
+                        val sectionIds = if (isOwner) listOf("resources", "post") else listOf("resources")
+                        val selectedSection = selectedSectionId.takeIf { it in sectionIds } ?: "resources"
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ScrollableTabRow(
+                                selectedTabIndex = sectionIds.indexOf(selectedSection).coerceAtLeast(0),
+                                edgePadding = 0.dp,
+                            ) {
+                                sectionIds.forEach { id ->
+                                    val label = if (id == "resources") "Resources" else "Post"
+                                    Tab(
+                                        selected = id == selectedSection,
+                                        onClick = { selectedSectionId = id },
+                                        text = { Text(label) },
+                                    )
+                                }
+                            }
+                            when (selectedSection) {
+                                "post" -> ChapterPostPanel(
+                                    chapterTitle = displayTitle,
+                                    // The backend scope is the website track slug
+                                    // (`class-11-notes/…`), normalised like
+                                    // `chapterClassSlug` server-side.
+                                    scope = "${if (Regex("^class-\\\\d+$").matches(classSlug)) "$classSlug-notes" else classSlug}/$subjectSlug/$unitSegment",
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(560.dp),
+                                )
+                                else -> Card(Modifier.fillMaxWidth()) {
+                                    Column(
+                                        Modifier.padding(16.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Text(
+                                            "Chapter Books & Resources",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                        ChapterResourcesBody(
+                                            state = extras,
+                                            onRetry = { extrasViewModel.loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId) },
+                                            onOpen = { url ->
+                                                // Site-relative documents open through the in-app web
+                                                // PDF viewer (the same route TopicScreen's Resources
+                                                // tab uses); external Drive links open in the system
+                                                // handler.
+                                                if (url.startsWith("/")) {
+                                                    onNavigatePath(
+                                                        "/web-page?path=${Uri.encode("/pdfs/read?src=${Uri.encode(url)}&title=${Uri.encode(displayTitle)}")}",
+                                                    )
+                                                } else {
+                                                    runCatching {
+                                                        context.startActivity(
+                                                            Intent(Intent.ACTION_VIEW, Uri.parse(url)),
+                                                        )
+                                                    }
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // ── This chapter's own Journal ──────────────────────────
                     item(key = "chapter-journal") {
                         ChapterJournalCard(
                             entries = extras.journal,
@@ -307,17 +402,6 @@ fun ChapterDetailScreen(
                         )
                     }
 
-                    item(key = "chapter-books") {
-                        ChapterBooksCard(
-                            state = extras,
-                            onRetry = { extrasViewModel.loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId) },
-                            onOpen = { url ->
-                                // Site-relative documents go through the in-app web view;
-                                // Drive /preview links open externally.
-                                if (url.startsWith("/")) onNavigatePath("https://harindrasah.com.np$url") else onOpenUrl(url)
-                            },
-                        )
-                    }
                 }
             }
         }
@@ -529,7 +613,7 @@ private fun ChapterJournalCard(entries: List<JournalEntry>, onAdd: (String) -> B
 
 /** The documents filed under this chapter (native list, same rows as the website). */
 @Composable
-private fun ChapterBooksCard(
+private fun ChapterResourcesBody(
     state: ChapterExtrasState,
     onRetry: () -> Unit,
     onOpen: (String) -> Unit,

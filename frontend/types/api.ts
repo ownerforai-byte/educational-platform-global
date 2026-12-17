@@ -380,7 +380,9 @@ export interface SearchResponse {
 }
 
 export interface AIChatMessage {
-  role: "user" | "assistant" | "system";
+  /** "developer" carries invisible per-send instructions (reply style) that
+   *  ride to the model but are never rendered or persisted. */
+  role: "user" | "assistant" | "system" | "developer";
   content: string;
   /**
    * Photo data URLs (camera / gallery) attached to this message. Only the

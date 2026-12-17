@@ -74,7 +74,7 @@ export type SupportedProvider =
   | FreeLlmProviderName;
  
 export interface AIChatMessage {
-  role: "user" | "assistant" | "system";
+  role: "user" | "assistant" | "system" | "developer";
   content: string;
   /**
    * Attached photo data URLs (camera / gallery). Only the LAST user message's
@@ -599,11 +599,11 @@ class AgnesProvider implements AIProvider {
 
   private prepareMessages(messages: AIChatMessage[]): AIChatMessage[] {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
-    const rest = messages.filter((m) => m.role !== "system");
+    const rest = messages.filter((m) => m.role !== "system" && m.role !== "developer");
     return combinedSystem ? [{ role: "system", content: combinedSystem }, ...rest] : rest;
   }
 
@@ -724,11 +724,11 @@ class GroqProvider implements AIProvider {
 
   private prepareMessages(messages: AIChatMessage[]): AIChatMessage[] {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
-    const rest = messages.filter((m) => m.role !== "system");
+    const rest = messages.filter((m) => m.role !== "system" && m.role !== "developer");
     return combinedSystem ? [{ role: "system", content: combinedSystem }, ...rest] : rest;
   }
 
@@ -882,11 +882,11 @@ class OpenAICompatProvider implements AIProvider {
 
   private prepareMessages(messages: AIChatMessage[]): AIChatMessage[] {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
-    const rest = messages.filter((m) => m.role !== "system");
+    const rest = messages.filter((m) => m.role !== "system" && m.role !== "developer");
     return combinedSystem ? [{ role: "system", content: combinedSystem }, ...rest] : rest;
   }
 
@@ -992,11 +992,11 @@ class CloudflareProvider implements AIProvider {
 
   private prepareMessages(messages: AIChatMessage[]): AIChatMessage[] {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
-    const rest = messages.filter((m) => m.role !== "system");
+    const rest = messages.filter((m) => m.role !== "system" && m.role !== "developer");
     return combinedSystem ? [{ role: "system", content: combinedSystem }, ...rest] : rest;
   }
 
@@ -1100,11 +1100,11 @@ class CerebrasProvider implements AIProvider {
 
   private prepareMessages(messages: AIChatMessage[]): AIChatMessage[] {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
-    const rest = messages.filter((m) => m.role !== "system");
+    const rest = messages.filter((m) => m.role !== "system" && m.role !== "developer");
     return combinedSystem ? [{ role: "system", content: combinedSystem }, ...rest] : rest;
   }
 
@@ -1353,14 +1353,14 @@ class GeminiProvider implements AIProvider {
 
   private buildGeminiPayload(messages: AIChatMessage[]) {
     const systemPrompts = messages
-      .filter((m) => m.role === "system")
+      .filter((m) => m.role === "system" || m.role === "developer")
       .map((m) => m.content.trim())
       .filter(Boolean);
     const combinedSystem = systemPrompts.join("\n\n");
     const rawContents: Array<{ role: string; parts: any[] }> = [];
 
     for (const m of messages) {
-      if (m.role === "system") continue;
+      if (m.role === "system" || m.role === "developer") continue;
       const role = m.role === "assistant" ? "model" : "user";
       const parts: any[] = [];
 

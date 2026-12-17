@@ -98,6 +98,7 @@ import { InteractiveMarkdown } from "@/components/content/interactive-markdown";
 import { AiReplyCard } from "@/components/ai/ai-reply-card";
 import { StepCards } from "@/components/chat/step-cards";
 import { splitStepBlocks } from "@/lib/content/steps-blocks";
+import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
 import { FloatingIdeaChips } from "@/components/ai/floating-idea-chips";
 import { stripLinksForCopy } from "@/lib/ai/clean-copy";
 import { cn } from "@/lib/utils";
@@ -600,6 +601,7 @@ export function TutorConsole({
   const [sessionName, setSessionName] = useState<string>("default");
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [replyType, setReplyType] = useReplyType();
   /** Photos queued for the next message (camera / gallery). */
   const [pendingImages, setPendingImages] = useState<string[]>([]);
 
@@ -872,7 +874,11 @@ export function TutorConsole({
       abortRef.current = controller;
 
       try {
-        const payload = [systemMessageFor(effectiveMode), ...outbound];
+        const payload = [
+          systemMessageFor(effectiveMode),
+          { role: "developer", content: getReplyTypeInfo(replyType).instruction } as AIChatMessage,
+          ...outbound,
+        ];
         // LIVE streaming (owner 2026-09-30): deltas reach the student as the
         // provider generates them for both signed-in and guest users.
         let liveAcc = "";
@@ -1278,6 +1284,8 @@ export function TutorConsole({
               ))}
             </VeerSection>
 
+
+
             <VeerSection title="Focus" icon={VEER_NATURE_SECTION_ICONS.focus} border="line" scroll="x">
               {VEER_LENS_CHIPS.map((lens) => (
                 <VeerChip
@@ -1518,6 +1526,13 @@ export function TutorConsole({
           images={pendingImages}
           onRemove={(i) => setPendingImages((prev) => prev.filter((_, idx) => idx !== i))}
           className="mb-2"
+        />
+        {/* FLOATING REPLY TYPES: the four answer formats float in while the
+            student types and fade out when the draft empties. */}
+        <FloatingReplyTypeChips
+          visible={input.trim().length > 0 && !sending && !composerLocked}
+          value={replyType}
+          onChange={setReplyType}
         />
         {/* FLOATING IDEA CHIPS (owner 2026-10-12): float in the moment typing
             starts, fade out the moment the draft empties. Picking one extends
