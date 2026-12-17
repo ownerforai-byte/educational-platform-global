@@ -207,6 +207,7 @@ interface ResourcesBody {
       kind: string;
       description: string;
       source: string;
+      scope: "chapter" | "subject";
     }>;
   };
 }
@@ -226,7 +227,8 @@ describe("GET /api/mobile/notes/resources", () => {
     expect(body.data.classSlug).toBe("class-11-notes");
     expect(body.data.subjectSlug).toBe("physics");
     expect(body.data.unitSlug).toBe("gravitation");
-    const ids = body.data.items.map((item) => item.id);
+    const chapter = body.data.items.filter((item) => item.scope === "chapter");
+    const ids = chapter.map((item) => item.id);
     // Platform Physics-XI solutions doc (DOC_LOCATIONS spread source).
     expect(ids).toContain("physics-xi-u7-gravitation-solutions");
     // WebNotee chapter exercise PDF (WEBNOTEE_LOCATIONS).
@@ -235,14 +237,22 @@ describe("GET /api/mobile/notes/resources", () => {
     expect(ids).toContain("nepalenotes:11:physics:class-11-physics-gravitation-notes.html");
     // NoteSwift chapter solution PDF (generated catalog).
     expect(ids.some((id) => id.startsWith("noteswift-11-physics-gravitation:pdf:"))).toBe(true);
-    for (const item of body.data.items) {
+    for (const item of chapter) {
       expect(item.title.length).toBeGreaterThan(0);
       expect(item.url.length).toBeGreaterThan(0);
       expect(item.kind.length).toBeGreaterThan(0);
     }
-    const platform = body.data.items.find((item) => item.id === "physics-xi-u7-gravitation-solutions");
+    const platform = chapter.find((item) => item.id === "physics-xi-u7-gravitation-solutions");
     expect(platform?.source).toBe("platform");
     expect(platform?.url).toContain("gravitation");
+    // Subject-wide stream references ride along (the website's "Subject
+    // reference" stream block), scoped so the app can group them apart.
+    const refs = body.data.items.filter((item) => item.scope === "subject");
+    expect(refs.some((item) => item.id === "old-is-gold-physics-11")).toBe(true);
+    for (const item of refs) {
+      expect(item.title.length).toBeGreaterThan(0);
+      expect(item.url.length).toBeGreaterThan(0);
+    }
   });
 
   test("class-12 chapters resolve from the class-12 sources (no class-11-only webnotee)", async () => {
@@ -256,12 +266,24 @@ describe("GET /api/mobile/notes/resources", () => {
     expect(body.data.items.some((item) => item.source === "nepalenotes")).toBe(true);
   });
 
-  test("a unit with nothing filed is an honest empty list, not an error", async () => {
+  test("a unit with nothing filed is an honest list of subject-wide references only", async () => {
     const { status, body } = await getResources(
       "class=class-11&subject=physics&unit=no-such-unit",
     );
     expect(status).toBe(200);
-    expect(body.data.items).toEqual([]);
+    // No chapter-scoped documents exist for this unit...
+    expect(body.data.items.filter((item) => item.scope === "chapter")).toEqual([]);
+    // ...but the subject-wide stream references (Old is Gold bank, study
+    // hubs) still list, exactly like the website's "Subject reference"
+    // stream block beside every chapter.
+    const refs = body.data.items.filter((item) => item.scope === "subject");
+    expect(refs.length).toBeGreaterThan(0);
+    expect(refs.some((item) => item.id === "old-is-gold-physics-11")).toBe(true);
+    for (const item of body.data.items) {
+      expect(item.title.length).toBeGreaterThan(0);
+      expect(item.url.length).toBeGreaterThan(0);
+      expect(item.kind.length).toBeGreaterThan(0);
+    }
   });
 
   test("missing coordinates are a 400", async () => {

@@ -139,4 +139,6 @@ data class MobileTopicResourceDto(
     val description: String = "",
     /** Origin stream (`platform`, `webnotee`, `nepalenotes`, …). */
     val source: String = "",
+    /** `chapter` = filed under this unit; `subject` = subject-wide reference. */
+    val scope: String = "chapter",
 )

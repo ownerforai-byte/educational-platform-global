@@ -845,6 +845,12 @@ interface ChapterResourceItem {
   kind: string;
   description: string;
   source: string;
+  /**
+   * "chapter" = filed under this exact unit; "subject" = subject-wide
+   * reference (stream pool entry with no unit — Old is Gold banks, general
+   * study hubs). Mirrors the website stream block's scope split.
+   */
+  scope: "chapter" | "subject";
 }
 
 interface CatalogDoc {
@@ -960,6 +966,47 @@ function objectTableSegment(text: string, declaration: string): string {
   return text.slice(brace, matchingBraceEnd(text, brace));
 }
 
+/** The `[...]` array-literal segment of a `const NAME: Type = [...]` table. */
+function arrayTableSegment(text: string, declaration: string): string {
+  const start = text.indexOf(declaration);
+  if (start === -1) return "";
+  const eq = text.indexOf("=", start);
+  if (eq === -1) return "";
+  const bracket = text.indexOf("[", eq);
+  if (bracket === -1) return "";
+  let depth = 0;
+  let i = bracket;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === "/" && text[i + 1] === "/") {
+      const newline = text.indexOf("\n", i);
+      i = newline === -1 ? text.length : newline + 1;
+      continue;
+    }
+    if (ch === "/" && text[i + 1] === "*") {
+      const end = text.indexOf("*/", i);
+      i = end === -1 ? text.length : end + 2;
+      continue;
+    }
+    if (ch === '"') {
+      i += 1;
+      while (i < text.length && text[i] !== '"') {
+        if (text[i] === "\\") i += 1;
+        i += 1;
+      }
+      i += 1;
+      continue;
+    }
+    if (ch === "[") depth += 1;
+    if (ch === "]") {
+      depth -= 1;
+      if (depth === 0) return text.slice(bracket, i + 1);
+    }
+    i += 1;
+  }
+  return "";
+}
+
 async function loadStreamFlags(): Promise<Record<string, boolean>> {
   return contentCache.getOrLoad("mobile-chapter-resources:stream-flags:v1", CONTENT_CACHE_TTL_MS, async () => {
     const flags: Record<string, boolean> = {};
@@ -974,6 +1021,57 @@ async function loadStreamFlags(): Promise<Record<string, boolean>> {
       flags[match[1]] = match[2] === "true";
     }
     return flags;
+  });
+}
+
+/**
+ * The website stream pool's subject-wide reference entries that are NOT in
+ * the backend docs snapshot: the Old is Gold solution banks (parsed from
+ * `frontend/lib/streams/docs-catalog.ts` — the snapshot generator only emits
+ * `DOCS`, and these live in the separate `OLD_IS_GOLD_DOCS` literal). Each
+ * entry carries its class year in the title ("…(Class 11)"); entries without
+ * a year marker are treated as class 11 like the web's historical default.
+ */
+interface SubjectReferenceDoc {
+  key: string;
+  title: string;
+  subject: string;
+  description: string;
+  href: string;
+  kind: string;
+  classYear: "11" | "12";
+}
+
+async function loadOldIsGoldDocs(): Promise<SubjectReferenceDoc[]> {
+  return contentCache.getOrLoad("mobile-chapter-resources:old-is-gold:v1", CONTENT_CACHE_TTL_MS, async () => {
+    const text = await readFirstFrontendFile("lib/streams/docs-catalog.ts");
+    if (!text) return [];
+    const segment = arrayTableSegment(text, "const OLD_IS_GOLD_DOCS");
+    if (!segment) return [];
+    const driveDocPattern = /driveDoc\(\s*"([^"]+)"\s*\)/;
+    const docs: SubjectReferenceDoc[] = [];
+    const entryPattern = /\{\s*key:\s*"([^"]+)"[\s\S]*?\n\s*\},/g;
+    let match: RegExpExecArray | null;
+    while ((match = entryPattern.exec(segment)) !== null) {
+      const body = match[0];
+      const key = match[1];
+      const title = /title:\s*"((?:[^"\\]|\\.)*)"/.exec(body)?.[1] ?? "";
+      const subject = /subject:\s*"([^"]+)"/.exec(body)?.[1] ?? "";
+      const description = /description:\s*"((?:[^"\\]|\\.)*)"/.exec(body)?.[1] ?? "";
+      const driveId = driveDocPattern.exec(body)?.[1];
+      if (!driveId || !title || !subject) continue;
+      const classYear = /\(Class\s*(11|12)\)/i.exec(title)?.[1] === "12" ? "12" : "11";
+      docs.push({
+        key,
+        title: title.replace(/\\"/g, '"').replace(/\\\\/g, "\\"),
+        subject,
+        description: description.replace(/\\"/g, '"').replace(/\\\\/g, "\\"),
+        href: `https://drive.google.com/file/d/${driveId}/preview`,
+        kind: "pdf",
+        classYear,
+      });
+    }
+    return docs;
   });
 }
 
@@ -1135,7 +1233,7 @@ router.get("/resources", async (req: Request, res) => {
     const subjectLower = subject.toLowerCase();
     const unitLower = unit.toLowerCase();
 
-    const [flags, snapshot, locations, nepalenotes, noteswift, nepalieducate] = await Promise.all([
+    const [flags, snapshot, locations, nepalenotes, noteswift, nepalieducate, oldIsGold] = await Promise.all([
       loadStreamFlags(),
       loadDocsCatalogSnapshot(),
       loadChapterDocLocations(),
@@ -1148,6 +1246,7 @@ router.get("/resources", async (req: Request, res) => {
         "lib/streams/nepalieducate-catalog.generated.json",
         "mobile-chapter-resources:nepalieducate:v1",
       ),
+      loadOldIsGoldDocs(),
     ]);
     const enabled = (source: string) => flags[source] !== false;
     const subjectMatches = (value: string) => value.trim().toLowerCase() === subjectLower;
@@ -1173,6 +1272,7 @@ router.get("/resources", async (req: Request, res) => {
           kind: doc.kind,
           description: doc.description ?? "",
           source: "platform",
+          scope: "chapter",
         });
       }
     }
@@ -1189,6 +1289,7 @@ router.get("/resources", async (req: Request, res) => {
           kind: doc.kind ?? "pdf",
           description: doc.description ?? "",
           source: "webnotee",
+          scope: "chapter",
         });
       }
     }
@@ -1207,6 +1308,7 @@ router.get("/resources", async (req: Request, res) => {
           kind: "pdf",
           description: `Nepal Enotes chapter notes \u2014 streamed live from Google Drive. Source: ${record.chapterUrl}`,
           source: "nepalenotes",
+          scope: "chapter",
         });
       }
     }
@@ -1229,6 +1331,7 @@ router.get("/resources", async (req: Request, res) => {
             kind: "pdf",
             description: "",
             source,
+            scope: "chapter",
           });
         });
       }
@@ -1236,6 +1339,41 @@ router.get("/resources", async (req: Request, res) => {
     if (enabled("noteswift")) pushGenerated(noteswift, "noteswift");
     if (enabled("nepalieducate") && track === CLASS_11_TRACK) {
       pushGenerated(nepalieducate, "nepalieducate");
+    }
+
+    // Subject-wide stream references (the website stream pool's unit-less
+    // entries: Old is Gold solution banks + general study hubs filed under
+    // no unit). The web frames these as "Subject reference" blocks beside
+    // each chapter's own docs, so the app's Books tab shows the same set.
+    if (enabled("platform")) {
+      for (const doc of snapshot.docs) {
+        if ((doc.classSlug ?? CLASS_11_TRACK) !== track) continue;
+        if (!subjectMatches(doc.subject)) continue;
+        if ((locations.docLocations.get(doc.key) ?? []).includes(unitLower)) continue;
+        if (doc.kind !== "pdf" && doc.kind !== "html") continue;
+        push({
+          id: doc.key,
+          title: doc.title,
+          url: doc.href,
+          kind: doc.kind,
+          description: doc.description ?? "",
+          source: "platform",
+          scope: "subject",
+        });
+      }
+      for (const doc of oldIsGold) {
+        if (doc.classYear !== (track === CLASS_12_TRACK ? "12" : "11")) continue;
+        if (!subjectMatches(doc.subject)) continue;
+        push({
+          id: doc.key,
+          title: doc.title,
+          url: doc.href,
+          kind: doc.kind,
+          description: doc.description,
+          source: "platform",
+          scope: "subject",
+        });
+      }
     }
 
     res.setHeader("Cache-Control", CONTENT_CDN_CACHE_CONTROL);

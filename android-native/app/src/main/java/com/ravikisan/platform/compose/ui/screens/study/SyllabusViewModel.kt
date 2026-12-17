@@ -68,6 +68,8 @@ data class MobileBookEntry(
     val kind: String,
     val description: String,
     val source: String,
+    /** `chapter` = filed under this unit; `subject` = subject-wide reference. */
+    val scope: String = "chapter",
 )
 
 /**
@@ -335,13 +337,15 @@ class SyllabusViewModel @Inject constructor(
                         }
                         for (item in items.orEmpty()) {
                             if (item.url.isBlank() || !seen.add(item.url)) continue
+                            val subjectWide = item.scope == "subject"
                             entries += MobileBookEntry(
-                                unitTitle = unit.title,
+                                unitTitle = if (subjectWide) SUBJECT_REFERENCE_GROUP else unit.title,
                                 title = item.title,
                                 url = item.url,
                                 kind = item.kind,
                                 description = item.description,
                                 source = item.source,
+                                scope = if (subjectWide) "subject" else "chapter",
                             )
                         }
                     }
@@ -470,6 +474,13 @@ class SyllabusViewModel @Inject constructor(
         const val CONCURRENCY = 6
     }
 }
+
+/**
+ * Group label for subject-wide stream references (Old is Gold banks, study
+ * hubs): the web frames these as "Subject reference" blocks beside each
+ * chapter's own docs, so they file under one shared group here.
+ */
+const val SUBJECT_REFERENCE_GROUP = "Subject reference"
 
 /** No-op session for the JVM-test seam (a signed-out/guest viewer). */
 private object GuestSessionStore : SessionStore {

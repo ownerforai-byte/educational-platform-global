@@ -667,7 +667,14 @@ private fun BooksTabBody(
                 "No books filed yet",
                 "Documents for this subject's units will appear here once they are filed on the platform.",
             )
-            else -> state.books.groupBy { it.unitTitle }.forEach { (unitTitle, entries) ->
+            else -> {
+                // Unit groups first (syllabus order), then the subject-wide
+                // references (Old is Gold banks, study hubs) as their own
+                // group — the website stream block's scope split.
+                val grouped = state.books.groupBy { it.unitTitle }
+                val unitGroups = grouped.filterKeys { it != SUBJECT_REFERENCE_GROUP }
+                val referenceGroup = grouped[SUBJECT_REFERENCE_GROUP]?.let { listOf(SUBJECT_REFERENCE_GROUP to it) }.orEmpty()
+                (unitGroups + referenceGroup).forEach { (unitTitle, entries) ->
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
@@ -717,6 +724,7 @@ private fun BooksTabBody(
                             }
                         }
                     }
+                }
                 }
             }
         }

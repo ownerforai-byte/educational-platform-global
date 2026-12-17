@@ -247,6 +247,7 @@ export const mobileTopicResourceItemSchema = z.object({
   kind: z.string(),
   description: z.string(),
   source: z.string(),
+  scope: z.enum(["chapter", "subject"]).default("chapter"),
 });
 
 export const mobileTopicResourcesResponseSchema = z.object({
