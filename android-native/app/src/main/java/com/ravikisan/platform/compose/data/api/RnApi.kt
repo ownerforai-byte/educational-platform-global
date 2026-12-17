@@ -207,26 +207,30 @@ interface RnApi {
     @GET("api/mobile/home")
     suspend fun mobileHome(): Response<MobileHomeResponse>
 
-    /** `GET /api/community/feed` - public community posts (no auth). */
+    /**
+     * `GET /api/community/feed` - public community posts (no auth).
+     * Default bodies keep the shared JVM fakes compiling (the repo's
+     * [mobileTopicConcept] pattern); real fakes override them.
+     */
     @GET("api/community/feed")
     suspend fun communityFeed(
         @Query("cursor") cursor: Int? = null,
         @Query("limit") limit: Int? = null,
-    ): Response<CommunityFeedResponse>
+    ): Response<CommunityFeedResponse> = throw UnsupportedOperationException("Fake must override communityFeed")
 
     /** `GET /api/community/feed/mine` - my own posts (auth). */
     @GET("api/community/feed/mine")
     suspend fun communityFeedMine(
         @Header("Authorization") authorization: String? = null,
         @Query("cursor") cursor: Int? = null,
-    ): Response<CommunityFeedResponse>
+    ): Response<CommunityFeedResponse> = throw UnsupportedOperationException("Fake must override communityFeedMine")
 
     /** `GET /api/community/feed/saved` - posts I saved (auth). */
     @GET("api/community/feed/saved")
     suspend fun communityFeedSaved(
         @Header("Authorization") authorization: String? = null,
         @Query("cursor") cursor: Int? = null,
-    ): Response<CommunityFeedResponse>
+    ): Response<CommunityFeedResponse> = throw UnsupportedOperationException("Fake must override communityFeedSaved")
 
     /** `GET /api/community/notifications` — social notification feed (auth required). */
     @GET("api/community/notifications")

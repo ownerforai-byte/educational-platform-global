@@ -139,7 +139,7 @@ class CurriculumWave1BatchTest {
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .map { it.name }
             .sorted()
-        assertEquals(listOf("id", "order", "slug", "title", "topicCount"), fields)
+        assertEquals(listOf("hours", "id", "introducedIn", "order", "slug", "syllabusId", "title", "topicCount", "topics"), fields)
     }
 
     // ── THEORY surface: what is reachable and what remains blocked ────────
