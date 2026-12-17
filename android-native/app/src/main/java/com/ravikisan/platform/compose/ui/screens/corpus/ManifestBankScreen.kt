@@ -183,7 +183,7 @@ private fun MobilePyqItemDto.toRow() = BankRow(
 private fun MobileFormulaItemDto.toRow() = BankRow(
     id = id,
     title = title,
-    meta = listOf(classDir, subject, unit).joinToString(" · ") + " · $formulaCount formulas",
+    meta = listOf(classDir, subject, unit).filterNotNull().joinToString(" · ") + " · $formulaCount formulas",
 )
 
 @Composable

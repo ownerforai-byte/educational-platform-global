@@ -111,7 +111,7 @@ export default async function SubjectPage({
           <div className="space-y-4">
             {syllabusSubject.units.map((unit) => (
               <div key={unit.id} className="rounded-2xl border border-border/70 bg-card p-4">
-                <p className="text-sm font-semibold text-foreground">{unit.title}</p>
+                <p className="text-base font-bold tracking-tight text-foreground">{unit.title}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {getUnitTopicEntries(unit).map((topic) => (
                     <Link

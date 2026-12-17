@@ -82,11 +82,11 @@ export function OfficialSyllabusPanel({
                     </span>
                   ) : null}
                   {unitHref ? (
-                    <Link href={unitHref} className="font-semibold text-primary hover:underline">
+                    <Link href={unitHref} className="text-base font-bold text-primary hover:underline">
                       Unit {unitIndex + 1}: {unit.title}
                     </Link>
                   ) : (
-                    <h3 className="font-semibold text-primary">
+                    <h3 className="text-base font-bold text-primary">
                       Unit {unitIndex + 1}: {unit.title}
                     </h3>
                   )}

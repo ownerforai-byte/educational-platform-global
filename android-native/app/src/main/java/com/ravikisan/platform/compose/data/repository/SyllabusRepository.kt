@@ -17,6 +17,7 @@ import com.ravikisan.platform.compose.core.contract.MobileUnitDto
 import com.ravikisan.platform.compose.core.contract.RNoteResponse
 import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
 import com.ravikisan.platform.compose.data.api.RnApi
+import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -35,6 +36,22 @@ class SyllabusRepository(
     private val cache: StudyCache,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
+
+    /**
+     * Background-revalidation scope. Owned by the repository (a singleton via
+     * Hilt) and cancelled never — revalidations are fire-and-forget and every
+     * one of them is idempotent, so an app-lifetime scope is the right home.
+     */
+    private val scope = kotlinx.coroutines.CoroutineScope(
+        kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO,
+    )
+
+    companion object {
+        /** A cached copy younger than this is served instantly + revalidated. */
+        const val FRESH_WINDOW_MS: Long = 5 * 60_000L
+
+        const val SYLLABUS_CACHE_KEY: String = "mobile-syllabus:v1"
+    }
 
     sealed class Result {
         /** Live fetch succeeded. */
@@ -309,6 +326,14 @@ class SyllabusRepository(
 
     // ── Generic fetch → cache → fallback engine ───────────────────────────
 
+    /**
+     * Cache-first with background revalidation: a copy saved within
+     * [FRESH_WINDOW_MS] is served instantly and refreshed in the background
+     * (the UI swaps to the fresh payload when it lands); a stale copy is
+     * served while the network call runs; nothing cached means a straight
+     * network fetch. This is what keeps repeat syllabus/unit visits instant
+     * instead of round-tripping the API every time.
+     */
     private suspend fun <T, P : Payload> fetchAndCache(
         cacheKey: String,
         fetch: suspend () -> retrofit2.Response<T>,
@@ -318,7 +343,17 @@ class SyllabusRepository(
         notFoundMessage: String? = null,
         cacheWrite: Boolean = true,
     ): Result {
-        // 1. Try the network first.
+        // 1. Fresh cache hit → serve now, revalidate in the background.
+        val cachedEntry = runCatching { cache.get(cacheKey) }.getOrNull()
+        val cachedPayload = cachedEntry?.json?.takeIf { it.isNotBlank() }?.let { raw ->
+            runCatching { decodeAny(cacheKey, raw) }.getOrNull()
+        }
+        val cachedAt = cachedEntry?.updatedAt ?: 0L
+        if (cachedPayload != null && System.currentTimeMillis() - cachedAt < FRESH_WINDOW_MS) {
+            revalidate(cacheKey, fetch, extract, encode, cacheWrite)
+            return Result.Cached(cachedPayload, System.currentTimeMillis() - cachedAt)
+        }
+        // 2. Stale cache or cold start → network first, cache as fallback.
         val network = runCatching { fetch() }
         val response = network.getOrNull()
         if (response != null) {
@@ -338,8 +373,30 @@ class SyllabusRepository(
                 }
             }
         }
-        // 2. Fall back to the offline cache.
-        return loadCached(cacheKey, fallbackMessage = "Couldn't reach the server")
+        // 3. Network failed → serve whatever copy we have (however stale).
+        if (cachedPayload != null) {
+            return Result.Cached(cachedPayload, System.currentTimeMillis() - cachedAt)
+        }
+        return Result.Unavailable("Couldn't reach the server")
+    }
+
+    /**
+     * Background refresh for a fresh-cache hit. Failures are swallowed: the
+     * served copy stays valid and the next navigation retries.
+     */
+    private fun <T, P : Payload> revalidate(
+        cacheKey: String,
+        fetch: suspend () -> retrofit2.Response<T>,
+        extract: (T) -> P?,
+        encode: (P) -> String,
+        cacheWrite: Boolean,
+    ) {
+        scope.launch {
+            val response = runCatching { fetch() }.getOrNull() ?: return@launch
+            if (!response.isSuccessful) return@launch
+            val payload = response.body()?.let(extract) ?: return@launch
+            if (cacheWrite) cache.put(cacheKey, encode(payload), System.currentTimeMillis())
+        }
     }
 
     /** Force the cached path (tests + manual refresh fallback). */
@@ -388,9 +445,5 @@ class SyllabusRepository(
     /** Sign-out / corrupt-cache recovery for one payload kind. */
     suspend fun clearCache(cacheKey: String = SYLLABUS_CACHE_KEY) {
         cache.delete(cacheKey)
-    }
-
-    companion object {
-        const val SYLLABUS_CACHE_KEY: String = "mobile-syllabus:v1"
     }
 }

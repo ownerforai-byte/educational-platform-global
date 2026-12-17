@@ -41,7 +41,7 @@ export default function SubjectPage() {
             <div className="flex items-center gap-3">
               <Layers className="w-5 h-5 text-green-600" />
               <div>
-                <p className="font-semibold">{unit.title}</p>
+                <p className="text-base font-bold">{unit.title}</p>
                 <p className="text-sm text-gray-600">
                   {unit.topics.length} topics {unit.hours && `· ${unit.hours} hours`}
                 </p>

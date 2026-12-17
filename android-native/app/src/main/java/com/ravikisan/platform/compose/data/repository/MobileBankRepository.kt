@@ -104,7 +104,7 @@ class MobileBankRepository @Inject constructor(
         val formulas = file?.body()?.data?.formulas.orEmpty().filter { it.isNotBlank() }
         if (formulas.isEmpty()) return null
         return FormulaSheetUnit(
-            id = row.unit,
+            id = row.unit.orEmpty(),
             title = file?.body()?.data?.title?.ifBlank { row.title } ?: row.title,
             topics = listOf(FormulaSheetTopic(title = row.title, formulas = formulas)),
         )

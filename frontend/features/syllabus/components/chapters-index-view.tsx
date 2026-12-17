@@ -72,7 +72,7 @@ export function ChaptersIndexView({
                           Added in {unit.introducedIn} BS
                         </span>
                       )}
-                      <h3 className="font-semibold">{unit.title}</h3>
+                      <h3 className="text-base font-bold tracking-tight">{unit.title}</h3>
                     </div>
                     {typeof unit.hours === "number" && (
                       <p className="text-xs text-muted-foreground">

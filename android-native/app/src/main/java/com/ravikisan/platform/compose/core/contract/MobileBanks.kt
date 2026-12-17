@@ -75,7 +75,8 @@ data class MobileFormulaItemDto(
     val id: String,
     @SerialName("class") val classDir: String,
     val subject: String,
-    val unit: String,
+    /** Nullable: some sheets sit directly under the subject (no unit segment). */
+    val unit: String? = null,
     val title: String,
     val formulaCount: Int = 0,
 )

@@ -304,7 +304,11 @@ object Routes {
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String): String {
         val raw = runCatching { android.net.Uri.decode(unitId) }.getOrDefault(unitId)
-        return "study/${android.net.Uri.encode(raw)}"
+        // The canonical unit id is `<class>:<subject>:<slug>`; Uri.encode
+        // leaves ':' alone, but an explicit %3A keeps the single-segment
+        // `study/{unitId}` argument unambiguous for the route parser.
+        val encoded = raw.replace(":", "%3A")
+        return "study/${android.net.Uri.encode(encoded)}"
     }
 
     /** Helper for opening a unit's chapter-detail screen (subject-hub unit card). */
@@ -1338,7 +1342,9 @@ fun RnNavHost() {
                 route = Routes.STUDY_UNIT,
                 arguments = listOf(navArgument("unitId") { type = NavType.StringType }),
             ) { entry ->
-                val unitId = entry.arguments?.getString("unitId").orEmpty()
+                val unitId = runCatching {
+                    android.net.Uri.decode(entry.arguments?.getString("unitId").orEmpty())
+                }.getOrDefault(entry.arguments?.getString("unitId").orEmpty())
                 StudyUnitScreen(
                     unitId = unitId,
                     onBack = { navController.popBackSafely() },

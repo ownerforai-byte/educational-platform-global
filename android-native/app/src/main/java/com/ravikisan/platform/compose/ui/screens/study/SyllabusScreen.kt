@@ -180,7 +180,7 @@ private fun LowerUnitList(
                 subtitle = "${unit.topics.size} Topic${if (unit.topics.size == 1) "" else "s"}" +
                     (unit.hours?.let { " · $it teaching hours" } ?: ""),
                 action = "Open Unit Topics",
-                onClick = { onOpenUnit("${klass.slug}:${subject.slug}:${unit.id}") },
+                onClick = { onOpenUnit(unitRouteId(klass.slug, subject.slug, unit.id)) },
             )
         }
     }
@@ -279,7 +279,7 @@ private fun UnitList(
                         title = "Unit ${unit.order} · ${unit.title}",
                         subtitle = "${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
                         action = "Open Unit Chapters & Topics",
-                        onClick = { onOpenUnit("${klass.slug}:${subject.slug}:${unit.slug}") },
+                        onClick = { onOpenUnit(unitRouteId(klass.slug, subject.slug, unit.slug)) },
                     )
                 }
             }

@@ -8,7 +8,7 @@ import {
   mobileFormulasResponseSchema,
 } from "../contracts/public-schemas.js";
 import { cursorPage, parseCursorPagination } from "./pagination.js";
-import { coordsOf, loadContentManifest, notesOf, safeContentPath, titleOf } from "./manifest.js";
+import { coordsOf, lineCountOf, loadContentManifest, notesOf, safeContentPath, titleOf } from "./manifest.js";
 
 /**
  * GET /api/mobile/formulas?class=&subject=&unit=&limit=&cursor= — the formula
@@ -35,7 +35,7 @@ interface FormulaRow {
   id: string;
   class: string;
   subject: string;
-  unit: string;
+  unit: string | null;
   title: string;
   formulaCount: number;
 }
@@ -45,14 +45,14 @@ async function loadCatalog(): Promise<FormulaRow[]> {
   const rows: FormulaRow[] = [];
   for (const entry of manifest) {
     const coords = coordsOf(entry.path, PREFIX);
-    if (!coords || !coords.unit) continue;
+    if (!coords) continue;
     rows.push({
       id: entry.path,
       class: coords.classDir,
       subject: coords.subject,
       unit: coords.unit,
       title: titleOf(entry),
-      formulaCount: notesOf(entry).length,
+      formulaCount: lineCountOf(entry),
     });
   }
   rows.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -98,10 +98,22 @@ router.get("/file", requireAuth, requireTier("plus"), async (req: Request, res: 
       return;
     }
     const raw = await readFile(resolveDataPath(...segments), "utf-8");
-    const parsed = JSON.parse(raw) as { title?: unknown; notes?: unknown };
-    const formulas = Array.isArray(parsed.notes)
-      ? parsed.notes.filter((n): n is string => typeof n === "string")
+    // Sheets ship `notes: string[]` of `$$…$$` lines today; tolerate future
+    // structured rows the same way /api/mobile/pyqs/file does, and fall back
+    // to the manifest mirror only when the file itself carries nothing.
+    const parsed = JSON.parse(raw) as { title?: unknown; notes?: unknown; formulas?: unknown };
+    const fromFile = Array.isArray(parsed.notes) || Array.isArray(parsed.formulas)
+      ? (parsed.notes ?? parsed.formulas)
+      : null;
+    let formulas: string[] = Array.isArray(fromFile)
+      ? fromFile.filter((n): n is string => typeof n === "string" && n.trim().length > 0)
       : [];
+    if (formulas.length === 0) {
+      // Manifest mirror fallback: some corpora carry the lines only inline.
+      const manifest = await loadContentManifest();
+      const entry = manifest.find((e) => e.path === segments.join("/"));
+      if (entry) formulas = notesOf(entry);
+    }
     res.setHeader("Cache-Control", "private, no-store");
     const body = {
       ok: true as const,

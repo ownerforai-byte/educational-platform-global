@@ -1,5 +1,6 @@
 import { readFile } from "fs/promises";
-import { CONTENT_CACHE_TTL_MS, contentCache } from "../../lib/cache.js";
+import { contentCache } from "../../lib/cache.js";
+import { loadManifestSnapshot } from "../../lib/manifest-snapshot.js";
 import { resolveDataPath } from "../../utils/paths";
 
 /**
@@ -24,6 +25,13 @@ export interface ManifestEntry {
     source?: unknown;
     notes?: unknown;
     /**
+     * Structured question rows (`{ question, marks, solution }`) carried by
+     * `practice/questions/**` entries in the current corpus generation. The
+     * catalog counts them via [lineCountOf]; the /file routes read the source
+     * files for the full payloads.
+     */
+    questions?: unknown;
+    /**
      * Pre-built mind-map tree carried by `visuals/mindmaps/**` entries
      * (`{ id, label, children? }`). ADDITIVE (Wave 3 cluster E): the mobile
      * mindmap catalog reads this inline tree — no tree builder is ported.
@@ -43,22 +51,70 @@ export function mindmapRootOf(entry: ManifestEntry): unknown {
 
 /** Load (and cache) the shared content manifest. Empty array if absent. */
 export async function loadContentManifest(): Promise<ManifestEntry[]> {
-  return contentCache.getOrLoad("mobile-manifest:content", CONTENT_CACHE_TTL_MS, async () => {
-    try {
-      const raw = await readFile(resolveDataPath("content", "manifest.json"), "utf-8");
-      const parsed = JSON.parse(raw) as unknown;
-      return Array.isArray(parsed) ? (parsed as ManifestEntry[]) : [];
-    } catch {
-      // The manifest is a generated artifact; a deploy without it must degrade
-      // to an honest empty catalog, never a 500.
-      return [];
-    }
-  });
+  return contentCache.getOrLoad(
+    "mobile-manifest:content",
+    CONTENT_MANIFEST_CACHE_TTL_MS,
+    async () => {
+      const sourcePath = resolveDataPath("content", "manifest.json");
+      try {
+        // Fast path: a sidecar snapshot of the PARSED manifest (rebuilt only
+        // when the source file's mtime/size changes) keeps restarts and TTL
+        // expirations off the multi-second 38MB JSON.parse.
+        const snapshot = await loadManifestSnapshot<ManifestEntry>(sourcePath);
+        if (snapshot) return snapshot;
+      } catch {
+        // Snapshot plumbing is best-effort; fall through to the raw read.
+      }
+      try {
+        const raw = await readFile(sourcePath, "utf-8");
+        const parsed = JSON.parse(raw) as unknown;
+        return Array.isArray(parsed) ? (parsed as ManifestEntry[]) : [];
+      } catch {
+        // The manifest is a generated artifact; a deploy without it must degrade
+        // to an honest empty catalog, never a 500.
+        return [];
+      }
+    },
+    // Serve stale while a background re-parse refreshes it: a request NEVER
+    // blocks on the 38MB parse after the first load.
+    CONTENT_MANIFEST_STALE_MS,
+  );
 }
+
+/**
+ * Manifest cache windows. The manifest is a generated artifact that only
+ * changes between deploys, so the in-process window can be long; the disk
+ * snapshot (lib/manifest-snapshot.ts) makes even the rebuild cheap.
+ */
+export const CONTENT_MANIFEST_CACHE_TTL_MS = 10 * 60_000;
+export const CONTENT_MANIFEST_STALE_MS = 24 * 60 * 60_000;
 
 /** String array out of a manifest entry's `notes` field (or []). */
 export function notesOf(entry: ManifestEntry): string[] {
   return Array.isArray(entry.data.notes) ? entry.data.notes.filter((n): n is string => typeof n === "string") : [];
+}
+
+/**
+ * Count of question/formula lines an entry carries, tolerating BOTH payload
+ * shapes the corpus ships: legacy `notes: string[]` lines and the structured
+ * `questions: [{ question, marks, solution }]` rows (366 of 383 PYQ files).
+ * The manifest mirrors `notes` for the legacy shape only, so without this the
+ * catalog under-counts (or shows 0) for every structured entry.
+ */
+export function lineCountOf(entry: ManifestEntry): number {
+  const notes = notesOf(entry).length;
+  if (notes > 0) return notes;
+  const questions = entry.data.questions;
+  if (!Array.isArray(questions)) return 0;
+  return questions.filter((q) => {
+    if (typeof q === "string") return q.trim().length > 0;
+    return (
+      q !== null &&
+      typeof q === "object" &&
+      typeof (q as { question?: unknown }).question === "string" &&
+      (q as { question: string }).question.trim().length > 0
+    );
+  }).length;
 }
 
 /** Title out of a manifest entry (or a fallback built from the file name). */

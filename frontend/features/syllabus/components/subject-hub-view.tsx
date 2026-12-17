@@ -105,7 +105,7 @@ export async function SubjectHubView({
 
                 {/* The addition date marks this one unit — in front of its
                     title, not a corner stamp over the whole topic card. */}
-                <h3 className="text-base font-bold text-foreground mt-3 group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-extrabold tracking-tight text-foreground mt-3 group-hover:text-primary transition-colors">
                   {typeof unit.introducedIn === "number" && (
                     <span
                       className="mr-2 inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 align-middle text-[10px] font-semibold text-sky-700 dark:text-sky-300"
@@ -123,7 +123,7 @@ export async function SubjectHubView({
                 {/* Topics Preview */}
                 <div className="mt-3 pt-3 border-t border-border/50 flex flex-wrap gap-1">
                   {unit.topicEntries.slice(0, 3).map((t) => (
-                    <span key={t.slug} className="text-[10px] px-2 py-0.5 rounded-md bg-muted/60 text-foreground/80 truncate max-w-[200px]">
+                    <span key={t.slug} className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-muted/60 text-foreground/90 truncate max-w-[200px]">
                       {t.title}
                     </span>
                   ))}

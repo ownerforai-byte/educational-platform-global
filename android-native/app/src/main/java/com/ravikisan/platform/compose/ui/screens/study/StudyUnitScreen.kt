@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,7 +18,6 @@ import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,7 +29,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,9 +42,11 @@ import com.ravikisan.platform.compose.ui.components.reader.NoteSection
 import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
 
 /**
- * Study unit screen — renders the shared website chapter/topic study experience
- * (`/{track}/{subject}/chapters/{unit}`) inside native chrome with shared
- * Firebase session authentication, plus offline Room-cached [NoteReader] fallback.
+ * Study unit screen — ONE merged reading experience for every unit: the native
+ * [NoteReader] notes on top (offline Room-cached), the shared website chapter
+ * (`/{track}/{subject}/chapters/{unit}`) webview merged underneath. No split
+ * screens or mode toggle: the webview always sits at the bottom; it takes the
+ * full screen only when there are no native notes for the unit.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,20 +57,16 @@ fun StudyUnitScreen(
     viewModel: StudyUnitViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var preferInteractiveWeb by rememberSaveable(unitId) { mutableStateOf(false) }
 
     LaunchedEffect(unitId) { viewModel.load(unitId) }
 
-    val showOfflineNotes = state.noteFromCache && state.sections.isNotEmpty()
-    // Default to native Kotlin NoteReader + JLaTeXMath whenever native sections are loaded
-    // (or still loading); fall back to full interactive web chapter if no r-notes row exists.
-    val showNativeReader = showOfflineNotes || (!preferInteractiveWeb &&
-        (state.loading || state.error != null || state.sections.isNotEmpty() || state.webPath.isBlank()))
+    // Merged view: native notes on top when they exist, webview merged below.
+    val webMerged = state.webPath.isNotBlank() && state.sections.isNotEmpty()
     val displayTitle = state.unit?.title
         ?: state.unitSlug.replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Study Unit" }
 
-    LaunchedEffect(unitId, displayTitle, state.subjectSlug, preferInteractiveWeb, state.noteIntro, state.sections) {
-        val readerLabel = if (showNativeReader) "Native Study Notes" else "Interactive Web Chapter"
+    LaunchedEffect(unitId, displayTitle, state.subjectSlug, state.noteIntro, state.sections) {
+        val readerLabel = if (state.sections.isNotEmpty()) "Native Study Notes" else "Interactive Web Chapter"
         val headings = state.sections.mapNotNull { it.heading.trim().takeIf { h -> h.isNotEmpty() } }.take(6)
         val excerpt = state.noteIntro.trim().ifBlank {
             state.sections.firstOrNull()?.paragraphs?.firstOrNull()?.trim().orEmpty()
@@ -149,130 +146,125 @@ fun StudyUnitScreen(
                             tint = if (bookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (state.webPath.isNotBlank() && state.sections.isNotEmpty() && !showOfflineNotes) {
-                        FilterChip(
-                            selected = !showNativeReader,
-                            onClick = { preferInteractiveWeb = showNativeReader },
-                            label = { Text(if (showNativeReader) "Interactive" else "Native Notes") },
-                            modifier = Modifier.padding(end = 8.dp),
-                        )
-                    }
                 },
             )
         },
     ) { innerPadding ->
-        if (!showNativeReader && state.webPath.isNotBlank()) {
-            EmbeddedWebsiteContent(
+        when {
+            // Nothing loaded yet and nothing to show — plain loading state.
+            state.webPath.isBlank() && state.sections.isEmpty() && state.loading -> Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("Loading unit…", style = MaterialTheme.typography.titleMedium)
+            }
+
+            // No native notes: the website chapter alone, full screen.
+            !webMerged && state.webPath.isNotBlank() -> EmbeddedWebsiteContent(
                 path = state.webPath,
                 title = displayTitle,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
                 onNavigatePath = onNavigatePath,
-                onFallbackRequested = if (state.sections.isNotEmpty()) {
-                    { preferInteractiveWeb = false }
-                } else {
-                    null
-                },
+                onFallbackRequested = null,
             )
-        } else {
-            LazyColumn(
+
+            // Merged view: native notes on top (55%), website chapter at the
+            // bottom (45%) — one screen, webview always last.
+            else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                item {
-                    when {
-                        state.loading -> Text(
-                            "Loading unit…",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        state.error != null -> Column {
-                            Text(
-                                state.error.orEmpty(),
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(0.55f),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    item {
+                        when {
+                            state.loading -> Text(
+                                "Loading unit…",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.error,
                             )
-                            Spacer(Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { viewModel.load(unitId) }) {
-                                    Text("Retry")
-                                }
-                                if (state.webPath.isNotBlank()) {
-                                    Button(onClick = { preferInteractiveWeb = true }) {
-                                        Text("Open Interactive View")
-                                    }
-                                }
-                            }
-                        }
-                        else -> state.unit?.let { unit ->
-                            Text(
-                                unit.title,
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            if (state.fromCache || state.noteFromCache) {
-                                Spacer(Modifier.height(4.dp))
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        Icons.Filled.CloudOff,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.height(16.dp),
-                                    )
-                                    Text(
-                                        "  Offline — showing saved copy",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                val activeUnit = state.unit
-                if (state.error == null && activeUnit != null) {
-                    val unit = activeUnit
-                    if (state.sections.isEmpty() && !state.loading) {
-                        item {
-                            Column(modifier = Modifier.fillMaxWidth()) {
+                            state.error != null -> Column {
                                 Text(
-                                    "No native notes are published for this unit yet.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    state.error.orEmpty(),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.error,
                                 )
-                                if (state.webPath.isNotBlank()) {
-                                    Spacer(Modifier.height(8.dp))
-                                    Button(onClick = { preferInteractiveWeb = true }) {
-                                        Text("Open Full Study View")
+                                Spacer(Modifier.height(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Button(onClick = { viewModel.load(unitId) }) {
+                                        Text("Retry")
+                                    }
+                                }
+                            }
+                            else -> state.unit?.let { unit ->
+                                Text(
+                                    unit.title,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                if (state.fromCache || state.noteFromCache) {
+                                    Spacer(Modifier.height(4.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            Icons.Filled.CloudOff,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.height(16.dp),
+                                        )
+                                        Text(
+                                            "  Offline — showing saved copy",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
                                     }
                                 }
                             }
                         }
-                    } else {
-                        item {
-                            NoteReader(
-                                title = state.noteTitle.ifBlank { unit.title },
-                                intro = state.noteIntro,
-                                sections = state.sections.map { section ->
-                                    NoteSection(heading = section.heading, paragraphs = section.paragraphs)
-                                },
-                            )
-                        }
                     }
-                    if (onNavigatePath != null) {
-                        item {
-                            Button(
-                                onClick = { onNavigatePath.invoke("/downloads") },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text("Open Offline Study Packs")
+                    state.unit?.let { unit ->
+                        if (state.sections.isNotEmpty()) {
+                            item {
+                                NoteReader(
+                                    title = state.noteTitle.ifBlank { unit.title },
+                                    intro = state.noteIntro,
+                                    sections = state.sections.map { section ->
+                                        NoteSection(heading = section.heading, paragraphs = section.paragraphs)
+                                    },
+                                )
+                            }
+                        }
+                        if (onNavigatePath != null) {
+                            item {
+                                Button(
+                                    onClick = { onNavigatePath.invoke("/downloads") },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text("Open Offline Study Packs")
+                                }
                             }
                         }
                     }
                 }
+                // Merged web section — always at the BOTTOM.
+                EmbeddedWebsiteContent(
+                    path = state.webPath,
+                    title = displayTitle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(0.45f)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    onNavigatePath = onNavigatePath,
+                    onFallbackRequested = null,
+                )
             }
         }
     }

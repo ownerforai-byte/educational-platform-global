@@ -76,6 +76,18 @@ data class CurriculumEntry(
 enum class CurriculumSurface { SYLLABUS, SUBJECTS, CLASS_HUB, SUBJECT_HUB, THEORY }
 
 /**
+ * Canonical study-unit route id: `<classSlug>:<subjectSlug>:<unitSlug>`.
+ * Every syllabus surface builds unit links through this one helper so a unit
+ * row opens the same study page everywhere (Learn list, subject hub Chapters
+ * tab, the official-syllabus panel, and the bundled lower-grade hubs). The
+ * unit slug is the caller's choice — DB `slug` for API units, bundled `id`
+ * for lower grades — because [StudyUnitViewModel] resolves both, and the
+ * route parser accepts exactly this 3-part shape.
+ */
+internal fun unitRouteId(classSlug: String, subjectSlug: String, unitSlug: String): String =
+    "$classSlug:$subjectSlug:$unitSlug"
+
+/**
  * Canonical path map + the single-segment slug encoding the parent-owned pattern
  * routes (`class-hub/{slug}`, `class-hub/{slug}/theory`) carry.
  *
@@ -295,7 +307,7 @@ private fun SurfaceContent(
     val klass = state.tree.firstOrNull { matchesClassTrack(it.slug, entry.classSlug) }
     val subject = klass?.subjects?.firstOrNull { it.slug == entry.subjectSlug }
     when (entry.surface) {
-        CurriculumSurface.SYLLABUS -> SyllabusSurface(state, viewModel, onNavigatePath)
+        CurriculumSurface.SYLLABUS -> SyllabusSurface(state, viewModel, onOpenUnit, onNavigatePath)
         CurriculumSurface.SUBJECTS -> SubjectsSurface(state, viewModel, onNavigatePath)
         CurriculumSurface.CLASS_HUB ->
             if (lowerClass != null) LowerClassHubSurface(entry, lowerClass, onNavigatePath)
@@ -370,6 +382,9 @@ private fun LowerSubjectHubSurface(
                         topicCount = unit.topics.size,
                     )
                 },
+                onOpenUnit = { unitSlug ->
+                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
+                },
             )
         }
         item {
@@ -390,7 +405,7 @@ private fun LowerSubjectHubSurface(
                 order = index + 1,
                 title = unit.title,
                 topics = unit.topics.size,
-                onClick = { onOpenUnit("${entry.classSlug}:${entry.subjectSlug}:${unit.id}") },
+                onClick = { onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unit.id)) },
             )
         }
     }
@@ -569,6 +584,9 @@ private fun SubjectHubSurface(
                                 heading = "Complete Official Subject Syllabus",
                                 description = "Official Curriculum Development Centre (CDC) syllabus guidelines. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
                                 units = state.units,
+                                onOpenUnit = { unitSlug ->
+                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
+                                },
                             )
                             // displayTab only reaches index 4 for non-science
                             // subjects (science taps navigate away above).
@@ -645,6 +663,7 @@ private fun TheorySurface(
 private fun SyllabusSurface(
     state: SyllabusUiState,
     viewModel: SyllabusViewModel,
+    onOpenUnit: (String) -> Unit,
     onNavigatePath: (String) -> Unit,
 ) {
     SurfaceScaffold(
@@ -1097,6 +1116,7 @@ private fun OfficialSyllabusPanelCard(
     heading: String,
     description: String,
     units: List<com.ravikisan.platform.compose.core.contract.MobileUnitDto>,
+    onOpenUnit: ((unitSlug: String) -> Unit)? = null,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -1118,8 +1138,15 @@ private fun OfficialSyllabusPanelCard(
                 )
             } else {
                 units.forEach { unit ->
+                    val open = onOpenUnit
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                        modifier = if (open != null) {
+                            Modifier.fillMaxWidth()
+                                .padding(vertical = 6.dp)
+                                .clickable { open(unit.slug) }
+                        } else {
+                            Modifier.fillMaxWidth().padding(vertical = 6.dp)
+                        },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(

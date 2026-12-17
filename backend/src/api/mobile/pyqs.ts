@@ -8,7 +8,14 @@ import {
   mobilePyqsResponseSchema,
 } from "../contracts/public-schemas.js";
 import { cursorPage, parseCursorPagination } from "./pagination.js";
-import { coordsOf, loadContentManifest, notesOf, safeContentPath, titleOf, yearOfFile } from "./manifest.js";
+import {
+  coordsOf,
+  lineCountOf,
+  loadContentManifest,
+  safeContentPath,
+  titleOf,
+  yearOfFile,
+} from "./manifest.js";
 
 /**
  * GET /api/mobile/pyqs?class=&subject=&year=&limit=&cursor= — the Past Year
@@ -48,9 +55,27 @@ interface PyqRow {
 async function loadCatalog(): Promise<PyqRow[]> {
   const manifest = await loadContentManifest();
   const rows: PyqRow[] = [];
+  // Zero-count entries need one source-file read each; batch them so a cold
+  // catalog build pays one round of file IO instead of 38 serial awaits.
+  const needsFile = manifest.filter(
+    (entry) => coordsOf(entry.path, PREFIX) && lineCountOf(entry) === 0,
+  );
+  const fileCounts = new Map<string, number>();
+  await Promise.all(
+    needsFile.map(async (entry) => {
+      try {
+        const raw = await readFile(resolveDataPath(...entry.path.split("/")), "utf-8");
+        const parsed = JSON.parse(raw) as { questions?: unknown; notes?: unknown };
+        fileCounts.set(entry.path, countLines(parsed));
+      } catch {
+        fileCounts.set(entry.path, 0);
+      }
+    }),
+  );
   for (const entry of manifest) {
     const coords = coordsOf(entry.path, PREFIX);
     if (!coords) continue;
+    const fromManifest = lineCountOf(entry);
     rows.push({
       id: entry.path,
       class: coords.classDir,
@@ -58,11 +83,26 @@ async function loadCatalog(): Promise<PyqRow[]> {
       unit: coords.unit,
       year: yearOfFile(coords.file),
       title: titleOf(entry),
-      questionCount: notesOf(entry).length,
+      questionCount: fromManifest > 0 ? fromManifest : (fileCounts.get(entry.path) ?? 0),
     });
   }
   rows.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return rows;
+}
+
+/** Count non-empty question lines in a parsed PYQ file (structured or notes). */
+function countLines(parsed: { questions?: unknown; notes?: unknown }): number {
+  if (Array.isArray(parsed.questions)) {
+    return parsed.questions.filter((q) =>
+      q && typeof q === "object" && typeof (q as { question?: unknown }).question === "string"
+        ? (q as { question: string }).question.trim().length > 0
+        : typeof q === "string" && q.trim().length > 0,
+    ).length;
+  }
+  if (Array.isArray(parsed.notes)) {
+    return parsed.notes.filter((n): n is string => typeof n === "string").length;
+  }
+  return 0;
 }
 
 router.get("/", requireAuth, requireTier("plus"), async (req: Request, res: Response) => {

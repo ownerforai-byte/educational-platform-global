@@ -320,7 +320,7 @@ export const mobileFormulaItemSchema = z.object({
   id: z.string().min(1),
   class: z.string().min(1),
   subject: z.string().min(1),
-  unit: z.string().min(1),
+  unit: z.string().nullable(),
   title: z.string().min(1),
   formulaCount: z.number().int().nonnegative(),
 });
