@@ -9,6 +9,7 @@ import {
 } from "@/lib/practical-syllabus";
 import { PracticalNotebookView } from "@/components/practical/practical-notebook-view";
 import { PracticalLab } from "@/components/practical/practical-lab";
+import { PracticalAssistant } from "@/features/ai/components/practical-assistant";
 import { getPracticalLab } from "@/lib/practical-lab/specs";
 
 /**
@@ -66,6 +67,13 @@ export default function PracticalExperimentPage({
         experiment={found.experiment}
         subjectName={subject.name}
         unitTitle={found.unit.title}
+      />
+
+      {/* AI practical tutor — per-experiment chat history. */}
+      <PracticalAssistant
+        experiment={found.experiment}
+        subjectSlug={subject.slug}
+        subjectName={subject.name}
       />
 
       {/* Interactive lab for this experiment — its own code, at its own URL. */}
