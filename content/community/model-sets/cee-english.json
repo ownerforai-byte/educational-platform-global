@@ -1,0 +1,11 @@
+[
+  {
+    "question": "Choose the sentence that is grammatically correct.\n\nA. Each of the boys were given a prize.\nB. Neither of the answers are correct.\nC. The news about the matches was surprising.\nD. The number of students have increased.",
+    "answer": "C. The news about the matches was surprising.",
+    "explanation": "First, test each sentence for subject-verb agreement by finding the real subject and deciding whether it is singular or plural. Second, in A the subject 'Each' is singular, so 'were' is wrong (it should be 'was'); in B 'Neither' is singular, so 'are' is wrong (it should be 'is'); in D 'The number' is singular, so 'have' is wrong (it should be 'has'). Third, in C 'news' is a singular uncountable noun ending in -s, so the singular verb 'was' is correct, making C the only grammatical sentence.",
+    "kind": "cee",
+    "subject": "english",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-18T10:27:19Z"
+  }
+]
