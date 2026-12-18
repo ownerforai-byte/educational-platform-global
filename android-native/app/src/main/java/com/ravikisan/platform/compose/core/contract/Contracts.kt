@@ -52,6 +52,7 @@ data class AuthResponse(
     val accessToken: String? = null,
     val message: String? = null,
     val error: String? = null,
+    val code: String? = null,
 )
 
 @Serializable

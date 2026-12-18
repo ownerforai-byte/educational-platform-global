@@ -1,15 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { r2Active, r2Delete, r2Download, r2Upload, insertChatMessages } = vi.hoisted(() => ({
+const { r2Active, r2Delete, r2Download, r2Upload, insertChatMessages, accountStorageObject } = vi.hoisted(() => ({
   r2Active: vi.fn(),
   r2Delete: vi.fn(),
   r2Download: vi.fn(),
   r2Upload: vi.fn(),
   insertChatMessages: vi.fn(),
+  accountStorageObject: vi.fn(),
 }));
 
 vi.mock("../../src/services/profile-storage.js", () => ({
-  accountStorageObject: vi.fn(async () => ({ ok: true })),
+  accountStorageObject,
   releaseStoragePath: vi.fn(async () => {}),
 }));
 
@@ -45,6 +46,7 @@ beforeEach(() => {
     return { url: "https://example.invalid/object" };
   });
   insertChatMessages.mockReset().mockResolvedValue({ missingTable: true, error: { message: "missing table" } });
+  accountStorageObject.mockReset().mockResolvedValue({ ok: true });
 });
 
 describe("R2 chat history", () => {
@@ -133,5 +135,38 @@ describe("R2 chat history", () => {
       .resolves.toEqual({ migrated: false, saved: 0 });
     expect(r2Upload).not.toHaveBeenCalled();
     expect(insertChatMessages).toHaveBeenCalledOnce();
+  });
+
+  it("still saves to R2 when storage accounting throws a DB/RPC error and Supabase insert fails", async () => {
+    const { saveChatBatch } = await import("../../src/services/chat-history.service.js");
+    const { loadChatHistoryFromR2 } = await import("../../src/services/chat-history-r2.js");
+    insertChatMessages.mockResolvedValue({ missingTable: false, error: { message: "db error" } });
+    accountStorageObject.mockRejectedValue(new Error("RPC unavailable"));
+
+    await expect(saveChatBatch("user-a", "curated-long-session-id", [{ role: "user", content: "notes" }]))
+      .resolves.toEqual({ migrated: true, saved: 1 });
+    expect(r2Upload).toHaveBeenCalled();
+    const loaded = await loadChatHistoryFromR2("user-a", "curated-long-session-id");
+    expect(loaded?.[0]?.content).toBe("notes");
+  });
+
+  it("respects real quota denials in R2 and forwards userMeta to accountStorageObject", async () => {
+    const { appendChatHistoryToR2 } = await import("../../src/services/chat-history-r2.js");
+    accountStorageObject.mockResolvedValueOnce({ ok: false, reason: "quota" });
+
+    await expect(
+      appendChatHistoryToR2("user-a", "default", [{ role: "user", content: "hi" }], {
+        email: "owner@example.com",
+        role: "owner",
+        plan: "pro",
+      }),
+    ).resolves.toBe(false);
+    expect(accountStorageObject).toHaveBeenCalledWith(
+      "user-a",
+      expect.any(String),
+      expect.any(Number),
+      { email: "owner@example.com", role: "owner", plan: "pro" },
+    );
+    expect(r2Upload).not.toHaveBeenCalled();
   });
 });

@@ -27,6 +27,8 @@ interface FirebaseAuthBridge {
      * Throws with a readable message when the current password is wrong.
      */
     suspend fun changePassword(currentPassword: String, newPassword: String) {}
+    /** Deletes a newly created Firebase Auth user if backend signup rejects (avoids orphan accounts). */
+    suspend fun deleteCurrentUser() {}
     fun signOut()
 }
 
@@ -81,6 +83,11 @@ class AndroidFirebaseAuthBridge(
         // Re-authentication proves the current password; it fails on a wrong one.
         user.reauthenticate(credential).awaitTask()
         user.updatePassword(newPassword).awaitTask()
+    }
+
+    override suspend fun deleteCurrentUser() {
+        runCatching { auth.currentUser?.delete()?.awaitTask() }
+        signOut()
     }
 
     override fun signOut() {

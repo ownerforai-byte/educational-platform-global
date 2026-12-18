@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { z } from "zod";
-import { requireAuth } from "../../middleware/auth";
+import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { asyncHandler } from "../../middleware/asyncHandler";
 import * as chatHistory from "../../services/chat-history.service.js";
 import { saveChatMessage, getChatHistory, deleteChatHistory, type ChatMessage } from "../../services/firestore-chat.service.js";
@@ -16,12 +16,12 @@ import { v4 as uuidv4 } from "uuid";
 const router = Router();
 
 const saveSchema = z.object({
-  session: z.string().trim().min(1).max(64).default("default"),
+  session: z.string().trim().min(1).max(128).default("default"),
   messages: z
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        content: z.string().min(1).max(24000),
+        content: z.string().min(1).max(120000),
       })
     )
     .min(1)
@@ -29,10 +29,10 @@ const saveSchema = z.object({
 });
 
 router.get("/sessions", requireAuth, asyncHandler(async (req: Request, res: Response) => {
-  const user = (req as Request & { user: { id: string } }).user;
+  const user = (req as AuthedRequest).user;
   const prefix =
     typeof req.query.prefix === "string"
-      ? req.query.prefix.replace(/[%_\\]/g, "").slice(0, 64)
+      ? req.query.prefix.replace(/[%_\\]/g, "").slice(0, 128)
       : "";
 
   const result = await chatHistory.listChatSessions(user.id, prefix);
@@ -52,9 +52,9 @@ router.get("/sessions", requireAuth, asyncHandler(async (req: Request, res: Resp
  * - Pagination: limit (max 500, default 50), startAfter (timestamp for cursor)
  */
 router.get("/", requireAuth, asyncHandler(async (req: Request, res: Response) => {
-  const user = (req as Request & { user: { id: string } }).user;
+  const user = (req as AuthedRequest).user;
   const uid = user.id;
-  const conversationId = typeof req.query.session === "string" ? req.query.session.slice(0, 64) : "default";
+  const conversationId = typeof req.query.session === "string" ? req.query.session.slice(0, 128) : "default";
   const requestId = req.get("x-request-id") || `req-${Date.now()}`;
 
   // Initialize listener registry for this request
@@ -132,11 +132,17 @@ router.get("/", requireAuth, asyncHandler(async (req: Request, res: Response) =>
 router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) => {
   const parsed = saveSchema.safeParse(req.body);
   if (!parsed.success) {
+    logger.warn("[chat-history] invalid save payload", {
+      issues: parsed.error.issues.map((issue) => ({
+        path: issue.path.join("."),
+        code: issue.code,
+      })),
+    });
     res.status(400).json({ error: "Invalid chat history payload" });
     return;
   }
 
-  const user = (req as Request & { user: { id: string } }).user;
+  const user = (req as AuthedRequest).user;
   const uid = user.id;
   const conversationId = parsed.data.session;
   const requestId = req.get("x-request-id") || uuidv4();
@@ -145,8 +151,12 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
   initializeListenerRegistry(requestId);
 
   try {
-    // Save to Postgres first
-    const result = await chatHistory.saveChatBatch(uid, conversationId, parsed.data.messages);
+    // Save to Postgres + durable R2 mirror (per-user storage quota uses real user meta)
+    const result = await chatHistory.saveChatBatch(uid, conversationId, parsed.data.messages, {
+      email: user.email ?? "",
+      role: user.role ?? null,
+      plan: user.plan ?? null,
+    });
 
     if ("error" in result) {
       if (result.log) {
@@ -204,8 +214,8 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
 
 /** DELETE /api/chat-history?session=default — clear one session (or all). */
 router.delete("/", requireAuth, asyncHandler(async (req: Request, res: Response) => {
-  const user = (req as Request & { user: { id: string } }).user;
-  const session = typeof req.query.session === "string" ? req.query.session.slice(0, 64) : null;
+  const user = (req as AuthedRequest).user;
+  const session = typeof req.query.session === "string" ? req.query.session.slice(0, 128) : null;
   const requestId = req.get("x-request-id") || `req-${Date.now()}`;
 
   // Initialize listener registry for this request

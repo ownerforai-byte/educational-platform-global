@@ -29,7 +29,11 @@ class AuthRepository(
 ) {
 
     sealed class Result {
-        data class Success(val user: UserDto?, val message: String?) : Result()
+        data class Success(
+            val user: UserDto?,
+            val message: String?,
+            val pendingEmailConfirmation: Boolean = false,
+        ) : Result()
         data class Failure(val message: String, val status: Int? = null) : Result()
     }
 
@@ -45,7 +49,7 @@ class AuthRepository(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+        Result.Failure(friendlyAuthErrorMessage(e, isSignup = false))
     }
 
     /**
@@ -89,21 +93,32 @@ class AuthRepository(
         }
     }
 
-    suspend fun signup(fullName: String, email: String, password: String, referralCode: String? = null): Result = try {
-        val trimmedName = fullName.trim()
-        val trimmedEmail = email.trim()
-        val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
-        val request = if (firebaseAuth != null) {
-            val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
-            SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken, referralCode = code)
-        } else {
-            SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password, referralCode = code)
+    suspend fun signup(fullName: String, email: String, password: String, referralCode: String? = null): Result {
+        var createdFirebaseUser = false
+        return try {
+            val trimmedName = fullName.trim()
+            val trimmedEmail = email.trim()
+            val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
+            val request = if (firebaseAuth != null) {
+                val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
+                createdFirebaseUser = true
+                SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken, referralCode = code)
+            } else {
+                SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password, referralCode = code)
+            }
+            val result = handleAuthResponse(api.signup(request), isSignup = true)
+            if (result is Result.Failure && createdFirebaseUser) {
+                runCatching { firebaseAuth?.deleteCurrentUser() }
+            }
+            result
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (createdFirebaseUser) {
+                runCatching { firebaseAuth?.deleteCurrentUser() }
+            }
+            Result.Failure(friendlyAuthErrorMessage(e, isSignup = true))
         }
-        handleAuthResponse(api.signup(request))
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
     }
 
     /** Validate (and refresh via Firebase SDK when active) the stored token against /api/auth/me; wipe on auth errors. */
@@ -177,7 +192,10 @@ class AuthRepository(
         WebSessionCookieSync.clearCookie()
     }
 
-    private suspend fun handleAuthResponse(response: retrofit2.Response<AuthResponse>): Result {
+    private suspend fun handleAuthResponse(
+        response: retrofit2.Response<AuthResponse>,
+        isSignup: Boolean = false,
+    ): Result {
         val status = response.code()
         if (status == 401 || status == 403) {
             session.clear()
@@ -189,6 +207,13 @@ class AuthRepository(
         val body = response.body() ?: return Result.Failure("Empty response", status)
         val token = body.accessToken
         if (token.isNullOrBlank()) {
+            if (isSignup && (status == 202 || body.code == "EMAIL_CONFIRMATION_REQUIRED")) {
+                return Result.Success(
+                    user = null,
+                    message = body.message ?: "Check your email to confirm your account before logging in.",
+                    pendingEmailConfirmation = true,
+                )
+            }
             // 202-style "needs email confirmation" or gated account — no session stored.
             return Result.Failure(body.message ?: body.error ?: "Sign-in incomplete", status)
         }
@@ -200,6 +225,26 @@ class AuthRepository(
         WebSessionCookieSync.clearCookie()
         WebSessionCookieSync.writeCookie(token, tier)
         return Result.Success(body.user, body.message)
+    }
+
+    private fun friendlyAuthErrorMessage(error: Throwable, isSignup: Boolean): String {
+        val raw = error.message.orEmpty().lowercase()
+        return when {
+            "already in use" in raw || "email_exists" in raw ->
+                "An account with this email already exists. Log in with your password, use Continue with Google, or tap Forgot Password."
+            !isSignup && (
+                "supplied auth credential is incorrect" in raw ||
+                    "invalid_login_credentials" in raw ||
+                    "password is invalid" in raw ||
+                    "wrong password" in raw
+                ) ->
+                "Wrong email or password. If you signed up with Google, tap Continue with Google — or use Forgot Password to set a password."
+            "no user record" in raw || "user_not_found" in raw ->
+                "No account found with this email. Tap Create Account to sign up."
+            "weak_password" in raw || "at least 6 characters" in raw ->
+                "Password is too weak. Use at least 8 characters with letters and numbers."
+            else -> HttpException.truncate(error.message ?: "Network error")
+        }
     }
 
     private fun errorBodyMessage(response: retrofit2.Response<*>): String {

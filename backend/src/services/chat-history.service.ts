@@ -19,6 +19,7 @@ import {
   clearChatHistoryFromR2,
   listChatHistoryFromR2,
   loadChatHistoryFromR2,
+  type ChatHistoryUserMeta,
   type StoredChatMessage,
 } from "./chat-history-r2.js";
 
@@ -156,6 +157,7 @@ export async function saveChatBatch(
   userId: string,
   session: string,
   messages: Array<{ role: "user" | "assistant"; content: string }>,
+  userMeta?: ChatHistoryUserMeta,
 ): Promise<
   | { migrated: true; saved: number }
   | { migrated: false; saved: 0 }
@@ -182,7 +184,7 @@ export async function saveChatBatch(
 
   let r2Saved = false;
   try {
-    r2Saved = await appendChatHistoryToR2(userId, session, messages);
+    r2Saved = await appendChatHistoryToR2(userId, session, messages, userMeta);
   } catch {
     // Do not log storage errors or key material; the other store may have succeeded.
   }

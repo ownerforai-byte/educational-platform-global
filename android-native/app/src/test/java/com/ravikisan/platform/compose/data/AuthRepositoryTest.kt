@@ -7,6 +7,7 @@ import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -248,5 +249,80 @@ class AuthRepositoryTest {
         val failure = result as AuthRepository.Result.Failure
         assertEquals(400, failure.status)
         assertTrue(failure.message.contains("invalid or has expired"))
+    }
+
+    @Test
+    fun `signup 202 EMAIL_CONFIRMATION_REQUIRED returns pending confirmation success without storing session`() = runBlocking {
+        var deleteCount = 0
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "tok"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String) = "fb-signup-tok"
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override suspend fun deleteCurrentUser() { deleteCount += 1 }
+            override fun signOut() {}
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+        api.signupResponse = retrofit2.Response.success(
+            202,
+            AuthResponse(
+                code = "EMAIL_CONFIRMATION_REQUIRED",
+                message = "Check your email to confirm your account before logging in.",
+            ),
+        )
+
+        val result = fbRepo.signup("Anuska", "anuska@example.com", "secret1234")
+        val success = result as AuthRepository.Result.Success
+        assertTrue(success.pendingEmailConfirmation)
+        assertNull(success.user)
+        assertEquals("Check your email to confirm your account before logging in.", success.message)
+        assertNull(session.storedToken)
+        assertEquals(0, deleteCount)
+    }
+
+    @Test
+    fun `signup deletes newly created Firebase user when backend rejects signup`() = runBlocking {
+        var deleteCount = 0
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "tok"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String) = "fb-signup-tok"
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override suspend fun deleteCurrentUser() { deleteCount += 1 }
+            override fun signOut() {}
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+        api.signupResponse = FakeRnApi.error(
+            403,
+            """{"error":"Device signup limit reached","code":"DEVICE_SIGNUP_LIMIT"}""",
+        )
+
+        val result = fbRepo.signup("Anuska", "anuska@example.com", "secret1234")
+        val failure = result as AuthRepository.Result.Failure
+        assertEquals(403, failure.status)
+        assertEquals(1, deleteCount)
+        assertNull(session.storedToken)
+    }
+
+    @Test
+    fun `friendly error messages map Firebase email collision and invalid credentials`() = runBlocking {
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String): String {
+                throw RuntimeException("The supplied auth credential is incorrect, malformed or has expired.")
+            }
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String): String {
+                throw RuntimeException("The email address is already in use by another account.")
+            }
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override fun signOut() {}
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+
+        val signupResult = fbRepo.signup("Anuska", "anuska@example.com", "secret1234") as AuthRepository.Result.Failure
+        assertTrue(signupResult.message.contains("already exists"))
+        assertTrue(signupResult.message.contains("Continue with Google"))
+
+        val loginResult = fbRepo.login("anuska@example.com", "secret1234") as AuthRepository.Result.Failure
+        assertTrue(loginResult.message.contains("Wrong email or password"))
+        assertTrue(loginResult.message.contains("Continue with Google"))
+        assertFalse(loginResult.message.contains("malformed"))
     }
 }

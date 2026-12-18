@@ -451,13 +451,16 @@ class VeerChatViewModel private constructor(
                         throw IllegalStateException("No reply received from the AI. Please try again.")
                     }
                     if (sessionStore?.isSignedIn == true) {
-                        val saved = repo.saveChatTurns(
-                            sessionId,
-                            listOf(
-                                AiChatHistoryMessageDto(role = "user", content = trimmed),
-                                AiChatHistoryMessageDto(role = "assistant", content = finalText),
-                            ),
+                        val turnsToSave = listOf(
+                            AiChatHistoryMessageDto(role = "user", content = trimmed.take(24_000)),
+                            AiChatHistoryMessageDto(role = "assistant", content = finalText.take(115_000)),
                         )
+                        var saved = repo.saveChatTurns(sessionId, turnsToSave)
+                        val firstErr = saved.exceptionOrNull() as? HttpException
+                        if (saved.isFailure && firstErr?.isAuthError != true) {
+                            kotlinx.coroutines.delay(800)
+                            saved = repo.saveChatTurns(sessionId, turnsToSave)
+                        }
                         // Never lose a reply silently: if the history write fails
                         // the student is told, instead of finding an empty history
                         // later and reporting "it didn't save".

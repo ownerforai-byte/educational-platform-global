@@ -140,9 +140,10 @@ function buildStreamPrompt(context: PageAgentContext, question: string): string 
     `.\n\nQuestion: ${question}`,
     `\n\n${scopeLine}\n\nFormat the answer with THEORY FIRST, then a classification tree (like the app's tutor): begin with one '# ' line naming the topic, ` +
       "then a '## Theory' section teaching the root first (what it IS, the law/definition it rests on, then each idea it needs in the order it builds: mechanism, formula with units, conditions, exceptions, exam traps), " +
-      "then '## ' main classification branches and '### ' sub-branches. Under every branch write short, " +
-      "information-dense bullet notes (one idea each: definitions, formulas with units, " +
-      "examples, exceptions, exam traps). Prefer more detail in compact bullets over long paragraphs. Never put the tree before the theory.",
+      "then '##' main classification branches and '###', '####', '#####' nested sub-branches where needed. Under every branch write short, " +
+      "information-dense bullet notes (one idea each: definitions, formulas with units, examples, exceptions, exam traps). " +
+      "Always write mathematical expressions, symbols, chemical equations, and formulas using valid LaTeX delimiters: $...$ inline and $$...$$ for display equations so KaTeX renders them cleanly. " +
+      "Prefer more detail in compact bullets over long paragraphs. Never put the tree before the theory.",
   );
   return parts.join("");
 }
@@ -344,6 +345,8 @@ export function PageAgentOverlay() {
   const [documentTitle, setDocumentTitle] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [streamingBriefing, setStreamingBriefing] = useState(false);
+  const [streamPhase, setStreamPhase] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const [headline, setHeadline] = useState("");
   const [theory, setTheory] = useState("");
@@ -386,8 +389,10 @@ export function PageAgentOverlay() {
   }, [open]);
 
   const userIdRef = useRef<string | null>(null);
+  const signedInRef = useRef(Boolean(user));
   useEffect(() => {
     userIdRef.current = user?.id ?? null;
+    signedInRef.current = Boolean(user);
   }, [user]);
 
   const gateLogin = useCallback(() => {
@@ -433,6 +438,7 @@ export function PageAgentOverlay() {
       prompt: string,
       history: PageAgentChatTurn[],
       onPaint: (accumulated: string, done: boolean) => void,
+      options?: { signal?: AbortSignal; onPhase?: (label: string) => void },
     ): Promise<boolean> => {
       const ctx = contextRef.current;
       const messages: AIChatMessage[] = [
@@ -440,25 +446,32 @@ export function PageAgentOverlay() {
         { role: "user", content: buildStreamPrompt(ctx, prompt) },
       ];
       let accumulated = "";
-      const controller = new AbortController();
-      abortRef.current = controller;
+      let activeSignal = options?.signal;
+      if (!activeSignal) {
+        const controller = new AbortController();
+        abortRef.current = controller;
+        activeSignal = controller.signal;
+      }
       try {
         for await (const chunk of streamChat(messages, undefined, {
+          isGuest: !signedInRef.current,
           subject: ctx.subject,
-          signal: controller.signal,
+          signal: activeSignal,
         })) {
           if (typeof chunk === "string" && chunk) {
             accumulated += chunk;
             onPaint(accumulated, false);
-          } else if (chunk && typeof chunk === "object" && "phase" in chunk) {
-            // Progress only; the briefing paints with its first token.
+          } else if (chunk && typeof chunk === "object" && "phase" in chunk && chunk.label) {
+            options?.onPhase?.(chunk.label);
+          } else if (chunk && typeof chunk === "object" && "continuing" in chunk && chunk.label) {
+            options?.onPhase?.(chunk.label);
           }
         }
         if (!accumulated.trim()) return false;
         onPaint(accumulated, true);
         return true;
       } catch (streamError) {
-        if (controller.signal.aborted) throw streamError;
+        if (activeSignal.aborted) throw streamError;
         if (accumulated.trim()) {
           onPaint(accumulated, true);
           return true;
@@ -511,6 +524,8 @@ export function PageAgentOverlay() {
       // while fetching structured MCQs/sources in parallel.
       if (reset) {
         let streamedAny = false;
+        setStreamingBriefing(true);
+        setStreamPhase(null);
         const streamPromise = streamInto(
           userQuery?.trim() ||
             "Explain this page with Theory first, then a detailed Classification Tree with formulas and exam takeaways.",
@@ -518,13 +533,28 @@ export function PageAgentOverlay() {
           (accumulated, _done) => {
             if (signatureRef.current !== targetSignature) return;
             streamedAny = true;
+            setStreamPhase(null);
             setHeadline(ctx.pageTitle);
             setSummary(accumulated);
             setError(null);
             batchRef.current = targetBatch;
             fetchedSignatureRef.current = targetSignature;
           },
-        ).catch(() => false);
+          {
+            signal: controller.signal,
+            onPhase: (label) => {
+              if (signatureRef.current !== targetSignature) return;
+              setStreamPhase(label);
+            },
+          },
+        )
+          .catch(() => false)
+          .finally(() => {
+            if (signatureRef.current === targetSignature) {
+              setStreamingBriefing(false);
+              setStreamPhase(null);
+            }
+          });
 
         const structuredPromise = fetchPageAgent(
           {
@@ -619,6 +649,8 @@ export function PageAgentOverlay() {
     setError(null);
     setAsking(false);
     setLoading(false);
+    setStreamingBriefing(false);
+    setStreamPhase(null);
     if (openRef.current && user) {
       void fetchBriefing(true);
     }
@@ -688,9 +720,13 @@ export function PageAgentOverlay() {
       };
 
       try {
-        const streamed = await streamInto(prompt, history, (accumulated, done) => {
-          patchEntry({ loading: false, streaming: !done, headline: prompt, summary: accumulated });
-        });
+        const streamed = await streamInto(
+          prompt,
+          history,
+          (accumulated, done) => {
+            patchEntry({ loading: false, streaming: !done, headline: prompt, summary: accumulated });
+          },
+        );
         if (!streamed && signatureRef.current === targetSignature) {
           const response = await fetchPageAgent({
             route: ctx.route,
@@ -863,7 +899,7 @@ export function PageAgentOverlay() {
             ) : loading && facts.length === 0 && questions.length === 0 && !summary && !theory ? (
               <p className="flex items-center gap-2 py-6 text-xs text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
-                Loading insights for &ldquo;{context.pageTitle}&rdquo;&hellip;
+                {streamPhase || <>Loading insights for &ldquo;{context.pageTitle}&rdquo;&hellip;</>}
               </p>
             ) : error && facts.length === 0 && questions.length === 0 && !summary && !theory ? (
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3">
@@ -885,6 +921,7 @@ export function PageAgentOverlay() {
                   summary={summary}
                   factsHeading={FACTS_HEADINGS[context.template]}
                   facts={facts}
+                  streaming={streamingBriefing}
                 />
                 <QuestionsSection
                   questions={questions}
@@ -929,8 +966,9 @@ export function PageAgentOverlay() {
                                 summary={entry.summary}
                                 factsHeading="Key Takeaways"
                                 facts={entry.facts}
+                                streaming={entry.streaming}
                               />
-                              {entry.streaming && (
+                              {entry.streaming && !entry.summary && (
                                 <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                                   <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> Streaming&hellip;
                                 </p>

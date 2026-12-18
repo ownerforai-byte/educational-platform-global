@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
+import type { SessionUser } from "../auth/types.js";
+import { logger } from "../lib/logger.js";
 import { isR2StorageActive, r2Delete, r2Download, r2Upload } from "../storage/r2.js";
 import { accountStorageObject, releaseStoragePath } from "./profile-storage.js";
+
+export type ChatHistoryUserMeta = Pick<SessionUser, "email" | "role" | "plan">;
 
 export const CHAT_HISTORY_R2_MAX_MESSAGES = 500;
 const CHAT_HISTORY_PREFIX = "chat-history";
@@ -29,7 +33,7 @@ function userDirectory(userId: string): string {
  * replaced before constructing an R2 key.
  */
 export function sanitizeChatHistorySession(session: string): string {
-  const safe = session.trim().slice(0, 64).replace(/[^A-Za-z0-9_-]/g, "_");
+  const safe = session.trim().slice(0, 128).replace(/[^A-Za-z0-9_-]/g, "_");
   return safe || "default";
 }
 
@@ -128,21 +132,34 @@ async function readSessions(key: string): Promise<Map<string, string>> {
 }
 
 /** Count the object against the account, then write it. Quota failure skips the write. */
-async function writeAccountedJson(userId: string, key: string, value: unknown): Promise<boolean> {
+async function writeAccountedJson(
+  userId: string,
+  key: string,
+  value: unknown,
+  userMeta?: ChatHistoryUserMeta,
+): Promise<boolean> {
   const body = Buffer.from(JSON.stringify(value));
-  const reserved = await accountStorageObject(userId, key, body.byteLength, {
-    // Unknown account here: the chat-history writer only has a userId, and an
-    // empty email/role simply matches no exemption, so the default quota applies.
-    email: "",
-    role: null,
-    plan: null,
-  });
-  if (!reserved.ok && reserved.reason === "quota") return false;
+  const account = userMeta ?? { email: "", role: null, plan: null };
+  let accounted = false;
+  try {
+    const reserved = await accountStorageObject(userId, key, body.byteLength, account);
+    if (!reserved.ok && reserved.reason === "quota") return false;
+    accounted = reserved.ok;
+  } catch (err) {
+    // R2 is the durable mirror when Supabase/RPC storage accounting is unavailable;
+    // do not block chat-history persistence on a transient DB/RPC failure.
+    logger.warn("[chat-history-r2] storage accounting failed, continuing R2 upload", {
+      userId,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
   try {
     await r2Upload(key, body, "application/json", { cacheControl: "private, no-store" });
     return true;
   } catch (err) {
-    await releaseStoragePath(userId, key).catch(() => undefined);
+    if (accounted) {
+      await releaseStoragePath(userId, key).catch(() => undefined);
+    }
     throw err;
   }
 }
@@ -199,6 +216,7 @@ export async function appendChatHistoryToR2(
   userId: string,
   session: string,
   additions: Array<{ role: "user" | "assistant"; content: string }>,
+  userMeta?: ChatHistoryUserMeta,
 ): Promise<boolean> {
   if (!isR2StorageActive()) return false;
   const safeSession = sanitizeChatHistorySession(session);
@@ -219,9 +237,14 @@ export async function appendChatHistoryToR2(
     const merged = mergeMessages(beforeMerge, latestMessages, messages);
     const sessions = new Map([...first, ...latest]);
     sessions.set(safeSession, session.slice(0, 128));
-    const wroteIndex = await writeAccountedJson(userId, indexKey, Object.fromEntries(sessions));
+    const wroteIndex = await writeAccountedJson(
+      userId,
+      indexKey,
+      Object.fromEntries(sessions),
+      userMeta,
+    );
     if (!wroteIndex) return false;
-    return writeAccountedJson(userId, key, merged);
+    return writeAccountedJson(userId, key, merged, userMeta);
   });
 }
 

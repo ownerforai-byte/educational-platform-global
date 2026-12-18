@@ -31,9 +31,27 @@ export function parseTheoryAndTree(markdown: string): ParsedTheoryAndTree {
   const stack: Array<{ level: number; node: ClassificationBranchNode }> = [];
   let inTheory = false;
   let seenAnyBranch = false;
+  let openMathDelimiter: "$$" | "\\[" | null = null;
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim();
+
+    if (openMathDelimiter) {
+      const current = stack[stack.length - 1]?.node;
+      if (!inTheory && seenAnyBranch && current && current.notes.length > 0) {
+        current.notes[current.notes.length - 1] += `\n${rawLine}`;
+      } else if (inTheory || !seenAnyBranch) {
+        theoryLines.push(rawLine);
+      }
+      if (
+        (openMathDelimiter === "$$" && trimmed.includes("$$")) ||
+        (openMathDelimiter === "\\[" && trimmed.includes("\\]"))
+      ) {
+        openMathDelimiter = null;
+      }
+      continue;
+    }
+
     const headingMatch = /^(#{1,6})\s+(.*)$/.exec(trimmed);
     if (headingMatch) {
       const level = headingMatch[1].length;
@@ -75,8 +93,23 @@ export function parseTheoryAndTree(markdown: string): ParsedTheoryAndTree {
 
     const current = stack[stack.length - 1]?.node;
     if (current && trimmed) {
+      const isBullet = /^[-*•]\s+/.test(trimmed) || /^\d+[.)]\s+/.test(trimmed);
       const cleaned = trimmed.replace(/^[-*•]\s+/, "");
-      current.notes.push(cleaned);
+      const prevNote = current.notes[current.notes.length - 1];
+      const shouldContinuePrevNote =
+        !isBullet &&
+        prevNote !== undefined &&
+        (/^\s+/.test(rawLine) || /[:：]$/.test(prevNote.trimEnd()));
+      if (shouldContinuePrevNote) {
+        current.notes[current.notes.length - 1] = `${prevNote}\n${cleaned}`;
+      } else {
+        current.notes.push(cleaned);
+      }
+      if (trimmed === "$$" || (trimmed.startsWith("$$") && !trimmed.slice(2).includes("$$"))) {
+        openMathDelimiter = "$$";
+      } else if (trimmed.startsWith("\\[") && !trimmed.slice(2).includes("\\]")) {
+        openMathDelimiter = "\\[";
+      }
     }
   }
 
@@ -167,9 +200,17 @@ export function ClassificationTree({
     <div className="space-y-3">
       {parsed.theory && (
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-3">
-          <p className="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-primary">
-            Theory
-          </p>
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary">
+              Theory
+            </p>
+            {streaming && parsed.branches.length === 0 && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                Streaming…
+              </span>
+            )}
+          </div>
           <InteractiveMarkdown
             content={parsed.theory}
             className="chat-reading text-xs leading-relaxed [&_h1]:text-sm [&_h2]:text-xs [&_h3]:text-xs [&_p]:text-xs"

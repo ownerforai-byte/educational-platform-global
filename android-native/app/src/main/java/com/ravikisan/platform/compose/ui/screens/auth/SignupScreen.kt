@@ -220,6 +220,12 @@ fun SignupScreen(
         }
     }
 
+    LaunchedEffect(state.pendingEmailConfirmation) {
+        if (state.pendingEmailConfirmation) {
+            password = ""
+        }
+    }
+
     val busy = state.loading || googleBusy
     val lightBg = androidx.compose.ui.graphics.Color(0xFFF9FBFD)
     val darkInk = androidx.compose.ui.graphics.Color(0xFF0F172A)
@@ -398,10 +404,18 @@ fun SignupScreen(
 
                 Button(
                     onClick = {
-                        lastAuthViaGoogle = false
-                        viewModel.signup(fullName, email, password, referralCode)
+                        if (state.pendingEmailConfirmation) {
+                            onLogin()
+                        } else {
+                            lastAuthViaGoogle = false
+                            viewModel.signup(fullName, email, password, referralCode)
+                        }
                     },
-                    enabled = !busy && fullName.trim().length >= 2 && email.isNotBlank() && password.length >= 8,
+                    enabled = if (state.pendingEmailConfirmation) {
+                        !busy
+                    } else {
+                        !busy && fullName.trim().length >= 2 && email.isNotBlank() && password.length >= 8
+                    },
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = brandTeal,
@@ -416,7 +430,11 @@ fun SignupScreen(
                     if (state.loading) {
                         CalmSpinner(size = 20.dp, strokeWidth = 2.dp, color = androidx.compose.ui.graphics.Color.White)
                     } else {
-                        Text("Create Account", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(
+                            if (state.pendingEmailConfirmation) "Go to Log In" else "Create Account",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
 

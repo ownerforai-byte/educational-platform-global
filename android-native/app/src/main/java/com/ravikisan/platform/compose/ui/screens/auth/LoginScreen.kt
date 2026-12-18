@@ -351,7 +351,7 @@ fun LoginScreen(
                             Icon(
                                 if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
                                 contentDescription = if (showPassword) "Hide password" else "Show password",
-                                tint = errorRed,
+                                tint = if (passwordError) errorRed else mutedInk,
                             )
                         }
                     },

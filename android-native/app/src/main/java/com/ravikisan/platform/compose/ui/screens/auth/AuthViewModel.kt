@@ -17,6 +17,7 @@ data class AuthUiState(
     val error: String? = null,
     val info: String? = null,
     val signedInUser: UserDto? = null,
+    val pendingEmailConfirmation: Boolean = false,
     /** Reset email accepted by the server (forgot-password confirmation). */
     val resetEmailSent: Boolean = false,
     /** New password accepted (reset-password confirmation). */
@@ -108,11 +109,20 @@ class AuthViewModel @Inject constructor(
 
     private fun submit(block: suspend () -> AuthRepository.Result) {
         if (_state.value.loading) return
-        _state.value = _state.value.copy(loading = true, error = null, info = null)
+        _state.value = _state.value.copy(
+            loading = true,
+            error = null,
+            info = null,
+            pendingEmailConfirmation = false,
+        )
         viewModelScope.launch {
             when (val result = block()) {
                 is AuthRepository.Result.Success ->
-                    _state.value = AuthUiState(signedInUser = result.user, info = result.message)
+                    _state.value = AuthUiState(
+                        signedInUser = result.user,
+                        info = result.message,
+                        pendingEmailConfirmation = result.pendingEmailConfirmation,
+                    )
                 is AuthRepository.Result.Failure ->
                     _state.value = _state.value.copy(loading = false, error = result.message)
             }
