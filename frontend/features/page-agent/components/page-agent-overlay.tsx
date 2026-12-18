@@ -573,6 +573,7 @@ export function PageAgentOverlay() {
           if (signatureRef.current !== targetSignature || controller.signal.aborted) return;
           fetchedSignatureRef.current = targetSignature;
           if (streamedAny) {
+            setFacts((prev) => mergeBy(prev, response.keyFacts ?? [], (f) => f.label.trim().toLowerCase()));
             setQuestions((prev) => mergeBy(prev, response.questions ?? [], (q) => q.question.trim().toLowerCase()));
             setSources((prev) => mergeBy(prev, response.sources ?? [], (s) => s.url));
             setWebSearchUsed((prev) => prev || response.webSearchUsed);

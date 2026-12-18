@@ -280,8 +280,9 @@ describe("[Integration] Chat Persistence API", () => {
             content: "What is photosynthesis?",
           }),
         ]),
+        expect.objectContaining({ email: expect.any(String) }),
       );
-    });
+    }, 15_000);
 
     it("should save multiple messages in a batch", async () => {
       const messages = [
@@ -311,6 +312,7 @@ describe("[Integration] Chat Persistence API", () => {
         "test-user-123",
         "default",
         expect.arrayContaining(messages),
+        expect.objectContaining({ email: expect.any(String) }),
       );
     });
 

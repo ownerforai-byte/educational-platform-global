@@ -65,13 +65,15 @@ describe("Mobile Wave 2 thin surfaces & knowledge endpoints", () => {
     expect(body.data.status).toBe("ok");
   });
 
-  it("GET /api/mobile/feedback, /referrals, /site-index, /levels return 200", async () => {
-    for (const path of ["/api/mobile/feedback", "/api/mobile/referrals", "/api/mobile/site-index", "/api/mobile/levels"]) {
+  it("GET /api/mobile/feedback, /site-index, /levels return 200 and /referrals requires auth", async () => {
+    for (const path of ["/api/mobile/feedback", "/api/mobile/site-index", "/api/mobile/levels"]) {
       const res = await fetch(`${baseUrl}${path}`);
       expect(res.status).toBe(200);
       const body = await res.json();
       expect(body.ok).toBe(true);
     }
+    const referralsRes = await fetch(`${baseUrl}/api/mobile/referrals`);
+    expect(referralsRes.status).toBe(401);
   });
 
   it("GET /api/mobile/loksewa and /loksewa/:slug return sections and topic detail", async () => {

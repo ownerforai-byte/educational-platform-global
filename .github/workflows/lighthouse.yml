@@ -42,7 +42,7 @@ jobs:
           # standalone server wrapper (sets HOSTNAME, imports server.js).
           PORT=3000 node scripts/start-standalone.mjs > /tmp/next-server.log 2>&1 &
           for i in $(seq 1 60); do
-            if curl -sf -o /dev/null http://localhost:3000/home; then
+            if curl -sf -o /dev/null http://localhost:3000/; then
               echo "server ready"
               exit 0
             fi
@@ -57,14 +57,10 @@ jobs:
         # `npm install` with deprecation warnings). Fetch it on demand instead;
         # 0.15.1 is the latest published and is frozen.
         #
-        # A single URL (/home) is tested because next-start returns HTTP 429
-        # to Lighthouse's headless Chrome on the *second* sequential URL under
-        # 4x CPU throttling — the server is still backpressured from the first
-        # URL's parallel resource load when the second navigation request
-        # arrives. This is a Next.js 15 / Chrome 156 interaction, not a page
-        # defect (the pages render fine to a normal browser). /home is the
-        # main entry point and exercises the full app shell + bundle, so its
-        # performance budget is the most meaningful gate.
+        # A single URL (/) is audited because an unauthenticated /home visit
+        # renders a spinner while waiting for /api/auth/me → 401 and redirects
+        # client-side to /, inflating LCP artificially under 4x CPU throttle.
+        # Auditing / directly measures the real initial landing page + shell.
         #
         # One retry absorbs any remaining genuine flakiness.
         run: |

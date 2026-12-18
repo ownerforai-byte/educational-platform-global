@@ -7,6 +7,7 @@
  * in your components. Copy patterns as needed.
  */
 
+import type { CSSProperties } from "react";
 import {
   useInView,
   useFadeIn,
@@ -210,6 +211,28 @@ function FadeInSection({ label }: { label: string }) {
 // ============================================================================
 // Example 9: Image Gallery with Staggered Parallax
 // ============================================================================
+function ParallaxGalleryItem({
+  alt,
+  className,
+  style,
+}: {
+  alt: string;
+  className: string;
+  style: CSSProperties;
+}) {
+  const { ref: itemRef, style: parallaxStyle } = useParallax(0.3);
+
+  return (
+    <div
+      ref={itemRef}
+      className={`${className} rounded-lg overflow-hidden transition-opacity`}
+      style={{ ...style, ...parallaxStyle }}
+    >
+      <div className="bg-gradient-to-br from-blue-400 to-purple-500 h-48" role="img" aria-label={alt} />
+    </div>
+  );
+}
+
 export function ImageGalleryExample() {
   const { ref: galleryRef, isInView } = useInView({ threshold: 0.2 });
   const getItemAnimation = useStaggerChildren(isInView, 6, 40, 500);
@@ -226,18 +249,14 @@ export function ImageGalleryExample() {
   return (
     <div ref={galleryRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {images.map((image, index) => {
-        const { ref: itemRef, style: parallaxStyle } = useParallax(0.3);
         const { className, style } = getItemAnimation(index);
-
         return (
-          <div
+          <ParallaxGalleryItem
             key={image.id}
-            ref={itemRef}
-            className={`${className} rounded-lg overflow-hidden transition-opacity`}
-            style={{ ...style, ...parallaxStyle }}
-          >
-            <div className="bg-gradient-to-br from-blue-400 to-purple-500 h-48" role="img" aria-label={image.alt} />
-          </div>
+            alt={image.alt}
+            className={className}
+            style={style}
+          />
         );
       })}
     </div>

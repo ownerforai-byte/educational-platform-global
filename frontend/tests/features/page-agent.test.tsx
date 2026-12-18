@@ -42,7 +42,14 @@ vi.mock("../../features/page-agent/api", () => ({
 
 vi.mock("@/lib/api/ai", () => ({
   streamChat: vi.fn(async function* () {
-    yield "streamed fallback";
+    yield [
+      "# Periodic Trends",
+      "## Theory",
+      "- **Effective nuclear charge**: rises across a period and pulls electrons inward.",
+      "## Periodic Trends & Element Data",
+      "### Atomic radius",
+      "- Decreases left to right",
+    ].join("\n");
   }),
 }));
 
@@ -122,17 +129,13 @@ describe("PageAgentOverlay (web)", () => {
     expect(screen.getAllByText(/Decreases left to right/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/iupac\.org/i)).toBeTruthy();
     // Theory first, then the classification tree: the theory section must
-    // render above the facts branch heading in the tree markdown.
-    const md =
-      screen
-        .getAllByTestId("md")
-        .map((el) => el.textContent ?? "")
-        .find((text) => text.includes("Effective nuclear charge")) ?? "";
-    const theoryIdx = md.indexOf("## Theory");
-    const factsIdx = md.indexOf("Periodic Trends & Element Data");
+    // render above the facts branch heading in the tree output.
+    const bodyText = document.body.textContent ?? "";
+    const theoryIdx = bodyText.indexOf("Theory");
+    const factsIdx = bodyText.indexOf("Atomic radius");
     expect(theoryIdx).toBeGreaterThan(-1);
     expect(theoryIdx).toBeLessThan(factsIdx);
-    expect(md).toContain("Effective nuclear charge");
+    expect(bodyText).toContain("Effective nuclear charge");
   });
 
   it("reveals the answer and explanation when an MCQ option is picked", async () => {

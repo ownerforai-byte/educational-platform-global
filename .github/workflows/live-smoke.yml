@@ -15,12 +15,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Extract Firebase Web API key from GOOGLE_SERVICES_JSON
+        if: env.GOOGLE_SERVICES_JSON != ''
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          api_key="$(node -e 'const d = JSON.parse(Buffer.from(process.env.GOOGLE_SERVICES_JSON, "base64").toString("utf8")); console.log(d.client?.[0]?.api_key?.[0]?.current_key || "");')"
+          if [ -n "$api_key" ]; then
+            echo "::add-mask::$api_key"
+            echo "FIREBASE_WEB_API_KEY=$api_key" >> "$GITHUB_ENV"
+          fi
+
       - name: Run live smoke test (verifies the deployed backend)
         working-directory: backend
         env:
           SMOKE_BASE_URL: https://us-central1-rn01-af00b.cloudfunctions.net/api
           SMOKE_OWNER_EMAIL: ${{ secrets.SMOKE_OWNER_EMAIL }}
           SMOKE_OWNER_PASSWORD: ${{ secrets.SMOKE_OWNER_PASSWORD }}
+          FIREBASE_WEB_API_KEY: ${{ env.FIREBASE_WEB_API_KEY }}
           CI: "true"
         run: node scripts/smoke-live.mjs
 

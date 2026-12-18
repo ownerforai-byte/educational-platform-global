@@ -247,7 +247,7 @@ describe("/api/user-state", () => {
     expect((await call("PUT", "..%2Fadmin", { payload: {} })).status).toBe(400);
     expect((await call("PUT", "BadName", { payload: {} })).status).toBe(400);
     expect((await call("PUT", "notes", { payload: "just a string" })).status).toBe(400);
-    expect((await call("PUT", "notes", { payload: { blob: "x".repeat(300 * 1024) } })).status).toBe(400);
+    expect((await call("PUT", "notes", { payload: { blob: "x".repeat(550 * 1024) } })).status).toBe(400);
     expect((await call("PUT", "notes", { payload: {}, baseVersion: -1 })).status).toBe(400);
   });
 

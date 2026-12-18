@@ -116,13 +116,35 @@ if (isCI && !(email && password)) {
     "set SMOKE_OWNER_EMAIL + SMOKE_OWNER_PASSWORD repo secrets"
   );
 } else if (email && password) {
+  const firebaseApiKey = process.env.FIREBASE_WEB_API_KEY?.trim() || "";
+  let loginPayload = { email, password };
+  if (firebaseApiKey) {
+    const fbRes = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(firebaseApiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, returnSecureToken: true }),
+      },
+    );
+    const fbBody = await fbRes.json().catch(() => null);
+    if (fbRes.ok && fbBody?.idToken) {
+      loginPayload = { idToken: fbBody.idToken };
+    }
+  }
   const login = await j("/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(loginPayload),
   });
-  const access1 = cookieValue(getSetCookies(login.res), "sb-access-token");
-  const refresh1 = cookieValue(getSetCookies(login.res), "sb-refresh-token");
-  step("login 200 + access/refresh cookies issued", login.status === 200 && !!access1 && !!refresh1, `status=${login.status}`);
+  const loginCookies = getSetCookies(login.res);
+  const access1 = cookieValue(loginCookies, "sb-access-token");
+  const refresh1 = cookieValue(loginCookies, "sb-refresh-token");
+  const deviceAcct = cookieValue(loginCookies, "rn-acct");
+  step(
+    "login 200 + access/refresh cookies issued",
+    login.status === 200 && !!access1 && (!!refresh1 || !!deviceAcct),
+    `status=${login.status}`,
+  );
 
   if (refresh1) {
     const ref = await j("/api/auth/refresh", {

@@ -53,9 +53,9 @@ test.describe("E2E smoke", () => {
   test("guest: /home redirects to the public landing", async ({ page }) => {
     await page.goto("/home");
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { name: /One calm place to learn/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome to/i })).toBeVisible();
     await expect(page.getByRole("link", { name: "Sign in", exact: true }).first()).toBeVisible();
-    await expect(page.getByText(/veer/i).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Create account", exact: true }).first()).toBeVisible();
   });
 
   test("guest: public home fits mobile, tablet, laptop, and wide viewports", async ({ page }) => {
@@ -74,7 +74,7 @@ test.describe("E2E smoke", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
       await expect(page.getByTestId("public-home")).toBeVisible();
-      await expect(page.getByRole("heading", { name: /One calm place to learn/i })).toBeVisible();
+      await expect(page.getByRole("heading", { name: /Welcome to/i })).toBeVisible();
       await expect(page.getByRole("contentinfo")).toBeAttached();
 
       const width = await page.evaluate(() => ({
