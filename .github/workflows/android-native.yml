@@ -29,7 +29,7 @@ jobs:
           java-version: '17'
       # GitHub ubuntu runners ship an Android SDK; ANDROID_HOME is preconfigured,
       # so no local.properties is needed (it is intentionally not committed).
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       # google-services.json is intentionally absent in CI (not committed);
