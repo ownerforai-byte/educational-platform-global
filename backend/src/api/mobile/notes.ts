@@ -1111,6 +1111,32 @@ interface ChapterDocLocations {
   webnoteeLocations: Map<string, string | null>;
 }
 
+interface ChapterResourcesSnapshot {
+  [scope: string]: { docs?: Array<Record<string, unknown>>; streams?: Array<Record<string, unknown>> };
+}
+
+/**
+ * The build-time chapter resources snapshot
+ * (`mobile/data/chapter-resources.json`, generated from the frontend
+ * chapter-resources registry by generate-catalogs.ts): per chapter scope
+ * (`class/subject/unit`) the documents and stream PDFs the website lists.
+ * Empty when the file is absent - the runtime parsing then stays in charge.
+ */
+async function loadChapterResourcesSnapshot(): Promise<ChapterResourcesSnapshot> {
+  return contentCache.getOrLoad("mobile-chapter-resources:snapshot:v1", CONTENT_CACHE_TTL_MS, async () => {
+    try {
+      const snapshotPath = path.join(
+        path.dirname(fileURLToPath(import.meta.url)),
+        "data",
+        "chapter-resources.json",
+      );
+      return JSON.parse(await readFile(snapshotPath, "utf-8")) as ChapterResourcesSnapshot;
+    } catch {
+      return {};
+    }
+  });
+}
+
 /**
  * Parse `DOC_LOCATIONS` / `WEBNOTEE_LOCATIONS` out of
  * frontend/lib/streams/chapter-resources.ts — the plain literal entries
@@ -1120,15 +1146,27 @@ interface ChapterDocLocations {
  * LANGUAGE_UNIT_SOLUTIONS (key → unitId).
  */
 async function loadChapterDocLocations(): Promise<ChapterDocLocations> {
-  return contentCache.getOrLoad("mobile-chapter-resources:doc-locations:v1", CONTENT_CACHE_TTL_MS, async () => {
+  return contentCache.getOrLoad("mobile-chapter-resources:doc-locations:v2", CONTENT_CACHE_TTL_MS, async () => {
     const docLocations = new Map<string, string[]>();
     const webnoteeLocations = new Map<string, string | null>();
-    const [registryText, physicsText, languageText, snapshot] = await Promise.all([
+    const [registryText, physicsText, languageText, snapshot, chapterSnapshot] = await Promise.all([
       readFirstFrontendFile("lib/streams/chapter-resources.ts"),
       readFirstFrontendFile("lib/streams/physics-xi-solutions.ts"),
       readFirstFrontendFile("lib/streams/language-unit-solutions.ts"),
       loadDocsCatalogSnapshot(),
+      loadChapterResourcesSnapshot(),
     ]);
+    // The build-time snapshot (frontend registries, already classified) is the
+    // source that exists in the deployed bundle; runtime parsing below only
+    // fills gaps when the frontend files happen to be present.
+    for (const [scope, entry] of Object.entries(chapterSnapshot)) {
+      const unitId = scope.split("/")[2];
+      if (!unitId) continue;
+      for (const doc of entry.docs ?? []) {
+        const key = String(doc.id ?? doc.key ?? "");
+        if (key) docLocations.set(key, [...new Set([...(docLocations.get(key) ?? []), unitId])]);
+      }
+    }
     if (registryText) {
       const docSegment = objectTableSegment(registryText, "const DOC_LOCATIONS");
       const docPattern = /"([^"]+)"\s*:\s*\[([^\]]*)\]/g;
@@ -1250,6 +1288,17 @@ router.get("/resources", async (req: Request, res) => {
     ]);
     const enabled = (source: string) => flags[source] !== false;
     const subjectMatches = (value: string) => value.trim().toLowerCase() === subjectLower;
+    // The app sends the DB chapter slug ("chemical-bonding"), the locations hold
+    // syllabus unit ids ("chemical-bonding-and-shapes-of-molecules"): accept
+    // either when one is a prefix of the other.
+    const unitMatches = (candidate: string) => {
+      const c = candidate.toLowerCase();
+      if (!c) return false;
+      if (c === unitLower) return true;
+      // Prefix only across a slug boundary: "chemical-bonding" matches
+      // "chemical-bonding-and-shapes-of-molecules" but never a random unit.
+      return c.startsWith(`${unitLower}-`) || unitLower.startsWith(`${c}-`);
+    };
 
     const items: ChapterResourceItem[] = [];
     const seenUrls = new Set<string>();
@@ -1264,7 +1313,7 @@ router.get("/resources", async (req: Request, res) => {
       for (const doc of snapshot.docs) {
         if ((doc.classSlug ?? CLASS_11_TRACK) !== track) continue;
         if (!subjectMatches(doc.subject)) continue;
-        if (!(locations.docLocations.get(doc.key) ?? []).includes(unitLower)) continue;
+        if (!(locations.docLocations.get(doc.key) ?? []).some(unitMatches)) continue;
         push({
           id: doc.key,
           title: doc.title,
@@ -1281,7 +1330,7 @@ router.get("/resources", async (req: Request, res) => {
     if (enabled("webnotee") && track === CLASS_11_TRACK) {
       for (const doc of snapshot.webnotee) {
         if (!subjectMatches(doc.subject)) continue;
-        if (locations.webnoteeLocations.get(doc.id) !== unitLower) continue;
+        if (!unitMatches(locations.webnoteeLocations.get(doc.id) ?? "")) continue;
         push({
           id: doc.id,
           title: doc.title,

@@ -216,4 +216,26 @@ for (const subject of legendSubjects) {
   }
 }
 emit("legend-units.json", legendUnits);
+
+// ── Chapter resources snapshot ────────────────────────────────────────────────
+// The mobile API classifies each chapter's documents by parsing
+// frontend/lib/streams/chapter-resources.ts at RUNTIME, which fails in the
+// deployed bundle (the file is not staged). Snapshot the same classification
+// here, from the real functions, so the deployed server just reads the JSON.
+{
+  const { SYLLABUS } = await import("@/lib/core/syllabus");
+  const { getChapterDocs, getChapterStreamPdfs } = await import("@/lib/streams/chapter-resources");
+  const chapters: Record<string, unknown> = {};
+  for (const klass of SYLLABUS) {
+    for (const subject of klass.subjects) {
+      for (const unit of subject.units) {
+        const docs = getChapterDocs(klass.slug, subject.slug, unit.id);
+        const streams = getChapterStreamPdfs(klass.slug, subject.slug, unit.id);
+        if (docs.length === 0 && streams.length === 0) continue;
+        chapters[`${klass.slug}/${subject.slug}/${unit.id}`] = { docs, streams };
+      }
+    }
+  }
+  emit("chapter-resources.json", chapters);
+}
 console.log("done");
