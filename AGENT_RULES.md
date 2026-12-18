@@ -86,6 +86,11 @@ repository.
 - Never edit `search/index.json` by hand - it is generated from the bundled
   corpus (`content-tools/native-search-index.mjs`).
 
+## Android Release Version Rule (mandatory)
+- Before building or publishing ANY new Android release (`android-native/**`, Play Store `.aab`, or triggering `Android Build`), ALWAYS bump **both** `versionCode` (+1, monotonic integer — Google Play rejects duplicate `versionCode`s) and `versionName` (increment patch, e.g., `1.0.3` → `1.0.4`) in `android-native/app/build.gradle.kts` BEFORE committing, pushing, and building.
+- Never reuse an already-built or uploaded `versionCode`.
+- After the GitHub Actions `Android Build` (`.github/workflows/android-build.yml`) succeeds, download the `play-store-release` artifact and replace `play-store/app-release.aab` and `play-store/mapping.txt` with the new build.
+
 ## Branches
 - `main` is the only deployable branch (push = Vercel production deploy; the backend
   deploys with `firebase deploy --only functions:api`).

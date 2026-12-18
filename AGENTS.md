@@ -68,3 +68,4 @@ The frontend is the Next.js app in `frontend/` (`features/` + `lib/core|state|st
 - Run the narrowest relevant test first; fix failures caused by the change rather than suppressing them.
 - `npm run check` is scoped to changed areas; `npm run check:all` is the full gate before pushing `main`.
 - Keep the final report factual: list changes, validation results/limitations, and classify every touched file as **[IMPORTANT CORE FILE]** or **[CONTENT FILE]**.
+- Before building any new Android release (`Android Build` / `play-store/`), ALWAYS bump `versionCode` (+1) and `versionName` in `android-native/app/build.gradle.kts` first (see `AGENT_RULES.md` → *Android Release Version Rule*).
