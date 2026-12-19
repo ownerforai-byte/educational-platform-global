@@ -34,9 +34,10 @@ class AiDiagramsViewModelTest {
         assertEquals("diagram", call.task)
         assertEquals("Chemistry", call.subject)
         assertTrue(call.session!!.startsWith("${AiHistorySessions.DIAGRAMS}:"))
+        assertTrue(call.turns.any { it.role == "system" && it.content.isNotBlank() })
         assertEquals(
             "Draw the detailed diagram for this Chemistry topic, in English:\n\nlabelled human heart",
-            call.turns.single().content,
+            call.turns.last { it.role == "user" }.content,
         )
         assertEquals("", hub.topic.value)
     }
