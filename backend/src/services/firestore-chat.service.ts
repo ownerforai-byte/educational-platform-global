@@ -47,6 +47,25 @@ export async function saveChatMessage(
 
     await saveDocument(collection, docId, firestoreData, requestId);
 
+    // Best-effort parent conversation metadata update so GET /sessions can discover
+    // Firestore-backed threads even when Postgres + R2 are unavailable.
+    try {
+      const db = getFirestore() as any;
+      const convDocRef = db?.collection?.(`users/${uid}/conversations`)?.doc?.(conversationId);
+      if (convDocRef && typeof convDocRef.set === "function") {
+        const metaPatch: Record<string, unknown> = {
+          session: conversationId,
+          updatedAt: message.createdAt,
+        };
+        if (message.role === "user") {
+          metaPatch.lastUserPrompt = message.content.slice(0, 80);
+        }
+        await convDocRef.set(metaPatch, { merge: true });
+      }
+    } catch {
+      // Conversation index update is best-effort; never fail message persistence on it.
+    }
+
     const durationMs = Date.now() - startTime;
     logger.info("[FirestoreChat] Saved messageId=" + docId + " ConvId=" + conversationId + " Duration=" + durationMs + "ms", {
       messageId: message.messageId,
@@ -340,5 +359,53 @@ export async function deleteChatHistory(
       ...(requestId ? { requestId } : {}),
     });
     return deletedCount;
+  }
+}
+
+/**
+ * List conversation summaries stored under `users/{uid}/conversations` in Firestore.
+ * Returns [] safely when Firestore is uninitialized or empty.
+ */
+export async function listFirestoreChatSessions(
+  uid: string,
+  prefix = "",
+): Promise<Array<{ session: string; messages: number; lastMessageAt: string; preview: string }>> {
+  try {
+    const db = getFirestore() as any;
+    const convCol = db?.collection?.(`users/${uid}/conversations`);
+    if (!convCol || typeof convCol.get !== "function") return [];
+    const snapshot = await convCol.get();
+    const docs: any[] = snapshot?.docs ?? [];
+    const sessions: Array<{ session: string; messages: number; lastMessageAt: string; preview: string }> = [];
+    for (const doc of docs) {
+      const data = typeof doc.data === "function" ? doc.data() : {};
+      const session = String(data?.session ?? doc.id ?? "");
+      if (!session) continue;
+      if (prefix && !session.startsWith(prefix)) continue;
+      const rawUpdated = data?.updatedAt;
+      const updatedDate =
+        rawUpdated instanceof Date
+          ? rawUpdated
+          : rawUpdated && typeof rawUpdated.toDate === "function"
+            ? rawUpdated.toDate()
+            : rawUpdated
+              ? new Date(rawUpdated)
+              : new Date(0);
+      const iso = Number.isNaN(updatedDate.getTime()) ? new Date(0).toISOString() : updatedDate.toISOString();
+      sessions.push({
+        session,
+        messages: typeof data?.messageCount === "number" && data.messageCount > 0 ? data.messageCount : 1,
+        lastMessageAt: iso,
+        preview: typeof data?.lastUserPrompt === "string" ? data.lastUserPrompt.slice(0, 80) : "",
+      });
+    }
+    sessions.sort((a, b) => b.lastMessageAt.localeCompare(a.lastMessageAt));
+    return sessions;
+  } catch (err) {
+    logger.warn("[FirestoreChat] Failed to list chat sessions", {
+      userId: uid,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return [];
   }
 }

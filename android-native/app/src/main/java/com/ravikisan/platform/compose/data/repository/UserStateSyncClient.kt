@@ -21,8 +21,12 @@ object UserStateSyncClient {
     private const val PREFS = "rn_user_state_queue"
     private val json = Json { ignoreUnknownKeys = true }
 
-    private fun authHeader(session: SessionStore): String? {
-        val token = session.getAccessToken()?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    private suspend fun authHeader(session: SessionStore): String? {
+        val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver
+            .resolveAsync(session)
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: return null
         return "Bearer $token"
     }
 

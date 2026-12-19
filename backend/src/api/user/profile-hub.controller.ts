@@ -28,6 +28,7 @@ import {
   TIER_STORAGE_LIMITS,
 } from "../../services/profile-storage";
 import { recordSocialNotification } from "../../services/social-notification.service.js";
+import { saveUserStateToR2 } from "../../services/user-state-r2.js";
 import { profileExtrasSchema } from "../../services/profile-info.js";
 import {
   isProfileImageCapError,
@@ -482,8 +483,24 @@ router.patch(
       serverError(res, loaded.error ?? { message: "read-after-write missed the profile" }, "profile-hub");
       return;
     }
+    const presented = presentProfile(loaded.row, user.id);
+    // Mirror the latest profile record into classified R2 storage (`user-state/profile/{uid}/profile.json`).
+    await saveUserStateToR2(
+      user.id,
+      "profile",
+      {
+        payload: presented,
+        version: Date.now(),
+        updatedAt: new Date().toISOString(),
+      },
+      {
+        email: user.email ?? "",
+        role: user.role ?? null,
+        plan: user.plan ?? null,
+      },
+    ).catch(() => false);
     noStore(res);
-    res.json({ profile: presentProfile(loaded.row, user.id) });
+    res.json({ profile: presented });
   }),
 );
 

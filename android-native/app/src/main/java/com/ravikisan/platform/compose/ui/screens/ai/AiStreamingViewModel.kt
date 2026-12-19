@@ -87,9 +87,20 @@ abstract class AiStreamingViewModel(
         onComplete: (finalText: String, remaining: Int?) -> Unit = { _, _ -> },
     ) {
         if (_isStreaming.value) return
+        val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
+        val outboundTurns = buildList {
+            val firstSystem = turns.firstOrNull { it.role == "system" }
+            if (firstSystem != null) {
+                add(firstSystem.copy(content = "${firstSystem.content}\n\n${activeWidget.instruction}"))
+                addAll(turns.filterNot { it === firstSystem })
+            } else {
+                add(AiChatTurn(role = "system", content = activeWidget.instruction))
+                addAll(turns)
+            }
+        }
         _messages.value = _messages.value +
             ChatMessage(role = ChatRole.USER, text = userText) +
-            ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
+            ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true, studyWidget = activeWidget)
         _isStreaming.value = true
         _error.value = null
         _phase.value = null
@@ -121,7 +132,7 @@ abstract class AiStreamingViewModel(
         streamJob = scope.launch {
             try {
                 try {
-                    repository.streamChat(turns, console, task, subject, session).collect { chunk ->
+                    repository.streamChat(outboundTurns, console, task, subject, session).collect { chunk ->
                         when (chunk) {
                             is AiStreamChunk.Content -> {
                                 acc += chunk.text

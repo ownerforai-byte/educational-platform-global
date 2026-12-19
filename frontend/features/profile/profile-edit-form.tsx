@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { StorageMeter } from "@/features/profile/storage-meter";
 import {
   ProfileImageEditButton,
   type ProfileImageChangeResult,
@@ -21,7 +20,6 @@ import {
   updateMyProfile,
   type ProfileExtras,
   type PublicProfile,
-  type StorageInfo,
 } from "@/lib/api/profile";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS, accessLevelFor } from "@/lib/core/access-level";
@@ -59,7 +57,6 @@ export function ProfileEditForm() {
   const router = useRouter();
   const { user } = useSession();
   const [profile, setProfile] = useState<PublicProfile | null>(null);
-  const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [usernameStatus, setUsernameStatus] = useState<string | null>(null);
@@ -79,7 +76,6 @@ export function ProfileEditForm() {
       try {
         const me = await getMyProfile();
         setProfile(me.profile);
-        setStorage(me.storage);
         const next = {
           fullName: me.profile.fullName,
           username: me.profile.username ?? "",
@@ -158,7 +154,6 @@ export function ProfileEditForm() {
   /** The editor uploads or removes one image and hands back the fresh profile. */
   const onMediaChanged = (kind: "avatar" | "cover", result: ProfileImageChangeResult) => {
     setProfile(result.profile);
-    if (result.storage) setStorage(result.storage);
     setMessage(
       `${kind === "avatar" ? "Profile picture" : "Cover image"} ${
         kind === "avatar" ? (result.profile.avatarUrl ? "updated" : "removed") : result.profile.coverUrl ? "updated" : "removed"
@@ -179,7 +174,6 @@ export function ProfileEditForm() {
         <p className="text-xs text-muted-foreground">Member, Plus, Pro, and Creator plans can edit this profile.</p>
       </div>
       <IdentityHero profile={profile} onChanged={onMediaChanged} />
-      {storage ? <StorageMeter storage={storage} /> : null}
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Public profile</CardTitle>

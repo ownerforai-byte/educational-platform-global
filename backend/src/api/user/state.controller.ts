@@ -129,14 +129,24 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
     }
 
     const user = (req as AuthedRequest).user;
+    const userMeta = {
+      email: user.email ?? "",
+      role: user.role ?? null,
+      plan: user.plan ?? null,
+    };
     const updatedAt = new Date().toISOString();
 
     const mirrorToR2 = async (version: number) => {
-      await saveUserStateToR2(user.id, namespace, {
-        payload: body.payload,
-        version,
-        updatedAt,
-      }).catch(() => false);
+      await saveUserStateToR2(
+        user.id,
+        namespace,
+        {
+          payload: body.payload,
+          version,
+          updatedAt,
+        },
+        userMeta,
+      ).catch(() => false);
     };
 
     if (baseVersion !== undefined) {
@@ -197,11 +207,16 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
           });
           return;
         }
-        const savedR2 = await saveUserStateToR2(user.id, namespace, {
-          payload: body.payload,
-          version,
-          updatedAt,
-        }).catch(() => false);
+        const savedR2 = await saveUserStateToR2(
+          user.id,
+          namespace,
+          {
+            payload: body.payload,
+            version,
+            updatedAt,
+          },
+          userMeta,
+        ).catch(() => false);
         if (!savedR2) throw dbErr;
         res.json({ ok: true, namespace, version, updatedAt });
         return;
@@ -230,11 +245,16 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
     } catch (dbErr) {
       const existingR2 = await loadUserStateFromR2(user.id, namespace).catch(() => null);
       const version = (existingR2?.version ?? currentVersion) + 1;
-      const savedR2 = await saveUserStateToR2(user.id, namespace, {
-        payload: body.payload,
-        version,
-        updatedAt,
-      }).catch(() => false);
+      const savedR2 = await saveUserStateToR2(
+        user.id,
+        namespace,
+        {
+          payload: body.payload,
+          version,
+          updatedAt,
+        },
+        userMeta,
+      ).catch(() => false);
       if (!savedR2) throw dbErr;
       res.json({ ok: true, namespace, version, updatedAt });
     }

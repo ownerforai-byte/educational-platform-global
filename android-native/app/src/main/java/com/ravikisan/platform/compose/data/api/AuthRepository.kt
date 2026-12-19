@@ -149,9 +149,13 @@ class AuthRepository(
      * server answers 404 only for addresses with no registered account.
      */
     suspend fun forgotPassword(email: String): Result = try {
-        val response = api.forgotPassword(ForgotPasswordRequest(email.trim()))
+        val trimmedEmail = email.trim()
+        val response = api.forgotPassword(ForgotPasswordRequest(trimmedEmail))
         if (response.isSuccessful) {
             Result.Success(null, response.body()?.error)
+        } else if (response.code() >= 500 && firebaseAuth != null) {
+            firebaseAuth.sendPasswordResetEmail(trimmedEmail)
+            Result.Success(null, null)
         } else {
             Result.Failure(errorBodyMessage(response), response.code())
         }

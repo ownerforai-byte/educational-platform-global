@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.components.chat
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.clickable
@@ -8,7 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -80,9 +83,10 @@ internal sealed class MdBlock {
 }
 
 private val ORDERED = Regex("^\\s*\\d+[.)]\\s+(.*)$")
+private val OBJECTIVE_Q_START = Regex("^\\s*(?:#{1,4}\\s*)?(?:\\*\\*)?Q\\d+[.):]")
 private val BULLET = Regex("^\\s*[-*•]\\s+(.*)$")
 private val HEADING = Regex("^#{1,6}\\s+(.*)$")
-private val IMAGE = Regex("!\\[([^]]*)]\\(([^)\\s]+)\\)")
+private val IMAGE = Regex("""!\[([^]]*)]\(<?([^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\)""")
 
 /**
  * The "Graphs & diagrams" bullet the AI layer appends:
@@ -654,6 +658,7 @@ fun ChatMarkdown(
     classificationTree: Boolean = false,
     treeTitle: String? = null,
     highlightKeyTerms: Boolean = classificationTree,
+    objectiveSpacing: Boolean = false,
 ) {
     val blocks = remember(content) { parseBlocks(content) }
     if (classificationTree) {
@@ -666,8 +671,22 @@ fun ChatMarkdown(
     // Owner 2026-12-08: "use the gap in answers of ai (skip of line to make
     // its look pure and understandable" — 10dp block gaps became 16dp so every
     // paragraph, step and list reads as its own clear block.
+    var seenObjectiveQuestion = false
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         blocks.forEach { block ->
+            if (objectiveSpacing) {
+                val rawStart = when (block) {
+                    is MdBlock.Para -> block.text
+                    is MdBlock.Heading -> block.text
+                    else -> null
+                }
+                if (rawStart != null && OBJECTIVE_Q_START.containsMatchIn(rawStart)) {
+                    if (seenObjectiveQuestion) {
+                        Spacer(modifier = Modifier.height(28.dp))
+                    }
+                    seenObjectiveQuestion = true
+                }
+            }
             when (block) {
                 is MdBlock.Heading -> ChatHeading(block)
                 is MdBlock.Para -> ChatRichText(
@@ -892,17 +911,33 @@ internal fun ChatCodeBlock(code: String) {
     }
 }
 
-/** Web figure block — the rendered image with its caption below. */
+/** Web figure block — the rendered image (PNG/JPG/WebP/SVG) with its caption below. */
 @Composable
 internal fun ChatImage(image: MdBlock.Image) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val isSvg = remember(image.url) {
+        image.url.substringBefore('?').substringBefore('#').endsWith(".svg", ignoreCase = true)
+    }
+    val request = remember(image.url, isSvg) {
+        coil.request.ImageRequest.Builder(context)
+            .data(image.url)
+            .crossfade(true)
+            .apply {
+                if (isSvg) decoderFactory(coil.decode.SvgDecoder.Factory())
+            }
+            .build()
+    }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         coil.compose.AsyncImage(
-            model = image.url,
+            model = request,
             contentDescription = image.caption.ifEmpty { null },
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 140.dp, max = 260.dp)
                 .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
                 // A diagram is tappable: opens the full-size source image.
                 .clickable {
                     runCatching { uriHandler.openUri(image.url) }

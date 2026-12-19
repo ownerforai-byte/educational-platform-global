@@ -47,6 +47,12 @@ import { PLATFORM_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { recordAiSparkUse } from "@/components/ai/ai-spark-badge";
 import { AiToolShell } from "@/components/ai/ai-tool-shell";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
 
 /**
  * THE SUBJECT CLASSROOM (owner 2026-10-25: "one interface per subject with
@@ -115,6 +121,7 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
   const [historyOpen, setHistoryOpen] = useState(false);
   const [guestCount, setGuestCount] = useState(0);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
 
   const sessionRef = useRef(sessionName);
   sessionRef.current = sessionName;
@@ -288,7 +295,10 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
           role: "system",
           content: `${PLATFORM_SYSTEM_PROMPT}${classroom.focus}`,
         },
-        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+        {
+          role: "developer",
+          content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+        },
         ...outbound,
       ];
 
@@ -511,7 +521,19 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
                       segment.kind === "steps" ? (
                         <StepCards key={segIndex} steps={segment.steps} />
                       ) : (
-                        <MathMarkdown key={segIndex} content={segment.text} className="chat-reading" />
+                        <MathMarkdown
+                          key={segIndex}
+                          content={
+                            studyWidget === "objective"
+                              ? formatObjectiveSpacing(segment.text)
+                              : segment.text
+                          }
+                          className={
+                            studyWidget === "objective"
+                              ? "chat-reading objective-mcq-spacing"
+                              : "chat-reading"
+                          }
+                        />
                       ),
                     )}
                     {!streaming && (
@@ -559,6 +581,10 @@ export function SubjectClassroom({ classroom }: { classroom: SubjectClassroom })
 
       {/* ── Composer (normal chat box + enhancer) ──────────────────────── */}
       {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <StudyWidgetSelector
+        value={studyWidget}
+        onChange={setStudyWidget}
+      />
       <FloatingReplyTypeChips
         visible={input.trim().length > 0 && !sending}
         value={replyType}

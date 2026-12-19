@@ -349,14 +349,18 @@ class VeerChatViewModel private constructor(
             return
         }
 
+        val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
         _messages.value = _messages.value +
             ChatMessage(role = ChatRole.USER, text = trimmed) +
-            ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
+            ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true, studyWidget = activeWidget)
         _isStreaming.value = true
         _phase.value = null
 
         val modeDef = AI_CONSOLE_MODES.find { it.id == _mode.value } ?: AI_CONSOLE_MODES.first()
         val focus = consoleFocusFor(modeDef.id)
+        val systemInstruction = listOf(focus, activeWidget.instruction)
+            .filter { it.isNotBlank() }
+            .joinToString("\n\n")
         val historyTurns = _messages.value.dropLast(1)
             .dropWhile { it == INITIAL_GREETING }
             .filter { it.text.isNotBlank() }
@@ -365,7 +369,7 @@ class VeerChatViewModel private constructor(
             .map { AiChatTurn(role = if (it.role == ChatRole.USER) "user" else "assistant", content = it.text) }
 
         val outbound = buildList {
-            if (focus.isNotEmpty()) add(AiChatTurn(role = "system", content = focus))
+            if (systemInstruction.isNotEmpty()) add(AiChatTurn(role = "system", content = systemInstruction))
             addAll(historyTurns)
             add(AiChatTurn(role = "user", content = trimmed, images = pendingImages))
         }
@@ -484,7 +488,7 @@ class VeerChatViewModel private constructor(
                         if (attempt == 1 && transient) {
                             _messages.value = _messages.value
                                 .filterNot { it.isStreaming && it.text.isEmpty() } +
-                                ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
+                                ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true, studyWidget = activeWidget)
                             _error.value = null
                             _errorStatus.value = null
                             _phase.value = "Retrying…"

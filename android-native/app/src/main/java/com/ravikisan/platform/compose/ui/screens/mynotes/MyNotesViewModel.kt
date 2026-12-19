@@ -64,6 +64,7 @@ class MyNotesViewModel private constructor(
     private val userStateApi: RnApi?,
     private val aiApi: AiApi?,
     customScope: CoroutineScope?,
+    private val appContext: android.content.Context? = null,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = customScope ?: viewModelScope
@@ -75,14 +76,15 @@ class MyNotesViewModel private constructor(
         session: SessionStore,
         userStateApi: RnApi,
         aiApi: AiApi,
-    ) : this(store, syllabus, session, userStateApi, aiApi, null)
+        @dagger.hilt.android.qualifiers.ApplicationContext appContext: android.content.Context,
+    ) : this(store, syllabus, session, userStateApi, aiApi, null, appContext)
 
     constructor(
         store: NotesStore,
         syllabus: SyllabusRepository,
         session: SessionStore,
         scope: CoroutineScope,
-    ) : this(store, syllabus, session, null, null, scope)
+    ) : this(store, syllabus, session, null, null, scope, null)
 
     private val _state = MutableStateFlow(MyNotesUiState())
     val state: StateFlow<MyNotesUiState> = _state.asStateFlow()
@@ -92,6 +94,7 @@ class MyNotesViewModel private constructor(
         scope.launch {
             val notes = decodeNotes(store.readRaw())
             _state.value = _state.value.copy(notes = notes)
+            UserStateSyncClient.flushPending(appContext, userStateApi, session)
             syncPersonalNotesFromCloud(notes)
             val catalog = runCatching {
                 when (val result = syllabus.load()) {
@@ -219,6 +222,15 @@ class MyNotesViewModel private constructor(
         }
     }
 
+    fun refresh() {
+        scope.launch {
+            val notes = decodeNotes(store.readRaw())
+            _state.value = _state.value.copy(notes = notes)
+            UserStateSyncClient.flushPending(appContext, userStateApi, session)
+            syncPersonalNotesFromCloud(notes)
+        }
+    }
+
     /** Human subject name for a note's `classSlug/subjectSlug` key, or null. */
     fun subjectName(key: String): String? =
         _state.value.catalog.firstOrNull { it.key == key }?.subjectName
@@ -233,7 +245,10 @@ class MyNotesViewModel private constructor(
         _state.value = _state.value.copy(enhancing = true, error = null)
         scope.launch {
             val enhanced = try {
-                val token = session.getAccessToken()?.trim()?.takeIf { it.isNotEmpty() }
+                val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver
+                    .resolveAsync(session)
+                    ?.trim()
+                    ?.takeIf { it.isNotEmpty() }
                 if (aiApi != null && token != null) {
                     val prompt = buildString {
                         append("Clean up, structure with clear bullet points or short headings, and fix grammar/clarity for this student study note. Return ONLY the improved note text.\n\n")
@@ -298,7 +313,13 @@ class MyNotesViewModel private constructor(
 
     private suspend fun pushPersonalNotesToCloud(notes: List<PersonalNote>) {
         val payload = UserStateSyncClient.parseArray(encodeNotes(notes)) ?: return
-        UserStateSyncClient.pushJson(userStateApi, session, NOTES_NAMESPACE, payload)
+        UserStateSyncClient.pushJson(
+            api = userStateApi,
+            session = session,
+            namespace = NOTES_NAMESPACE,
+            payload = payload,
+            context = appContext,
+        )
     }
 
     private fun mergeNotesById(

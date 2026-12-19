@@ -1060,6 +1060,31 @@ describe("settings endpoints", () => {
     ]);
     expect(res.body.map).toEqual({ theme: "dark" });
   });
+
+  it("GET allows allowlisted owner email even when profile role is member", async () => {
+    const { request } = await mount(controllerRouter, "/api/controller");
+    const spy = vi.spyOn(h.supabaseAdmin.auth, "getUser").mockResolvedValueOnce({
+      data: {
+        user: {
+          id: "owner-uid",
+          email: "sahrocky81@gmail.com",
+          email_confirmed_at: "2026-01-01T00:00:00Z",
+        },
+      },
+      error: null,
+    });
+    h.enqueue("profiles", { data: [{ role: "member", access_status: "ACTIVE" }], error: null });
+    h.enqueue("settings", {
+      data: [{ key: "theme", value: "dark", description: "UI theme" }],
+      error: null,
+    });
+
+    const res = await request("GET", "/api/controller/settings");
+    spy.mockRestore();
+
+    expect(res.status).toBe(200);
+    expect(res.body.map).toEqual({ theme: "dark" });
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────────────

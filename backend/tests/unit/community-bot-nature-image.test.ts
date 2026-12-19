@@ -28,10 +28,11 @@ describe("community bot nature scenes", () => {
     expect(md).toContain("example.com");
   });
 
-  it("falls back to bundled scenic SVG when Google is unavailable", () => {
+  it("falls back to bundled scenic SVG with student-facing caption when Google is unavailable", () => {
     const scene = NATURE_SCENES[3]!;
     const md = formatNaturePostMarkdown(scene, null);
     expect(md).toContain(scene.fallbackImage);
-    expect(md).toContain("GOOGLE_CSE_API_KEY");
+    expect(md).toContain("Daily study pause");
+    expect(md).not.toContain("GOOGLE_CSE_API_KEY");
   });
 });

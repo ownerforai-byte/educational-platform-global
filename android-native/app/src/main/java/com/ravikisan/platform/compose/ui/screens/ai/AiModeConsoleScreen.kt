@@ -121,6 +121,13 @@ private val GENERAL_STARTERS = listOf(
     AiConsoleStarter("Biology", "Compare aerobic and anaerobic respiration with their ATP yields."),
     AiConsoleStarter("Mathematics", "Complete the square for x² + 6x + 5 and state the vertex form."),
     AiConsoleStarter("Chemistry", "Balance the redox reaction KMnO₄ + Fe²⁺ in acidic medium, step by step."),
+    // Nepali-context ideas, so the pool is not only English-medium examples.
+    AiConsoleStarter("नेपाली", "नेपालका जलविद्युत् आयोजनाले ऊर्जा उत्पादनमा भौतिकीका कुन-कुन नियम प्रयोग गर्छन्? उदाहरणसहित बुझाउनुहोस्।"),
+    AiConsoleStarter("नेपाली", "हिमालको उचाइमा वायुमण्डलीय दबाव घट्नुको कारण र यसले श्वासप्रश्वासमा पार्ने असर व्याख्या गर्नुहोस्।"),
+    AiConsoleStarter("नेपाली", "तेराई र हिमाली भेगका जैविक विविधता फरक हुनुका पारिस्थितिक कारण के हुन्? तुलना गर्नुहोस्।"),
+    AiConsoleStarter("नेपाली", "ाषाढ़, चैत, बैशाख - नेपाली महिना र ऋतुबीचको सम्बन्ध गणितीय रूपमा देखाउनुहोस् (सूर्यको उत्तरायण/दक्षिणायन)।"),
+    AiConsoleStarter("नेपाली", "नेपालको त्रिभुवन विमानस्थलजस्तो उच्च-तापक्रम (रारा, काठमाडौँ) मा भौतिक परिवर्तन कसरी फरक पर्छ? उदाहरण दिनुहोस्।"),
+    AiConsoleStarter("नेपाली", "चाड़पर्व (दशैं, तिहार, छठ) मा प्रयोग हुने रंग, दीप र ध्वनिको वैज्ञानिक पक्ष व्याख्या गर्नुहोस्।"),
 )
 
 val AI_CONSOLE_STARTERS: Map<String, List<AiConsoleStarter>> = mapOf(
@@ -158,11 +165,24 @@ val AI_CONSOLE_STARTERS: Map<String, List<AiConsoleStarter>> = mapOf(
         AiConsoleStarter("Mathematics", "Explain Bayes' theorem with a NEB-style probability example."),
     ),
     "नेपाली" to listOf(
+        // व्याकरण
         AiConsoleStarter("नेपाली व्याकरण", "विभक्ति र प्रयोग फरक के हो? उदाहरणसहित पूरै व्याख्या गर्नुहोस्।"),
         AiConsoleStarter("नेपाली व्याकरण", "कर्ता, कर्म र भावकारकका धातुरूप छुट्याउनुहोस् र प्रयोग देखाउनुहोस्।"),
-        AiConsoleStarter("नेपाली व्याकरण", "र्‍यापि र जमर्‍यापि के हो? फरक र उदाहरणसहित बुझाउनुहोस्।"),
-        AiConsoleStarter("नेपाली रचना", "औपचारिक अपठित गद्यांश विश्लेषण गर्ने चरणहरू के हुन्?"),
-        AiConsoleStarter("नेपाली रचना", "निबन्ध लेख्ने क्रम (चरण) कसरी बुझ्ने र लेख्ने? प्रारूपसहित।"),
+        AiConsoleStarter("नेपाली व्याकरण", "पदवर्गका भेद (नाम, सर्वनाम, क्रियायोगी, नामयोगी) उदाहरणसहित बुझाउनुहोस्।"),
+        AiConsoleStarter("नेपाली व्याकरण", "संधि र समासबीचको फरक के हो? दुई-दुई उदाहरण दिनुहोस्।"),
+        // कविता
+        AiConsoleStarter("नेपाली कविता", "कविताको रस र अलंकार पहिचान गर्ने तरिका बताउनुहोस्, एउटा कवितांशमा देखाउनुहोस्।"),
+        AiConsoleStarter("नेपाली कविता", "लघुगीत र गजलबीचको भेद र प्रत्येकको लय कसरी बन्छ? उदाहरणसहित।"),
+        // कथा / निबन्ध
+        AiConsoleStarter("नेपाली कथा", "कथाका तत्त्व (कथाबीज, पात्र, द्वन्द्व, वातावरण) एउटा छोटो कथामा देखाउनुहोस्।"),
+        AiConsoleStarter("नेपाली निबन्ध", "वर्णनात्मक र विचारात्मक निबन्ध फरक के हो? एउटै विषयमा दुवै शैलीका रूपरेखा दिनुहोस्।"),
+        // नाटक / जीवनी / पत्र
+        AiConsoleStarter("नेपाली नाटक", "नाटक र एकाङ्कीबीचको भेद, र नाटक एकाङ्कीका मुख्य तत्त्व बुझाउनुहोस्।"),
+        AiConsoleStarter("नेपाली जीवनी", "जीवनी लेख्दा पालना गर्नुपर्ने मुख्य कुरा के के हुन्? एउटा छोटो नमूना दिनुहोस्।"),
+        AiConsoleStarter("नेपाली पत्र", "औपचारिक पत्र र अनौपचारिक पत्रको ढाँचा फरक देखाउनुहोस्, एउटा विषयमा दुवै लेख्नुहोस्।"),
+        // भाषाका थप
+        AiConsoleStarter("नेपाली भाषा", "नेपाली भाषाको उत्पत्ति र लिपि (देवनागरी) को विशेषता संक्षेपमा बताउनुहोस्।"),
+        AiConsoleStarter("नेपाली छन्द", "अनुष्टुप्, शार्दूलविक्रीडित र मन्दाक्रान्ता छन्दको लक्षण उदाहरणसहित छुट्याउनुहोस्।"),
     ),
     "Grammar" to listOf(
         AiConsoleStarter("Grammar", "Explain clauses with their types — with citations from a grammar book."),

@@ -3020,3 +3020,36 @@ pre {
     page-break-inside: avoid;
   }
 }
+
+/* Smooth GPU-composited AI thinking dots wave */
+@keyframes rn-thinking-dot {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.86);
+    opacity: 0.42;
+  }
+  32% {
+    transform: translate3d(0, -4.5px, 0) scale(1.18);
+    opacity: 1;
+  }
+}
+
+.rn-thinking-dot {
+  will-change: transform, opacity;
+  animation: rn-thinking-dot 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-thinking-dot {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* Two-line breathing room between Objective MCQ questions */
+.objective-mcq-spacing hr {
+  margin-top: 0.65rem;
+  margin-bottom: 2.25rem;
+  border-color: hsl(var(--border) / 0.55);
+}

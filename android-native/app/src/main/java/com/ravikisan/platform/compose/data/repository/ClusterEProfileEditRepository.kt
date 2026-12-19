@@ -36,8 +36,11 @@ class ClusterEProfileEditRepository @Inject constructor(
 
     private fun profileCacheKey(): String = "clusterE:profile-me:v1:${session.getUser()?.id ?: "me"}"
 
+    private suspend fun freshAuth(): String? =
+        bearer(com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(session))
+
     suspend fun loadProfile(): Result<ProfileMeResponse> {
-        val auth = bearer(session.getAccessToken())
+        val auth = freshAuth()
             ?: return Result.failure(Exception("Sign in to edit your profile."))
         return fetchCached(
             cacheKey = profileCacheKey(),
@@ -48,13 +51,14 @@ class ClusterEProfileEditRepository @Inject constructor(
     }
 
     suspend fun save(request: ProfileUpdateRequest): Result<PublicProfileDto> {
-        val auth = bearer(session.getAccessToken())
+        val auth = freshAuth()
             ?: return Result.failure(Exception("Sign in to edit your profile."))
         return try {
             val response = api.updateProfileMe(request, authorization = auth)
             if (response.isSuccessful) {
                 val profile = response.body()?.profile
                 if (profile != null) {
+                    session.getUser()?.let { session.setUser(it.copy(fullName = profile.fullName)) }
                     invalidate(profileCacheKey())
                     Result.success(profile)
                 } else {
@@ -75,7 +79,7 @@ class ClusterEProfileEditRepository @Inject constructor(
         bytes: ByteArray,
         contentType: String,
     ): Result<ProfileImageChangeResponse> {
-        val auth = bearer(session.getAccessToken())
+        val auth = freshAuth()
             ?: return Result.failure(Exception("Sign in to edit your profile."))
         val body = bytes.toRequestBody(contentType.toMediaTypeOrNull() ?: "application/octet-stream".toMediaType())
         return try {
@@ -92,7 +96,7 @@ class ClusterEProfileEditRepository @Inject constructor(
     }
 
     suspend fun removeImage(kind: ProfileImageKind): Result<ProfileImageChangeResponse> {
-        val auth = bearer(session.getAccessToken())
+        val auth = freshAuth()
             ?: return Result.failure(Exception("Sign in to edit your profile."))
         return try {
             val response = when (kind) {
@@ -121,7 +125,7 @@ class ClusterEProfileEditRepository @Inject constructor(
     }
 
     suspend fun checkUsername(username: String): Result<UsernameCheckResponse> {
-        val auth = bearer(session.getAccessToken())
+        val auth = freshAuth()
             ?: return Result.failure(Exception("Sign in to edit your profile."))
         return try {
             val response = api.usernameCheck(username.trim().lowercase(), authorization = auth)

@@ -188,7 +188,7 @@ export function formatNaturePostMarkdown(scene: NatureScene, image: GoogleDiagra
   const alt = image?.title?.trim() || scene.title;
   const caption = image?.page
     ? `\n\n*Photo reference via ${hostOf(image.page)} — Google Images (Custom Search).*`
-    : "\n\n*Study pause — local scenic placeholder (add GOOGLE_CSE_API_KEY for live nature photos).*";
+    : "\n\n*Daily study pause — take a breath, then dive back into your next topic.*";
   return `![${alt}](${src} "${scene.title}")\n\n${scene.body}${caption}`;
 }
 

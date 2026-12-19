@@ -90,3 +90,31 @@ object CurriculumSections {
         else -> null
     }
 }
+
+/** Subject Hub tabs with their exact minimum tier requirements. */
+enum class SubjectHubTab(val index: Int, val label: String, val minTier: StudyAccessLevel) {
+    CHAPTERS(0, "Chapters", StudyAccessLevel.MEMBER),
+    SYLLABUS(1, "Syllabus", StudyAccessLevel.PLUS),
+    THEORY_PYQS(2, "Theory & PYQs", StudyAccessLevel.PLUS),
+    BOOKS(3, "Books", StudyAccessLevel.OWNER),
+    MIND_MAP(4, "Mind Map", StudyAccessLevel.PRO),
+    PRACTICALS(5, "Practicals", StudyAccessLevel.PRO),
+}
+
+/** Whether [access] can open [tab] on the Subject Hub. */
+fun isSubjectHubTabAvailable(access: StudyAccessLevel, tab: SubjectHubTab): Boolean =
+    hasStudyLevel(access, tab.minTier)
+
+/** Ordered Subject Hub tabs visible/accessible for [access] (GUEST = empty). */
+fun availableSubjectHubTabs(access: StudyAccessLevel): List<SubjectHubTab> =
+    SubjectHubTab.entries.filter { isSubjectHubTabAvailable(access, it) }
+
+/** Minimum tier required to enter a curriculum surface (Class/Subject hubs allow MEMBER for Chapters; Theory requires PLUS). */
+fun minTierForCurriculumSurface(surface: CurriculumSurface, section: CurriculumSection?): StudyAccessLevel? {
+    if (section == null) return null
+    return when (surface) {
+        CurriculumSurface.CLASS_HUB, CurriculumSurface.SUBJECT_HUB -> StudyAccessLevel.MEMBER
+        CurriculumSurface.THEORY -> SubjectHubTab.THEORY_PYQS.minTier
+        CurriculumSurface.SYLLABUS, CurriculumSurface.SUBJECTS -> null
+    }
+}

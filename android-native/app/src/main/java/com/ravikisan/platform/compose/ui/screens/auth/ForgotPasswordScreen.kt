@@ -89,7 +89,7 @@ fun ForgotPasswordScreen(
                 kicker = "ACCOUNT RECOVERY",
                 title = if (state.resetEmailSent) "Check your inbox" else "Reset your password",
                 subtitle = if (state.resetEmailSent) {
-                    "If an account exists for $email, a password reset link is on its way."
+                    "We've sent a password reset link to $email."
                 } else {
                     "Enter your registered email and we'll send you a secure reset link."
                 },

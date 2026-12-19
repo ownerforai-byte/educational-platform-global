@@ -416,31 +416,28 @@ describe("independent image removal", () => {
   });
 });
 
-// ─── Storage updates ────────────────────────────────────────────────────────
+// ─── Storage stays hidden while uploads still work ─────────────────────────
 
 describe("storage meter", () => {
-  it("reflects the storage returned by the API after an upload and a removal", async () => {
+  it("hides storage byte counters while still updating profile media on upload and removal", async () => {
     await openDashboard();
 
-    // Initial figure from the profile payload.
-    expect(await screen.findAllByText("2.0 MB / 20.0 MB")).not.toHaveLength(0);
-    expect(screen.getAllByText("18.0 MB free").length).toBeGreaterThanOrEqual(1);
-
-    // Upload returns a bigger used figure — the meter follows it.
-    await uploadThroughPencil(/edit profile picture/i, /choose profile picture/i);
-    await waitFor(() =>
-      expect(screen.getAllByText("3.0 MB / 20.0 MB").length).toBeGreaterThanOrEqual(1),
-    );
     expect(screen.queryByText("2.0 MB / 20.0 MB")).toBeNull();
-    expect(screen.getAllByText("17.0 MB free").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText("18.0 MB free")).toBeNull();
+    expect(screen.queryByText(/profile storage/i)).toBeNull();
+    expect(screen.queryByText(/storage usage/i)).toBeNull();
 
-    // Removal releases storage — the meter follows that too.
-    await removeThroughPencil(/edit profile picture/i, "Remove profile picture");
-    await waitFor(() =>
-      expect(screen.getAllByText("1.0 MB / 20.0 MB").length).toBeGreaterThanOrEqual(1),
-    );
+    // Upload still calls the API and refreshes the profile image without showing byte counts.
+    await uploadThroughPencil(/edit profile picture/i, /choose profile picture/i);
+    await waitFor(() => expect(api.uploadAvatar).toHaveBeenCalledTimes(1));
     expect(screen.queryByText("3.0 MB / 20.0 MB")).toBeNull();
-    expect(screen.getAllByText("19.0 MB free").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText("17.0 MB free")).toBeNull();
+
+    // Removal still calls the API without revealing byte counts.
+    await removeThroughPencil(/edit profile picture/i, "Remove profile picture");
+    await waitFor(() => expect(api.removeAvatar).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("1.0 MB / 20.0 MB")).toBeNull();
+    expect(screen.queryByText("19.0 MB free")).toBeNull();
   });
 });
 

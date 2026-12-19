@@ -110,10 +110,12 @@ class SyllabusViewModel @Inject constructor(
      */
     private fun withBundledUnits(units: List<MobileUnitDto>, classSlug: String?, subjectSlug: String): List<MobileUnitDto> {
         if (classSlug == null) return units
-        val known = units.map { it.slug }.toSet()
-        val missing = bundledUnits.units(classSlug, subjectSlug, units.size)
-            .filter { u -> known.none { k -> k == u.slug || u.slug.startsWith(k) || k.startsWith(u.slug) } }
-        return units + missing
+        val official = bundledUnits.units(classSlug, subjectSlug, 0)
+        // The official curriculum wins: when the bundled syllabus knows this
+        // class+subject, its units ARE the list (the DB chapters are a partial,
+        // differently-named subset). The API is only the fallback.
+        if (official.isNotEmpty()) return official
+        return units
     }
 
     private val _state = MutableStateFlow(SyllabusUiState())
@@ -186,8 +188,19 @@ class SyllabusViewModel @Inject constructor(
                         unitsFromCache = true,
                     )
                 }
-                is SyllabusRepository.Result.Unavailable ->
-                    _state.value = _state.value.copy(unitsLoading = false, error = result.message)
+                is SyllabusRepository.Result.Unavailable -> {
+                    val official = if (classSlug != null) bundledUnits.units(classSlug, subjectSlug, 0) else emptyList()
+                    if (official.isNotEmpty()) {
+                        _state.value = _state.value.copy(
+                            unitsLoading = false,
+                            units = official,
+                            unitsFromCache = true,
+                            error = null,
+                        )
+                    } else {
+                        _state.value = _state.value.copy(unitsLoading = false, error = result.message)
+                    }
+                }
             }
         }
     }

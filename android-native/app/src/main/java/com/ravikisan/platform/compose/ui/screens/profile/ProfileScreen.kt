@@ -79,6 +79,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
 import com.ravikisan.platform.compose.ui.screens.profile.local.SubjectMastery
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
@@ -298,6 +300,7 @@ fun ProfileScreen(
             3 -> WeekTab(state, onNavigatePath)
             4 -> BsCalendarTab()
             else -> MoreTab(
+                isOwner = studyAccessLevelFor(user) == StudyAccessLevel.OWNER,
                 onNavigatePath = onNavigatePath,
                 openEditor = openEditor,
                 canSignOut = user != null,
@@ -893,6 +896,7 @@ private fun bsFirstDayOfWeek(year: Int, month: Int): Int {
 
 @Composable
 private fun MoreTab(
+    isOwner: Boolean = false,
     onNavigatePath: (String) -> Unit,
     openEditor: () -> Unit,
     canSignOut: Boolean,
@@ -901,7 +905,15 @@ private fun MoreTab(
     onGoToProfile: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (isOwner) {
+            MoreGroup("Owner & Controller") {
+                MenuRow(Icons.Filled.SpaceDashboard, "Controller", "Platform health, stats and switches") { onNavigatePath("/controller") }
+                MenuRow(Icons.Filled.ShieldCheck, "Owner console", "Users, approvals and operations") { onNavigatePath("/owner") }
+                MenuRow(Icons.Filled.Settings, "Admin flags", "Feature flags and moderation") { onNavigatePath("/admin") }
+            }
+        }
         MoreGroup("Learning") {
+            MenuRow(Icons.Filled.SpaceDashboard, "All Study Tools & Directory", "Every class, lab, exam & AI tool by category") { onNavigatePath("/sitemap-page") }
             MenuRow(Icons.Filled.Download, "Downloads", "Offline study packs") { onNavigatePath("/downloads") }
             MenuRow(Icons.Filled.HistoryEdu, "Veer history", "Everything you asked Veer") { onNavigatePath("/ai/history") }
         }

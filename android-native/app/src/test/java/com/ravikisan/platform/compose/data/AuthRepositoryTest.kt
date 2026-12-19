@@ -325,4 +325,33 @@ class AuthRepositoryTest {
         assertTrue(loginResult.message.contains("Continue with Google"))
         assertFalse(loginResult.message.contains("malformed"))
     }
+
+    @Test
+    fun `forgot password falls back to Firebase SDK on 503 but surfaces 404 directly`() = runBlocking {
+        var sentTo: String? = null
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "tok"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String) = "tok"
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override suspend fun sendPasswordResetEmail(email: String) { sentTo = email }
+            override fun signOut() {}
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+
+        api.forgotPasswordResponse = FakeRnApi.error(
+            404,
+            """{"error":"There is no registered account with this email"}""",
+        )
+        val missing = fbRepo.forgotPassword("missing@example.com")
+        assertTrue(missing is AuthRepository.Result.Failure)
+        assertNull(sentTo)
+
+        api.forgotPasswordResponse = FakeRnApi.error(
+            503,
+            """{"error":"The reset email could not be sent right now."}""",
+        )
+        val fallback = fbRepo.forgotPassword("sahrocky81@gmail.com")
+        assertTrue(fallback is AuthRepository.Result.Success)
+        assertEquals("sahrocky81@gmail.com", sentTo)
+    }
 }

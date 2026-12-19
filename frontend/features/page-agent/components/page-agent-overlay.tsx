@@ -21,6 +21,12 @@ import {
 import { useSession } from "@/features/auth/hooks/use-session";
 import { hasLevel } from "@/lib/core/access-level";
 import { InteractiveMarkdown } from "@/components/content/interactive-markdown";
+import { ThinkingDots } from "@/features/ai/components/thinking-dots";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
 import { ClassificationTree } from "./classification-tree";
 import { VoiceMicButton } from "@/components/ai/voice-mic-button";
 import { useVoiceInput } from "@/lib/hooks/use-voice-input";
@@ -365,6 +371,8 @@ export function PageAgentOverlay() {
   const [followUpRevealed, setFollowUpRevealed] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [inputNotice, setInputNotice] = useState<string | null>(null);
+  const [studyWidget, setStudyWidget] = useStudyWidget();
+  const studyWidgetRef = useRef(studyWidget);
 
   const context: PageAgentContext = useMemo(
     () => resolvePageAgentContext({ pathname, documentTitle, frameOverride: frame }),
@@ -383,7 +391,8 @@ export function PageAgentOverlay() {
   useEffect(() => {
     signatureRef.current = signature;
     contextRef.current = context;
-  }, [signature, context]);
+    studyWidgetRef.current = studyWidget;
+  }, [signature, context, studyWidget]);
   useEffect(() => {
     openRef.current = open;
   }, [open]);
@@ -442,6 +451,7 @@ export function PageAgentOverlay() {
     ): Promise<boolean> => {
       const ctx = contextRef.current;
       const messages: AIChatMessage[] = [
+        { role: "developer", content: getStudyWidgetInfo(studyWidgetRef.current).instruction },
         ...history.map((turn) => ({ role: turn.role, content: turn.content })),
         { role: "user", content: buildStreamPrompt(ctx, prompt) },
       ];
@@ -953,10 +963,10 @@ export function PageAgentOverlay() {
                             {entry.webSearchUsed && <AgentBadge text="Live Web" web />}
                           </p>
                           {entry.loading ? (
-                            <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden />
-                              Thinking&hellip;
-                            </p>
+                            <div className="flex items-center gap-2.5 py-1 text-xs text-muted-foreground">
+                              <ThinkingDots />
+                              <span>Thinking&hellip;</span>
+                            </div>
                           ) : entry.error ? (
                             <p className="text-xs text-destructive">{entry.error}</p>
                           ) : (
@@ -1011,6 +1021,11 @@ export function PageAgentOverlay() {
             }}
           >
             {inputNotice && <p className="pb-1.5 text-[11px] text-destructive">{inputNotice}</p>}
+            <StudyWidgetSelector
+              value={studyWidget}
+              onChange={setStudyWidget}
+              compact
+            />
             <div className="flex items-end gap-1.5">
               <label htmlFor="page-agent-query" className="sr-only">
                 Ask a follow-up

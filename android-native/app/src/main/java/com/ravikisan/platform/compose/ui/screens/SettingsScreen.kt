@@ -431,7 +431,7 @@ fun SettingsScreen(
                     onNavigatePath("/profile")
                 }
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
-                    onNavigatePath(com.ravikisan.platform.compose.navigation.Routes.CHANGE_PASSWORD)
+                    onNavigatePath("/change-password")
                 }
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
                     // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
@@ -582,10 +582,39 @@ fun SettingsScreen(
                 }
             }
 
+            // ── Owner & Controller (visible only to sahrocky81@gmail.com / role:owner) ──
+            val isOwner = com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor(state.user) ==
+                com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.OWNER
+            if (isOwner && (shows("Owner") || shows("Controller") || shows("Admin") || shows("User") || shows("Flag") || shows("Approval") || shows("Premium"))) {
+                GroupCard(Icons.Filled.Lock, RnAccent.violet, "Owner & Controller") {
+                    SettingsLink(Icons.Filled.Smartphone, RnAccent.violet, "Controller", "Platform health, content stats and runtime switches") {
+                        onNavigatePath("/controller")
+                    }
+                    SettingsLink(Icons.Filled.Star, RnAccent.amber, "Owner Console", "Command center for owners") {
+                        onNavigatePath("/owner")
+                    }
+                    SettingsLink(Icons.Filled.Users, RnAccent.teal, "User Management", "Roles, plans and approvals") {
+                        onNavigatePath("/owner/users")
+                    }
+                    SettingsLink(Icons.Filled.Award, RnAccent.emerald, "Upgrade Approvals", "Review pending plan requests") {
+                        onNavigatePath("/owner/premium")
+                    }
+                    SettingsLink(Icons.Filled.Campaign, RnAccent.blue, "Admin & Feature Flags", "Operational toggles and moderation") {
+                        onNavigatePath("/admin")
+                    }
+                }
+            }
+
             // ── Navigate (replaces the drawer menu) ─────────────────────
-            if (shows("Navigate") || shows("Progress") || shows("Bookmark") || shows("Planner") || shows("Review") || shows("Quiz") || shows("Exam") || shows("Download") || shows("Certificate") || shows("Achievement") || shows("Streak") || shows("Rank") || shows("Analytic") || shows("PYQ") || shows("Formula")) {
+            if (shows("Navigate") || shows("Directory") || shows("Tools") || shows("Lab") || shows("Mindmap") || shows("Knowledge") || shows("Loksewa") || shows("Notes") || shows("SRS") || shows("Progress") || shows("Bookmark") || shows("Planner") || shows("Review") || shows("Quiz") || shows("Exam") || shows("Download") || shows("Certificate") || shows("Achievement") || shows("Streak") || shows("Rank") || shows("Analytic") || shows("PYQ") || shows("Formula")) {
                 GroupCard(Icons.Filled.Menu, RnAccent.teal, "Navigate") {
                     val destinations = listOf(
+                        Triple("All Study Tools & Directory", "Every class, lab, exam & AI tool by category", "/sitemap-page"),
+                        Triple("Interactive Labs & 3D", "Virtual experiments, 3D Lab & Bio Organelles", "/lab"),
+                        Triple("Mindmaps & Graphs", "Visual trees, Mind Studio & graph bank", "/mindmap"),
+                        Triple("Knowledge & Loksewa", "Numericals, grammar, Loksewa & world GK", "/knowledge"),
+                        Triple("My Notes & Journal", "Personal notes, enhancer & voice input", "/my-notes"),
+                        Triple("Spaced Repetition (SRS)", "Flashcards scheduled for memory retention", "/srs"),
                         Triple("My Progress", "Dashboard, report card and analytics", "/progress"),
                         Triple("Bookmarks", "Saved notes and questions", "/bookmarks"),
                         Triple("Study Planner", "Planner, schedule and daily goals", "/planner"),

@@ -3,7 +3,13 @@ import { z } from "zod";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { asyncHandler } from "../../middleware/asyncHandler";
 import * as chatHistory from "../../services/chat-history.service.js";
-import { saveChatMessage, getChatHistory, deleteChatHistory, type ChatMessage } from "../../services/firestore-chat.service.js";
+import {
+  saveChatMessage,
+  getChatHistory,
+  deleteChatHistory,
+  listFirestoreChatSessions,
+  type ChatMessage,
+} from "../../services/firestore-chat.service.js";
 import { logger } from "../../lib/logger.js";
 import { initializeListenerRegistry, cleanupListeners } from "../../services/firestore-client.js";
 import { v4 as uuidv4 } from "uuid";
@@ -36,6 +42,13 @@ router.get("/sessions", requireAuth, asyncHandler(async (req: Request, res: Resp
       : "";
 
   const result = await chatHistory.listChatSessions(user.id, prefix);
+  if ("error" in result || result.sessions.length === 0) {
+    const firestoreSessions = await listFirestoreChatSessions(user.id, prefix);
+    if (firestoreSessions.length > 0 || "error" in result) {
+      res.json({ sessions: firestoreSessions, migrated: true });
+      return;
+    }
+  }
   if ("error" in result) {
     res.status(500).json({ error: result.error });
     return;
@@ -151,6 +164,14 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
   initializeListenerRegistry(requestId);
 
   try {
+    const firestoreMessages: ChatMessage[] = parsed.data.messages.map((msg, idx) => ({
+      messageId: `${Date.now()}-${idx}-${uuidv4().split("-")[0]}`,
+      role: msg.role,
+      content: msg.content,
+      createdAt: new Date(),
+      metadata: { model: "unknown", temperature: 0 },
+    }));
+
     // Save to Postgres + durable R2 mirror (per-user storage quota uses real user meta)
     const result = await chatHistory.saveChatBatch(uid, conversationId, parsed.data.messages, {
       email: user.email ?? "",
@@ -158,8 +179,8 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
       plan: user.plan ?? null,
     });
 
-    if ("error" in result) {
-      if (result.log) {
+    if ("error" in result || result.saved === 0) {
+      if ("error" in result && result.log) {
         console.error(
           "[chat-history] save failed:",
           result.log.code,
@@ -167,20 +188,36 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
           JSON.stringify(result.log.details ?? ""),
         );
       }
-      res.status(500).json({ error: result.error });
+
+      // Synchronous Firestore fallback so saving succeeds even when Postgres + R2 both fail
+      // (GET /api/chat-history reads Firestore first).
+      const outcomes = await Promise.allSettled(
+        firestoreMessages.map((msg) => saveChatMessage(uid, conversationId, msg, requestId)),
+      );
+      const firestoreSaved = outcomes.filter((o) => o.status === "fulfilled").length;
+      if (firestoreSaved === firestoreMessages.length && firestoreSaved > 0) {
+        logger.info("[chat-history] Saved via Firestore fallback", {
+          userId: uid,
+          conversationId,
+          saved: firestoreSaved,
+          requestId,
+        });
+        res.status(201).json({
+          saved: firestoreSaved,
+          migrated: true,
+          source: "firestore",
+          messageIds: firestoreMessages.map((m) => m.messageId),
+        });
+        return;
+      }
+
+      const errorMessage = "error" in result ? result.error : "Failed to save chat history";
+      res.status(500).json({ error: errorMessage });
       return;
     }
 
     // Write to Firestore in parallel (graceful degradation if Firestore fails)
     if (result.saved > 0) {
-      const firestoreMessages: ChatMessage[] = parsed.data.messages.map((msg, idx) => ({
-        messageId: `${Date.now()}-${idx}-${uuidv4().split("-")[0]}`,
-        role: msg.role,
-        content: msg.content,
-        createdAt: new Date(),
-        metadata: { model: "unknown", temperature: 0 },
-      }));
-
       // Fire and forget: don't block response on Firestore write
       Promise.all(
         firestoreMessages.map((msg) =>

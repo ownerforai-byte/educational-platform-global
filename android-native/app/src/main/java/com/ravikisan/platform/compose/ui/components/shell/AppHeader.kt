@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Toll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
@@ -86,8 +87,11 @@ fun AppHeader(
     onOpenProfile: () -> Unit,
     onOpenProgress: () -> Unit,
     onOpenBookmarks: () -> Unit,
+    onOpenDirectory: () -> Unit = {},
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
+    onOpenController: () -> Unit = {},
+    onOpenOwner: () -> Unit = {},
     onOpenPeriodicTable: () -> Unit = {},
     canNavigateBack: Boolean = false,
     onNavigateBack: () -> Unit = {},
@@ -162,8 +166,11 @@ fun AppHeader(
                     onOpenCredits = onOpenCredits,
                     onOpenProgress = onOpenProgress,
                     onOpenBookmarks = onOpenBookmarks,
+                    onOpenDirectory = onOpenDirectory,
                     onOpenSettings = onOpenSettings,
                     onSignIn = onSignIn,
+                    onOpenController = onOpenController,
+                    onOpenOwner = onOpenOwner,
                 )
             }
 
@@ -381,8 +388,11 @@ private fun UserMenu(
     onOpenCredits: () -> Unit,
     onOpenProgress: () -> Unit,
     onOpenBookmarks: () -> Unit,
+    onOpenDirectory: () -> Unit = {},
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
+    onOpenController: () -> Unit = {},
+    onOpenOwner: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val user = state.user
@@ -476,7 +486,13 @@ private fun UserMenu(
             MenuItem(Icons.Filled.Toll, "Spark Wallet", colors.primary) { open = false; onOpenCredits() }
             MenuItem(Icons.Filled.School, "Learning Progress", RnAccent.emerald) { open = false; onOpenProgress() }
             MenuItem(Icons.Filled.Bookmark, "Saved Bookmarks", RnAccent.blue) { open = false; onOpenBookmarks() }
+            MenuItem(Icons.Filled.Menu, "All Study Tools & Directory", RnAccent.teal) { open = false; onOpenDirectory() }
             MenuItem(Icons.Filled.Settings, "Settings", colors.onSurfaceVariant) { open = false; onOpenSettings() }
+            if (state.access == StudyAccessLevel.OWNER) {
+                HorizontalDivider(color = colors.outline.copy(alpha = 0.5f))
+                MenuItem(Icons.Filled.Settings, "Controller", RnAccent.violet) { open = false; onOpenController() }
+                MenuItem(Icons.Filled.Star, "Owner Console", RnAccent.amber) { open = false; onOpenOwner() }
+            }
         }
     }
 }

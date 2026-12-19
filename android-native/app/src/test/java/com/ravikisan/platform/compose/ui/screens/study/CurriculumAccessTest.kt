@@ -59,4 +59,52 @@ class CurriculumAccessTest {
         assertEquals("Class 12 Notes", CurriculumSections.CLASS_12.title)
         assertEquals("Advanced theory notes and board-exam depth.", CurriculumSections.CLASS_12.description)
     }
+
+    @Test
+    fun `subject hub tabs follow tier availability matrix`() {
+        assertEquals(emptyList<SubjectHubTab>(), availableSubjectHubTabs(StudyAccessLevel.GUEST))
+        assertEquals(listOf(SubjectHubTab.CHAPTERS), availableSubjectHubTabs(StudyAccessLevel.MEMBER))
+        assertEquals(
+            listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.THEORY_PYQS),
+            availableSubjectHubTabs(StudyAccessLevel.PLUS),
+        )
+        assertEquals(
+            listOf(
+                SubjectHubTab.CHAPTERS,
+                SubjectHubTab.SYLLABUS,
+                SubjectHubTab.THEORY_PYQS,
+                SubjectHubTab.MIND_MAP,
+                SubjectHubTab.PRACTICALS,
+            ),
+            availableSubjectHubTabs(StudyAccessLevel.PRO),
+        )
+        assertEquals(
+            listOf(
+                SubjectHubTab.CHAPTERS,
+                SubjectHubTab.SYLLABUS,
+                SubjectHubTab.THEORY_PYQS,
+                SubjectHubTab.BOOKS,
+                SubjectHubTab.MIND_MAP,
+                SubjectHubTab.PRACTICALS,
+            ),
+            availableSubjectHubTabs(StudyAccessLevel.OWNER),
+        )
+    }
+
+    @Test
+    fun `curriculum surface minimum tier allows member on hubs and plus on theory`() {
+        assertNull(minTierForCurriculumSurface(CurriculumSurface.SUBJECT_HUB, null))
+        assertEquals(
+            StudyAccessLevel.MEMBER,
+            minTierForCurriculumSurface(CurriculumSurface.CLASS_HUB, CurriculumSections.CLASS_11),
+        )
+        assertEquals(
+            StudyAccessLevel.MEMBER,
+            minTierForCurriculumSurface(CurriculumSurface.SUBJECT_HUB, CurriculumSections.CLASS_11),
+        )
+        assertEquals(
+            StudyAccessLevel.PLUS,
+            minTierForCurriculumSurface(CurriculumSurface.THEORY, CurriculumSections.CLASS_11),
+        )
+    }
 }

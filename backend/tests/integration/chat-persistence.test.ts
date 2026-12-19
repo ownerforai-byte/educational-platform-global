@@ -433,6 +433,34 @@ describe("[Integration] Chat Persistence API", () => {
         expect((firestoreClient.saveDocument as Mock).mock.calls.length).toBeGreaterThanOrEqual(65),
       );
     });
+
+    it("should fall back synchronously to Firestore and return 201 when Postgres and R2 both fail", async () => {
+      (chatHistoryService.saveChatBatch as Mock).mockResolvedValueOnce({
+        error: "Failed to save chat history",
+      });
+
+      const response = await fetch(`${baseUrl()}/api/chat-history`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer valid-token",
+        },
+        body: JSON.stringify({
+          session: "fallback-session",
+          messages: [
+            { role: "user", content: "Question saved to Firestore" },
+            { role: "assistant", content: "Reply saved to Firestore" },
+          ],
+        }),
+      });
+
+      expect(response.status).toBe(201);
+      const body = await response.json();
+      expect(body.saved).toBe(2);
+      expect(body.migrated).toBe(true);
+      expect(body.source).toBe("firestore");
+      expect((firestoreClient.saveDocument as Mock).mock.calls.length).toBe(2);
+    });
   });
 
   describe("GET /api/chat-history — Retrieve Messages", () => {

@@ -54,6 +54,12 @@ import {
 } from "@/lib/api/ai";
 import { recordAccountChatTurn } from "@/features/ai/account-chat";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { isOwnerAccount } from "@/lib/owner";
 import {
@@ -183,6 +189,7 @@ export function QuadArena() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
   const [error, setError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [lanes, setLanes] = useState<QuadLaneReply[]>([]);
@@ -292,7 +299,10 @@ export function QuadArena() {
         session,
         messages: [
           { role: "system", content: `${PLATFORM_SYSTEM_PROMPT}${classroom.focus}` },
-          { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+          {
+            role: "developer",
+            content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+          },
           ...flat,
         ],
       });
@@ -587,8 +597,16 @@ export function QuadArena() {
                             ) : (
                               <MathMarkdown
                                 key={segIndex}
-                                content={segment.text}
-                                className="chat-reading"
+                                content={
+                                  studyWidget === "objective"
+                                    ? formatObjectiveSpacing(segment.text)
+                                    : segment.text
+                                }
+                                className={
+                                  studyWidget === "objective"
+                                    ? "chat-reading objective-mcq-spacing"
+                                    : "chat-reading"
+                                }
                               />
                             ),
                           )
@@ -625,6 +643,10 @@ export function QuadArena() {
 
       {/* ── Composer — one prompt, owner depth ─────────────────────────── */}
       {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <StudyWidgetSelector
+        value={studyWidget}
+        onChange={setStudyWidget}
+      />
       <FloatingReplyTypeChips
         visible={input.trim().length > 0 && !sending}
         value={replyType}

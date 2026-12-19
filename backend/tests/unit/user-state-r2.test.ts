@@ -67,6 +67,13 @@ describe("R2 per-user state storage (notes, journal, bookmarks, goals)", () => {
 
     expect(objects.has(userStateObjectKey("user-1", "personal-notes"))).toBe(true);
     expect(objects.has(userStateObjectKey("user-1", "journal"))).toBe(true);
+    expect(userStateObjectKey("user-1", "personal-notes")).toBe("user-state/notes/user-1/personal-notes.json");
+    expect(userStateObjectKey("user-1", "journal")).toBe("user-state/journal/user-1/journal.json");
+    expect(userStateObjectKey("user-1", "bookmarks")).toBe("user-state/bookmarks/user-1/bookmarks.json");
+    expect(userStateObjectKey("user-1", "study-goals")).toBe("user-state/study-progress/user-1/study-goals.json");
+    expect(userStateObjectKey("user-1", "srs")).toBe("user-state/study-progress/user-1/srs.json");
+    expect(userStateObjectKey("user-1", "streaks")).toBe("user-state/study-progress/user-1/streaks.json");
+    expect(userStateObjectKey("user-1", "preferences")).toBe("user-state/preferences/user-1/preferences.json");
 
     const loadedNotes = await loadUserStateFromR2("user-1", "personal-notes");
     expect(loadedNotes?.payload).toEqual(notes);
@@ -79,6 +86,44 @@ describe("R2 per-user state storage (notes, journal, bookmarks, goals)", () => {
     expect(await deleteUserStateFromR2("user-1", "journal")).toBe(true);
     expect(await loadUserStateFromR2("user-1", "journal")).toBeNull();
     expect(await loadUserStateFromR2("user-1", "personal-notes")).not.toBeNull();
+  });
+
+  it("falls back to legacy unclassified key on read and forwards userMeta on save", async () => {
+    const {
+      saveUserStateToR2,
+      loadUserStateFromR2,
+      legacyUserStateObjectKey,
+      userStateObjectKey,
+    } = await import("../../src/services/user-state-r2.js");
+    const { accountStorageObject } = await import("../../src/services/profile-storage.js");
+
+    const legacyPayload = {
+      payload: [{ id: "old-1", title: "Legacy Note" }],
+      version: 3,
+      updatedAt: "2026-12-01T00:00:00Z",
+    };
+    objects.set(legacyUserStateObjectKey("legacy-user", "personal-notes"), {
+      buffer: Buffer.from(JSON.stringify(legacyPayload)),
+      contentType: "application/json",
+    });
+
+    const loaded = await loadUserStateFromR2("legacy-user", "personal-notes");
+    expect(loaded?.payload).toEqual(legacyPayload.payload);
+    expect(loaded?.version).toBe(3);
+
+    await saveUserStateToR2(
+      "owner-1",
+      "personal-notes",
+      { payload: [{ id: "n2" }], version: 1, updatedAt: "2026-12-19T00:00:00Z" },
+      { email: "sahrocky81@gmail.com", role: "owner", plan: "owner" },
+    );
+
+    expect(accountStorageObject).toHaveBeenCalledWith(
+      "owner-1",
+      userStateObjectKey("owner-1", "personal-notes"),
+      expect.any(Number),
+      { email: "sahrocky81@gmail.com", role: "owner", plan: "owner" },
+    );
   });
 });
 

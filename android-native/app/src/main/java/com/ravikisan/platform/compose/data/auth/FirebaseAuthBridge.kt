@@ -24,11 +24,20 @@ interface FirebaseAuthBridge {
     /**
      * Changes the signed-in user's password: re-authenticates with the current
      * one first (so a stolen session alone cannot change it), then updates it.
-     * Throws with a readable message when the current password is wrong.
+     * Returns a freshly issued Firebase ID token when available so the caller
+     * can rotate the stored API bearer token.
      */
-    suspend fun changePassword(currentPassword: String, newPassword: String) {}
+    suspend fun changePassword(
+        currentPassword: String,
+        newPassword: String,
+        emailFallback: String? = null,
+    ): String? = null
+    /** Whether the current Firebase user has an email/password credential attached. */
+    fun hasPasswordProvider(): Boolean = true
     /** Deletes a newly created Firebase Auth user if backend signup rejects (avoids orphan accounts). */
     suspend fun deleteCurrentUser() {}
+    /** Sends a Firebase password reset email directly if the backend mailer is unavailable. */
+    suspend fun sendPasswordResetEmail(email: String) {}
     fun signOut()
 }
 
@@ -76,18 +85,47 @@ class AndroidFirebaseAuthBridge(
         auth.confirmPasswordReset(oobCode, newPassword).awaitTask()
     }
 
-    override suspend fun changePassword(currentPassword: String, newPassword: String) {
-        val user = auth.currentUser ?: error("Please sign in first")
-        val email = user.email ?: error("This account has no password to change")
-        val credential = EmailAuthProvider.getCredential(email, currentPassword)
-        // Re-authentication proves the current password; it fails on a wrong one.
-        user.reauthenticate(credential).awaitTask()
+    override fun hasPasswordProvider(): Boolean {
+        val user = auth.currentUser ?: return true
+        return user.providerData.any { it.providerId == EmailAuthProvider.PROVIDER_ID }
+    }
+
+    override suspend fun changePassword(
+        currentPassword: String,
+        newPassword: String,
+        emailFallback: String?,
+    ): String? {
+        var user = auth.currentUser
+        if (user == null) {
+            val fallbackEmail = emailFallback?.trim()?.takeIf { it.isNotBlank() }
+                ?: error("Please sign in first")
+            // If Firebase Auth lost its in-memory user, signing in with email +
+            // current password both restores the session and verifies the password.
+            user = auth.signInWithEmailAndPassword(fallbackEmail, currentPassword).awaitTask().user
+                ?: error("Please sign in first")
+        } else {
+            val hasPassword = user.providerData.any { it.providerId == EmailAuthProvider.PROVIDER_ID }
+            if (!hasPassword) {
+                throw IllegalStateException("NO_PASSWORD_PROVIDER")
+            }
+            val email = user.email?.takeIf { it.isNotBlank() }
+                ?: emailFallback?.trim()?.takeIf { it.isNotBlank() }
+                ?: error("This account has no password to change")
+            val credential = EmailAuthProvider.getCredential(email, currentPassword)
+            // Re-authentication proves the current password; it fails on a wrong one.
+            user.reauthenticate(credential).awaitTask()
+        }
         user.updatePassword(newPassword).awaitTask()
+        return runCatching { user.getIdToken(true).awaitTask().token }.getOrNull()
     }
 
     override suspend fun deleteCurrentUser() {
         runCatching { auth.currentUser?.delete()?.awaitTask() }
         signOut()
+    }
+
+    override suspend fun sendPasswordResetEmail(email: String) {
+        auth.sendPasswordResetEmail(email).awaitTask()
     }
 
     override fun signOut() {

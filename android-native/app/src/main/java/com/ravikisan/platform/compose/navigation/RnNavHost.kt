@@ -621,6 +621,7 @@ object WebParity {
         "/admin" to Routes.ADMIN,
         "/owner" to Routes.OWNER,
         "/owner/users" to Routes.OWNER_USERS,
+        "/owner/premium" to Routes.OWNER_PREMIUM,
         "/controller" to Routes.CONTROLLER,
         "/legal/delete-account" to Routes.LEGAL_DELETE_ACCOUNT,
     )
@@ -796,6 +797,7 @@ fun RnNavHost() {
             href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
             href.startsWith("/knowledge/") && parts.size >= 3 -> Routes.knowledgeChapter(parts[1], parts[2])
             href == "/forgot-password" -> Routes.FORGOT_PASSWORD
+            href == "/change-password" || href == Routes.CHANGE_PASSWORD -> Routes.CHANGE_PASSWORD
             // Reset links (Supabase `code` or Firebase `oobCode`, query or hash).
             href == "/reset-password" -> {
                 val query = rawHref.substringAfter('?', "").substringBefore('#')
@@ -1124,8 +1126,11 @@ fun RnNavHost() {
                     onOpenProfile = { goTopLevel(Routes.PROFILE) },
                     onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
                     onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
+                    onOpenDirectory = { openNativeRoute(Routes.SITEMAP_PAGE) },
                     onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
                     onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+                    onOpenController = { openNativeRoute(Routes.CONTROLLER) },
+                    onOpenOwner = { openNativeRoute(Routes.OWNER) },
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     canNavigateBack = canNavigateBack,
@@ -1453,7 +1458,11 @@ fun RnNavHost() {
             composable(Routes.COMMUNITY) {
                 CommunityScreen(
                     unreadCount = shellState.unreadCount,
+                    access = shellState.access,
                     onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onOpenPath = openPath,
+                    onOpenPlans = { navController.navigateSafely(Routes.PLANS) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onOpenCeeSet = { set ->
                         // Practice slug → native quiz runner (questions + explanations);
                         // web path → in-app Study View.
@@ -1467,11 +1476,11 @@ fun RnNavHost() {
                         }
                     },
                     onOpenResources = {
-                        // The Resource Vault is Pro-tier: a guest goes to sign-in first.
-                        if (shellState.access.rank < StudyAccessLevel.PRO.rank) {
-                            navController.navigateSafely(Routes.AUTH_LOGIN)
-                        } else {
-                            navController.navigateSafely(Routes.RESOURCES)
+                        // Resources are available on Plus, Pro & Owner tiers.
+                        when {
+                            shellState.access == StudyAccessLevel.GUEST -> navController.navigateSafely(Routes.AUTH_LOGIN)
+                            shellState.access.rank < StudyAccessLevel.PLUS.rank -> navController.navigateSafely(Routes.PLANS)
+                            else -> navController.navigateSafely(Routes.RESOURCES)
                         }
                     },
                 )
@@ -2162,7 +2171,7 @@ fun RnNavHost() {
                     catalog = "resources-xi",
                     title = "Resource Vault",
                     subtitle = "Class 11 Physics and Mathematics academic resource collections.",
-                    minLevel = StudyAccessLevel.PRO,
+                    minLevel = StudyAccessLevel.PLUS,
                     onBack = { navController.popBackSafely() },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
@@ -2177,7 +2186,7 @@ fun RnNavHost() {
                     catalog = "resources-xi",
                     title = "Physics XI Academic",
                     subtitle = "Physics XI academic documents and workbook resources.",
-                    minLevel = StudyAccessLevel.PRO,
+                    minLevel = StudyAccessLevel.PLUS,
                     selectedId = "physicsXi",
                     onBack = { navController.popBackSafely() },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
@@ -2192,7 +2201,7 @@ fun RnNavHost() {
                     catalog = "resources-xi",
                     title = "Mathematics XI Solutions",
                     subtitle = "Mathematics XI solution and academic resource collections.",
-                    minLevel = StudyAccessLevel.PRO,
+                    minLevel = StudyAccessLevel.PLUS,
                     selectedId = "mathematicsXi",
                     onBack = { navController.popBackSafely() },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
@@ -2603,7 +2612,10 @@ fun RnNavHost() {
             }
             composable(route = Routes.SITEMAP_PAGE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/sitemap-page" })) {
                 com.ravikisan.platform.compose.ui.screens.info.NativeSitemapScreen(
-                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                    isOwner = shellState.access == StudyAccessLevel.OWNER,
+                    onNavigateRoute = { target ->
+                        if (target.startsWith("/")) openPath(target) else openNativeRoute(target)
+                    },
                 )
             }
             composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {

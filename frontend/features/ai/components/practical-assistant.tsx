@@ -41,6 +41,12 @@ import { AiToolShell } from "@/components/ai/ai-tool-shell";
 import { PracticalExperiment } from "@/lib/practical-syllabus";
 import { SubjectSlug } from "@/types/content";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
 
 /**
  * PRACTICAL ASSISTANT — per-experiment Veer AI tutor.
@@ -140,6 +146,7 @@ export function PracticalAssistant({
   const [historyOpen, setHistoryOpen] = useState(false);
   const [restored, setRestored] = useState(false);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
 
   const sessionRef = useRef(sessionName);
   sessionRef.current = sessionName;
@@ -319,7 +326,10 @@ Answer the student's question in the context of this experiment. Reference the a
 
       const payload: AIChatMessage[] = [
         { role: "system", content: `${PLATFORM_SYSTEM_PROMPT}\n\n${experimentContext}` },
-        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+        {
+          role: "developer",
+          content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+        },
         ...outbound,
       ];
 
@@ -545,7 +555,19 @@ Answer the student's question in the context of this experiment. Reference the a
                       segment.kind === "steps" ? (
                         <StepCards key={segIndex} steps={segment.steps} />
                       ) : (
-                        <MathMarkdown key={segIndex} content={segment.text} className="chat-reading" />
+                        <MathMarkdown
+                          key={segIndex}
+                          content={
+                            studyWidget === "objective"
+                              ? formatObjectiveSpacing(segment.text)
+                              : segment.text
+                          }
+                          className={
+                            studyWidget === "objective"
+                              ? "chat-reading objective-mcq-spacing"
+                              : "chat-reading"
+                          }
+                        />
                       ),
                     )}
                     {!streaming && (
@@ -593,6 +615,10 @@ Answer the student's question in the context of this experiment. Reference the a
 
       {/* ── Composer ───────────────────────────────────────────── */}
       {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+      <StudyWidgetSelector
+        value={studyWidget}
+        onChange={setStudyWidget}
+      />
       <FloatingReplyTypeChips
         visible={input.trim().length > 0 && !sending}
         value={replyType}

@@ -58,6 +58,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -66,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.ui.components.reader.MathText
+import com.ravikisan.platform.compose.ui.components.web.DirectStreamWebBlock
 import com.ravikisan.platform.compose.ui.theme.subjectVisual
 
 /** One configuration for the 28 web curriculum routes; the navigation owner maps paths to this value. */
@@ -276,10 +278,11 @@ fun CurriculumScreen(
     // Classes 6–10 have no owning section on the website, so SparkGate leaves
     // them open above sign-in (CurriculumSections.forTrack returns null for them).
     val section = CurriculumSections.forTrack(entry.classSlug)
-    // A guest may browse the Learn index and bundled lower-grade syllabus;
-    // class 11/12 tracks retain their sign-in + tier policy via [section].
+    // A guest (Free) sees nothing on class 11/12 hubs; Member opens Hubs for Chapters;
+    // Theory & PYQs requires Plus (enforced inside SubjectHubSurface per tab too).
     val needsSignIn = access == StudyAccessLevel.GUEST && section != null
-    val locked = section?.let { !hasStudyLevel(access, it.minTier) } == true
+    val surfaceMinTier = minTierForCurriculumSurface(entry.surface, section)
+    val locked = surfaceMinTier != null && !hasStudyLevel(access, surfaceMinTier)
 
     Column(Modifier.fillMaxSize()) {
         when {
@@ -493,67 +496,131 @@ private fun SubjectHubSurface(
     onNavigatePath: (String) -> Unit,
 ) {
     val basePath = "/${entry.classSlug}/${entry.subjectSlug}"
-    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
-    val tabLabels = listOf("Chapters", "Syllabus", "Theory & PYQs", "Books", "Mind Map", "Practicals")
+    val appContext = androidx.compose.ui.platform.LocalContext.current
+    // A syllabus topic opened as its bundled note: (note, unitSlug, subjectSlug).
+    var openedBundledNote by remember { mutableStateOf<Triple<com.ravikisan.platform.compose.ui.screens.notes.TopicNote, String, String>?>(null) }
+    val current = openedBundledNote
+    if (current != null) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { openedBundledNote = null }
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("← Back to syllabus", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+            com.ravikisan.platform.compose.ui.components.reader.NoteReader(
+                title = current.first.title,
+                intro = current.first.summary,
+                sections = current.first.sections.map {
+                    com.ravikisan.platform.compose.ui.components.reader.NoteSection(heading = it.heading, paragraphs = it.items)
+                },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+        }
+        return
+    }
+    var selectedTab by rememberSaveable { mutableIntStateOf(SubjectHubTab.CHAPTERS.index) }
     val isScienceSubject = entry.subjectSlug.orEmpty() in SCIENCE_SUBJECTS
-    // Tabs 2/4/5 are navigation triggers, not content tabs: tapping them
-    // leaves this screen for the existing Theory / Mindmap / Practical
-    // surfaces, so they must never become the rendered tab. displayTab
-    // coerces any such index (e.g. restored from a saved state written by
-    // the placeholder version) back to Chapters. Books (3) is a real tab.
-    val displayTab = when {
-        selectedTab == 1 -> 1
-        selectedTab == 3 -> 3
-        selectedTab == 5 && !isScienceSubject -> 5
-        else -> 0
+    val availableTabs = availableSubjectHubTabs(state.access)
+    val displayTab = remember(selectedTab, availableTabs, isScienceSubject) {
+        val candidate = availableTabs.firstOrNull { it.index == selectedTab }
+        when (candidate) {
+            SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.BOOKS -> candidate
+            SubjectHubTab.PRACTICALS -> if (!isScienceSubject) candidate else availableTabs.firstOrNull()
+            else -> availableTabs.firstOrNull()
+        }
     }
-    LaunchedEffect(selectedTab, isScienceSubject) {
-        if (selectedTab != displayTab) selectedTab = displayTab
+    LaunchedEffect(selectedTab, displayTab) {
+        if (displayTab != null && selectedTab != displayTab.index) selectedTab = displayTab.index
     }
-    // Books tab: load the subject's filed documents once the units are in.
-    LaunchedEffect(displayTab, state.units.size) {
-        if (displayTab == 3 && !state.booksLoading && state.books.isEmpty() && state.booksError == null) {
+    // Books tab: load the subject's filed documents once unlocked and active.
+    LaunchedEffect(displayTab, state.units.size, state.access) {
+        if (displayTab == SubjectHubTab.BOOKS &&
+            isSubjectHubTabAvailable(state.access, SubjectHubTab.BOOKS) &&
+            !state.booksLoading &&
+            state.books.isEmpty() &&
+            state.booksError == null
+        ) {
             val cls = entry.classSlug
             val subj = entry.subjectSlug
             if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
         }
     }
     val context = LocalContext.current
+    val openBookFullScreen: (MobileBookEntry) -> Unit = { book ->
+        if (book.url.startsWith("/")) {
+            val encodedSrc = android.net.Uri.encode(book.url)
+            val encodedTitle = android.net.Uri.encode(book.title)
+            val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
+            onNavigatePath("/web-page?path=" + android.net.Uri.encode(viewerPath))
+        } else {
+            runCatching {
+                context.startActivity(
+                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(book.url)),
+                )
+            }
+        }
+    }
     SurfaceScaffold(
         title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" } ?: "Subject",
         eyebrow = "NEB Curriculum Subject Hub",
         subtitle = CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "")
             ?: "${klass?.name.orEmpty()} · official curriculum order",
     ) {
+        if (availableTabs.isEmpty() || displayTab == null) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(28.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            "Will be available here soon",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            return@SurfaceScaffold
+        }
         item {
-            // Web `SubjectSectionNav`: Syllabus / Curriculum / Chapters /
-            // Theory & PYQs / Mind Maps + the Practicals direct link.
             SubjectSectionNav(
                 basePath = basePath,
                 subjectSlug = entry.subjectSlug.orEmpty(),
                 active = "hub",
+                access = state.access,
                 onNavigatePath = onNavigatePath,
             )
         }
         item {
-            ScrollableTabRow(selectedTabIndex = displayTab) {
-                tabLabels.forEachIndexed { index, label ->
+            val selectedVisibleIndex = availableTabs.indexOf(displayTab).coerceAtLeast(0)
+            ScrollableTabRow(selectedTabIndex = selectedVisibleIndex) {
+                availableTabs.forEach { tab ->
                     Tab(
-                        selected = displayTab == index,
+                        selected = displayTab == tab,
                         onClick = {
-                            when (index) {
-                                0, 1, 3 -> selectedTab = index
-                                2 -> onNavigatePath("$basePath/theory")
-                                4 -> onNavigatePath("$basePath/mindmap")
-                                5 -> if (isScienceSubject) {
+                            when (tab) {
+                                SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.BOOKS ->
+                                    selectedTab = tab.index
+                                SubjectHubTab.THEORY_PYQS -> onNavigatePath("$basePath/theory")
+                                SubjectHubTab.MIND_MAP -> onNavigatePath("$basePath/mindmap")
+                                SubjectHubTab.PRACTICALS -> if (isScienceSubject) {
                                     onNavigatePath("/practical/${entry.subjectSlug}")
                                 } else {
-                                    selectedTab = index
+                                    selectedTab = tab.index
                                 }
-                                else -> Unit
                             }
                         },
-                        text = { Text(label) },
+                        text = { Text(tab.label) },
                     )
                 }
             }
@@ -562,72 +629,78 @@ private fun SubjectHubSurface(
             subject == null -> item { ErrorMessage("This subject is not in the official syllabus for this class track.", null) }
             state.unitsLoading -> item { LoadingMessage("Loading syllabus units…") }
             state.error != null -> item { ErrorMessage(state.error.orEmpty(), { entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) } }) }
+            displayTab == SubjectHubTab.BOOKS -> {
+                if (state.unitsFromCache) item { OfflineMessage() }
+                booksTabItems(
+                    state = state,
+                    onRetry = {
+                        val cls = entry.classSlug
+                        val subj = entry.subjectSlug
+                        if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
+                    },
+                    onOpenFullScreen = openBookFullScreen,
+                )
+            }
             else -> {
                 if (state.unitsFromCache) item { OfflineMessage() }
-                // Syllabus tab: Web renders the OfficialSyllabusPanel above the
-                // unit cards. Topic NAMES are not in the units payload
-                // (topicCount only), so the panel lists unit rows without the
-                // topic list (REPORTED).
                 item {
                     AnimatedContent(targetState = displayTab) { tab ->
                         when (tab) {
-                            0 -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Column {
-                                    SectionHeading("Syllabus Units (${state.units.size})")
-                                    Text(
-                                        "Select any unit to open its chapters, topics, and complete study notes.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                if (state.units.isEmpty()) {
-                                    EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
-                                }
-                                state.units.forEach { unit ->
-                                    UnitCard(
-                                        order = unit.order,
-                                        title = unit.title,
-                                        topics = unit.topicCount,
-                                        onClick = { onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(entry.subjectSlug.orEmpty())}/${android.net.Uri.encode(unit.slug)}") },
-                                    )
-                                }
-                            }
-                            1 -> OfficialSyllabusPanelCard(
-                                heading = "Complete Official Subject Syllabus",
-                                description = "Official Curriculum Development Centre (CDC) syllabus guidelines. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
-                                units = state.units,
-                                onOpenUnit = { unitSlug ->
-                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
-                                },
-                            )
-                            3 -> BooksTabBody(
-                                state = state,
-                                onRetry = {
-                                    val cls = entry.classSlug
-                                    val subj = entry.subjectSlug
-                                    if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
-                                },
-                                onOpen = { book ->
-                                    // Site-relative documents open through the in-app
-                                    // web PDF viewer (same route the chapter
-                                    // Resources section uses); external Drive links
-                                    // open in the system handler.
-                                    if (book.url.startsWith("/")) {
-                                        val encodedSrc = android.net.Uri.encode(book.url)
-                                        val encodedTitle = android.net.Uri.encode(book.title)
-                                        val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
-                                        onNavigatePath("/web-page?path=" + android.net.Uri.encode(viewerPath))
-                                    } else {
-                                        runCatching {
-                                            context.startActivity(
-                                                android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(book.url)),
+                            SubjectHubTab.CHAPTERS -> {
+                                val groups = SyllabusBookClassification.groupUnits(
+                                    entry.classSlug,
+                                    entry.subjectSlug.orEmpty(),
+                                    state.units,
+                                )
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column {
+                                        SectionHeading("Syllabus Units (${state.units.size})")
+                                        Text(
+                                            "Arranged in textbook order by higher-level classification sections.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    if (state.units.isEmpty()) {
+                                        EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
+                                    }
+                                    groups.forEach { group ->
+                                        ClassificationSectionBanner(group)
+                                        group.units.forEach { ordered ->
+                                            val unit = ordered.unit
+                                            UnitCard(
+                                                order = ordered.bookOrder,
+                                                title = unit.title,
+                                                topics = unit.topicCount,
+                                                onClick = { onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(entry.subjectSlug.orEmpty())}/${android.net.Uri.encode(unit.slug)}") },
                                             )
                                         }
                                     }
+                                }
+                            }
+                            SubjectHubTab.SYLLABUS -> OfficialSyllabusPanelCard(
+                                heading = "Complete Official Subject Syllabus",
+                                description = "Official Curriculum Development Centre (CDC) syllabus guidelines in textbook order. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
+                                units = state.units,
+                                classSlug = entry.classSlug,
+                                subjectSlug = entry.subjectSlug.orEmpty(),
+                                onOpenUnit = { unitSlug ->
+                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
+                                },
+                                // A topic opens its own note when the app ships it;
+                                // the unit screen is the fallback.
+                                onOpenTopic = { unitSlug, topicSlug ->
+                                    val context = appContext
+                                    val cls = entry.classSlug.orEmpty()
+                                    val subj = entry.subjectSlug.orEmpty()
+                                    val note = com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(context, cls, subj, unitSlug, topicSlug)
+                                    if (note != null) {
+                                        openedBundledNote = Triple(note, unitSlug, subj)
+                                    } else {
+                                        onOpenUnit(unitRouteId(cls, subj, unitSlug))
+                                    }
                                 },
                             )
-                            // displayTab only reaches index 5 for non-science
-                            // subjects (science taps navigate away above).
                             else -> Text("Practicals are not available for this subject.")
                         }
                     }
@@ -637,96 +710,135 @@ private fun SubjectHubSurface(
     }
 }
 
-// ── Books tab (subject hub) ───────────────────────────────────────────────────
+// ── Books tab (subject hub direct stream blocks) ──────────────────────────────
 //
-// Every document filed under the subject's units (the chapter-resources
-// endpoint aggregated across the unit list), grouped by the unit it belongs
-// to. Same open behaviour as the chapter screen's Resources section:
-// site-relative documents open in the in-app web viewer, external links in
-// the system handler.
+// Emits each document as its own lazy card containing an inline WebView stream
+// (DirectStreamWebBlock, mirroring the website's DirectStreamPdfBlocks) so
+// off-screen WebViews are disposed cleanly while scrolling.
 
-@Composable
-private fun BooksTabBody(
+private fun LazyListScope.booksTabItems(
     state: SyllabusUiState,
     onRetry: () -> Unit,
-    onOpen: (MobileBookEntry) -> Unit,
+    onOpenFullScreen: (MobileBookEntry) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    item(key = "books-header") {
         Column {
-            SectionHeading("Books & Resources (${state.books.size})")
+            SectionHeading("Direct stream (${state.books.size})")
             Text(
-                "Every document filed under this subject's units — textbook solutions, note PDFs and practice packs, grouped by unit.",
+                "Live read directly here — textbook solutions, guides, note PDFs, and subject references.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        when {
-            state.booksLoading -> LoadingMessage("Loading books…")
-            state.booksError != null -> ErrorMessage(state.booksError, onRetry)
-            state.books.isEmpty() -> EmptyMessage(
+    }
+    when {
+        state.booksLoading -> item(key = "books-loading") { LoadingMessage("Loading books…") }
+        state.booksError != null -> item(key = "books-error") { ErrorMessage(state.booksError, onRetry) }
+        state.books.isEmpty() -> item(key = "books-empty") {
+            EmptyMessage(
                 "No books filed yet",
                 "Documents for this subject's units will appear here once they are filed on the platform.",
             )
-            else -> {
-                // Unit groups first (syllabus order), then the subject-wide
-                // references (Old is Gold banks, study hubs) as their own
-                // group — the website stream block's scope split.
-                val grouped = state.books.groupBy { it.unitTitle }
-                val unitGroups = grouped.filterKeys { it != SUBJECT_REFERENCE_GROUP }
-                val referenceGroup = grouped[SUBJECT_REFERENCE_GROUP]?.let { listOf(SUBJECT_REFERENCE_GROUP to it) }.orEmpty()
-                (unitGroups + referenceGroup).forEach { (unitTitle, entries) ->
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            unitTitle,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        entries.forEach { book ->
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onOpen(book) }
-                                    .padding(vertical = 5.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(
-                                    Icons.Default.LibraryBooks,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        book.title,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    val meta = listOfNotNull(
-                                        book.kind.ifBlank { null },
-                                        book.source.ifBlank { null },
-                                    ).joinToString(" · ")
-                                    val sub = if (book.description.isNotBlank()) book.description else meta
-                                    if (sub.isNotBlank()) {
-                                        Text(
-                                            sub,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                }
-                                Text("Open", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                    }
+        }
+        else -> {
+            val grouped = state.books.groupBy { it.unitTitle }
+            val unitGroups = grouped.filterKeys { it != SUBJECT_REFERENCE_GROUP }
+            val referenceGroup = grouped[SUBJECT_REFERENCE_GROUP]?.let { listOf(SUBJECT_REFERENCE_GROUP to it) }.orEmpty()
+            (unitGroups + referenceGroup).forEach { (unitTitle, entries) ->
+                item(key = "books-group:$unitTitle") {
+                    Text(
+                        text = unitTitle,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
                 }
+                itemsIndexed(
+                    items = entries,
+                    key = { idx, book -> "book:$unitTitle:$idx:${book.url}:${book.title}" },
+                ) { _, book ->
+                    DirectStreamBookCard(
+                        unitTitle = unitTitle,
+                        book = book,
+                        onOpenFullScreen = { onOpenFullScreen(book) },
+                    )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DirectStreamBookCard(
+    unitTitle: String,
+    book: MobileBookEntry,
+    onOpenFullScreen: () -> Unit,
+) {
+    val scopeLabel = if (book.scope == "subject" || unitTitle == SUBJECT_REFERENCE_GROUP) {
+        SUBJECT_REFERENCE_GROUP
+    } else {
+        "This chapter"
+    }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = scopeLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(100))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+                Text(
+                    text = "Full screen",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .clickable(onClick = onOpenFullScreen)
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                )
+            }
+            Text(
+                text = book.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            val meta = listOfNotNull(
+                book.kind.ifBlank { null },
+                book.source.ifBlank { null },
+            ).joinToString(" · ")
+            val sub = if (book.description.isNotBlank()) book.description else meta
+            if (sub.isNotBlank()) {
+                Text(
+                    text = sub,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            DirectStreamWebBlock(
+                url = book.url,
+                title = book.title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(500.dp)
+                    .clip(RoundedCornerShape(12.dp)),
+            )
         }
     }
 }
@@ -753,6 +865,7 @@ private fun TheorySurface(
                 basePath = basePath,
                 subjectSlug = entry.subjectSlug.orEmpty(),
                 active = "theory",
+                access = state.access,
                 onNavigatePath = onNavigatePath,
             )
         }
@@ -1024,23 +1137,31 @@ private fun SubjectSectionNav(
     basePath: String,
     subjectSlug: String,
     active: String,
+    access: StudyAccessLevel,
     onNavigatePath: (String) -> Unit,
 ) {
+    if (access == StudyAccessLevel.GUEST) return
     val science = subjectSlug in SCIENCE_SUBJECTS
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        // Syllabus and Chapters are embedded in the hub itself (official-syllabus
-        // panel + unit list); the hub is their destination.
-        SectionChip("Syllabus", active == "syllabus") { onNavigatePath(basePath) }
-        SectionChip("Curriculum", active == "curriculum") { onNavigatePath(basePath) }
-        SectionChip("Chapters", active == "chapters") { onNavigatePath(basePath) }
-        SectionChip("Theory & PYQs", active == "theory") { onNavigatePath("$basePath/theory") }
-        SectionChip("Mind Maps", active == "mindmap") { onNavigatePath("$basePath/mindmap") }
-        SectionChip("Formulas", active == "formulas") { onNavigatePath("$basePath/formulas") }
-        FilterChip(
-            selected = active == "practical",
-            onClick = { onNavigatePath(if (science) "/practical/$subjectSlug" else "/practical") },
-            label = { Text(if (science) "${subjectSlug.replaceFirstChar { it.uppercase() }} Practicals" else "Practical Labs") },
-        )
+        if (hasStudyLevel(access, StudyAccessLevel.MEMBER)) {
+            SectionChip("Chapters", active == "chapters") { onNavigatePath(basePath) }
+        }
+        if (hasStudyLevel(access, StudyAccessLevel.PLUS)) {
+            SectionChip("Syllabus", active == "syllabus") { onNavigatePath(basePath) }
+            SectionChip("Curriculum", active == "curriculum") { onNavigatePath(basePath) }
+            SectionChip("Theory & PYQs", active == "theory") { onNavigatePath("$basePath/theory") }
+        }
+        if (hasStudyLevel(access, StudyAccessLevel.PRO)) {
+            SectionChip("Mind Maps", active == "mindmap") { onNavigatePath("$basePath/mindmap") }
+            FilterChip(
+                selected = active == "practical",
+                onClick = { onNavigatePath(if (science) "/practical/$subjectSlug" else "/practical") },
+                label = { Text(if (science) "${subjectSlug.replaceFirstChar { it.uppercase() }} Practicals" else "Practical Labs") },
+            )
+        }
+        if (hasStudyLevel(access, StudyAccessLevel.OWNER)) {
+            SectionChip("Formulas", active == "formulas") { onNavigatePath("$basePath/formulas") }
+        }
     }
 }
 
@@ -1248,8 +1369,12 @@ private fun OfficialSyllabusPanelCard(
     heading: String,
     description: String,
     units: List<com.ravikisan.platform.compose.core.contract.MobileUnitDto>,
+    classSlug: String? = null,
+    subjectSlug: String = "",
     onOpenUnit: ((unitSlug: String) -> Unit)? = null,
+    onOpenTopic: ((unitSlug: String, topicSlug: String) -> Unit)? = null,
 ) {
+    val groups = SyllabusBookClassification.groupUnits(classSlug, subjectSlug, units)
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -1257,11 +1382,12 @@ private fun OfficialSyllabusPanelCard(
         ),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
     ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(2.dp))
-            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(12.dp))
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column {
+                Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(2.dp))
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (units.isEmpty()) {
                 Text(
                     "Official syllabus has not been added for this section yet.",
@@ -1269,32 +1395,62 @@ private fun OfficialSyllabusPanelCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                units.forEach { unit ->
-                    val open = onOpenUnit
-                    Row(
-                        modifier = if (open != null) {
-                            Modifier.fillMaxWidth()
-                                .padding(vertical = 6.dp)
-                                .clickable { open(unit.slug) }
-                        } else {
-                            Modifier.fillMaxWidth().padding(vertical = 6.dp)
-                        },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            "Unit ${unit.order}: ${unit.title}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            "${unit.topicCount} topics",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                groups.forEach { group ->
+                    ClassificationSectionBanner(group)
+                    group.units.forEach { ordered ->
+                        val unit = ordered.unit
+                        val open = onOpenUnit
+                        // Same shape as the website's syllabus card: a unit row that
+                        // expands to its numbered topic list, each topic a link.
+                        var expanded by remember(unit.slug) { mutableStateOf(false) }
+                        Column(Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = open != null) { expanded = !expanded }
+                                    .padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    "Unit ${ordered.bookOrder}: ${unit.title}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.weight(1f),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    if (unit.topics.isNotEmpty()) "${unit.topics.size} topics" else "${unit.topicCount} topics",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (expanded && unit.topics.isNotEmpty()) {
+                                unit.topics.sortedBy { it.order }.forEachIndexed { index, topic ->
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clickable(enabled = open != null || onOpenTopic != null) {
+                                                if (onOpenTopic != null) onOpenTopic(unit.slug, topic.slug) else open?.invoke(unit.slug)
+                                            }
+                                            .padding(start = 12.dp, top = 3.dp, bottom = 3.dp),
+                                    ) {
+                                        Text(
+                                            "${index + 1}.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(end = 8.dp),
+                                        )
+                                        Text(
+                                            topic.title,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

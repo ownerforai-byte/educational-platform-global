@@ -4,7 +4,6 @@ import Link from "next/link";
 import { PenLine } from "lucide-react";
 import { ACCOUNT_LINKS, PEOPLE_LINKS, STUDY_LINKS } from "@/features/profile/info-catalog";
 import { InfoLinkGrid, useInfoMedia } from "@/features/profile/info-workspace";
-import { StorageMeter } from "@/features/profile/storage-meter";
 import { PROFILE_INFO_FIELDS, profileInfoText } from "@/features/profile/profile-info";
 import { useSession } from "@/features/auth/hooks/use-session";
 
@@ -112,16 +111,8 @@ export function InfoPeopleBoard() {
 }
 
 export function InfoAccountBoard() {
-  const { storage } = useInfoMedia();
   return (
     <div className="space-y-8">
-      {storage ? (
-        <StorageMeter storage={storage} />
-      ) : (
-        <p className="rounded-2xl border border-dashed border-border px-4 py-5 text-sm text-muted-foreground">
-          Storage quota is not available for this account yet.
-        </p>
-      )}
       <InfoLinkGrid
         title="Account"
         lede="Profile, settings, wallet and the tools that belong to this sign-in."

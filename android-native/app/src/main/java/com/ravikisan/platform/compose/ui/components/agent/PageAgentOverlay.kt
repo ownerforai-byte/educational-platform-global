@@ -608,6 +608,13 @@ private fun PageAgentPanel(
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
+                val activeStudyWidget by com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.selected.collectAsState()
+                com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetBar(
+                    selected = activeStudyWidget,
+                    onSelect = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore::select,
+                    compact = true,
+                    modifier = Modifier.padding(bottom = 6.dp),
+                )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -747,7 +754,7 @@ private fun FollowUpThreadItem(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                        com.ravikisan.platform.compose.ui.components.chat.SmoothThinkingDots()
                         Text(
                             text = "Thinking…",
                             style = MaterialTheme.typography.bodySmall,
@@ -871,12 +878,16 @@ private fun AgentKnowledgeTree(
     val shortTitle = title.replace('\n', ' ').trim().let {
         if (it.length > 80) it.take(77).trimEnd() + "…" else it
     }
+    val activeWidget by com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.selected.collectAsState()
+    val useTree = activeWidget == com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidget.UNDERSTANDING
+    val useObjectiveSpacing = activeWidget == com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidget.OBJECTIVE
     if (usable.isEmpty() && theory.isBlank()) {
         ChatMarkdown(
             content = summary,
-            classificationTree = true,
+            classificationTree = useTree,
             treeTitle = shortTitle,
             highlightKeyTerms = true,
+            objectiveSpacing = useObjectiveSpacing,
         )
         return
     }
@@ -885,9 +896,10 @@ private fun AgentKnowledgeTree(
     }
     ChatMarkdown(
         content = markdown,
-        classificationTree = true,
+        classificationTree = useTree,
         treeTitle = shortTitle,
         highlightKeyTerms = true,
+        objectiveSpacing = useObjectiveSpacing,
     )
 }
 

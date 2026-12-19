@@ -122,6 +122,15 @@ val VEER_CHAT_SUGGESTIONS: List<Pair<String, String>> = listOf(
     "Concept forge" to "Forge the key terms from our recent topics: precise definition, contrast with the nearest neighbour, one derivation or law link, and a trap students fall into.",
     "Deep 20-min sprint" to "Give a 20-minute deep revision sprint from our history: re-derive one result, rewrite one explanation, answer one hard check. No fluff.",
     "Board-level ideas" to "Give board-exam style ideas for topics we've touched: mark-worthy structure, common examiner traps, and one full model answer outline at depth.",
+    // Nepali-medium and Nepal-context ideas, so the pool is not only English examples.
+    "नेपालीमा पढाउनुहोस्" to "Explain the last topic we discussed entirely in Nepali (नेपाली), with NEB-style terminology and one example.",
+    "कविता व्याख्या" to "Pick one Nepali poem from the NEB syllabus and analyse it fully: theme, rasa, alankar, metre and a model answer.",
+    "नेपालको विज्ञान" to "Connect what we're studying to Nepal: hydropower, Himalayan climate, biodiversity of the Terai vs the mountains - with numbers.",
+    "छन्द पहिचान" to "Identify and explain the metre (छन्द) of a Nepali verse, then write one line of your own in the same metre.",
+    "इतिहास र संस्कृति" to "Teach the historical or cultural background of a topic we've touched from a Nepali perspective, with dates and sources.",
+    "मौसम र ऋतु" to "Explain the science behind Nepal's seasons (मनसुन, हिमपात, तापक्रम) and how they shape study and health.",
+    "परीक्षाको रणनीति" to "Build a NEB exam strategy for my subjects: time per section, which questions to attempt first, and how to gain marks fast.",
+    "दैनिक अभ्यास" to "Give me a daily practice routine in both English and Nepali for the subjects I'm weakest in, with time boxes.",
 )
 
 private val LENS_PROMPTS = listOf(
@@ -499,7 +508,13 @@ fun VeerChatScreen(
                                 title = "Suggestions",
                                 scroll = VeerScroll.WRAP,
                             ) {
-                                VEER_CHAT_SUGGESTIONS.forEach { (label, prompt) ->
+                                // Eight of the pool, rotated daily and by subject, so the
+                                // suggestions are diverse instead of always the same eight.
+                                remember(mode) {
+                                    val day = java.time.LocalDate.now().toEpochDay().toInt()
+                                    val start = ((day * 7) + mode.hashCode()).mod(VEER_CHAT_SUGGESTIONS.size)
+                                    (0 until 8).map { VEER_CHAT_SUGGESTIONS[(start + it) % VEER_CHAT_SUGGESTIONS.size] }
+                                }.forEach { (label, prompt) ->
                                     VeerChip(label = label, onClick = { viewModel.send(prompt) })
                                 }
                             }

@@ -99,6 +99,13 @@ import { AiReplyCard } from "@/components/ai/ai-reply-card";
 import { StepCards } from "@/components/chat/step-cards";
 import { splitStepBlocks } from "@/lib/content/steps-blocks";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
+import { ThinkingDots } from "./thinking-dots";
 import { FloatingIdeaChips } from "@/components/ai/floating-idea-chips";
 import { stripLinksForCopy } from "@/lib/ai/clean-copy";
 import { cn } from "@/lib/utils";
@@ -602,6 +609,7 @@ export function TutorConsole({
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
   /** Photos queued for the next message (camera / gallery). */
   const [pendingImages, setPendingImages] = useState<string[]>([]);
 
@@ -876,7 +884,10 @@ export function TutorConsole({
       try {
         const payload = [
           systemMessageFor(effectiveMode),
-          { role: "developer", content: getReplyTypeInfo(replyType).instruction } as AIChatMessage,
+          {
+            role: "developer",
+            content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+          } as AIChatMessage,
           ...outbound,
         ];
         // LIVE streaming (owner 2026-09-30): deltas reach the student as the
@@ -1404,8 +1415,15 @@ export function TutorConsole({
                           ) : (
                             <InteractiveMarkdown
                               key={segIndex}
-                              content={segment.text}
-                              className="chat-reading"
+                              content={
+                                studyWidget === "objective"
+                                  ? formatObjectiveSpacing(segment.text)
+                                  : segment.text
+                              }
+                              className={cn(
+                                "chat-reading",
+                                studyWidget === "objective" && "objective-mcq-spacing",
+                              )}
                             />
                           ),
                         )}
@@ -1437,8 +1455,15 @@ export function TutorConsole({
                           ) : (
                             <InteractiveMarkdown
                               key={segIndex}
-                              content={segment.text}
-                              className="chat-reading"
+                              content={
+                                studyWidget === "objective"
+                                  ? formatObjectiveSpacing(segment.text)
+                                  : segment.text
+                              }
+                              className={cn(
+                                "chat-reading",
+                                studyWidget === "objective" && "objective-mcq-spacing",
+                              )}
                             />
                           ),
                         )}
@@ -1461,9 +1486,7 @@ export function TutorConsole({
                   <span className="text-[10px] text-muted-foreground">· Thinking</span>
                 </div>
                 <div className="w-full rounded-2xl rounded-tl-sm border border-border/60 bg-muted/25 px-4 py-3 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.2s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-500 animate-bounce [animation-delay:-0.1s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-bounce" />
+                  <ThinkingDots />
                   <span className="text-[11px] text-muted-foreground ml-1">
                     {streamPhase ?? THINKING_LINES[thinkIdx]}
                   </span>
@@ -1529,6 +1552,10 @@ export function TutorConsole({
         />
         {/* FLOATING REPLY TYPES: the four answer formats float in while the
             student types and fade out when the draft empties. */}
+        <StudyWidgetSelector
+          value={studyWidget}
+          onChange={setStudyWidget}
+        />
         <FloatingReplyTypeChips
           visible={input.trim().length > 0 && !sending && !composerLocked}
           value={replyType}

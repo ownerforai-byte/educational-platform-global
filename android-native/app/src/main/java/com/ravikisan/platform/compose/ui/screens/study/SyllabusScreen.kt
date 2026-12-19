@@ -273,14 +273,21 @@ private fun UnitList(
             }
             else -> {
                 if (state.unitsFromCache) item { OfflineBanner() }
-                items(state.units, key = { it.id }) { unit ->
-                    // Web unit cards: "Unit N" eyebrow, topic count, footer action.
-                    ListCard(
-                        title = "Unit ${unit.order} · ${unit.title}",
-                        subtitle = "${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
-                        action = "Open Unit Chapters & Topics",
-                        onClick = { onOpenUnit(unitRouteId(klass.slug, subject.slug, unit.slug)) },
-                    )
+                val groups = SyllabusBookClassification.groupUnits(klass.slug, subject.slug, state.units)
+                groups.forEach { group ->
+                    item(key = "section-${group.code}-${group.title}") {
+                        ClassificationSectionBanner(group)
+                    }
+                    items(group.units, key = { it.unit.id }) { ordered ->
+                        val unit = ordered.unit
+                        // Web unit cards: "Unit N" eyebrow, topic count, footer action.
+                        ListCard(
+                            title = "Unit ${ordered.bookOrder} · ${unit.title}",
+                            subtitle = "${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
+                            action = "Open Unit Chapters & Topics",
+                            onClick = { onOpenUnit(unitRouteId(klass.slug, subject.slug, unit.slug)) },
+                        )
+                    }
                 }
             }
         }

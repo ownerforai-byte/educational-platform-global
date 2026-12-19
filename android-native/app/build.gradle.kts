@@ -58,10 +58,10 @@ android {
 
     defaultConfig {
         applicationId = "com.ravikisan.platform"
-        minSdk = 30
+        minSdk = 23
         targetSdk = 36
-        versionCode = 63
-        versionName = "1.0.4"
+        versionCode = 64
+        versionName = "1.0.005"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -111,6 +111,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -125,6 +126,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     val composeBom = platform("androidx.compose:compose-bom:2025.01.00")
     implementation(composeBom)
 
@@ -139,6 +141,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.8.5")
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("io.coil-kt:coil-svg:2.7.0")
     implementation("ru.noties:jlatexmath-android:0.2.0")
 
     // DI (plan §4 stack default)

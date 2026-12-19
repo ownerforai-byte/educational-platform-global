@@ -366,8 +366,12 @@ class PageAgentViewModel private constructor(
         targetSignature: String,
         entryIndex: Int,
     ) {
-        val turns = history.map { AiChatTurn(role = it.role, content = it.content) } +
-            AiChatTurn(role = "user", content = buildStreamPrompt(targetContext, prompt))
+        val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
+        val turns = buildList {
+            add(AiChatTurn(role = "system", content = activeWidget.instruction))
+            addAll(history.map { AiChatTurn(role = it.role, content = it.content) })
+            add(AiChatTurn(role = "user", content = buildStreamPrompt(targetContext, prompt)))
+        }
         var acc = ""
         var streamError: Throwable? = null
         var structuredError: Throwable? = null

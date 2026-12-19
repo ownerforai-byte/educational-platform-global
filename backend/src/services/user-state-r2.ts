@@ -52,7 +52,52 @@ export function sanitizeUserStateNamespace(namespace: string): string {
   return safe;
 }
 
+export type UserStateR2Category =
+  | "profile"
+  | "notes"
+  | "journal"
+  | "bookmarks"
+  | "study-progress"
+  | "preferences"
+  | "other";
+
+export type UserStateR2UserMeta = Parameters<typeof accountStorageObject>[3];
+
+const PROFILE_NAMESPACES = new Set(["profile"]);
+const NOTES_NAMESPACES = new Set(["notes", "my-notes", "personal-notes"]);
+const JOURNAL_NAMESPACES = new Set(["journal", "study-journal"]);
+const BOOKMARK_NAMESPACES = new Set(["bookmarks"]);
+const STUDY_PROGRESS_NAMESPACES = new Set([
+  "srs",
+  "streaks",
+  "study-goals",
+  "planner",
+  "revision",
+  "lab-progress",
+  "progress",
+  "quiz-history",
+  "practice-history",
+]);
+const PREFERENCES_NAMESPACES = new Set(["preferences", "settings", "theme"]);
+
+export function classifyUserStateCategory(namespace: string): UserStateR2Category {
+  const safe = sanitizeUserStateNamespace(namespace);
+  if (PROFILE_NAMESPACES.has(safe)) return "profile";
+  if (NOTES_NAMESPACES.has(safe)) return "notes";
+  if (JOURNAL_NAMESPACES.has(safe)) return "journal";
+  if (BOOKMARK_NAMESPACES.has(safe)) return "bookmarks";
+  if (STUDY_PROGRESS_NAMESPACES.has(safe)) return "study-progress";
+  if (PREFERENCES_NAMESPACES.has(safe)) return "preferences";
+  return "other";
+}
+
 export function userStateObjectKey(userId: string, namespace: string): string {
+  const safe = sanitizeUserStateNamespace(namespace);
+  return `${USER_STATE_PREFIX}/${classifyUserStateCategory(safe)}/${userSegment(userId)}/${safe}.json`;
+}
+
+/** Legacy pre-classification key retained for zero-downtime backward-compatible reads/deletes. */
+export function legacyUserStateObjectKey(userId: string, namespace: string): string {
   return `${USER_STATE_PREFIX}/${userSegment(userId)}/${sanitizeUserStateNamespace(namespace)}.json`;
 }
 
@@ -106,7 +151,10 @@ export async function loadUserStateFromR2(
   const key = userStateObjectKey(userId, namespace);
   const cached = getCached(key);
   if (cached !== undefined) return cached;
-  const object = await r2Download(key);
+  let object = await r2Download(key);
+  if (!object) {
+    object = await r2Download(legacyUserStateObjectKey(userId, namespace));
+  }
   const parsed = object ? parseStoredUserState(object.buffer) : null;
   setCached(key, parsed);
   return parsed;
@@ -116,15 +164,16 @@ export async function saveUserStateToR2(
   userId: string,
   namespace: string,
   state: StoredUserState,
+  userMeta?: UserStateR2UserMeta,
 ): Promise<boolean> {
   if (!isR2StorageActive()) return false;
   const key = userStateObjectKey(userId, namespace);
   return withStateLock(key, async () => {
     const body = Buffer.from(JSON.stringify(state));
     const reserved = await accountStorageObject(userId, key, body.byteLength, {
-      email: "",
-      role: null,
-      plan: null,
+      email: userMeta?.email ?? "",
+      role: userMeta?.role ?? null,
+      plan: userMeta?.plan ?? null,
     });
     if (!reserved.ok && reserved.reason === "quota") return false;
     try {
@@ -145,9 +194,12 @@ export async function deleteUserStateFromR2(
 ): Promise<boolean> {
   if (!isR2StorageActive()) return false;
   const key = userStateObjectKey(userId, namespace);
+  const legacyKey = legacyUserStateObjectKey(userId, namespace);
   return withStateLock(key, async () => {
     await r2Delete(key);
+    await r2Delete(legacyKey).catch(() => undefined);
     await releaseStoragePath(userId, key).catch(() => undefined);
+    await releaseStoragePath(userId, legacyKey).catch(() => undefined);
     setCached(key, null);
     return true;
   });

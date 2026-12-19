@@ -868,7 +868,7 @@ fun EmbeddedWebsiteContent(
         if (!destroyed[0]) webViewRef?.goBack()
     }
 
-    DisposableEffect(normalizedPath) {
+    DisposableEffect(Unit) {
         onDispose {
             destroyed[0] = true
             runCatching {
@@ -914,6 +914,165 @@ fun EmbeddedWebsiteContent(
             },
             secondaryLabel = if (onFallbackRequested != null) "View saved notes" else null,
             onSecondary = { onFallbackRequested?.invoke() },
+        )
+    }
+}
+
+private val DRIVE_FILE_VIEW_REGEX =
+    Regex("""https?://drive\.google\.com/file/d/([A-Za-z0-9_-]+)/(?:view|edit)(?:\?.*)?$""")
+
+/** Normalizes Drive `/view` or `/edit` links into embeddable `/preview` URLs for direct streaming. */
+internal fun normalizeDirectStreamUrl(raw: String): String {
+    val trimmed = raw.trim()
+    val driveMatch = DRIVE_FILE_VIEW_REGEX.matchEntire(trimmed)
+    if (driveMatch != null) {
+        return "https://drive.google.com/file/d/${driveMatch.groupValues[1]}/preview"
+    }
+    return trimmed
+}
+
+/**
+ * Inline live-read WebView block (matching the website's `DirectStreamPdfBlocks`):
+ * renders site-relative PDFs via `/pdfs/read` inside [EmbeddedWebsiteContent] and
+ * external `/preview` / document URLs directly in an embedded zoomable [WebView].
+ */
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+fun DirectStreamWebBlock(
+    url: String,
+    title: String,
+    modifier: Modifier = Modifier,
+) {
+    val normalized = remember(url) { normalizeDirectStreamUrl(url) }
+    if (normalized.startsWith("/")) {
+        val lower = normalized.lowercase()
+        val isSitePdf =
+            !lower.startsWith("/pdfs/read") &&
+                !lower.endsWith(".docx") &&
+                (lower.endsWith(".pdf") ||
+                    lower.startsWith("/pdfs/") ||
+                    lower.startsWith("/materials/") ||
+                    lower.startsWith("/resources/"))
+        val viewerPath = if (isSitePdf) {
+            "/pdfs/read?src=${Uri.encode(normalized)}&title=${Uri.encode(title)}"
+        } else {
+            normalized
+        }
+        EmbeddedWebsiteContent(
+            path = viewerPath,
+            title = title,
+            modifier = modifier,
+        )
+        return
+    }
+
+    val context = LocalContext.current
+    var progress by remember { mutableIntStateOf(0) }
+    var isLoading by remember { mutableStateOf(true) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    val destroyed = remember { booleanArrayOf(false) }
+    val loadedUrl = remember { arrayOfNulls<String>(1) }
+    val surfaceBgColor = MaterialTheme.colorScheme.background.toArgb()
+
+    DisposableEffect(normalized) {
+        onDispose {
+            destroyed[0] = true
+            runCatching {
+                webViewRef?.stopLoading()
+                webViewRef?.destroy()
+            }
+            webViewRef = null
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { ctx ->
+                WebView(ctx).apply {
+                    setBackgroundColor(surfaceBgColor)
+                    settings.apply {
+                        javaScriptEnabled = true
+                        domStorageEnabled = true
+                        useWideViewPort = true
+                        loadWithOverviewMode = true
+                        builtInZoomControls = true
+                        displayZoomControls = false
+                        mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                        allowFileAccess = false
+                        allowContentAccess = false
+                    }
+                    setDownloadListener { downloadUrl, _, _, _, _ ->
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)))
+                        }
+                    }
+                    webChromeClient = object : WebChromeClient() {
+                        override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                            progress = newProgress
+                            isLoading = newProgress < 100
+                        }
+                    }
+                    webViewClient = object : WebViewClient() {
+                        override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                            isLoading = true
+                            errorMessage = null
+                        }
+
+                        override fun onPageFinished(view: WebView?, url: String?) {
+                            isLoading = false
+                        }
+
+                        override fun onReceivedError(
+                            view: WebView?,
+                            request: WebResourceRequest?,
+                            error: WebResourceError?,
+                        ) {
+                            if (request?.isForMainFrame == true) {
+                                isLoading = false
+                                errorMessage = error?.description?.toString()
+                            }
+                        }
+
+                        override fun onRenderProcessGone(
+                            view: WebView?,
+                            detail: RenderProcessGoneDetail?,
+                        ): Boolean {
+                            isLoading = false
+                            errorMessage = "The stream stopped unexpectedly. Tap Retry to reload it."
+                            return true
+                        }
+                    }
+                    loadedUrl[0] = normalized
+                    loadUrl(normalized)
+                    webViewRef = this
+                }
+            },
+            update = { webView ->
+                if (destroyed[0]) return@AndroidView
+                webView.setBackgroundColor(surfaceBgColor)
+                if (loadedUrl[0] != normalized) {
+                    loadedUrl[0] = normalized
+                    runCatching { webView.loadUrl(normalized) }
+                }
+            },
+        )
+
+        LoadingBar(
+            visible = isLoading,
+            progress = progress,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+
+        WebErrorOverlay(
+            title = title,
+            message = errorMessage,
+            onRetry = {
+                errorMessage = null
+                isLoading = true
+                if (!destroyed[0]) webViewRef?.loadUrl(normalized)
+            },
         )
     }
 }

@@ -240,6 +240,54 @@ for (const href of planExceptions.keys()) {
 const mappedConsts = new Set([...nav.live.values(), ...nav.stubs.values()]);
 const nativeOnly = [...nav.registered.keys()].filter((c) => !mappedConsts.has(c));
 
+// ── 3b. Dead-click guard: verify every literal path in NativeSitemapScreen & SettingsScreen ──
+const navHostSrc = readFileSync(NAVHOST_KT, "utf8");
+const webViewBlock = navHostSrc.match(/val webViewRoutes: Map<String, String> = mapOf\(([\s\S]*?)\n    \)/)?.[1] ?? "";
+const webViewHrefs = new Set([...webViewBlock.matchAll(/"(\/[^"]+)"\s+to\s+/g)].map((m) => m[1]));
+const knownHrefs = new Set([...nav.live.keys(), ...webViewHrefs]);
+
+function isResolvableHref(href) {
+  if (knownHrefs.has(href)) return true;
+  if (href === "/" || href === "/forgot-password" || href === "/reset-password" || href === "/change-password") return true;
+  if (href === "/practical" || href.startsWith("/practical/")) return true;
+  if (href.startsWith("/lab/") || href.startsWith("/knowledge/") || href.startsWith("/lessons/") || href.startsWith("/legend/")) return true;
+  if (href === "/mindmap" || href.endsWith("/mindmap")) return true;
+  return false;
+}
+
+const SITEMAP_KT = path.join(
+  ROOT, "android-native", "app", "src", "main", "java",
+  "com", "ravikisan", "platform", "compose", "ui", "screens", "info", "NativeSitemapScreen.kt",
+);
+const SETTINGS_KT = path.join(
+  ROOT, "android-native", "app", "src", "main", "java",
+  "com", "ravikisan", "platform", "compose", "ui", "screens", "SettingsScreen.kt",
+);
+
+let checkedButtonPaths = 0;
+if (existsSync(SITEMAP_KT)) {
+  const sm = readFileSync(SITEMAP_KT, "utf8");
+  for (const m of sm.matchAll(/DirectoryItem\(\s*"[^"]+"\s*,\s*(Routes\.[A-Z0-9_]+|"[^"]+")/g)) {
+    const target = m[1];
+    checkedButtonPaths += 1;
+    if (target.startsWith("Routes.")) {
+      const constName = target.slice("Routes.".length);
+      if (!nav.routes.has(constName)) fail(`NativeSitemapScreen.kt: unknown route constant ${target}`);
+    } else {
+      const href = target.slice(1, -1);
+      if (!isResolvableHref(href)) fail(`NativeSitemapScreen.kt: unresolvable path "${href}"`);
+    }
+  }
+}
+if (existsSync(SETTINGS_KT)) {
+  const st = readFileSync(SETTINGS_KT, "utf8");
+  for (const m of st.matchAll(/(?:onNavigatePath\(|Triple\(\s*"[^"]+"\s*,\s*"[^"]+"\s*,\s*)"(\/[^"]+)"/g)) {
+    const href = m[1];
+    checkedButtonPaths += 1;
+    if (!isResolvableHref(href)) fail(`SettingsScreen.kt: unresolvable path "${href}"`);
+  }
+}
+
 // ── 4. Report ───────────────────────────────────────────────────────────────
 const byStatus = { LIVE: [], PLACEHOLDER: [], MISSING: [], EXCEPTION: [] };
 for (const r of rows) byStatus[r.status].push(r);
@@ -261,6 +309,7 @@ const parityRelevant = rows.length - byStatus.EXCEPTION.length;
 console.log("\n══ PARITY LEDGER (script-generated — manual claims are rejected) ══");
 console.log(`• Website sections total:        ${rows.length}  (parity-relevant ${parityRelevant}, exceptions ${byStatus.EXCEPTION.length})`);
 console.log(`• Native-live:                   ${byStatus.LIVE.length}   Placeholder: ${byStatus.PLACEHOLDER.length}   Not started: ${byStatus.MISSING.length}`);
+console.log(`• Dead-click guard paths:        ${checkedButtonPaths} checked (NativeSitemapScreen + SettingsScreen)`);
 console.log("• Source: frontend/lib/core/navigation.ts vs RnNavHost.kt WebParity");
 console.log("═══════════════════════════════════════════════════════════════");
 

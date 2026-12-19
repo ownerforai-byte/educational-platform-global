@@ -2,7 +2,7 @@ import { Router, Request, Response } from "express";
 import { serverError } from "../../middleware/error-handler";
 import { verifyAccessToken } from "../../auth/token-verify.js";
 import { supabaseAdmin } from "../../db/supabase";
-import { extractToken, isApprovedAccount } from "../../middleware/auth";
+import { extractToken, isApprovedAccount, isOwnerEmail } from "../../middleware/auth";
 import { normalizeRole } from "../../auth/types";
 import { asyncHandler } from "../../middleware/asyncHandler";
 
@@ -30,6 +30,13 @@ async function requireAdmin(req: Request, res: Response) {
     .select("role, access_status")
     .eq("id", authUser.id)
     .single();
+
+  if (isOwnerEmail(authUser.email)) {
+    return {
+      user: { id: authUser.id, email: authUser.email ?? undefined },
+      profile: profile ?? { role: "owner", access_status: "approved" },
+    };
+  }
 
   if (!isApprovedAccount(profile?.access_status)) {
     res.status(401).json({ error: "Unauthorized" });

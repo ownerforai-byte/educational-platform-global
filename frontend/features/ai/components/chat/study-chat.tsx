@@ -31,6 +31,13 @@ import { useVoiceInput } from "@/lib/hooks/use-voice-input";
 import { VOICE_AUTO_SEND_MS } from "@/lib/chat/silence-trigger";
 import { PLATFORM_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
+import { ThinkingDots } from "../thinking-dots";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { StepCards } from "@/components/chat/step-cards";
 import { splitStepBlocks } from "@/lib/content/steps-blocks";
@@ -73,6 +80,7 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
   const abortRef = useRef<AbortController | null>(null);
   const voiceSendRef = useRef<(spoken: string) => void>(() => {});
   const {
@@ -182,7 +190,10 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
       // persisted — re-injected fresh on every send).
       const payload: AIChatMessage[] = [
         ...messages.slice(0, 1),
-        { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+        {
+          role: "developer",
+          content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+        },
         ...messages.slice(1),
         userMsg,
       ];
@@ -392,7 +403,19 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
                         segment.kind === "steps" ? (
                           <StepCards key={j} steps={segment.steps} />
                         ) : (
-                          <MathMarkdown key={j} content={segment.text} className="chat-reading" />
+                          <MathMarkdown
+                            key={j}
+                            content={
+                              studyWidget === "objective"
+                                ? formatObjectiveSpacing(segment.text)
+                                : segment.text
+                            }
+                            className={
+                              studyWidget === "objective"
+                                ? "chat-reading objective-mcq-spacing"
+                                : "chat-reading"
+                            }
+                          />
                         ),
                       )}
                     </div>
@@ -404,9 +427,9 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
 
           {sending && (
             <div className="flex justify-start">
-              <div className="bg-muted rounded-2xl px-4 py-2.5 flex items-center gap-2 text-xs text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                {streamPhase ?? STUDY_THINKING_LINES[thinkIdx]}
+              <div className="bg-muted rounded-2xl px-4 py-2.5 flex items-center gap-2.5 text-xs text-muted-foreground">
+                <ThinkingDots />
+                <span>{streamPhase ?? STUDY_THINKING_LINES[thinkIdx]}</span>
               </div>
             </div>
           )}
@@ -423,6 +446,11 @@ export function StudyChat({ compact = false }: { compact?: boolean }) {
       {/* Input */}
       <div className="border-t border-border px-4 sm:px-6 py-3 shrink-0">
         {/* FLOATING REPLY TYPES: rise while typing, fade when the draft empties. */}
+        <StudyWidgetSelector
+          value={studyWidget}
+          onChange={setStudyWidget}
+          className="max-w-2xl mx-auto"
+        />
         <FloatingReplyTypeChips
           visible={input.trim().length > 0 && !sending}
           value={replyType}

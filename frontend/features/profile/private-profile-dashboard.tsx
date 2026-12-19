@@ -90,9 +90,7 @@ import { PREFERENCES_NAMESPACE, scheduleNamespacePush } from "@/lib/state/user-s
 import { ProfileAvatar, ProfileCover } from "@/features/profile/profile-media";
 import { isVerifiedAccount } from "@/features/badges/resolve-profile-badges";
 import { ProfileImageEditButton } from "@/features/profile/profile-image-editor";
-import { StorageMeter } from "@/features/profile/storage-meter";
 import {
-  formatBytes,
   getStorage,
   updateMyProfile,
   type ProfileStats,
@@ -1295,35 +1293,6 @@ export function PrivateProfileDashboard({
                 >
                   Account &amp; settings
                 </Button>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold">
-                  <Layers className="h-4 w-4 text-primary" aria-hidden="true" />
-                  Storage usage
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  Avatars, covers and shared files.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {storageInfo ? (
-                  <StorageMeter storage={storageInfo} />
-                ) : (
-                  <p className="text-xs text-muted-foreground">Storage figures loading…</p>
-                )}
-                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span>
-                    {storageInfo
-                      ? `${formatBytes(storageInfo.remainingBytes)} free`
-                      : "—"}
-                  </span>
-                  <Link href="/profile/edit" className={`rounded font-semibold text-primary hover:underline ${focusRingClass}`}>
-                    Manage media
-                  </Link>
-                </div>
               </CardContent>
             </Card>
 

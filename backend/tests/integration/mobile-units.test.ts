@@ -307,4 +307,33 @@ describe("GET /api/mobile/units", () => {
     const body = (await res.json()) as UnitsBody;
     expect(body.data.subject.id).toBe("sub-11-math");
   });
+
+  test("resolves legacy DB chapter slugs to canonical syllabusId, topics, and hours", async () => {
+    state.subjects = [
+      { id: "sub-11-phy", class_id: "cls-11", slug: "physics", name: "Physics", is_active: true },
+      { id: "sub-11-chem", class_id: "cls-11", slug: "chemistry", name: "Chemistry", is_active: true },
+      { id: "sub-12-chem", class_id: "cls-12", slug: "chemistry", name: "Chemistry", is_active: true },
+      { id: "sub-12-bio", class_id: "cls-12", slug: "biology", name: "Biology", is_active: true },
+    ];
+    state.chapters = [
+      { id: "c-pom", subject_id: "sub-11-phy", slug: "properties-of-matter", title: "Properties of Matter", is_active: true, order: 8 },
+      { id: "c-atom", subject_id: "sub-11-chem", slug: "structure-of-atom", title: "Structure of Atom", is_active: true, order: 2 },
+      { id: "c-echem", subject_id: "sub-12-chem", slug: "electrochemistry", title: "Electrochemistry", is_active: true, order: 3 },
+      { id: "c-bio", subject_id: "sub-12-bio", slug: "biotechnology", title: "Biotechnology", is_active: true, order: 6 },
+    ];
+
+    const phy = (await (await fetch(`${baseUrl}/api/mobile/units?subject=physics&class=class-11`)).json()) as UnitsBody;
+    expect(phy.data.units[0]?.syllabusId).toBe("elasticity");
+    expect(phy.data.units[0]?.hours).toBe(5);
+    expect(phy.data.units[0]?.topics.length).toBeGreaterThan(0);
+
+    const chem11 = (await (await fetch(`${baseUrl}/api/mobile/units?subject=chemistry&class=class-11`)).json()) as UnitsBody;
+    expect(chem11.data.units[0]?.syllabusId).toBe("atomic-structure");
+
+    const chem12 = (await (await fetch(`${baseUrl}/api/mobile/units?subject=chemistry&class=class-12`)).json()) as UnitsBody;
+    expect(chem12.data.units[0]?.syllabusId).toBe("electro-chemistry");
+
+    const bio12 = (await (await fetch(`${baseUrl}/api/mobile/units?subject=biology&class=class-12`)).json()) as UnitsBody;
+    expect(bio12.data.units[0]?.syllabusId).toBe("biotechnology-principles");
+  });
 });

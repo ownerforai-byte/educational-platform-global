@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.net.Uri
 import android.util.Base64
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
@@ -46,6 +47,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,12 +61,14 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.ui.theme.LocalRnDarkTheme
 import com.ravikisan.platform.compose.ui.theme.RnAccent
@@ -120,9 +124,11 @@ fun ChatComposer(
     onAttach: (() -> Unit)? = null, // camera / gallery / files sheet (owner 2026-12-08)
     onRemoveAttachment: ((Int) -> Unit)? = null,
     onVoiceInput: (() -> Unit)? = null,
+    showStudyWidgets: Boolean = true,
 ) {
     val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
     val darkTheme = LocalRnDarkTheme.current
+    val activeStudyWidget by ChatStudyWidgetStore.selected.collectAsState()
     var isFocused by remember { mutableStateOf(false) }
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     // Nepali/English shell strings (see core/i18n/RnStrings.kt).
@@ -137,6 +143,13 @@ fun ChatComposer(
             .padding(bottom = if (imeVisible) 2.dp else 6.dp),
         verticalArrangement = Arrangement.spacedBy(if (imeVisible) 4.dp else 6.dp),
     ) {
+        if (showStudyWidgets) {
+            ChatStudyWidgetBar(
+                selected = activeStudyWidget,
+                onSelect = ChatStudyWidgetStore::select,
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
+        }
         if (attachments.isNotEmpty()) {
             Row(
                 Modifier
@@ -435,13 +448,7 @@ fun ChatThinkingBubble(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // Slower and clearly sequential: 1.1s bounce with a 360ms stagger,
-                // so the dots read as one-after-another instead of moving together.
-                BouncingDot(0, MaterialTheme.colorScheme.primary)
-                BouncingDot(360, RnAccent.violet)
-                BouncingDot(720, RnAccent.amber)
-            }
+            SmoothThinkingDots()
             Text(
                 phase ?: THINKING_LINES[thinkIdx],
                 style = MaterialTheme.typography.labelMedium,
@@ -451,28 +458,60 @@ fun ChatThinkingBubble(
     }
 }
 
-/** One bouncing dot (delayMs staggers the bounce like the web's CSS delays). */
+/**
+ * Silky-smooth three-dot thinking wave using a single shared clock and GPU-composited
+ * `graphicsLayer` transforms (translationY + scale + alpha) with zero-velocity endpoints.
+ */
 @Composable
-private fun BouncingDot(delayMs: Int, color: androidx.compose.ui.graphics.Color) {
-    val transition = rememberInfiniteTransition(label = "bouncingDot")
-    val offset by transition.animateFloat(
+fun SmoothThinkingDots(
+    modifier: Modifier = Modifier,
+    dotSize: Dp = 6.dp,
+) {
+    val transition = rememberInfiniteTransition(label = "smoothThinkingWave")
+    val cycle by transition.animateFloat(
         initialValue = 0f,
-        targetValue = -4f,
+        targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = 1100,
-                delayMillis = delayMs,
-                easing = androidx.compose.animation.core.FastOutSlowInEasing,
-            ),
-            repeatMode = RepeatMode.Reverse,
+            animation = tween(durationMillis = 1350, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
         ),
-        label = "offset",
+        label = "waveCycle",
     )
-    Box(
-        Modifier
-            .padding(top = (-offset).dp)
-            .size(6.dp)
-            .clip(RoundedCornerShape(percent = 50))
-            .background(color),
+    val liftPx = with(LocalDensity.current) { 5.dp.toPx() }
+    val colors = listOf(
+        MaterialTheme.colorScheme.primary,
+        RnAccent.violet,
+        RnAccent.amber,
     )
+    val phaseOffsets = listOf(0f, 0.18f, 0.36f)
+    val activeWindow = 0.56f
+
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        colors.forEachIndexed { index, dotColor ->
+            val phaseDelta = (cycle - phaseOffsets[index] + 1f) % 1f
+            val lift = if (phaseDelta < activeWindow) {
+                val local = phaseDelta / activeWindow
+                (0.5f * (1f - kotlin.math.cos(2.0 * Math.PI * local))).toFloat()
+            } else {
+                0f
+            }
+            Box(
+                Modifier
+                    .size(dotSize)
+                    .graphicsLayer {
+                        translationY = -lift * liftPx
+                        val scale = 0.86f + 0.32f * lift
+                        scaleX = scale
+                        scaleY = scale
+                        alpha = 0.42f + 0.58f * lift
+                    }
+                    .clip(CircleShape)
+                    .background(dotColor),
+            )
+        }
+    }
 }

@@ -196,9 +196,18 @@ private fun AssistantCard(
                 Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                val effectiveWidget = message.studyWidget
+                    ?: inferStudyWidgetFromText(message.text)
+                    ?: ChatStudyWidget.UNDERSTANDING
+                val useTree = effectiveWidget == ChatStudyWidget.UNDERSTANDING
+                val useObjectiveSpacing = effectiveWidget == ChatStudyWidget.OBJECTIVE
                 splitAiReplySegments(message.text).forEach { segment ->
                     when (segment) {
-                        is AiReplySegment.Prose -> ChatMarkdown(segment.text, classificationTree = true)
+                        is AiReplySegment.Prose -> ChatMarkdown(
+                            content = segment.text,
+                            classificationTree = useTree,
+                            objectiveSpacing = useObjectiveSpacing,
+                        )
                         is AiReplySegment.Steps -> segment.steps.forEachIndexed { index, step ->
                             StepCard(step = step, index = index)
                         }

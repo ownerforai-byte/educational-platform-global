@@ -49,14 +49,16 @@ data class StudyUnitUiState(
 class StudyUnitViewModel @Inject constructor(
     private val repository: SyllabusRepository,
     private val recents: RecentUnitsStore,
+    private val bundledUnits: BundledUnitSource,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(StudyUnitUiState())
     val state: StateFlow<StudyUnitUiState> = _state
 
     /**
-     * Resolve the unit metadata (units endpoint, offline-tolerant) and then the
-     * note content chain: catalog (`/api/mobile/notes?subject=<subject slug>&chapter=<unit title>`)
+     * Resolve the unit metadata (official bundled syllabus first, then units
+     * endpoint fallback offline-tolerant) and then the note content chain:
+     * catalog (`/api/mobile/notes?subject=<subject slug>&chapter=<unit title>`)
      * → content (`/api/r-notes/:id`). Every hop serves the Room cache offline.
      */
     fun load(routeArg: String) {
@@ -76,23 +78,15 @@ class StudyUnitViewModel @Inject constructor(
         val canonicalLowerSubject = LowerGradeSyllabus.canonicalSubject(classSlug, subjectSlug)
         val track = classSlug?.takeIf { it.endsWith("-notes") }
             ?: if (classSlug?.startsWith("class-12") == true) "class-12-notes" else "class-11-notes"
-        val webPath = if (lowerUnit != null) {
-            "/$track/$canonicalLowerSubject/$unitSlug"
-        } else {
-            "/$track/$subjectSlug/chapters/$unitSlug"
-        }
-        _state.value = StudyUnitUiState(
-            loading = true,
-            classSlug = classSlug,
-            subjectSlug = subjectSlug,
-            unitSlug = unitSlug,
-            webPath = webPath,
-        )
         if (lowerUnit != null) {
             val lowerSubject = LowerGradeSyllabus.subjectFor(classSlug, subjectSlug)
             val index = lowerSubject?.units?.indexOfFirst { it.id == unitSlug } ?: 0
-            _state.value = _state.value.copy(
+            _state.value = StudyUnitUiState(
                 loading = false,
+                classSlug = classSlug,
+                subjectSlug = subjectSlug,
+                unitSlug = unitSlug,
+                webPath = "/$track/$canonicalLowerSubject/$unitSlug",
                 unit = MobileUnitDto(
                     id = lowerUnit.id,
                     slug = lowerUnit.id,
@@ -107,6 +101,42 @@ class StudyUnitViewModel @Inject constructor(
             recents.record(routeArg, lowerUnit.title)
             return
         }
+
+        val canonicalSlug = resolveCanonicalUnitSlug(track, subjectSlug, unitSlug)
+        val bundledList = bundledUnits.units(track, subjectSlug, 0)
+        val unitNumberMatch = UNIT_INDEX_REGEX.matchEntire(canonicalSlug)
+            ?.groupValues?.getOrNull(1)?.toIntOrNull()
+            ?.let { idx -> bundledList.getOrNull(idx - 1) }
+        val bundledMatch = bundledList.firstOrNull {
+            it.slug == unitSlug || it.slug == canonicalSlug || it.syllabusId == canonicalSlug
+        } ?: unitNumberMatch
+
+        if (bundledMatch != null) {
+            val embedSegment = bundledMatch.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: bundledMatch.slug
+            _state.value = StudyUnitUiState(
+                loading = false,
+                classSlug = classSlug,
+                subjectSlug = subjectSlug,
+                unitSlug = bundledMatch.slug,
+                webPath = "/$track/$subjectSlug/chapters/$embedSegment",
+                unit = bundledMatch,
+            )
+            recents.record(routeArg, bundledMatch.title)
+            viewModelScope.launch {
+                loadNotesForUnit(subjectSlug, bundledMatch)
+            }
+            return
+        }
+
+        // Wait for repository.loadUnits to resolve the canonical syllabusId before
+        // publishing webPath, avoiding a premature 404 load on unresolved DB slugs.
+        _state.value = StudyUnitUiState(
+            loading = true,
+            classSlug = classSlug,
+            subjectSlug = subjectSlug,
+            unitSlug = unitSlug,
+            webPath = "",
+        )
         viewModelScope.launch {
             // 1. Unit metadata (class-scoped when the id carries a class track).
             when (val unitsResult = repository.loadUnits(subjectSlug, classSlug)) {
@@ -116,7 +146,9 @@ class StudyUnitViewModel @Inject constructor(
                 }
                 else -> {
                     val units = payloadUnits(unitsResult)
-                    val unit = units.firstOrNull { it.slug == unitSlug }
+                    val unit = units.firstOrNull {
+                        it.slug == unitSlug || it.slug == canonicalSlug || it.syllabusId == canonicalSlug
+                    }
                     if (unit == null) {
                         _state.value = _state.value.copy(
                             loading = false,
@@ -124,12 +156,7 @@ class StudyUnitViewModel @Inject constructor(
                         )
                         return@launch
                     }
-                    // Website embed URLs resolve by the canonical syllabus unit
-                    // id the backend matched (`syllabusId`), never the raw DB
-                    // chapter slug: the site 404s on a slug that is not an
-                    // exact/legacy id. Fall back to the route slug while
-                    // unresolved or when no syllabus unit matched.
-                    val embedSegment = unit.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: unitSlug
+                    val embedSegment = unit.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: canonicalSlug
                     _state.value = _state.value.copy(
                         loading = false,
                         unit = unit,
@@ -142,24 +169,30 @@ class StudyUnitViewModel @Inject constructor(
             }
             // 2. Notes catalog for this chapter (unit title == chapter name).
             val unit = _state.value.unit ?: return@launch
-            when (val catalogResult = repository.loadNotes(subject = subjectSlug, chapter = unit.title)) {
-                is SyllabusRepository.Result.Unavailable -> {
+            loadNotesForUnit(subjectSlug, unit)
+        }
+    }
+
+    private suspend fun loadNotesForUnit(subjectSlug: String, unit: MobileUnitDto) {
+        when (val catalogResult = repository.loadNotes(subject = subjectSlug, chapter = unit.title)) {
+            is SyllabusRepository.Result.Unavailable -> {
+                // Bundled/web chapter still renders even when offline or notes endpoint is unavailable.
+                if (_state.value.unit == null) {
                     _state.value = _state.value.copy(error = catalogResult.message)
-                    return@launch
                 }
-                else -> {
-                    val items = payloadCatalog(catalogResult)
-                    _state.value = _state.value.copy(
-                        noteFromCache = catalogResult is SyllabusRepository.Result.Cached,
-                    )
-                    val first = items.firstOrNull()
-                    if (first == null) {
-                        // No published notes for this chapter yet — outline still renders.
-                        _state.value = _state.value.copy(noteIntro = "", sections = emptyList())
-                        return@launch
-                    }
-                    loadNoteContent(first)
+            }
+            else -> {
+                val items = payloadCatalog(catalogResult)
+                _state.value = _state.value.copy(
+                    noteFromCache = catalogResult is SyllabusRepository.Result.Cached,
+                )
+                val first = items.firstOrNull()
+                if (first == null) {
+                    // No published notes for this chapter yet — outline/webview still renders.
+                    _state.value = _state.value.copy(noteIntro = "", sections = emptyList())
+                    return
                 }
+                loadNoteContent(first)
             }
         }
     }
@@ -212,6 +245,122 @@ class StudyUnitViewModel @Inject constructor(
         }
 
     companion object {
+        private val UNIT_INDEX_REGEX = Regex("^unit-(\\d+)$")
+
+        private val LEGACY_DB_CHAPTER_SLUGS: Map<String, Map<String, Map<String, String>>> = mapOf(
+            "class-11-notes" to mapOf(
+                "physics" to mapOf(
+                    "physical-world" to "physical-quantities",
+                    "laws-of-motion" to "dynamics",
+                    "work-energy-power" to "work-energy-and-power",
+                    "system-of-particles" to "dynamics",
+                    "rotational-motion" to "circular-motion",
+                    "properties-of-matter" to "elasticity",
+                    "thermodynamics" to "heat-and-temperature",
+                    "kinetic-theory" to "ideal-gas",
+                    "oscillations-waves" to "circular-motion",
+                ),
+                "chemistry" to mapOf(
+                    "some-basic-concepts" to "foundation-and-fundamentals",
+                    "structure-of-atom" to "atomic-structure",
+                    "classification-elements" to "classification-of-elements-and-periodic-table",
+                    "chemical-bonding" to "chemical-bonding-and-shapes-of-molecules",
+                    "thermodynamics-chem" to "states-of-matter",
+                    "equilibrium" to "chemical-equilibrium",
+                    "redox-reactions" to "oxidation-and-reduction",
+                    "hydrogen" to "chemistry-of-non-metals",
+                    "s-block" to "chemistry-of-metals",
+                    "organic-chemistry-basic" to "basic-concept-of-organic-chemistry",
+                ),
+                "mathematics" to mapOf(
+                    "statistical-methods" to "statistics-and-probability",
+                    "sets" to "algebra",
+                    "complex-numbers" to "algebra",
+                    "quadratic-equation" to "algebra",
+                    "permutation-combination" to "algebra",
+                    "sequence-series" to "algebra",
+                    "binomial-theorem" to "algebra",
+                    "mathematical-induction" to "algebra",
+                    "linear-inequalities" to "algebra",
+                    "straight-lines" to "analytic-geometry",
+                    "limits-derivatives" to "calculus",
+                    "test-slug-with-hyphens" to "algebra",
+                ),
+                "biology" to mapOf(
+                    "the-living-world" to "introduction-to-biology",
+                    "biological-classification" to "introductory-microbiology",
+                    "plant-kingdom" to "floral-diversity",
+                    "animal-kingdom" to "faunal-diversity",
+                    "morphology-flowering-plants" to "floral-diversity",
+                    "anatomy-flowering-plants" to "floral-diversity",
+                    "cell-structure" to "biomolecules-and-cell-biology",
+                    "plant-physiology" to "vegetation",
+                ),
+            ),
+            "class-12-notes" to mapOf(
+                "physics" to mapOf(
+                    "capacitors" to "electrostatics",
+                    "moving-charges-magnetism" to "magnetism-and-magnetic-effect",
+                    "magnetism-matter" to "magnetism-and-magnetic-effect",
+                    "em-induction" to "electromagnetic-induction",
+                    "em-waves" to "wave-optics",
+                    "dual-nature" to "modern-physics",
+                    "atoms-nuclei" to "modern-physics",
+                    "semiconductors" to "modern-physics",
+                ),
+                "chemistry" to mapOf(
+                    "solid-state" to "solutions",
+                    "electrochemistry" to "electro-chemistry",
+                    "general-strategy-organics" to "general-and-organic-fundamentals",
+                    "haloalkanes-haloarenes" to "hydrocarbons",
+                    "aldehydes-ketones-acids" to "aldehydes-ketones-carboxylic-acids",
+                    "polymers" to "chemistry-in-everyday-life",
+                    "chemistry-neb" to "chemistry-of-element",
+                ),
+                "mathematics" to mapOf(
+                    "relations-functions" to "limits-and-continuity",
+                    "inverse-trigonometric" to "differentiation",
+                    "matrices" to "linear-programming",
+                    "determinants" to "linear-programming",
+                    "continuity-differentiability" to "limits-and-continuity",
+                    "integrals" to "integration",
+                    "dif-equations" to "differential-equations",
+                    "3d-geometry" to "three-dimensional-geometry",
+                ),
+                "biology" to mapOf(
+                    "reproduction" to "heredity-and-evolution",
+                    "human-reproduction" to "heredity-and-evolution",
+                    "genetics-evolution" to "heredity-and-evolution",
+                    "human-health-disease" to "human-health-and-diseases",
+                    "microbes" to "microbes-in-human-welfare",
+                    "biotechnology" to "biotechnology-principles",
+                    "ecology" to "organisms-and-environment",
+                    "biology-neb" to "biodiversity-and-conservation",
+                ),
+            ),
+        )
+
+        /**
+         * Map legacy DB chapter slugs (e.g. `properties-of-matter`,
+         * `structure-of-atom`, `electrochemistry`) to their canonical NEB
+         * syllabus unit id so chapter/web embeds resolve without 404.
+         */
+        fun resolveCanonicalUnitSlug(
+            classSlug: String?,
+            subjectSlug: String,
+            rawSlug: String,
+        ): String {
+            val normalizedSlug = rawSlug.trim().lowercase()
+            if (normalizedSlug.isEmpty()) return rawSlug
+            val trackKey = when {
+                classSlug == null -> "class-11-notes"
+                classSlug.endsWith("-notes") -> classSlug
+                else -> "$classSlug-notes"
+            }
+            return LEGACY_DB_CHAPTER_SLUGS[trackKey]?.get(subjectSlug)?.get(normalizedSlug)
+                ?: rawSlug.trim()
+        }
+
         /**
          * Parse a unit route id into its coordinates. Accepts the class-scoped
          * 3-part form `<classSlug>:<subjectSlug>:<unitSlug>` (curriculum family)

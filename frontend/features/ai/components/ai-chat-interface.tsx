@@ -86,6 +86,13 @@ import {
   writeQuizSeed,
 } from "@/lib/ai/chat-actions";
 import { useReplyType, getReplyTypeInfo, FloatingReplyTypeChips } from "@/features/ai/reply-types";
+import {
+  useStudyWidget,
+  getStudyWidgetInfo,
+  formatObjectiveSpacing,
+  StudyWidgetSelector,
+} from "@/features/ai/study-widgets";
+import { ThinkingDots } from "./thinking-dots";
 
 // ── Rotating suggestion deck (owner request 2026-09-28): the starter
 // questions must never feel fixed — a wide pool of DEEP, idea-walk prompts
@@ -240,6 +247,7 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
   const [homeSeed, setHomeSeed] = useState(0);
   const [restoredCount, setRestoredCount] = useState<number | null>(null);
   const [replyType, setReplyType] = useReplyType();
+  const [studyWidget, setStudyWidget] = useStudyWidget();
 
   const [thinkIdx, setThinkIdx] = useState(0);
 
@@ -507,7 +515,10 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
     // or the saved history — it is re-injected fresh on every send.
     const outbound = [
       ...history.slice(0, 1),
-      { role: "developer", content: getReplyTypeInfo(replyType).instruction },
+      {
+        role: "developer",
+        content: `${getReplyTypeInfo(replyType).instruction}\n\n${getStudyWidgetInfo(studyWidget).instruction}`,
+      },
       ...history.slice(1),
       userMsg,
     ] as AIChatMessage[];
@@ -1175,8 +1186,15 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
                         ) : (
                           <InteractiveMarkdown
                             key={segIndex}
-                            content={segment.text}
-                            className="chat-reading"
+                            content={
+                              studyWidget === "objective"
+                                ? formatObjectiveSpacing(segment.text)
+                                : segment.text
+                            }
+                            className={cn(
+                              "chat-reading",
+                              studyWidget === "objective" && "objective-mcq-spacing",
+                            )}
                           />
                         ),
                       )}
@@ -1199,11 +1217,7 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
                 <CaptainAvatar className="h-3.5 w-3.5" />
               </div>
               <div className="rounded-2xl rounded-tl-md border border-border/60 bg-muted/20 px-4 py-3 flex items-center gap-2.5 text-[11px] text-muted-foreground">
-                <span className="flex gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:0ms]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-500 animate-bounce [animation-delay:150ms]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-bounce [animation-delay:300ms]" />
-                </span>
+                <ThinkingDots />
                 <span key={streamPhase ?? thinkIdx} className="animate-fade-in">
                   {streamPhase ?? THINKING_LINES[thinkIdx]}
                 </span>
@@ -1261,6 +1275,11 @@ export function AIChatInterface({ embedded = false }: { embedded?: boolean } = {
           {/* FLOATING REPLY TYPES: the four answer formats float in the moment
               typing starts and fade out when the draft empties — the next send
               answers in the highlighted type. */}
+          <StudyWidgetSelector
+            value={studyWidget}
+            onChange={setStudyWidget}
+            className="max-w-3xl mx-auto"
+          />
           <FloatingReplyTypeChips
             visible={input.trim().length > 0 && !sending && !composerLocked}
             value={replyType}
