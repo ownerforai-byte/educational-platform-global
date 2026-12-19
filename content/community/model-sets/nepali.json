@@ -1,0 +1,11 @@
+[
+  {
+    "question": "A ball is projected from the ground with a speed of 20 m/s at an angle of 30° to the horizontal. Taking g = 9.8 m/s² and neglecting air resistance, find: (a) the time of flight, (b) the maximum height reached, and (c) the horizontal range. (4 marks)",
+    "answer": "Given: initial speed u = 20 m/s, angle of projection θ = 30°, g = 9.8 m/s².\n\n(a) Time of flight:\nT = 2u sinθ / g = (2 × 20 × sin30°) / 9.8 = (2 × 20 × 0.5) / 9.8 = 20 / 9.8 = 2.04 s\n\n(b) Maximum height:\nH = u² sin²θ / (2g) = (20 × 0.5)² / (2 × 9.8) = 100 / 19.6 = 5.10 m\n\n(c) Horizontal range:\nR = u² sin2θ / g = (400 × sin60°) / 9.8 = (400 × 0.866) / 9.8 = 346.4 / 9.8 = 35.35 m\n\nAnswers: T = 2.04 s, H = 5.10 m, R = 35.35 m.",
+    "explanation": "First, resolve the initial velocity: the vertical component is u sinθ = 20 × 0.5 = 10 m/s and the horizontal component is u cosθ = 20 × 0.866 = 17.32 m/s. The horizontal component stays constant while the vertical motion is uniformly accelerated with a = −g. Second, the time of flight comes from the vertical displacement being zero at landing: 0 = (u sinθ)T − ½gT², which gives T = 2u sinθ / g = 2.04 s. Third, the maximum height is found where the vertical velocity becomes zero, v² = (u sinθ)² − 2gH = 0, so H = (u sinθ)²/(2g) = 5.10 m. Fourth, the range is simply the constant horizontal velocity multiplied by the time of flight, R = u cosθ × T = u² sin2θ / g = 35.35 m. Note that the range is maximum at 45°, and here the launch at 30° gives a smaller range than the maximum 40.8 m for the same speed.",
+    "kind": "neb",
+    "subject": "nepali",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-19T10:41:13Z"
+  }
+]

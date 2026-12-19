@@ -67,7 +67,7 @@ def parse_set(raw: str) -> dict:
     try:
         data = json.loads(chunk, strict=False)
     except json.JSONDecodeError:
-        sanitized = re.sub(r'\\(?![\\"/bfnrtu])', r"\\\\", chunk)
+        sanitized = re.sub(r'\\(?![\\\"/bfnrtu])', r"\\\\", chunk)
         data = json.loads(sanitized, strict=False)
     if not isinstance(data, dict):
         raise ValueError("reply JSON is not an object")
@@ -155,7 +155,11 @@ def main() -> None:
         sys.exit(f"community_model_set: unknown SET_KIND {kind!r} (use {' or '.join(KINDS)})")
     spec = KINDS[kind]
     day = datetime.now(timezone.utc).timetuple().tm_yday
-    subject = SUBJECTS[day % len(SUBJECTS)]
+    if kind == "cee":
+        cee_subjects = [s for s in SUBJECTS if s != "nepali"]
+        subject = cee_subjects[day % len(cee_subjects)]
+    else:
+        subject = SUBJECTS[day % len(SUBJECTS)]
     system = (
         f"You are Veer, {spec['system_intro'].format(subject=subject)} of the Ravikishan learning platform, "
         "writing one community model set for students. Standard of the best education platforms: "
