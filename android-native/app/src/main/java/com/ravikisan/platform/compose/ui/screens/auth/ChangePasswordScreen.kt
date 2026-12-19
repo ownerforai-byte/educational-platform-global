@@ -76,7 +76,7 @@ data class ChangePasswordState(
  * passwords are guided to send a Firebase password setup/reset email.
  */
 @HiltViewModel
-class ChangePasswordViewModel private constructor(
+class ChangePasswordViewModel internal constructor(
     private val firebaseAuth: FirebaseAuthBridge,
     private val sessionStore: SessionStore,
     private val overrideScope: CoroutineScope?,
@@ -87,14 +87,6 @@ class ChangePasswordViewModel private constructor(
         firebaseAuth: FirebaseAuthBridge,
         sessionStore: SessionStore,
     ) : this(firebaseAuth, sessionStore, null)
-
-    /** Test constructor: injectable scope for pure JVM unit tests. */
-    internal constructor(
-        firebaseAuth: FirebaseAuthBridge,
-        sessionStore: SessionStore,
-        scope: CoroutineScope,
-        @Suppress("UNUSED_PARAMETER") testMarker: Unit = Unit,
-    ) : this(firebaseAuth, sessionStore, scope)
 
     private val workScope: CoroutineScope
         get() = overrideScope ?: viewModelScope

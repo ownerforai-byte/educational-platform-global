@@ -689,16 +689,8 @@ private fun SubjectHubSurface(
                                 },
                                 // A topic opens its own note when the app ships it;
                                 // the unit screen is the fallback.
-                                onOpenTopic = { unitSlug, topicSlug ->
-                                    val context = appContext
-                                    val cls = entry.classSlug.orEmpty()
-                                    val subj = entry.subjectSlug.orEmpty()
-                                    val note = com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(context, cls, subj, unitSlug, topicSlug)
-                                    if (note != null) {
-                                        openedBundledNote = Triple(note, unitSlug, subj)
-                                    } else {
-                                        onOpenUnit(unitRouteId(cls, subj, unitSlug))
-                                    }
+                                onOpenTopic = { unitSlug, _ ->
+                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
                                 },
                             )
                             else -> Text("Practicals are not available for this subject.")
