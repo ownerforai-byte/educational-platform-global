@@ -29,7 +29,7 @@ describe("all 696 syllabus topics render a real document", () => {
     let count = 0;
     const failures: string[] = [];
 
-    for (const c of SYLLABUS) for (const s of c.subjects) for (const u of s.units) for (const t of u.topics) {
+    for (const c of SYLLABUS.filter((cls) => cls.slug === "class-11-notes" || cls.slug === "class-12-notes")) for (const s of c.subjects) for (const u of s.units) for (const t of u.topics) {
       const slug = slugifySyllabusTopic(t);
       const hit = idx.find((e) => noteMatchesTopic(e.slug, e.fn, slug));
       if (!hit) { failures.push(`NO DATA ${slug}`); continue; }

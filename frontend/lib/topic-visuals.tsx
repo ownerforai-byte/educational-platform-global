@@ -183,15 +183,23 @@ export function resolveUnitScope(
 
   const normalize = (s?: string) => (s || "").toLowerCase();
   const wantedClass = classSlug ? normalize(classSlug) : undefined;
+  const wantedRawSubject = subjectSlug ? normalize(subjectSlug) : undefined;
   const wantedSubject = subjectSlug ? normalize(normalizeSubject(subjectSlug)) : undefined;
 
   let variant: UnitVariant | undefined;
-  if (wantedClass || wantedSubject) {
+  if (wantedClass || wantedRawSubject) {
     variant = variants.find(
       (v) =>
         (!wantedClass || v.classSlug === wantedClass) &&
-        (!wantedSubject || v.subjectSlug === wantedSubject),
+        (!wantedRawSubject || v.subjectSlug.toLowerCase() === wantedRawSubject),
     );
+    if (!variant) {
+      variant = variants.find(
+        (v) =>
+          (!wantedClass || v.classSlug === wantedClass) &&
+          (!wantedSubject || v.subjectSlug === wantedSubject),
+      );
+    }
   }
   if (variant) {
     return {

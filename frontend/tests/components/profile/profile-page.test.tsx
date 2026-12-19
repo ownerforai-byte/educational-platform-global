@@ -206,7 +206,7 @@ describe("ProfilePage", () => {
     expect(screen.getAllByText("Harindra Sah").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("sahrocky81@gmail.com").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("HS")).toBeInTheDocument(); // initials
-    expect(screen.getAllByText("Owner").length).toBeGreaterThanOrEqual(1); // canonical access-tier badge
+    expect(screen.getByRole("img", { name: "Verified" })).toBeInTheDocument();
     // The unified access-tier card replaces the separate plan badge.
     expect(screen.getByText(/Owner plan/)).toBeInTheDocument();
     // Balance shows in the wallet card (and wherever else it appears).
@@ -251,7 +251,7 @@ describe("ProfilePage", () => {
     render(<ProfilePage />);
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
 
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
 
     // "Full name" also labels the Overview personal-information row.
     expect(screen.getAllByText("Full name").length).toBeGreaterThanOrEqual(1);
@@ -301,9 +301,8 @@ describe("ProfilePage", () => {
     render(<ProfilePage />);
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
 
-    const achievementsTab = screen.getByRole("tab", { name: /achievements/i });
-    expect(achievementsTab).toBeInTheDocument();
-    fireEvent.click(achievementsTab);
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
+    fireEvent.click(screen.getByRole("button", { name: /achievements/i }));
 
     expect(screen.getByText("Scholar Level & Academic Hierarchy")).toBeInTheDocument();
     expect(screen.getByText("Scholar Progression Roadmap")).toBeInTheDocument();
@@ -314,12 +313,13 @@ describe("ProfilePage", () => {
     render(<ProfilePage />);
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
 
-    fireEvent.click(screen.getByRole("tab", { name: /curriculum/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
+    fireEvent.click(screen.getByRole("button", { name: /downloads/i }));
 
     expect(screen.getByText("Academic Grade & Curriculum Settings")).toBeInTheDocument();
     expect(screen.getByText("CDC Nepal Curriculum")).toBeInTheDocument();
     // Grade chips double as pressed-state buttons in Overview — scope to the tab.
-    const panel = screen.getByRole("tabpanel", { name: /curriculum/i });
+    const panel = screen.getByRole("tabpanel");
     expect(within(panel).getByRole("button", { name: /class 11 science/i })).toBeInTheDocument();
     expect(within(panel).getByRole("button", { name: /class 12 science/i })).toBeInTheDocument();
     expect(within(panel).getByRole("link", { name: /physics/i })).toHaveAttribute(
@@ -405,8 +405,9 @@ describe("ProfilePage", () => {
     render(<ProfilePage />);
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
 
-    fireEvent.click(screen.getByRole("tab", { name: /activity/i }));
-    const panel = screen.getByRole("tabpanel", { name: /activity/i });
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ai memory/i }));
+    const panel = screen.getByRole("tabpanel");
 
     // Both recorded sessions are listed in the feed.
     await within(panel).findByText("Cell Structure");
@@ -482,7 +483,7 @@ describe("ProfilePage", () => {
     );
 
     // Both tabs are mounted now — each select still resolves exactly once.
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
     expect(screen.getByLabelText("Profile visibility (Overview)")).toBeInTheDocument();
     const accountSelect = screen.getByLabelText("Profile visibility (Account)");
     expect(accountSelect).toHaveTextContent(/Members only/); // shared state stays in sync
@@ -492,7 +493,7 @@ describe("ProfilePage", () => {
     fireEvent.click(accountSelect);
     fireEvent.click(screen.getByRole("option", { name: /only you/i }));
     await waitFor(() => expect(updateMyProfile).toHaveBeenLastCalledWith({ visibility: "private" }));
-    const accountPanel = screen.getByRole("tabpanel", { name: /account/i });
+    const accountPanel = screen.getByRole("tabpanel", { name: /more/i });
     expect(await within(accountPanel).findByText(/Couldn.t save visibility/)).toBeInTheDocument();
     expect(screen.getByLabelText("Profile visibility (Account)")).toHaveTextContent(/only you/i);
   });
@@ -500,9 +501,9 @@ describe("ProfilePage", () => {
   it("logs out and routes home", async () => {
     render(<ProfilePage />);
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
 
-    fireEvent.click(screen.getByRole("button", { name: /log out/i }));
+    fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
     await waitFor(() => expect(logoutUser).toHaveBeenCalled());
     await waitFor(() => expect(push).toHaveBeenCalledWith("/home"));
   });

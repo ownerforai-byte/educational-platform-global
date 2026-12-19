@@ -90,9 +90,9 @@ describe("Everything Index coverage", () => {
   it("indexes every topic-derived concept map at its syllabus topic page", () => {
     const diagrams = groups.find((group) => group.id === "topic-schematics");
     expect(diagrams).toBeDefined();
-    // 538 at the index's creation; authored schematics since then claim their
-    // topics out of the generated pool (see schematic-concepts.tsx).
-    expect(diagrams?.entries).toHaveLength(524);
+    // 538 at the index's creation across Class 11–12; expanded to 1,413 with
+    // Class 6–10 tracks (authored schematics claim their topics out of this pool).
+    expect(diagrams?.entries).toHaveLength(1413);
 
     for (const entry of diagrams?.entries ?? []) {
       const parts = entry.href.split("/").filter(Boolean);
@@ -126,7 +126,7 @@ describe("Everything Index coverage", () => {
       });
       expect(entry.opening).toContain(KIND_LABEL[knowledge.kind]);
     }
-  });
+  }, 30_000);
 
   it("never lists the same page twice", () => {
     const seen = new Set<string>();

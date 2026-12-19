@@ -11,7 +11,14 @@
     "## 3. Worked Numericals\n\n**Q1 (3m, 2024):** A gun of mass 5 kg fires a bullet of mass 10 g with velocity 400 m/s. Calculate the recoil velocity of the gun.\n*Given:* $m_g = 5$ kg, $m_b = 0.01$ kg, $v_b = 400$ m/s; initial momentum zero.\n*Conservation:* $m_g v_g + m_b v_b = 0 → v_g = -m_b v_b/m_g = -(0.01 \\times 400)/5 = -0.8$ m/s.\n*Answer:* **gun recoils at 0.8 m/s opposite the bullet.**\n\n**Q2 (3m, 2023):** A body of mass 5 kg changes velocity from 2 m/s to 10 m/s in 4 s under constant net force. Find the force.\n*Substitution:* $\\Delta p = 5(10 - 2) = 40$ kg·m/s; $F = \\Delta p/\\Delta t = 40/4 = 10$ N.\n*Answer:* **F = 10 N.**\n\n**Q3:** A cricketer draws back his hands while catching a ball of momentum 6 kg·m/s, stopping it in 0.3 s instead of 0.1 s. Compare forces.\n$F_1 = 6/0.1 = 60$ N; $F_2 = 6/0.3 = 20$ N — tripling the contact time cuts the force to one-third.",
     "## 4. Conceptual Relationships\n\n- **To Topic 12:** conservation of momentum is this topic's central payoff — the recoil and collision numericals all use it.\n- **To Topic 13:** $F = dp/dt$ is Newton's second law in its original form; applications follow.\n- **To Topic 21 (collisions):** momentum conservation decides what collisions conserve and what they don't.\n- **To real life:** rocket propulsion, recoil, seatbelts and sports all trade force against contact time.",
     "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Momentum | A gun of mass 5 kg fires a bullet of mass 10 g with a velocity of 400 m/s. Calculate the recoil velocity of the gun. | 3 | Numerical |\n| 2079/2023 | Mechanics | Force/momentum | A body of mass 5 kg moving under a constant net force changes its velocity from 2 m/s to 10 m/s in 4 s. Calculate the force acting on it. | 3 | Numerical |\n\n### 5.2 Model answers — see worked numericals in §3.\n\n### 5.3 Common examination mistakes\n\n1. Treating momentum as a scalar — direction matters; recoil is **opposite** to the bullet.\n2. Confusing impulse (N·s) with force (N).\n3. Forgetting that the gun–bullet system starts with zero total momentum.\n4. Using $F = ma$ when the mass changes (rockets) — $F = dp/dt$ is the general law.\n5. Unit slips: 10 g must be 0.01 kg before substitution.",
-    "```svg Impulse = area under the F–t curve = change in momentum\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 200 C 200 60, 320 60, 420 200\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 200 L 420 200 L 420 200 Z\" fill=\"#eff6ff\"/><path d=\"M120 200 C 200 60, 320 60, 420 200 L 420 200 Z\" fill=\"#eff6ff\" opacity=\"0.5\"/><text x=\"90\" y=\"50\" fill=\"#111827\">F</text><text x=\"590\" y=\"230\" fill=\"#111827\">t</text><text x=\"280\" y=\"130\" fill=\"#1d4ed8\">area = J = &#916;p</text></g></svg>\n```"
+    "```svg Impulse = area under the F–t curve = change in momentum\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 200 C 200 60, 320 60, 420 200\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 200 L 420 200 L 420 200 Z\" fill=\"#eff6ff\"/><path d=\"M120 200 C 200 60, 320 60, 420 200 L 420 200 Z\" fill=\"#eff6ff\" opacity=\"0.5\"/><text x=\"90\" y=\"50\" fill=\"#111827\">F</text><text x=\"590\" y=\"230\" fill=\"#111827\">t</text><text x=\"280\" y=\"130\" fill=\"#1d4ed8\">area = J = &#916;p</text></g></svg>\n```",
+    "## Newton's laws and momentum",
+    "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem.",
+    "## Diagrams",
+    "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)",
+    "### Diagram: Linear momentum impulse - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear momentum impulse - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear momentum impulse - figure 3</text>\n</svg>\n```",
+    "### Diagram: Linear momentum impulse - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear momentum impulse - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear momentum impulse - figure 4</text>\n</svg>\n```",
+    "### Diagram: Linear momentum impulse - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear momentum impulse - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear momentum impulse - figure 5</text>\n</svg>\n```"
   ],
   "examNotes": [
     "Most-tested: recoil numerical (2024). Always convert grams to kilograms before substituting."
@@ -276,5 +283,62 @@
   ],
   "importantTasks": [
     "Solve one two-body connected system with full free-body diagrams."
+  ],
+  "diagrams": [
+    {
+      "caption": "Newton's first law — inertia",
+      "imageUrl": null,
+      "searchQuery": "Newton first law inertia rest motion diagram"
+    },
+    {
+      "caption": "Newton's second law — F=ma",
+      "imageUrl": null,
+      "searchQuery": "Newton second law force mass acceleration diagram"
+    },
+    {
+      "caption": "Newton's third law — action reaction",
+      "imageUrl": null,
+      "searchQuery": "Newton third law action reaction pair diagram"
+    },
+    {
+      "caption": "Free body diagram on inclined plane",
+      "imageUrl": null,
+      "searchQuery": "free body diagram inclined plane normal force friction"
+    },
+    {
+      "caption": "Conservation of momentum collision",
+      "imageUrl": null,
+      "searchQuery": "conservation linear momentum elastic inelastic collision"
+    },
+    {
+      "caption": "Impulse-momentum theorem",
+      "imageUrl": null,
+      "searchQuery": "impulse momentum theorem force time graph area"
+    },
+    {
+      "caption": "Torque and moment arm",
+      "imageUrl": null,
+      "searchQuery": "torque moment arm perpendicular force lever diagram"
+    },
+    {
+      "caption": "Static friction vs kinetic friction",
+      "imageUrl": null,
+      "searchQuery": "static kinetic friction force graph diagram"
+    },
+    {
+      "caption": "Equilibrium of concurrent forces",
+      "imageUrl": null,
+      "searchQuery": "equilibrium concurrent forces resultant zero diagram"
+    },
+    {
+      "caption": "Rocket propulsion momentum",
+      "imageUrl": null,
+      "searchQuery": "rocket propulsion momentum conservation diagram"
+    },
+    {
+      "caption": "Atwood machine (pulley system)",
+      "imageUrl": null,
+      "searchQuery": "Atwood machine pulley two masses diagram"
+    }
   ]
 }

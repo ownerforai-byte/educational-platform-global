@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 interface AuditLogEntry {
   id: string;
@@ -12,6 +12,53 @@ interface AuditLogEntry {
   resource: string;
   details: Record<string, any>;
   status: "success" | "failed";
+}
+
+function buildMockLogs(): AuditLogEntry[] {
+  return [
+    {
+      id: "audit-1",
+      timestamp: new Date(Date.now() - 3600000).toISOString(),
+      user: "owner@platform.com",
+      action: "CREATE",
+      resource: "feature_flag",
+      details: {
+        flagName: "new_feature",
+        enabled: true,
+        tierAccess: "plus",
+        version: 1,
+      },
+      status: "success",
+    },
+    {
+      id: "audit-2",
+      timestamp: new Date(Date.now() - 1800000).toISOString(),
+      user: "owner@platform.com",
+      action: "UPDATE",
+      resource: "feature_flag",
+      details: {
+        flagId: "flag-123",
+        fieldChanged: "enabled",
+        oldValue: false,
+        newValue: true,
+        version: 2,
+      },
+      status: "success",
+    },
+    {
+      id: "audit-3",
+      timestamp: new Date(Date.now() - 900000).toISOString(),
+      user: "owner@platform.com",
+      action: "KILL_SWITCH",
+      resource: "feature_flag",
+      details: {
+        flagId: "flag-456",
+        reason: "Critical bug detected",
+        version: 5,
+      },
+      status: "success",
+    },
+  ];
 }
 
 /**
@@ -25,60 +72,9 @@ interface AuditLogEntry {
  * - Status of each operation
  */
 export default function AuditLogPage() {
-  const [logs, setLogs] = useState<AuditLogEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [logs] = useState<AuditLogEntry[]>(buildMockLogs);
+  const [loading] = useState(false);
   const [filter, setFilter] = useState<"all" | "success" | "failed">("all");
-
-  useEffect(() => {
-    // Mock audit log data
-    const mockLogs: AuditLogEntry[] = [
-      {
-        id: "audit-1",
-        timestamp: new Date(Date.now() - 3600000).toISOString(),
-        user: "owner@platform.com",
-        action: "CREATE",
-        resource: "feature_flag",
-        details: {
-          flagName: "new_feature",
-          enabled: true,
-          tierAccess: "plus",
-          version: 1,
-        },
-        status: "success",
-      },
-      {
-        id: "audit-2",
-        timestamp: new Date(Date.now() - 1800000).toISOString(),
-        user: "owner@platform.com",
-        action: "UPDATE",
-        resource: "feature_flag",
-        details: {
-          flagId: "flag-123",
-          fieldChanged: "enabled",
-          oldValue: false,
-          newValue: true,
-          version: 2,
-        },
-        status: "success",
-      },
-      {
-        id: "audit-3",
-        timestamp: new Date(Date.now() - 900000).toISOString(),
-        user: "owner@platform.com",
-        action: "KILL_SWITCH",
-        resource: "feature_flag",
-        details: {
-          flagId: "flag-456",
-          reason: "Critical bug detected",
-          version: 5,
-        },
-        status: "success",
-      },
-    ];
-
-    setLogs(mockLogs);
-    setLoading(false);
-  }, []);
 
   const filteredLogs = logs.filter((log) => {
     if (filter === "all") return true;

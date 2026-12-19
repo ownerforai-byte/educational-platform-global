@@ -26,16 +26,18 @@ import { useStudyGoals } from "./use-study-goals";
 import { useJourney } from "./use-journey";
 import { useSubjectBank } from "./use-subject-bank";
 import { WeakTopics } from "./weak-topics";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+
+const EMPTY_SUB = () => () => {};
+const EMPTY_SRS_STORE: SrsStore = {};
+const readStreakCount = () => getStreak().count;
 
 /** /dashboard: today hub, a presentation of the goals, streak and progress readers. */
 export function DashboardView() {
   const { user } = useSession();
   const { goals, ready } = useStudyGoals();
   const { entries, summary, loading } = useJourney();
-  const [streak, setStreak] = useState(0);
-
-  useEffect(() => setStreak(getStreak().count), []);
+  const streak = useSyncExternalStore(EMPTY_SUB, readStreakCount, () => 0);
 
   const plan = seedDailyPlan(goals);
   const days = daysUntilExam(goals);
@@ -279,8 +281,7 @@ function SubjectDueCount({
   onCount: (key: string, due: number) => void;
 }) {
   const { bank } = useSubjectBank(subjectKey);
-  const [store, setStore] = useState<SrsStore>({});
-  useEffect(() => setStore(readSrsStore()), []);
+  const store = useSyncExternalStore(EMPTY_SUB, readSrsStore, () => EMPTY_SRS_STORE);
   useEffect(() => {
     if (!bank) return;
     const cards = buildCards(subjectKey, bank);

@@ -48,7 +48,7 @@ describe("AI tools directory", () => {
     render(<AiToolsDirectory subjects={subjects} />);
     revealAllTools(20);
 
-    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.getAllByRole("link")).toHaveLength(4);
     expect(screen.getByRole("link", { name: /Community/ })).toHaveAttribute(
       "href",
       "/ai/community",

@@ -311,7 +311,13 @@
     "```svg Field lines around Earth — density falls as 1/r²\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><circle cx=\"320\" cy=\"150\" r=\"55\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"155\" text-anchor=\"middle\" fill=\"#1d4ed8\">Earth</text><g stroke=\"#6b7280\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M320 85 L 320 30\"/><path d=\"M320 215 L 320 270\"/><path d=\"M255 150 L 200 150\"/><path d=\"M385 150 L 440 150\"/><path d=\"M270 105 L 220 65\"/><path d=\"M370 105 L 420 65\"/><path d=\"M270 195 L 220 235\"/><path d=\"M370 195 L 420 235\"/></g><text x=\"470\" y=\"120\" fill=\"#374151\">g = GM/r&#178;</text><text x=\"470\" y=\"145\" fill=\"#374151\">denser lines = stronger field</text><text x=\"470\" y=\"170\" fill=\"#6b7280\">falls off as 1/r&#178;</text></svg>\n```",
     "## 3. Conceptual Relationships\n\n- **To Topic 28:** field strength is the law of gravitation rewritten per unit mass.\n- **To Topic 31:** $g$ at height/depth is this formula evaluated at different $r$.\n- **To electric fields:** $g = F/m$ mirrors $\\vec E = \\vec F/q$ — same field concept, different source property (mass vs charge).\n- **To potential (Topic 30):** field is the negative gradient of potential: $g = -dV/dr$.",
     "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank — the related questions (variation of g, 2021) belong to Topic 31. Practise the definition and the $GM/r^2$ evaluation as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Define gravitational field strength and give its unit (2m).\n2. Show that $g = GM/r^2$ (3m).\n3. Numerical: evaluate g at a given altitude (3m).\n\n### 4.3 Common examination mistakes\n\n1. Writing N/kg and m/s² as different quantities — they are numerically identical.\n2. Using $R$ instead of $R + h$ for altitude problems.\n3. Treating g as a scalar — direction (toward the mass) carries marks.",
-    "```svg Zero-field point between Earth and Moon\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><circle cx=\"150\" cy=\"110\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"150\" y=\"115\" text-anchor=\"middle\" fill=\"#1d4ed8\">Earth</text><circle cx=\"530\" cy=\"110\" r=\"14\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><text x=\"530\" y=\"160\" text-anchor=\"middle\" fill=\"#6b7280\">Moon</text><circle cx=\"440\" cy=\"110\" r=\"6\" fill=\"#991b1b\"/><text x=\"440\" y=\"90\" text-anchor=\"middle\" fill=\"#991b1b\">g = 0 here</text><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#374151\">closer to the Moon because Earth's field is stronger</text></svg>\n```"
+    "```svg Zero-field point between Earth and Moon\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><circle cx=\"150\" cy=\"110\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"150\" y=\"115\" text-anchor=\"middle\" fill=\"#1d4ed8\">Earth</text><circle cx=\"530\" cy=\"110\" r=\"14\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><text x=\"530\" y=\"160\" text-anchor=\"middle\" fill=\"#6b7280\">Moon</text><circle cx=\"440\" cy=\"110\" r=\"6\" fill=\"#991b1b\"/><text x=\"440\" y=\"90\" text-anchor=\"middle\" fill=\"#991b1b\">g = 0 here</text><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#374151\">closer to the Moon because Earth's field is stronger</text></svg>\n```",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Gravitational field strength - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gravitational field strength - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gravitational field strength - figure 3</text>\n</svg>\n```",
+    "### Diagram: Gravitational field strength - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gravitational field strength - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gravitational field strength - figure 4</text>\n</svg>\n```",
+    "### Diagram: Gravitational field strength - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gravitational field strength - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gravitational field strength - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "**N/kg = m/s²:** field strength per unit mass and free-fall acceleration are numerically the same thing.",
@@ -576,5 +582,62 @@
   "numericals": [
     "Problem: Compute the force between two 100 kg spheres 1 m apart.",
     "Problem: Find g at the height of one Earth radius above the surface."
+  ],
+  "diagrams": [
+    {
+      "caption": "Universal gravitation — inverse square",
+      "imageUrl": null,
+      "searchQuery": "universal gravitation inverse square law diagram"
+    },
+    {
+      "caption": "Gravitational field lines",
+      "imageUrl": null,
+      "searchQuery": "gravitational field lines planet diagram"
+    },
+    {
+      "caption": "Orbital velocity derivation",
+      "imageUrl": null,
+      "searchQuery": "orbital velocity circular orbit derivation diagram"
+    },
+    {
+      "caption": "Escape velocity",
+      "imageUrl": null,
+      "searchQuery": "escape velocity derivation diagram"
+    },
+    {
+      "caption": "Kepler's laws of planetary motion",
+      "imageUrl": null,
+      "searchQuery": "Kepler three laws planetary motion ellipse diagram"
+    },
+    {
+      "caption": "Variation of g with altitude",
+      "imageUrl": null,
+      "searchQuery": "variation of g with altitude depth diagram"
+    },
+    {
+      "caption": "Geostationary satellite orbit",
+      "imageUrl": null,
+      "searchQuery": "geostationary satellite orbit height diagram"
+    },
+    {
+      "caption": "Weight in a lift (apparent weight)",
+      "imageUrl": null,
+      "searchQuery": "apparent weight lift elevator acceleration diagram"
+    },
+    {
+      "caption": "Moon's orbit around Earth",
+      "imageUrl": null,
+      "searchQuery": "moon orbit earth centripetal force gravity diagram"
+    },
+    {
+      "caption": "Gravitational potential energy",
+      "imageUrl": null,
+      "searchQuery": "gravitational potential energy negative r diagram"
+    },
+    {
+      "caption": "Tidal forces — Earth and Moon",
+      "imageUrl": null,
+      "searchQuery": "tidal forces moon earth bulge diagram"
+    }
   ]
 }

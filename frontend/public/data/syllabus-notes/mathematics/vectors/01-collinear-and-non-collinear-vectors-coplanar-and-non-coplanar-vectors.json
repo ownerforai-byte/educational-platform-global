@@ -18,7 +18,13 @@
     "## 7. Exam Application\n\n**NEB-style (3m): Show that the points with position vectors a = 2î − ĵ + k̂, b = 3î − 2ĵ + 2k̂, c = î − ĵ... are collinear (template).** — Form **AB = b − a** and **AC = c − a**; check whether AB = λAC by comparing components (or verify AB × AC = 0). If a scalar λ fits all three components, the points are collinear; if not, they form a triangle.",
     "**NEB-style (2m): Prove that î − ĵ + k̂, 2î + ĵ and −î + 3ĵ − k̂... coplanarity via triple product.** — Compute **[a b c]** as the 3×3 determinant of components; expansion gives a number. Zero ⟹ coplanar (one vector is a combination of the other two); non-zero ⟹ they span space.",
     "**NEB-style (2m): Show that a = î + ĵ + k̂, b = 2î + 2ĵ + 2k̂ are collinear.** — Component ratios: 1/2 = 1/2 = 1/2 ✓ — equal ratios, so **b = 2a** and the vectors are collinear. Equivalently a × b = 0: every component of the cross product vanishes because each pair of components is proportional.",
-    "```svg Collinear = parallel; coplanar = share a flat\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 160 L 320 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 160 L 260 160\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"240\" y=\"190\" fill=\"#374151\">collinear: b = &#955;a</text><path d=\"M400 160 L 560 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 160 L 480 80\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M400 160 L 540 110\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"480\" y=\"195\" fill=\"#374151\">coplanar: [a b c] = 0</text></g></svg>\n```"
+    "```svg Collinear = parallel; coplanar = share a flat\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 160 L 320 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 160 L 260 160\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"240\" y=\"190\" fill=\"#374151\">collinear: b = &#955;a</text><path d=\"M400 160 L 560 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 160 L 480 80\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M400 160 L 540 110\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"480\" y=\"195\" fill=\"#374151\">coplanar: [a b c] = 0</text></g></svg>\n```",
+    "## Vectors in mathematics",
+    "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines.",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "❌ answer with no steps → ✅ show each step and box the result.",
@@ -218,5 +224,62 @@
   "importantTasks": [
     "Express two vectors as combinations of two given ones and note when it is impossible.",
     "Decide dependence for four vector sets with the determinant/triple-product tests."
+  ],
+  "diagrams": [
+    {
+      "caption": "Vector addition (triangle and parallelogram)",
+      "imageUrl": null,
+      "searchQuery": "vector addition triangle parallelogram law diagram"
+    },
+    {
+      "caption": "Unit vector components (i, j, k)",
+      "imageUrl": null,
+      "searchQuery": "unit vector i j k components 3D diagram"
+    },
+    {
+      "caption": "Dot product (scalar product)",
+      "imageUrl": null,
+      "searchQuery": "dot product scalar product angle between vectors diagram"
+    },
+    {
+      "caption": "Cross product (vector product)",
+      "imageUrl": null,
+      "searchQuery": "cross product vector product right hand rule diagram"
+    },
+    {
+      "caption": "Position vector in coordinate plane",
+      "imageUrl": null,
+      "searchQuery": "position vector origin coordinate diagram"
+    },
+    {
+      "caption": "Vector projection diagram",
+      "imageUrl": null,
+      "searchQuery": "vector projection component onto another vector diagram"
+    },
+    {
+      "caption": "Linear dependence of vectors",
+      "imageUrl": null,
+      "searchQuery": "linear dependence vectors collinear parallel diagram"
+    },
+    {
+      "caption": "Magnitude of a 3D vector",
+      "imageUrl": null,
+      "searchQuery": "magnitude 3D vector formula Pythagorean theorem"
+    },
+    {
+      "caption": "Angle between two vectors",
+      "imageUrl": null,
+      "searchQuery": "angle between two vectors dot product formula diagram"
+    },
+    {
+      "caption": "Section formula position vector",
+      "imageUrl": null,
+      "searchQuery": "section formula internal external division position vector"
+    },
+    {
+      "caption": "Vector polygon law",
+      "imageUrl": null,
+      "searchQuery": "polygon law vector addition closed figure diagram"
+    }
   ]
 }

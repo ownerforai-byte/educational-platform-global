@@ -113,25 +113,33 @@ export function ModalAnimated({
 
   // Handle opening animation
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    let innerTimer = 0;
+    const outerTimer = requestAnimationFrame(() => {
       setShouldRender(true);
-      // Trigger animation on next frame
-      const timer = requestAnimationFrame(() => {
+      innerTimer = requestAnimationFrame(() => {
         setIsAnimating(true);
       });
-      return () => cancelAnimationFrame(timer);
-    }
+    });
+    return () => {
+      cancelAnimationFrame(outerTimer);
+      cancelAnimationFrame(innerTimer);
+    };
   }, [isOpen]);
 
   // Handle closing animation
   useEffect(() => {
-    if (!isOpen && isAnimating) {
+    if (isOpen || !isAnimating) return;
+    const startTimer = requestAnimationFrame(() => {
       setIsAnimating(false);
-      const timer = setTimeout(() => {
-        setShouldRender(false);
-      }, reducedMotion ? 0 : 150); // Close animation duration
-      return () => clearTimeout(timer);
-    }
+    });
+    const endTimer = setTimeout(() => {
+      setShouldRender(false);
+    }, reducedMotion ? 0 : 150); // Close animation duration
+    return () => {
+      cancelAnimationFrame(startTimer);
+      clearTimeout(endTimer);
+    };
   }, [isOpen, isAnimating, reducedMotion]);
 
   // Prevent body scroll when modal open

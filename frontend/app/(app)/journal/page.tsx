@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { NotebookPen, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -31,25 +31,33 @@ export default function JournalPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
-  const load = useCallback(async () => {
-    setEntries(readJournal());
-    setLoading(false);
-    try {
-      const result = await syncJournal();
-      setEntries(result.entries);
-      setError(
-        result.status === "offline"
-          ? "Showing entries saved on this device. They will sync when you are back online."
-          : null,
-      );
-    } catch {
-      setError("Showing entries saved on this device. Sync is unavailable right now.");
-    }
-  }, []);
-
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    void (async () => {
+      const local = readJournal();
+      if (!cancelled) {
+        setEntries(local);
+        setLoading(false);
+      }
+      try {
+        const result = await syncJournal();
+        if (cancelled) return;
+        setEntries(result.entries);
+        setError(
+          result.status === "offline"
+            ? "Showing entries saved on this device. They will sync when you are back online."
+            : null,
+        );
+      } catch {
+        if (!cancelled) {
+          setError("Showing entries saved on this device. Sync is unavailable right now.");
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

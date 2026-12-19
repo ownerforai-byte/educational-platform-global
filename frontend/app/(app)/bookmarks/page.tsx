@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bookmark, BookOpen, FlaskConical, HelpCircle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,25 +25,33 @@ export default function BookmarksPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setBookmarks(readBookmarks());
-    setIsLoading(false);
-    try {
-      const result = await syncBookmarks();
-      setBookmarks(result.bookmarks);
-      if (result.status === "offline") {
-        setError("Showing bookmarks saved on this device. They will sync when you are back online.");
-      } else {
-        setError(null);
-      }
-    } catch {
-      setError("Showing bookmarks saved on this device. Sync is unavailable right now.");
-    }
-  }, []);
-
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    void (async () => {
+      const local = readBookmarks();
+      if (!cancelled) {
+        setBookmarks(local);
+        setIsLoading(false);
+      }
+      try {
+        const result = await syncBookmarks();
+        if (cancelled) return;
+        setBookmarks(result.bookmarks);
+        if (result.status === "offline") {
+          setError("Showing bookmarks saved on this device. They will sync when you are back online.");
+        } else {
+          setError(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Showing bookmarks saved on this device. Sync is unavailable right now.");
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleDelete = (id: string) => {
     removeBookmark(id);

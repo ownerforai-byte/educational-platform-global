@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
@@ -67,9 +67,11 @@ export interface SignInOverlayProps {
  * centered column, gradient-ringed icon tile, eyebrow chip, short title and
  * hint, stacked pill actions. Closes on Escape, the backdrop, or the X.
  */
+const EMPTY_SUB = () => () => {};
+
 export function SignInOverlay({ open, action = "like", onOpenChange }: SignInOverlayProps) {
   const titleId = useId();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(EMPTY_SUB, () => true, () => false);
   // Enter/exit choreography: the overlay stays mounted while it animates out,
   // then unmounts. `entered` flips one frame after mount so the CSS transition
   // always runs (class swap, not initial paint).
@@ -77,19 +79,24 @@ export function SignInOverlay({ open, action = "like", onOpenChange }: SignInOve
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
     if (open) {
-      setRender(true);
-      const raf = requestAnimationFrame(() => requestAnimationFrame(() => setEntered(true)));
-      return () => cancelAnimationFrame(raf);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        setRender(true);
+        raf2 = requestAnimationFrame(() => setEntered(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
     }
     // Leaving: fade/slide out smoothly, then drop from the DOM.
-    setEntered(false);
+    const raf = requestAnimationFrame(() => setEntered(false));
     const timer = window.setTimeout(() => setRender(false), 280);
-    return () => window.clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [open]);
 
   // Escape closes; the page behind the modal does not scroll.

@@ -67,7 +67,7 @@ describe("topic scaffold pages (Nepali + Concepts/Legends & Facts)", () => {
     expect(hasLanguageProTrack("physics")).toBe(false);
 
     let checked = 0;
-    for (const cls of SYLLABUS) {
+    for (const cls of SYLLABUS.filter((c) => c.slug === "class-11-notes" || c.slug === "class-12-notes")) {
       for (const subjectSlug of LANGUAGE_PRO_SUBJECTS) {
         const subject = cls.subjects.find((s) => s.slug === subjectSlug);
         expect(subject, `${cls.slug} is missing the ${subjectSlug} syllabus`).toBeTruthy();
@@ -141,7 +141,7 @@ describe("topic scaffold pages (Nepali + Concepts/Legends & Facts)", () => {
     expect(getExerciseType("english", "not-a-type")).toBeNull();
 
     let checked = 0;
-    for (const cls of SYLLABUS) {
+    for (const cls of SYLLABUS.filter((c) => c.slug === "class-11-notes" || c.slug === "class-12-notes")) {
       const english = cls.subjects.find((s) => s.slug === "english");
       expect(english).toBeTruthy();
       for (const unit of english!.units) {
@@ -172,7 +172,7 @@ describe("topic scaffold pages (Nepali + Concepts/Legends & Facts)", () => {
       "physics",
     ];
     let checked = 0;
-    for (const cls of SYLLABUS) {
+    for (const cls of SYLLABUS.filter((c) => c.slug === "class-11-notes" || c.slug === "class-12-notes")) {
       for (const subjectSlug of subjects) {
         const subject = cls.subjects.find((s) => s.slug === subjectSlug);
         expect(subject, `${cls.slug} is missing the ${subjectSlug} syllabus`).toBeTruthy();

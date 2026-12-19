@@ -314,7 +314,14 @@
     "## 3. Worked Numericals\n\n**Q1 (3m, 2023):** A body of mass 5 kg changes velocity from 2 m/s to 10 m/s in 4 s under constant net force. Find the force.\n$F = m\\Delta v/\\Delta t = 5 \\times 8/4 = $ **10 N**.\n\n**Q2:** A 60 kg person stands in a lift accelerating upward at 2 m/s². Find the normal reaction.\n$R = m(g + a) = 60(9.8 + 2) = 708$ N — the person feels heavier.",
     "## 4. Conceptual Relationships\n\n- **To Topic 11:** the second law's momentum form underpins impulse and conservation.\n- **To Topic 15 (friction):** friction is a contact force applied through the laws; incline problems combine both.\n- **To Circular Motion:** centripetal force is the second law applied to curved paths.\n- **To Gravitation:** weight is the gravitational force; g's variation is Unit 8 material.",
     "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Dynamics | Newton's laws | State Newton's three laws of motion. Give an example of each. | 3 | Statement |\n| 2078/2022 | Dynamics | Newton's laws | State Newton's three laws of motion with one example each. | 3 | Statement |\n| 2077/2021 | Mechanics | Newton's laws | State Newton's three laws of motion. | 3 | Statement |\n| 2076/2020 | Dynamics | Mass/weight | Differentiate between mass and weight. | 2 | Difference |\n| 2079/2023 | Mechanics | Second law | A body of mass 5 kg moving under a constant net force changes its velocity from 2 m/s to 10 m/s in 4 s. Calculate the force acting on it. | 3 | Numerical |\n| 2071/2014 | Dynamics | Second law | State Newton's second law of motion and hence define the unit of force. | 2 | Definition |\n| 2077/2021 | Dynamics | Terminal velocity | Define terminal velocity. What are the factors affecting it? | 2 | Definition |\n\n### 5.2 Model answers\n\n**Three laws (3m, 2022/2024):** see the table in §2 — state each law precisely and attach one example (inertia: bus braking; second law: same force, lighter cart accelerates more; third law: rocket recoil).\n\n**Mass vs weight (2m, 2020):** see the table in §2.1 — mass is intrinsic (kg, invariant); weight is the gravitational force $W = mg$ (N, varies with g).\n\n**Second law + unit (2m, 2014):** The rate of change of momentum is proportional to the applied force and takes place in its direction: $\\vec F = d\\vec p/dt$. The unit of force, the **newton**, is the force producing 1 m/s² in 1 kg: $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$.\n\n**Terminal velocity (2m, 2021):** the constant maximum velocity of a body falling through a fluid, reached when the viscous drag plus upthrust equals the weight (net force zero). Factors: viscosity of the fluid, size/radius of the body, and the density difference between body and fluid.\n\n### 5.3 Common examination mistakes\n\n1. Saying action and reaction \"cancel\" — they act on **different bodies** and never cancel.\n2. Confusing mass (kg) with weight (N) in numericals.\n3. Omitting an example when the question demands one.\n4. Writing the second law without \"rate of change of **momentum**\".\n5. Forgetting the lift's apparent weight changes with acceleration, not with speed.",
-    "```svg Lift problem — apparent weight changes with acceleration\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"120\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"140\" fill=\"#1d4ed8\">lift a&#8593;</text><text x=\"180\" y=\"215\" fill=\"#1d4ed8\">R = m(g+a)</text><rect x=\"400\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"140\" fill=\"#a16207\">lift a&#8595;</text><text x=\"460\" y=\"215\" fill=\"#a16207\">R = m(g&#8722;a)</text></g></svg>\n```"
+    "```svg Lift problem — apparent weight changes with acceleration\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"120\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"140\" fill=\"#1d4ed8\">lift a&#8593;</text><text x=\"180\" y=\"215\" fill=\"#1d4ed8\">R = m(g+a)</text><rect x=\"400\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"140\" fill=\"#a16207\">lift a&#8595;</text><text x=\"460\" y=\"215\" fill=\"#a16207\">R = m(g&#8722;a)</text></g></svg>\n```",
+    "## Newton's laws and momentum",
+    "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem.",
+    "## Diagrams",
+    "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)",
+    "### Diagram: Application of newton s laws - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 3</text>\n</svg>\n```",
+    "### Diagram: Application of newton s laws - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 4</text>\n</svg>\n```",
+    "### Diagram: Application of newton s laws - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "**Action–reaction pairs vs equilibrium:** action and reaction act on different bodies (never cancel); balanced forces act on the same body (do cancel).",
@@ -575,5 +582,62 @@
   "numericals": [
     "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
     "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
+  ],
+  "diagrams": [
+    {
+      "caption": "Newton's first law — inertia",
+      "imageUrl": null,
+      "searchQuery": "Newton first law inertia rest motion diagram"
+    },
+    {
+      "caption": "Newton's second law — F=ma",
+      "imageUrl": null,
+      "searchQuery": "Newton second law force mass acceleration diagram"
+    },
+    {
+      "caption": "Newton's third law — action reaction",
+      "imageUrl": null,
+      "searchQuery": "Newton third law action reaction pair diagram"
+    },
+    {
+      "caption": "Free body diagram on inclined plane",
+      "imageUrl": null,
+      "searchQuery": "free body diagram inclined plane normal force friction"
+    },
+    {
+      "caption": "Conservation of momentum collision",
+      "imageUrl": null,
+      "searchQuery": "conservation linear momentum elastic inelastic collision"
+    },
+    {
+      "caption": "Impulse-momentum theorem",
+      "imageUrl": null,
+      "searchQuery": "impulse momentum theorem force time graph area"
+    },
+    {
+      "caption": "Torque and moment arm",
+      "imageUrl": null,
+      "searchQuery": "torque moment arm perpendicular force lever diagram"
+    },
+    {
+      "caption": "Static friction vs kinetic friction",
+      "imageUrl": null,
+      "searchQuery": "static kinetic friction force graph diagram"
+    },
+    {
+      "caption": "Equilibrium of concurrent forces",
+      "imageUrl": null,
+      "searchQuery": "equilibrium concurrent forces resultant zero diagram"
+    },
+    {
+      "caption": "Rocket propulsion momentum",
+      "imageUrl": null,
+      "searchQuery": "rocket propulsion momentum conservation diagram"
+    },
+    {
+      "caption": "Atwood machine (pulley system)",
+      "imageUrl": null,
+      "searchQuery": "Atwood machine pulley two masses diagram"
+    }
   ]
 }

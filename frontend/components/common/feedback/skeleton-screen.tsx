@@ -147,7 +147,6 @@ export const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({
     <div
       className={className}
       style={containerStyle}
-      role="status"
       aria-busy="true"
       aria-label={ariaLabel}
     >

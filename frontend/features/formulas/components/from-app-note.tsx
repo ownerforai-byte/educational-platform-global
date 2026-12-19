@@ -10,22 +10,23 @@
  * that offers the in-app handoff back).
  */
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Smartphone } from "lucide-react";
 import { isAndroidNativeShell } from "@/lib/native-android";
 
-export function FromAppNote() {
-  const [mode, setMode] = useState<"in-app" | "from-app" | "verified" | null>(null);
+const EMPTY_SUB = () => () => {};
+type AppNoteMode = "in-app" | "from-app" | "verified" | null;
 
-  useEffect(() => {
-    if (isAndroidNativeShell()) {
-      setMode("in-app");
-      return;
-    }
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("from") === "app") setMode("from-app");
-    else if (params.get("app") === "1") setMode("verified");
-  }, []);
+function readAppNoteMode(): AppNoteMode {
+  if (isAndroidNativeShell()) return "in-app";
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("from") === "app") return "from-app";
+  if (params.get("app") === "1") return "verified";
+  return null;
+}
+
+export function FromAppNote() {
+  const mode = useSyncExternalStore(EMPTY_SUB, readAppNoteMode, () => null as AppNoteMode);
 
   if (!mode) return null;
 

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileDown, BookOpen } from "lucide-react";
@@ -10,16 +10,19 @@ import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 
 const STORAGE_KEY = "notes-viewer-preference";
 type ViewMode = "textbook" | "web";
+const EMPTY_SUB = () => () => {};
+
+function readSavedViewMode(): ViewMode {
+  if (typeof window === "undefined") return "textbook";
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  return saved === "web" ? "web" : "textbook";
+}
 
 export function NotesViewer({ title, content }: { title: string; content: string }) {
-  const [viewMode, setViewMode] = useState<ViewMode>("textbook");
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-    const saved = localStorage.getItem(STORAGE_KEY) as ViewMode | null;
-    if (saved && (saved === "textbook" || saved === "web")) setViewMode(saved);
-  }, []);
+  const isMounted = useSyncExternalStore(EMPTY_SUB, () => true, () => false);
+  const storedMode = useSyncExternalStore(EMPTY_SUB, readSavedViewMode, () => "textbook" as ViewMode);
+  const [overrideMode, setOverrideMode] = useState<ViewMode | null>(null);
+  const viewMode = overrideMode ?? storedMode;
 
   if (!isMounted) return null;
   if (!content.trim()) return <UnderDevelopment />;
@@ -32,7 +35,7 @@ export function NotesViewer({ title, content }: { title: string; content: string
   }
 
   const toggleView = (mode: ViewMode) => {
-    setViewMode(mode);
+    setOverrideMode(mode);
     localStorage.setItem(STORAGE_KEY, mode);
   };
 

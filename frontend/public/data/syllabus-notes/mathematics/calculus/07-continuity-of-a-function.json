@@ -5,40 +5,45 @@
   "topicTitle": "Continuity of a function, types of discontinuity, graphs of discontinuous function",
   "relevance": 100,
   "notes": [
-    "## 1. Topic Introduction — The Companion Doorway to Continuity of a Function\n\nThis canonical is the **short-form doorway** to continuity of a function: the three-part test, the closure theorems, and the interval workflow in one page. The parent canonical carries the full treatment; this companion mirrors the machinery, adds the audit-economy reading, and drills four heavy-mark problems.",
-    "## 2. Theorem Mirror\n\n- **Three-part test at a:** (1) f(a) exists; (2) lim_{x→a} f(x) exists; (3) f(a) = limit. All three ⟹ continuous at a.\n- **Interval continuity:** continuous on an interval ⟺ continuous at every interior point + one-sided continuity at the included endpoints.\n- **Closure theorems:** sums, products, quotients (where defined), and compositions of continuous functions are continuous; polynomials continuous everywhere; rationals continuous off their denominator's zeros; sin, cos, exp continuous everywhere; ln continuous on (0, ∞); roots on their domains.\n- **Workflow:** domain ⟹ suspects ⟹ closure-certify the rest ⟹ triage each suspect (limit, value, classify, repair).",
+    "## 1. Topic Introduction â€” The Companion Doorway to Continuity of a Function\n\nThis canonical is the **short-form doorway** to continuity of a function: the three-part test, the closure theorems, and the interval workflow in one page. The parent canonical carries the full treatment; this companion mirrors the machinery, adds the audit-economy reading, and drills four heavy-mark problems.",
+    "## 2. Theorem Mirror\n\n- **Three-part test at a:** (1) f(a) exists; (2) lim_{xâ†’a} f(x) exists; (3) f(a) = limit. All three âŸ¹ continuous at a.\n- **Interval continuity:** continuous on an interval âŸº continuous at every interior point + one-sided continuity at the included endpoints.\n- **Closure theorems:** sums, products, quotients (where defined), and compositions of continuous functions are continuous; polynomials continuous everywhere; rationals continuous off their denominator's zeros; sin, cos, exp continuous everywhere; ln continuous on (0, âˆž); roots on their domains.\n- **Workflow:** domain âŸ¹ suspects âŸ¹ closure-certify the rest âŸ¹ triage each suspect (limit, value, classify, repair).",
     "**The three-part continuity test at x = a**\n\n| Condition | Meaning | Failure mode |\n|---|---|---|\n| f(a) exists | the point is defined | hole or vertical asymptote |\n| lim(x&#8594;a) f(x) exists | both one-sided limits agree | jump discontinuity |\n| limit = f(a) | the value matches the limit | removable hole at (a, f(a)) |",
     "**Discontinuity types**\n\n| Type | Signature | Example |\n|---|---|---|\n| Removable | limit exists, value missing or wrong | f(x) = (x&#178;&#8722;1)/(x&#8722;1) at x = 1 |\n| Jump | one-sided limits differ | floor function, sign function |\n| Infinite | function blows up | 1/x at x = 0 |\n| Oscillating | no limit from either side | sin(1/x) at x = 0 |",
     "```svg Removable hole vs jump discontinuity\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 80 C 200 100, 260 130, 320 150 C 380 170, 440 190, 540 205\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"150\" r=\"6\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"320\" y=\"130\" fill=\"#1d4ed8\">removable hole</text><path d=\"M380 60 L 500 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M380 180 L 500 180\" stroke=\"#166534\" stroke-width=\"2.5\"/><circle cx=\"380\" cy=\"60\" r=\"5\" fill=\"#166534\"/><circle cx=\"380\" cy=\"180\" r=\"5\" fill=\"#166534\"/><text x=\"440\" y=\"215\" fill=\"#166534\">jump</text></g></svg>\n```",
-    "## 3. Deep Conceptual — Continuity as Cost Accounting\n\n- Testing continuity is **expensive per point** (limit + value + comparison) but **cheap per interval** (one closure theorem certifies infinitely many points). The workflow is an economy: spend closure theorems on intervals, spend tests only on the finite suspect list.\n- **The suspect list is complete by construction:** undefined points (denominator zeros, domain edges, log arguments ≤ 0) and piecewise joints are the only possible failure sites. This completeness is what converts a local test into a global verdict — \"continuous on ℝ \\ {suspects}\" is a statement about every point, earned by finitely much work.\n- **The three parts are independent:** f(a) is set by the definition, the limit by the neighbourhood, and continuity is their coincidence. Each part can fail alone, and *which* part fails determines the classification — the test is a diagnostic, not a pass/fail stamp.",
-    "## 4. Deep Conceptual — What Continuity Buys\n\n- **The IVT:** a continuous function on [a, b] attains every value between f(a) and f(b) — existence certificates for roots (sign change ⟹ root) come free from continuity.\n- **The EVT:** a continuous function on a closed bounded interval attains its max and min — the guarantee that \"find the extreme value\" always has an answer.\n- **Composition insurance:** continuous functions commute with limits — the licence behind every substitution. Locating discontinuities is locating where that licence expires.",
-    "## 5. Worked Example Types\n\n- **Type A — closure certification:** name the families present (polynomial, rational, root, trig, exp, log, composition) and state the continuous intervals.\n- **Type B — suspect triage:** at each undefined point or joint, run the three-part test and classify.\n- **Type C — parameter welding:** find constants making a piecewise joint continuous (one linear equation per seam).\n- **Type D — IVT certificate:** sign change + continuity ⟹ root in the interval.",
-    "## 6. Common Confusions\n\n**\"Not defined ⟹ discontinuous\":** 1/x is continuous on its domain; x = 0 is an exclusion, not a break. **\"Continuous ⟹ differentiable\":** |x| is the standing counterexample.",
-    "```svg Defined but discontinuous: the sign function\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 70 L 320 70\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 140 L 520 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"70\" r=\"5\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"140\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">sgn(0) = 0 is defined, yet the limit does not exist</text></g></svg>\n```"
+    "## 3. Deep Conceptual â€” Continuity as Cost Accounting\n\n- Testing continuity is **expensive per point** (limit + value + comparison) but **cheap per interval** (one closure theorem certifies infinitely many points). The workflow is an economy: spend closure theorems on intervals, spend tests only on the finite suspect list.\n- **The suspect list is complete by construction:** undefined points (denominator zeros, domain edges, log arguments â‰¤ 0) and piecewise joints are the only possible failure sites. This completeness is what converts a local test into a global verdict â€” \"continuous on â„ \\ {suspects}\" is a statement about every point, earned by finitely much work.\n- **The three parts are independent:** f(a) is set by the definition, the limit by the neighbourhood, and continuity is their coincidence. Each part can fail alone, and *which* part fails determines the classification â€” the test is a diagnostic, not a pass/fail stamp.",
+    "## 4. Deep Conceptual â€” What Continuity Buys\n\n- **The IVT:** a continuous function on [a, b] attains every value between f(a) and f(b) â€” existence certificates for roots (sign change âŸ¹ root) come free from continuity.\n- **The EVT:** a continuous function on a closed bounded interval attains its max and min â€” the guarantee that \"find the extreme value\" always has an answer.\n- **Composition insurance:** continuous functions commute with limits â€” the licence behind every substitution. Locating discontinuities is locating where that licence expires.",
+    "## 5. Worked Example Types\n\n- **Type A â€” closure certification:** name the families present (polynomial, rational, root, trig, exp, log, composition) and state the continuous intervals.\n- **Type B â€” suspect triage:** at each undefined point or joint, run the three-part test and classify.\n- **Type C â€” parameter welding:** find constants making a piecewise joint continuous (one linear equation per seam).\n- **Type D â€” IVT certificate:** sign change + continuity âŸ¹ root in the interval.",
+    "## 6. Common Confusions\n\n**\"Not defined âŸ¹ discontinuous\":** 1/x is continuous on its domain; x = 0 is an exclusion, not a break. **\"Continuous âŸ¹ differentiable\":** |x| is the standing counterexample.",
+    "```svg Defined but discontinuous: the sign function\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 70 L 320 70\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 140 L 520 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"70\" r=\"5\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"140\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">sgn(0) = 0 is defined, yet the limit does not exist</text></g></svg>\n```",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Continuity of a function types of discontinuity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity of a function types of discontinuity - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity of a function types of discontinuity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Continuity of a function types of discontinuity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity of a function types of discontinuity - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity of a function types of discontinuity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Continuity of a function types of discontinuity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity of a function types of discontinuity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">aÂ² âˆ’ bÂ²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a âˆ’ b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity of a function types of discontinuity - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "A function can be continuous at a point but not differentiable there (e.g., $f(x) = |x|$ at $x = 0$). Continuity is a weaker condition than differentiability.",
-    "A function can have a limit at a point without being continuous there — the function might be undefined at that point, or its value might differ from the limit."
+    "A function can have a limit at a point without being continuous there â€” the function might be undefined at that point, or its value might differ from the limit."
   ],
   "practice": [
-    "State where f(x) = √(x − 2)/(x − 3) is continuous.",
-    "Find k making f(x) = (e^{3x} − 1)/x (x ≠ 0), f(0) = k continuous at 0.",
-    "Show x³ + x − 5 = 0 has a root between 1 and 2."
+    "State where f(x) = âˆš(x âˆ’ 2)/(x âˆ’ 3) is continuous.",
+    "Find k making f(x) = (e^{3x} âˆ’ 1)/x (x â‰  0), f(0) = k continuous at 0.",
+    "Show xÂ³ + x âˆ’ 5 = 0 has a root between 1 and 2."
   ],
   "universalFacts": [
     "Continuity is the hypothesis that converts \"should exist\" into \"does exist\" in every existence theorem of calculus."
   ],
   "enrichedContent": {
     "notes": [
-      "## 1. Topic Introduction — The Companion Doorway to Continuity of a Function\n\nThis canonical is the **short-form doorway** to continuity of a function: the three-part test, the closure theorems, and the interval workflow in one page. The parent canonical carries the full treatment; this companion mirrors the machinery, adds the audit-economy reading, and drills four heavy-mark problems.",
-      "## 2. Theorem Mirror\n\n- **Three-part test at a:** (1) f(a) exists; (2) lim_{x→a} f(x) exists; (3) f(a) = limit. All three ⟹ continuous at a.\n- **Interval continuity:** continuous on an interval ⟺ continuous at every interior point + one-sided continuity at the included endpoints.\n- **Closure theorems:** sums, products, quotients (where defined), and compositions of continuous functions are continuous; polynomials continuous everywhere; rationals continuous off their denominator's zeros; sin, cos, exp continuous everywhere; ln continuous on (0, ∞); roots on their domains.\n- **Workflow:** domain ⟹ suspects ⟹ closure-certify the rest ⟹ triage each suspect (limit, value, classify, repair).",
+      "## 1. Topic Introduction â€” The Companion Doorway to Continuity of a Function\n\nThis canonical is the **short-form doorway** to continuity of a function: the three-part test, the closure theorems, and the interval workflow in one page. The parent canonical carries the full treatment; this companion mirrors the machinery, adds the audit-economy reading, and drills four heavy-mark problems.",
+      "## 2. Theorem Mirror\n\n- **Three-part test at a:** (1) f(a) exists; (2) lim_{xâ†’a} f(x) exists; (3) f(a) = limit. All three âŸ¹ continuous at a.\n- **Interval continuity:** continuous on an interval âŸº continuous at every interior point + one-sided continuity at the included endpoints.\n- **Closure theorems:** sums, products, quotients (where defined), and compositions of continuous functions are continuous; polynomials continuous everywhere; rationals continuous off their denominator's zeros; sin, cos, exp continuous everywhere; ln continuous on (0, âˆž); roots on their domains.\n- **Workflow:** domain âŸ¹ suspects âŸ¹ closure-certify the rest âŸ¹ triage each suspect (limit, value, classify, repair).",
       "**The three-part continuity test at x = a**\n\n| Condition | Meaning | Failure mode |\n|---|---|---|\n| f(a) exists | the point is defined | hole or vertical asymptote |\n| lim(x&#8594;a) f(x) exists | both one-sided limits agree | jump discontinuity |\n| limit = f(a) | the value matches the limit | removable hole at (a, f(a)) |",
       "**Discontinuity types**\n\n| Type | Signature | Example |\n|---|---|---|\n| Removable | limit exists, value missing or wrong | f(x) = (x&#178;&#8722;1)/(x&#8722;1) at x = 1 |\n| Jump | one-sided limits differ | floor function, sign function |\n| Infinite | function blows up | 1/x at x = 0 |\n| Oscillating | no limit from either side | sin(1/x) at x = 0 |",
       "```svg Removable hole vs jump discontinuity\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 80 C 200 100, 260 130, 320 150 C 380 170, 440 190, 540 205\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"150\" r=\"6\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"320\" y=\"130\" fill=\"#1d4ed8\">removable hole</text><path d=\"M380 60 L 500 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M380 180 L 500 180\" stroke=\"#166534\" stroke-width=\"2.5\"/><circle cx=\"380\" cy=\"60\" r=\"5\" fill=\"#166534\"/><circle cx=\"380\" cy=\"180\" r=\"5\" fill=\"#166534\"/><text x=\"440\" y=\"215\" fill=\"#166534\">jump</text></g></svg>\n```",
-      "## 3. Deep Conceptual — Continuity as Cost Accounting\n\n- Testing continuity is **expensive per point** (limit + value + comparison) but **cheap per interval** (one closure theorem certifies infinitely many points). The workflow is an economy: spend closure theorems on intervals, spend tests only on the finite suspect list.\n- **The suspect list is complete by construction:** undefined points (denominator zeros, domain edges, log arguments ≤ 0) and piecewise joints are the only possible failure sites. This completeness is what converts a local test into a global verdict — \"continuous on ℝ \\ {suspects}\" is a statement about every point, earned by finitely much work.\n- **The three parts are independent:** f(a) is set by the definition, the limit by the neighbourhood, and continuity is their coincidence. Each part can fail alone, and *which* part fails determines the classification — the test is a diagnostic, not a pass/fail stamp.",
-      "## 4. Deep Conceptual — What Continuity Buys\n\n- **The IVT:** a continuous function on [a, b] attains every value between f(a) and f(b) — existence certificates for roots (sign change ⟹ root) come free from continuity.\n- **The EVT:** a continuous function on a closed bounded interval attains its max and min — the guarantee that \"find the extreme value\" always has an answer.\n- **Composition insurance:** continuous functions commute with limits — the licence behind every substitution. Locating discontinuities is locating where that licence expires.",
-      "## 5. Worked Example Types\n\n- **Type A — closure certification:** name the families present (polynomial, rational, root, trig, exp, log, composition) and state the continuous intervals.\n- **Type B — suspect triage:** at each undefined point or joint, run the three-part test and classify.\n- **Type C — parameter welding:** find constants making a piecewise joint continuous (one linear equation per seam).\n- **Type D — IVT certificate:** sign change + continuity ⟹ root in the interval.",
-      "## 6. Common Confusions\n\n**\"Not defined ⟹ discontinuous\":** 1/x is continuous on its domain; x = 0 is an exclusion, not a break. **\"Continuous ⟹ differentiable\":** |x| is the standing counterexample.",
+      "## 3. Deep Conceptual â€” Continuity as Cost Accounting\n\n- Testing continuity is **expensive per point** (limit + value + comparison) but **cheap per interval** (one closure theorem certifies infinitely many points). The workflow is an economy: spend closure theorems on intervals, spend tests only on the finite suspect list.\n- **The suspect list is complete by construction:** undefined points (denominator zeros, domain edges, log arguments â‰¤ 0) and piecewise joints are the only possible failure sites. This completeness is what converts a local test into a global verdict â€” \"continuous on â„ \\ {suspects}\" is a statement about every point, earned by finitely much work.\n- **The three parts are independent:** f(a) is set by the definition, the limit by the neighbourhood, and continuity is their coincidence. Each part can fail alone, and *which* part fails determines the classification â€” the test is a diagnostic, not a pass/fail stamp.",
+      "## 4. Deep Conceptual â€” What Continuity Buys\n\n- **The IVT:** a continuous function on [a, b] attains every value between f(a) and f(b) â€” existence certificates for roots (sign change âŸ¹ root) come free from continuity.\n- **The EVT:** a continuous function on a closed bounded interval attains its max and min â€” the guarantee that \"find the extreme value\" always has an answer.\n- **Composition insurance:** continuous functions commute with limits â€” the licence behind every substitution. Locating discontinuities is locating where that licence expires.",
+      "## 5. Worked Example Types\n\n- **Type A â€” closure certification:** name the families present (polynomial, rational, root, trig, exp, log, composition) and state the continuous intervals.\n- **Type B â€” suspect triage:** at each undefined point or joint, run the three-part test and classify.\n- **Type C â€” parameter welding:** find constants making a piecewise joint continuous (one linear equation per seam).\n- **Type D â€” IVT certificate:** sign change + continuity âŸ¹ root in the interval.",
+      "## 6. Common Confusions\n\n**\"Not defined âŸ¹ discontinuous\":** 1/x is continuous on its domain; x = 0 is an exclusion, not a break. **\"Continuous âŸ¹ differentiable\":** |x| is the standing counterexample.",
       "```svg Defined but discontinuous: the sign function\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 70 L 320 70\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 140 L 520 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"70\" r=\"5\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"140\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">sgn(0) = 0 is defined, yet the limit does not exist</text></g></svg>\n```"
     ],
     "keyPoints": [
@@ -66,18 +71,18 @@
       "Full-mark continuity answers report the continuity set AND each break's type AND the repair verdict."
     ],
     "formulas": [
-      "- Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing\n- Rational f = P/Q continuous wherever Q ≠ 0"
+      "- Continuous at a âŸº f(a) = lim_{xâ†’a} f(x), both existing\n- Rational f = P/Q continuous wherever Q â‰  0"
     ],
     "practice": [
-      "State where f(x) = √(x − 2)/(x − 3) is continuous.",
-      "Find k making f(x) = (e^{3x} − 1)/x (x ≠ 0), f(0) = k continuous at 0.",
-      "Show x³ + x − 5 = 0 has a root between 1 and 2."
+      "State where f(x) = âˆš(x âˆ’ 2)/(x âˆ’ 3) is continuous.",
+      "Find k making f(x) = (e^{3x} âˆ’ 1)/x (x â‰  0), f(0) = k continuous at 0.",
+      "Show xÂ³ + x âˆ’ 5 = 0 has a root between 1 and 2."
     ],
     "practiceQuestions": [
-      "**NEB-style (6m): State where f(x) = √(x − 2)/(x − 3) is continuous, with reasons.** — **Domain:** radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x ≠ 3 ⟹ domain [2, 3) ∪ (3, ∞). **Closure:** the numerator √(x−2) is continuous on [2, ∞) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain ⟹ the quotient is continuous wherever defined — **on [2, 3) ∪ (3, ∞)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain — no continuity claim, and a wall: numerator → 1 ≠ 0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically — interval continuity's fine print in action.",
-      "**NEB-style (5m): Find k so that f(x) = (e^{3x} − 1)/x for x ≠ 0, f(0) = k is continuous at 0.** — **Limit (star (eᵘ−1)/u → 1, u = 3x → 0):** (e^{3x} − 1)/x = 3·(e^{3x} − 1)/(3x) → **3**. **Repair value:** continuity needs f(0) = limit ⟹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x ≠ 0 ⟹ quotient continuous on ℝ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of ℝ. **Deep point:** the repair value is the exponential star's slope — defining f(0) = 3 is exactly defining (e^{3x})′(0) = 3; continuity repairs and derivative definitions are the same computation.",
-      "**NEB-style (6m): For f(x) = x² for x < 1, f(x) = mx + 2 for x ≥ 1: find m for continuity at 1 and verify the three parts.** — **LHL:** lim x² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (≥ owns the point). **Continuity:** m + 2 = 1 ⟹ **m = −1**. **Verify:** Part 1 — f(1) = 1 exists ✓; Part 2 — LHL = RHL = 1 ⟹ limit 1 ✓; Part 3 — 1 = 1 ✓ ⟹ continuous at 1. **Deep point:** one seam ⟹ one linear equation ⟹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
-      "**NEB-style (6m): Use the IVT to show that x³ + x − 5 = 0 has a root in (1, 2), and explain continuity's role.** — **Setup:** f(x) = x³ + x − 5, continuous everywhere (polynomial — closure theorem). **Endpoints:** f(1) = 1 + 1 − 5 = **−3** < 0; f(2) = 8 + 2 − 5 = **5** > 0. **IVT:** 0 lies between −3 and 5 ⟹ ∃c ∈ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails — a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee — the audit economy applies to existence theorems too."
+      "**NEB-style (6m): State where f(x) = âˆš(x âˆ’ 2)/(x âˆ’ 3) is continuous, with reasons.** â€” **Domain:** radicand x âˆ’ 2 â‰¥ 0 âŸ¹ x â‰¥ 2; denominator x â‰  3 âŸ¹ domain [2, 3) âˆª (3, âˆž). **Closure:** the numerator âˆš(xâˆ’2) is continuous on [2, âˆž) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain âŸ¹ the quotient is continuous wherever defined â€” **on [2, 3) âˆª (3, âˆž)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain â€” no continuity claim, and a wall: numerator â†’ 1 â‰  0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically â€” interval continuity's fine print in action.",
+      "**NEB-style (5m): Find k so that f(x) = (e^{3x} âˆ’ 1)/x for x â‰  0, f(0) = k is continuous at 0.** â€” **Limit (star (eáµ˜âˆ’1)/u â†’ 1, u = 3x â†’ 0):** (e^{3x} âˆ’ 1)/x = 3Â·(e^{3x} âˆ’ 1)/(3x) â†’ **3**. **Repair value:** continuity needs f(0) = limit âŸ¹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x â‰  0 âŸ¹ quotient continuous on â„ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of â„. **Deep point:** the repair value is the exponential star's slope â€” defining f(0) = 3 is exactly defining (e^{3x})â€²(0) = 3; continuity repairs and derivative definitions are the same computation.",
+      "**NEB-style (6m): For f(x) = xÂ² for x < 1, f(x) = mx + 2 for x â‰¥ 1: find m for continuity at 1 and verify the three parts.** â€” **LHL:** lim xÂ² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (â‰¥ owns the point). **Continuity:** m + 2 = 1 âŸ¹ **m = âˆ’1**. **Verify:** Part 1 â€” f(1) = 1 exists âœ“; Part 2 â€” LHL = RHL = 1 âŸ¹ limit 1 âœ“; Part 3 â€” 1 = 1 âœ“ âŸ¹ continuous at 1. **Deep point:** one seam âŸ¹ one linear equation âŸ¹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
+      "**NEB-style (6m): Use the IVT to show that xÂ³ + x âˆ’ 5 = 0 has a root in (1, 2), and explain continuity's role.** â€” **Setup:** f(x) = xÂ³ + x âˆ’ 5, continuous everywhere (polynomial â€” closure theorem). **Endpoints:** f(1) = 1 + 1 âˆ’ 5 = **âˆ’3** < 0; f(2) = 8 + 2 âˆ’ 5 = **5** > 0. **IVT:** 0 lies between âˆ’3 and 5 âŸ¹ âˆƒc âˆˆ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails â€” a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee â€” the audit economy applies to existence theorems too."
     ]
   },
   "keyPoints": [
@@ -102,34 +107,34 @@
     "Full-mark continuity answers report the continuity set AND each break's type AND the repair verdict."
   ],
   "formulas": [
-    "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
-    "Rational f = P/Q continuous wherever Q ≠ 0"
+    "Continuous at a âŸº f(a) = lim_{xâ†’a} f(x), both existing",
+    "Rational f = P/Q continuous wherever Q â‰  0"
   ],
   "practiceQuestions": [
-    "**NEB-style (6m): State where f(x) = √(x − 2)/(x − 3) is continuous, with reasons.** — **Domain:** radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x ≠ 3 ⟹ domain [2, 3) ∪ (3, ∞). **Closure:** the numerator √(x−2) is continuous on [2, ∞) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain ⟹ the quotient is continuous wherever defined — **on [2, 3) ∪ (3, ∞)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain — no continuity claim, and a wall: numerator → 1 ≠ 0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically — interval continuity's fine print in action.",
-    "**NEB-style (5m): Find k so that f(x) = (e^{3x} − 1)/x for x ≠ 0, f(0) = k is continuous at 0.** — **Limit (star (eᵘ−1)/u → 1, u = 3x → 0):** (e^{3x} − 1)/x = 3·(e^{3x} − 1)/(3x) → **3**. **Repair value:** continuity needs f(0) = limit ⟹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x ≠ 0 ⟹ quotient continuous on ℝ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of ℝ. **Deep point:** the repair value is the exponential star's slope — defining f(0) = 3 is exactly defining (e^{3x})′(0) = 3; continuity repairs and derivative definitions are the same computation.",
-    "**NEB-style (6m): For f(x) = x² for x < 1, f(x) = mx + 2 for x ≥ 1: find m for continuity at 1 and verify the three parts.** — **LHL:** lim x² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (≥ owns the point). **Continuity:** m + 2 = 1 ⟹ **m = −1**. **Verify:** Part 1 — f(1) = 1 exists ✓; Part 2 — LHL = RHL = 1 ⟹ limit 1 ✓; Part 3 — 1 = 1 ✓ ⟹ continuous at 1. **Deep point:** one seam ⟹ one linear equation ⟹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
-    "**NEB-style (6m): Use the IVT to show that x³ + x − 5 = 0 has a root in (1, 2), and explain continuity's role.** — **Setup:** f(x) = x³ + x − 5, continuous everywhere (polynomial — closure theorem). **Endpoints:** f(1) = 1 + 1 − 5 = **−3** < 0; f(2) = 8 + 2 − 5 = **5** > 0. **IVT:** 0 lies between −3 and 5 ⟹ ∃c ∈ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails — a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee — the audit economy applies to existence theorems too."
+    "**NEB-style (6m): State where f(x) = âˆš(x âˆ’ 2)/(x âˆ’ 3) is continuous, with reasons.** â€” **Domain:** radicand x âˆ’ 2 â‰¥ 0 âŸ¹ x â‰¥ 2; denominator x â‰  3 âŸ¹ domain [2, 3) âˆª (3, âˆž). **Closure:** the numerator âˆš(xâˆ’2) is continuous on [2, âˆž) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain âŸ¹ the quotient is continuous wherever defined â€” **on [2, 3) âˆª (3, âˆž)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain â€” no continuity claim, and a wall: numerator â†’ 1 â‰  0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically â€” interval continuity's fine print in action.",
+    "**NEB-style (5m): Find k so that f(x) = (e^{3x} âˆ’ 1)/x for x â‰  0, f(0) = k is continuous at 0.** â€” **Limit (star (eáµ˜âˆ’1)/u â†’ 1, u = 3x â†’ 0):** (e^{3x} âˆ’ 1)/x = 3Â·(e^{3x} âˆ’ 1)/(3x) â†’ **3**. **Repair value:** continuity needs f(0) = limit âŸ¹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x â‰  0 âŸ¹ quotient continuous on â„ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of â„. **Deep point:** the repair value is the exponential star's slope â€” defining f(0) = 3 is exactly defining (e^{3x})â€²(0) = 3; continuity repairs and derivative definitions are the same computation.",
+    "**NEB-style (6m): For f(x) = xÂ² for x < 1, f(x) = mx + 2 for x â‰¥ 1: find m for continuity at 1 and verify the three parts.** â€” **LHL:** lim xÂ² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (â‰¥ owns the point). **Continuity:** m + 2 = 1 âŸ¹ **m = âˆ’1**. **Verify:** Part 1 â€” f(1) = 1 exists âœ“; Part 2 â€” LHL = RHL = 1 âŸ¹ limit 1 âœ“; Part 3 â€” 1 = 1 âœ“ âŸ¹ continuous at 1. **Deep point:** one seam âŸ¹ one linear equation âŸ¹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
+    "**NEB-style (6m): Use the IVT to show that xÂ³ + x âˆ’ 5 = 0 has a root in (1, 2), and explain continuity's role.** â€” **Setup:** f(x) = xÂ³ + x âˆ’ 5, continuous everywhere (polynomial â€” closure theorem). **Endpoints:** f(1) = 1 + 1 âˆ’ 5 = **âˆ’3** < 0; f(2) = 8 + 2 âˆ’ 5 = **5** > 0. **IVT:** 0 lies between âˆ’3 and 5 âŸ¹ âˆƒc âˆˆ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails â€” a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee â€” the audit economy applies to existence theorems too."
   ],
-  "summary": "Continuity at a point is the three-part coincidence — value exists, limit exists, they match — and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence.",
+  "summary": "Continuity at a point is the three-part coincidence â€” value exists, limit exists, they match â€” and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence.",
   "exercises": [
     {
       "id": "1",
       "question": "Define continuity of f at x = a.",
       "steps": [
         "f(a) defined",
-        "lim(x→a) f(x) exists (LHL = RHL)",
+        "lim(xâ†’a) f(x) exists (LHL = RHL)",
         "Limit equals f(a)"
       ],
       "answer": "All three conditions together."
     },
     {
       "id": "2",
-      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
+      "question": "Is f(x) = (xÂ²âˆ’9)/(xâˆ’3) continuous at x = 3?",
       "steps": [
-        "f(3) undefined → not continuous as given",
-        "But the limit exists: x+3 → 6",
-        "Removable discontinuity — redefine f(3) = 6"
+        "f(3) undefined â†’ not continuous as given",
+        "But the limit exists: x+3 â†’ 6",
+        "Removable discontinuity â€” redefine f(3) = 6"
       ],
       "answer": "Removable discontinuity at x = 3."
     },
@@ -137,9 +142,9 @@
       "id": "3",
       "question": "Name the three types of discontinuity with one example each.",
       "steps": [
-        "Removable — hole: (x²−1)/(x−1)",
-        "Jump — LHL ≠ RHL: greatest integer / sign function",
-        "Infinite — vertical asymptote: 1/x at 0"
+        "Removable â€” hole: (xÂ²âˆ’1)/(xâˆ’1)",
+        "Jump â€” LHL â‰  RHL: greatest integer / sign function",
+        "Infinite â€” vertical asymptote: 1/x at 0"
       ],
       "answer": "Removable, jump, infinite."
     }
@@ -160,7 +165,7 @@
       "question": "A jump discontinuity has:",
       "options": [
         "LHL = RHL",
-        "LHL ≠ RHL",
+        "LHL â‰  RHL",
         "Infinite limit",
         "A removable hole"
       ],
@@ -176,20 +181,20 @@
         "Undefined"
       ],
       "answer": "B",
-      "explanation": "Polynomials are continuous on all of ℝ."
+      "explanation": "Polynomials are continuous on all of â„."
     }
   ],
   "specialNotes": [
-    "Removable = fixable by redefining one point; jump and infinite are not fixable — classify before 'repairing'.",
-    "Continuity checks on piecewise functions happen at the joints — equate the pieces' limits there."
+    "Removable = fixable by redefining one point; jump and infinite are not fixable â€” classify before 'repairing'.",
+    "Continuity checks on piecewise functions happen at the joints â€” equate the pieces' limits there."
   ],
   "importantTasks": [
     "Classify the discontinuity of five given functions with one-line reasons.",
     "Find the unknown constant making one piecewise function continuous."
   ],
   "numericals": [
-    "Find k so that f(x) = (x² − 16)/(x − 4), x ≠ 4; k, x = 4 is continuous: limit = 8 → k = 8.",
-    "Sign function sgn(x) at 0: LHL = −1, RHL = +1, f(0) = 0 → jump discontinuity."
+    "Find k so that f(x) = (xÂ² âˆ’ 16)/(x âˆ’ 4), x â‰  4; k, x = 4 is continuous: limit = 8 â†’ k = 8.",
+    "Sign function sgn(x) at 0: LHL = âˆ’1, RHL = +1, f(0) = 0 â†’ jump discontinuity."
   ],
   "mcqs": [
     {
@@ -207,7 +212,7 @@
       "question": "A jump discontinuity has:",
       "options": [
         "LHL = RHL",
-        "LHL ≠ RHL",
+        "LHL â‰  RHL",
         "Infinite limit",
         "A removable hole"
       ],
@@ -223,7 +228,53 @@
         "Undefined"
       ],
       "answer": "B",
-      "explanation": "Polynomials are continuous on all of ℝ."
+      "explanation": "Polynomials are continuous on all of â„."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
     }
   ]
 }

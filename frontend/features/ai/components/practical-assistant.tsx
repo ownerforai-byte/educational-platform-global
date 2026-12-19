@@ -149,7 +149,9 @@ export function PracticalAssistant({
   const [studyWidget, setStudyWidget] = useStudyWidget();
 
   const sessionRef = useRef(sessionName);
-  sessionRef.current = sessionName;
+  useEffect(() => {
+    sessionRef.current = sessionName;
+  }, [sessionName]);
   const streamRef = useRef<HTMLDivElement>(null);
   const historyLoadedRef = useRef(false);
 
@@ -176,38 +178,45 @@ export function PracticalAssistant({
   // this experiment's saved conversations.
   useEffect(() => {
     if (isLoading || restored) return;
-    if (!isLoggedIn) {
-      setGuestCount(readGuestCount());
-      const key = practicalThreadKey(subjectSlug, experiment.title.slice(0, 40));
-      try {
-        const restoredMessages = parseStoredThread(localStorage.getItem(key));
-        if (restoredMessages.length) setMessages(restoredMessages);
-      } catch {
-        /* storage blocked — start fresh */
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      if (!isLoggedIn) {
+        setGuestCount(readGuestCount());
+        const key = practicalThreadKey(subjectSlug, experiment.title.slice(0, 40));
+        try {
+          const restoredMessages = parseStoredThread(localStorage.getItem(key));
+          if (restoredMessages.length) setMessages(restoredMessages);
+        } catch {
+          /* storage blocked — start fresh */
+        }
+        setRestored(true);
+        return;
       }
+      if (historyLoadedRef.current) return;
+      historyLoadedRef.current = true;
       setRestored(true);
-      return;
-    }
-    if (historyLoadedRef.current) return;
-    historyLoadedRef.current = true;
-    setRestored(true);
-    try {
-      const active =
-        localStorage.getItem(practicalSessionKey(subjectSlug, experiment.title.slice(0, 40))) ||
-        newPracticalSession(subjectSlug, experiment.title.slice(0, 40));
-      setSessionName(active);
-      sessionRef.current = active;
-      void getChatHistory(active, 200)
-        .then(({ messages: restored }) => {
-          if (restored.length) {
-            setMessages(restored.map((m) => ({ role: m.role, content: m.content })));
-          }
-        })
-        .catch(() => {});
-      void refreshSessions();
-    } catch {
-      /* storage blocked — the session still works for this visit */
-    }
+      try {
+        const active =
+          localStorage.getItem(practicalSessionKey(subjectSlug, experiment.title.slice(0, 40))) ||
+          newPracticalSession(subjectSlug, experiment.title.slice(0, 40));
+        setSessionName(active);
+        sessionRef.current = active;
+        void getChatHistory(active, 200)
+          .then(({ messages: restoredMsgs }) => {
+            if (!cancelled && restoredMsgs.length) {
+              setMessages(restoredMsgs.map((m) => ({ role: m.role, content: m.content })));
+            }
+          })
+          .catch(() => {});
+        void refreshSessions();
+      } catch {
+        /* storage blocked — the session still works for this visit */
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isLoggedIn, isLoading, subjectSlug, experiment.title, refreshSessions, restored]);
 
   // Signed-out mirror: keep the thread on this device, per experiment.

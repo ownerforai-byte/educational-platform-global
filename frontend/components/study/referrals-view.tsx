@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy, Gift, Link2, Loader2, Share2, Sparkles, Users } from "lucide-react";
 import { getMyReferrals, type MyReferrals } from "@/lib/api/referrals";
+import { publicUrl } from "@/lib/site-url";
 
 /**
  * /referrals — the signed-in account's invite surface.
@@ -17,22 +18,36 @@ export function ReferralsView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<"code" | "link" | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      setData(await getMyReferrals());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load your referral code.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    void getMyReferrals()
+      .then((res) => {
+        if (cancelled) return;
+        setData({
+          ...res,
+          inviteLink: res.inviteLink || publicUrl(`/signup?ref=${encodeURIComponent(res.code)}`),
+        });
+        setError(null);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : "Could not load your referral code.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadTick]);
+
+  const load = () => {
+    setLoading(true);
+    setError(null);
+    setReloadTick((n) => n + 1);
+  };
 
   const copy = async (value: string, which: "code" | "link") => {
     try {

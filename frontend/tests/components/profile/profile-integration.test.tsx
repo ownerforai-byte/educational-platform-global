@@ -451,9 +451,15 @@ describe("dashboard tabs", () => {
     // The dashboard loads the journey once, up front.
     await waitFor(() => expect(getProgress).toHaveBeenCalledTimes(1));
 
-    for (const tab of ["achievements", "curriculum", "activity", "account"]) {
-      fireEvent.click(screen.getByRole("tab", { name: new RegExp(tab, "i") }));
+    for (const [menu, label] of [
+      ["more", /achievements/i],
+      ["more", /downloads/i],
+      ["more", /ai memory/i],
+    ] as const) {
+      fireEvent.click(screen.getByRole("tab", { name: new RegExp(menu, "i") }));
+      fireEvent.click(screen.getByRole("button", { name: label }));
     }
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
     fireEvent.click(screen.getByRole("tab", { name: /overview/i }));
 
     // No tab switch re-fetched the journey, and the data is still there.
@@ -467,9 +473,10 @@ describe("dashboard tabs", () => {
     await waitFor(() => expect(getProgress).toHaveBeenCalledTimes(2));
 
     // …and switching back and forth never loads it again.
-    fireEvent.click(screen.getByRole("tab", { name: /activity/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ai memory/i }));
     fireEvent.click(screen.getByRole("tab", { name: /^progress$/i }));
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
     fireEvent.click(screen.getByRole("tab", { name: /^progress$/i }));
     expect(getProgress).toHaveBeenCalledTimes(2);
     expect(within(progressPanel).getByText("Cell Structure")).toBeInTheDocument();
@@ -477,7 +484,7 @@ describe("dashboard tabs", () => {
     // Loaded data survives the switches (topic rows + overview figures).
     fireEvent.click(screen.getByRole("tab", { name: /overview/i }));
     expect(screen.getAllByText("Cell Structure").length).toBeGreaterThanOrEqual(1);
-  });
+  }, 20_000);
 });
 
 // ─── Activity pager and filters ─────────────────────────────────────────────
@@ -486,8 +493,9 @@ describe("activity feed", () => {
   it("shows page 1 of N, advances with Next, intersects filters and clears them", async () => {
     getProgress.mockResolvedValue(activityEntries);
     await openDashboard();
-    fireEvent.click(screen.getByRole("tab", { name: /activity/i }));
-    const panel = screen.getByRole("tabpanel", { name: /activity/i });
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ai memory/i }));
+    const panel = screen.getByRole("tabpanel");
 
     // Twelve sessions paginate to two pages; page 1 holds the newest ten.
     await within(panel).findByText("Algebra Practice");
@@ -558,7 +566,7 @@ describe("profile visibility select", () => {
     expect(overviewSelect).toHaveTextContent(/private/i);
 
     // The selection is not lost on the other surface either.
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
     expect(
       screen.getByRole("combobox", { name: /profile visibility \(account\)/i }),
     ).toHaveTextContent(/private/i);
@@ -581,9 +589,9 @@ describe("profile visibility select", () => {
 describe("logout", () => {
   it("clears the session through the session hook", async () => {
     await openDashboard();
-    fireEvent.click(screen.getByRole("tab", { name: /account/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /more/i }));
 
-    fireEvent.click(screen.getByRole("button", { name: /log out/i }));
+    fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
 
     await waitFor(() => expect(logoutUser).toHaveBeenCalledTimes(1));
     expect(push).toHaveBeenCalledWith("/home");

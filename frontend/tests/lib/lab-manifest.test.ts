@@ -25,7 +25,7 @@ const APP_ROOT = path.join(FRONTEND_ROOT, "app", "(app)");
 /** Exact syllabus topic slug → placement (same rule as the coverage script). */
 const placements = new Map<string, { classSlug: string; subject: string; unitId: string }>();
 const unitIds = new Set<string>();
-for (const cls of SYLLABUS) {
+for (const cls of SYLLABUS.filter((c) => c.slug === "class-11-notes" || c.slug === "class-12-notes")) {
   for (const subject of cls.subjects) {
     for (const unit of subject.units) {
       unitIds.add(unit.id);

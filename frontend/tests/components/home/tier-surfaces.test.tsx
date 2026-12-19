@@ -93,11 +93,12 @@ beforeEach(() => {
 
 describe("tier desk", () => {
   it("greets the student personally and shows their own numbers", () => {
-    render(<MemberHome rails={<div data-testid="subject-rails" />} />);
+    session.user = { id: "u1", email: "aayush@example.com", fullName: "Aayush Sharma", role: "plus", plan: "plus", credits: 4 };
+    render(<PlusHome rails={<div data-testid="subject-rails" />} />);
 
     // Personalised hero: greeting + name + date line, tier badge, streak chip.
     expect(screen.getByText(/Aayush Sharma\./)).toBeInTheDocument();
-    expect(screen.getByText("Member interface")).toBeInTheDocument();
+    expect(screen.getByText("Plus interface")).toBeInTheDocument();
     expect(screen.getByText("3-day streak")).toBeInTheDocument();
 
     // Desk pulse: continue tile pulls the in-progress topic from the journey.
@@ -105,20 +106,13 @@ describe("tier desk", () => {
     expect(screen.getByText("12 / 696")).toBeInTheDocument();
   });
 
-  it("keeps the hardcoded tier split — member shows the member spotlights", () => {
+  it("keeps the hardcoded tier split — member shows the simplified welcome with Community link", () => {
     render(<MemberHome rails={<div data-testid="subject-rails" />} />);
 
-    expect(screen.getByText("Your study desk is open.")).toBeInTheDocument();
-    expect(within(screen.getByTestId("spotlights")).getByText("Class 11 Notes")).toBeInTheDocument();
-    // Owner request 2026-12-09: no muted "unavailable on this plan" chips.
-    // Member keeps every chip, but a locked one routes to Community for now
-    // (e.g. Labs opens at Plus → /ai/community instead of a dead chip).
+    expect(screen.getByRole("heading", { name: /^welcome$/i })).toBeInTheDocument();
+    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
     expect(document.querySelectorAll('[aria-disabled="true"]').length).toBe(0);
-    const quick = screen.getByRole("region", { name: "Quick links" });
-    const labs = within(quick).getByRole("link", { name: "Labs" });
-    expect(labs).toHaveAttribute("href", "/ai/community");
-    const home = within(quick).getByRole("link", { name: "Home" });
-    expect(home).toHaveAttribute("href", "/home");
+    expect(screen.getByRole("link", { name: /^go$/i })).toHaveAttribute("href", "/ai/community");
   });
 
   it("feeds each rung its own interface", () => {

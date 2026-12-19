@@ -53,7 +53,7 @@ describe("Diagram Hub coin position — spark-priced tier, owner-only unlock", (
     expect(src).toContain("The Diagram Hub is reserved for owner accounts.");
     // Owner branch: cost 0 without touching the billing pool.
     expect(src).toMatch(
-      /if \(category === "imagehub"\) \{[\s\S]*?!owner[\s\S]*?status\(403\)[\s\S]*?cost: 0/,
+      /const ownerOnly = !content && category === "imagehub";[\s\S]*?if \(ownerOnly && !isOwnerEmail\(user\.email\)\) \{[\s\S]*?status\(403\)[\s\S]*?finishUnlock\([\s\S]*?, 0\)/,
     );
   });
 });

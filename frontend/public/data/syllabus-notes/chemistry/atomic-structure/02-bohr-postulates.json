@@ -11,7 +11,13 @@
     "**Bohr's postulates → what each explains**\n\n| Postulate | Statement | Explains |\n|---|---|---|\n| Stationary states | Electron radiates nothing while in an allowed orbit | Why atoms are stable at all |\n| Quantised angular momentum | mvr = nh/2π | Why only certain orbits exist |\n| Jump condition | h&#957; = E&#8322; &#8722; E&#8321; | Line spectra and the Rydberg formula |\n| Classical force balance | mv&#178;/r = e&#178;/4&#960;&#949;&#8320;r&#178; | Numerical radii and energies of H-like species |",
     "## 3. Conceptual Relationships\n\n- **To Rutherford (Topic 13):** Bohr keeps the nucleus and quantises the orbits.\n- **To hydrogen spectrum (Topic 15):** the frequency condition generates every spectral series.\n- **To de Broglie (Topic 17):** the wave view explains *why* mvr = nh/2π — n wavelengths must fit the orbit's circumference.",
     "```svg Bohr energy levels of hydrogen — jumps make the lines\n<svg viewBox=\"0 0 640 330\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"330\" fill=\"#ffffff\"/><g stroke=\"#111827\" stroke-width=\"2\"><line x1=\"120\" y1=\"70\" x2=\"520\" y2=\"70\"/><line x1=\"120\" y1=\"130\" x2=\"520\" y2=\"130\"/><line x1=\"120\" y1=\"180\" x2=\"520\" y2=\"180\"/><line x1=\"120\" y1=\"220\" x2=\"520\" y2=\"220\"/><line x1=\"120\" y1=\"250\" x2=\"520\" y2=\"250\"/></g><g font-size=\"13\" fill=\"#111827\"><text x=\"110\" y=\"74\" text-anchor=\"end\">n = &#8734;  0 eV</text><text x=\"110\" y=\"134\" text-anchor=\"end\">n = 3  &#8722;1.51 eV</text><text x=\"110\" y=\"184\" text-anchor=\"end\">n = 2  &#8722;3.40 eV</text><text x=\"110\" y=\"254\" text-anchor=\"end\">n = 1  &#8722;13.6 eV</text></g><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"220\" y1=\"130\" x2=\"220\" y2=\"250\"/><line x1=\"320\" y1=\"180\" x2=\"320\" y2=\"250\"/><line x1=\"420\" y1=\"70\" x2=\"420\" y2=\"250\"/></g><g font-size=\"12\" fill=\"#1d4ed8\"><text x=\"228\" y=\"195\">3 &#8594; 1 Lyman (UV)</text><text x=\"328\" y=\"220\">2 &#8594; 1 Lyman</text><text x=\"428\" y=\"160\">&#8734; &#8594; 1 (limit)</text></g><text x=\"320\" y=\"300\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">E&#8345; = &#8722;13.6/n&#178; eV; spacing shrinks as n grows — lines converge to a series limit</text><text x=\"320\" y=\"320\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Balmer lines (n &#8594; 2) are visible: 656, 486, 434, 410 nm</text></svg>\n```",
-    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2022 | Atomic structure | Bohr model | Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen. | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. State Bohr's postulates (3m).\n2. Radius or speed of the n-th orbit (2m).\n3. Ionisation energy of He⁺ (2m).\n\n### 4.3 Common examination mistakes\n\n1. Writing mvr = nh/2π as mvr = nh/2π² or dropping the π.\n2. Forgetting Z² in the energy formula for hydrogen-like ions.\n3. Saying energy is \"negative so invalid\" — negative means bound relative to the free-electron zero."
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2022 | Atomic structure | Bohr model | Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen. | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. State Bohr's postulates (3m).\n2. Radius or speed of the n-th orbit (2m).\n3. Ionisation energy of He⁺ (2m).\n\n### 4.3 Common examination mistakes\n\n1. Writing mvr = nh/2π as mvr = nh/2π² or dropping the π.\n2. Forgetting Z² in the energy formula for hydrogen-like ions.\n3. Saying energy is \"negative so invalid\" — negative means bound relative to the free-electron zero.",
+    "## Atomic structure",
+    "Atoms have a nucleus (protons + neutrons) and electrons. Bohr's model allowed only fixed orbits with angular momentum h/2π, explaining hydrogen's line spectrum: energy level En = -13.6/n² eV. Quantum numbers (n, l, m, s) describe orbitals; the Aufbau principle, Pauli exclusion and Hund's rule fill them. Heisenberg's uncertainty principle ended the fixed-orbit picture - electrons live in probability clouds.",
+    "### Diagram: Postulates of bohr s atomic model and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Postulates of bohr s atomic model and - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Postulates of bohr s atomic model and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Postulates of bohr s atomic model and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Postulates of bohr s atomic model and - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Postulates of bohr s atomic model and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Postulates of bohr s atomic model and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Postulates of bohr s atomic model and - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Postulates of bohr s atomic model and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Postulates of bohr s atomic model and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Postulates of bohr s atomic model and - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Postulates of bohr s atomic model and - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "**Orbit vs orbital:** orbit = Bohr's fixed circular path; orbital = quantum probability region — different models, different words.",
@@ -307,5 +313,62 @@
   ],
   "importantTasks": [
     "Derive the energy expression Eₙ = −13.6/n² eV from the postulates."
+  ],
+  "diagrams": [
+    {
+      "caption": "Rutherford nuclear model",
+      "imageUrl": null,
+      "searchQuery": "Rutherford nuclear model gold foil experiment diagram"
+    },
+    {
+      "caption": "Bohr's atomic model energy levels",
+      "imageUrl": null,
+      "searchQuery": "Bohr atomic model energy levels hydrogen spectrum"
+    },
+    {
+      "caption": "Electron orbitals s p d f",
+      "imageUrl": null,
+      "searchQuery": "electron orbitals s p d f shape diagram"
+    },
+    {
+      "caption": "Aufbau principle orbital filling",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle orbital filling order diagram"
+    },
+    {
+      "caption": "de Broglie wave-particle duality",
+      "imageUrl": null,
+      "searchQuery": "de Broglie wave particle duality electron diagram"
+    },
+    {
+      "caption": "Heisenberg uncertainty principle",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg uncertainty principle diagram"
+    },
+    {
+      "caption": "Electromagnetic spectrum and atomic spectra",
+      "imageUrl": null,
+      "searchQuery": "hydrogen emission spectrum Balmer Lyman series diagram"
+    },
+    {
+      "caption": "Quantum numbers diagram",
+      "imageUrl": null,
+      "searchQuery": "quantum numbers n l m s atomic orbital diagram"
+    },
+    {
+      "caption": "Electron configuration periodic table",
+      "imageUrl": null,
+      "searchQuery": "electron configuration periodic table period block diagram"
+    },
+    {
+      "caption": "Photoelectric effect",
+      "imageUrl": null,
+      "searchQuery": "photoelectric effect Einstein photon energy diagram"
+    },
+    {
+      "caption": "Thomson plum pudding model vs Rutherford",
+      "imageUrl": null,
+      "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    }
   ]
 }

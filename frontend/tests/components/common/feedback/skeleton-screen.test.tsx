@@ -117,12 +117,12 @@ describe('SkeletonLoader', () => {
   it('applies custom gap between items', () => {
     const { container } = render(<SkeletonLoader gap="2rem" />);
     const loader = container.firstChild as HTMLElement;
-    expect(loader).toHaveStyle('gap: 2rem');
+    expect(loader.style.gap).toBe('2rem');
   });
 
   it('applies custom className to container', () => {
-    render(<SkeletonLoader className="custom-loader" />);
-    const loader = screen.getByRole('status', { hidden: true }).parentElement;
+    const { container } = render(<SkeletonLoader className="custom-loader" />);
+    const loader = container.firstChild as HTMLElement;
     expect(loader).toHaveClass('custom-loader');
   });
 
@@ -144,16 +144,17 @@ describe('SkeletonLoader', () => {
   });
 
   it('has accessibility attributes on container', () => {
-    const loader = screen.getByRole('status', { hidden: true });
+    const { container } = render(<SkeletonLoader />);
+    const loader = container.firstChild as HTMLElement;
     expect(loader).toHaveAttribute('aria-busy', 'true');
-    expect(loader.parentElement).toHaveAttribute('role', 'status');
+    expect(loader).toHaveAttribute('aria-label', 'Loading content');
   });
 
   it('supports custom aria label', () => {
     const ariaLabel = 'Loading products list';
-    render(<SkeletonLoader ariaLabel={ariaLabel} />);
-    const loader = screen.getByRole('status', { hidden: true });
-    expect(loader.parentElement).toHaveAttribute('aria-label', ariaLabel);
+    const { container } = render(<SkeletonLoader ariaLabel={ariaLabel} />);
+    const loader = container.firstChild as HTMLElement;
+    expect(loader).toHaveAttribute('aria-label', ariaLabel);
   });
 
   it('generates unique aria labels for each item', () => {

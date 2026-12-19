@@ -42,8 +42,10 @@ export function TopicJournalPanel({
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    setEntries(entriesForTopic(topicKey));
     let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) setEntries(entriesForTopic(topicKey));
+    });
     void syncJournal().then(() => {
       if (!cancelled) setEntries(entriesForTopic(topicKey));
     });

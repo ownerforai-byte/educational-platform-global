@@ -19,7 +19,13 @@
     "**NEB 2024 (verified PYQ): Find the area of the parallelogram with adjacent sides a = 2î + ĵ and b = î + 3ĵ. (3m)** — a × b = (a₁b₂ − a₂b₁)k̂ = (2·3 − 1·1)k̂ = **5k̂** (2D shortcut: only the k̂ component survives). **Area = |a × b| = 5 square units.**",
     "**NEB 2020 (verified PYQ): Find a unit vector perpendicular to the plane containing a = î + ĵ and b = ĵ + k̂. (part of 4m)** — A perpendicular to the plane is parallel to **a × b**: a × b = î[(1)(1) − (0)(1)] − ĵ[(1)(1) − (0)(1)] + k̂[(1)(1) − (1)(1)] = î − ĵ + 0k̂ = **î − ĵ**. |î − ĵ| = √2. **Unit perpendicular: (î − ĵ)/√2** (its negative serves equally — both directions are perpendicular).",
     "**NEB 2021 (verified PYQ): Given a = î − 2ĵ + 3k̂ and b = 3î + 4ĵ − k̂, find a·b and |a × b|. (3m)** — a·b = 3 − 8 − 3 = −14. For |a × b| without the full vector, use **Lagrange**: |a|² = 1 + 4 + 9 = 14; |b|² = 9 + 16 + 1 = 26; |a × b|² = (14)(26) − (−14)² = 364 − 196 = 168 ⟹ **|a × b| = √168 = 2√42**.",
-    "```svg Cross product: perpendicular to both, size = area\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M160 160 L 380 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M160 160 L 320 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M160 160 L 380 160 L 320 60 Z\" fill=\"#eff6ff\" opacity=\"0.5\"/><path d=\"M160 160 L 240 30\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"400\" y=\"165\" fill=\"#1d4ed8\">a</text><text x=\"310\" y=\"50\" fill=\"#166534\">b</text><text x=\"230\" y=\"25\" fill=\"#991b1b\">a&#215;b &#8869; both</text><text x=\"470\" y=\"200\" fill=\"#6b7280\">|a&#215;b| = parallelogram area</text></g></svg>\n```"
+    "```svg Cross product: perpendicular to both, size = area\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M160 160 L 380 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M160 160 L 320 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M160 160 L 380 160 L 320 60 Z\" fill=\"#eff6ff\" opacity=\"0.5\"/><path d=\"M160 160 L 240 30\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"400\" y=\"165\" fill=\"#1d4ed8\">a</text><text x=\"310\" y=\"50\" fill=\"#166534\">b</text><text x=\"230\" y=\"25\" fill=\"#991b1b\">a&#215;b &#8869; both</text><text x=\"470\" y=\"200\" fill=\"#6b7280\">|a&#215;b| = parallelogram area</text></g></svg>\n```",
+    "## Vectors in mathematics",
+    "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines.",
+    "### Diagram: Cross product and its applications - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cross product and its applications - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cross product and its applications - figure 2</text>\n</svg>\n```",
+    "### Diagram: Cross product and its applications - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cross product and its applications - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cross product and its applications - figure 3</text>\n</svg>\n```",
+    "### Diagram: Cross product and its applications - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cross product and its applications - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cross product and its applications - figure 4</text>\n</svg>\n```",
+    "### Diagram: Cross product and its applications - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cross product and its applications - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cross product and its applications - figure 5</text>\n</svg>\n```"
   ],
   "keyPoints": [
     "Cross product: a x b = |a||b| sin th n-hat (right-hand rule) = determinant |i j k; a1 a2 a3; b1 b2 b3|. Anticommutative: a x b = -(b x a); distributive; NOT associative with dot. Parallel criterion: a || b iff a x b = 0; a x a = 0. Area theorems: |a x b| = parallelogram area; triangle area = (1/2)|a x b| = (1/2)|AB x AC|. Lagrange identity: |a x b|^2 = |a|^2|b|^2 - (a.b)^2. Cyclic products: i x j = k, j x k = i, k x i = j. 2D shortcut: (a1, a2) x (b1, b2) = (a1b2 - a2b1) k."
@@ -211,6 +217,63 @@
       ],
       "answer": "B",
       "explanation": "i × j = k, i.e. (0, 0, 1), consistent with the right-hand rule."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Vector addition (triangle and parallelogram)",
+      "imageUrl": null,
+      "searchQuery": "vector addition triangle parallelogram law diagram"
+    },
+    {
+      "caption": "Unit vector components (i, j, k)",
+      "imageUrl": null,
+      "searchQuery": "unit vector i j k components 3D diagram"
+    },
+    {
+      "caption": "Dot product (scalar product)",
+      "imageUrl": null,
+      "searchQuery": "dot product scalar product angle between vectors diagram"
+    },
+    {
+      "caption": "Cross product (vector product)",
+      "imageUrl": null,
+      "searchQuery": "cross product vector product right hand rule diagram"
+    },
+    {
+      "caption": "Position vector in coordinate plane",
+      "imageUrl": null,
+      "searchQuery": "position vector origin coordinate diagram"
+    },
+    {
+      "caption": "Vector projection diagram",
+      "imageUrl": null,
+      "searchQuery": "vector projection component onto another vector diagram"
+    },
+    {
+      "caption": "Linear dependence of vectors",
+      "imageUrl": null,
+      "searchQuery": "linear dependence vectors collinear parallel diagram"
+    },
+    {
+      "caption": "Magnitude of a 3D vector",
+      "imageUrl": null,
+      "searchQuery": "magnitude 3D vector formula Pythagorean theorem"
+    },
+    {
+      "caption": "Angle between two vectors",
+      "imageUrl": null,
+      "searchQuery": "angle between two vectors dot product formula diagram"
+    },
+    {
+      "caption": "Section formula position vector",
+      "imageUrl": null,
+      "searchQuery": "section formula internal external division position vector"
+    },
+    {
+      "caption": "Vector polygon law",
+      "imageUrl": null,
+      "searchQuery": "polygon law vector addition closed figure diagram"
     }
   ]
 }

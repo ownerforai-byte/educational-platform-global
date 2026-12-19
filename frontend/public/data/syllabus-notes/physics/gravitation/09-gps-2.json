@@ -363,7 +363,13 @@
     "**Relativity in GPS:** satellite clocks run faster than ground clocks by ~38 µs/day (7 µs from special relativity + 45 µs from general relativity). This systematic shift must be compensated, otherwise GPS positions would drift by ~10 km per day — a practical proof of relativity.",
     "**Accuracy and sources of error:** ionospheric delays, multipath reflections, satellite clocks, and geometry (DOP). With corrections (differential GPS / WAAS / dual-frequency) accuracy reaches centimetre level for surveying.",
     "**Applications:** navigation (cars, ships, aircraft), mapping, timing synchronisation for power grids and financial networks, agriculture, disaster relief, and scientific studies (tectonic plate motion). GPS is a direct practical payoff of satellite motion physics.",
-    "```svg Why GPS clocks tick differently — speed vs altitude\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"185\" y=\"100\" fill=\"#991b1b\">special relativity</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">orbital speed &#8594; clock slow</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">&#8722;7 &#956;s/day</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">general relativity</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">weaker gravity &#8594; clock fast</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">+45 &#956;s/day</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">net +38 &#956;s/day must be pre-corrected or positions drift ~10 km/day</text></svg>\n```"
+    "```svg Why GPS clocks tick differently — speed vs altitude\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"185\" y=\"100\" fill=\"#991b1b\">special relativity</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">orbital speed &#8594; clock slow</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">&#8722;7 &#956;s/day</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">general relativity</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">weaker gravity &#8594; clock fast</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">+45 &#956;s/day</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">net +38 &#956;s/day must be pre-corrected or positions drift ~10 km/day</text></svg>\n```",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Gps - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 3</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 4</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "❌ 'GPS signal carries your position from the satellite.' ✅ The satellite only sends its OWN position + time. YOUR receiver computes your position by triangulating delays.",
@@ -557,5 +563,62 @@
   ],
   "numericals": [
     "Problem: Two 2 kg and 3 kg masses sit at 0 m and 2 m. Find the centre of mass position."
+  ],
+  "diagrams": [
+    {
+      "caption": "Universal gravitation — inverse square",
+      "imageUrl": null,
+      "searchQuery": "universal gravitation inverse square law diagram"
+    },
+    {
+      "caption": "Gravitational field lines",
+      "imageUrl": null,
+      "searchQuery": "gravitational field lines planet diagram"
+    },
+    {
+      "caption": "Orbital velocity derivation",
+      "imageUrl": null,
+      "searchQuery": "orbital velocity circular orbit derivation diagram"
+    },
+    {
+      "caption": "Escape velocity",
+      "imageUrl": null,
+      "searchQuery": "escape velocity derivation diagram"
+    },
+    {
+      "caption": "Kepler's laws of planetary motion",
+      "imageUrl": null,
+      "searchQuery": "Kepler three laws planetary motion ellipse diagram"
+    },
+    {
+      "caption": "Variation of g with altitude",
+      "imageUrl": null,
+      "searchQuery": "variation of g with altitude depth diagram"
+    },
+    {
+      "caption": "Geostationary satellite orbit",
+      "imageUrl": null,
+      "searchQuery": "geostationary satellite orbit height diagram"
+    },
+    {
+      "caption": "Weight in a lift (apparent weight)",
+      "imageUrl": null,
+      "searchQuery": "apparent weight lift elevator acceleration diagram"
+    },
+    {
+      "caption": "Moon's orbit around Earth",
+      "imageUrl": null,
+      "searchQuery": "moon orbit earth centripetal force gravity diagram"
+    },
+    {
+      "caption": "Gravitational potential energy",
+      "imageUrl": null,
+      "searchQuery": "gravitational potential energy negative r diagram"
+    },
+    {
+      "caption": "Tidal forces — Earth and Moon",
+      "imageUrl": null,
+      "searchQuery": "tidal forces moon earth bulge diagram"
+    }
   ]
 }

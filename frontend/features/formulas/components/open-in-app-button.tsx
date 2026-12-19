@@ -14,20 +14,21 @@
  * native WebView strip opens the website bridge with `from=app`.
  */
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Smartphone } from "lucide-react";
 import { mintWebAppHandoff } from "@/lib/api/auth";
 import { hasLevel } from "@/lib/core/access-level";
 import { isAndroidNativeShell } from "@/lib/native-android";
 import { useSession } from "@/features/auth/hooks/use-session";
 
+const EMPTY_SUB = () => () => {};
+
 export function OpenInAppButton({ path }: { path: string }) {
   const { user } = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Inside the app's own WebView the handoff would be circular — hide it.
-  const [inNativeApp, setInNativeApp] = useState(false);
-  useEffect(() => setInNativeApp(isAndroidNativeShell()), []);
+  const inNativeApp = useSyncExternalStore(EMPTY_SUB, isAndroidNativeShell, () => false);
 
   // Verified links are carried by plus / pro / owner; anyone else keeps the
   // plain web page (the mint endpoint would 401 anyway).

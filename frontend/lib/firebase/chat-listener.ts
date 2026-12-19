@@ -64,23 +64,11 @@ export function useFirestoreChatListener(
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const unsubscribeRef = useRef<Unsubscribe | null>(null);
+  const hasIds = Boolean(uid && uid.trim() && conversationId && conversationId.trim());
+  const db = getClientFirestore();
 
   useEffect(() => {
-    // Guard: Firestore not available
-    const db = getClientFirestore();
-    if (!db) {
-      setLoading(false);
-      setError("Firestore is not configured");
-      return;
-    }
-
-    // Guard: Missing required IDs
-    if (!uid || !uid.trim() || !conversationId || !conversationId.trim()) {
-      setMessages([]);
-      setLoading(false);
-      setError(null);
-      return;
-    }
+    if (!db || !hasIds) return;
 
     // Set up the real-time listener
     try {
@@ -127,8 +115,10 @@ export function useFirestoreChatListener(
     } catch (err) {
       // Error setting up listener
       const errorMsg = err instanceof Error ? err.message : String(err);
-      setError(errorMsg);
-      setLoading(false);
+      queueMicrotask(() => {
+        setError(errorMsg);
+        setLoading(false);
+      });
       console.warn(
         `[chat-listener] Failed to set up listener for uid ${uid}, convId ${conversationId}:`,
         err,
@@ -143,7 +133,9 @@ export function useFirestoreChatListener(
         unsubscribeRef.current = null;
       }
     };
-  }, [uid, conversationId, maxMessages]);
+  }, [db, hasIds, uid, conversationId, maxMessages]);
 
+  if (!db) return { messages: [], loading: false, error: "Firestore is not configured" };
+  if (!hasIds) return { messages: [], loading: false, error: null };
   return { messages, loading, error };
 }

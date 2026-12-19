@@ -25,10 +25,12 @@ describe("SYLLABUS", () => {
     for (const cls of SYLLABUS) {
       expect(cls.subjects.length).toBeGreaterThan(0);
       const subjects = cls.subjects.map((s) => s.slug);
-      expect(subjects).toContain("physics");
-      expect(subjects).toContain("chemistry");
-      expect(subjects).toContain("biology");
-      expect(subjects).toContain("mathematics");
+      if (cls.slug === "class-11-notes" || cls.slug === "class-12-notes") {
+        expect(subjects).toContain("physics");
+        expect(subjects).toContain("chemistry");
+        expect(subjects).toContain("biology");
+        expect(subjects).toContain("mathematics");
+      }
     }
   });
 

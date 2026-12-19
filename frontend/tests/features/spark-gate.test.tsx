@@ -56,7 +56,7 @@ describe("SparkGate — route mode (section registry)", () => {
 
     expect(screen.queryByTestId("section-content")).toBeNull();
     const heading = screen.getByRole("heading", {
-      name: /pdf library is unavailable on this plan/i,
+      name: /pdf library/i,
     });
     expect(heading).toBeInTheDocument();
     // Plans link lives in footer only — the gate card must not carry one.
@@ -67,7 +67,7 @@ describe("SparkGate — route mode (section registry)", () => {
       "/home",
     );
     expect(heading.closest("div")).toHaveClass("grayscale");
-    expect(screen.getByText(/available to pro and above/i)).toBeInTheDocument();
+    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
   });
 
   it("matches deep routes to their section (the unit page gates like its root)", () => {
@@ -99,9 +99,10 @@ describe("SparkGate — route mode (section registry)", () => {
     expect(screen.queryByTestId("section-content")).toBeNull();
     expect(
       screen.getByRole("heading", {
-        name: /class 11 notes is unavailable on this plan/i,
+        name: /class 11 notes/i,
       }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
   });
 
   it("shows checking status while session/bridge is still hydrating instead of flashing unavailable", () => {

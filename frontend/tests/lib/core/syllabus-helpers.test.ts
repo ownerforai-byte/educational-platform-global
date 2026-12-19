@@ -11,8 +11,16 @@ import {
 } from "@/lib/core/syllabus";
 
 describe("lib/core/syllabus helpers", () => {
-  it("ships the two class tracks in curriculum order", () => {
-    expect(SYLLABUS.map((c) => c.slug)).toEqual(["class-11-notes", "class-12-notes"]);
+  it("ships the seven class tracks in curriculum order", () => {
+    expect(SYLLABUS.map((c) => c.slug)).toEqual([
+      "class-6-notes",
+      "class-7-notes",
+      "class-8-notes",
+      "class-9-notes",
+      "class-10-notes",
+      "class-11-notes",
+      "class-12-notes",
+    ]);
     expect(isClassTrackSlug("class-11-notes")).toBe(true);
     expect(isClassTrackSlug("class-99")).toBe(false);
   });

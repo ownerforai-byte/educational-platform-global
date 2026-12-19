@@ -370,7 +370,13 @@
     "**Worked example:** a 0.15 kg cricket ball at 30 m/s is stopped in 0.1 s. $\\Delta p = 0.15 \\times 30 = 4.5$ kg·m/s → $F_{avg} = 45$ N. If caught in 0.02 s: 225 N — five times the force from the same momentum change.",
     "**Variable force:** when $F(t)$ is a curve, impulse is the area under it; for $F = F_0 e^{-t/\\tau}$-style impacts, $J = F_0\\tau$. NEB usually gives triangular or rectangular force–time pulses — count the areas.",
     "**NEB exam focus:** define momentum and impulse with units; state and use $F = dp/dt$; compute impulse from force–time graphs; apply $J = \\Delta p$ to catches, kicks and landings; explain safety devices via the force–time argument.",
-    "```svg Airbag logic — stretch Δt, shrink Favg\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"80\" width=\"200\" height=\"90\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"180\" y=\"110\" fill=\"#991b1b\">no airbag</text><text x=\"180\" y=\"135\" fill=\"#374151\" font-size=\"12\">&#916;t &#8776; 0.01 s</text><text x=\"180\" y=\"158\" fill=\"#374151\" font-size=\"12\">F huge &#8594; injury</text><rect x=\"360\" y=\"80\" width=\"200\" height=\"90\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"110\" fill=\"#166534\">with airbag</text><text x=\"460\" y=\"135\" fill=\"#374151\" font-size=\"12\">&#916;t &#8776; 0.1 s</text><text x=\"460\" y=\"158\" fill=\"#374151\" font-size=\"12\">F = &#916;p/&#916;t smaller &#8594; safe</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">same momentum change, longer time, smaller force</text></svg>\n```"
+    "```svg Airbag logic — stretch Δt, shrink Favg\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"80\" width=\"200\" height=\"90\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"180\" y=\"110\" fill=\"#991b1b\">no airbag</text><text x=\"180\" y=\"135\" fill=\"#374151\" font-size=\"12\">&#916;t &#8776; 0.01 s</text><text x=\"180\" y=\"158\" fill=\"#374151\" font-size=\"12\">F huge &#8594; injury</text><rect x=\"360\" y=\"80\" width=\"200\" height=\"90\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"110\" fill=\"#166534\">with airbag</text><text x=\"460\" y=\"135\" fill=\"#374151\" font-size=\"12\">&#916;t &#8776; 0.1 s</text><text x=\"460\" y=\"158\" fill=\"#374151\" font-size=\"12\">F = &#916;p/&#916;t smaller &#8594; safe</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">same momentum change, longer time, smaller force</text></svg>\n```",
+    "## Newton's laws and momentum",
+    "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem.",
+    "## Diagrams",
+    "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)",
+    "### Diagram: Linear momentum impulse - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear momentum impulse - figure 4 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear momentum impulse - figure 4</text>\n</svg>\n```",
+    "### Diagram: Linear momentum impulse - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear momentum impulse - figure 5 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear momentum impulse - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "❌ 'Momentum and kinetic energy are interchangeable measures of motion.' ✅ Momentum $mv$ is a vector conserved in ALL collisions; kinetic energy $\\frac{1}{2}mv^2$ is a scalar conserved only in elastic ones. Both grow with speed but differently.",
@@ -562,5 +568,62 @@
   "numericals": [
     "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
     "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
+  ],
+  "diagrams": [
+    {
+      "caption": "Newton's first law — inertia",
+      "imageUrl": null,
+      "searchQuery": "Newton first law inertia rest motion diagram"
+    },
+    {
+      "caption": "Newton's second law — F=ma",
+      "imageUrl": null,
+      "searchQuery": "Newton second law force mass acceleration diagram"
+    },
+    {
+      "caption": "Newton's third law — action reaction",
+      "imageUrl": null,
+      "searchQuery": "Newton third law action reaction pair diagram"
+    },
+    {
+      "caption": "Free body diagram on inclined plane",
+      "imageUrl": null,
+      "searchQuery": "free body diagram inclined plane normal force friction"
+    },
+    {
+      "caption": "Conservation of momentum collision",
+      "imageUrl": null,
+      "searchQuery": "conservation linear momentum elastic inelastic collision"
+    },
+    {
+      "caption": "Impulse-momentum theorem",
+      "imageUrl": null,
+      "searchQuery": "impulse momentum theorem force time graph area"
+    },
+    {
+      "caption": "Torque and moment arm",
+      "imageUrl": null,
+      "searchQuery": "torque moment arm perpendicular force lever diagram"
+    },
+    {
+      "caption": "Static friction vs kinetic friction",
+      "imageUrl": null,
+      "searchQuery": "static kinetic friction force graph diagram"
+    },
+    {
+      "caption": "Equilibrium of concurrent forces",
+      "imageUrl": null,
+      "searchQuery": "equilibrium concurrent forces resultant zero diagram"
+    },
+    {
+      "caption": "Rocket propulsion momentum",
+      "imageUrl": null,
+      "searchQuery": "rocket propulsion momentum conservation diagram"
+    },
+    {
+      "caption": "Atwood machine (pulley system)",
+      "imageUrl": null,
+      "searchQuery": "Atwood machine pulley two masses diagram"
+    }
   ]
 }

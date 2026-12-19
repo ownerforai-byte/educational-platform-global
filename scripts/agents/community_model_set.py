@@ -12,6 +12,7 @@ Env:
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -22,54 +23,98 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "content" / "community" / "model-sets"
 SUBJECTS = ["physics", "chemistry", "biology", "mathematics", "english", "nepali"]
 TOTAL_MARKS_HINT = "NEB (+2) board style, 4-6 marks"
+STRICT_JSON_REMINDER = (
+    "\n\nIMPORTANT: Reply with ONLY a single raw JSON object containing keys "
+    "question, answer, explanation. Do not include markdown or any text outside the JSON braces."
+)
 
 
-def chat(system: str, user: str) -> str:
+def _request_completion(base: str, key: str, model: str, system: str, user: str, use_json_mode: bool) -> str:
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": 0.5,
+        "max_tokens": 4000,
+    }
+    if use_json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    req = urllib.request.Request(
+        base + "/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=300) as res:
+        data = json.loads(res.read().decode("utf-8"))
+    msg = (data.get("choices") or [{}])[0].get("message") or {}
+    content = msg.get("content") or ""
+    if content.strip():
+        return content
+    return msg.get("reasoning_content") or ""
+
+
+def parse_set(raw: str) -> dict:
+    cleaned = raw.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    start, end = cleaned.find("{"), cleaned.rfind("}")
+    if start == -1 or end <= start:
+        raise ValueError("no JSON object in the reply")
+    chunk = cleaned[start : end + 1]
+    try:
+        data = json.loads(chunk, strict=False)
+    except json.JSONDecodeError:
+        sanitized = re.sub(r'\\(?![\\"/bfnrtu])', r"\\\\", chunk)
+        data = json.loads(sanitized, strict=False)
+    if not isinstance(data, dict):
+        raise ValueError("reply JSON is not an object")
+    missing = [k for k in ("question", "answer", "explanation") if not str(data.get(k, "")).strip()]
+    if missing:
+        raise ValueError(f"reply missing {', '.join(missing)}")
+    return {k: str(data[k]).strip() for k in ("question", "answer", "explanation")}
+
+
+def generate_set(system: str, user: str) -> dict:
     base = os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1").rstrip("/")
     key = os.environ.get("SUBQ_API_KEY", "").strip()
     model = os.environ.get("SUBQ_MODEL", "subq-savant-1.4").strip()
     if not key:
         sys.exit("community_model_set: SUBQ_API_KEY is not set")
-    body = json.dumps(
-        {
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            "temperature": 1,
-            "max_tokens": 2000,
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        base + "/chat/completions",
-        data=body,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
-        method="POST",
-    )
-    last = ""
-    for attempt in range(3):
+    use_json_mode = True
+    prompt = user
+    last_err = ""
+    last_preview = ""
+    for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=300) as res:
-                data = json.loads(res.read().decode("utf-8"))
-            content = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
-            if content.strip():
-                return content
-            last = "empty content"
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as err:
-            last = str(err)
-    sys.exit(f"community_model_set: SubQ failed after 3 attempts: {last}")
-
-
-def parse_set(raw: str) -> dict:
-    start, end = raw.find("{"), raw.rfind("}")
-    if start == -1 or end <= start:
-        sys.exit("community_model_set: no JSON object in the reply")
-    data = json.loads(raw[start : end + 1])
-    missing = [k for k in ("question", "answer", "explanation") if not str(data.get(k, "")).strip()]
-    if missing:
-        sys.exit(f"community_model_set: reply missing {', '.join(missing)}")
-    return {k: str(data[k]).strip() for k in ("question", "answer", "explanation")}
+            raw = _request_completion(base, key, model, system, prompt, use_json_mode)
+            if not raw.strip():
+                raise ValueError("empty content")
+            last_preview = " ".join(raw.split())[:240]
+            return parse_set(raw)
+        except urllib.error.HTTPError as err:
+            last_err = str(err)
+            if use_json_mode and err.code in (400, 422):
+                use_json_mode = False
+                try:
+                    raw = _request_completion(base, key, model, system, prompt, False)
+                    if not raw.strip():
+                        raise ValueError("empty content")
+                    last_preview = " ".join(raw.split())[:240]
+                    return parse_set(raw)
+                except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, json.JSONDecodeError) as inner:
+                    last_err = str(inner)
+                    if isinstance(inner, (ValueError, json.JSONDecodeError)):
+                        prompt = user + STRICT_JSON_REMINDER
+        except (urllib.error.URLError, TimeoutError) as err:
+            last_err = str(err)
+        except (ValueError, json.JSONDecodeError) as err:
+            last_err = str(err)
+            prompt = user + STRICT_JSON_REMINDER
+    suffix = f" (last reply preview: {last_preview!r})" if last_preview else ""
+    sys.exit(f"community_model_set: failed after 4 attempts: {last_err}{suffix}")
 
 
 # Each kind writes its own file family: <subject>.json (NEB) and cee-<subject>.json
@@ -107,8 +152,7 @@ def main() -> None:
         f"The question is {spec['marks']}. {spec['answer_rule']} "
         "The explanation says why it is right, step by step, first, second, third."
     )
-    raw = chat(system, spec["ask"].format(subject=subject))
-    item = parse_set(raw)
+    item = generate_set(system, spec["ask"].format(subject=subject))
     item.update(
         kind=kind,
         subject=subject,

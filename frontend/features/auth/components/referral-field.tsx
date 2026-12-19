@@ -25,43 +25,40 @@ export function ReferralField({
   onChange: (value: string) => void;
   mode: "signup" | "login";
 }) {
-  const [preview, setPreview] = useState<ReferralPreview | null>(null);
-  const [checking, setChecking] = useState(false);
+  const code = readReferralParam(value);
+  const [preview, setPreview] = useState<{ code: string; result: ReferralPreview } | null>(null);
+  const [checkingCode, setCheckingCode] = useState<string | null>(null);
 
   useEffect(() => {
-    const code = readReferralParam(value);
-    if (code.length < 6) {
-      setPreview(null);
-      setChecking(false);
-      return;
-    }
+    if (code.length < 6) return;
 
     let cancelled = false;
-    setChecking(true);
     // Debounced: a code is typed or pasted, not streamed, so one lookup after
     // the keystrokes settle is enough.
     const timer = setTimeout(() => {
+      setCheckingCode(code);
       previewReferral(code)
         .then((result) => {
-          if (!cancelled) setPreview(result);
+          if (!cancelled) setPreview({ code, result });
         })
         .catch(() => {
           if (!cancelled) setPreview(null);
         })
         .finally(() => {
-          if (!cancelled) setChecking(false);
+          if (!cancelled) setCheckingCode((cur) => (cur === code ? null : cur));
         });
     }, 400);
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      setChecking(false);
     };
-  }, [value]);
+  }, [code]);
 
-  const resolved = preview?.valid === true;
-  const notFound = preview?.valid === false && preview.reason === "not_found";
+  const activePreview = code.length >= 6 && preview?.code === code ? preview.result : null;
+  const checking = code.length >= 6 && checkingCode === code;
+  const resolved = activePreview?.valid === true;
+  const notFound = activePreview?.valid === false && activePreview.reason === "not_found";
 
   return (
     <div className="space-y-1.5">

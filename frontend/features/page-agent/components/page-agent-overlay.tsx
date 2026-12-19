@@ -414,8 +414,11 @@ export function PageAgentOverlay() {
 
   // Document title settles after paint; route changes also clear frame state.
   useEffect(() => {
-    setDocumentTitle(typeof document !== "undefined" ? document.title : null);
+    const raf = requestAnimationFrame(() => {
+      setDocumentTitle(typeof document !== "undefined" ? document.title : null);
+    });
     if (pathname) clearPageAgentFrameForRoute(pathname);
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
 
   useEffect(() => subscribePageAgentFrame(setFrame), []);
@@ -804,8 +807,11 @@ export function PageAgentOverlay() {
 
   useEffect(() => {
     if (!voiceTranscript) return;
+    const text = voiceTranscript;
     voiceClear();
-    setQuery((prev) => (prev.trim() ? `${prev.trim()} ${voiceTranscript}` : voiceTranscript));
+    queueMicrotask(() => {
+      setQuery((prev) => (prev.trim() ? `${prev.trim()} ${text}` : text));
+    });
   }, [voiceTranscript, voiceClear]);
 
   const selectOption = (questionIndex: number, optionIndex: number) => {

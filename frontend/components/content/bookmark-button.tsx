@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -8,6 +8,8 @@ import {
   toggleBookmark,
   type BookmarkInput,
 } from "@/lib/bookmarks";
+
+const EMPTY_SUB = () => () => {};
 
 /**
  * One-tap save control for a content page.
@@ -31,16 +33,14 @@ export function BookmarkButton({
   className?: string;
   label?: boolean;
 }) {
-  const [saved, setSaved] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setSaved(isBookmarked(item.id));
-    setReady(true);
-  }, [item.id]);
+  const ready = useSyncExternalStore(EMPTY_SUB, () => true, () => false);
+  const [override, setOverride] = useState<{ id: string; saved: boolean } | null>(null);
+  const saved = ready
+    ? (override && override.id === item.id ? override.saved : isBookmarked(item.id))
+    : false;
 
   const onClick = () => {
-    setSaved(toggleBookmark(item));
+    setOverride({ id: item.id, saved: toggleBookmark(item) });
   };
 
   return (

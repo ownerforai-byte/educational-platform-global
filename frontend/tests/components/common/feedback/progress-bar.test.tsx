@@ -73,14 +73,14 @@ describe('ProgressBar', () => {
 
   it('renders with custom height', () => {
     const { container } = render(<ProgressBar progress={50} height="2rem" />);
-    const fill = container.querySelector('.bg-primary');
-    expect(fill).toHaveStyle('height: 2rem');
+    const fill = container.querySelector('.bg-primary') as HTMLElement;
+    expect(fill.style.height).toBe('2rem');
   });
 
   it('renders with custom border radius', () => {
     const { container } = render(<ProgressBar progress={50} borderRadius="1rem" />);
-    const container_div = container.firstChild;
-    expect(container_div).toHaveStyle('border-radius: 1rem');
+    const bar = container.querySelector('[role="progressbar"]') as HTMLElement;
+    expect(bar.style.borderRadius).toBe('1rem');
   });
 
   it('applies custom className to container', () => {
@@ -99,8 +99,8 @@ describe('ProgressBar', () => {
 
   it('animates with correct transition duration', () => {
     const { container } = render(<ProgressBar progress={50} transitionDuration={300} />);
-    const fill = container.querySelector('.bg-primary');
-    expect(fill).toHaveStyle('transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1)');
+    const fill = container.querySelector('.bg-primary') as HTMLElement;
+    expect(fill.style.transition).toBe('width 300ms cubic-bezier(0.4, 0, 0.2, 1)');
   });
 
   it('handles different color options', () => {
@@ -245,7 +245,7 @@ describe('ProgressBarSegmented', () => {
     );
     const segments = container.querySelectorAll('[role="progressbar"] > div');
     segments.forEach(segment => {
-      expect(segment).toHaveStyle('height: 1.5rem');
+      expect((segment as HTMLElement).style.height).toBe('1.5rem');
     });
   });
 
@@ -276,11 +276,11 @@ describe('ProgressBarSegmented', () => {
     );
     const segments = container.querySelectorAll('[role="progressbar"] > div');
     // First segment should have left border radius
-    expect(segments[0]).toHaveStyle('border-radius: 0.5rem 0 0 0.5rem');
+    expect((segments[0] as HTMLElement).style.borderRadius).toBe('0.5rem 0px 0px 0.5rem');
     // Last segment should have right border radius
-    expect(segments[2]).toHaveStyle('border-radius: 0 0.5rem 0.5rem 0');
+    expect((segments[2] as HTMLElement).style.borderRadius).toBe('0px 0.5rem 0.5rem 0px');
     // Middle segment should have no border radius
-    expect(segments[1]).toHaveStyle('border-radius: 0');
+    expect((segments[1] as HTMLElement).style.borderRadius).toBe('0px');
   });
 
   it('shows label outside when labelPosition is outside', () => {

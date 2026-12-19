@@ -41,23 +41,11 @@ export function useFirestoreProfileListener(uid: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const unsubscribeRef = useRef<Unsubscribe | null>(null);
+  const hasUid = Boolean(uid && uid.trim());
+  const db = getClientFirestore();
 
   useEffect(() => {
-    // Guard: Firestore not available
-    const db = getClientFirestore();
-    if (!db) {
-      setLoading(false);
-      setError("Firestore is not configured");
-      return;
-    }
-
-    // Guard: No UID provided
-    if (!uid || !uid.trim()) {
-      setProfile(null);
-      setLoading(false);
-      setError(null);
-      return;
-    }
+    if (!db || !hasUid) return;
 
     // Set up the real-time listener
     try {
@@ -102,8 +90,10 @@ export function useFirestoreProfileListener(uid: string) {
     } catch (err) {
       // Error setting up listener
       const errorMsg = err instanceof Error ? err.message : String(err);
-      setError(errorMsg);
-      setLoading(false);
+      queueMicrotask(() => {
+        setError(errorMsg);
+        setLoading(false);
+      });
       console.warn(`[profile-listener] Failed to set up listener for uid ${uid}:`, err);
       return;
     }
@@ -115,7 +105,9 @@ export function useFirestoreProfileListener(uid: string) {
         unsubscribeRef.current = null;
       }
     };
-  }, [uid]);
+  }, [db, hasUid, uid]);
 
+  if (!db) return { profile: null, loading: false, error: "Firestore is not configured" };
+  if (!hasUid) return { profile: null, loading: false, error: null };
   return { profile, loading, error };
 }

@@ -16,7 +16,14 @@
     "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Find the principal value of sin⁻¹(−1/2). (2m)** — Let θ = sin⁻¹(−1/2), so sin θ = −1/2 with **θ ∈ [−π/2, π/2]** (the principal branch). The reference angle with sine 1/2 is π/6; the negative sign puts θ in the **fourth quadrant** of the branch: **θ = −π/6**. Verification: sin(−π/6) = −1/2 ✓ and −π/6 lies in [−π/2, π/2] ✓. **Principal value: −π/6.**",
     "**NEB 2023 (verified PYQ): Find cos⁻¹(√3/2) + sin⁻¹(1/2). (2m)** — **cos⁻¹(√3/2)**: cosine's branch is [0, π]; the angle with cosine √3/2 there is **π/6**. **sin⁻¹(1/2)**: sine's branch is [−π/2, π/2]; the angle is **π/6**. Sum: **π/6 + π/6 = π/3**. Cross-check with the complement theorem: sin⁻¹(1/2) = π/2 − cos⁻¹(1/2) = π/2 − π/3 = π/6 ✓.",
     "**NEB-style (3m): Prove that tan⁻¹(1/2) + tan⁻¹(1/3) = π/4.** — Since xy = (1/2)(1/3) = 1/6 < 1, the addition theorem applies directly: tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹((1/2 + 1/3)/(1 − 1/6)) = tan⁻¹((5/6)/(5/6)) = **tan⁻¹(1) = π/4** (principal value in (−π/2, π/2)). Both summands are positive and less than π/4, so their sum is less than π/2 — no quadrant correction is needed. ∎",
-    "```svg Inverse trig: restrict the domain to make it one-to-one\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 160 C 160 60, 240 60, 300 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M100 190 C 160 90, 240 90, 300 190\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><text x=\"200\" y=\"30\" fill=\"#166534\">principal branch [&#8722;&#960;/2, &#960;/2]</text><text x=\"470\" y=\"120\" fill=\"#6b7280\">sin&#8315;&#185;(sin x) = x</text><text x=\"470\" y=\"150\" fill=\"#6b7280\">only inside the branch</text></g></svg>\n```"
+    "```svg Inverse trig: restrict the domain to make it one-to-one\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 160 C 160 60, 240 60, 300 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M100 190 C 160 90, 240 90, 300 190\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><text x=\"200\" y=\"30\" fill=\"#166534\">principal branch [&#8722;&#960;/2, &#960;/2]</text><text x=\"470\" y=\"120\" fill=\"#6b7280\">sin&#8315;&#185;(sin x) = x</text><text x=\"470\" y=\"150\" fill=\"#6b7280\">only inside the branch</text></g></svg>\n```",
+    "## Trigonometry",
+    "The unit circle defines sin θ and cos θ as y and x of a point at angle θ, so sin²θ + cos²θ = 1 follows directly; tan θ = sin θ/cos θ. Radian measure links angle to arc length. Standard values (30°, 45°, 60°, 90°) come from special triangles. Sum formulas, doubled-angle formulas and the sine/cosine rules solve triangles, and general solutions of sin θ = sin α are θ = nπ + (−1)ⁿα.",
+    "## Diagrams",
+    "### Diagram: Unit circle (Wikimedia Commons)\n\n![Unit circle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Unit_circle.svg)",
+    "### Diagram: Sine wave (Wikimedia Commons)\n\n![Sine wave (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Sine_wave.svg)",
+    "### Diagram: Inverse circular functions - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inverse circular functions - figure 4 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inverse circular functions - figure 4</text>\n</svg>\n```",
+    "### Diagram: Inverse circular functions - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inverse circular functions - figure 5 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inverse circular functions - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "❌ sin⁻¹(sin x) = x for all x. ✅ Only when x lies in the principal range [−π/2, π/2]; outside it, the output shifts by multiples of π.",
@@ -229,6 +236,63 @@
       ],
       "answer": "A",
       "explanation": "Product xy = 1 → the pair is complementary."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Unit circle with angles and coordinates",
+      "imageUrl": null,
+      "searchQuery": "unit circle angles degrees radians coordinates diagram"
+    },
+    {
+      "caption": "Sine and cosine graphs",
+      "imageUrl": null,
+      "searchQuery": "sine cosine graph period amplitude phase shift"
+    },
+    {
+      "caption": "Tangent and cotangent graphs",
+      "imageUrl": null,
+      "searchQuery": "tangent cotangent graph asymptotes period diagram"
+    },
+    {
+      "caption": "Right triangle trigonometry (SOH CAH TOA)",
+      "imageUrl": null,
+      "searchQuery": "right triangle trigonometry SOHCAHTOA diagram"
+    },
+    {
+      "caption": "Trigonometric identities diagram",
+      "imageUrl": null,
+      "searchQuery": "trigonometric identities Pythagorean sin cos tan diagram"
+    },
+    {
+      "caption": "Sine rule triangle",
+      "imageUrl": null,
+      "searchQuery": "sine rule triangle sides angles diagram"
+    },
+    {
+      "caption": "Cosine rule triangle",
+      "imageUrl": null,
+      "searchQuery": "cosine rule triangle labeled a b c angle diagram"
+    },
+    {
+      "caption": "Inverse trigonometric function graphs",
+      "imageUrl": null,
+      "searchQuery": "inverse sine cosine tangent function graph domain range"
+    },
+    {
+      "caption": "Double angle formulas",
+      "imageUrl": null,
+      "searchQuery": "double angle formula sin 2A cos 2A diagram"
+    },
+    {
+      "caption": "Solution of a triangle — ambiguous case",
+      "imageUrl": null,
+      "searchQuery": "ambiguous case triangle sine rule two solutions"
+    },
+    {
+      "caption": "Polar coordinates and trigonometry",
+      "imageUrl": null,
+      "searchQuery": "polar coordinates r theta conversion diagram"
     }
   ]
 }

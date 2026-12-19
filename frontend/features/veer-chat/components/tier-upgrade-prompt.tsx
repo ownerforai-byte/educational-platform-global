@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Lock, ArrowRight } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { accessLevelFor, hasLevel } from "@/lib/core/access-level";
 import { Card } from "@/components/ui/card";
+
+const EMPTY_SUB = () => () => {};
 
 /**
  * Tier Upgrade Prompt Component
@@ -18,11 +20,7 @@ import { Card } from "@/components/ui/card";
  */
 export function TierUpgradePrompt() {
   const { user, isLoading } = useSession();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(EMPTY_SUB, () => true, () => false);
 
   // Hydration safety
   if (!mounted || isLoading) {

@@ -71,6 +71,17 @@ vi.mock("@/lib/api/community", () => ({
   leaveSpace: vi.fn(),
 }));
 vi.mock("@/lib/pyq-bank", () => ({ getSubjectPyqBank: vi.fn().mockRejectedValue(new Error("empty")) }));
+vi.mock("@/lib/api/referrals", () => ({
+  getMyReferrals: vi.fn().mockResolvedValue({
+    code: "RNTEST0000",
+    codeDisplay: "RN TEST 0000",
+    inviteLink: "https://harindrasah.com.np/signup?ref=RNTEST0000",
+    rewardPerReferral: 500,
+    totalReferrals: 0,
+    totalEarned: 0,
+    referrals: [],
+  }),
+}));
 
 import { categoryForPath } from "@/features/credits/constants";
 import { sectionById } from "@/lib/sections";
@@ -118,7 +129,7 @@ const CASES: Case[] = [
   { name: "my-notes", View: MyNotesView, section: "my-notes", minTier: "member", path: "/my-notes", sparkGated: false, comingSoon: false },
   { name: "onboarding", View: OnboardingView, section: "onboarding", minTier: "guest", path: "/onboarding", sparkGated: false, comingSoon: false },
   { name: "planner", View: PlannerView, section: "planner", minTier: "plus", path: "/planner", sparkGated: false, comingSoon: false },
-  { name: "referrals", View: ReferralsView, section: "referrals", minTier: "plus", path: "/referrals", sparkGated: false, comingSoon: true },
+  { name: "referrals", View: ReferralsView, section: "referrals", minTier: "plus", path: "/referrals", sparkGated: false, comingSoon: false },
   { name: "report-card", View: ReportCardView, section: "report-card", minTier: "plus", path: "/report-card", sparkGated: false, comingSoon: false },
   { name: "settings", View: SettingsView, section: "settings", minTier: "member", path: "/settings", sparkGated: false, comingSoon: false },
   { name: "srs", View: SrsView, section: "srs", minTier: "plus", path: "/srs", sparkGated: true, comingSoon: false },

@@ -416,7 +416,22 @@
     "Enzymes: biological catalysts (mostly proteins); work by the lock-and-key / induced-fit model; denatured by high temperature or extreme pH; show high substrate specificity.",
     "```svg Enzyme action — lock-and-key vs induced fit\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Enzymes: specificity and the active site</text><path d=\"M 90 120 q 0 -40 60 -40 q 60 0 60 40 q 0 30 -30 35 l 0 30 q -60 0 -60 -30 q -30 -5 -30 -35 Z\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"150\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">enzyme with active site</text><path d=\"M 230 105 l 40 0 l 0 22 l -40 0 Z\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"250\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">substrate fits exactly</text><line x1=\"320\" y1=\"120\" x2=\"360\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"358,114 358,126 368,120\" fill=\"#16a34a\"/><text x=\"470\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">products released</text><path d=\"M 430 130 l 30 0 M 480 130 l 30 0\" stroke=\"#14532d\" stroke-width=\"4\"/><text x=\"470\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#14532d\">&#8593;&#8595;</text><text x=\"320\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Enzyme is NOT used up. Activity depends on temperature, pH and substrate concentration —</text><text x=\"320\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">each enzyme has an optimum; extremes denature the protein shape permanently.</text></svg>\n```",
     "Water (major solvent, ~70% of cell) and minerals (Ca, P, K, Na, Fe, I) act as structural, catalytic and osmotic regulators; deficiency causes deficiency diseases.",
-    "**Deep dive — why enzymes decide life.** Without enzymes, glucose oxidation would take years at body temperature; with them, seconds. The cell does not change the laws of chemistry — it lowers the activation energy by holding substrates in a strained, ideal orientation inside the active site. That is why vitamins and minerals matter: many are cofactors or coenzyme precursors without which the protein catalyst cannot work at all."
+    "**Deep dive — why enzymes decide life.** Without enzymes, glucose oxidation would take years at body temperature; with them, seconds. The cell does not change the laws of chemistry — it lowers the activation energy by holding substrates in a strained, ideal orientation inside the active site. That is why vitamins and minerals matter: many are cofactors or coenzyme precursors without which the protein catalyst cannot work at all.",
+    "## Diagrams",
+    "### Diagram: Monosaccharide (glucose ring)\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"Glucose ring structure\">\n  <polygon points=\"150,30 220,70 220,150 150,190 80,150 80,70\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a202c\">Glucose ring (C6H12O6)</text>\n  <text x=\"150\" y=\"115\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1a202c\">O</text>\n  <circle cx=\"150\" cy=\"140\" r=\"4\" fill=\"#2f855a\"/>\n  <text x=\"240\" y=\"105\" font-size=\"12\" fill=\"#1a202c\">OH</text>\n  <text x=\"40\" y=\"105\" font-size=\"12\" fill=\"#1a202c\">HO</text>\n  <text x=\"150\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">Six-carbon sugar unit</text>\n</svg>\n```",
+    "### Diagram: Peptide bond formation\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Two amino acids join with a peptide bond\">\n  <rect x=\"10\" y=\"60\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ebf8ff\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"70\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">Amino acid 1</text>\n  <rect x=\"230\" y=\"60\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ebf8ff\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"290\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">Amino acid 2</text>\n  <line x1=\"130\" y1=\"85\" x2=\"230\" y2=\"85\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"180\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#c53030\">peptide bond</text>\n  <text x=\"180\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">(-CO-NH-)</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">water is released (condensation)</text>\n</svg>\n```",
+    "### Diagram: Triglyceride\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Triglyceride has a glycerol backbone with three fatty acid chains\">\n  <line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"120\" stroke=\"#744210\" stroke-width=\"6\"/>\n  <text x=\"160\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">glycerol backbone</text>\n  <line x1=\"160\" y1=\"40\" x2=\"260\" y2=\"40\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <line x1=\"160\" y1=\"70\" x2=\"260\" y2=\"70\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <line x1=\"160\" y1=\"100\" x2=\"260\" y2=\"100\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <text x=\"285\" y=\"44\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"285\" y=\"74\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"285\" y=\"104\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"160\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">energy store, insulation, membranes</text>\n</svg>\n```",
+    "### Diagram: DNA double helix\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"DNA double helix with base pairs\">\n  <path d=\"M100 20 C 200 60, 200 100, 100 140 C 0 180, 0 200, 100 210\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"4\"/>\n  <path d=\"M200 20 C 100 60, 100 100, 200 140 C 300 180, 300 200, 200 210\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"4\"/>\n  <line x1=\"125\" y1=\"40\" x2=\"175\" y2=\"40\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"145\" y1=\"70\" x2=\"155\" y2=\"70\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"145\" y1=\"100\" x2=\"155\" y2=\"100\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"125\" y1=\"130\" x2=\"175\" y2=\"130\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"125\" y1=\"170\" x2=\"175\" y2=\"170\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"15\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">DNA double helix</text>\n  <text x=\"150\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4a5568\">A-T and G-C base pairs</text>\n</svg>\n```",
+    "### Diagram: Enzyme lowering activation energy\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Energy profile with and without an enzyme\">\n  <line x1=\"30\" y1=\"170\" x2=\"320\" y2=\"170\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"30\" y1=\"170\" x2=\"30\" y2=\"20\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"175\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">reaction progress</text>\n  <text x=\"14\" y=\"95\" font-size=\"12\" fill=\"#4a5568\" transform=\"rotate(-90 14 95)\">energy</text>\n  <path d=\"M60 150 C 120 150, 140 40, 180 40 C 220 40, 240 150, 300 150\" fill=\"none\" stroke=\"#c53030\" stroke-width=\"3\"/>\n  <path d=\"M60 150 C 120 150, 150 90, 180 90 C 210 90, 240 150, 300 150\" fill=\"none\" stroke=\"#2f855a\" stroke-width=\"3\"/>\n  <text x=\"255\" y=\"60\" font-size=\"11\" fill=\"#c53030\">without enzyme</text>\n  <text x=\"255\" y=\"110\" font-size=\"11\" fill=\"#2f855a\">with enzyme</text>\n</svg>\n```",
+    "## Why biomolecules matter",
+    "Life is built from a small set of molecule families: carbohydrates store quick energy, proteins carry out nearly every function (enzymes, structure, transport), lipids form membranes and long-term reserves, and nucleic acids store and copy information. Minerals and water complete the picture - water is the medium every reaction happens in.",
+    "## How the four families differ",
+    "- **Carbohydrates** - built from monosaccharides joined by glycosidic bonds; the main immediate energy source.",
+    "- **Proteins** - chains of amino acids joined by peptide bonds; shape determines function.",
+    "- **Lipids** - glycerol plus fatty acids (or sterols); hydrophobic, ideal for membranes and insulation.",
+    "- **Nucleic acids** - nucleotide chains (sugar, phosphate, base); DNA stores information, RNA carries it.",
+    "### Diagram: DNA double helix (Wikimedia Commons)",
+    "![DNA double helix](https://commons.wikimedia.org/wiki/Special:FilePath/DNA_double_helix.svg)"
   ],
   "confusion": [
     "Cellulose is a structural polymer in plant cell walls, not an energy reserve; glycogen (animal) and starch (plant) are the storage forms.",
@@ -655,5 +670,62 @@
   },
   "numericals": [
     "Test-tube drill: match five biochemical tests (Benedict, iodine, Biuret…) to the molecule they detect."
+  ],
+  "diagrams": [
+    {
+      "caption": "Cell organelles overview",
+      "imageUrl": null,
+      "searchQuery": "animal cell organelles labeled diagram"
+    },
+    {
+      "caption": "Plant cell vs Animal cell",
+      "imageUrl": null,
+      "searchQuery": "plant cell animal cell comparison diagram"
+    },
+    {
+      "caption": "Mitochondria structure",
+      "imageUrl": null,
+      "searchQuery": "mitochondria structure labeled inner outer membrane"
+    },
+    {
+      "caption": "Chloroplast structure",
+      "imageUrl": null,
+      "searchQuery": "chloroplast structure labeled thylakoid stroma"
+    },
+    {
+      "caption": "DNA double helix structure",
+      "imageUrl": null,
+      "searchQuery": "DNA double helix structure Watson Crick"
+    },
+    {
+      "caption": "Cell membrane fluid mosaic model",
+      "imageUrl": null,
+      "searchQuery": "cell membrane fluid mosaic model diagram"
+    },
+    {
+      "caption": "Mitosis stages",
+      "imageUrl": null,
+      "searchQuery": "mitosis stages prophase metaphase anaphase telophase diagram"
+    },
+    {
+      "caption": "Meiosis stages",
+      "imageUrl": null,
+      "searchQuery": "meiosis stages I II division diagram"
+    },
+    {
+      "caption": "Carbohydrate structure (glucose)",
+      "imageUrl": null,
+      "searchQuery": "glucose ring structure haworth projection diagram"
+    },
+    {
+      "caption": "Protein structure levels",
+      "imageUrl": null,
+      "searchQuery": "protein primary secondary tertiary quaternary structure diagram"
+    },
+    {
+      "caption": "Endoplasmic reticulum structure",
+      "imageUrl": null,
+      "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    }
   ]
 }

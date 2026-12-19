@@ -17,7 +17,13 @@
     "## 7. Exam Application\n\n**Verified PYQ (NEB 2023): Using valence bond theory, explain the formation of sigma and pi bonds in ethene. State the hybridisation of each carbon and the H–C–H bond angle.** — Each carbon is sp² hybridised: three sp² orbitals (trigonal planar, 120°) and one unhybridised p orbital perpendicular to the plane. The C–C σ bond forms by head-on sp²–sp² overlap; four C–H σ bonds form by sp²–s overlap — all five σ bonds lie in one plane. The two parallel unhybridised p orbitals overlap sideways to form the π bond, its cloud above and below the molecular plane. H–C–H ≈ 120°; the π bond locks the molecule planar and blocks rotation about C=C.",
     "```svg Head-on σ vs sideways π — the double bond is one of each\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"150\" cy=\"150\" r=\"26\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><circle cx=\"250\" cy=\"150\" r=\"26\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><ellipse cx=\"200\" cy=\"150\" rx=\"30\" ry=\"14\" fill=\"#1d4ed8\" opacity=\"0.5\"/><text x=\"200\" y=\"210\" text-anchor=\"middle\" fill=\"#111827\">&#963;: head-on overlap</text><text x=\"200\" y=\"230\" text-anchor=\"middle\" fill=\"#6b7280\">density between nuclei, strongest</text></g><g><circle cx=\"450\" cy=\"120\" r=\"24\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><circle cx=\"550\" cy=\"120\" r=\"24\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><ellipse cx=\"500\" cy=\"90\" rx=\"28\" ry=\"10\" fill=\"#991b1b\" opacity=\"0.55\"/><ellipse cx=\"500\" cy=\"150\" rx=\"28\" ry=\"10\" fill=\"#991b1b\" opacity=\"0.55\"/><text x=\"500\" y=\"210\" text-anchor=\"middle\" fill=\"#111827\">&#960;: sideways overlap</text><text x=\"500\" y=\"230\" text-anchor=\"middle\" fill=\"#6b7280\">lobes above and below; nodal plane through nuclei</text></g><text x=\"320\" y=\"275\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"13\">C=C = 1&#963; (348) + 1&#960; (262) = 610 kJ/mol; C&#8801;C = 1&#963; + 2&#960; = 812 kJ/mol</text></svg>\n```",
     "**NEB-style (2m): Why is a π bond weaker than a σ bond?** — Sideways overlap of parallel p orbitals is less effective than head-on overlap: the electron density sits above and below the internuclear axis rather than concentrated between the nuclei, so the nuclei are less strongly held — lower bond energy, easier to break.",
-    "**NEB-style (2m): Account for the bond energies: C–C 348, C=C 614, C≡C 839 kJ mol⁻¹.** — C=C = σ + π = 348 + 266; C≡C = σ + 2π = 348 + 2 × 245.5. Each added π bond adds energy but less than a σ would — the increments shrink (266 then 245), showing π overlap is progressively less effective."
+    "**NEB-style (2m): Account for the bond energies: C–C 348, C=C 614, C≡C 839 kJ mol⁻¹.** — C=C = σ + π = 348 + 266; C≡C = σ + 2π = 348 + 2 × 245.5. Each added π bond adds energy but less than a σ would — the increments shrink (266 then 245), showing π overlap is progressively less effective.",
+    "## Chemical bonding and shape",
+    "Atoms bond to gain a stable electron arrangement. Ionic bonds transfer electrons (metal + non-metal, e.g. NaCl) giving high melting points and conductivity when dissolved. Covalent bonds share electrons (H2, O2); polar covalent occurs between different electronegativities (HCl). Coordinate bonds donate a lone pair (NH4+). VSEPR predicts shapes from electron-pair repulsion (linear, trigonal planar, tetrahedral, trigonal pyramidal, bent), while hybridisation (sp, sp2, sp3) explains the geometry. Bond order, bond length and bond energy correlate: more bonds → shorter, stronger. Metallic and hydrogen bonds complete the picture.",
+    "### Diagram: Elementary idea of valence bond theory - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elementary idea of valence bond theory - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elementary idea of valence bond theory - figure 2</text>\n</svg>\n```",
+    "### Diagram: Elementary idea of valence bond theory - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elementary idea of valence bond theory - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elementary idea of valence bond theory - figure 3</text>\n</svg>\n```",
+    "### Diagram: Elementary idea of valence bond theory - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elementary idea of valence bond theory - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elementary idea of valence bond theory - figure 4</text>\n</svg>\n```",
+    "### Diagram: Elementary idea of valence bond theory - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elementary idea of valence bond theory - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elementary idea of valence bond theory - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "**σ first, π second — always:** the first bond between any pair of atoms is σ; describing C=C as \"two π bonds\" is a standard error.",
@@ -336,5 +342,62 @@
   },
   "numericals": [
     "Problem: Describe the bond formation in H₂ by VBT in three steps."
+  ],
+  "diagrams": [
+    {
+      "caption": "Ionic bond formation (NaCl)",
+      "imageUrl": null,
+      "searchQuery": "ionic bond formation sodium chloride electron transfer diagram"
+    },
+    {
+      "caption": "Covalent bond — shared electron pair",
+      "imageUrl": null,
+      "searchQuery": "covalent bond shared electron pair diagram H2 O2"
+    },
+    {
+      "caption": "VSEPR theory — molecular shapes",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory molecular geometry linear bent tetrahedral"
+    },
+    {
+      "caption": "Hybridization sp sp2 sp3",
+      "imageUrl": null,
+      "searchQuery": "hybridization sp sp2 sp3 orbital overlap diagram"
+    },
+    {
+      "caption": "Polar vs non-polar molecules",
+      "imageUrl": null,
+      "searchQuery": "polar nonpolar molecule dipole moment diagram"
+    },
+    {
+      "caption": "Hydrogen bonding in water",
+      "imageUrl": null,
+      "searchQuery": "hydrogen bonding water molecules intermolecular diagram"
+    },
+    {
+      "caption": "Metallic bonding electron sea",
+      "imageUrl": null,
+      "searchQuery": "metallic bonding electron sea lattice diagram"
+    },
+    {
+      "caption": "Coordinate (dative) bond",
+      "imageUrl": null,
+      "searchQuery": "coordinate dative covalent bond lone pair diagram"
+    },
+    {
+      "caption": "Lewis dot structure examples",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure water ammonia CO2 diagram"
+    },
+    {
+      "caption": "Bond angle in CH4 NH3 H2O",
+      "imageUrl": null,
+      "searchQuery": "bond angle methane ammonia water tetrahedral diagram"
+    },
+    {
+      "caption": "Resonance structures (benzene)",
+      "imageUrl": null,
+      "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    }
   ]
 }

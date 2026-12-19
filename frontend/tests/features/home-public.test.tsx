@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { HomePublic } from "@/components/home/home-public";
+import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import { NAV_SECTIONS, navMinLevel } from "@/lib/core/navigation";
 import RootPage from "@/app/page";
@@ -45,20 +46,10 @@ describe("public welcome home", () => {
     render(<HomePublic />);
     expect(screen.getByTestId("public-home")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /One calm place to learn, practise, and move forward/i }),
+      screen.getByRole("heading", { name: /Welcome to/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /^create account$/i })[0].getAttribute("href")).toBe("/signup");
     expect(screen.getAllByRole("link", { name: /^sign in$/i })[0].getAttribute("href")).toBe("/login");
-    for (const name of [
-      "A clear syllabus map",
-      "Notes, proofs, and PYQs",
-      "Interactive science",
-      "Veer study guidance",
-      "Exam-focused practice",
-      "Official references",
-    ]) {
-      expect(screen.getByRole("heading", { name })).toBeInTheDocument();
-    }
     expect(screen.getByRole("navigation", { name: "Primary public navigation" })).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
@@ -110,12 +101,12 @@ describe("public welcome home", () => {
     expect(screen.queryByText(/pending approval|account status|awaiting approval/i)).toBeNull();
   });
 
-  it("exposes an accessible FAQ and audience navigation without teachers or schools", () => {
+  it("keeps the simplified public landing focused without teachers or schools links", () => {
     render(<HomePublic />);
-    expect(screen.getByText("What can I use without signing in?")).toBeInTheDocument();
-    expect(screen.getByText(/view plans, visit Community, set study goals/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Every great journey begins with a single step/i),
+    ).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(hrefs).toContain("/parents");
     expect(hrefs).not.toContain("/teachers");
     expect(hrefs).not.toContain("/school");
     expect(screen.queryByRole("img", { name: /diagram/i })).toBeNull();
@@ -149,7 +140,7 @@ describe("public entry routing", () => {
 
 describe("visitor guide widget", () => {
   function openGuide() {
-    render(<HomePublic />);
+    render(<VisitorGuideWidget />);
     fireEvent.click(screen.getByRole("button", { name: "Open Veer AI guide" }));
     return within(screen.getByRole("dialog", { name: "Veer AI public guide" }));
   }
@@ -232,7 +223,7 @@ describe("visitor guide widget", () => {
   });
 
   it("toggles with the trigger button and closes on Escape", () => {
-    render(<HomePublic />);
+    render(<VisitorGuideWidget />);
     const trigger = screen.getByRole("button", { name: "Open Veer AI guide" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("dialog", { name: "Veer AI public guide" })).toBeNull();

@@ -100,6 +100,9 @@ describe("official sources page", () => {
 describe("disclaimer external links (Play / legal surfaces)", () => {
   for (const rel of DISCLAIMER_SURFACE_FILES) {
     it(`does not ship dead NEB hosts in ${rel}`, () => {
+      const full = path.join(repoRoot, rel);
+      // `play-store/` is gitignored and absent in CI checkouts; still strictly verify tracked files and any local copies.
+      if (rel.startsWith("play-store/") && !existsSync(full)) return;
       const text = readRepo(rel);
       for (const forbidden of FORBIDDEN_OFFICIAL_SOURCE_URL_MARKERS) {
         expect(text, `${rel} must not contain ${forbidden}`).not.toContain(forbidden);

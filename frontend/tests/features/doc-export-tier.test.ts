@@ -10,7 +10,7 @@ describe("Document export actions (Link + Print/PDF)", () => {
     expect(layout).toContain("canDocExportActions");
     expect(layout).toContain('hasLevel(user, "pro")');
     expect(layout).toContain("exportUnlocked");
-    expect(layout).toContain("Print / PDF");
+    expect(layout).toContain("Print/PDF");
     expect(layout).toContain("Link &amp; PDF");
   });
 

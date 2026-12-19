@@ -339,10 +339,25 @@ function buildClassifiedNotes(note: NoteFile): ClassifiedNoteGroup | null {
  * `keyPoints` field). Missing slots are undefined.
  */
 function buildShortcuts(note: NoteFile, formulaCount: number): readonly (string | undefined)[] {
-  if (!Array.isArray(note.keyPoints)) return new Array(formulaCount).fill(undefined) as readonly (string | undefined)[];
+  let source: readonly unknown[] =
+    Array.isArray(note.keyPoints) && note.keyPoints.some((x) => typeof x === "string" && x.trim())
+      ? note.keyPoints
+      : [];
+  if (!source.length) {
+    const classified = buildClassifiedNotes(note);
+    if (classified) {
+      source = [
+        ...classified.examTricks,
+        ...classified.conditions,
+        ...classified.hints,
+        ...classified.solvedPyqs,
+      ];
+    }
+  }
+  if (!source.length) return new Array(formulaCount).fill(undefined) as readonly (string | undefined)[];
   const out: (string | undefined)[] = [];
   for (let i = 0; i < formulaCount; i++) {
-    const kp = note.keyPoints[i];
+    const kp = source[i];
     out.push(typeof kp === "string" && kp.trim() ? kp.trim() : undefined);
   }
   return out as readonly (string | undefined)[];

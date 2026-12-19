@@ -16,7 +16,13 @@
     "## 7. Exam Application\n\n**Verified PYQ (NEB 2024): State the rules for assigning oxidation numbers. Find the oxidation number of Mn in KMnO₄ and Cr in K₂Cr₂O₇.** — Rules: (1) free elements 0; (2) monatomic ions equal their charges; (3) fluorine −1 in all compounds; (4) oxygen −2 except −1 in peroxides and +2 in OF₂; (5) hydrogen +1 except −1 in metal hydrides; (6) the sum equals the net charge. **KMnO₄:** +1 + Mn + 4(−2) = 0 → **Mn = +7**. **K₂Cr₂O₇:** 2(+1) + 2Cr + 7(−2) = 0 → **Cr = +6**.",
     "**NEB-style (2m): Find the oxidation number of S in Na₂S₄O₆ and Fe in Fe₃O₄.** — **Tetrathionate:** 2(+1) + 4S + 6(−2) = 0 → 4S = +10 → S = **+2.5** (an average: two S at 0, two at +5). **Magnetite:** 3Fe + 4(−2) = 0 → Fe = **+8/3** (FeO·Fe₂O₃: one +2, two +3).",
     "**NEB-style (2m): Identify the redox pair in 2KI + Cl₂ → 2KCl + I₂.** — Iodine: −1 in KI → 0 in I₂ (increase — oxidised; Cl₂ is the oxidising agent). Chlorine: 0 → −1 (decrease — reduced; I⁻ is the reducing agent). K⁺ and the chloride counterions are spectators at +1 throughout.",
-    "```svg Oxidation number ladder — rules that fix the numbers\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"13\" fill=\"#111827\"><text x=\"60\" y=\"55\">free element = 0 &#183; O = &#8722;2 (except peroxides &#8722;1) &#183; H = +1 (metal hydrides &#8722;1)</text><text x=\"60\" y=\"85\">F = &#8722;1 always &#183; sum = 0 (compound) or = charge (ion)</text><text x=\"60\" y=\"125\">example KMnO&#8324;: x + 4(&#8722;2) = +1 &#8594; x = +7</text><text x=\"60\" y=\"155\">example Cr&#8322;O&#8327;&#178;&#8315;: 2x + 7(&#8722;2) = &#8722;2 &#8594; x = +6</text></g><text x=\"320\" y=\"220\" text-anchor=\"middle\" fill=\"#6b7280\">increase in oxidation number = oxidation; decrease = reduction</text></svg>\n```"
+    "```svg Oxidation number ladder — rules that fix the numbers\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"13\" fill=\"#111827\"><text x=\"60\" y=\"55\">free element = 0 &#183; O = &#8722;2 (except peroxides &#8722;1) &#183; H = +1 (metal hydrides &#8722;1)</text><text x=\"60\" y=\"85\">F = &#8722;1 always &#183; sum = 0 (compound) or = charge (ion)</text><text x=\"60\" y=\"125\">example KMnO&#8324;: x + 4(&#8722;2) = +1 &#8594; x = +7</text><text x=\"60\" y=\"155\">example Cr&#8322;O&#8327;&#178;&#8315;: 2x + 7(&#8722;2) = &#8722;2 &#8594; x = +6</text></g><text x=\"320\" y=\"220\" text-anchor=\"middle\" fill=\"#6b7280\">increase in oxidation number = oxidation; decrease = reduction</text></svg>\n```",
+    "## Oxidation and reduction",
+    "Oxidation is loss of electrons / gain of oxygen / rise in oxidation number; reduction is the reverse (OIL RIG: Oxidation Is Loss, Reduction Is Gain). Both always occur together - redox reactions balance electrons. Oxidising agents (KMnO4, K2Cr2O7, Cl2) are themselves reduced; reducing agents (H2, C, metals) are themselves oxidised. Balance half-equations by atoms then charge. Oxidation states track electron ownership (e.g. S in H2SO4 = +6).",
+    "### Diagram: Oxidation number and rules for assigning oxidation - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Oxidation number and rules for assigning oxidation - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Oxidation number and rules for assigning oxidation - figure 2</text>\n</svg>\n```",
+    "### Diagram: Oxidation number and rules for assigning oxidation - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Oxidation number and rules for assigning oxidation - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Oxidation number and rules for assigning oxidation - figure 3</text>\n</svg>\n```",
+    "### Diagram: Oxidation number and rules for assigning oxidation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Oxidation number and rules for assigning oxidation - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Oxidation number and rules for assigning oxidation - figure 4</text>\n</svg>\n```",
+    "### Diagram: Oxidation number and rules for assigning oxidation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Oxidation number and rules for assigning oxidation - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Oxidation number and rules for assigning oxidation - figure 5</text>\n</svg>\n```"
   ],
   "confusion": [
     "**Check O for peroxides before anything else:** the −1 default-breaker appears in H₂O₂, Na₂O₂, BaO₂ — and in every H₂O₂ redox question.",
@@ -263,5 +269,62 @@
   },
   "numericals": [
     "Problem: Compute the oxidation number of S in H₂SO₄, S₈ and Na₂S₂O₃."
+  ],
+  "diagrams": [
+    {
+      "caption": "Oxidation state changes diagram",
+      "imageUrl": null,
+      "searchQuery": "oxidation state increase decrease oxidation reduction"
+    },
+    {
+      "caption": "Electrochemical cell (galvanic)",
+      "imageUrl": null,
+      "searchQuery": "electrochemical galvanic cell anode cathode salt bridge"
+    },
+    {
+      "caption": "Electrolytic cell diagram",
+      "imageUrl": null,
+      "searchQuery": "electrolytic cell electrolysis anode cathode diagram"
+    },
+    {
+      "caption": "Copper electrolysis diagram",
+      "imageUrl": null,
+      "searchQuery": "electrolysis copper sulfate solution diagram"
+    },
+    {
+      "caption": "Half-reaction method balancing",
+      "imageUrl": null,
+      "searchQuery": "half reaction method balancing redox equation diagram"
+    },
+    {
+      "caption": "Standard electrode potential",
+      "imageUrl": null,
+      "searchQuery": "standard electrode potential hydrogen electrode diagram"
+    },
+    {
+      "caption": "Corrosion of iron (rusting)",
+      "imageUrl": null,
+      "searchQuery": "iron rusting electrochemical corrosion diagram"
+    },
+    {
+      "caption": "Activity series of metals",
+      "imageUrl": null,
+      "searchQuery": "activity series metals reactivity displacement diagram"
+    },
+    {
+      "caption": "Fuel cell (hydrogen-oxygen)",
+      "imageUrl": null,
+      "searchQuery": "hydrogen oxygen fuel cell diagram electrode reaction"
+    },
+    {
+      "caption": "Bleaching action of chlorine",
+      "imageUrl": null,
+      "searchQuery": "bleaching chlorine hypochlorite oxidation diagram"
+    },
+    {
+      "caption": "Reduction of metal oxides (smelting)",
+      "imageUrl": null,
+      "searchQuery": "reduction metal oxide smelting blast furnace diagram"
+    }
   ]
 }
