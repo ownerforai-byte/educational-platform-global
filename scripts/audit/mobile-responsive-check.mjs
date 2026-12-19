@@ -72,8 +72,9 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   if (text.includes(ALLOW_MARKER)) continue;
 
-  // R1 — invalid responsive/state variants.
-  const invalidVariant = /(^|[^a-z0-9-])(2xs|3xs|xxs|xs):/g;
+  // R1 — invalid responsive/state variants (must precede a Tailwind utility token,
+  // not a TypeScript object/interface property like `xs: number` or `xs: 0`).
+  const invalidVariant = /(^|[^a-z0-9-])(2xs|3xs|xxs|xs):(?=[a-z0-9[!-])/g;
   for (const m of text.matchAll(invalidVariant)) {
     report(file, lineAt(text, m.index), "R1", `non-existent Tailwind variant "${m[2]}:"`);
   }

@@ -105,31 +105,30 @@ export function ModalAnimated({
   backdropBlur = 8,
 }: ModalAnimatedProps) {
   const [isAnimating, setIsAnimating] = useState(false);
-  const [shouldRender, setShouldRender] = useState(false);
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [prevOpen, setPrevOpen] = useState(isOpen);
   const backdropRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const reducedMotion = prefersReducedMotion();
 
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) setShouldRender(true);
+  }
+
   // Handle opening animation
   useEffect(() => {
     if (!isOpen) return;
-    let innerTimer = 0;
-    const outerTimer = requestAnimationFrame(() => {
-      setShouldRender(true);
-      innerTimer = requestAnimationFrame(() => {
-        setIsAnimating(true);
-      });
+    const timer = requestAnimationFrame(() => {
+      setIsAnimating(true);
     });
-    return () => {
-      cancelAnimationFrame(outerTimer);
-      cancelAnimationFrame(innerTimer);
-    };
+    return () => cancelAnimationFrame(timer);
   }, [isOpen]);
 
   // Handle closing animation
   useEffect(() => {
-    if (isOpen || !isAnimating) return;
+    if (isOpen || !shouldRender) return;
     const startTimer = requestAnimationFrame(() => {
       setIsAnimating(false);
     });
@@ -140,7 +139,7 @@ export function ModalAnimated({
       cancelAnimationFrame(startTimer);
       clearTimeout(endTimer);
     };
-  }, [isOpen, isAnimating, reducedMotion]);
+  }, [isOpen, shouldRender, reducedMotion]);
 
   // Prevent body scroll when modal open
   useEffect(() => {
