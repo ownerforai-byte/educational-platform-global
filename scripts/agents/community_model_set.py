@@ -36,7 +36,7 @@ def _request_completion(base: str, key: str, model: str, system: str, user: str,
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-        "temperature": 0.5,
+        "temperature": 1,
         "max_tokens": 4000,
     }
     if use_json_mode:
@@ -95,7 +95,12 @@ def generate_set(system: str, user: str) -> dict:
             last_preview = " ".join(raw.split())[:240]
             return parse_set(raw)
         except urllib.error.HTTPError as err:
-            last_err = str(err)
+            body_preview = ""
+            try:
+                body_preview = " ".join(err.read().decode("utf-8", "replace").split())[:240]
+            except Exception:
+                pass
+            last_err = f"{err} ({body_preview})" if body_preview else str(err)
             if use_json_mode and err.code in (400, 422):
                 use_json_mode = False
                 try:
@@ -104,7 +109,14 @@ def generate_set(system: str, user: str) -> dict:
                         raise ValueError("empty content")
                     last_preview = " ".join(raw.split())[:240]
                     return parse_set(raw)
-                except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, json.JSONDecodeError) as inner:
+                except urllib.error.HTTPError as inner_http:
+                    inner_body = ""
+                    try:
+                        inner_body = " ".join(inner_http.read().decode("utf-8", "replace").split())[:240]
+                    except Exception:
+                        pass
+                    last_err = f"{inner_http} ({inner_body})" if inner_body else str(inner_http)
+                except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as inner:
                     last_err = str(inner)
                     if isinstance(inner, (ValueError, json.JSONDecodeError)):
                         prompt = user + STRICT_JSON_REMINDER
