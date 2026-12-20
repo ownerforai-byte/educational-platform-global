@@ -71,8 +71,20 @@ export async function getUserTransactions(): Promise<CreditTransaction[]> {
   return apiFetch<CreditTransaction[]>("/api/user/credits/transactions");
 }
 
+// Only these content families are accepted by the unlock and reveal endpoints.
+const unlockKinds = [
+  "concepts", "theory", "guides", "notes", "lessons",
+  "formula", "pyqs", "sets", "examples", "exams",
+  "practice-practicals", "practicals", "drills", "mindmap", "rails",
+  "graph", "documents", "question-bank", "exports", "plans",
+] as const;
+
+export function isContentUnlockKind(kind: string): kind is ContentUnlockTarget["kind"] {
+  return unlockKinds.some(candidate => candidate === kind);
+}
+
 export interface ContentUnlockTarget {
-  kind: "concepts" | "theory" | "guides" | "notes" | "lessons" | "formula" | "pyqs" | "sets" | "examples" | "exams" | "practice-practicals" | "practicals" | "drills" | "mindmap" | "rails" | "graph" | "documents" | "question-bank" | "exports" | "plans";
+  kind: (typeof unlockKinds)[number];
   classSlug: string;
   subjectSlug: string;
   unitSlug: string;

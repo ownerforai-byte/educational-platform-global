@@ -328,9 +328,10 @@ class AiModeConsoleViewModel @Inject constructor(
         _attachments.value = emptyList()
         val modeDef = AI_CONSOLE_MODES.find { it.id == _mode.value } ?: AI_CONSOLE_MODES.first()
         val focus = consoleFocusFor(modeDef.id)
-        val history = _messages.value
-            .filter { it.text.isNotBlank() }
-            .takeLast(8)
+        // Full conversation budget (owner 2026-12-20: "ai dont lose context
+        // everywhere") — the Nepali and grammar consoles share this VM and now
+        // carry the thread instead of a flat 8-message cut.
+        val history = VeerChatViewModel.contextTurns(_messages.value)
             .map { AiChatTurn(if (it.role == ChatRole.USER) "user" else "assistant", it.text) }
         val turns = buildList {
             if (focus.isNotEmpty()) add(AiChatTurn("system", focus + STYLE_BLOCK))

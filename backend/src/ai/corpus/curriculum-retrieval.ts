@@ -733,7 +733,7 @@ export function formatRelatedPyqs(hits: CurriculumHit[]): string {
       .replace(/\s+/g, " ")
       .trim();
     if (!question) return "";
-    const year = entry.source.match(/\b(20\d{2})\b/)?.[1];
+    const year = entry.source.split("/pyqs/").pop()?.match(/\b(20\d{2})\b/)?.[1];
     const excerpt = question.length > 220 ? `${question.slice(0, 217).trimEnd()}… (excerpt)` : question;
     return `- ${year ? `NEB ${year}` : "NEB past paper (year not indexed)"}: ${excerpt}`;
   }).filter(Boolean);

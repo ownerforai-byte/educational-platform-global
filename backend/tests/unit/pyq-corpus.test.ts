@@ -133,6 +133,8 @@ describe("pyq bank — retrieval reaches the bank", () => {
   // Concept notes rightly outrank past questions for teaching (their titles
   // name the concept), so these use a wider window: the bank must be *in*
   // the grounding set a tutor pulls, not necessarily top-3.
+  const mechanicsSource = "content/archive/legacy-units-2026-12/pyqs/class-12/physics/mechanics/02-neb-2023.json";
+
   test("a projectile-range question grounds on the mechanics bank", () => {
     // Teaching notes legitimately crowd PYQs out of ranked hits; tutors still
     // pull related banks via retrieve().relatedPyqs (see buildCurriculumContext).
@@ -141,7 +143,7 @@ describe("pyq bank — retrieval reaches the bank", () => {
       12,
     );
     const grounded = [...hits, ...relatedPyqs];
-    expect(grounded.some((h) => h.entry.source.startsWith("content/pyqs/"))).toBe(true);
+    expect(grounded.some((h) => h.entry.source === mechanicsSource)).toBe(true);
   });
 
   test("a Kirchhoff-balance question grounds on the current-electricity bank", () => {
@@ -152,14 +154,14 @@ describe("pyq bank — retrieval reaches the bank", () => {
   test("an NEB-tagged question finds the bank first", () => {
     // "NEB 2023" lives in the bank path/title, not in concept notes.
     const hits = retrieveCurriculum("NEB 2023 projectile range question", 6);
-    expect(hits.some((h) => h.entry.source.startsWith("content/pyqs/"))).toBe(true);
+    expect(hits.some((h) => h.entry.source === mechanicsSource)).toBe(true);
   });
 
   test("chat gets concise, verified related PYQs alongside the concept notes", () => {
     const question = "projectile motion time of flight horizontal range";
     const result = retrieve(question, 6);
     expect(result.relatedPyqs.map((hit) => hit.entry.source)).toContain(
-      "content/pyqs/class-12/physics/mechanics/02-neb-2023.json",
+      mechanicsSource,
     );
 
     const context = buildCurriculumContext(question, 6);

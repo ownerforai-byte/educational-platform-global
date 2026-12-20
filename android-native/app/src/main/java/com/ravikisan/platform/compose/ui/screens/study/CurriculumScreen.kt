@@ -1,5 +1,8 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
+import com.ravikisan.platform.compose.ui.components.shell.StudyLink
+import com.ravikisan.platform.compose.ui.components.shell.practiceLinks
+import com.ravikisan.platform.compose.ui.components.shell.learnResources
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -1005,7 +1008,7 @@ private fun SubjectsSurface(
     val totalSubjects = if (notesSlug == null) lowerSubjects.size else liveSubjects.size
 
     SurfaceScaffold(
-        title = "My Subjects",
+        title = "Learn",
         subtitle = "$classFilter · Pick a subject to study",
     ) {
         item {
@@ -1025,13 +1028,8 @@ private fun SubjectsSurface(
             }
         }
         item { Text("$totalSubjects subjects", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        item {
-            CrossLinkBanner(
-                title = "Keep a unit ready offline",
-                detail = "Build and save an offline study pack for a subject unit on this device.",
-                action = "Open Offline Study",
-                onClick = { onNavigatePath("/downloads") },
-            )
+        item(key = "practice") {
+            StudyActions("Practice & review", practiceLinks, onNavigatePath)
         }
         when {
             state.loading && notesSlug != null -> item { LoadingMessage() }
@@ -1094,6 +1092,30 @@ private fun SubjectsSurface(
                         onClick = { onNavigatePath("/$notesSlug/${row.slug}") },
                     )
                 }
+            }
+        }
+        item(key = "reference") {
+            StudyActions("Exams, labs & reference", learnResources, onNavigatePath)
+        }
+        if (state.access == StudyAccessLevel.OWNER) item(key = "offline") {
+            CrossLinkBanner(
+                title = "Keep a unit ready offline",
+                detail = "Build and save an offline study pack for a subject unit on this device.",
+                action = "Open Offline Study",
+                onClick = { onNavigatePath("/downloads") },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StudyActions(title: String, links: List<StudyLink>, onOpen: (String) -> Unit) {
+    Column {
+        Text(title, style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            links.forEach { link ->
+                OutlinedButton(onClick = { onOpen(link.href) }) { Text(link.label) }
             }
         }
     }

@@ -3,7 +3,8 @@
 import Link from "next/link";
 
 import { useJourney } from "@/components/study/use-journey";
-import { entryStatus, topicHref } from "@/lib/progress/catalog";
+import type { ProgressEntry } from "@/types/api";
+import { latestStudyTopic, topicHref } from "@/lib/progress/catalog";
 
 /**
  * Sticky syllabus coverage for signed-in tier homes.
@@ -18,11 +19,16 @@ import { entryStatus, topicHref } from "@/lib/progress/catalog";
  * content, and under menus (z-50).
  */
 export function HomeSyllabusProgressBar() {
-  const { entries, summary, loading, failed } = useJourney();
+  const journey = useJourney();
+  return <SyllabusCoverage journey={journey} next={latestStudyTopic(journey.entries)} />;
+}
 
+export function SyllabusCoverage({ journey, next }: {
+  journey: ReturnType<typeof useJourney>;
+  next?: ProgressEntry;
+}) {
+  const { summary, loading, failed } = journey;
   if (loading || failed || !summary) return null;
-
-  const next = entries.find((entry) => entryStatus(entry) === "in_progress");
 
   return (
     <div

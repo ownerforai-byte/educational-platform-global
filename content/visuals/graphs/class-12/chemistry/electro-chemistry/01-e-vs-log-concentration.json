@@ -1,2 +1,76 @@
-{"title": "E vs log Q — Nernst plot (concentration dependence of cell EMF)", "unitSlug": "electro-chemistry", "topicSlug": "nernst-e-vs-log-concentration", "topicTitle": "Nernst Equation Graph", "relevance": 88, "notes": ["The Nernst equation $E = E^{\\circ} - \\frac{0.059}{n}\\log Q$ predicts a straight line when cell EMF E is plotted against log Q at constant temperature: slope $= -0.059/n$ V per decade, intercept $= E^{\\circ}$.", "For the Daniell cell, $Q = [Zn^{2+}]/[Cu^{2+}]$: increasing the product concentration (Q ↑) lowers the EMF linearly on a log scale; the line crosses E = E° at log Q = 0 (Q = 1).", "At equilibrium E = 0, so $\\log Q_{eq} = nE^{\\circ}/0.059$ gives the equilibrium constant — a neat graphical consequence of the same plot.", "The plot is a favourite NEB graph question because the slope directly reveals n (electrons transferred): slope −0.0295 V/decade means n = 2."]
-, "type": "graph", "order": 1, "graph": {"title": "Cell EMF vs log([Zn²⁺]/[Cu²⁺]) for the Daniell cell (E° = 1.10 V, n = 2)", "xLabel": "log Q = log([Zn²⁺]/[Cu²⁺])", "yLabel": "Cell EMF (V)", "xUnit": "log unit (dimensionless)", "yUnit": "volt (V)", "curve": "Straight line with negative slope −0.0295 V per log unit, intercept 1.10 V at log Q = 0; crosses E = 0 at log Q = 37.3.", "peak": {"x": 0, "y": 1.1, "label": "Standard conditions (Q = 1): E = E° = 1.10 V"}, "points": [{"x": -2, "y": 1.159}, {"x": -1, "y": 1.1295}, {"x": 0, "y": 1.1}, {"x": 1, "y": 1.0705}, {"x": 2, "y": 1.041}, {"x": 3, "y": 1.0115}]}, "confusion": ["❌ 'Higher reactant concentration always raises EMF.' ✅ 'EMF depends on the reaction quotient: raising Zn²⁺ (a product) lowers E, while raising Cu²⁺ (a reactant) raises it.'", "❌ 'The Nernst slope is always 0.059 V.' ✅ 'The slope is 0.059/n V; it is 0.059 V only for one-electron transfers and 0.0295 V for two-electron cells like Daniell.'", "❌ 'E = 0 means the cell is dead because reactants are used up.' ✅ 'E = 0 at equilibrium: Q has grown to K, so no net reaction occurs even though reactants remain."], "keyPoints": ["E vs log Q is linear: slope −0.059/n, intercept E°.", "Equilibrium: E = 0 and log K = nE°/0.059.", "Concentration cells have E° = 0, so all EMF comes from the concentration term."], "importantStatements": ["$E = E^{\\circ} - \\frac{0.059}{n}\\log Q$ at 298 K.", "$\\log K = \\frac{n E^{\\circ}}{0.059}$ at equilibrium."], "formulas": ["$E = E^{\\circ} - \\frac{0.059}{n}\\log Q$", "$\\Delta G = -nFE$"], "practiceQuestions": ["For a one-electron cell with E° = 0.80 V, find E at log Q = 2.", "A cell shows slope −0.059 V in an E vs log Q plot. How many electrons are transferred?", "Find K for the Daniell cell (E° = 1.10 V, n = 2) using the equilibrium condition."], "summary": "Plotting Nernst's equation as E versus log Q gives a straight line whose intercept is E° and whose slope −0.059/n reveals the electron count."}
+{
+  "title": "E vs log Q — Nernst plot (concentration dependence of cell EMF)",
+  "unitSlug": "electro-chemistry",
+  "relevance": 88,
+  "notes": [
+    "The Nernst equation $E = E^{\\circ} - \\frac{0.059}{n}\\log Q$ predicts a straight line when cell EMF E is plotted against log Q at constant temperature: slope $= -0.059/n$ V per decade, intercept $= E^{\\circ}$.",
+    "For the Daniell cell, $Q = [Zn^{2+}]/[Cu^{2+}]$: increasing the product concentration (Q ↑) lowers the EMF linearly on a log scale; the line crosses E = E° at log Q = 0 (Q = 1).",
+    "At equilibrium E = 0, so $\\log Q_{eq} = nE^{\\circ}/0.059$ gives the equilibrium constant — a neat graphical consequence of the same plot.",
+    "The plot is a favourite NEB graph question because the slope directly reveals n (electrons transferred): slope −0.0295 V/decade means n = 2."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Cell EMF vs log([Zn²⁺]/[Cu²⁺]) for the Daniell cell (E° = 1.10 V, n = 2)",
+    "xLabel": "log Q = log([Zn²⁺]/[Cu²⁺])",
+    "yLabel": "Cell EMF (V)",
+    "xUnit": "log unit (dimensionless)",
+    "yUnit": "volt (V)",
+    "curve": "Straight line with negative slope −0.0295 V per log unit, intercept 1.10 V at log Q = 0; crosses E = 0 at log Q = 37.3.",
+    "peak": {
+      "x": 0,
+      "y": 1.1,
+      "label": "Standard conditions (Q = 1): E = E° = 1.10 V"
+    },
+    "points": [
+      {
+        "x": -2,
+        "y": 1.159
+      },
+      {
+        "x": -1,
+        "y": 1.1295
+      },
+      {
+        "x": 0,
+        "y": 1.1
+      },
+      {
+        "x": 1,
+        "y": 1.0705
+      },
+      {
+        "x": 2,
+        "y": 1.041
+      },
+      {
+        "x": 3,
+        "y": 1.0115
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Higher reactant concentration always raises EMF.' ✅ 'EMF depends on the reaction quotient: raising Zn²⁺ (a product) lowers E, while raising Cu²⁺ (a reactant) raises it.'",
+    "❌ 'The Nernst slope is always 0.059 V.' ✅ 'The slope is 0.059/n V; it is 0.059 V only for one-electron transfers and 0.0295 V for two-electron cells like Daniell.'",
+    "❌ 'E = 0 means the cell is dead because reactants are used up.' ✅ 'E = 0 at equilibrium: Q has grown to K, so no net reaction occurs even though reactants remain."
+  ],
+  "keyPoints": [
+    "E vs log Q is linear: slope −0.059/n, intercept E°.",
+    "Equilibrium: E = 0 and log K = nE°/0.059.",
+    "Concentration cells have E° = 0, so all EMF comes from the concentration term."
+  ],
+  "importantStatements": [
+    "$E = E^{\\circ} - \\frac{0.059}{n}\\log Q$ at 298 K.",
+    "$\\log K = \\frac{n E^{\\circ}}{0.059}$ at equilibrium."
+  ],
+  "formulas": [
+    "$E = E^{\\circ} - \\frac{0.059}{n}\\log Q$",
+    "$\\Delta G = -nFE$"
+  ],
+  "practiceQuestions": [
+    "For a one-electron cell with E° = 0.80 V, find E at log Q = 2.",
+    "A cell shows slope −0.059 V in an E vs log Q plot. How many electrons are transferred?",
+    "Find K for the Daniell cell (E° = 1.10 V, n = 2) using the equilibrium condition."
+  ],
+  "summary": "Plotting Nernst's equation as E versus log Q gives a straight line whose intercept is E° and whose slope −0.059/n reveals the electron count."
+}

@@ -67,7 +67,7 @@ describe("SparkGate — route mode (section registry)", () => {
       "/home",
     );
     expect(heading.closest("div")).toHaveClass("grayscale");
-    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
+    expect(screen.getByText(/available to pro and above/i)).toBeInTheDocument();
   });
 
   it("matches deep routes to their section (the unit page gates like its root)", () => {
@@ -102,7 +102,7 @@ describe("SparkGate — route mode (section registry)", () => {
         name: /class 11 notes/i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
+    expect(screen.getByText(/owner access required/i)).toBeInTheDocument();
   });
 
   it("shows checking status while session/bridge is still hydrating instead of flashing unavailable", () => {
@@ -193,4 +193,13 @@ describe("SparkGate — inline mode (explicit rung)", () => {
     render(<SparkGate minLevel="plus">{CONTENT}</SparkGate>);
     expect(screen.queryByTestId("section-content")).toBeNull();
   });
+});
+
+it("keeps membership-only updates separate from earned study credits", () => {
+  session.user = { plan: "member", credits: 100 };
+  const { rerender } = render(<SparkGate membershipOnly minLevel="plus">{CONTENT}</SparkGate>);
+  expect(screen.queryByTestId("section-content")).toBeNull();
+  session.user = { plan: "plus" };
+  rerender(<SparkGate membershipOnly minLevel="plus">{CONTENT}</SparkGate>);
+  expect(screen.getByTestId("section-content")).toBeInTheDocument();
 });

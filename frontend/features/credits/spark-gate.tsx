@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "@/features/auth/hooks/use-session";
-import { ACCESS_LABELS, hasLevel, type AccessLevel } from "@/lib/core/access-level";
+import { ACCESS_LABELS, ACCESS_RANK, accessLevelFor, hasLevel, type AccessLevel } from "@/lib/core/access-level";
 import { isSectionUnlocked, sectionForPath } from "@/lib/sections";
 import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
 import { VerifyingStatus } from "@/features/auth/components/verifying-status";
@@ -29,6 +29,8 @@ export type SparkGateProps = {
   children: ReactNode;
   /** Inline gate rung. Omit in route mode so the section registry decides. */
   minLevel?: AccessLevel;
+  /** Restrict paid membership features independently of earned study credits. */
+  membershipOnly?: boolean;
   /** Heading override for the inline card. */
   title?: string;
   /** Body copy override for the inline card. */
@@ -41,6 +43,7 @@ export type SparkGateProps = {
 export function SparkGate({
   children,
   minLevel,
+  membershipOnly = false,
   title,
   description,
   compact = false,
@@ -68,14 +71,13 @@ export function SparkGate({
     return (
       <div className="mx-auto max-w-2xl px-4 py-14">
         <div
-          className="cursor-not-allowed rounded-2xl border border-border/60 bg-muted/40 p-8 text-center opacity-60 grayscale"
-          aria-disabled="true"
+          className="rounded-2xl border border-border/60 bg-muted/40 p-8 text-center grayscale"
         >
           <h1 className="text-2xl font-extrabold tracking-tight text-muted-foreground">
             {section.title}
           </h1>
           <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">
-            Will be available here soon
+            {section.minTier === "owner" ? "Owner access required" : `Available to ${ACCESS_LABELS[section.minTier]} and above`}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             {section.description}
@@ -96,7 +98,10 @@ export function SparkGate({
 
   /* Inline mode — hold the slot while the session resolves, then gate. */
   if (isLoading) return null;
-  if (hasLevel(user, minLevel)) return <>{children}</>;
+  const unlocked = membershipOnly
+    ? ACCESS_RANK[accessLevelFor(user)] >= ACCESS_RANK[minLevel]
+    : hasLevel(user, minLevel);
+  if (unlocked) return <>{children}</>;
 
   const label = `Available to ${ACCESS_LABELS[minLevel]} and above`;
 

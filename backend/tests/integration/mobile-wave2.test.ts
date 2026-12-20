@@ -1,7 +1,21 @@
 import express from "express";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Server } from "node:http";
 import mobileRouter from "../../src/api/mobile";
+
+// Supply fixture identities only. The production tier middleware decides access.
+vi.mock("../../src/middleware/auth.js", async (importOriginal) => {
+  const auth = await importOriginal<typeof import("../../src/middleware/auth.js")>();
+  return {
+    ...auth,
+    requireAuth(req: express.Request, res: express.Response, next: express.NextFunction) {
+      const plan = req.header("x-test-plan");
+      if (!plan) return res.sendStatus(401);
+      Object.assign(req, { user: { role: "member", plan } });
+      next();
+    },
+  };
+});
 
 const app = express();
 app.use("/api/mobile", mobileRouter);
@@ -32,8 +46,15 @@ describe("Mobile Wave 2 thin surfaces & knowledge endpoints", () => {
     expect(body.data.items.length).toBeGreaterThan(0);
   });
 
-  it("GET /api/mobile/changelog returns versioned entries", async () => {
-    const res = await fetch(`${baseUrl}/api/mobile/changelog`);
+  it("keeps updates out of guest and Member responses", async () => {
+    const url = baseUrl + "/api/mobile/changelog";
+    expect((await fetch(url)).status).toBe(401);
+    expect((await fetch(url, { headers: { "x-test-plan": "member" } })).status).toBe(403);
+  });
+
+  it.each(["plus", "pro"])("returns private versioned updates for %s", async (plan) => {
+    const res = await fetch(baseUrl + "/api/mobile/changelog", { headers: { "x-test-plan": plan } });
+    expect(res.headers.get("cache-control")).toContain("no-store");
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);

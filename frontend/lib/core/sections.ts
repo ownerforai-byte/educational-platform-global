@@ -115,7 +115,7 @@ export const SECTIONS: PlatformSection[] = [
   {
     id: "veer-chat",
     title: "Veer AI Chat",
-    description: "Study, Nepali, and Grammar consoles. Opens at Plus (25 sparks/day).",
+    description: "Study, Nepali, and Grammar consoles. Opens at Plus.",
     minTier: "plus",
     icon: MessageCircle,
     href: "/chat",
@@ -173,8 +173,8 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "formula-sheets",
-    title: "Formula Sheets",
-    description: "One-page formula rails per unit.",
+    title: "Legends & Key Facts",
+    description: "Key facts, common misconceptions and revision notes by topic.",
     minTier: "plus",
     icon: FunctionSquare,
     href: "/legend",
@@ -189,8 +189,8 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "progress-profile",
-    title: "Progress, Profile & Credits",
-    description: "Profile, progress, bookmarks, and the credits wallet. Opens at Plus.",
+    title: "My Space",
+    description: "Personal study tools, profile, people and account settings.",
     minTier: "plus",
     icon: TrendingUp,
     href: "/profile",
@@ -501,12 +501,13 @@ export function sectionForPath(
   overrides?: SectionTierOverrides | null,
 ): PlatformSection | undefined {
   let match: PlatformSection | undefined;
-  for (const section of applySectionOverrides(overrides)) {
+  for (const section of SECTIONS) {
     if (pathname === section.href || pathname.startsWith(`${section.href}/`)) {
       if (!match || section.href.length > match.href.length) match = section;
     }
   }
-  return match;
+  const minTier = match && overrides?.[match.id];
+  return match && minTier ? { ...match, minTier } : match;
 }
 
 /**

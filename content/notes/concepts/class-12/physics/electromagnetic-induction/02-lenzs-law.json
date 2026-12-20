@@ -1,0 +1,179 @@
+{
+  "title": "Lenz's Law",
+  "unitSlug": "electromagnetic-induction",
+  "topicSlug": "lenzs-law",
+  "topicTitle": "Lenz's Law",
+  "relevance": 100,
+  "notes": [
+    "Lenz's law says that the induced current flows so as to oppose the change in flux that produces it. It is the meaning of the minus sign in Faraday's law.",
+    "If the north pole of a magnet approaches a coil, the flux of that pole through the coil is increasing. The coil's near face becomes a north pole to repel the approaching magnet.",
+    "If the north pole is pulled away, the flux is decreasing, and the near face becomes a south pole to attract the magnet and oppose the removal.",
+    "The opposition is to the change, not to the field itself. A steady magnet in a coil induces nothing, so there is nothing to oppose.",
+    "The law is required by energy conservation. If the induced current helped the change, a tiny push would grow into a larger current and create energy.",
+    "You still need Faraday's law for the size of the emf. Lenz's law is only the direction. The right-hand grip then turns that opposing field into a current direction in the wire.",
+    "**Lenz's law — meaning classified**\n\n| Aspect | Statement | Basis |\n|---|---|---|\n| Direction | Induced current opposes change | Energy conservation |\n| Sign | Minus in Faraday law | Nature's bookkeeping |"
+  ],
+  "confusion": [
+    "❌ 'Lenz's Law creates energy.' ✅ It is a direct consequence of the *Law of Conservation of Energy*; the work done to move a magnet is converted into electrical energy.",
+    "❌ 'Lenz's law always opposes the magnetic field.' ✅ It opposes the *change in magnetic flux* that created the induced current, which may mean opposing the field or aiding it depending on the situation.",
+    "❌ 'Induced current only flows if the magnet moves.' ✅ It flows if the *magnetic flux* through the loop changes, which can happen by changing the magnet position, loop size, or field strength.",
+    "Lenz does not oppose the field. It opposes the change.",
+    "It does not give the number of volts.",
+    "A retreating pole is the opposite face from an approaching pole.",
+    "A steady magnet induces no opposing current."
+  ],
+  "practice": [
+    "Solve at least 5 problems on lenz's law from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve one flux-change EMF."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding lenz's law builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of lenz's law span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "emi",
+  "motionGraphics": "emi",
+  "examples": [
+    "Example: magnet dropped into a copper tube falls slowly — the induced current creates an opposing field (eddy-current braking), the physics of maglev brakes.",
+    "Example: pulling a magnet's N-pole away from a coil makes the coil's near face a SOUTH pole (attraction resists removal); pushing it in makes the near face NORTH (repulsion resists entry)."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Lenz's Law with suitable example.",
+    "Q2. Solve problems related to Lenz's Law.",
+    "Q3. Differentiate between various aspects of Lenz's Law.",
+    "Q4. Derive the key formula related to Lenz's Law.",
+    "Q5. What are the applications of Lenz's Law?"
+  ],
+  "summary": "Lenz's Law is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Eddy currents (solid conductors in changing flux) — applications in induction braking and their losses in transformers."
+  ],
+  "importantStatements": [
+    "Lenz's law says that the induced current flows so as to oppose the change in flux that produces it. It is the meaning of the minus sign in Faraday's law.",
+    "If the north pole of a magnet approaches a coil, the flux of that pole through the coil is increasing. The coil's near face becomes a north pole to repel the approaching magnet.",
+    "If the north pole is pulled away, the flux is decreasing, and the near face becomes a south pole to attract the magnet and oppose the removal."
+  ],
+  "importantNotes": [
+    "Lenz in the formula: ε = −dΦ/dt — the minus sign IS the law; the induced current opposes the flux change, so pushing a magnet into a coil always costs work, and the work becomes the electrical energy.",
+    "Motional emf and Lenz: ε = Blv drives a current whose BIL force opposes the rod's motion — the rod slows as it generates, the electromagnetic brake in one paragraph."
+  ],
+  "examShortTricks": [
+    "Face-polarity method: name the near face of the coil (N or S) that opposes the magnet's motion — faster than applying the right-hand rule under exam pressure.",
+    "Whenever a question asks 'why is energy conserved?', answer via Lenz: opposition means external work supplies the electrical energy."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Lenz's Law",
+    "Exam Tip 2: Practice previous year questions on Lenz's Law",
+    "Exam Tip 4: Learn the derivations for Lenz's Law thoroughly",
+    "Exam Tip 5: Review common mistakes related to Lenz's Law"
+  ],
+  "mcs": [
+    {
+      "question": "Lenz's law is a consequence of:",
+      "options": [
+        "Coulomb's law",
+        "Conservation of energy",
+        "Ampère's law",
+        "Ohm's law"
+      ],
+      "answer": "B",
+      "explanation": "Opposition costs work."
+    },
+    {
+      "question": "Motional EMF of a rod (length l, speed v, field B) is:",
+      "options": [
+        "Blv",
+        "B/lv",
+        "Bv/l",
+        "lv/B"
+      ],
+      "answer": "A",
+      "explanation": "Flux cutting rate."
+    },
+    {
+      "question": "Which statement about Lenz's Law is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Lenz's law is nature's minus sign: without it, induced currents would reinforce the change, creating runaway energy — violating conservation.",
+    "Eddy currents are Lenz's law in bulk conductors: unwanted in transformer cores (laminations reduce them) but harnessed in induction cooktops and braking."
+  ],
+  "importantTasks": [
+    "Compute one changing-flux EMF and derive one motional EMF."
+  ],
+  "mcqs": [
+    {
+      "question": "Lenz's law gives",
+      "options": [
+        "The magnitude only",
+        "The direction of the induced current",
+        "The resistance",
+        "The value of μ0"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "An approaching north pole induces",
+      "options": [
+        "A north face",
+        "A south face",
+        "No face",
+        "A steady current with no change"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "The law agrees with",
+      "options": [
+        "Creation of energy",
+        "Conservation of energy",
+        "Ohm's law only",
+        "A zero flux always"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A magnet at rest in a coil induces",
+      "options": [
+        "A large opposing current",
+        "Nothing",
+        "An infinite emf",
+        "A north pole forever"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "The north pole of a magnet is pulled out of a coil. Name the pole induced on the face the magnet is leaving, and say why.",
+      "steps": [
+        "The north-pole flux through the coil is decreasing.",
+        "Lenz's law opposes that decrease.",
+        "The face must attract the leaving north pole.",
+        "An attracting face is a south pole.",
+        "The induced current is whatever direction makes that south face, and it is zero once the flux stops changing."
+      ],
+      "answer": "A south pole, to oppose the decrease of north-pole flux."
+    }
+  ],
+  "numericals": [
+    "Problem: A coil of 100 turns, area 0.01 m², experiences B falling from 0.5 T to 0 in 0.1 s (field ⊥ coil). Find the induced EMF.",
+    "Problem: A rod of length l moves at v perpendicular to B — derive the motional EMF."
+  ],
+  "formulas": [
+    "Lenz's law: induced effects oppose the CAUSE of induction — ε = −dΦ/dt (the minus sign IS Lenz's law)",
+    "Conservation anchor: work done against the opposing force = electrical energy generated"
+  ],
+  "keyPoints": [
+    "Lenz's law: the induced current opposes the CHANGE producing it — approaching magnet repelled, departing magnet attracted; the minus sign is conservation of energy in action."
+  ]
+}

@@ -236,9 +236,10 @@ class AiSubjectClassroomViewModel @Inject constructor(
         if (content.isEmpty() || isStreaming.value) return
         _state.value = _state.value.copy(attachments = emptyList())
         val session = _state.value.activeSession
-        val history = _messages.value
-            .filter { it.text.isNotBlank() }
-            .takeLast(8)
+        // Full conversation budget (owner 2026-12-20: "ai dont lose context
+        // everywhere") — the subject classroom keeps the thread the same way
+        // Veer chat does instead of a flat 8-message cut.
+        val history = VeerChatViewModel.contextTurns(_messages.value)
             .map { AiChatTurn(if (it.role == ChatRole.USER) "user" else "assistant", it.text) }
         val turns = listOf(AiChatTurn("system", focus)) + history + AiChatTurn("user", content, images = pendingImages)
         streamReply(

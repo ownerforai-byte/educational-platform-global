@@ -1,8 +1,6 @@
 {
   "title": "Hardness removal — zeolite capacity falls as treatment time runs on",
   "unitSlug": "fundamentals-of-applied-chemistry",
-  "topicSlug": "water-softening",
-  "topicTitle": "Softening of water",
   "relevance": 88,
   "notes": [
     "The graph follows the hardness of water leaving a zeolite (permutit) softener as treatment time passes: hardness stays near zero while the exchanger is fresh, then climbs as the zeolite saturates with Ca²⁺/Mg²⁺.",
@@ -27,12 +25,30 @@
       "label": "After ~12 h the bed exhausts; by 20 h outlet hardness reaches ≈320 ppm (near feed hardness 350 ppm) — regenerate with brine"
     },
     "points": [
-      {"x": 0, "y": 0},
-      {"x": 4, "y": 5},
-      {"x": 8, "y": 10},
-      {"x": 12, "y": 40},
-      {"x": 16, "y": 180},
-      {"x": 20, "y": 320}
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 10
+      },
+      {
+        "x": 12,
+        "y": 40
+      },
+      {
+        "x": 16,
+        "y": 180
+      },
+      {
+        "x": 20,
+        "y": 320
+      }
     ]
   },
   "confusion": [

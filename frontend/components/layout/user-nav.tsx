@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { STUDY_NAV_ENABLED } from "@/lib/core/study-navigation";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS, accessLevelFor, type AccessLevel } from "@/lib/core/access-level";
 import {
@@ -131,7 +132,7 @@ export function UserNav() {
               className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-foreground hover:bg-muted transition-colors font-medium"
             >
               <User className="h-3.5 w-3.5 text-primary" />
-              <span>My Profile</span>
+              <span>{STUDY_NAV_ENABLED ? "My Space" : "My Profile"}</span>
             </Link>
 
             <Link

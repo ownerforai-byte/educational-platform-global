@@ -4,7 +4,7 @@ import { Lightbulb, BookOpen, FileText, TrendingUp, Construction } from "lucide-
 import { EmptyState } from "@/components/content/empty-state";
 
 export const metadata = {
-  title: "Legend & Key Facts",
+  title: "Legends & Key Facts",
   description: "Complete concept library — key facts, formulas, confusions, and practice from all 6 subjects.",
 };
 
@@ -32,7 +32,7 @@ export default async function LegendPage() {
               <Lightbulb className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Legend &amp; Key Facts</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Legends &amp; Key Facts</h1>
               <p className="text-sm text-muted-foreground mt-0.5">
                 Complete concept library — {totalTopics} topics across {subjects.filter((s) => s.classSlug === "class-11-notes").length} class tracks
               </p>

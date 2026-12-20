@@ -5,9 +5,7 @@ Native client built under the parallel-delivery mandate in
 
 **Status tracker / resume point: [`docs/guides/android-native-STATUS.md`](../docs/guides/android-native-STATUS.md) — read it first.**
 
-- Legacy Play app (`android-twa/android`, Java + WebView) is untouched and stays
-  the production artifact until Phase 8 promotion.
-- This project installs side-by-side in dev as `com.ravikisan.platform.compose`.
+- The Compose namespace is `com.ravikisan.platform.compose` and the application ID is `com.ravikisan.platform`. Verify the active variant before installing over an existing app.
 
 ## Build
 
@@ -45,9 +43,7 @@ Registered in `AndroidManifest.xml` + `navigation/DeepLinks`:
 See [`docs/guides/android-native-play-checklist.md`](../docs/guides/android-native-play-checklist.md)
 for the full Phase 8 promotion checklist. Summary:
 
-- Dev builds install side-by-side as `com.ravikisan.platform.compose`; promotion
-  flips `applicationId` to `com.ravikisan.platform` with a monotonic `versionCode`
-  above the legacy TWA's highest.
+- Check `app/build.gradle.kts` for the application ID and version. Bump both versionCode and versionName before each release build.
 - Keystore / `key.properties` / `google-services.json` stay out of git forever.
 - Signing is done locally by the owner; CI only assembles debug APKs.
 
@@ -59,6 +55,6 @@ app/src/main/java/com/ravikisan/platform/compose/
 ├── MainActivity.kt     # single-activity Compose host
 ├── navigation/         # NavHost, typed routes
 └── ui/
-    ├── screens/        # Home (placeholder), Settings (Phase 1 port)
-    └── theme/          # placeholder tokens — replace in UX pass
+    ├── screens/        # Home, Learn, exams, practice, AI, community and account screens
+    └── theme/          # shared Compose theme and tokens
 ```

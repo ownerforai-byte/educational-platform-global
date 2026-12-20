@@ -1,0 +1,209 @@
+{
+  "title": "Alkanes",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "alkanes-12",
+  "topicTitle": "Alkanes",
+  "relevance": 100,
+  "notes": [
+    "**Alkanes:** This topic covers the fundamental concepts of alkanes in the chemistry curriculum.",
+    "Understanding alkanes is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to alkanes should be memorized and practiced regularly.",
+    "**Alkanes — reactions classified**\n\n| Reaction | Condition | Product |\n|---|---|---|\n| Halogenation | UV light | Substituted halide |\n| Combustion | Excess O2 | CO2 + H2O |\n| Aromatisation | Cr2O3, heat | Benzene (n-hexane) |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in alkanes.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on alkanes from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
+    "Understanding alkanes builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of alkanes span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "hydrocarbons-12",
+  "motionGraphics": "hydrocarbons-12",
+  "examples": [
+    "Example: methane chlorination gives CH₃Cl : CH₂Cl₂ : CHCl₃ : CCl₄ in roughly 1 : 2 : 3 : 4 proportions under ordinary conditions — controlling the Cl₂/CH₄ ratio enriches the mono-product.",
+    "Example: Kolbe electrolysis of sodium acetate: anode 2CH₃COO⁻ − 2e⁻ → C₂H₆ + 2CO₂; cathode 2H₂O + 2e⁻ → H₂ + 2OH⁻."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Alkanes with suitable example.",
+    "Q2. Solve problems related to Alkanes.",
+    "Q3. Differentiate between various aspects of Alkanes.",
+    "Q4. Derive the key formula related to Alkanes.",
+    "Q5. What are the applications of Alkanes?"
+  ],
+  "summary": "Alkanes is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Newman vs sawhorse projections both show conformations — practise converting between them for diagram marks.",
+    "Alkanes are inert because C–C and C–H σ bonds are strong and non-polar — their reactions need UV, heat or catalysts."
+  ],
+  "importantStatements": [
+    "Alkanes undergo substitution rather than addition because their strong, non-polar sigma bonds leave no site of high electron density for electrophiles.",
+    "The stability of the staggered conformation of ethane results from minimum repulsion between bonding electron pairs on adjacent carbons."
+  ],
+  "importantNotes": [
+    "Staggered ethane is ~12.5 kJ/mol below eclipsed — free rotation with an energy barrier.",
+    "Alkane halogenation needs UV: homolysis of X₂ starts the radical chain."
+  ],
+  "examShortTricks": [
+    "Combustion numericals: count C and H to balance — C₃H₈ + 5O₂ → 3CO₂ + 4H₂O comes straight from (3n+1)/2 with n = 3.",
+    "For isomer counts of alkanes: C₄H₁₀ = 2, C₅H₁₂ = 3, C₆H₁₄ = 5 — memorise the ladder."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Alkanes",
+    "Exam Tip 2: Practice previous year questions on Alkanes",
+    "Exam Tip 4: Learn the derivations for Alkanes thoroughly",
+    "Exam Tip 5: Review common mistakes related to Alkanes"
+  ],
+  "mcs": [
+    {
+      "question": "The most stable conformer of ethane is:",
+      "options": [
+        "Eclipsed",
+        "Staggered",
+        "Gauche",
+        "All equal"
+      ],
+      "answer": "B",
+      "explanation": "Bond repulsion minimised at 60° dihedral separation."
+    },
+    {
+      "question": "Alkanes undergo halogenation by:",
+      "options": [
+        "Electrophilic addition",
+        "Free-radical substitution",
+        "Nucleophilic substitution",
+        "Elimination"
+      ],
+      "answer": "B",
+      "explanation": "UV-initiated radical chain replacing H by X."
+    },
+    {
+      "question": "Controlled oxidation of methane can give:",
+      "options": [
+        "CO₂ only",
+        "Methanol/formaldehyde",
+        "Ethane",
+        "Acetylene"
+      ],
+      "answer": "B",
+      "explanation": "Partial oxidation inserts oxygen without full combustion."
+    },
+    {
+      "question": "Which statement about Alkanes is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Conformational isomerism of ethane: staggered (12.5 kJ/mol lower) vs eclipsed forms separated by a small rotational barrier — Newman projections are the standard depiction.",
+    "Alkanes are inert because C–C and C–H σ bonds are strong and non-polar — 'paraffin' (little affinity); they react only by radical substitution, combustion and cracking."
+  ],
+  "importantTasks": [
+    "Draw Newman projections of ethane through one full 360° rotation and mark energy maxima/minima.",
+    "Write the combustion enthalpy calculation for one mole of propane."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe conformational isomerism in ethane.",
+      "steps": [
+        "Rotation about the C–C σ bond",
+        "Staggered (60° dihedral) — minimum energy",
+        "Eclipsed (0°) — maximum, repulsion between bonds"
+      ],
+      "answer": "Staggered and eclipsed conformers, interconverting freely (energy barrier ~12.5 kJ/mol)."
+    },
+    {
+      "id": "2",
+      "question": "Write the free-radical halogenation of methane fully.",
+      "steps": [
+        "Initiation: Cl₂ → 2Cl• (UV)",
+        "Propagation: Cl• + CH₄ → CH₃• + HCl; CH₃• + Cl₂ → CH₃Cl + Cl•",
+        "Termination: CH₃• + Cl• → CH₃Cl (also Cl•+Cl•, CH₃•+CH₃•)"
+      ],
+      "answer": "Chain reaction giving CH₃Cl (then CH₂Cl₂, CHCl₃, CCl₄ in succession)."
+    },
+    {
+      "id": "3",
+      "question": "State the products of controlled oxidation of methane and complete combustion.",
+      "steps": [
+        "Controlled (MoO₃): CH₃OH or HCHO",
+        "Complete: CO₂ + 2H₂O + 890 kJ/mol",
+        "Incomplete: C (soot) or CO"
+      ],
+      "answer": "CH₃OH/HCHO; CO₂ + H₂O; soot/CO if O₂ limited."
+    }
+  ],
+  "numericals": [
+    "Combustion of 16 g CH₄ releases 890 kJ → 4 g gives 222.5 kJ (heat-per-gram scaling).",
+    "Conformer energy: eclipsed ethane is ~12.5 kJ/mol above staggered — the barrier to rotation."
+  ],
+  "mcqs": [
+    {
+      "question": "The most stable conformer of ethane is:",
+      "options": [
+        "Eclipsed",
+        "Staggered",
+        "Gauche",
+        "All equal"
+      ],
+      "answer": "B",
+      "explanation": "Bond repulsion minimised at 60° dihedral separation."
+    },
+    {
+      "question": "Alkanes undergo halogenation by:",
+      "options": [
+        "Electrophilic addition",
+        "Free-radical substitution",
+        "Nucleophilic substitution",
+        "Elimination"
+      ],
+      "answer": "B",
+      "explanation": "UV-initiated radical chain replacing H by X."
+    },
+    {
+      "question": "Controlled oxidation of methane can give:",
+      "options": [
+        "CO₂ only",
+        "Methanol/formaldehyde",
+        "Ethane",
+        "Acetylene"
+      ],
+      "answer": "B",
+      "explanation": "Partial oxidation inserts oxygen without full combustion."
+    },
+    {
+      "question": "Which statement about Alkanes is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "formulas": [
+    "General formula CₙH₂ₙ₊₂; combustion: CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O",
+    "Wurtz: 2RX + 2Na →(dry ether) R–R + 2NaX; decarboxylation: CH₃COONa + NaOH(CaO) → CH₄ + Na₂CO₃",
+    "Free-radical halogenation: CH₄ + Cl₂ →(hv) CH₃Cl + HCl (chain: init/prop/termination)"
+  ],
+  "keyPoints": [
+    "Conformations of ethane: staggered (12.5 kJ/mol lower) vs eclipsed — rotation is free but not equal; the staggered minimum is why Newman projections always draw it first.",
+    "Combustion completeness decides the products: CH₄ + 2O₂ → CO₂ + 2H₂O (blue flame) vs limited oxygen giving CO and soot (yellow flame) — the Bunsen air-hole is combustion stoichiometry made visible.",
+    "Free-radical halogenation runs chain steps: initiation (Cl₂ —light→ 2Cl·), propagation (Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·), termination (radical + radical) — UV switches it on, and one photon can propagate thousands of steps.",
+    "Selectivity: bromination is more selective than chlorination (3° : 2° : 1° ≈ 1600 : 82 : 1 for Br vs 5.2 : 3.9 : 1 for Cl) — chlorine is faster and sloppier, bromine slower and choosier."
+  ]
+}

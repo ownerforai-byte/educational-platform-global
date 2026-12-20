@@ -1,8 +1,6 @@
 {
   "title": "Enzyme activity vs temperature — the bell curve",
   "unitSlug": "biomolecules",
-  "topicSlug": "enzyme-activity-vs-temperature",
-  "topicTitle": "Enzyme activity and temperature",
   "relevance": 88,
   "notes": [
     "Enzyme-catalysed rate rises with temperature because molecules move faster and collide more often — until the enzyme denatures.",
@@ -25,13 +23,34 @@
       "label": "Optimum activity ≈ 37 °C (human body temperature); denaturation dominates above ≈ 50 °C"
     },
     "points": [
-      {"x": 0, "y": 5},
-      {"x": 20, "y": 45},
-      {"x": 37, "y": 100},
-      {"x": 45, "y": 85},
-      {"x": 55, "y": 30},
-      {"x": 65, "y": 8},
-      {"x": 80, "y": 0}
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 20,
+        "y": 45
+      },
+      {
+        "x": 37,
+        "y": 100
+      },
+      {
+        "x": 45,
+        "y": 85
+      },
+      {
+        "x": 55,
+        "y": 30
+      },
+      {
+        "x": 65,
+        "y": 8
+      },
+      {
+        "x": 80,
+        "y": 0
+      }
     ]
   },
   "confusion": [

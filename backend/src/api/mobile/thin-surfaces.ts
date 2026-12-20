@@ -1,3 +1,4 @@
+import { requireAuth, requireAccessTier } from "../../middleware/auth.js";
 import { Router, type Request, type Response } from "express";
 
 /**
@@ -45,6 +46,16 @@ router.get("/announcements", (_req: Request, res: Response) => {
 
 // ── Changelog ───────────────────────────────────────────────────────────────
 const CHANGES = [
+  {
+    version: "2.11.0",
+    date: "Dec 20, 2026",
+    type: "feature",
+    entries: [
+      "Find practice, revision and exams together in Learn.",
+      "Open My Space for personal study tools, people and account settings.",
+      "Legends & Key Facts and Formula Sheets now have distinct names.",
+    ],
+  },
   {
     version: "2.10.0",
     date: "Dec 2026",
@@ -160,8 +171,8 @@ const CHANGES = [
   },
 ];
 
-router.get("/changelog", (_req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "public, max-age=300");
+router.get("/changelog", requireAuth, requireAccessTier("plus"), (_req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "private, no-store");
   res.json({ ok: true, data: { items: CHANGES } });
 });
 

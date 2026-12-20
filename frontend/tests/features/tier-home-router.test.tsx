@@ -30,13 +30,12 @@ describe("TierHomeRouter", () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("redirects a guest at /home to the canonical public home", async () => {
+  it("keeps a guest on /home with the guest home instead of redirecting to /", async () => {
     session.isLoading = false;
-    render(<TierHomeRouter redirectGuest />);
+    render(<TierHomeRouter />);
 
-    expect(screen.getByRole("status", { name: "Opening your study home" })).toBeInTheDocument();
-    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
-    expect(screen.queryByTestId("public-home")).toBeNull();
+    expect(screen.getByTestId("public-home")).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalledWith("/");
   });
 
   it("sends a signed-in viewer directly to the member home", async () => {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState, useRef, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { PrivateProfileDashboard } from "@/features/profile/private-profile-dashboard";
 import { InfoOverviewBoard } from "@/features/profile/info-boards";
@@ -14,13 +14,24 @@ import {
 } from "@/lib/api/profile";
 
 /**
- * /profile — Info. The workspace classifies study, people, details and account
+ * /profile — My Space. The workspace classifies study, people, details and account
  * onto their own pages. "My Profile" opens the full private record.
  */
 export default function ProfilePage() {
+  const { user } = useSession();
+  return (
+    <Suspense fallback={<div role="status" className="p-6 text-sm">Loading My Space…</div>}>
+      <ProfileWorkspace key={user?.id} />
+    </Suspense>
+  );
+}
+
+function ProfileWorkspace() {
   const router = useRouter();
+  const params = useSearchParams();
+  const openedFromWorkspace = useRef(false);
   const { user, isLoading } = useSession();
-  const [view, setView] = useState<"info" | "profile">("info");
+  const showRecord = params.get("view") === "record";
   const [media, setMedia] = useState<PublicProfile | null>(null);
   const [stats, setStats] = useState<ProfileStats | null>(null);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
@@ -64,20 +75,26 @@ export default function ProfilePage() {
     [],
   );
 
-  if (view === "profile") {
+  if (showRecord && user && !isLoading) {
     return (
       <PrivateProfileDashboard
         media={media}
         stats={stats}
         storage={storage}
         onMediaChanged={handleMediaChanged}
-        onBack={() => setView("info")}
+        onBack={() => {
+          if (openedFromWorkspace.current) router.back();
+          else router.replace("/profile");
+        }}
       />
     );
   }
 
   return (
-    <InfoWorkspace onOpenRecord={() => setView("profile")}>
+    <InfoWorkspace onOpenRecord={() => {
+      openedFromWorkspace.current = true;
+      router.push("/profile?view=record");
+    }}>
       <InfoOverviewBoard />
     </InfoWorkspace>
   );

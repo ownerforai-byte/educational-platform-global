@@ -35,6 +35,10 @@ vi.mock("@/features/auth/hooks/use-session", () => ({
   useSession: () => ({ user: session.user, isLoading: false, logoutUser: vi.fn(), refresh: vi.fn() }),
 }));
 
+vi.mock("@/lib/hooks/use-section-tiers", () => ({
+  useSectionTierOverrides: () => ({}),
+}));
+
 vi.mock("@/components/study/use-journey", () => ({
   useJourney: () => ({
     entries: [
@@ -104,18 +108,23 @@ describe("tier desk", () => {
     // Desk pulse: continue tile pulls the in-progress topic from the journey.
     expect(screen.getByText("Laws of Motion")).toBeInTheDocument();
     expect(screen.getByText("12 / 696")).toBeInTheDocument();
+    const shortcuts = screen.getByRole("navigation", { name: "Study shortcuts" });
+    expect(within(shortcuts).getAllByRole("link")).toHaveLength(4);
+    expect(within(shortcuts).getByText("Class 11")).toHaveAttribute("href", "/class-11-notes");
   });
 
   it("keeps the hardcoded tier split — member shows the simplified welcome with Community link", () => {
     render(<MemberHome rails={<div data-testid="subject-rails" />} />);
 
     expect(screen.getByRole("heading", { name: /^welcome$/i })).toBeInTheDocument();
-    expect(screen.getByText(/will be available here soon/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /set your study goals/i })).toHaveAttribute("href", "/onboarding");
+    expect(screen.queryByText("Laws of Motion")).not.toBeInTheDocument();
     expect(document.querySelectorAll('[aria-disabled="true"]').length).toBe(0);
     expect(screen.getByRole("link", { name: /^go$/i })).toHaveAttribute("href", "/ai/community");
   });
 
   it("feeds each rung its own interface", () => {
+    session.user = { id: "u1", role: "plus", plan: "plus" };
     const { unmount: un1 } = render(<PlusHome rails={<div data-testid="subject-rails" />} />);
     expect(screen.getByText("Plus interface")).toBeInTheDocument();
     expect(
@@ -123,6 +132,7 @@ describe("tier desk", () => {
     ).toBeInTheDocument();
     un1();
 
+    session.user = { id: "u1", role: "pro", plan: "pro" };
     const { unmount: un2 } = render(<ProHome rails={<div data-testid="subject-rails" />} />);
     expect(screen.getByText("Pro interface")).toBeInTheDocument();
     expect(
@@ -130,6 +140,7 @@ describe("tier desk", () => {
     ).toBeInTheDocument();
     un2();
 
+    session.user = { id: "u1", role: "owner", email: "owner@example.com" };
     render(<OwnerHome rails={<div data-testid="subject-rails" />} />);
     expect(screen.getByText("Owner interface")).toBeInTheDocument();
     expect(
@@ -145,9 +156,10 @@ describe("tier dashboard", () => {
     render(<DashboardView />);
 
     expect(screen.getByText("Member dashboard")).toBeInTheDocument();
-    // At member, locked destinations are muted chips, open ones are links.
-    expect(document.querySelectorAll('[aria-disabled="true"]').length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/home");
+    const shortcuts = within(screen.getByRole("navigation", { name: "Quick start" }));
+    expect(shortcuts.getByRole("link", { name: "Community" })).toHaveAttribute("href", "/ai/community");
+    expect(shortcuts.queryByRole("link", { name: "Practice" })).toBeNull();
+    expect(shortcuts.getAllByRole("link").length).toBeLessThanOrEqual(4);
   });
 
   it("opens everything for the owner rung", () => {

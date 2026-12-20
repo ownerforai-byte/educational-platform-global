@@ -1,8 +1,6 @@
 {
   "title": "Degree of unsaturation vs hydrogen count for fixed carbon number",
   "unitSlug": "hydrocarbons",
-  "topicSlug": "degree-of-unsaturation-vs-hydrogen-count",
-  "topicTitle": "DoU vs hydrogen count",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is the number of hydrogen atoms per 6 carbons (6 to 14); y-axis is the degree of unsaturation (0 to 4) of $C_6H_x$.",
@@ -18,14 +16,35 @@
     "yLabel": "Degree of unsaturation",
     "xUnit": "H atoms",
     "yUnit": "DoU",
-    "curve": { "type": "straight descending line, slope −1/2 per H (DoU = (14 − x)/2)" },
-    "peak": { "x": 6, "y": 4, "label": "C₆H₆ (benzene): DoU = 4 — ring plus three double bonds" },
+    "curve": {
+      "type": "straight descending line, slope −1/2 per H (DoU = (14 − x)/2)"
+    },
+    "peak": {
+      "x": 6,
+      "y": 4,
+      "label": "C₆H₆ (benzene): DoU = 4 — ring plus three double bonds"
+    },
     "points": [
-      { "x": 14, "y": 0 },
-      { "x": 12, "y": 1 },
-      { "x": 10, "y": 2 },
-      { "x": 8, "y": 3 },
-      { "x": 6, "y": 4 }
+      {
+        "x": 14,
+        "y": 0
+      },
+      {
+        "x": 12,
+        "y": 1
+      },
+      {
+        "x": 10,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      }
     ]
   },
   "confusion": [

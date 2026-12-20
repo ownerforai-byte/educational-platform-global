@@ -65,6 +65,7 @@ data class HomeUiState(
     val streak: Int = 0,
     /** Days to the goal exam date, null when no goal is set. */
     val examDays: Int? = null,
+    val goalClass: String? = null,
     val avatarUrl: String? = null,
     val sparks: Int = 0,
     val level: ScholarLevelInfo = calculateScholarLevel(0),
@@ -158,7 +159,8 @@ class HomeViewModel @Inject constructor(
         val streakRaw = streakStore.readRaw()
         val streak = streakFromRaw(streakRaw, LocalDate.now().toString()).count
         val goalsRaw = goalsStore.readRaw()
-        val examDays = daysUntilExam(decodeGoalsPreservingSubjectKeys(goalsRaw), LocalDate.now())
+        val goals = decodeGoalsPreservingSubjectKeys(goalsRaw)
+        val examDays = daysUntilExam(goals, LocalDate.now())
 
         val progress = progressRepository.loadProgress()
         val entries = when (progress) {
@@ -188,6 +190,7 @@ class HomeViewModel @Inject constructor(
         _state.value = _state.value.copy(
             streak = streak,
             examDays = examDays,
+            goalClass = goals.subjects.firstOrNull()?.substringBefore('/'),
             summary = summary,
             nextTopicTitle = next?.topic?.title ?: next?.topicSlug,
             nextUnitId = nextUnitId,

@@ -1,8 +1,6 @@
 {
   "title": "Energy profile comparison — SN1 (two-step) vs SN2 (one-step)",
   "unitSlug": "fundamental-principles-of-organic-chemistry",
-  "topicSlug": "energy-profile-sn1-vs-sn2",
-  "topicTitle": "Reaction coordinate energy profiles",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is reaction coordinate (progress); y-axis is potential energy; reactants and products drawn at the same level for a fair comparison.",
@@ -18,14 +16,35 @@
     "yLabel": "Potential energy",
     "xUnit": "reaction progress",
     "yUnit": "kJ/mol",
-    "curve": { "type": "double-hump profile with intermediate valley (SN1, first hump higher); SN2 drawn alongside as a single higher hump" },
-    "peak": { "x": 1, "y": 110, "label": "SN1 first (rate-determining) transition state at 110 kJ/mol" },
+    "curve": {
+      "type": "double-hump profile with intermediate valley (SN1, first hump higher); SN2 drawn alongside as a single higher hump"
+    },
+    "peak": {
+      "x": 1,
+      "y": 110,
+      "label": "SN1 first (rate-determining) transition state at 110 kJ/mol"
+    },
     "points": [
-      { "x": 0, "y": 0 },
-      { "x": 1, "y": 110 },
-      { "x": 2, "y": 60 },
-      { "x": 3, "y": 85 },
-      { "x": 4, "y": 0 }
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 110
+      },
+      {
+        "x": 2,
+        "y": 60
+      },
+      {
+        "x": 3,
+        "y": 85
+      },
+      {
+        "x": 4,
+        "y": 0
+      }
     ]
   },
   "confusion": [

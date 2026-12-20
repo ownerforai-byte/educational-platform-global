@@ -1,8 +1,6 @@
 {
   "title": "Quadratic function family — how $D$ moves the parabola",
   "unitSlug": "algebra",
-  "topicSlug": "curve-sketching",
-  "topicTitle": "Curve sketching: odd and even functions, periodicity, symmetry, monotonicity; graphs of quadratic, cubic and rational functions",
   "relevance": 96,
   "notes": [
     "Every quadratic $y = ax^2 + bx + c$ ($a \\ne 0$) is a **parabola** opening up when $a > 0$ and down when $a < 0$. Completing the square writes it as $y = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}$ with vertex $\\left(-\\frac{b}{2a}, -\\frac{D}{4a}\\right)$ and axis of symmetry $x = -\\frac{b}{2a}$.",
@@ -95,7 +93,12 @@
   "mcs": [
     {
       "question": "The vertex of $y = x^2 - 6x + 5$ is",
-      "options": ["(3, −4)", "(3, 4)", "(−3, −4)", "(3, 5)"],
+      "options": [
+        "(3, −4)",
+        "(3, 4)",
+        "(−3, −4)",
+        "(3, 5)"
+      ],
       "answer": "A"
     },
     {
@@ -110,19 +113,34 @@
     },
     {
       "question": "The y-intercept of $y = 3x^2 - 7x + 2$ is",
-      "options": ["−7", "3", "2", "−2"],
+      "options": [
+        "−7",
+        "3",
+        "2",
+        "−2"
+      ],
       "answer": "C"
     },
     {
       "question": "The maximum value of $y = -x^2 + 4x - 1$ is",
-      "options": ["3", "−3", "1", "4"],
+      "options": [
+        "3",
+        "−3",
+        "1",
+        "4"
+      ],
       "answer": "A"
     }
   ],
   "mcqs": [
     {
       "question": "The vertex of $y = x^2 - 6x + 5$ is",
-      "options": ["(3, −4)", "(3, 4)", "(−3, −4)", "(3, 5)"],
+      "options": [
+        "(3, −4)",
+        "(3, 4)",
+        "(−3, −4)",
+        "(3, 5)"
+      ],
       "answer": "A"
     },
     {
@@ -137,12 +155,22 @@
     },
     {
       "question": "The y-intercept of $y = 3x^2 - 7x + 2$ is",
-      "options": ["−7", "3", "2", "−2"],
+      "options": [
+        "−7",
+        "3",
+        "2",
+        "−2"
+      ],
       "answer": "C"
     },
     {
       "question": "The maximum value of $y = -x^2 + 4x - 1$ is",
-      "options": ["3", "−3", "1", "4"],
+      "options": [
+        "3",
+        "−3",
+        "1",
+        "4"
+      ],
       "answer": "A"
     }
   ],

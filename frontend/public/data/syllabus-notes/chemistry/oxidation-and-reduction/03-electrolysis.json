@@ -1,0 +1,247 @@
+{
+  "title": "03 ELECTROLYSIS",
+  "unitSlug": "oxidation-and-reduction",
+  "topicSlug": "03-electrolysis",
+  "topicTitle": "03 electrolysis",
+  "notes": [
+    "Oxidation = loss of electrons, Reduction = gain of electrons.",
+    "Oxidizing agent accepts electrons, reducing agent donates.",
+    "Electrochemical cells convert chemical energy to electrical.",
+    "Faraday's laws relate charge to mass deposited.",
+    "**Electrolytic cell — parts classified**\n\n| Part | Charge | Role |\n|---|---|---|\n| Cathode | Negative in electrolysis | Reduction happens here |\n| Anode | Positive in electrolysis | Oxidation happens here |\n| Electrolyte | Mobile ions | Carries current inside |\n| External battery | Drives non-spontaneous flow | Energy input |",
+    "## Oxidation and reduction",
+    "Oxidation is loss of electrons / gain of oxygen / rise in oxidation number; reduction is the reverse (OIL RIG: Oxidation Is Loss, Reduction Is Gain). Both always occur together - redox reactions balance electrons. Oxidising agents (KMnO4, K2Cr2O7, Cl2) are themselves reduced; reducing agents (H2, C, metals) are themselves oxidised. Balance half-equations by atoms then charge. Oxidation states track electron ownership (e.g. S in H2SO4 = +6).",
+    "### Diagram: Electrolysis - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis - figure 1</text>\n</svg>\n```",
+    "### Diagram: Electrolysis - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis - figure 2</text>\n</svg>\n```",
+    "### Diagram: Electrolysis - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis - figure 3</text>\n</svg>\n```",
+    "### Diagram: Electrolysis - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis - figure 4</text>\n</svg>\n```",
+    "### Diagram: Electrolysis - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+    "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+    "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+    "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes.",
+    "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only.",
+    "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity.",
+    "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways.",
+    "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll).",
+    "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions.",
+    "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis.",
+    "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships.",
+    "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat.",
+    "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels.",
+    "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers.",
+    "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen.",
+    "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin).",
+    "❌ Viruses are living organisms. ✅ Viruses are acellular — they cannot reproduce without a host and lack metabolism.",
+    "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition).",
+    "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane.",
+    "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change.",
+    "❌ Evolution is goal-oriented. ✅ Evolution has no goal; it acts on random variation filtered by selection.",
+    "❌ Homologous and analogous structures mean the same thing. ✅ Homologous = common ancestry (divergent); Analogous = similar function, different origin (convergent).",
+    "❌ Fossils are preserved bones only. ✅ Fossils include impressions, trace fossils, amber-preserved organisms, and molecular fossils.",
+    "❌ Lamarckism is completely wrong. ✅ Lamarck's inheritance of acquired characteristics is largely rejected, but epigenetics shows some environmental effects can be inherited.",
+    "❌ Five-kingdom classification is outdated. ✅ Six-kingdom (adding Archaea) and phylogenetic systems are more current, but five-kingdom remains useful for education.",
+    "❌ Binomial nomenclature names change frequently. ✅ Names are stable once formally published; changes require formal revision by taxonomic authorities.",
+    "❌ All algae are aquatic. ✅ Some algae live in soil, on tree bark, or in symbiotic relationships (lichens).",
+    "❌ Bryophytes have vascular tissue. ✅ Bryophytes (mosses, liverworts, hornworts) lack true vascular tissue (xylem/phloem).",
+    "❌ Gymnosperms produce flowers. ✅ Gymnosperms have naked seeds in cones; angiosperms produce flowers and enclosed seeds.",
+    "❌ Double fertilization occurs in gymnosperms. ✅ Double fertilization (zygote + endosperm) is unique to angiosperms.",
+    "❌ Earthworms have an open circulatory system. ✅ Earthworms have a closed circulatory system with dorsal and ventral vessels.",
+    "❌ Frogs breathe only through lungs. ✅ Frogs use cutaneous respiration (skin), buccal cavity, and lungs.",
+    "❌ Conservation only means protecting animals. ✅ Conservation includes genetic, species, and ecosystem diversity; in-situ and ex-situ strategies.",
+    "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
+  ],
+  "examples": [
+    "Zn+Cu²⁺→Zn²⁺+Cu (electrochemical cell)"
+  ],
+  "formulas": [],
+  "importantNotes": [
+    "Important note regarding 03 electrolysis."
+  ],
+  "importantStatements": [
+    "Electrolysis obeys Faraday's laws: the mass deposited is proportional to charge passed and to equivalent weight — 1 faraday (96,500 C) deposits one mole of electrons' worth of any ion, a universal conversion constant."
+  ],
+  "importantTasks": [
+    "Explain electrolysis of molten NaCl with electrode products: Na⁺ gains an electron at the cathode (Na⁺ + e⁻ → Na, reduction), Cl⁻ loses one at the anode (2Cl⁻ → Cl₂ + 2e⁻, oxidation) — then contrast aqueous brine, where water competes and H₂ evolves at the cathode instead."
+  ],
+  "keyPoints": [
+    "Electrolysis reverses spontaneity: the external battery forces reduction at the cathode (−) and oxidation at the anode (+) — the opposite sign convention from galvanic cells, the single most-examined trap in the chapter."
+  ],
+  "mcs": [
+    {
+      "question": "During electrolysis, oxidation occurs at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Electron removal."
+    },
+    {
+      "question": "Molten NaCl electrolysis at cathode gives:",
+      "options": [
+        "Cl₂",
+        "Na metal",
+        "NaOH",
+        "H₂"
+      ],
+      "answer": "B",
+      "explanation": "Na⁺ reduced."
+    }
+  ],
+  "practice": [
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies."
+  ],
+  "practiceQuestions": [
+    "Why does water compete at electrodes in aqueous electrolysis?",
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Predict products for molten PbBr₂.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Why does water compete at electrodes in aqueous electrolysis?",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Predict products for molten PbBr₂.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Why does water compete at electrodes in aqueous electrolysis?",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Predict products for molten PbBr₂.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Why does water compete at electrodes in aqueous electrolysis?",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies.",
+    "Predict products for molten PbBr₂."
+  ],
+  "specialNotes": [
+    "Cathode = reduction, anode = oxidation in electrolysis (opposite to galvanic cells) — quote the memory aid."
+  ],
+  "summary": "",
+  "universalFacts": [],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "duplicateType": 2,
+  "tabGroup": "03-electrolysis",
+  "examNotes": [
+    "Qualitative electrolysis = product prediction (molten vs aqueous, electrode material) — structure as electrode-reaction pairs."
+  ],
+  "mcqs": [
+    {
+      "question": "During electrolysis, oxidation occurs at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Electron removal."
+    },
+    {
+      "question": "Molten NaCl electrolysis at cathode gives:",
+      "options": [
+        "Cl₂",
+        "Na metal",
+        "NaOH",
+        "H₂"
+      ],
+      "answer": "B",
+      "explanation": "Na⁺ reduced."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Faraday's first law and its equation.",
+      "steps": [
+        "Mass deposited ∝ charge passed",
+        "Q = I × t",
+        "m = ZIt, Z = electrochemical equivalent"
+      ],
+      "answer": "m = ZIt."
+    },
+    {
+      "id": "2",
+      "question": "What mass of Ag is deposited by 0.5 A in 965 s? (Ag = 108, F = 96500)",
+      "steps": [
+        "Q = 0.5 × 965 = 482.5 C",
+        "F count = 482.5/96500 = 0.005 F",
+        "Ag⁺ + e⁻ → Ag: 1 F deposits 108 g"
+      ],
+      "answer": "0.005 × 108 = 0.54 g."
+    },
+    {
+      "id": "3",
+      "question": "State Faraday's second law.",
+      "steps": [
+        "Same charge through different electrolytes",
+        "Masses deposited ∝ chemical equivalents",
+        "m₁/m₂ = E₁/E₂"
+      ],
+      "answer": "Deposited masses are in the ratio of equivalent weights."
+    }
+  ],
+  "visualization": {
+    "type": "simulation",
+    "component": "ElectrochemistrySim",
+    "desc": "Electrochemical cell simulation"
+  },
+  "visualType": "electrolysis",
+  "numericals": [
+    "Problem: Write reactions at both electrodes for molten NaCl electrolysis.",
+    "Problem: Predict products when aqueous CuSO₄ is electrolysed with platinum electrodes."
+  ],
+  "importantConcepts": [
+    "Preferential discharge: of competing cations, the one LOWER in the electrochemical series (easier to reduce) deposits — Cu²⁺ beats H⁺; of anions, halides beat OH⁻ at ordinary concentration (Cl₂ over O₂).",
+    "Electrode material matters: inert Pt/graphite lets solution ions react; reactive copper anode dissolves itself (Cu → Cu²⁺) — which is exactly how copper refining works."
+  ],
+  "examShortTricks": [
+    "Cathode = reduction, anode = oxidation, in BOTH electrolytic and galvanic cells — the polarity differs, the chemistry does not; the memory hook 'AN OX, RED CAT' works everywhere.",
+    "Quantify with Faraday: 1 F (96,500 C) deposits 1 equivalent — for Cu²⁺ (n = 2), 1 F gives half a mole = 31.75 g; convert charge → moles of electrons → product in two steps.",
+    "Prefer discharge of the ion lower in the electrochemical series: concentrated NaCl gives Cl₂ at the anode (not O₂) because Cl⁻ discharges over water despite the series — overpotential decides real cells."
+  ]
+}

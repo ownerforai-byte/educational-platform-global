@@ -1,8 +1,6 @@
 {
   "title": "Linear Programming (XII) — Worked Examples",
   "unitSlug": "linear-programming",
-  "topicSlug": "linear-programming-worked-examples",
-  "topicTitle": "Worked examples: formulation and graphical solutions",
   "relevance": 100,
   "notes": [
     "**Example 1 (max, full workflow).** Maximise $Z = 5x + 3y$ subject to $2x + y \\le 8$, $x + 2y \\le 7$, $x, y \\ge 0$.\nVertices: $(0,0)$, $(4,0)$ (from $2x = 8$), intersection $2x + y = 8$, $x + 2y = 7$ → solving: $y = 8 - 2x$, $x + 16 - 4x = 7 \\Rightarrow x = 3$, $y = 2$: $(3,2)$, and $(0, 3.5)$. $Z$: 0, 20, 21, 10.5: max 21 at $(3,2)$.",

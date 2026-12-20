@@ -84,7 +84,7 @@ class CreditsViewModel @Inject constructor(
             AccessLevel.GUEST to "Home chat widget only",
             AccessLevel.MEMBER to "Community, chat, and bot answers (no private Veer)",
             AccessLevel.PLUS to "Search, notes, labs, and Veer studio",
-            AccessLevel.PRO to "Every index, 50 Veer sparks a day",
+            AccessLevel.PRO to "Every index and the full exam suite",
             AccessLevel.OWNER to "Everything, plus the rails and console",
         )
 

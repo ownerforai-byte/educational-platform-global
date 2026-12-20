@@ -27,8 +27,8 @@ describe("Footer account column", () => {
     );
 
     // The rest of the column still needs a signed-in account.
-    expect(within(account).queryByRole("link", { name: "My Profile" })).toBeNull();
-    expect(within(account).getByText("My Profile").getAttribute("aria-disabled")).toBe("true");
+    expect(within(account).queryByRole("link", { name: "My Space" })).toBeNull();
+    expect(within(account).getByText("My Space").getAttribute("aria-disabled")).toBe("true");
   });
 
   it("keeps Credits and Billing together in one Billing column, in that order", () => {

@@ -495,6 +495,14 @@ function candidateRoots(): CorpusRoot[] {
       dropIn: false,
       questionBank: true,
     });
+    // Only historical exam banks remain useful for retrieval after unit retirement.
+    // Keep the archive path as provenance and exclude retired lessons and guides.
+    roots.push({
+      dir: path.join(base, "content", "archive", "legacy-units-2026-12", "pyqs"),
+      label: "content/archive/legacy-units-2026-12/pyqs",
+      dropIn: false,
+      questionBank: true,
+    });
     roots.push({
       dir: path.join(base, "content", "drills"),
       label: "content/drills",

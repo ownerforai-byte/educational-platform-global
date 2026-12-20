@@ -89,3 +89,11 @@ describe("revealTopicNote", () => {
     expect(unlockContent).toHaveBeenCalledWith("visuals", undefined, { ...target, kind: "mindmap" });
   });
 });
+
+it("only accepts supported note families for unlock requests", async () => {
+  const { isContentUnlockKind } = await vi.importActual<typeof import("@/lib/api/credits")>("@/lib/api/credits");
+  expect(isContentUnlockKind("concepts")).toBe(true);
+  expect(isContentUnlockKind("theory")).toBe(true);
+  expect(isContentUnlockKind("solutions")).toBe(false);
+  expect(isContentUnlockKind("pyq-links")).toBe(false);
+});

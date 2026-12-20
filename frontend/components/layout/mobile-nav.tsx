@@ -3,40 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LogIn, LogOut, Menu, Search, User, X, ChevronRight } from "lucide-react";
+import { LogIn, LogOut, Menu, Search, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useSession } from "@/features/auth/hooks/use-session";
-import { isNavItemActive } from "@/lib/nav-active";
-import { isOwnerAccount } from "@/lib/owner";
-import {
-  isNavItemVisibleToViewer,
-  isSidebarNavItem,
-  NAV_SECTIONS,
-  NAV_SECTION_FEATURES,
-  navAccent,
-  navMinLevel,
-} from "@/lib/core/navigation";
-import { ACCESS_LABELS, hasLevel } from "@/lib/core/access-level";
-import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
-import { minTierForHref } from "@/lib/sections";
-
-/**
- * Section + item data lives in lib/navigation.ts — one shared list, also used
- * by the desktop sidebar, so the drawer can never lag behind the sidebar.
- * Sections flagged ownerOnly are added below for allowlisted owner accounts.
- */
-
-/* Menu data: lib/navigation.ts (NAV_SECTIONS). */
-
+import { STUDY_NAV_ENABLED } from "@/lib/core/study-navigation";
+import { StudyMenuList } from "./study-menu-list";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
   const { user, logoutUser } = useSession();
-  const overrides = useSectionTierOverrides();
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -44,8 +23,11 @@ export function MobileNav() {
   // (link tap, back/forward, programmatic push) closes it.
   useEffect(() => {
     setOpen(false);
-    setSearchQuery("");
   }, [pathname]);
+
+  useEffect(() => {
+    if (!open) setSearchQuery("");
+  }, [open]);
 
   // Escape closes and returns focus to the hamburger; the page behind the
   // drawer must not scroll while it is open.
@@ -107,37 +89,6 @@ export function MobileNav() {
     };
   }, [open]);
 
-  const query = searchQuery.trim().toLowerCase();
-
-  const filteredSections = NAV_SECTIONS.filter(
-    (sec) =>
-      ["primary", "tools", "stem"].includes(sec.id) &&
-      (sec.id !== 'account' || !!user) &&
-      (!sec.ownerOnly || isOwnerAccount(user)),
-  )
-    .map((sec) => ({
-      ...sec,
-      // Every sidebar destination is listed (all platform features); a
-      // tier-locked one is marked locked and rendered as a muted, inert row.
-      rows: sec.items
-        .filter((item) =>
-          isSidebarNavItem(item) &&
-          isNavItemVisibleToViewer(item, user ?? null, sec) &&
-          // Owner-only entries (AI chat) never reach non-owners, even by search.
-          (item.ownerOnly ? isOwnerAccount(user) : true) &&
-          (query === "" ||
-            item.label.toLowerCase().includes(query) ||
-            sec.label.toLowerCase().includes(query))
-        )
-        .map((item) => {
-          const tier = minTierForHref(item.href, navMinLevel(item, sec), overrides);
-          return { item, tier, locked: !hasLevel(user ?? null, tier) };
-        }),
-    }))
-    // Guests only see sections they can actually open; signed-in viewers see
-    // every section (locked rows greyed) so all platform features are listed.
-    .filter((sec) => sec.rows.length > 0 && (!!user || sec.rows.some((row) => !row.locked)));
-
   return (
     <>
       {/* Hamburger button — phones and tablets. From lg up the sidebar carries navigation. */}
@@ -189,7 +140,7 @@ export function MobileNav() {
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold text-sm tracking-tight leading-tight">Ravikisan&apos;s Platform</span>
-                  <span className="text-[10px] text-muted-foreground">Class 11 &amp; 12 Global</span>
+                  <span className="text-[10px] text-muted-foreground">Classes 6–12</span>
                 </div>
               </Link>
               <Button
@@ -211,7 +162,7 @@ export function MobileNav() {
                 aria-label="Filter navigation"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Quick jump to any subject or tool..."
+                placeholder="Find a section or tool"
                 className="w-full rounded-xl border border-border/80 bg-background/80 py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
               />
               {searchQuery && (
@@ -227,109 +178,23 @@ export function MobileNav() {
             </div>
 
             <nav aria-label="Mobile navigation" className="flex-1 touch-pan-y overflow-y-auto overscroll-contain pr-1 space-y-4">
-              {/* Empty SEARCH results only. With no active filter this is just
-                  the signed-out/limited view (a visitor reaches none of the
-                  content indexes by design — see lib/navigation.ts), not a
-                  "no matches" state, so the message must clear the moment the
-                  filter does. */}
-              {filteredSections.length === 0 && searchQuery.trim() !== "" && (
-                <p role="status" className="px-3 py-4 text-sm text-muted-foreground">
-                  No destinations match “{searchQuery}”. Try a subject or tool name.
-                </p>
-              )}
-              {filteredSections.map((sec, secIndex) => {
-                const SecIcon = sec.icon;
-                return (
-                  <div key={sec.id} className="overflow-hidden rounded-2xl border border-border/60 bg-card/60">
-                    <div className="flex items-center gap-2.5 px-2.5 py-2">
-                      <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", navAccent(secIndex + 2))}>
-                        <SecIcon className="h-4 w-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[12px] font-bold leading-tight text-foreground">{sec.label}</span>
-                        {NAV_SECTION_FEATURES[sec.id] && (
-                          <span className="block truncate text-[10px] leading-tight text-muted-foreground">
-                            {NAV_SECTION_FEATURES[sec.id]}
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                    <div className="space-y-0.5 px-1.5 pb-1.5">
-                      {sec.rows.map(({ item, locked, tier }, i) => {
-                        const Icon = item.icon;
-                        const active = isNavItemActive(pathname, item.href);
-                        if (locked) {
-                          return (
-                            <div
-                              key={item.href}
-                              aria-disabled="true"
-                              className="flex items-center gap-2.5 rounded-xl px-2 py-2 opacity-50"
-                            >
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                                <Icon className="h-4 w-4" />
-                              </span>
-                              <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-muted-foreground">{item.label}</span>
-                              <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[8.5px] font-bold text-muted-foreground">
-                                {ACCESS_LABELS[tier]}+
-                              </span>
-                            </div>
-                          );
-                        }
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            aria-current={active ? 'page' : undefined}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "flex items-center gap-2.5 rounded-xl px-2 py-2 transition-colors",
-                              active
-                                ? "bg-primary/10 text-primary"
-                                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                                active ? "bg-primary/20 text-primary" : navAccent(i)
-                              )}
-                            >
-                              <Icon className="h-4 w-4" />
-                            </span>
-                            <span className="min-w-0 flex-1 truncate text-[11px] font-medium">{item.label}</span>
-                            {item.badge ? (
-                              <span
-                                className={cn(
-                                  "shrink-0 rounded-md px-1.5 py-0.5 text-[8.5px] font-extrabold",
-                                  item.badgeClass ?? "bg-primary/15 text-primary"
-                                )}
-                              >
-                                {item.badge}
-                              </span>
-                            ) : (
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />
-                            )}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
+              <StudyMenuList viewer={user ?? null} filter={searchQuery} onNavigate={() => setOpen(false)} />
             </nav>
 
             <div className="mt-auto pt-3 border-t border-border/40 space-y-2 shrink-0">
               {user ? (
                 // Logged-in state: profile entry + logout only — never auth links.
                 <div className="flex gap-2">
-                  <Link
-                    href="/profile"
-                    onClick={() => setOpen(false)}
-                    className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-border/70 py-2 text-xs font-medium text-foreground hover:bg-muted/60 transition-all"
-                  >
-                    <User className="h-3.5 w-3.5" />
-                    My Profile
-                  </Link>
+                  {!STUDY_NAV_ENABLED && (
+                    <Link
+                      href="/profile"
+                      onClick={() => setOpen(false)}
+                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-border/70 py-2 text-xs font-medium text-foreground hover:bg-muted/60 transition-all"
+                    >
+                      <User className="h-3.5 w-3.5" />
+                      My Profile
+                    </Link>
+                  )}
                   <button
                     onClick={async () => {
                       setOpen(false);

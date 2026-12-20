@@ -1,8 +1,6 @@
 {
   "title": "Concentration vs time — approach to dynamic equilibrium",
   "unitSlug": "chemical-equilibrium",
-  "topicSlug": "concentration-vs-time-approach-to-equilibrium",
-  "topicTitle": "Concentration–time approach to equilibrium",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is time; y-axis is concentration (mol/L) of reactant (falling) and product (rising) for $N_2+3H_2\\rightleftharpoons2NH_3$ in a closed vessel.",
@@ -18,15 +16,39 @@
     "yLabel": "Concentration",
     "xUnit": "min",
     "yUnit": "mol/L",
-    "curve": { "type": "decreasing reactant curve and increasing product curve, both flattening to constant equilibrium values" },
-    "peak": { "x": 40, "y": 0.8, "label": "Equilibrium reached: [NH₃] constant at 0.8 mol/L while rates balance" },
+    "curve": {
+      "type": "decreasing reactant curve and increasing product curve, both flattening to constant equilibrium values"
+    },
+    "peak": {
+      "x": 40,
+      "y": 0.8,
+      "label": "Equilibrium reached: [NH₃] constant at 0.8 mol/L while rates balance"
+    },
     "points": [
-      { "x": 0, "y": 0 },
-      { "x": 10, "y": 0.4 },
-      { "x": 20, "y": 0.65 },
-      { "x": 30, "y": 0.75 },
-      { "x": 40, "y": 0.8 },
-      { "x": 60, "y": 0.8 }
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 10,
+        "y": 0.4
+      },
+      {
+        "x": 20,
+        "y": 0.65
+      },
+      {
+        "x": 30,
+        "y": 0.75
+      },
+      {
+        "x": 40,
+        "y": 0.8
+      },
+      {
+        "x": 60,
+        "y": 0.8
+      }
     ]
   },
   "confusion": [

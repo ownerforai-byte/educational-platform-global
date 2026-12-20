@@ -87,12 +87,12 @@ function TierWelcome({ tier }: { tier: UserTier }) {
           </div>
           <p className="relative mt-4 text-sm leading-relaxed text-muted-foreground">{TIER_BLURB[tier]}</p>
           <p className="relative mt-3 text-xs text-muted-foreground">
-            {ACCESS_TAGLINES[tier]} · Veer sparks <span className="font-semibold text-foreground">{TIER_SPARKS[tier]}</span>
+            {ACCESS_TAGLINES[tier]}
           </p>
           <dl className="relative mt-6 grid grid-cols-3 gap-3">
             {[
               { value: String(open.length), label: "Sections open" },
-              { value: TIER_SPARKS[tier], label: "Veer sparks" },
+              { value: TIER_SPARKS[tier], label: "Veer access" },
               { value: stat.value, label: stat.label },
             ].map((item) => (
               <div key={item.label} className="flex flex-col-reverse items-center rounded-2xl border border-border/60 bg-background/70 px-2 py-3 text-center">

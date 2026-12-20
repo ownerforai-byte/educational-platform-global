@@ -1,0 +1,181 @@
+{
+  "title": "Moving Coil Galvanometer",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "topicSlug": "moving-coil-galvanometer",
+  "topicTitle": "Moving Coil Galvanometer",
+  "relevance": 100,
+  "notes": [
+    "A moving-coil galvanometer has a coil of N turns and area A in the radial magnetic field of a cylindrical pole piece. The field is radial so that the plane of the coil stays parallel to B in the useful sense and the torque is N I A B for any deflection.",
+    "A hairspring provides a restoring torque k θ. At equilibrium N I A B = k θ, so θ is proportional to I. The scale can be linear.",
+    "Current sensitivity is the deflection per unit current, N A B / k. Voltage sensitivity is the deflection per unit voltage. A large N, a large area, a strong field or a weak spring increases sensitivity.",
+    "To make an ammeter, a small shunt resistor is connected in parallel so that most of the current bypasses the coil. The galvanometer then reads a large current with only a small current through the coil.",
+    "To make a voltmeter, a large resistor is connected in series so that the instrument draws little current and can be placed across a component.",
+    "The coil is wound on a conducting frame, or has a separate damper, so that eddy currents stop the oscillation and the needle settles.",
+    "**Galvanometer — design classified**\n\n| Feature | Purpose | Formula |\n|---|---|---|\n| Radial field | Uniform scale | theta proportional I |\n| Conversion | Ammeter: shunt | S = IgG/(I - Ig) |\n| Conversion | Voltmeter: series R | R = V/Ig - G |"
+  ],
+  "confusion": [
+    "❌ 'A galvanometer measures current directly like an ammeter.' ✅ A galvanometer detects *small* currents; an ammeter is a galvanometer with a *shunt resistor* added in parallel to measure larger currents.",
+    "❌ 'Increasing the number of turns reduces sensitivity.' ✅ Sensitivity is *directly proportional* to the number of turns (N): more turns = greater deflection for the same current.",
+    "❌ 'A galvanometer has zero resistance.' ✅ It has a *finite* resistance; an ideal ammeter has zero resistance, but the galvanometer itself does not.",
+    "The shunt is parallel, not series: the shunt must bypass most of the current around the delicate coil — parallel for the ammeter (low resistance), series multiplier for the voltmeter (high resistance); swapping them destroys both the reading and possibly the coil.",
+    "The voltmeter multiplier is series, not parallel.",
+    "Sensitivity is not the same as the range.",
+    "The radial field is what keeps the torque independent of angle."
+  ],
+  "practice": [
+    "Solve at least 5 problems on moving coil galvanometer from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve one force-per-metre problem."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding moving coil galvanometer builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of moving coil galvanometer span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "magnetism",
+  "motionGraphics": "magnetism",
+  "examples": [
+    "Example: galvanometer 50 Ω, full-scale 1 mA → ammeter for 1 A: S = (10⁻³ × 50)/(1 − 10⁻³) ≈ 0.05 Ω (tiny, parallel).",
+    "Example: same meter as 5 V voltmeter: R = 5/10⁻³ − 50 = 4950 Ω (huge, series)."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Moving Coil Galvanometer with suitable example.",
+    "Q2. Solve problems related to Moving Coil Galvanometer.",
+    "Q3. Differentiate between various aspects of Moving Coil Galvanometer.",
+    "Q4. Derive the key formula related to Moving Coil Galvanometer.",
+    "Q5. What are the applications of Moving Coil Galvanometer?"
+  ],
+  "summary": "Moving Coil Galvanometer is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Ammeters in series, voltmeters in parallel — the connection rule follows from their resistances."
+  ],
+  "importantStatements": [
+    "A moving-coil galvanometer has a coil of N turns and area A in the radial magnetic field of a cylindrical pole piece. The field is radial so that the plane of the coil stays parallel to B in the useful sense and the torque is N I A B for any deflection.",
+    "A hairspring provides a restoring torque k θ. At equilibrium N I A B = k θ, so θ is proportional to I. The scale can be linear.",
+    "Current sensitivity is the deflection per unit current, N A B / k. Voltage sensitivity is the deflection per unit voltage. A large N, a large area, a strong field or a weak spring increases sensitivity."
+  ],
+  "importantNotes": [
+    "F/l = μ₀I₁I₂/2πd; ampere definition.",
+    "Galvanometer conversions: ammeter shunt S = I_gG/(I − I_g) in PARALLEL; voltmeter multiplier R = V/I_g − G in SERIES — a 1 mA, 100 Ω galvanometer becomes a 1 A ammeter with S ≈ 0.1 Ω or a 10 V voltmeter with R = 9,900 Ω."
+  ],
+  "examShortTricks": [
+    "Conversion formulas: shunt S = I_g R_g/(I − I_g); multiplier R = V/I_g − R_g — memorise both; every conversion question is one substitution.",
+    "Sensitivity trade-off: increasing N raises sensitivity but also resistance — voltage sensitivity involves R_g in the denominator."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Moving Coil Galvanometer",
+    "Exam Tip 2: Practice previous year questions on Moving Coil Galvanometer",
+    "Exam Tip 4: Learn the derivations for Moving Coil Galvanometer thoroughly",
+    "Exam Tip 5: Review common mistakes related to Moving Coil Galvanometer"
+  ],
+  "mcs": [
+    {
+      "question": "Parallel currents in the same direction:",
+      "options": [
+        "Repel",
+        "Attract",
+        "No force",
+        "Rotate"
+      ],
+      "answer": "B",
+      "explanation": "Field superposition."
+    },
+    {
+      "question": "An ammeter must have:",
+      "options": [
+        "High resistance",
+        "Very low resistance",
+        "Infinite resistance",
+        "Variable only"
+      ],
+      "answer": "B",
+      "explanation": "Minimal circuit disturbance."
+    },
+    {
+      "question": "Which statement about Moving Coil Galvanometer is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Radial pole pieces keep the coil plane parallel to B at all angles → torque constant with deflection → linear scale — the design feature that makes the scale uniform.",
+    "Ammeter needs LOW shunt resistance (inserted in series, must not disturb the circuit); voltmeter needs HIGH multiplier (parallel connection) — opposite resistances for opposite jobs."
+  ],
+  "importantTasks": [
+    "Convert one galvanometer into an ammeter with a shunt."
+  ],
+  "mcqs": [
+    {
+      "question": "At equilibrium",
+      "options": [
+        "N I A B = k θ",
+        "θ is independent of I",
+        "The spring is removed",
+        "B is zero"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "An ammeter uses",
+      "options": [
+        "A parallel shunt",
+        "A huge series coil only",
+        "No magnet",
+        "An open circuit"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A voltmeter uses",
+      "options": [
+        "A large series resistor",
+        "A shunt alone",
+        "A short circuit",
+        "No coil"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "The radial field makes the torque",
+      "options": [
+        "Depend strongly on angle",
+        "Independent of the deflection angle",
+        "Zero",
+        "Equal to the voltage"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "N = 50, A = 2.0 × 10^−4 m^2, B = 0.20 T and k = 2.0 × 10^−6 N m per radian. Find the current that deflects the coil by 0.10 rad.",
+      "steps": [
+        "N I A B = k θ.",
+        "k θ = 2.0 × 10^−6 × 0.10 = 2.0 × 10^−7.",
+        "N A B = 50 × 2.0 × 10^−4 × 0.20 = 2.0 × 10^−3.",
+        "I = 2.0 × 10^−7 / 2.0 × 10^−3 = 1.0 × 10^−4 A.",
+        "That is 0.10 mA."
+      ],
+      "answer": "0.10 mA."
+    }
+  ],
+  "numericals": [
+    "Problem: Two parallel wires 10 cm apart carry 5 A each in the same direction. Find the force per metre.",
+    "Problem: A galvanometer of 50 Ω, full-scale 1 mA — find the shunt for a 1 A ammeter."
+  ],
+  "formulas": [
+    "Deflection torque: τ = NIAB (radial field keeps B ⊥ coil); equilibrium: NIAB = kθ",
+    "Current sensitivity: θ/I = NAB/k (rad per amp); voltage sensitivity: θ/V = NAB/(kR_g)",
+    "Conversion: ammeter shunt S = I_g·R_g/(I − I_g); voltmeter multiplier R = V/I_g − R_g"
+  ],
+  "keyPoints": [
+    "Torque balances a spring: NIAB = kθ — the deflection θ is proportional to current, which is what makes the scale linear; the radial field keeps B perpendicular to the coil at every angle.",
+    "A shunt makes an ammeter: S = I_gG/(I − I_g) in parallel with the galvanometer — it bypasses most of the current; a 1 mA, 100 Ω galvanometer becomes a 1 A ammeter with S ≈ 0.1 Ω."
+  ]
+}

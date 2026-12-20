@@ -17,6 +17,16 @@ type Change = {
 
 const CHANGES: Change[] = [
   {
+    version: "2.11.0",
+    date: "Dec 20, 2026",
+    type: "feature",
+    entries: [
+      "Find practice, revision and exams together in Learn.",
+      "Open My Space for personal study tools, people and account settings.",
+      "Legends & Key Facts and Formula Sheets now have distinct names.",
+    ],
+  },
+  {
     version: "2.10.0",
     date: "Dec 2026",
     type: "content",
@@ -143,6 +153,7 @@ export default function ChangelogPage() {
   return (
     <SparkGate
       minLevel="plus"
+      membershipOnly
       title="Changelog"
       description="Every platform update, new feature and content addition, in reverse chronological order. Available to Plus members and above."
     >

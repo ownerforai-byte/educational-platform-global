@@ -26,7 +26,9 @@ import Link from "next/link";
 import { CloudDownload, Lock, Star } from "lucide-react";
 import { isAndroidNativeShell } from "@/lib/native-android";
 import { DEPLOY_VERSION } from "@/lib/deploy-version";
-import { hasLevel, ACCESS_LABELS, accessLevelFor, type AccessLevel } from "@/lib/core/access-level";
+import { navigationAccess } from "@/lib/core/study-navigation";
+import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
+import { ACCESS_LABELS, accessLevelFor } from "@/lib/core/access-level";
 import { NAV_SECTIONS, type NavItem, type NavSection } from "@/lib/core/navigation";
 import type { AiSparkUserLike } from "@/lib/ai/ai-spark-tiers";
 import { FooterQuote } from "@/components/layout/footer-quote";
@@ -182,6 +184,7 @@ export { LEGAL_LINKS } from "@/lib/core/legal-links";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ravikisan.platform";
 
 export function Footer({ user }: { user?: AiSparkUserLike | null }) {
+  const overrides = useSectionTierOverrides();
   const inNativeApp = isAndroidNativeShell();
   if (inNativeApp) return null;
   return (
@@ -278,11 +281,11 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
               <nav key={heading} aria-label={`Footer ${heading}`} className="min-w-0 rounded-2xl border-2 border-border/70 bg-card/60 px-3 py-3">
                 <h2 className="text-[11px] font-semibold leading-tight sm:text-sm">{heading}</h2>
                 <ul className="mt-2 space-y-0.5 sm:mt-3">
-                  {items.map(({ item, owner }) => {
+                  {items.map(({ item }) => {
                     // Determine the minimum tier needed for this link
-                    const minTier: AccessLevel = item.minLevel ?? owner.minLevel ?? "member";
+                    const { tier: minTier, locked } = navigationAccess(item.href, user, overrides);
                     const unlocked =
-                      alwaysUnlocked.includes(item.href) || hasLevel(user, minTier);
+                      alwaysUnlocked.includes(item.href) || !locked;
                     // Members never see plan/pricing entry points (owner request
                     // 2026-12-09) and their locked links route to Community for now.
                     const isMember = accessLevelFor(user) === "member";

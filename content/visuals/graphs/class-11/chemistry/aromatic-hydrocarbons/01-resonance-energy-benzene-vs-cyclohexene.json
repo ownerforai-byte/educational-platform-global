@@ -1,8 +1,6 @@
 {
   "title": "Resonance energy — why benzene is far more stable than cyclohexene-type π systems",
   "unitSlug": "aromatic-hydrocarbons",
-  "topicSlug": "resonance-energy",
-  "topicTitle": "Resonance energy of benzene",
   "relevance": 88,
   "notes": [
     "The graph plots the extra stabilisation (resonance/conjugation energy) of six-membered rings against the number of π bonds in the ring: cyclohexane (0), cyclohexene (1), 1,3-cyclohexadiene (2) and benzene (3).",
@@ -27,10 +25,22 @@
       "label": "Benzene: ≈150 kJ/mol aromatic resonance energy (−360 hypothetical vs −208 observed heat of hydrogenation)"
     },
     "points": [
-      {"x": 0, "y": 0},
-      {"x": 1, "y": 0},
-      {"x": 2, "y": 8},
-      {"x": 3, "y": 150}
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 8
+      },
+      {
+        "x": 3,
+        "y": 150
+      }
     ]
   },
   "confusion": [

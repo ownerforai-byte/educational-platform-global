@@ -1,8 +1,6 @@
 {
   "title": "Pressure vs volume — Boyle's law isotherm (P·V = constant)",
   "unitSlug": "states-of-matter",
-  "topicSlug": "pressure-vs-volume-isotherm",
-  "topicTitle": "Boyle's law isotherm",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is volume (dm³) and y-axis is pressure (kPa) for a fixed mass of gas at constant temperature.",
@@ -18,15 +16,39 @@
     "yLabel": "Pressure ($P$)",
     "xUnit": "dm³",
     "yUnit": "kPa",
-    "curve": { "type": "decreasing hyperbola (P ∝ 1/V, PV = 200 kPa·dm³)" },
-    "peak": { "x": 2, "y": 100, "label": "Read: at 2 dm³ the pressure is 100 kPa since 2 × 100 = 200" },
+    "curve": {
+      "type": "decreasing hyperbola (P ∝ 1/V, PV = 200 kPa·dm³)"
+    },
+    "peak": {
+      "x": 2,
+      "y": 100,
+      "label": "Read: at 2 dm³ the pressure is 100 kPa since 2 × 100 = 200"
+    },
     "points": [
-      { "x": 1, "y": 200 },
-      { "x": 2, "y": 100 },
-      { "x": 2.5, "y": 80 },
-      { "x": 4, "y": 50 },
-      { "x": 5, "y": 40 },
-      { "x": 8, "y": 25 }
+      {
+        "x": 1,
+        "y": 200
+      },
+      {
+        "x": 2,
+        "y": 100
+      },
+      {
+        "x": 2.5,
+        "y": 80
+      },
+      {
+        "x": 4,
+        "y": 50
+      },
+      {
+        "x": 5,
+        "y": 40
+      },
+      {
+        "x": 8,
+        "y": 25
+      }
     ]
   },
   "confusion": [

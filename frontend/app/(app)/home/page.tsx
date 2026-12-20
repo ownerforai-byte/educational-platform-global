@@ -14,5 +14,8 @@ export const metadata: Metadata = {
  * No generic home — a signed-in user is only ever fed their own tier page.
  */
 export default function HomePage() {
-  return <TierHomeRouter redirectGuest />;
+  // No guest redirect: a signed-out visitor (and every crawler) sees the
+  // public guest home here. Redirecting them to "/" made /home a duplicate of
+  // the landing page, so Google sitemap validation rejected it.
+  return <TierHomeRouter />;
 }

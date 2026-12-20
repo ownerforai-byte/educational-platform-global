@@ -1,8 +1,6 @@
 {
   "title": "Electron affinity vs atomic number for period 2 non-metals",
   "unitSlug": "chemistry-of-non-metals",
-  "topicSlug": "electron-affinity-vs-atomic-number-period-2",
-  "topicTitle": "Electron affinity trend (period 2)",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is atomic number of period 2 non-metals (C, N, O, F); y-axis is electron affinity in kJ/mol shown as energy released (positive upward = more exothermic).",
@@ -18,13 +16,31 @@
     "yLabel": "Electron affinity (energy released)",
     "xUnit": "Z",
     "yUnit": "kJ/mol",
-    "curve": { "type": "rising trend with a dip at N (half-filled p³ stability)" },
-    "peak": { "x": 9, "y": 328, "label": "F releases the most energy gaining an electron (328 kJ/mol)" },
+    "curve": {
+      "type": "rising trend with a dip at N (half-filled p³ stability)"
+    },
+    "peak": {
+      "x": 9,
+      "y": 328,
+      "label": "F releases the most energy gaining an electron (328 kJ/mol)"
+    },
     "points": [
-      { "x": 6, "y": 122 },
-      { "x": 7, "y": 7 },
-      { "x": 8, "y": 141 },
-      { "x": 9, "y": 328 }
+      {
+        "x": 6,
+        "y": 122
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 141
+      },
+      {
+        "x": 9,
+        "y": 328
+      }
     ]
   },
   "confusion": [

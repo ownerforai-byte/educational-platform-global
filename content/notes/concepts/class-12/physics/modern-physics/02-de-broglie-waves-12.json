@@ -1,0 +1,180 @@
+{
+  "title": "de Broglie Waves",
+  "unitSlug": "modern-physics",
+  "topicSlug": "de-broglie-waves-12",
+  "topicTitle": "de Broglie Waves",
+  "relevance": 100,
+  "notes": [
+    "Reading λ = h/p the other way, a measured wavelength gives the momentum p = h/λ. Electron diffraction fringes are therefore a momentum measurement.",
+    "An electron microscope forms an image with electrons rather than light. The shorter wavelength, at tens of kilovolts, gives a finer limit of resolution than a light microscope.",
+    "The wave packet that represents a localised particle is a spread of wavelengths. A narrow packet, a well known position, needs a wide spread of momenta. That is the idea behind the uncertainty principle.",
+    "A photon already had E = h f and p = E/c, which is the same λ = h/p. De Broglie's step was to give massive particles the relation that light already satisfied.",
+    "At higher voltage the electron is faster, the wavelength is shorter, and the non-relativistic √V formula starts to fail. Exam calculations at 100 to 200 V are still in the safe range.",
+    "The particle is not smeared into a wave in the detector. Many electrons build the diffraction pattern one impact at a time. Each impact is local. The pattern is the wave.",
+    "**Matter waves — relations classified**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Wavelength | lambda = h/p | Applies to all matter |\n| With potential | lambda = h/sqrt(2meV) | Electron accelerated |\n| Wave vs particle | Both real | Complementarity |"
+  ],
+  "confusion": [
+    "❌ Wavelength is proportional to energy ✅ Wavelength is inversely proportional to momentum (λ = h/p), not energy directly.",
+    "❌ de Broglie waves apply only to charged particles ✅ Applicable to all matter, including neutral particles like neutrons, if they have momentum.",
+    "❌ Wave nature is observed in macroscopic objects ✅ Due to the extremely small value of Planck's constant (h), the wavelength of macroscopic objects is negligible and undetectable.",
+    "The microscope's advantage is the short wavelength, not a brighter lamp.",
+    "Uncertainty is a wave-packet fact, not a clumsy instrument.",
+    "Do not use the electron √V formula for a photon.",
+    "A single electron does not draw the whole fringe pattern."
+  ],
+  "practice": [
+    "Solve at least 5 problems on de broglie waves from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Compute two wavelengths."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding de broglie waves builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of de broglie waves span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "modern-physics-12",
+  "motionGraphics": "modern-physics-12",
+  "examples": [
+    "Example: electron through 100 V: λ = 12.27/√100 ≈ 1.23 Å — matches atomic spacings, which is exactly why electron microscopes resolve atoms.",
+    "Example: a cricket ball (0.15 kg at 30 m/s): λ = 6.63×10⁻³⁴/(0.15×30) ≈ 1.5×10⁻³⁴ m — unobservably small, hence no wave behaviour for cricket balls."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain de Broglie Waves with suitable example.",
+    "Q2. Solve problems related to de Broglie Waves.",
+    "Q3. Differentiate between various aspects of de Broglie Waves.",
+    "Q4. Derive the key formula related to de Broglie Waves.",
+    "Q5. What are the applications of de Broglie Waves?"
+  ],
+  "summary": "de Broglie Waves is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Accelerated electron: λ = 12.27/√V Å — the handy formula worth remembering."
+  ],
+  "importantStatements": [
+    "Reading λ = h/p the other way, a measured wavelength gives the momentum p = h/λ. Electron diffraction fringes are therefore a momentum measurement.",
+    "An electron microscope forms an image with electrons rather than light. The shorter wavelength, at tens of kilovolts, gives a finer limit of resolution than a light microscope.",
+    "The wave packet that represents a localised particle is a spread of wavelengths. A narrow packet, a well known position, needs a wide spread of momenta. That is the idea behind the uncertainty principle."
+  ],
+  "importantNotes": [
+    "λ = h/p; verified by electron diffraction.",
+    "Wave–particle duality spans light and matter."
+  ],
+  "examShortTricks": [
+    "Electron-voltage shortcut λ = 12.27/√V Å — compute mentally for 100 V (1.23 Å), 400 V (0.61 Å), 1 V (12.3 Å).",
+    "Macroscopic-object questions: compute λ and note it is absurdly smaller than the object — that IS the full answer."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from de Broglie Waves",
+    "Exam Tip 2: Practice previous year questions on de Broglie Waves",
+    "Exam Tip 4: Learn the derivations for de Broglie Waves thoroughly",
+    "Exam Tip 5: Review common mistakes related to de Broglie Waves"
+  ],
+  "mcs": [
+    {
+      "question": "de Broglie wavelength of a particle at fixed momentum:",
+      "options": [
+        "λ = hp",
+        "λ = h/p",
+        "λ = p/h",
+        "λ = p²/h"
+      ],
+      "answer": "B",
+      "explanation": "Inverse momentum."
+    },
+    {
+      "question": "Matter waves were confirmed by:",
+      "options": [
+        "Millikan",
+        "Davisson–Germer electron diffraction",
+        "Newton",
+        "Hubble"
+      ],
+      "answer": "B",
+      "explanation": "Electron diffraction."
+    },
+    {
+      "question": "Which statement about de Broglie Waves is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Wave-particle duality is scale-dependent: λ becomes observable only for tiny masses — the de Broglie wavelength is the bridge between the two pictures.",
+    "Electron microscopes beat light microscopes because 1 Å electron wavelengths are ~5000× shorter than visible light's 500 nm."
+  ],
+  "importantTasks": [
+    "Compute two de Broglie wavelengths and comment on observability."
+  ],
+  "mcqs": [
+    {
+      "question": "p equals",
+      "options": [
+        "h λ",
+        "h / λ",
+        "λ / h",
+        "m c always for an electron at 100 V"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "An electron microscope resolves well because",
+      "options": [
+        "Its wavelength is short",
+        "It uses red light",
+        "Electrons are larger than cells",
+        "It has no lenses"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A narrow position packet needs",
+      "options": [
+        "One exact momentum",
+        "A spread of momenta",
+        "A zero wavelength",
+        "No Planck constant"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A photon uses",
+      "options": [
+        "The electron 12.27 formula",
+        "p = E/c",
+        "A rest mass equal to the electron",
+        "Ohm's law"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "An electron is accelerated through 150 V. Find its wavelength in angstroms with λ ≈ 12.25 / √V, and explain the slight change of the constant from 12.27.",
+      "steps": [
+        "√150 = 12.25.",
+        "λ = 12.25 / 12.25 = 1.00 Å.",
+        "The constant 12.25 or 12.27 depends on the rounding of h, m and e.",
+        "Either constant is acceptable if you say which one you used.",
+        "150 V still gives a wavelength of atomic size, and the electron is not near the speed of light."
+      ],
+      "answer": "1.00 Å with the 12.25 constant."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the de Broglie wavelength of an electron accelerated through 100 V.",
+    "Problem: Compare λ for an electron and a cricket ball at the same speed — comment on observability."
+  ],
+  "formulas": [
+    "de Broglie: λ = h/p = h/mv = 12.27/√V Å for electrons accelerated through V volts",
+    "Photon vs electron: photon λ = hc/E; electron λ = h/√(2meV)",
+    "Wave nature verified by Davisson–Germer electron diffraction from nickel crystals"
+  ],
+  "keyPoints": [
+    "Every particle has a wavelength: λ = h/p — not just electrons; a cricket ball's λ is 10⁻³⁴ m, why nobody diffracts one."
+  ]
+}

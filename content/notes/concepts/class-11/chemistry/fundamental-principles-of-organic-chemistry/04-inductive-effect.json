@@ -1,0 +1,251 @@
+{
+  "title": "04 INDUCTIVE EFFECT",
+  "unitSlug": "fundamental-principles-of-organic-chemistry",
+  "topicSlug": "04-inductive-effect",
+  "topicTitle": "04 inductive effect",
+  "notes": [
+    "Resonance: delocalization of π electrons.",
+    "Inductive effect: electron withdrawal/donation through σ bonds.",
+    "Electrophiles: electron-seeking (e.g., NO₂⁺).",
+    "Nucleophiles: nucleus-seeking (e.g., OH⁻).",
+    "**Inductive effect — classified by direction**\n\n| Effect | Cause | Consequence |\n|---|---|---|\n| -I (electron-withdrawing) | More electronegative atom | Acidity rises (Cl-CH2COOH) |\n| +I (electron-releasing) | Alkyl groups push electrons | Basicity of amines rises |\n| Distance decay | Effect fades over 3-4 bonds | Remote substituents barely matter |",
+    "## Principles of organic chemistry",
+    "Organic reactions are explained by electron movement: homolytic cleavage makes radicals, heterolytic makes ions (carbocations/electrophiles and carbanions/nucleophiles). Reaction types: substitution, addition (across double bonds), elimination, and rearrangement. Inductive (+/-I) and resonance (+/-R) effects stabilise intermediates, which explains Markovnikov addition, carbocation stability (3° > 2° > 1°), and why aromatic substitution prefers activating (ortho/para) groups. Steric hindrance and reaction conditions decide the product.",
+    "### Diagram: Inductive effect - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect - figure 1</text>\n</svg>\n```",
+    "### Diagram: Inductive effect - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect - figure 2</text>\n</svg>\n```",
+    "### Diagram: Inductive effect - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect - figure 3</text>\n</svg>\n```",
+    "### Diagram: Inductive effect - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect - figure 4</text>\n</svg>\n```",
+    "### Diagram: Inductive effect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+    "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+    "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+    "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes.",
+    "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only.",
+    "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity.",
+    "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways.",
+    "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll).",
+    "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions.",
+    "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis.",
+    "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships.",
+    "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat.",
+    "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels.",
+    "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers.",
+    "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen.",
+    "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin).",
+    "❌ Viruses are living organisms. ✅ Viruses are acellular — they cannot reproduce without a host and lack metabolism.",
+    "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition).",
+    "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane.",
+    "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change.",
+    "❌ Evolution is goal-oriented. ✅ Evolution has no goal; it acts on random variation filtered by selection.",
+    "❌ Homologous and analogous structures mean the same thing. ✅ Homologous = common ancestry (divergent); Analogous = similar function, different origin (convergent).",
+    "❌ Fossils are preserved bones only. ✅ Fossils include impressions, trace fossils, amber-preserved organisms, and molecular fossils.",
+    "❌ Lamarckism is completely wrong. ✅ Lamarck's inheritance of acquired characteristics is largely rejected, but epigenetics shows some environmental effects can be inherited.",
+    "❌ Five-kingdom classification is outdated. ✅ Six-kingdom (adding Archaea) and phylogenetic systems are more current, but five-kingdom remains useful for education.",
+    "❌ Binomial nomenclature names change frequently. ✅ Names are stable once formally published; changes require formal revision by taxonomic authorities.",
+    "❌ All algae are aquatic. ✅ Some algae live in soil, on tree bark, or in symbiotic relationships (lichens).",
+    "❌ Bryophytes have vascular tissue. ✅ Bryophytes (mosses, liverworts, hornworts) lack true vascular tissue (xylem/phloem).",
+    "❌ Gymnosperms produce flowers. ✅ Gymnosperms have naked seeds in cones; angiosperms produce flowers and enclosed seeds.",
+    "❌ Double fertilization occurs in gymnosperms. ✅ Double fertilization (zygote + endosperm) is unique to angiosperms.",
+    "❌ Earthworms have an open circulatory system. ✅ Earthworms have a closed circulatory system with dorsal and ventral vessels.",
+    "❌ Frogs breathe only through lungs. ✅ Frogs use cutaneous respiration (skin), buccal cavity, and lungs.",
+    "❌ Conservation only means protecting animals. ✅ Conservation includes genetic, species, and ecosystem diversity; in-situ and ex-situ strategies.",
+    "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
+  ],
+  "examples": [
+    "Inductive effect measured: trichloroacetic acid (pKa 0.7) is 10,000× stronger than acetic acid (pKa 4.76) — three –I chlorine groups pull electron density through σ bonds, weakening the O–H.",
+    "SN2 reaction: nucleophilic substitution"
+  ],
+  "formulas": [
+    "$F = m \\cdot a$ (relevant formula for 04 inductive effect)"
+  ],
+  "importantNotes": [
+    "Important note regarding 04 inductive effect."
+  ],
+  "importantStatements": [
+    "Key statement for 04 inductive effect."
+  ],
+  "importantTasks": [
+    "Task for studying 04 inductive effect."
+  ],
+  "keyPoints": [
+    "Core point for 04 inductive effect."
+  ],
+  "mcs": [
+    {
+      "question": "The −I effect ___ acidity of carboxylic acids.",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Does not change",
+        "Reverses"
+      ],
+      "answer": "B",
+      "explanation": "Stabilises the anion."
+    },
+    {
+      "question": "Which group shows +I effect?",
+      "options": [
+        "−Cl",
+        "−NO₂",
+        "−CH₃",
+        "−COOH"
+      ],
+      "answer": "C",
+      "explanation": "Electron releasing."
+    }
+  ],
+  "practice": [
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies."
+  ],
+  "practiceQuestions": [
+    "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Define the inductive effect with a diagram.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Define the inductive effect with a diagram.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Define the inductive effect with a diagram.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies.",
+    "Define the inductive effect with a diagram."
+  ],
+  "specialNotes": [
+    "The effect weakens with each σ bond — negligible beyond the third carbon."
+  ],
+  "summary": "",
+  "universalFacts": [
+    "Universal scientific fact for 04 inductive effect."
+  ],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "duplicateType": 2,
+  "tabGroup": "04-inductive-effect",
+  "examNotes": [
+    "Inductive effect answers must say 'permanent, through σ bonds, dies out over 2–3 bonds' — the contrast with resonance (through π, long-range) is the mark.",
+    "Acidity comparisons: more −I groups nearer –COOH → stronger acid: Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH."
+  ],
+  "mcqs": [
+    {
+      "question": "The −I effect ___ acidity of carboxylic acids.",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Does not change",
+        "Reverses"
+      ],
+      "answer": "B",
+      "explanation": "Stabilises the anion."
+    },
+    {
+      "question": "Which group shows +I effect?",
+      "options": [
+        "−Cl",
+        "−NO₂",
+        "−CH₃",
+        "−COOH"
+      ],
+      "answer": "C",
+      "explanation": "Electron releasing."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define inductive effect and distinguish +I from −I.",
+      "steps": [
+        "Permanent electron shift through σ bonds",
+        "−I — electron-withdrawing (NO₂ > CN > Cl > H)",
+        "+I — electron-donating (alkyl groups push e⁻)"
+      ],
+      "answer": "−I groups pull electron density; +I groups push it away through σ bonds."
+    },
+    {
+      "id": "2",
+      "question": "Arrange in order of −I effect: –NO₂, –Cl, –CH₃, –COOH.",
+      "steps": [
+        "Electronegativity/withdrawal strength decides",
+        "–NO₂ strongest, then –COOH, –Cl",
+        "–CH₃ is +I (donor), not −I"
+      ],
+      "answer": "–NO₂ > –COOH > –Cl > (H) > –CH₃ (+I)."
+    },
+    {
+      "id": "3",
+      "question": "Why is ClCH₂COOH a stronger acid than CH₃COOH?",
+      "steps": [
+        "Cl pulls electrons by −I effect",
+        "Stabilises the carboxylate anion",
+        "H⁺ released more easily"
+      ],
+      "answer": "The −I chlorine stabilises the conjugate base, strengthening the acid."
+    }
+  ],
+  "visualization": {
+    "type": "simulation",
+    "component": "ElectronFlowSim",
+    "desc": "Electron flow visualization"
+  },
+  "visualType": "inductive-resonance-effect",
+  "numericals": [
+    "Problem: Predict the acidity order of four substituted acetic acids."
+  ],
+  "importantConcepts": [
+    "The inductive effect is PERMANENT (σ-framework polarity from electronegativity differences) and weakens along the chain — distinguish it from the temporary, π-based electromeric effect that appears only during reaction.",
+    "Acidity ladder via −I: CH₃COOH (4.8) < ClCH₂COOH (2.9) < Cl₂CHCOOH (1.3) < Cl₃CCOOH (0.7) — each chlorine stabilises the carboxylate anion further."
+  ],
+  "examShortTricks": [
+    "For 'stronger acid?' comparisons: count −I groups, then compare their strength (F > Cl > Br > I), then distance — three criteria in order.",
+    "Base questions invert: +I groups (alkyl) strengthen amines; −I groups weaken them — remember the inversion to avoid auto-pilot errors."
+  ]
+}

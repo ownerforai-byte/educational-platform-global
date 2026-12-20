@@ -75,7 +75,7 @@ fun memberSequence(
             title = "Use the full potential of the platform",
             body = when (tierLabel) {
                 "Owner" -> "Every surface is open to you: drill down into notes, run mock exams, and audit progress from the owner console."
-                "Pro" -> "You are on Pro: 50 Veer sparks a day, every index, and the full exam suite are already unlocked."
+                "Pro" -> "You are on Pro: every index and the full exam suite are already unlocked."
                 "Plus" -> "You are on Plus: search, notes, labs and the Veer studio are open - try a mock exam next."
                 else -> "Start with your class notes, then practice a PYQ set - Veer explains every wrong answer."
             },
@@ -85,7 +85,7 @@ fun memberSequence(
             id = 5103,
             kind = "sequence_upgrade",
             title = "Upgrade your tier",
-            body = "Go Plus for notes, labs and Veer studio - or Pro for every index and 50 Veer sparks a day.",
+            body = "Go Plus for notes, labs and Veer studio - or Pro for every index.",
             navigateTo = "/plans",
             highPriority = true,
         )

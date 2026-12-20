@@ -113,10 +113,13 @@ describe("navigation menu", () => {
     const sidebar = read("components/layout/sidebar-navigation.tsx");
     const drawer = read("components/layout/mobile-nav.tsx");
 
-    expect(sidebar).toContain('from "@/lib/core/navigation"');
-    expect(drawer).toContain('from "@/lib/core/navigation"');
-    expect(sidebar).toContain("isSidebarNavItem");
-    expect(drawer).toContain("isSidebarNavItem");
+    const list = read("components/layout/study-menu-list.tsx");
+    expect(sidebar).toContain("<StudyMenuList");
+    expect(drawer).toContain("<StudyMenuList");
+    expect(list).toContain('from "@/lib/core/navigation"');
+    expect(list).toContain('from "@/lib/core/study-navigation"');
+    expect(list).toContain("studyMenu(viewer, overrides)");
+    expect(list).toContain("isSidebarNavItem");
 
     // A fork would be a hardcoded menu array inside a component again.
     expect(sidebar).not.toMatch(/const\s+\w*[Ii]tems\s*:\s*NavItem\[\]\s*=/);

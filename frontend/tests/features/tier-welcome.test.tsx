@@ -129,15 +129,15 @@ describe("entry routing and retired routes", () => {
     expect(replace).toHaveBeenCalledWith("/home/member");
   });
 
-  it("redirects a guest visiting /home to the public root", async () => {
-    render(<TierHomeRouter redirectGuest />);
-    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
-    expect(screen.queryByTestId("public-home")).toBeNull();
+  it("shows the guest home in place for a guest visiting /home (no redirect)", async () => {
+    render(<TierHomeRouter />);
+    expect(screen.getByTestId("public-home")).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalledWith("/");
   });
 
   it("uses the canonical router on both entry pages", () => {
     expect(readFileSync(path.resolve("app/page.tsx"), "utf8")).toContain("<TierHomeRouter />");
-    expect(readFileSync(path.resolve("app/(app)/home/page.tsx"), "utf8")).toContain("<TierHomeRouter redirectGuest />");
+    expect(readFileSync(path.resolve("app/(app)/home/page.tsx"), "utf8")).toContain("<TierHomeRouter />");
   });
 
   it("keeps the five tier welcome routes available", () => {

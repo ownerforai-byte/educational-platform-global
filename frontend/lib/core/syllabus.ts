@@ -611,7 +611,7 @@ export const SYLLABUS: ClassSyllabus[] = [
             ],
           },
           {
-            id: "vyakarana-gahirоkaran",
+            id: "vyakarana-gahirokaran",
             title: "व्याकरण गहीरोकरण — Grammar Deepening",
             hours: 24,
             topics: [

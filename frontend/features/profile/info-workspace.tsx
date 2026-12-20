@@ -3,13 +3,15 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ProfileAvatar } from "@/features/profile/profile-media";
 import { ACCESS_LABELS, accessLevelFor } from "@/lib/core/access-level";
 import { getMyProfile, getStorage, profilePath, type PublicProfile, type StorageInfo } from "@/lib/api/profile";
 import { INFO_NAV, type InfoLink } from "@/features/profile/info-catalog";
+import { navigationAccess } from "@/lib/core/study-navigation";
+import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
 import { cn } from "@/lib/utils";
 
 export function InfoWorkspace({
@@ -60,6 +62,7 @@ export function InfoWorkspace({
     );
   }
 
+  if (!user) return null;
   const tier = accessLevelFor(user);
   const displayName =
     media?.fullName || user?.fullName || (user?.email ? user.email.split("@")[0] : "Student");
@@ -77,7 +80,7 @@ export function InfoWorkspace({
               priority
             />
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">My Space</p>
               <h1 className="mt-0.5 truncate text-xl font-semibold tracking-tight text-card-foreground">
                 {displayName}
               </h1>
@@ -104,10 +107,10 @@ export function InfoWorkspace({
         </div>
       </header>
 
-      {/* Segmented tab bar — one horizontal row that scrolls on narrow phones,
+      {/* Segmented tab bar — wraps on narrow screens or with large text,
           with the active tab on the primary pill so it reads at a glance. */}
-      <nav aria-label="Info sections" className="overflow-x-auto rounded-2xl border border-border/70 bg-muted/30 p-1.5 shadow-elev-1">
-        <ul className="flex w-max min-w-full items-center gap-1">
+      <nav aria-label="My Space sections" className="overflow-x-auto rounded-2xl border border-border/70 bg-muted/30 p-1.5 shadow-elev-1">
+        <ul className="flex min-w-full flex-wrap items-center gap-0.5 sm:gap-1">
           {INFO_NAV.map((tab) => {
             const active = tab.exact ? pathname === tab.href : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
             return (
@@ -116,7 +119,7 @@ export function InfoWorkspace({
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background",
+                    "flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-1 text-xs font-medium sm:px-4 sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background",
                     active
                       ? "bg-primary text-primary-foreground shadow-elev-1"
                       : "text-muted-foreground hover:bg-card/80 hover:text-foreground",
@@ -144,6 +147,13 @@ export function InfoLinkGrid({
   lede: string;
   links: InfoLink[];
 }) {
+  const { user } = useSession();
+  const overrides = useSectionTierOverrides();
+  const rows = links.map((item) => ({ item, access: navigationAccess(item.href, user, overrides) }))
+    .filter(({ access }) => access.visible && (access.tier !== "owner" || !access.locked));
+
+  if (!rows.length) return null;
+
   return (
     <section>
       <header className="mb-4">
@@ -156,8 +166,22 @@ export function InfoLinkGrid({
         // grid left a border-coloured block whenever the link count was odd).
         className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-elev-1"
       >
-        {links.map((item) => {
+        {rows.map(({ item, access }) => {
           const Icon = item.icon;
+          if (access.locked) {
+            return (
+              <li key={item.href} aria-disabled="true" className="flex min-h-14 items-center gap-3.5 bg-card px-4 py-3 text-muted-foreground sm:px-5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted/40">
+                  <Icon className="h-[18px] w-[18px]" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 text-sm font-semibold">{item.title}</span>
+                <span className="inline-flex items-center gap-1 text-xs">
+                  <LockKeyhole className="h-3.5 w-3.5" aria-hidden />
+                  <span className="sr-only">Requires </span>{ACCESS_LABELS[access.tier]}
+                </span>
+              </li>
+            );
+          }
           return (
             <li key={item.href} className="bg-card">
               <Link
@@ -172,7 +196,7 @@ export function InfoLinkGrid({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-card-foreground">{item.title}</span>
-                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">{item.detail}</span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">{item.detail}</span>
                 </span>
                 <ChevronRight
                   className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-0.5 group-hover:text-primary"

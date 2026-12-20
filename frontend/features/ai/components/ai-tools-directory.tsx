@@ -28,6 +28,8 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
+import { sectionForPath } from "@/lib/core/sections";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS, hasLevel, type AccessLevel } from "@/lib/core/access-level";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -213,7 +215,9 @@ function buildTools(subjects: SubjectClassroom[]): Tool[] {
       iconBg: "bg-primary/10 text-primary",
     };
   });
-  return [...CORE_TOOLS, ...classrooms];
+  // Keep help first and histories together at the end, even when filtering.
+  const history = (tool: Tool) => tool.href.endsWith("/history");
+  return [...CORE_TOOLS.filter(tool => !history(tool)), ...classrooms, ...CORE_TOOLS.filter(history)];
 }
 
 // ─── Filter tabs ───────────────────────────────────────────────────────────
@@ -305,7 +309,13 @@ function ToolCard({ tool, available }: { tool: Tool; available: boolean }) {
 export function AiToolsDirectory({ subjects }: { subjects: SubjectClassroom[] }) {
   const { user, isLoading } = useSession();
   const [active, setActive] = useState<ToolCategory>("All");
-  const all = buildTools(subjects);
+  const overrides = useSectionTierOverrides();
+  const all = buildTools(subjects).map(tool => {
+    const section = sectionForPath(tool.href);
+    const override = section && overrides?.[section.id];
+    // The directory can have more restrictive owner tools and public previews.
+    return override && tool.minLevel === section?.minTier ? { ...tool, minLevel: override } : tool;
+  });
   const visible = active === "All" ? all : all.filter((t) => t.category === active);
   const visibleCount = useStaggeredReveal(visible.length);
 

@@ -37,7 +37,6 @@ import {
   Layers,
   GraduationCap,
   User,
-  Info,
   UserCheck,
   Bookmark,
   Users,
@@ -212,7 +211,7 @@ const primaryItems: NavItem[] = [
   { href: "/certificates",  label: "Certificates",       icon: Award,         minLevel: "plus"    },
   { href: "/announcements", label: "Announcements",      icon: Bell,          minLevel: "member"  },
   { href: "/feedback",      label: "Send Feedback",      icon: MessageSquare, minLevel: "member"  },
-  { href: "/changelog",     label: "What's New",         icon: Sparkles,      minLevel: "member"  },
+  { href: "/changelog",     label: "What's New",         icon: Sparkles,      minLevel: "plus"  },
   { href: "/status",        label: "Platform Status",    icon: Activity,      minLevel: "member"  },
 ];
 
@@ -234,7 +233,7 @@ const curriculumItems: NavItem[] = [
   { href: "/syllabus",        label: "Official Syllabus",  icon: GraduationCap, minLevel: "plus", hideFromSidebar: true },
   { href: "/syllabus/additions", label: "Syllabus by Year", icon: Calendar, minLevel: "plus" },
   { href: "/practical",       label: "Practical Manuals",  icon: FlaskConical, minLevel: "plus" },
-  { href: "/legend",          label: "Concept Legends",    icon: Lightbulb, minLevel: "plus" },
+  { href: "/legend",          label: "Legends & Key Facts",    icon: Lightbulb, minLevel: "plus" },
   { href: "/notes",           label: "Notes Archive",      icon: FileText,  minLevel: "plus" },
   { href: "/journal",         label: "Study Journal",      icon: NotebookPen, minLevel: "pro" },
   { href: "/search",          label: "Search",             icon: Search,    minLevel: "plus" },
@@ -392,7 +391,7 @@ const extendedItems: NavItem[] = [
  * Only shown when the user is signed in.
  */
 const accountItems: NavItem[] = [
-  { href: "/profile",       label: "My Profile",       icon: User,        minLevel: "member", hideFromSidebar: true },
+  { href: "/profile",       label: "My Space",       icon: User,        minLevel: "member", hideFromSidebar: true },
   { href: "/profile/edit",  label: "Edit Profile",     icon: User,        minLevel: "member", hideFromSidebar: true },
   { href: "/users",         label: "Find Students",    icon: Users,       minLevel: "member", hideFromSidebar: true },
   { href: "/progress",      label: "My Progress",      icon: UserCheck,   minLevel: "member" },
@@ -518,7 +517,7 @@ export const APP_TABS = [
   { href: "/subjects", label: "Learn",    short: "Learn",    icon: BookOpen },
   { href: "/ai",      label: "AI Tools",  short: "AI Tools", icon: Bot     },
   { href: "/ai/community", label: "Community", short: "Community", icon: Users },
-  { href: "/profile",  label: "Info",       short: "Info",       icon: Info   },
+  { href: "/profile",  label: "My Space",       short: "My Space",       icon: User   },
 ] as const;
 
 /**

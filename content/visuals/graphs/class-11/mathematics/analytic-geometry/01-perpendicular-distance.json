@@ -1,8 +1,6 @@
 {
   "title": "Perpendicular distance from a point to a line",
   "unitSlug": "analytic-geometry",
-  "topicSlug": "straight-line",
-  "topicTitle": "Straight line: length of perpendicular from a given point to a given line",
   "relevance": 92,
   "notes": [
     "The distance from $P(x_1, y_1)$ to $ax + by + c = 0$ is measured along the NORMAL $(a, b)$, not along the axes: $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$.",
@@ -81,34 +79,64 @@
   "mcs": [
     {
       "question": "The distance of $(0,0)$ from $3x + 4y - 10 = 0$ is",
-      "options": ["10", "2", "1", "5"],
+      "options": [
+        "10",
+        "2",
+        "1",
+        "5"
+      ],
       "answer": "B"
     },
     {
       "question": "The normal to $2x - 5y + 7 = 0$ is",
-      "options": ["(2, 5)", "(2, −5)", "(−5, 2)", "(5, 2)"],
+      "options": [
+        "(2, 5)",
+        "(2, −5)",
+        "(−5, 2)",
+        "(5, 2)"
+      ],
       "answer": "B"
     },
     {
       "question": "If $P$ lies on the line, the signed distance is",
-      "options": ["1", "0", "−1", "Undefined"],
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "Undefined"
+      ],
       "answer": "B"
     }
   ],
   "mcqs": [
     {
       "question": "The distance of $(0,0)$ from $3x + 4y - 10 = 0$ is",
-      "options": ["10", "2", "1", "5"],
+      "options": [
+        "10",
+        "2",
+        "1",
+        "5"
+      ],
       "answer": "B"
     },
     {
       "question": "The normal to $2x - 5y + 7 = 0$ is",
-      "options": ["(2, 5)", "(2, −5)", "(−5, 2)", "(5, 2)"],
+      "options": [
+        "(2, 5)",
+        "(2, −5)",
+        "(−5, 2)",
+        "(5, 2)"
+      ],
       "answer": "B"
     },
     {
       "question": "If $P$ lies on the line, the signed distance is",
-      "options": ["1", "0", "−1", "Undefined"],
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "Undefined"
+      ],
       "answer": "B"
     }
   ],

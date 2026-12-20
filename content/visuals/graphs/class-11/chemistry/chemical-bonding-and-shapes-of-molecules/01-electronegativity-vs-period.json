@@ -1,8 +1,6 @@
 {
   "title": "Electronegativity vs period (period 2, Li → F)",
   "unitSlug": "chemical-bonding-and-shapes-of-molecules",
-  "topicSlug": "electronegativity-vs-period",
-  "topicTitle": "Electronegativity across a period",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is the element in period 2 (Li to F); y-axis is Pauling electronegativity.",
@@ -18,16 +16,43 @@
     "yLabel": "Electronegativity (Pauling)",
     "xUnit": "element",
     "yUnit": "Pauling units",
-    "curve": { "type": "monotonically increasing curve (EN rises with nuclear charge, same shell)" },
-    "peak": { "x": 9, "y": 4.0, "label": "F is the most electronegative element (4.0)" },
+    "curve": {
+      "type": "monotonically increasing curve (EN rises with nuclear charge, same shell)"
+    },
+    "peak": {
+      "x": 9,
+      "y": 4,
+      "label": "F is the most electronegative element (4.0)"
+    },
     "points": [
-      { "x": 3, "y": 1.0 },
-      { "x": 4, "y": 1.5 },
-      { "x": 5, "y": 2.0 },
-      { "x": 6, "y": 2.5 },
-      { "x": 7, "y": 3.0 },
-      { "x": 8, "y": 3.5 },
-      { "x": 9, "y": 4.0 }
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 1.5
+      },
+      {
+        "x": 5,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 2.5
+      },
+      {
+        "x": 7,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 3.5
+      },
+      {
+        "x": 9,
+        "y": 4
+      }
     ]
   },
   "confusion": [

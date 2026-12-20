@@ -23,7 +23,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -58,7 +58,7 @@ import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PRO
  *
  *  • `frontend/lib/core/sections.ts`  (SECTIONS — the "Open for you" rail and
  *    the home-sections "Study sections" rail: id/title/description/minTier/href);
- *  • `frontend/lib/core/navigation.ts` (QUICK_LINKS + APP_TABS).
+ *  • `frontend/lib/core/navigation.ts` (APP_TABS).
  *
  * Same rows, same tiers, same hrefs — the rails can never drift from the web.
  * The owner console row (`owner-console`, owner rung) is included: its href
@@ -88,10 +88,10 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("veer-deep-dive", "Detail", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
     NavSection("search", "Search", "Search the whole library.", "/search", PLUS, Icons.Filled.Search),
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
-    NavSection("formula-sheets", "Formula Sheets", "One-page formula rails per unit.", "/legend", PLUS, Icons.Filled.Functions),
+    NavSection("formula-sheets", "Legends & Key Facts", "Key facts and symbols by subject.", "/legend", PLUS, Icons.Filled.Functions),
     NavSection("resources-reference", "Resources & Reference", "Extra references and practical notebooks.", "/resources", PLUS, Icons.Filled.FolderOpen),
-    NavSection("progress-profile", "Progress, Profile & Credits", "Profile, progress, bookmarks, and the credits wallet.", "/profile", PLUS, Icons.Filled.TrendingUp),
-    NavSection("formula-sheets-library", "Formula Sheets", "Formula sheets..", "/formulas", PLUS, Icons.Filled.Functions),
+    NavSection("progress-profile", "My Space", "Saved work, profile and account settings.", "/profile", MEMBER, Icons.Filled.TrendingUp),
+    NavSection("formula-sheets-library", "Formula Sheets", "Equations and formulas by subject.", "/formulas", PLUS, Icons.Filled.Functions),
     NavSection("practice-basics", "Practice basics", "Topic practice sets..", "/quiz", PLUS, Icons.Filled.Quiz),
     NavSection("notice-board", "Notice board", "Standing notices..", "/notice", PLUS, Icons.Filled.Campaign),
     NavSection("class-12-notes", "Class 12 Notes", "Advanced theory notes and board-exam depth.", "/class-12-notes", PLUS, Icons.Filled.School),
@@ -145,24 +145,43 @@ fun sectionsFor(level: StudyAccessLevel): List<Pair<NavSection, Boolean>> =
 fun openSectionsFor(level: StudyAccessLevel): List<NavSection> =
     visibleSections(level).filter { level.rank >= it.minTier.rank }
 
-/** `navigation.ts` QUICK_LINKS + their rung (`quickLinkMinTier`). */
-data class QuickLink(val href: String, val label: String, val minTier: StudyAccessLevel)
+/** Home shortcuts always point to a known class or the shared subject picker. */
+internal data class StudyLink(val href: String, val label: String)
 
-val QUICK_LINKS: List<QuickLink> = listOf(
-    QuickLink("/home", "Home", MEMBER),
-    QuickLink("/class-11-notes", "Class 11", PLUS),
-    QuickLink("/class-12-notes", "Class 12", PLUS),
-    // PLUS rung matches web navMinLevel + tab rung + tierGate(SUBJECTS).
-    QuickLink("/subjects", "Subjects", PLUS),
-    QuickLink("/lab", "Labs", PLUS),
-    QuickLink("/quiz", "Quiz", PLUS),
-    QuickLink("/chat", "AI", PLUS),
-    QuickLink("/ai/math", "Math", PLUS),
+private val schoolTrack = Regex("class-([6-9]|1[0-2])-notes")
+
+internal fun homeStudyLinks(level: StudyAccessLevel, track: String?): List<StudyLink> {
+    if (level.rank < PLUS.rank) return emptyList()
+    val grade = track?.let { schoolTrack.matchEntire(it)?.groupValues?.get(1) }
+    return listOf(
+        if (grade == null) StudyLink("/subjects", "Subjects") else StudyLink("/$track", "Class $grade"),
+        StudyLink("/planner", "Weekly plan"),
+        StudyLink("/practice", "Practice"),
+        StudyLink("/srs", "Review cards"),
+    )
+}
+
+/** One place for direct practice and review actions in Learn. Route gates still own access. */
+internal val practiceLinks = listOf(
+    StudyLink("/practice", "Practice"),
+    StudyLink("/practice/mistakes", "Mistakes"),
+    StudyLink("/srs", "Review cards"),
+    StudyLink("/quiz", "Quiz Bank"),
+    StudyLink("/ai-quiz", "Adaptive Quiz"),
+    StudyLink("/practice/history", "Practice history"),
+)
+
+internal val learnResources = listOf(
+    StudyLink("/exams", "Exams"),
+    StudyLink("/lab", "Labs"),
+    StudyLink("/formulas", "Formula Sheets"),
+    StudyLink("/legend", "Legends & Key Facts"),
+    StudyLink("/notes", "Notes archive"),
 )
 
 /**
  * `navigation.ts` APP_TABS — the website bottom tab bar: Home, Learn
- * (`/subjects`), AI Tools (`/ai`), Community (`/ai/community`), Info
+ * (`/subjects`), AI Tools (`/ai`), Community (`/ai/community`), My Space
  * (`/profile`). [route] is the native destination, [minTier] the dimming rung.
  */
 data class AppTab(
@@ -185,18 +204,18 @@ val APP_TABS: List<AppTab> = listOf(
     AppTab("ai", "/ai", "AI Tools", Icons.Filled.SmartToy, PLUS),
     AppTab("community", "/ai/community", "Community", Icons.Filled.Groups, GUEST),
     // MEMBER rung matches the ungated profile destination + webTier("profile").
-    AppTab("profile", "/profile", "Info", Icons.Filled.Info, MEMBER),
+    AppTab("profile", "/profile", "My Space", Icons.Filled.Person, MEMBER),
 )
 
 /** Website `ACCESS_LABELS` — the rung chip text on cards and menus. */
 fun accessLabel(level: StudyAccessLevel): String = level.label
 
-/** Website `TIER_SPARKS` — the hero's "Veer sparks" figure. */
+/** Website `TIER_SPARKS` — the hero's "Veer access" figure (no daily counts; usage comes from GET /api/ai/spark). */
 fun tierSparks(level: StudyAccessLevel): String = when (level) {
     GUEST -> "Home guide"
     MEMBER -> "Community chat"
-    PLUS -> "25 / day"
-    PRO -> "50 / day"
+    PLUS -> "Veer studio"
+    PRO -> "Every index"
     OWNER -> "Unlimited"
 }
 
@@ -227,7 +246,7 @@ fun spotlightsFor(level: StudyAccessLevel): List<Spotlight> = when (level) {
         Spotlight("Community", "Ask on the board and read bot answers.", "/ai/community", Icons.Filled.Forum),
         Spotlight("Search", "The whole library, one query away.", "/search", Icons.Filled.Search),
         Spotlight("Class 11 Notes", "Core theory notes across all six CDC subjects.", "/class-11-notes", Icons.Filled.MenuBook),
-        Spotlight("Formula Sheets", "One-page rails per unit — revision at a glance.", "/legend", Icons.Filled.Functions),
+        Spotlight("Formula Sheets", "Review equations and formulas by subject.", "/formulas", Icons.Filled.Functions),
         Spotlight("Progress & Credits", "XP, streaks, badges and your credits wallet.", "/profile", Icons.Filled.TrendingUp),
     )
     PLUS -> listOf(

@@ -1,0 +1,154 @@
+{
+  "title": "Sex Determination",
+  "unitSlug": "heredity-and-evolution",
+  "topicSlug": "sex-determination",
+  "topicTitle": "Sex Determination",
+  "relevance": 100,
+  "notes": [
+    "**Sex Determination:** This topic covers the fundamental concepts of sex determination in the biology curriculum.",
+    "Understanding sex determination is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to sex determination should be memorized and practiced regularly.",
+    "**Sex determination — systems classified**\n\n| System | Mechanism | Example |\n|---|---|---|\n| XX-XY | Male heterogametic | Human |\n| ZZ-ZW | Female heterogametic | Birds |\n| Environment | Temperature-dependent | Turtles |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in sex determination.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on sex determination from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve the carrier-mother cross: XᴴXʰ × XᴴY — show that half the sons inherit haemophilia and half the daughters are carriers, demonstrating criss-cross inheritance."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
+    "Understanding sex determination builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of sex determination span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "heredity-evolution",
+  "motionGraphics": "heredity-evolution",
+  "examples": [
+    "Example: colour-blind mother (X^c X^c) × normal father (X^Y) → all daughters carriers (X^c X), all sons colour-blind (X^c Y) — the classic criss-cross.",
+    "Example: haemophilia pedigree: affected males descend from CARRIER mothers through unaffected sires — queen Victoria's descendants spread it across European royalty."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Sex Determination with suitable example.",
+    "Q2. Solve problems related to Sex Determination.",
+    "Q3. Differentiate between various aspects of Sex Determination.",
+    "Q4. Derive the key formula related to Sex Determination.",
+    "Q5. What are the applications of Sex Determination?"
+  ],
+  "summary": "Sex Determination is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Colour-blindness frequency in males (~8%) exceeds females because males are hemizygous — explain it."
+  ],
+  "importantStatements": [
+    "In humans the sex of the child is determined by the sex chromosome carried by the father's sperm.",
+    "X-linked recessive traits such as colour blindness and haemophilia appear predominantly in males and pass from carrier mothers to sons."
+  ],
+  "importantNotes": [
+    "XX–XY: the father determines sex — every egg carries an X, sperm carry X or Y; the Y-linked SRY gene switches testis development on, so the sperm's cargo decides.",
+    "X-linked recessives show criss-cross inheritance and male bias."
+  ],
+  "examShortTricks": [
+    "Pedigree sex-linked test: affected MALE with affected SON (via unaffected mother) suggests X-linked recessive; male-to-male transmission rules OUT X-linkage.",
+    "Always write sex chromosomes in gametes for these problems — omitting them causes the common '50% affected' error."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Sex Determination",
+    "Exam Tip 2: Practice previous year questions on Sex Determination",
+    "Exam Tip 4: Learn the derivations for Sex Determination thoroughly",
+    "Exam Tip 5: Review common mistakes related to Sex Determination"
+  ],
+  "mcs": [
+    {
+      "question": "Haemophilia inheritance is:",
+      "options": [
+        "Y-linked",
+        "X-linked recessive",
+        "Autosomal dominant",
+        "Mitochondrial"
+      ],
+      "answer": "B",
+      "explanation": "Clotting-factor gene on X."
+    },
+    {
+      "question": "Human sex is determined by:",
+      "options": [
+        "Mother's egg",
+        "Father's sperm (X or Y)",
+        "Chance environment",
+        "Hormones only"
+      ],
+      "answer": "B",
+      "explanation": "Male heterogamety."
+    },
+    {
+      "question": "Which statement about Sex Determination is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Sex determination mechanisms vary: XX–XY (humans), ZW (birds, female heterogametic), XO (some insects), haplo-diploid (bees — fertilisation decides female).",
+    "X-linked recessive traits appear far more in males (hemizygous — one X only); females need both X's affected, so carriers bridge generations."
+  ],
+  "importantTasks": [
+    "Work the carrier-mother × normal-father cross with sex and trait outcomes."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain sex determination in humans and sex-linked inheritance.",
+      "steps": [
+        "XX–XY system; father's sperm determines sex",
+        "X-linked traits — haemophilia, colour blindness; criss-cross inheritance",
+        "Carrier mother × normal father → 50% affected sons",
+        "Y-linked — holandric, father-to-son"
+      ],
+      "answer": "Chromosomal sex determination with X-linked recessive patterns in pedigrees."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Haemophilia inheritance is:",
+      "options": [
+        "Y-linked",
+        "X-linked recessive",
+        "Autosomal dominant",
+        "Mitochondrial"
+      ],
+      "answer": "B",
+      "explanation": "Clotting-factor gene on X."
+    },
+    {
+      "question": "Human sex is determined by:",
+      "options": [
+        "Mother's egg",
+        "Father's sperm (X or Y)",
+        "Chance environment",
+        "Hormones only"
+      ],
+      "answer": "B",
+      "explanation": "Male heterogamety."
+    }
+  ],
+  "numericals": [
+    "Pedigree-drill: work the carrier-mother cross and predict offspring outcomes."
+  ],
+  "formulas": [
+    "XX–XY system (humans): father's sperm (X or Y) decides sex — 50:50 expectation",
+    "Humans: 23 pairs; sex determined by SRY gene on Y; ZW system (birds): female is heterogametic (ZW)",
+    "Sex-linked inheritance: X-linked recessive shows criss-cross pattern (father→daughter, mother→son)"
+  ],
+  "keyPoints": [
+    "Sex determination: XX–XY system — the father's sperm (X or Y) decides the child's sex, because every egg contributes an X.",
+    "Sex-linked disorders: haemophilia and colour blindness ride the X chromosome; a carrier mother (XᴴXʰ) passes haemophilia to half her sons — criss-cross inheritance."
+  ]
+}

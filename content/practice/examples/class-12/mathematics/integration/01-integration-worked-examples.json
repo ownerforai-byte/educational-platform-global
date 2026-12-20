@@ -1,8 +1,6 @@
 {
   "title": "Integration (XII) — Worked Examples",
   "unitSlug": "integration",
-  "topicSlug": "integration-worked-examples",
-  "topicTitle": "Worked examples across substitution, parts, partial fractions and area",
   "relevance": 100,
   "notes": [
     "**Example 1 (substitution with a twist).** $\\int \\frac{\\cos x}{1 + \\sin^2 x}\\,dx$: let $u = \\sin x$, $du = \\cos x\\,dx$ → $\\int \\frac{du}{1 + u^2} = \\tan^{-1}(\\sin x) + C$.",

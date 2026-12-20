@@ -23,10 +23,12 @@ import { render, screen, fireEvent, waitFor, within } from "@testing-library/rea
 
 const replace = vi.fn();
 const push = vi.fn();
+let query = new URLSearchParams();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace, push, refresh: vi.fn() }),
   usePathname: () => "/profile",
+  useSearchParams: () => query,
 }));
 
 vi.mock("next/link", () => ({
@@ -293,8 +295,12 @@ afterEach(() => {
 });
 
 async function openDashboard() {
-  render(<ProfilePage />);
+  query = new URLSearchParams();
+  const { rerender } = render(<ProfilePage />);
   fireEvent.click(await screen.findByRole("button", { name: /my profile/i }));
+  expect(push).toHaveBeenCalledWith("/profile?view=record");
+  query = new URL(push.mock.lastCall![0], "https://example.test").searchParams;
+  rerender(<ProfilePage />);
   await screen.findByRole("tab", { name: /overview/i });
 }
 

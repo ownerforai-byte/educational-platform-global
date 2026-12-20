@@ -427,7 +427,7 @@ fun SettingsScreen(
                         modifier = Modifier.clickable { qrOpen = true },
                     )
                 }
-                SettingsLink(Icons.Filled.Person, RnAccent.violet, "My profile", "Identity, progress and saved work") {
+                SettingsLink(Icons.Filled.Person, RnAccent.violet, "My Space", "Profile, progress and saved work") {
                     onNavigatePath("/profile")
                 }
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
@@ -606,34 +606,47 @@ fun SettingsScreen(
             }
 
             // ── Navigate (replaces the drawer menu) ─────────────────────
-            if (shows("Navigate") || shows("Directory") || shows("Tools") || shows("Lab") || shows("Mindmap") || shows("Knowledge") || shows("Loksewa") || shows("Notes") || shows("SRS") || shows("Progress") || shows("Bookmark") || shows("Planner") || shows("Review") || shows("Quiz") || shows("Exam") || shows("Download") || shows("Certificate") || shows("Achievement") || shows("Streak") || shows("Rank") || shows("Analytic") || shows("PYQ") || shows("Formula")) {
-                GroupCard(Icons.Filled.Menu, RnAccent.teal, "Navigate") {
-                    val destinations = listOf(
-                        Triple("All Study Tools & Directory", "Every class, lab, exam & AI tool by category", "/sitemap-page"),
-                        Triple("Interactive Labs & 3D", "Virtual experiments, 3D Lab & Bio Organelles", "/lab"),
-                        Triple("Mindmaps & Graphs", "Visual trees, Mind Studio & graph bank", "/mindmap"),
-                        Triple("Knowledge & Loksewa", "Numericals, grammar, Loksewa & world GK", "/knowledge"),
-                        Triple("My Notes & Journal", "Personal notes, enhancer & voice input", "/my-notes"),
-                        Triple("Spaced Repetition (SRS)", "Flashcards scheduled for memory retention", "/srs"),
-                        Triple("My Progress", "Dashboard, report card and analytics", "/progress"),
-                        Triple("Bookmarks", "Saved notes and questions", "/bookmarks"),
-                        Triple("Study Planner", "Planner, schedule and daily goals", "/planner"),
-                        Triple("Review & Revision", "Spaced review, revision list", "/revision"),
-                        Triple("Practice & Quizzes", "Practice history, AI quiz history", "/practice/history"),
-                        Triple("Exams", "Mock exams, PYQs, exam countdown", "/mock-exams"),
-                        Triple("Downloads", "Offline packs on this device", "/downloads"),
-                        Triple("Certificates", "Your earned certificates", "/certificates"),
-                        Triple("Achievements & Streaks", "Badges, streak and leaderboard", "/achievements"),
-                        Triple("Formulas & Theorems", "Formula bank, derivations, theorems", "/formulas"),
-                    )
-                    destinations.forEachIndexed { index, (title, detail, path) ->
-                        SettingsLink(
-                            if (index % 2 == 0) Icons.Filled.School else Icons.Filled.Star,
-                            if (index % 2 == 0) RnAccent.teal else RnAccent.amber,
-                            title,
-                            detail,
-                        ) {
-                            onNavigatePath(path)
+            val studyGroups = listOf(
+                "Plan & progress" to listOf(
+                    Triple("Study planner", "Plan the week around your goals", "/planner"),
+                    Triple("My progress", "Completed topics and study activity", "/progress"),
+                    Triple("Certificates", "Your earned certificates", "/certificates"),
+                    Triple("Achievements", "Badges, streaks and milestones", "/achievements"),
+                ),
+                "Learn" to listOf(
+                    Triple("Subjects", "Browse Classes 6 to 12", "/subjects"),
+                    Triple("Exams", "Board and entrance preparation", "/exams"),
+                    Triple("Mock exams", "Timed papers and results", "/mock-exams"),
+                    Triple("Labs", "Virtual experiments and 3D models", "/lab"),
+                    Triple("Mindmaps", "Explore topic and unit maps", "/mindmap"),
+                    Triple("Formula Sheets", "Equations and formulas by subject", "/formulas"),
+                    Triple("Legends & Key Facts", "Key facts and symbols by subject", "/legend"),
+                    Triple("Knowledge", "Subject guides and worked examples", "/knowledge"),
+                    Triple("Study directory", "Browse all study tools by category", "/sitemap-page"),
+                ),
+                "Practice & review" to listOf(
+                    Triple("Practice", "Multiple choice and writing", "/practice"),
+                    Triple("Practice history", "Review previous attempts", "/practice/history"),
+                    Triple("Mistakes", "Revisit missed questions", "/practice/mistakes"),
+                    Triple("Spaced repetition (SRS)", "Review scheduled flashcards", "/srs"),
+                    Triple("Quick revision", "Open your revision list", "/revision"),
+                ),
+                "Personal library" to listOfNotNull(
+                    Triple("My notes", "Read or edit personal notes", "/my-notes"),
+                    Triple("Bookmarks", "Saved notes and questions", "/bookmarks"),
+                    if (isOwner) Triple("Downloads", "Offline packs on this device", "/downloads") else null,
+                ),
+            )
+            studyGroups.forEach { (heading, links) ->
+                val matches = if (shows("Navigate") || shows(heading)) links else {
+                    links.filter { (label, detail, _) -> shows(label) || shows(detail) }
+                }
+                if (matches.isNotEmpty()) {
+                    GroupCard(Icons.Filled.Menu, RnAccent.teal, heading) {
+                        matches.forEach { (title, detail, path) ->
+                            SettingsLink(Icons.Filled.School, RnAccent.teal, title, detail) {
+                                onNavigatePath(path)
+                            }
                         }
                     }
                 }
@@ -666,7 +679,7 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Public, RnAccent.emerald, "Open website", "harindrasah.com.np") {
                     openUrl(context, "https://harindrasah.com.np")
                 }
-                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "Changelog", "What shipped") {
+                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "What's New", "Platform updates for Plus and above") {
                     onNavigatePath("/changelog")
                 }
                 SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {

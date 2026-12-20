@@ -14,11 +14,9 @@ import {
   Flame,
   FlaskConical,
   GraduationCap,
-  MessageCircle,
   NotebookPen,
-  PlayCircle,
+  History,
   Rocket,
-  Search,
   Settings,
   Sigma,
   Sparkles,
@@ -35,17 +33,14 @@ import {
 } from "@/lib/core/access-level";
 import { applySectionOverrides } from "@/lib/sections";
 import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
-import {
-  QUICK_LINKS,
-  quickLinkMinTier,
-  quickLinkShownForTier,
-  quickLinkUnlocked,
-} from "@/lib/core/navigation";
+import { navigationAccess } from "@/lib/core/study-navigation";
+import { getSyllabusByClass } from "@/lib/core/syllabus";
+import { isoDay, readSrsStore } from "@/features/srs";
 import { useSession } from "@/features/auth/hooks/use-session";
-import { HomeSyllabusProgressBar } from "@/components/home/home-syllabus-progress";
+import { SyllabusCoverage } from "@/components/home/home-syllabus-progress";
 import { useJourney } from "@/components/study/use-journey";
 import { useStudyGoals } from "@/components/study/use-study-goals";
-import { entryStatus, topicHref } from "@/lib/progress/catalog";
+import { latestStudyTopic, topicHref } from "@/features/progress/catalog";
 import { daysUntilExam } from "@/lib/study-goals";
 import { useClientClock } from "@/lib/hooks/use-client-clock";
 import { useStreakCount } from "@/lib/hooks/use-streak";
@@ -117,6 +112,7 @@ function TierHero({
 }) {
   const Icon = TIER_ICON[tier];
   const { user } = useSession();
+  const overrides = useSectionTierOverrides();
   const now = useClientClock();
   const streak = useStreakCount();
 
@@ -160,11 +156,11 @@ function TierHero({
         </div>
         <div className="rounded-2xl border-2 border-border/80 bg-background/70 px-4 py-3 text-center">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Veer sparks
+            Veer access
           </p>
           <p className="mt-1 text-lg font-extrabold text-primary">{TIER_SPARKS[tier]}</p>
           <p className="mt-0.5 text-[10px] text-muted-foreground">
-            notes 1 spark · labs {ACCESS_LABELS[quickLinkMinTier("/lab")]}
+            notes 1 spark · labs {ACCESS_LABELS[navigationAccess("/lab", user, overrides).tier]}
           </p>
         </div>
       </div>
@@ -172,95 +168,90 @@ function TierHero({
   );
 }
 
-/**
- * The desk pulse — the viewer's own four numbers, each one a door back into
- * the work. Derived from the same stores as /dashboard and /progress, so the
- * desk can never disagree with them; degrades to honest empty states.
- */
-function DeskPulse() {
-  const { entries, summary, loading } = useJourney();
+function StudyDesk() {
+  const { user } = useSession();
+  const overrides = useSectionTierOverrides();
+  const journey = useJourney();
+  const { entries, summary, loading, failed } = journey;
   const { goals, ready } = useStudyGoals();
-  const streak = useStreakCount();
-
+  const now = useClientClock();
+  const canOpen = (href: string) => {
+    const { visible, locked } = navigationAccess(href, user, overrides);
+    return visible && !locked;
+  };
+  const next = latestStudyTopic(entries, canOpen);
+  const grade = getSyllabusByClass(goals.subjects[0]?.split("/")[0] ?? next?.classSlug ?? "");
+  const start = !goals.onboarded && !goals.subjects.length;
+  const action = next
+    ? { title: next.topic?.title || next.topicSlug, href: topicHref(next), label: "Continue studying" }
+    : start
+      ? { title: "Set your study goals", href: "/onboarding", label: "Get started" }
+      : { title: "Choose a subject", href: "/subjects", label: "Start studying" };
   const days = ready ? daysUntilExam(goals) : null;
-  const next = entries.find((e) => entryStatus(e) === "in_progress");
-
-  const tiles: Array<{
-    icon: LucideIcon;
-    label: string;
-    value: string;
-    hint: string;
-    href: string;
-    tone: string;
-  }> = [
-    {
-      icon: PlayCircle,
-      label: "Continue",
-      value: next ? next.topic?.title || next.topicSlug || "Your last topic" : "Pick a topic",
-      hint: next ? "where you left off" : "open any chapter to begin",
-      href: next ? topicHref(next) : "/class-11-notes",
-      tone: "text-sky-500",
-    },
-    {
-      icon: Flame,
-      label: "Study streak",
-      value: streak > 0 ? `${streak} day${streak === 1 ? "" : "s"}` : "Start today",
-      hint: streak > 0 ? "keep it alive" : "one topic starts it",
-      href: "/streaks",
-      tone: "text-orange-500",
-    },
-    {
-      icon: Trophy,
-      label: "Topics done",
-      value: loading || !summary ? "…" : `${summary.completed} / ${summary.total}`,
-      hint: summary ? `${summary.percent}% of the syllabus` : "from your journey",
-      href: "/progress",
-      tone: "text-emerald-500",
-    },
-    {
-      icon: CalendarCheck,
-      label: days !== null && days >= 0 ? "Exam countdown" : "Study target",
-      value: days !== null && days >= 0 ? `${days} days` : "Set a goal",
-      hint: days !== null && days >= 0 ? "to your exam date" : "plan your weeks",
-      href: "/goals",
-      tone: "text-violet-500",
-    },
-  ];
+  const due = now && canOpen("/srs")
+    ? Object.values(readSrsStore()).filter((card) => card.due <= isoDay(now)).length
+    : 0;
+  const actions = [
+    ...(grade ? [{ href: "/" + grade.slug, label: grade.name.replace(/ Notes$/, ""), icon: BookOpen }] : []),
+    { href: "/planner", label: "Today’s plan", icon: CalendarCheck },
+    { href: "/srs", label: due ? `Review · ${due} due` : "Review cards", icon: History },
+    { href: "/dashboard", label: "Dashboard", icon: TrendingUp },
+    { href: "/goals", label: "Study goals", icon: Target },
+    { href: "/progress", label: "Progress", icon: Trophy },
+  ].filter((link) => canOpen(link.href)).slice(0, 4);
 
   return (
-    <section aria-labelledby="desk-pulse-heading">
-      <h2 id="desk-pulse-heading" className="sr-only">
-        Your desk at a glance
-      </h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map((tile) => {
-          const Icon = tile.icon;
-          return (
-            <Link
-              key={tile.label}
-              href={tile.href}
-              className="group rounded-2xl border-2 border-border/80 bg-card p-4 transition hover:border-primary/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="flex items-center gap-2">
-                <Icon className={`h-4 w-4 ${tile.tone}`} aria-hidden="true" />
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                  {tile.label}
-                </p>
-              </div>
-              <p className="mt-1.5 truncate text-sm font-extrabold text-foreground">{tile.value}</p>
-              <p className="mt-0.5 truncate text-[10px] text-muted-foreground">{tile.hint}</p>
+    <section aria-label="Your study desk" className="space-y-4">
+      <SyllabusCoverage journey={journey} next={next} />
+      {loading || !ready ? (
+        <p role="status" className="py-4 text-sm text-muted-foreground">Loading your study plan…</p>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-primary bg-primary/5 px-4 py-5 sm:px-6">
+          <div className="min-w-0 flex-1 basis-48 space-y-1">
+            <h2 className="text-sm font-semibold">Today{!start && ` · ${goals.dailyMinutes} min target`}</h2>
+            {failed ? (
+              <p role="status" className="text-sm text-muted-foreground">Progress couldn’t load. Open the dashboard to retry.</p>
+            ) : summary && (
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold tabular-nums text-foreground">{summary.completed} / {summary.total}</span> topics completed
+              </p>
+            )}
+            {days !== null && days >= 0 && (
+              <p className="text-sm text-muted-foreground">{days === 0 ? "Exam today" : `${days} day${days === 1 ? "" : "s"} until your exam`}</p>
+            )}
+          </div>
+          {canOpen(action.href) && (
+            <Link href={action.href}
+              className="flex w-full items-center justify-between gap-4 rounded-xl bg-primary px-5 py-3 text-primary-foreground transition hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto sm:max-w-[55%]">
+              <span className="min-w-0 break-words">
+                <span className="block text-xs font-medium">{action.label}</span>
+                <span className="block font-bold">{action.title}</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Link>
-          );
-        })}
-      </div>
+          )}
+        </div>
+      )}
+      <nav aria-label="Study shortcuts" className="flex flex-wrap gap-2">
+        {actions.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+            <Icon aria-hidden="true" className="h-4 w-4 text-primary" />
+            {label}
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
 
 function SpotlightRow({ items }: { items: Spotlight[] }) {
+  const { user } = useSession();
+  const overrides = useSectionTierOverrides();
   return (
     <div data-testid="spotlights" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((s) => {
+        const access = navigationAccess(s.href, user, overrides);
+        if (!access.visible || access.locked) return null;
         const Icon = s.icon;
         return (
           <Link
@@ -282,76 +273,6 @@ function SpotlightRow({ items }: { items: Spotlight[] }) {
         );
       })}
     </div>
-  );
-}
-
-/**
- * One actionable next step per rung, shown instead of muted locked chips
- * (owner request 2026-12-09: do not show "not available on this plan" rows;
- * point the student at something their plan CAN do).
- */
-const NEXT_STEP_HINT: Partial<Record<AccessLevel, { text: string; href: string }>> = {
-  plus: { text: "Open the exam hub and try IOE model questions", href: "/exams/ioe" },
-  pro: { text: "Write today's journal entry and keep your streak", href: "/journal" },
-};
-
-/**
- * Member's locked destinations all route to Community for now (owner
- * request 2026-12-09: "just route all unavailable chips for member to
- * community now, later they will be given a better working").
- */
-const MEMBER_FALLBACK_HREF = "/ai/community";
-
-/**
- * Quick links for this interface (owner direction 2026-10-23: each tier home
- * gets "access to quick links"). Member keeps every chip, with locked ones
- * routed to Community; higher rungs render only what they open plus a hint.
- */
-function QuickLinksRail({ tier }: { tier: AccessLevel }) {
-  const shown = QUICK_LINKS.filter((link) => quickLinkShownForTier(tier, link.href));
-  const unlocked = shown.filter((link) => quickLinkUnlocked(tier, link.href));
-  const hint = shown.length > unlocked.length && tier !== "member" ? NEXT_STEP_HINT[tier] : undefined;
-  return (
-    <section aria-labelledby="quick-links-heading">
-      <div>
-        <h2 id="quick-links-heading" className="text-sm font-bold tracking-tight">
-          Quick links
-        </h2>
-        <p className="text-[11px] text-muted-foreground">
-          The fast path for your plan.
-        </p>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {shown.map((link) => {
-          const isUnlocked = quickLinkUnlocked(tier, link.href);
-          const href = isUnlocked || tier !== "member" ? link.href : MEMBER_FALLBACK_HREF;
-          if (!isUnlocked && tier !== "member") return null;
-          return (
-            <Link
-              key={link.href}
-              href={href}
-              title={isUnlocked ? undefined : "Opens Community for now"}
-              className={
-                isUnlocked
-                  ? "inline-flex min-h-10 items-center rounded-full border border-border/70 bg-card px-3.5 py-2 text-xs font-semibold transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  : "inline-flex min-h-10 items-center rounded-full border border-border/60 bg-muted/40 px-3.5 py-2 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              }
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-        {hint && (
-          <Link
-            href={hint.href}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3.5 py-2 text-xs font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {hint.text}
-            <span aria-hidden="true">→</span>
-          </Link>
-        )}
-      </div>
-    </section>
   );
 }
 
@@ -436,12 +357,11 @@ function TierPage({
   spotlights: Spotlight[];
   rails: ReactNode;
 }) {
+  const { user } = useSession();
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8">
-      <HomeSyllabusProgressBar />
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6">
       <TierHero tier={tier} headline={headline} blurb={blurb} />
-      <DeskPulse />
-      <QuickLinksRail tier={tier} />
+      <StudyDesk key={user?.id} />
       <SpotlightRow items={spotlights} />
       {tier === "owner" ? rails : null}
       <OpenSectionsRail tier={tier} />
@@ -453,11 +373,12 @@ function TierPage({
 // ── The four hardcoded interfaces ───────────────────────────────────────────
 
 export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
+  const { user } = useSession();
   return (
     <div className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center justify-center px-4 py-12">
       <section className="w-full rounded-3xl border border-border bg-card p-8 shadow-sm">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Welcome</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Will be available here soon</p>
+        <StudyDesk key={user?.id} />
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <span className="text-sm font-medium text-muted-foreground">Community</span>
           <Link
@@ -487,8 +408,8 @@ export function PlusHome({ rails }: { rails: ReactNode }) {
     <TierPage
       rails={rails}
       tier="plus"
-      headline="Exam-ready — Class 11 + Class 12."
-      blurb="Everything a Member has, plus Class 12, past papers, labs, and Veer studio."
+      headline="Your study plan"
+      blurb="Continue a topic, review your cards or plan the week."
       spotlights={[
         { title: "Class 12 Notes", desc: "Advanced theory notes and board-exam depth.", href: "/class-12-notes", icon: GraduationCap },
         { title: "Practice & PYQ", desc: "Past-year question banks — learn from the past.", href: "/pyqs", icon: FileQuestion },

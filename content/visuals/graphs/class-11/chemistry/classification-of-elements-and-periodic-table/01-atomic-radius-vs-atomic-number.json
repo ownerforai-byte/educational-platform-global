@@ -1,8 +1,6 @@
 {
   "title": "Atomic radius across period 3 vs atomic number",
   "unitSlug": "classification-of-elements-and-periodic-table",
-  "topicSlug": "atomic-radius-vs-atomic-number",
-  "topicTitle": "Atomic radius vs atomic number",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is atomic number Z from 11 to 17 (Na → Cl, period 3); y-axis is atomic radius in picometres.",
@@ -18,16 +16,43 @@
     "yLabel": "Atomic radius",
     "xUnit": "Z",
     "yUnit": "pm",
-    "curve": { "type": "steadily decreasing curve (radius ∝ 1/effective nuclear charge trend)" },
-    "peak": { "x": 11, "y": 186, "label": "Largest atom of period 3: Na, 186 pm (weakest nuclear pull)" },
+    "curve": {
+      "type": "steadily decreasing curve (radius ∝ 1/effective nuclear charge trend)"
+    },
+    "peak": {
+      "x": 11,
+      "y": 186,
+      "label": "Largest atom of period 3: Na, 186 pm (weakest nuclear pull)"
+    },
     "points": [
-      { "x": 11, "y": 186 },
-      { "x": 12, "y": 160 },
-      { "x": 13, "y": 143 },
-      { "x": 14, "y": 117 },
-      { "x": 15, "y": 110 },
-      { "x": 16, "y": 104 },
-      { "x": 17, "y": 99 }
+      {
+        "x": 11,
+        "y": 186
+      },
+      {
+        "x": 12,
+        "y": 160
+      },
+      {
+        "x": 13,
+        "y": 143
+      },
+      {
+        "x": 14,
+        "y": 117
+      },
+      {
+        "x": 15,
+        "y": 110
+      },
+      {
+        "x": 16,
+        "y": 104
+      },
+      {
+        "x": 17,
+        "y": 99
+      }
     ]
   },
   "confusion": [

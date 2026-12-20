@@ -85,7 +85,7 @@ export function HomeOwnerNotice() {
             Ravikisan is the owner of this platform. He built and maintains it
             so NEB Class 11 &amp; 12 students in Nepal get one reliable place
             for notes, labs, derivations, PYQs and Veer. Guests get a
-            text-only home guide. Members get 13 Veer sparks a day. Labs and
+            text-only home guide. Members get community chat and bot answers. Labs and
             the rest open at Plus.
           </p>
 

@@ -6,10 +6,18 @@ import { render, screen, fireEvent, waitFor, within } from "@testing-library/rea
 const replace = vi.fn();
 const push = vi.fn();
 
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace, push, refresh: vi.fn() }),
-  usePathname: () => "/profile",
-}));
+vi.mock("next/navigation", async () => {
+  const { useState } = await import("react");
+  return {
+    useRouter: () => ({ replace, push, refresh: vi.fn() }),
+    usePathname: () => "/profile",
+    useSearchParams: () => {
+      const [query, setQuery] = useState(() => new URLSearchParams());
+      push.mockImplementation((href: string) => setQuery(new URL(href, "https://example.test").searchParams));
+      return query;
+    },
+  };
+});
 
 vi.mock("next/link", () => ({
   default: ({
@@ -271,7 +279,7 @@ describe("ProfilePage", () => {
     sessionState.isLoading = false;
 
     render(<ProfilePage />);
-    fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
+    expect(screen.queryByRole("button", { name: /my profile/i })).toBeNull();
     expect(replace).toHaveBeenCalledWith("/login?next=/profile");
   });
 

@@ -83,8 +83,8 @@ import com.ravikisan.platform.compose.ui.components.home.HomeCollapsibleHeroHead
 import com.ravikisan.platform.compose.ui.components.home.HomeGuideWidget
 import com.ravikisan.platform.compose.ui.components.home.rememberHomeScrollState
 import kotlinx.coroutines.launch
-import com.ravikisan.platform.compose.ui.components.shell.QuickLink
-import com.ravikisan.platform.compose.ui.components.shell.QUICK_LINKS
+import androidx.compose.material3.OutlinedButton
+import com.ravikisan.platform.compose.ui.components.shell.homeStudyLinks
 import com.ravikisan.platform.compose.ui.components.shell.Spotlight
 import com.ravikisan.platform.compose.ui.components.shell.openSectionsFor
 import com.ravikisan.platform.compose.ui.components.shell.spotlightsFor
@@ -103,20 +103,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * Home desk — the native port of the website's tier interface
- * (`frontend/components/home/tier-interfaces.tsx` → `TierPage`), in the same
- * order and with the same gating:
- *
- *   1. syllabus coverage bar (`home-syllabus-progress.tsx`);
- *   2. hero — greeting, streak, sparks (`TierHero`);
- *   3. desk pulse — continue / streak / topics done / exam countdown
- *      (`DeskPulse`);
- *   4. quick links for this rung, plus one available next step (`QuickLinksRail`);
- *   5. spotlights (`SpotlightRow`);
- *   6. "Open for you" rail — only the sections you can open;
- *   7. the subject rail (`home-sections.tsx` card design,
- *      `subject-visuals.ts` accents) from the offline-tolerant syllabus tree.
- *
+ * Home starts with the current study task, then shows progress and discovery.
  * Every colour/size comes from the theme; nothing here hard-codes a hex value.
  */
 @Composable
@@ -148,7 +135,7 @@ fun HomeScreen(
     val open: (String) -> Unit = { href ->
         when (href) {
             "/search" -> onOpenSearch()
-            "/quiz", "/practice" -> onOpenPractice()
+            "/practice" -> onOpenPractice()
             "/chat", "/ask" -> onOpenAiTutor()
             // The registry's "/" row is the website's guest-home chat widget. In
             // the app this desk IS "/", so the href would silently re-open the
@@ -223,15 +210,6 @@ fun HomeScreen(
                         )
                     }
                 } else {
-                    state.summary?.let { summary ->
-                        item {
-                            SyllabusCoverageBar(
-                                summary = summary,
-                                onContinue = onContinue,
-                            )
-                        }
-                    }
-
                     item {
                         DeskPulse(
                             state = state,
@@ -240,7 +218,9 @@ fun HomeScreen(
                         )
                     }
 
-                    item { QuickLinksRail(access = currentAccess, onOpenRoute = open) }
+                    state.summary?.let { summary ->
+                        item { SyllabusCoverageBar(summary) { open("/progress") } }
+                    }
 
                     item { SpotlightRow(spotlights = spotlightsFor(currentAccess), onOpenRoute = open) }
 
@@ -547,7 +527,7 @@ private fun GuestHeader(
 // ── 1. Coverage bar ─────────────────────────────────────────────────────────
 
 @Composable
-private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onContinue: () -> Unit) {
+private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onOpenProgress: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -580,12 +560,12 @@ private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onContinue: () -> 
             color = colors.primary,
         )
         Text(
-            text = "Continue",
+            text = "Progress",
             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
             color = colors.primary,
             modifier = Modifier
                 .clip(RnShapes.sm)
-                .clickable(onClick = onContinue)
+                .clickable(onClick = onOpenProgress)
                 .padding(horizontal = 8.dp, vertical = 6.dp),
         )
     }
@@ -782,16 +762,16 @@ private fun DeskPulse(
 ) {
     val summary = state.summary
     val days = state.examDays
+    val recent = state.recents.firstOrNull()
+    val currentUnit = state.nextUnitId ?: recent?.id
+    val track = state.goalClass ?: currentUnit?.substringBefore(':')
     val tiles = listOf(
         PulseTile(
             icon = Icons.Filled.PlayCircle,
-            label = "Continue",
-            value = state.nextTopicTitle ?: state.recents.firstOrNull()?.title ?: "Pick a topic",
-            hint = if (state.nextTopicTitle != null || state.recents.isNotEmpty()) {
-                "where you left off"
-            } else {
-                "open any chapter to begin"
-            },
+            label = if (currentUnit != null) "Continue studying" else "Start learning",
+            value = if (state.nextUnitId != null) state.nextTopicTitle ?: "Open your unit"
+                else recent?.title ?: "Choose a subject",
+            hint = if (currentUnit != null) "Return to your last unit" else "Pick a topic to begin",
             href = null,
             accent = RnAccent.sky,
         ),
@@ -830,7 +810,7 @@ private fun DeskPulse(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RnShapes.xl)
-                    .background(palette.cardFill)
+                    .background(if (tile.href == null) colors.primaryContainer else palette.cardFill)
                     .border(1.dp, palette.cardBorder, RnShapes.xl)
                     .clickable {
                         if (tile.href == null) onContinue() else onOpenRoute(tile.href)
@@ -857,9 +837,10 @@ private fun DeskPulse(
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = tile.value,
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
-                        color = colors.onSurface,
-                        maxLines = 1,
+                        style = if (tile.href == null) MaterialTheme.typography.titleMedium
+                            else MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
+                        color = if (tile.href == null) colors.onPrimaryContainer else colors.onSurface,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(2.dp))
@@ -872,74 +853,17 @@ private fun DeskPulse(
                     )
                 }
             }
+            if (tile.href == null) QuickLinksRail(state.access, track, onOpenRoute)
         }
     }
 }
 
-// ── 4. Quick links ──────────────────────────────────────────────────────────
-
-/**
- * One actionable next step per rung, shown instead of muted locked chips
- * (owner request 2026-12-09: do not show "not available on this plan" rows;
- * point the student at something their plan CAN do). Mirrors the web
- * NEXT_STEP_HINT in components/home/tier-interfaces.tsx.
- */
-private fun nextStepHint(access: StudyAccessLevel): Pair<String, String>? = when (access) {
-    StudyAccessLevel.PLUS -> "Open the exam hub and try IOE model questions" to "/exams/ioe"
-    StudyAccessLevel.PRO -> "Write today's journal entry and keep your streak" to "/journal"
-    else -> null
-}
-
-/** Member's locked destinations all route to Community for now (owner 2026-12-09). */
-private const val MEMBER_FALLBACK_HREF = "/ai/community"
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val isMember = access == StudyAccessLevel.MEMBER
-    val unlockedLinks = QUICK_LINKS.filter { access.rank >= it.minTier.rank }
-    val hint = if (unlockedLinks.size < QUICK_LINKS.size && !isMember) nextStepHint(access) else null
-    Column {
-        RailHeading(
-            title = "Quick links",
-            subtitle = "The fast path for your plan.",
-        )
-        Spacer(Modifier.height(12.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            QUICK_LINKS.forEach { link: QuickLink ->
-                val unlocked = access.rank >= link.minTier.rank
-                if (!unlocked && !isMember) return@forEach
-                // Member keeps every chip; a locked one opens Community for now.
-                val href = if (unlocked) link.href else MEMBER_FALLBACK_HREF
-                Text(
-                    text = link.label,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = if (unlocked) colors.onSurface else colors.onSurfaceVariant,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(if (unlocked) colors.surface else colors.surfaceVariant.copy(alpha = 0.4f))
-                        .border(1.dp, colors.outline.copy(alpha = 0.7f), CircleShape)
-                        .clickable { onOpenRoute(href) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                )
-            }
-            if (hint != null) {
-                Text(
-                    text = "${hint.first} →",
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.primary,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colors.primaryContainer.copy(alpha = 0.35f))
-                        .border(1.dp, colors.primary.copy(alpha = 0.3f), CircleShape)
-                        .clickable { onOpenRoute(hint.second) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                )
-            }
+private fun QuickLinksRail(access: StudyAccessLevel, track: String?, onOpenRoute: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        homeStudyLinks(access, track).forEach { link ->
+            OutlinedButton(onClick = { onOpenRoute(link.href) }) { Text(link.label) }
         }
     }
 }

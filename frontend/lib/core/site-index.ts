@@ -685,7 +685,7 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         meta: "Plus",
       },
       {
-        name: "Concept Legends & Facts",
+        name: "Legends & Key Facts",
         opening: "Legend entries, high-yield facts and misconception fixes, per class and subject — plus a per-topic sheet for every unit and topic of all six subjects, where exam shortcuts, time-saving notes and PYQ solutions land as they are added.",
         href: "/legend",
         meta: "Facts",
@@ -1005,10 +1005,13 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         opening: "Practice lives under AI Tools: quiz bank, past questions, drills and mock papers.",
         href: "/practice",
         meta: "Practice",
-        links: [{ label: "Practice history", href: "/practice/history" }],
+        links: [
+          { label: "Practice history", href: "/practice/history" },
+          { label: "Mistake Bank", href: "/practice/mistakes" },
+        ],
       },
       {
-        name: "Info",
+        name: "My Space",
         opening: "Your details, study, people and account — each listed once on its own page.",
         href: "/profile",
         meta: "Account",

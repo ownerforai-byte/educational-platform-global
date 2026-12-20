@@ -1,0 +1,211 @@
+{
+  "title": "Name Reactions",
+  "unitSlug": "aldehydes-ketones-carboxylic-acids",
+  "topicSlug": "name-reactions",
+  "topicTitle": "Name Reactions",
+  "relevance": 100,
+  "notes": [
+    "**Name Reactions:** This topic covers the fundamental concepts of name reactions in the chemistry curriculum.",
+    "Understanding name reactions is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to name reactions should be memorized and practiced regularly.",
+    "**Name reactions — classified**\n\n| Reaction | Reactant | Product |\n|---|---|---|\n| Cannizzaro | Aldehyde without alpha-H | Alcohol + acid salt |\n| Aldol | Aldehyde with alpha-H | Beta-hydroxy aldehyde |\n| Clemmensen | C=O + Zn-Hg | CH2 (reduction) |\n| Haloform | Methyl ketone + X2/OH | CHX3 |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in name reactions.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on name reactions from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
+    "Understanding name reactions builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of name reactions span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "aldehydes-ketones-acids-12",
+  "motionGraphics": "aldehydes-ketones-acids-12",
+  "examples": [
+    "Example: acetamide + Br₂/KOH → methylamine — the carbon count drops by one because the carbonyl carbon leaves as carbonate.",
+    "Example: acetyl chloride + H₂ over Pd/BaSO₄ (poisoned) → acetaldehyde; unpoisoned Pd would over-reduce to ethanol — the catalyst poison IS the selectivity."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Name Reactions with suitable example.",
+    "Q2. Solve problems related to Name Reactions.",
+    "Q3. Differentiate between various aspects of Name Reactions.",
+    "Q4. Derive the key formula related to Name Reactions.",
+    "Q5. What are the applications of Name Reactions?"
+  ],
+  "summary": "Name Reactions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Crossed Cannizzaro with formaldehyde: HCHO is always the oxidised partner (most reactive hydride donor) — the applied variant.",
+    "Perkin, benzoin, Tollens/Fehling belong to the same carbonyl family — cluster them in revision."
+  ],
+  "importantStatements": [
+    "The Cannizzaro reaction is a disproportionation in which two molecules of an aldehyde without alpha hydrogen give one alcohol and one carboxylate in strong alkali.",
+    "The Hofmann bromamide degradation converts a primary amide to a primary amine with one fewer carbon atom using bromine and alkali."
+  ],
+  "importantNotes": [
+    "α-H present → aldol; absent → Cannizzaro — run the check before choosing the mechanism.",
+    "Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (N₂H₄/KOH) both give CH₂ from C=O — pick by substrate's acid/base tolerance."
+  ],
+  "examShortTricks": [
+    "Name-reaction answers need: reagents + conditions + one balanced example — three components, three marks.",
+    "Hoffmann bromamide's 'one carbon down' is its fingerprint — any question converting an amide to an amine with fewer carbons is this reaction."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Name Reactions",
+    "Exam Tip 2: Practice previous year questions on Name Reactions",
+    "Exam Tip 4: Learn the derivations for Name Reactions thoroughly",
+    "Exam Tip 5: Review common mistakes related to Name Reactions"
+  ],
+  "mcs": [
+    {
+      "question": "Aldol condensation requires:",
+      "options": [
+        "No α-H",
+        "At least one α-H",
+        "Aromatic ring",
+        "Acidic medium only"
+      ],
+      "answer": "B",
+      "explanation": "The enolate needs an α-hydrogen."
+    },
+    {
+      "question": "Cannizzaro reaction of benzaldehyde gives:",
+      "options": [
+        "Benzoin",
+        "Benzyl alcohol + sodium benzoate",
+        "Styrene",
+        "Benzoic acid only"
+      ],
+      "answer": "B",
+      "explanation": "One molecule reduced, one oxidised."
+    },
+    {
+      "question": "The Clemmensen reduction uses:",
+      "options": [
+        "N₂H₄/KOH",
+        "Zn-Hg/HCl",
+        "LiAlH₄",
+        "NaBH₄"
+      ],
+      "answer": "B",
+      "explanation": "Acidic C=O → CH₂ reduction."
+    },
+    {
+      "question": "Which statement about Name Reactions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Every name reaction has a structural trigger: Cannizzaro needs NO α-H; aldol needs α-H; HVZ needs α-H; HVZ on formic acid fails — matching structure to reaction is the exam skill.",
+    "Reduction choice: Clemmensen works where base-sensitive groups exist... inverse — Clemmensen (acidic) for base-sensitive substrates, Wolff–Kishner (basic) for acid-sensitive ones."
+  ],
+  "importantTasks": [
+    "Write mechanisms for aldol, Cannizzaro and HVZ with all intermediates.",
+    "Choose between Clemmensen and Wolff–Kishner for two given substrates and justify."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the aldol condensation mechanism.",
+      "steps": [
+        "Base abstracts α-H → enolate",
+        "Enolate attacks another carbonyl → β-hydroxy aldehyde",
+        "Heating dehydrates → α,β-unsaturated aldehyde"
+      ],
+      "answer": "2 CH₃CHO →(dil. NaOH) CH₃CH(OH)CH₂CHO →(Δ) CH₃CH=CHCHO."
+    },
+    {
+      "id": "2",
+      "question": "Write the Cannizzaro reaction.",
+      "steps": [
+        "Aldehydes without α-H + concentrated NaOH",
+        "Hydride transfer: one oxidised, one reduced",
+        "2 C₆H₅CHO → C₆H₅CH₂OH + C₆H₅COONa"
+      ],
+      "answer": "Disproportionation to alcohol + acid salt."
+    },
+    {
+      "id": "3",
+      "question": "State the HVZ, Clemmensen and Wolff–Kishner reactions.",
+      "steps": [
+        "HVZ — α-halogenation of acids (X₂/P)",
+        "Clemmensen — C=O → CH₂ with Zn-Hg/HCl",
+        "Wolff–Kishner — C=O → CH₂ with N₂H₄/KOH"
+      ],
+      "answer": "α-halogenation; two carbonyl-to-methylene reductions (acidic vs basic media)."
+    }
+  ],
+  "numericals": [
+    "Crossed aldol: two different aldehydes give 4 products — practical synthesis chooses one partner without α-H (e.g. benzaldehyde + acetophenone → chalcone).",
+    "Clemmensen vs Wolff–Kishner selection: acid-stable substrate → Clemmensen; base-stable → W-K — choose by functional-group tolerance."
+  ],
+  "mcqs": [
+    {
+      "question": "Aldol condensation requires:",
+      "options": [
+        "No α-H",
+        "At least one α-H",
+        "Aromatic ring",
+        "Acidic medium only"
+      ],
+      "answer": "B",
+      "explanation": "The enolate needs an α-hydrogen."
+    },
+    {
+      "question": "Cannizzaro reaction of benzaldehyde gives:",
+      "options": [
+        "Benzoin",
+        "Benzyl alcohol + sodium benzoate",
+        "Styrene",
+        "Benzoic acid only"
+      ],
+      "answer": "B",
+      "explanation": "One molecule reduced, one oxidised."
+    },
+    {
+      "question": "The Clemmensen reduction uses:",
+      "options": [
+        "N₂H₄/KOH",
+        "Zn-Hg/HCl",
+        "LiAlH₄",
+        "NaBH₄"
+      ],
+      "answer": "B",
+      "explanation": "Acidic C=O → CH₂ reduction."
+    },
+    {
+      "question": "Which statement about Name Reactions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "formulas": [
+    "Cannizzaro: 2HCHO + NaOH → CH₃OH + HCOONa (disproportionation, no α-H)",
+    "Aldol: 2CH₃CHO →(dil. NaOH) CH₃CH(OH)CH₂CHO →(heat) CH₃CH=CHCHO (crotonaldehyde)",
+    "Clemmensen: C=O + Zn–Hg/HCl → CH₂ (acidic reduction); Wolff–Kishner: C=O + N₂H₄/KOH → CH₂ (basic reduction)",
+    "Hoffmann bromamide: RCONH₂ + Br₂/KOH → RNH₂ (one carbon LESS — amine from amide)",
+    "Rosenmund: RCOCl + H₂/Pd-BaSO₄ → RCHO (stops at aldehyde)"
+  ],
+  "keyPoints": [
+    "Aldol condensation: aldehydes/ketones WITH α-H + dilute NaOH → β-hydroxy carbonyl (aldol) → heated, loses water to α,β-unsaturated carbonyl — 2CH₃CHO → CH₃CH(OH)CH₂CHO → CH₃CH=CHCHO.",
+    "Cannizzaro: aldehydes WITHOUT α-H (HCHO, C₆H₅CHO) + conc. NaOH → disproportionation: one molecule oxidised to acid, the other reduced to alcohol — 2HCHO → CH₃OH + HCOONa.",
+    "HVZ (Hell–Volhard–Zelinsky): carboxylic acid + X₂/red P → α-halo acid — bromination stops exactly at the α-carbon because the reaction runs through the acyl bromide enol.",
+    "The selector question: does the carbonyl have an α-H? Yes → aldol; no → Cannizzaro — one look at the substrate decides which name-reaction the exam wants."
+  ]
+}

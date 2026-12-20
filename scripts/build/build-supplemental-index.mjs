@@ -75,6 +75,7 @@ const FAMILIES = [
   "practice/practicals",
   "drills",
   "practicals",
+  "resources/plans",
   "visuals/graphs",
 ];
 

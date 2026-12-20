@@ -837,7 +837,7 @@ export function PrivateProfileDashboard({
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to You
+          Back to My Space
         </button>
       ) : null}
 
@@ -1866,7 +1866,7 @@ export function PrivateProfileDashboard({
                   <span className="text-xs text-muted-foreground">
                     {veerUnlocked
                       ? tierMetered
-                        ? `${tierLimit} Veer sparks/day`
+                        ? `${sparkUsed}/${tierLimit} used today`
                         : "Unlimited Veer sparks"
                       : "Veer chat on Plus"}
                   </span>

@@ -237,16 +237,33 @@ export function entryStatus(entry: ProgressEntry): ProgressStatus {
  * (`/${classSlug}/${subjectSlug}/chapters/${unit}/topics/${topic}`) — the same
  * string the topic page builds for its own links — so a tracked row resolves
  * straight back to the page that produced it. Anything that is not a
- * class-11/12 notes topic falls back to the progress page: a link one level up
+ * published notes track falls back to the progress page. A link one level up
  * beats a link that 404s on the front page.
  */
 export function topicHref(entry: ProgressEntry): string {
   const { classSlug, subjectSlug, unitSlug, topicSlug } = entry;
   if (!classSlug || !subjectSlug || !unitSlug || !topicSlug) return "/progress";
-  if (classSlug !== "class-11-notes" && classSlug !== "class-12-notes") {
+  if (!SYLLABUS.some((grade) => grade.slug === classSlug)) {
     return "/progress";
   }
   return `/${classSlug}/${subjectSlug}/chapters/${unitSlug}/topics/${topicSlug}`;
+}
+
+/** Progress entries are ordered by syllabus, not by time. Preserve that order on ties. */
+export function latestStudyTopic(entries: ProgressEntry[], canOpen: (href: string) => boolean = () => true) {
+  let latest: ProgressEntry | undefined;
+  let latestTime = -1;
+  for (const entry of entries) {
+    if (entryStatus(entry) !== "in_progress") continue;
+    const href = topicHref(entry);
+    if (href === "/progress" || !canOpen(href)) continue;
+    const time = Date.parse(entry.lastViewedAt || entry.updatedAt) || 0;
+    if (time > latestTime) {
+      latest = entry;
+      latestTime = time;
+    }
+  }
+  return latest;
 }
 
 export interface JourneySummary {

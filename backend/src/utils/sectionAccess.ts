@@ -44,10 +44,16 @@ export const CONTENT_KIND_SECTIONS = {
   pyqs: "practice/questions",
   sets: "practice/problem-sets",
   examples: "practice/examples",
+  solutions: "practice/solutions",
+  blueprint: "practice/blueprint",
+  mistakes: "practice/mistakes",
+  "pyq-links": "practice/pyq-links",
   exams: "practice/exams",
   "practice-practicals": "practice/practicals",
   practicals: "practicals",
   drills: "drills",
+  "legacy-pyqs": "pyqs",
+  "community-model-sets": "community/model-sets",
   mindmap: "visuals/mindmaps",
   rails: "visuals/rails",
   graph: "visuals/graphs",
@@ -70,10 +76,16 @@ export const CONTENT_UNLOCK_COSTS: Record<ContentKind, number> = {
   pyqs: 1,
   sets: 1,
   examples: 1,
+  solutions: 1,
+  blueprint: 0,
+  mistakes: 0,
+  "pyq-links": 0,
   exams: 1,
   "practice-practicals": 1,
   practicals: 1,
   drills: 1,
+  "legacy-pyqs": 1,
+  "community-model-sets": 1,
   mindmap: 0,
   rails: 0,
   graph: 0,
@@ -84,13 +96,18 @@ export const CONTENT_UNLOCK_COSTS: Record<ContentKind, number> = {
 };
 
 const LEGACY_CLASS_DIRS: Record<string, string> = {
+  "class-6": "class-6",
+  "class-7": "class-7",
+  "class-8": "class-8",
+  "class-9": "class-9",
+  "class-10": "class-10",
   "class-11": "class-11",
   "class-11-notes": "class-11",
   "class-11e": "class-11",
   "class-12": "class-12",
   "class-12-notes": "class-12",
 };
-const CANONICAL_CLASS_DIRS = new Set(["class-11", "class-12"]);
+const CANONICAL_CLASS_DIRS = new Set(["class-6", "class-7", "class-8", "class-9", "class-10", "class-11", "class-12"]);
 const SAFE_SLUG = /^[\w.-]+$/;
 
 export const contentTargetSchema = z.object({

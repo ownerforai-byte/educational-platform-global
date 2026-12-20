@@ -205,13 +205,12 @@ describe("groupJourney", () => {
 });
 
 describe("topicHref", () => {
-  // The route both classes ship: /{class}/{subject}/chapters/{unit}/topics/{topic}
+  // The route all school classes ship: /{class}/{subject}/chapters/{unit}/topics/{topic}
   const route = `/${cls.slug}/${subject.slug}/chapters/${unit.id}/topics/${topic.slug}`;
-  const isNotesClass = cls.slug === "class-11-notes" || cls.slug === "class-12-notes";
 
   it("resolves a tracked topic back to the page that produced it", () => {
     const entry = journeyRowToEntry(makeRow({ status: "completed" }));
-    expect(topicHref(entry)).toBe(isNotesClass ? route : "/progress");
+    expect(topicHref(entry)).toBe(route);
   });
 
   it("never invents a route for a foreign class", () => {

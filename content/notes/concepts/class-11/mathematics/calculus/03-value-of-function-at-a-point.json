@@ -1,0 +1,304 @@
+{
+  "title": "Value of a Function at a Point",
+  "unitSlug": "calculus",
+  "topicSlug": "value-of-function-at-a-point",
+  "topicTitle": "Value of the Function",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-value",
+  "notes": [
+    "## 1. Topic Introduction — Substitution and Its Failure Modes\n\n\"Value of a function at a point\" is direct evaluation — and the diagnosis of when it **fails**. The topic classifies the outcomes: clean substitution, indeterminate 0/0, and blow-up — the three doors every limit question opens.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Direct substitution\n\n- **Theorem (continuity route):** if f is continuous at a, then lim_{x→a} f(x) = f(a) — substitution is not just a trick but a theorem-licensed method.\n- Polynomials, |x|, sin/cos, eˣ are continuous everywhere: substitution always works for them.\n\n### 2.2 The 0/0 door\n\n- f(a) = 0/0 ⟹ **indeterminate**: the limit may be any number, ±∞, or nonexistent — the form alone decides nothing. Transform: factor, rationalise, standard limits, or (later) L'Hôpital.\n\n### 2.3 The blow-up door\n\n- Denominator → 0 with numerator → c ≠ 0 ⟹ |f(x)| → ∞: the limit is **±∞ or does not exist** (sides may disagree in sign). Example: 1/(x−2) near 2 → +∞ from the right, −∞ from the left.\n\n### 2.4 Evaluation of defined functions\n\n- When f(a) exists, f(a) is just a number: compute it. The subtlety is only in knowing *which* function value the question wants — f(a) vs the limit.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Direct substitution** | lim = f(a) for continuous f | polynomials |\n| **Indeterminate** | 0/0 — undecided by form | (x²−4)/(x−2) at 2 |\n| **Blow-up** | Denominator → 0, numerator → c ≠ 0 | 1/(x−2) at 2 |\n| **DNE** | Sides disagree or grow without bound | step functions |",
+    "## 4. Detailed Explanation\n\n### 4.1 Substitution as the default\n\n- Always substitute first. Three outcomes: a number (done — cite continuity), 0/0 (transform), c/0 (blow-up analysis). The substitution is the diagnosis, not merely a guess.\n\n### 4.2 Why 0/0 is rich\n\n- Both numerator and denominator vanish together — their *rates* matter, which is precisely what the transformed expression measures. 0/0 is the doorway to derivatives.\n\n### 4.3 Sign analysis at blow-ups\n\n- Near a denominator zero, the sign of the denominator flips across a (unless the zero has even multiplicity): left and right limits may be −∞ and +∞ — then the two-sided limit **does not exist** even though each side is infinite.",
+    "## 5. Comparison Tables\n\n**The three substitution outcomes**\n\n| f(a) evaluates to | Meaning | Action |\n|---|---|---|\n| a number | continuous there | done |\n| 0/0 | indeterminate | transform |\n| c/0 (c ≠ 0) | blow-up | side/sign analysis |",
+    "## 6. Common Confusions\n\n**0/0 ≠ 1:** the form is indeterminate; \"anything over itself is 1\" fails when both are *approaching* 0 rather than being 0.",
+    "**∞ is not a limit value:** writing \"= ∞\" describes behaviour; the two-sided limit may still **not exist** if the sides disagree.",
+    "**f(a) existing doesn't end the story:** the limit question may still need side analysis if nearby behaviour is wild (e.g. piecewise joints).",
+    "## 7. Exam Application\n\n**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — Polynomial ⟹ continuous ⟹ substitution licensed: 3 + 2 − 4 = **1**.",
+    "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — Substitution gives 1/0 — numerator 1 ≠ 0 ⟹ **blow-up door**. Side analysis: x → 0⁺ ⟹ 1/x → +∞; x → 0⁻ ⟹ 1/x → −∞. Sides disagree ⟹ **the two-sided limit does not exist**.",
+    "**NEB-style (2m): Evaluate lim_{x→4} (√x − 2)/(x − 4).** — Substitution: (2 − 2)/0 = **0/0** ⟹ transform. **Rationalise:** multiply by (√x + 2)/(√x + 2): numerator becomes x − 4, cancelling the denominator: 1/(√x + 2) for x ≠ 4. Limit: 1/(2 + 2) = **1/4**. (The derivative of √x at 4 in disguise.)",
+    "## 8. Deep Conceptual — Substitution Is a Theorem, Not a Habit\n\n- Direct substitution works at a **because** polynomials are continuous there: lim P(x) = P(a) is the continuity of P restated. The habit \"just plug in\" is really \"check the function is continuous at this point, then plug in.\"\n- **The failure modes are the syllabus map:** denominator zero (→ 0/0 or c/0), even-root boundary (→ one-sided domain edge), piecewise joint (→ compare sides), log of non-positive (→ domain edge). Each failure mode has its own dedicated technique — substitution failing is diagnostic information, not a dead end.\n- **The c/0 family deserves its own reading:** c/0⁺ → +∞, c/0⁻ → −∞ (sign of c matters), and the two sides disagreeing means no limit — substitution's failure at c/0 is *loud* (blow-up), while its failure at 0/0 is *quiet* (needs work). Learning which failure you have is the triage step.",
+    "## 9. Deep Conceptual — Value, Limit, and the Three-Way Possibility Space\n\n- At any point a, three quantities can each exist or not: f(a), LHL, RHL. The full pattern of which exist and which match is a **classification system** — it generates continuity, removable, jump, and one-sided-only cases from one framework.\n- **Value and limit are causally independent:** f(a) is set by the definition at the point; the limit by the neighbourhood. Changing f(a) never moves the limit; changing the neighbourhood never moves f(a). Continuity is the *coincidence* of two independent quantities.\n- **This independence is why repair is possible:** when only the value is wrong (limit exists), a redefinition fixes it — you are editing one independent quantity to match the other. When the sides disagree, no value edit can help; the break is in the neighbourhood itself.",
+    "## 10. Deep Conceptual — Evaluation Errors as Limit Errors in Disguise\n\n- Most algebraic limit mistakes are **evaluation at the wrong object**: plugging into the unsimplified form (getting 0/0 and stopping), evaluating a piecewise function with the wrong piece's condition, or substituting into a cancelled expression at the cancelled point.\n- **The discipline:** substitute *first* (to diagnose), transform *only if needed*, substitute *again* on the simplified form (to finish). The two substitutions bookend the work; skipping the first loses the diagnosis, skipping the second loses the answer.\n- **Cross-check culture:** verify a limit answer by a second route (graph reasoning, a nearby numeric value like f(1.99) and f(2.01), or the factoring identity) — the value of f at points *near* a previews the limit and catches sign slips.",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Value of function at a point - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Value of function at a point - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Value of function at a point - figure 1</text>\n</svg>\n```",
+    "### Diagram: Value of function at a point - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Value of function at a point - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Value of function at a point - figure 2</text>\n</svg>\n```",
+    "### Diagram: Value of function at a point - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Value of function at a point - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Value of function at a point - figure 3</text>\n</svg>\n```",
+    "### Diagram: Value of function at a point - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Value of function at a point - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Value of function at a point - figure 4</text>\n</svg>\n```",
+    "### Diagram: Value of function at a point - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Value of function at a point - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Value of function at a point - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Substituting always gives the limit. ✅ Substitution works only for continuous pieces; 0/0 demands factoring or standard limits."
+  ],
+  "practice": [
+    "Evaluate lim_{x→1} (3x² + 2x − 4).",
+    "Evaluate lim_{x→0} (1/x) with side analysis.",
+    "Evaluate lim_{x→4} (√x − 2)/(x − 4) by rationalising."
+  ],
+  "universalFacts": [
+    "Structural engineers read blow-ups: stress formulas diverging at a critical load flag failure - the c/0 door with physical consequences."
+  ],
+  "animation3D": "limits-and-continuity-value",
+  "motionGraphics": "limits-and-continuity-value",
+  "examples": [
+    "***The conjugate opener*** - (sqrt x - 2)/(x - 4) hides (x - 4) = (sqrt x - 2)(sqrt x + 2); multiplying by the conjugate reveals it and the limit falls to 1/4."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — **Substitution:** 3(1)² + 2(1) − 4 = 3 + 2 − 4 = **1**. **Justification:** the function is a polynomial, continuous at every real point, so the limit theorem lim_{x→a} f(x) = f(a) applies — substitution is a licensed method, not a guess. No transformation needed; the first substitution already landed on a number, closing the question.",
+    "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — **Substitution:** 1/0 with numerator 1 ≠ 0 ⟹ the **blow-up door** — not indeterminate. **Side analysis:** as x → 0⁺, 1/x is large positive ⟹ **+∞**; as x → 0⁻, 1/x is large negative ⟹ **−∞**. **Verdict:** the one-sided limits are both infinite but disagree in sign, so the **two-sided limit does not exist**. (Contrast 1/x², whose sides agree at +∞ — even multiplicity in the denominator unifies the blow-up; odd behaviour like 1/x splits it.)",
+    "**NEB-style (2m): Evaluate lim_{x→4} (√x − 2)/(x − 4).** — **Substitution:** (2 − 2)/(4 − 4) = **0/0** — indeterminate ⟹ transform. **Rationalise:** multiply by the conjugate (√x + 2)/(√x + 2): numerator (√x − 2)(√x + 2) = x − 4, which **cancels** the denominator (licensed since x ≠ 4): the expression becomes 1/(√x + 2) for x ≠ 4. **Substitute:** 1/(2 + 2) = **1/4**. (Recognition: this limit is exactly the derivative of √x at x = 4 — the difference quotient in root form; the conjugate trick is the standard key for every √-difference over a linear denominator.)",
+    "**NEB-style (6m): For the piecewise function f(x) = 3x − 1 for x < 2, f(2) = 4, f(x) = x² + 1 for x > 2: evaluate f(2), LHL and RHL at 2, and determine lim_{x→2} f(x) if it exists.** — **Value:** f(2) = **4** — the middle rule fires exactly at x = 2; the strict inequalities in the other pieces exclude it. **LHL (x → 2⁻, first piece):** lim (3x − 1) = 3(2) − 1 = **5**. **RHL (x → 2⁺, third piece):** lim (x² + 1) = 4 + 1 = **5**. **Existence:** LHL = RHL = 5 ⟹ **lim_{x→2} f(x) = 5** — the limit exists even though f(2) = 4. **Continuity verdict:** limit 5 ≠ value 4 ⟹ discontinuous at 2, and since the limit exists the break is **removable** — redefining f(2) = 5 would repair it. **Deep point:** all three quantities are independent: the value came from the middle rule, the limit from the agreement of the side pieces, and the mismatch between them is exactly the three-part test failing at step three.",
+    "**NEB-style (5m): Evaluate lim_{x→5} (√(x) − √5)/(x − 5) by first diagnosing the substitution result, then transforming.** — **Diagnose:** substitute x = 5: (0 − 0)/0 = **0/0** — indeterminate, so transformation is required. **Transform (conjugate / difference of roots):** √x − √5 = (x − 5)/(√x + √5) — multiply top and bottom by the conjugate √x + √5. **Substitute the identity:** the expression becomes [(x − 5)/(√x + √5)]/(x − 5) = **1/(√x + √5)** for x ≠ 5. **Finish:** substitute again — 1/(√5 + √5) = **1/(2√5)**. **Cross-check:** the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ at n = ½ gives (1/2)·5^{−1/2} = 1/(2√5) ✓. **Deep point:** the 0/0 diagnosis predicted a shared root (x = 5 kills both √x − √5 and x − 5), and the conjugate was the tool that exposed it — diagnose with substitution, cure with the identity that matches the form.",
+    "**NEB-style (5m): Evaluate lim_{x→0⁺} 1/x and lim_{x→0⁻} 1/x, and explain why lim_{x→0} 1/x does not exist.** — **Right side:** for x → 0⁺, x is a small positive number, so 1/x is a large positive number ⟹ lim_{x→0⁺} 1/x = **+∞** (unbounded above — not a real number, a blow-up). **Left side:** for x → 0⁻, x is small and negative, so 1/x is large and negative ⟹ lim_{x→0⁻} 1/x = **−∞**. **Existence:** the two sides go to **opposite infinities** ⟹ they do not agree, so **lim_{x→0} 1/x does not exist**. **Contrast:** for 1/x², both sides give +∞ (x² > 0 from both sides) — still no (finite) limit, but the graph has one unified wall instead of two opposing ones. **Deep point:** c/0 forms are read *sign by side*; the sign of c and the side of approach jointly decide +∞ or −∞, and disagreement of the sides is the existence theorem failing at infinite scale.",
+    "**NEB-style (6m): The function f(x) = (x³ − 8)/(x − 2) for x ≠ 2, f(2) = 11. Find the limit at 2, compare with f(2), classify any discontinuity, and give the repair.** — **Diagnose:** substitute x = 2: (8 − 8)/0 = **0/0** ⟹ transform. **Factor (difference of cubes):** x³ − 8 = (x − 2)(x² + 2x + 4) ⟹ f(x) = x² + 2x + 4 for x ≠ 2. **Limit:** substitute again: 4 + 4 + 4 = **12**. **Compare:** f(2) = 11 ≠ 12 ⟹ discontinuous at 2. **Classify:** the limit exists and the failure is only the point's value ⟹ **removable discontinuity**. **Repair:** redefine **f(2) = 12** ⟹ all three continuity parts pass. **Deep point:** the difference-of-cubes identity is the transformation tool for cubic-over-linear 0/0 forms, exactly as difference of squares serves quadratics — each power's identity exposes the shared root, and after cancellation the answer is a plain substitution."
+  ],
+  "formulas": [
+    "continuous f: lim_{x→a} f(x) = f(a)",
+    "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)",
+    "c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign"
+  ],
+  "keyPoints": [
+    "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives."
+  ],
+  "summary": "Evaluating f at a point is the first move of every limit question, and its outcome routes the rest. **Clean number** ⟹ f is continuous there and lim f(x) = f(a) — a theorem, valid for all polynomials, |x|, sin, cos, eˣ (3x² + 2x − 4 at 1 gives 1). **0/0** ⟹ indeterminate, demanding transformation: factor, or rationalise root-differences via the conjugate — (√x − 2)/(x − 4) becomes 1/(√x + 2), limiting to **1/4** (the derivative of √x in disguise). **c/0 with c ≠ 0** ⟹ blow-up: |f| → ∞, and the two-sided limit **does not exist** when the sides' signs disagree (1/x: +∞ right, −∞ left; 1/x² would agree). Substitution is the diagnosis — done, transform, or side-analysis — and naming the outcome is part of the answer.",
+  "specialNotes": [
+    "Limit laws (sum, product, quotient, power) hold when the individual limits exist — quote the condition.",
+    "The derivative-at-a-point difference quotient is the most important 'value at a point' limit — connect the topics."
+  ],
+  "importantStatements": [
+    "\"If f is continuous at a then lim_{x->a} f(x) = f(a); 0/0 is indeterminate and demands transformation.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Substitute, classify, act. Rationalise root-differences. c/0: check each side's sign before writing DNE. 0/0: factor or conjugate."
+  ],
+  "examNotes": [
+    "Name the outcome (\"0/0, indeterminate\" or \"blow-up, sides disagree\") in words - classification is a mark."
+  ],
+  "mcs": [
+    {
+      "question": "Direct substitution fails when it gives:",
+      "options": [
+        "A number",
+        "0/0",
+        "Negative value",
+        "Fraction"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate forms need algebra first."
+    },
+    {
+      "question": "lim(x→a) [f(x) ± g(x)] =",
+      "options": [
+        "lim f ∓ lim g",
+        "lim f ± lim g",
+        "f(a)g(a)",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Limit laws distribute over addition."
+    },
+    {
+      "question": "lim(x→a) f(x)g(x) =",
+      "options": [
+        "lim f + lim g",
+        "lim f · lim g",
+        "f′g",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Product law of limits."
+    }
+  ],
+  "importantConcepts": [
+    "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution."
+  ],
+  "importantTasks": [
+    "Evaluate five limits: two by substitution, two by factoring, one by conjugate multiplication.",
+    "List the four limit laws with one example each."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Substitution and Its Failure Modes\n\n\"Value of a function at a point\" is direct evaluation — and the diagnosis of when it **fails**. The topic classifies the outcomes: clean substitution, indeterminate 0/0, and blow-up — the three doors every limit question opens.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Direct substitution\n\n- **Theorem (continuity route):** if f is continuous at a, then lim_{x→a} f(x) = f(a) — substitution is not just a trick but a theorem-licensed method.\n- Polynomials, |x|, sin/cos, eˣ are continuous everywhere: substitution always works for them.\n\n### 2.2 The 0/0 door\n\n- f(a) = 0/0 ⟹ **indeterminate**: the limit may be any number, ±∞, or nonexistent — the form alone decides nothing. Transform: factor, rationalise, standard limits, or (later) L'Hôpital.\n\n### 2.3 The blow-up door\n\n- Denominator → 0 with numerator → c ≠ 0 ⟹ |f(x)| → ∞: the limit is **±∞ or does not exist** (sides may disagree in sign). Example: 1/(x−2) near 2 → +∞ from the right, −∞ from the left.\n\n### 2.4 Evaluation of defined functions\n\n- When f(a) exists, f(a) is just a number: compute it. The subtlety is only in knowing *which* function value the question wants — f(a) vs the limit.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Direct substitution** | lim = f(a) for continuous f | polynomials |\n| **Indeterminate** | 0/0 — undecided by form | (x²−4)/(x−2) at 2 |\n| **Blow-up** | Denominator → 0, numerator → c ≠ 0 | 1/(x−2) at 2 |\n| **DNE** | Sides disagree or grow without bound | step functions |",
+      "## 4. Detailed Explanation\n\n### 4.1 Substitution as the default\n\n- Always substitute first. Three outcomes: a number (done — cite continuity), 0/0 (transform), c/0 (blow-up analysis). The substitution is the diagnosis, not merely a guess.\n\n### 4.2 Why 0/0 is rich\n\n- Both numerator and denominator vanish together — their *rates* matter, which is precisely what the transformed expression measures. 0/0 is the doorway to derivatives.\n\n### 4.3 Sign analysis at blow-ups\n\n- Near a denominator zero, the sign of the denominator flips across a (unless the zero has even multiplicity): left and right limits may be −∞ and +∞ — then the two-sided limit **does not exist** even though each side is infinite.",
+      "## 5. Comparison Tables\n\n**The three substitution outcomes**\n\n| f(a) evaluates to | Meaning | Action |\n|---|---|---|\n| a number | continuous there | done |\n| 0/0 | indeterminate | transform |\n| c/0 (c ≠ 0) | blow-up | side/sign analysis |",
+      "## 6. Common Confusions\n\n**0/0 ≠ 1:** the form is indeterminate; \"anything over itself is 1\" fails when both are *approaching* 0 rather than being 0.",
+      "**∞ is not a limit value:** writing \"= ∞\" describes behaviour; the two-sided limit may still **not exist** if the sides disagree.",
+      "**f(a) existing doesn't end the story:** the limit question may still need side analysis if nearby behaviour is wild (e.g. piecewise joints).",
+      "## 7. Exam Application\n\n**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — Polynomial ⟹ continuous ⟹ substitution licensed: 3 + 2 − 4 = **1**.",
+      "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — Substitution gives 1/0 — numerator 1 ≠ 0 ⟹ **blow-up door**. Side analysis: x → 0⁺ ⟹ 1/x → +∞; x → 0⁻ ⟹ 1/x → −∞. Sides disagree ⟹ **the two-sided limit does not exist**.",
+      "**NEB-style (2m): Evaluate lim_{x→4} (√x − 2)/(x − 4).** — Substitution: (2 − 2)/0 = **0/0** ⟹ transform. **Rationalise:** multiply by (√x + 2)/(√x + 2): numerator becomes x − 4, cancelling the denominator: 1/(√x + 2) for x ≠ 4. Limit: 1/(2 + 2) = **1/4**. (The derivative of √x at 4 in disguise.)",
+      "## 8. Deep Conceptual — Substitution Is a Theorem, Not a Habit\n\n- Direct substitution works at a **because** polynomials are continuous there: lim P(x) = P(a) is the continuity of P restated. The habit \"just plug in\" is really \"check the function is continuous at this point, then plug in.\"\n- **The failure modes are the syllabus map:** denominator zero (→ 0/0 or c/0), even-root boundary (→ one-sided domain edge), piecewise joint (→ compare sides), log of non-positive (→ domain edge). Each failure mode has its own dedicated technique — substitution failing is diagnostic information, not a dead end.\n- **The c/0 family deserves its own reading:** c/0⁺ → +∞, c/0⁻ → −∞ (sign of c matters), and the two sides disagreeing means no limit — substitution's failure at c/0 is *loud* (blow-up), while its failure at 0/0 is *quiet* (needs work). Learning which failure you have is the triage step.",
+      "## 9. Deep Conceptual — Value, Limit, and the Three-Way Possibility Space\n\n- At any point a, three quantities can each exist or not: f(a), LHL, RHL. The full pattern of which exist and which match is a **classification system** — it generates continuity, removable, jump, and one-sided-only cases from one framework.\n- **Value and limit are causally independent:** f(a) is set by the definition at the point; the limit by the neighbourhood. Changing f(a) never moves the limit; changing the neighbourhood never moves f(a). Continuity is the *coincidence* of two independent quantities.\n- **This independence is why repair is possible:** when only the value is wrong (limit exists), a redefinition fixes it — you are editing one independent quantity to match the other. When the sides disagree, no value edit can help; the break is in the neighbourhood itself.",
+      "## 10. Deep Conceptual — Evaluation Errors as Limit Errors in Disguise\n\n- Most algebraic limit mistakes are **evaluation at the wrong object**: plugging into the unsimplified form (getting 0/0 and stopping), evaluating a piecewise function with the wrong piece's condition, or substituting into a cancelled expression at the cancelled point.\n- **The discipline:** substitute *first* (to diagnose), transform *only if needed*, substitute *again* on the simplified form (to finish). The two substitutions bookend the work; skipping the first loses the diagnosis, skipping the second loses the answer.\n- **Cross-check culture:** verify a limit answer by a second route (graph reasoning, a nearby numeric value like f(1.99) and f(2.01), or the factoring identity) — the value of f at points *near* a previews the limit and catches sign slips."
+    ],
+    "keyPoints": [
+      "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives."
+    ],
+    "importantConcepts": [
+      "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution."
+    ],
+    "examples": [
+      "***The conjugate opener*** - (sqrt x - 2)/(x - 4) hides (x - 4) = (sqrt x - 2)(sqrt x + 2); multiplying by the conjugate reveals it and the limit falls to 1/4."
+    ],
+    "universalFacts": [
+      "Structural engineers read blow-ups: stress formulas diverging at a critical load flag failure - the c/0 door with physical consequences."
+    ],
+    "importantStatements": [
+      "\"If f is continuous at a then lim_{x->a} f(x) = f(a); 0/0 is indeterminate and demands transformation.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Substitute, classify, act. Rationalise root-differences. c/0: check each side's sign before writing DNE. 0/0: factor or conjugate."
+    ],
+    "examNotes": [
+      "Name the outcome (\"0/0, indeterminate\" or \"blow-up, sides disagree\") in words - classification is a mark."
+    ],
+    "formulas": [
+      "- continuous f: lim_{x→a} f(x) = f(a)\n- (√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)\n- c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign"
+    ],
+    "practice": [
+      "Evaluate lim_{x→1} (3x² + 2x − 4).",
+      "Evaluate lim_{x→0} (1/x) with side analysis.",
+      "Evaluate lim_{x→4} (√x − 2)/(x − 4) by rationalising."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — **Substitution:** 3(1)² + 2(1) − 4 = 3 + 2 − 4 = **1**. **Justification:** the function is a polynomial, continuous at every real point, so the limit theorem lim_{x→a} f(x) = f(a) applies — substitution is a licensed method, not a guess. No transformation needed; the first substitution already landed on a number, closing the question.",
+      "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — **Substitution:** 1/0 with numerator 1 ≠ 0 ⟹ the **blow-up door** — not indeterminate. **Side analysis:** as x → 0⁺, 1/x is large positive ⟹ **+∞**; as x → 0⁻, 1/x is large negative ⟹ **−∞**. **Verdict:** the one-sided limits are both infinite but disagree in sign, so the **two-sided limit does not exist**. (Contrast 1/x², whose sides agree at +∞ — even multiplicity in the denominator unifies the blow-up; odd behaviour like 1/x splits it.)",
+      "**NEB-style (2m): Evaluate lim_{x→4} (√x − 2)/(x − 4).** — **Substitution:** (2 − 2)/(4 − 4) = **0/0** — indeterminate ⟹ transform. **Rationalise:** multiply by the conjugate (√x + 2)/(√x + 2): numerator (√x − 2)(√x + 2) = x − 4, which **cancels** the denominator (licensed since x ≠ 4): the expression becomes 1/(√x + 2) for x ≠ 4. **Substitute:** 1/(2 + 2) = **1/4**. (Recognition: this limit is exactly the derivative of √x at x = 4 — the difference quotient in root form; the conjugate trick is the standard key for every √-difference over a linear denominator.)",
+      "**NEB-style (6m): For the piecewise function f(x) = 3x − 1 for x < 2, f(2) = 4, f(x) = x² + 1 for x > 2: evaluate f(2), LHL and RHL at 2, and determine lim_{x→2} f(x) if it exists.** — **Value:** f(2) = **4** — the middle rule fires exactly at x = 2; the strict inequalities in the other pieces exclude it. **LHL (x → 2⁻, first piece):** lim (3x − 1) = 3(2) − 1 = **5**. **RHL (x → 2⁺, third piece):** lim (x² + 1) = 4 + 1 = **5**. **Existence:** LHL = RHL = 5 ⟹ **lim_{x→2} f(x) = 5** — the limit exists even though f(2) = 4. **Continuity verdict:** limit 5 ≠ value 4 ⟹ discontinuous at 2, and since the limit exists the break is **removable** — redefining f(2) = 5 would repair it. **Deep point:** all three quantities are independent: the value came from the middle rule, the limit from the agreement of the side pieces, and the mismatch between them is exactly the three-part test failing at step three.",
+      "**NEB-style (5m): Evaluate lim_{x→5} (√(x) − √5)/(x − 5) by first diagnosing the substitution result, then transforming.** — **Diagnose:** substitute x = 5: (0 − 0)/0 = **0/0** — indeterminate, so transformation is required. **Transform (conjugate / difference of roots):** √x − √5 = (x − 5)/(√x + √5) — multiply top and bottom by the conjugate √x + √5. **Substitute the identity:** the expression becomes [(x − 5)/(√x + √5)]/(x − 5) = **1/(√x + √5)** for x ≠ 5. **Finish:** substitute again — 1/(√5 + √5) = **1/(2√5)**. **Cross-check:** the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ at n = ½ gives (1/2)·5^{−1/2} = 1/(2√5) ✓. **Deep point:** the 0/0 diagnosis predicted a shared root (x = 5 kills both √x − √5 and x − 5), and the conjugate was the tool that exposed it — diagnose with substitution, cure with the identity that matches the form.",
+      "**NEB-style (5m): Evaluate lim_{x→0⁺} 1/x and lim_{x→0⁻} 1/x, and explain why lim_{x→0} 1/x does not exist.** — **Right side:** for x → 0⁺, x is a small positive number, so 1/x is a large positive number ⟹ lim_{x→0⁺} 1/x = **+∞** (unbounded above — not a real number, a blow-up). **Left side:** for x → 0⁻, x is small and negative, so 1/x is large and negative ⟹ lim_{x→0⁻} 1/x = **−∞**. **Existence:** the two sides go to **opposite infinities** ⟹ they do not agree, so **lim_{x→0} 1/x does not exist**. **Contrast:** for 1/x², both sides give +∞ (x² > 0 from both sides) — still no (finite) limit, but the graph has one unified wall instead of two opposing ones. **Deep point:** c/0 forms are read *sign by side*; the sign of c and the side of approach jointly decide +∞ or −∞, and disagreement of the sides is the existence theorem failing at infinite scale.",
+      "**NEB-style (6m): The function f(x) = (x³ − 8)/(x − 2) for x ≠ 2, f(2) = 11. Find the limit at 2, compare with f(2), classify any discontinuity, and give the repair.** — **Diagnose:** substitute x = 2: (8 − 8)/0 = **0/0** ⟹ transform. **Factor (difference of cubes):** x³ − 8 = (x − 2)(x² + 2x + 4) ⟹ f(x) = x² + 2x + 4 for x ≠ 2. **Limit:** substitute again: 4 + 4 + 4 = **12**. **Compare:** f(2) = 11 ≠ 12 ⟹ discontinuous at 2. **Classify:** the limit exists and the failure is only the point's value ⟹ **removable discontinuity**. **Repair:** redefine **f(2) = 12** ⟹ all three continuity parts pass. **Deep point:** the difference-of-cubes identity is the transformation tool for cubic-over-linear 0/0 forms, exactly as difference of squares serves quadratics — each power's identity exposes the shared root, and after cancellation the answer is a plain substitution."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→3) (x² + 2x − 1).",
+      "steps": [
+        "Polynomial — direct substitution",
+        "9 + 6 − 1"
+      ],
+      "answer": "14."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→1) (x³ − 1)/(x − 1).",
+      "steps": [
+        "0/0 → factor difference of cubes",
+        "(x−1)(x²+x+1)/(x−1)",
+        "Substitute 1"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→2) √(x² + 5).",
+      "steps": [
+        "Continuous inside the root",
+        "√(4+5) = 3"
+      ],
+      "answer": "3."
+    }
+  ],
+  "numericals": [
+    "lim(x→−2) (x²+5x+6)/(x+2) = (x+2)(x+3)/(x+2) → x+3 → 1.",
+    "lim(h→0) ((2+h)² − 4)/h = lim (4h + h²)/h = 4 — the derivative of x² at 2 in disguise."
+  ],
+  "mcqs": [
+    {
+      "question": "Direct substitution fails when it gives:",
+      "options": [
+        "A number",
+        "0/0",
+        "Negative value",
+        "Fraction"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate forms need algebra first."
+    },
+    {
+      "question": "lim(x→a) [f(x) ± g(x)] =",
+      "options": [
+        "lim f ∓ lim g",
+        "lim f ± lim g",
+        "f(a)g(a)",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Limit laws distribute over addition."
+    },
+    {
+      "question": "lim(x→a) f(x)g(x) =",
+      "options": [
+        "lim f + lim g",
+        "lim f · lim g",
+        "f′g",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Product law of limits."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    }
+  ]
+}

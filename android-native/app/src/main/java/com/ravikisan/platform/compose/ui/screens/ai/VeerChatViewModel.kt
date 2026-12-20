@@ -365,12 +365,11 @@ class VeerChatViewModel private constructor(
         val systemInstruction = listOf(focus, activeWidget.instruction)
             .filter { it.isNotBlank() }
             .joinToString("\n\n")
-        val historyTurns = _messages.value.dropLast(1)
-            .dropWhile { it == INITIAL_GREETING }
-            .filter { it.text.isNotBlank() }
-            .takeLast(MAX_HISTORY_TURNS)
-            .dropLast(1)
-            .map { AiChatTurn(role = if (it.role == ChatRole.USER) "user" else "assistant", content = it.text) }
+        val historyTurns = contextTurns(
+            messages = _messages.value,
+            dropStreamingPlaceholder = true,
+            dropGreeting = true,
+        ).map { AiChatTurn(role = if (it.role == ChatRole.USER) "user" else "assistant", content = it.text) }
 
         val outbound = buildList {
             if (systemInstruction.isNotEmpty()) add(AiChatTurn(role = "system", content = systemInstruction))
@@ -524,10 +523,10 @@ class VeerChatViewModel private constructor(
         _messages.value = _messages.value + ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
         _isStreaming.value = true
 
-        val history = _messages.value.dropLast(1)
-            .filter { it.text.isNotBlank() }
-            .takeLast(MAX_HISTORY_TURNS)
-            .map { ChatTurn(it.role, it.text) }
+        val history = contextTurns(
+            messages = _messages.value,
+            dropStreamingPlaceholder = true,
+        ).map { ChatTurn(it.role, it.text) }
 
         streamJob = scope.launch {
             try {
@@ -582,7 +581,50 @@ class VeerChatViewModel private constructor(
     )
 
     companion object {
-        const val MAX_HISTORY_TURNS = 8
+        /**
+         * Outbound-conversation budget for every app AI surface: at most 60
+         * non-blank messages (30 back-and-forth turns) reach the model, and the
+         * total is capped at ~48k characters so one enormous answer cannot
+         * squeeze the thread. Messages are dropped oldest-first; the current
+         * question always rides at the end.
+         *
+         * Owner 2026-12-20: "make the ai dont lose context everywhere in the
+         * app and website" — the old flat cap of 8 messages (4 turns) made the
+         * model forget most of the conversation while the server prompt told it
+         * to "use the FULL chat history". The website sends the whole restored
+         * thread; the app now matches it within this generous budget.
+         */
+        const val MAX_CONTEXT_MESSAGES = 60
+        const val MAX_CONTEXT_CHARS = 48_000
+
+        /**
+         * Newest-first selection of context messages from the visible thread:
+         * newest messages are always kept; older ones are dropped when either
+         * the message-count or the character budget runs out. Returns messages
+         * in chronological order, ready to send.
+         */
+        fun contextTurns(
+            messages: List<ChatMessage>,
+            dropStreamingPlaceholder: Boolean = false,
+            dropGreeting: Boolean = false,
+        ): List<ChatMessage> {
+            var pool = messages.filter { it.text.isNotBlank() }
+            if (dropStreamingPlaceholder) {
+                pool = pool.dropLastWhile { it.isStreaming && it.text.isBlank() }
+            }
+            if (dropGreeting) pool = pool.dropWhile { it == INITIAL_GREETING }
+            var kept = 0
+            var chars = 0
+            val picked = ArrayDeque<ChatMessage>()
+            for (m in pool.asReversed()) {
+                if (kept >= MAX_CONTEXT_MESSAGES || chars >= MAX_CONTEXT_CHARS) break
+                picked.addFirst(m)
+                kept++
+                chars += m.text.length
+            }
+            return picked.toList()
+        }
+
         private const val PREF_CONSOLE_MODE = "ai_cluster_console_mode"
         const val PHOTO_ONLY_PROMPT =
             "Read what is inside this image carefully and solve or explain it clearly step by step."

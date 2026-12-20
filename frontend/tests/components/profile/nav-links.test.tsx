@@ -3,6 +3,8 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
 // ─── Mocks ──────────────────────────────────────────────────────────────────
 
+vi.mock("@/lib/hooks/use-section-tiers", () => ({ useSectionTierOverrides: () => ({}) }));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
   usePathname: () => "/home",
@@ -45,6 +47,7 @@ vi.mock("@/features/auth/actions", () => ({
 
 import { SidebarNavigation } from "@/components/layout/sidebar-navigation";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { InfoOverviewBoard } from "@/features/profile/info-boards";
 import { UserNav } from "@/components/layout/user-nav";
 
 const ownerUser = {
@@ -74,15 +77,14 @@ beforeEach(() => {
 // ─── Sidebar ────────────────────────────────────────────────────────────────
 
 describe("SidebarNavigation", () => {
-  it("keeps footer-only My Profile and personal desk entries out of the slimmed sidebar", () => {
+  it("keeps the private record separate from the workspace and groups the personal desk", () => {
     sessionState.user = studentUser;
     render(<SidebarNavigation />);
-
-    // The sidebar is slimmed to Quick Access + Curriculum & Notes + Labs &
-    // Reference, so My Profile (footer-only) and the Student Desk entries
-    // (like My Progress) both live outside it.
     expect(screen.queryByRole("link", { name: /my profile/i })).toBeNull();
+    expect(screen.getByText("My Space")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /my progress/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand Plan & progress" }));
+    expect(screen.getByRole("link", { name: /my progress/i })).toHaveAttribute("href", "/progress");
   });
 
   it("never links stale /admin routes in the sidebar", () => {
@@ -119,19 +121,18 @@ describe("SidebarNavigation", () => {
 // ─── Mobile nav ─────────────────────────────────────────────────────────────
 
 describe("MobileNav", () => {
-  it("keeps My Profile in the drawer footer without duplicating it in the nav list", () => {
+  it("shows My Space just once in the drawer", () => {
     render(<MobileNav />);
 
     // Slide-in panel is closed initially — open it.
     fireEvent.click(screen.getByRole("button", { name: /open navigation/i }));
 
-    const profileLinks = screen.getAllByRole("link", { name: /my profile/i });
+    const profileLinks = screen.getAllByRole("link", { name: /my space/i });
     expect(profileLinks).toHaveLength(1);
     for (const link of profileLinks) {
       expect(link).toHaveAttribute("href", "/profile");
     }
-    // Personal desk entries (like My Progress) stay out of the slimmed drawer
-    // nav — they live in the footer / profile.
+    // Secondary destinations are folded until requested.
     expect(screen.queryByRole("link", { name: /my progress/i })).toBeNull();
   });
 });
@@ -139,18 +140,38 @@ describe("MobileNav", () => {
 // ─── Header user menu ───────────────────────────────────────────────────────
 
 describe("UserNav", () => {
-  it("dropdown exposes My Profile → /profile", async () => {
+  it("dropdown exposes My Space → /profile", async () => {
     render(<UserNav />);
 
     // Open the dropdown.
     const trigger = screen.getByRole("button", { name: /user profile menu/i });
     fireEvent.click(trigger);
 
-    const profileLink = screen.getByRole("link", { name: /my profile/i });
+    const profileLink = screen.getByRole("link", { name: /my space/i });
     expect(profileLink).toHaveAttribute("href", "/profile");
     expect(screen.getByRole("link", { name: /spark wallet/i })).toHaveAttribute(
       "href",
       "/credits"
     );
+  });
+});
+
+describe("My Space", () => {
+  it("starts with saved work and shows the required plan for restricted tools", () => {
+    sessionState.user = { ...studentUser, role: "plus", credits: 0 };
+    render(<InfoOverviewBoard />);
+    expect(screen.getAllByRole("heading").map(el => el.textContent)).toEqual([
+      "Personal library", "Study progress", "People", "Profile and account",
+    ]);
+    expect(screen.getByRole("link", { name: /Bookmarks/ })).toHaveAttribute("href", "/bookmarks");
+    expect(screen.getByRole("link", { name: /My notes/ })).toHaveAttribute("href", "/my-notes");
+    expect(screen.getByText("Study journal").closest("li")).toHaveTextContent("Requires Pro");
+    expect(screen.queryByRole("link", { name: /Study journal/ })).toBeNull();
+    expect(screen.queryByText("Offline study")).toBeNull();
+  });
+
+  it("keeps offline packs reachable for eligible owners", () => {
+    render(<InfoOverviewBoard />);
+    expect(screen.getByRole("link", { name: /Offline study/ })).toHaveAttribute("href", "/downloads");
   });
 });

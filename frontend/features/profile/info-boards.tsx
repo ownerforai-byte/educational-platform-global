@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PenLine } from "lucide-react";
-import { ACCOUNT_LINKS, PEOPLE_LINKS, STUDY_LINKS } from "@/features/profile/info-catalog";
+import { LIBRARY_LINKS, ACCOUNT_LINKS, PEOPLE_LINKS, STUDY_LINKS } from "@/features/profile/info-catalog";
 import { InfoLinkGrid, useInfoMedia } from "@/features/profile/info-workspace";
 import { PROFILE_INFO_FIELDS, profileInfoText } from "@/features/profile/profile-info";
 import { useSession } from "@/features/auth/hooks/use-session";
@@ -10,27 +9,27 @@ import { useSession } from "@/features/auth/hooks/use-session";
 export function InfoOverviewBoard() {
   return (
     <div className="space-y-8">
-      <section>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
-        <h2 className="mt-1 text-xl font-semibold tracking-tight text-card-foreground">Overview</h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
-          Your details, study tools, people and account — each listed once on its own page.
-        </p>
-      </section>
       <InfoLinkGrid
-        title="Quick links"
-        lede="Open the part of Info you need."
-        links={[
-          {
-            href: "/profile/details",
-            title: "Details",
-            detail: "Name, bio and public profile fields",
-            icon: PenLine,
-          },
-          ...STUDY_LINKS.slice(0, 3),
-          ...PEOPLE_LINKS.slice(0, 2),
-          ...ACCOUNT_LINKS.slice(0, 2),
-        ]}
+        title="Personal library"
+        lede="Pick up your saved work or prepare for offline study."
+        links={LIBRARY_LINKS}
+      />
+      <div className="grid gap-8 lg:grid-cols-2">
+        <InfoLinkGrid
+          title="Study progress"
+          lede="Review your work and plan your next session."
+          links={STUDY_LINKS.slice(0, 2)}
+        />
+        <InfoLinkGrid
+          title="People"
+          lede="Find a discussion or join a study space."
+          links={PEOPLE_LINKS.slice(0, 2)}
+        />
+      </div>
+      <InfoLinkGrid
+        title="Profile and account"
+        lede="Manage your profile and personal preferences."
+        links={ACCOUNT_LINKS.slice(0, 2)}
       />
     </div>
   );
@@ -56,7 +55,7 @@ export function InfoDetailsBoard() {
     <section>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">My Space</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight text-card-foreground">
             Personal information
           </h2>
@@ -94,7 +93,7 @@ export function InfoStudyBoard() {
   return (
     <InfoLinkGrid
       title="Study"
-      lede="Curriculum, notes, schedule and the record of what you have finished."
+      lede="Track your progress, plan your week and review earlier work."
       links={STUDY_LINKS}
     />
   );

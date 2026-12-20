@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { HomePublic } from "@/components/home/home-public";
 import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
+import { PLATFORM_DISPLAY_NAME } from "@/lib/core/platform-brand";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import { NAV_SECTIONS, navMinLevel } from "@/lib/core/navigation";
 import RootPage from "@/app/page";
@@ -46,7 +47,7 @@ describe("public welcome home", () => {
     render(<HomePublic />);
     expect(screen.getByTestId("public-home")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Welcome to Verner/i }),
+      screen.getByRole("heading", { name: "Welcome to " + PLATFORM_DISPLAY_NAME }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /^create account$/i })[0].getAttribute("href")).toBe("/signup");
     expect(screen.getAllByRole("link", { name: /^sign in$/i })[0].getAttribute("href")).toBe("/login");
@@ -120,10 +121,10 @@ describe("public entry routing", () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("redirects guests from /home to the root", async () => {
+  it("keeps guests on the public home at /home", () => {
     render(<HomePage />);
-    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
-    expect(screen.queryByTestId("public-home")).toBeNull();
+    expect(screen.getByTestId("public-home")).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalled();
   });
 
   it.each([

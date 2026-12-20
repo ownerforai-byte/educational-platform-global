@@ -39,6 +39,8 @@ Canonical homes after the restructure. Many `@/lib/*` and `@/components/*` paths
 
 | Concern | Canonical path | Stable shim (keep) |
 |---|---|---|
+| Study navigation | `frontend/lib/core/study-navigation.ts` groups links and resolves the active tab and visible tiers. See `PLANS.md` for the hierarchy. | `frontend/components/layout/study-menu-list.tsx` |
+| Topic continuation | `frontend/features/syllabus/next-topic.ts` follows official topic order within one subject. | `frontend/features/progress/catalog.ts` selects the latest eligible unfinished topic. |
 | Syllabus / navigation / access / site index | `frontend/lib/core/*` | `frontend/lib/syllabus.ts`, `navigation.ts`, `access-level.ts`, `site-index.ts`, … |
 | User state / scoped storage | `frontend/lib/state/*` | `frontend/lib/user-state.ts`, … |
 | Stream / PDF catalogs | `frontend/lib/streams/*` | `frontend/lib/chapter-resources.ts`, … |
@@ -78,7 +80,7 @@ Whenever you need to know how the platform works and where things route, refer O
 | `frontend/lib/community.ts` | **Community Spaces & Ask Prompt Helper** (one space per class/subject from `study-goals` / `syllabus.ts`; question validation). Used by `/community`, `/community/[id]`, `/ask`. |
 | `frontend/lib/personal-notes.ts` | **Personal Notes & Annotations Store** (device-local, separate from the curriculum corpus). Used by `/my-notes`. |
 | `frontend/lib/offline-pack.ts` | **Offline Unit Pack Builder** (presents `pyq-bank`, `formula-sheet` and `syllabus-notes-manifest` readers as one Markdown file). Used by `/downloads`. |
-| `frontend/lib/billing.ts` | **Billing Ledger Reader** (turns `lib/api/credits` transactions into receipts and totals; no payment backend). Used by `/billing`; `/referrals` is a placeholder until a referral data source exists. |
+| `frontend/lib/billing.ts` | **Billing Ledger Reader** (turns `lib/api/credits` transactions into receipts and totals; no payment backend). Used by `/billing`; `/referrals` reads invite data through `getMyReferrals`. |
 | `frontend/lib/study-goals.ts` | **Study Goals & Preferences Reader** (device-local). Shared by `/onboarding`, `/settings`, `/dashboard`, `/report-card` (views in `frontend/components/study/`); subject options come from `syllabus.ts`. |
 | `frontend/lib/core/syllabus.ts` (shim: `frontend/lib/syllabus.ts`) | **Curriculum Single Source of Truth**. Contains official class, subject, unit, and topic hierarchies and slugs. |
 | `frontend/app/(app)/layout.tsx` | Main App layout shell, wraps pages in header, sidebar, navigation, auth, and credit gates. |

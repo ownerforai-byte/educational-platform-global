@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { INDEPENDENCE_DISCLAIMER } from "@/components/platform/independence-disclaimer";
-import { ConfidentialBlur } from "@/components/platform/confidential-blur";
 import { LegalDoc } from "../legal-doc";
 import { LegalBlurGate } from "../legal-blur-gate";
 
@@ -152,7 +151,7 @@ export default function TermsOfService() {
       <section>
         <h2>14. Contact</h2>
         <p>
-          Email: <ConfidentialBlur><ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur></ConfidentialBlur>{" "}
+          Email: ravikisan1814@gmail.com{" "}
           · Operator: <code>Ravikisan</code>
         </p>
       </section>

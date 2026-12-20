@@ -1,5 +1,6 @@
 import { createAIService, type AIChatMessage } from "../ai/service";
 import { buildCurriculumContext, DEFAULT_RECORD_LIMIT } from "../ai/curriculum-retrieval";
+import { getSearchService } from "../ai/search-engine";
 import {
   configuredCommunityBotProviderPool,
   getCommunityBotDailyProvider,
@@ -108,9 +109,17 @@ export async function generateCommunityAssistantReply(opts: {
   askerUsername?: string | null;
 }): Promise<string> {
   const question = [opts.title.trim(), opts.body.trim()].filter(Boolean).join("\n\n");
-  const curriculum = opts.tagged
-    ? ""
-    : buildCurriculumContext(question, Math.min(DEFAULT_RECORD_LIMIT, 4));
+  // Curriculum grounding and the live web search are independent, so run them
+  // together; the search is best-effort and returns "" when no engine is
+  // configured or every engine fails, so the reply degrades gracefully.
+  const [curriculum, webContext] = await Promise.all([
+    Promise.resolve(
+      opts.tagged
+        ? ""
+        : buildCurriculumContext(question, Math.min(DEFAULT_RECORD_LIMIT, 4)),
+    ),
+    getSearchService().searchAsContext(question, 4),
+  ]);
   const askerHighlight = formatAskerHighlight(opts.askerName, opts.askerUsername);
   const system = opts.tagged
     ? [
@@ -122,6 +131,7 @@ export async function generateCommunityAssistantReply(opts: {
         "Be conceptual: explain the idea, the terms, and the tradeoffs in plain language.",
         "Be moral: do not provide help with crime, violence, weapons, exploitation, or sexual content. For those, refuse in one or two sentences and stay on the concept or the ethical question only.",
         "Any other topic is in scope, including topics outside the syllabus.",
+        "You have a live web search: when the message carries [REAL-TIME INTERNET SEARCH RESULTS], use them for current or specific facts and never say you cannot search the web. When no results are attached, answer from general knowledge and do not claim a live lookup.",
         "No provider names and no meta about being an AI.",
         "Length: roughly 80–280 words.",
       ]
@@ -133,6 +143,7 @@ export async function generateCommunityAssistantReply(opts: {
         "Welcome and help every student equally with zero discrimination, regardless of tier, background, or level.",
         askerHighlight,
         "Use the attached curriculum grounding when it matches the question; do not invent syllabus facts.",
+        "You have a live web search: when the message carries [REAL-TIME INTERNET SEARCH RESULTS], ground current or specific facts (names, events, places, organisations) in them, credit the sources by name, and never say you cannot search the web or lack real-time data. When no results are attached, answer from general knowledge and do not claim a live lookup.",
         `Subject context: ${subjectLine(opts.category)}.`,
         "Format: clear Markdown (short headings or bullets when helpful).",
         "Tone: warm, friendly, encouraging, precise, exam-oriented. No provider names, no meta about being an AI.",
@@ -143,9 +154,10 @@ export async function generateCommunityAssistantReply(opts: {
         .filter(Boolean)
         .join("\n");
 
+  const userContent = webContext ? `${webContext}\n\n${question}` : question;
   const messages: AIChatMessage[] = [
     { role: "system", content: system },
-    { role: "user", content: question },
+    { role: "user", content: userContent },
   ];
 
   const service = createAIService();

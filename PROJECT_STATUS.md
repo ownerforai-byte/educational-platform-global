@@ -1,5 +1,9 @@
 # PROJECT STATUS
 
+## Study navigation (2026-12-20)
+
+The [study hierarchy](PLANS.md) is implemented locally in Next.js and Android Compose. The web shell derives five destinations and grouped menus from the navigation registry. Build with `NEXT_PUBLIC_STUDY_NAV=0` to restore legacy web menu placement. Existing web profile section overrides and native Member sign-out access remain in place. The mobile changelog now requires an authenticated Plus, Pro or Owner account. Device testing and release remain pending.
+
 ## CANONICAL PUBLIC ORIGIN (2026-11-14 â€” supersedes older URL references)
 **`https://harindrasah.com.np`**. The retired `ravikisan.vercel.app` application alias is no longer accepted; Vercel remains the hosting provider and Firebase Cloud Functions is the API host. Firebase authentication permits the custom `www` and apex domains while retaining its default Firebase auth-handler origin. All files modified for this migration are [IMPORTANT CORE FILE] under the repository classifier.
 
@@ -635,13 +639,13 @@ Deprecated `middleware/errors.ts` removed (use `error-handler.ts`).
   `connect-src`); static CSP line removed from `next.config.mjs`.
 
 
-## ARCHITECTURE CHANGE — DEEP TOPIC MIND MAPS (2026-11-17)
+## ARCHITECTURE CHANGE ï¿½ DEEP TOPIC MIND MAPS (2026-11-17)
 
 Topic mind maps were flat: \uildSyllabusTopicMindmap\ split the topic title into
 a handful of branches with no children, so the fold/unfold canvas had nothing to
 fold. Maps are now systematic and multi-level.
 
-- **New:** \rontend/features/mindmap/topic-map-builder.ts\ —
+- **New:** \rontend/features/mindmap/topic-map-builder.ts\ ï¿½
   \uildTopicMindmap()\ builds \Syllabus scope ? Unit context ? content
   branches ? note-heading themes\ from the topic's own manifest payload
   (notes, importantConcepts, keyPoints, formulas, examples, examShortTricks,
@@ -652,12 +656,12 @@ fold. Maps are now systematic and multi-level.
   \content/manifest.json\ payload (cached index, no extra fetch) + unit context;
   authored maps still win. \	opicTitleToBranches\ delegates to
   \splitTopicTitle\; \uildSyllabusUnitMindmap\ delegates to the builder.
-- **mindmap-interface.tsx:** progressive disclosure — an \L1/L2/L3/All\ depth
+- **mindmap-interface.tsx:** progressive disclosure ï¿½ an \L1/L2/L3/All\ depth
   control (\initialDepth\, default 2; galleries pass 1) replaces the old
   expand/collapse-all pair, per-node folding unchanged, node counter shows
   visible/total.
 - **topic-visuals.tsx (\uildTopicBranches\):** raised branch caps via
-  \BRANCH_LIMITS\ (concepts 6?12, formulas 6?12, traps 5?10, …), branches 5?7,
+  \BRANCH_LIMITS\ (concepts 6?12, formulas 6?12, traps 5?10, ï¿½), branches 5?7,
   terms split by focus, an "How it is asked" sub-branch, a new
   "Last-minute revision" branch, palette extended to 8 colours.
 - **topic-mindmap.tsx (lab canvas):** leaves per sub-branch 4 ? selectable
@@ -668,4 +672,4 @@ fold. Maps are now systematic and multi-level.
 - **Known:** \
 pm run lint:ratchet\ still fails on 86 pre-existing findings in
   untouched files (ai/community/lab 3D + \lib/api/auth.ts\
-  \useFirebaseClientAuth\ rules-of-hooks errors) — not introduced here.
+  \useFirebaseClientAuth\ rules-of-hooks errors) ï¿½ not introduced here.

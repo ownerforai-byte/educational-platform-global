@@ -1,8 +1,6 @@
 {
   "title": "Equilibrium NH₃ yield against pressure at three temperatures — the Haber trade-off",
   "unitSlug": "modern-chemical-manufactures",
-  "topicSlug": "haber-equilibrium",
-  "topicTitle": "Haber process equilibrium",
   "relevance": 88,
   "notes": [
     "For $\\text{N}_2+3\\text{H}_2\\rightleftharpoons2\\text{NH}_3$ ($\\Delta H=-92\\ \\text{kJ mol}^{-1}$), the forward reaction decreases the number of gas moles (4 → 2), so **equilibrium yield of NH₃ rises with pressure** at every temperature.",
@@ -27,12 +25,30 @@
       "label": "At 1000 atm and 350 °C the equilibrium yield reaches ≈80%, but the rate is too slow — industry works at 200 atm / 450 °C"
     },
     "points": [
-      {"x": 100, "y": 15},
-      {"x": 200, "y": 27},
-      {"x": 400, "y": 45},
-      {"x": 600, "y": 58},
-      {"x": 800, "y": 70},
-      {"x": 1000, "y": 80}
+      {
+        "x": 100,
+        "y": 15
+      },
+      {
+        "x": 200,
+        "y": 27
+      },
+      {
+        "x": 400,
+        "y": 45
+      },
+      {
+        "x": 600,
+        "y": 58
+      },
+      {
+        "x": 800,
+        "y": 70
+      },
+      {
+        "x": 1000,
+        "y": 80
+      }
     ]
   },
   "confusion": [

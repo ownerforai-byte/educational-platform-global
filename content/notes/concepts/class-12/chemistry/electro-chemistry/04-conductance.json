@@ -1,0 +1,209 @@
+{
+  "title": "Conductance of Electrolytic Solutions",
+  "unitSlug": "electro-chemistry",
+  "topicSlug": "conductance",
+  "topicTitle": "Conductance of Electrolytic Solutions",
+  "relevance": 100,
+  "notes": [
+    "**Conductance of Electrolytic Solutions:** This topic covers the fundamental concepts of conductance of electrolytic solutions in the chemistry curriculum.",
+    "Understanding conductance of electrolytic solutions is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to conductance of electrolytic solutions should be memorized and practiced regularly.",
+    "**Conductance — quantities classified**\n\n| Quantity | Definition | Unit |\n|---|---|---|\n| Conductance G | 1/R | siemens |\n| Conductivity | k = G x l/a | S/m |\n| Molar conductivity | km = k x 1000/M | S m2/mol |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in conductance of electrolytic solutions.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on conductance of electrolytic solutions from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
+    "Understanding conductance of electrolytic solutions builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of conductance of electrolytic solutions span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "electrochemistry",
+  "motionGraphics": "electrochemistry",
+  "examples": [
+    "Example: κ = 0.0146 S cm⁻¹ for 0.1 M KCl in a cell with G = 0.146 S → cell constant = κ/G = 0.1 cm⁻¹.",
+    "Example: CH₃COOH has Λm = 48 S cm²/mol while Λ°m = 391 → α = 48/391 ≈ 0.12 → weak electrolyte, 12% dissociated."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Conductance of Electrolytic Solutions with suitable example.",
+    "Q2. Solve problems related to Conductance of Electrolytic Solutions.",
+    "Q3. Differentiate between various aspects of Conductance of Electrolytic Solutions.",
+    "Q4. Derive the key formula related to Conductance of Electrolytic Solutions.",
+    "Q5. What are the applications of Conductance of Electrolytic Solutions?"
+  ],
+  "summary": "Conductance of Electrolytic Solutions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Λ°m for weak electrolytes (CH₃COOH) cannot be measured directly — obtain it from strong electrolytes via Kohlrausch's law; quote this method.",
+    "Degree of dissociation α = Λm/Λ°m — connect conductance data to weak-electrolyte ionisation."
+  ],
+  "importantStatements": [
+    "Molar conductivity increases with dilution for all electrolytes because the total ion-carrying volume increases, but weak electrolytes gain far more as dissociation advances.",
+    "Kohlrausch's law of independent migration states that each ion contributes a definite amount to the limiting molar conductivity regardless of its counter-ion."
+  ],
+  "importantNotes": [
+    "Λm = 1000κ/M; on dilution κ falls but Λm rises — they count different things.",
+    "Kohlrausch's law (Λ°m = Σ νλ°) holds at infinite dilution and yields Λ° for weak electrolytes indirectly."
+  ],
+  "examShortTricks": [
+    "Unit ladder: κ (S cm⁻¹) → Λm (×1000/M) → Λ°m — keep M in mol/L and κ in S/cm and the 1000 factor lands the answer in S cm² mol⁻¹.",
+    "Weak-electrolyte degree of dissociation is always α = Λm/Λ°m — two conductivities, one division, done."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Conductance of Electrolytic Solutions",
+    "Exam Tip 2: Practice previous year questions on Conductance of Electrolytic Solutions",
+    "Exam Tip 4: Learn the derivations for Conductance of Electrolytic Solutions thoroughly",
+    "Exam Tip 5: Review common mistakes related to Conductance of Electrolytic Solutions"
+  ],
+  "mcs": [
+    {
+      "question": "Molar conductance is defined as:",
+      "options": [
+        "κ × M",
+        "1000κ/M",
+        "M/κ",
+        "κ/M"
+      ],
+      "answer": "B",
+      "explanation": "Λm = 1000κ/M in S cm² mol⁻¹."
+    },
+    {
+      "question": "On dilution, specific conductance of an electrolyte:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Constant",
+        "Doubles"
+      ],
+      "answer": "B",
+      "explanation": "Fewer ions per unit volume → κ falls even though Λm rises."
+    },
+    {
+      "question": "Kohlrausch's law holds at:",
+      "options": [
+        "Any concentration",
+        "Infinite dilution",
+        "High temperature",
+        "Saturation"
+      ],
+      "answer": "B",
+      "explanation": "Ion independence requires negligible inter-ionic effects — infinite dilution."
+    },
+    {
+      "question": "Which statement about Conductance of Electrolytic Solutions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Strong vs weak electrolytes by graph shape: Λm of KCl falls only slightly with concentration (interference), while CH₃COOH's Λm collapses at higher c (less dissociation) — the curve shape is the identification tool.",
+    "Kohlrausch's law lets you build Λ°m for weak electrolytes from strong ones: Λ°(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)."
+  ],
+  "importantTasks": [
+    "Compute Λm for one strong and one weak electrolyte and compare their dilution behaviour.",
+    "Derive Λ°(CH₃COOH) from Λ°(HCl), Λ°(NaCl) and Λ°(CH₃COONa) using Kohlrausch additivity."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define conductance, specific conductance and molar conductance.",
+      "steps": [
+        "Conductance G = 1/R (siemens)",
+        "Specific κ = G × cell constant (S cm⁻¹)",
+        "Λm = 1000κ/M (S cm² mol⁻¹)"
+      ],
+      "answer": "G from resistance; κ per cm³; Λm per mole."
+    },
+    {
+      "id": "2",
+      "question": "State Kohlrausch's law of independent migration of ions.",
+      "steps": [
+        "Λ°m = ν₊λ°₊ + ν₋λ°₋",
+        "Each ion contributes its limiting molar conductivity independently",
+        "Valid at infinite dilution only"
+      ],
+      "answer": "Limiting molar conductivity is the sum of the ions' individual contributions."
+    },
+    {
+      "id": "3",
+      "question": "Why does molar conductance rise on dilution while specific conductance falls?",
+      "steps": [
+        "Dilution → fewer ions per cm³ → κ falls",
+        "But per mole, ions separate more fully → Λm rises",
+        "Weak electrolytes show the steeper rise (more ionisation)"
+      ],
+      "answer": "κ counts ions per volume; Λm counts ions per mole — dilution helps the latter."
+    }
+  ],
+  "numericals": [
+    "κ = 0.014 S cm⁻¹, cell constant 1.2 cm⁻¹ → G = κ/l = 0.014/1.2 = 0.0117 S... (verify: G = κ/cell constant).",
+    "0.1 M KCl with κ = 0.0129 S cm⁻¹: Λm = 1000 × 0.0129/0.1 = 129 S cm² mol⁻¹."
+  ],
+  "mcqs": [
+    {
+      "question": "Molar conductance is defined as:",
+      "options": [
+        "κ × M",
+        "1000κ/M",
+        "M/κ",
+        "κ/M"
+      ],
+      "answer": "B",
+      "explanation": "Λm = 1000κ/M in S cm² mol⁻¹."
+    },
+    {
+      "question": "On dilution, specific conductance of an electrolyte:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Constant",
+        "Doubles"
+      ],
+      "answer": "B",
+      "explanation": "Fewer ions per unit volume → κ falls even though Λm rises."
+    },
+    {
+      "question": "Kohlrausch's law holds at:",
+      "options": [
+        "Any concentration",
+        "Infinite dilution",
+        "High temperature",
+        "Saturation"
+      ],
+      "answer": "B",
+      "explanation": "Ion independence requires negligible inter-ionic effects — infinite dilution."
+    },
+    {
+      "question": "Which statement about Conductance of Electrolytic Solutions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "formulas": [
+    "Conductance G = 1/R (Siemens); conductivity κ = G × (l/A) = cell constant × G (S m⁻¹ or S cm⁻¹)",
+    "Molar conductivity Λm = κ × 1000/M (S cm² mol⁻¹, M in mol/cm³... with κ in S cm⁻¹ and M in mol L⁻¹)",
+    "Kohlrausch: Λ°m = ν₊λ°₊ + ν₋λ°₋ (limiting molar conductivity = sum of ionic contributions)",
+    "Λm = Λ°m − b√c (strong electrolytes, Debye–Hückel–Onsager); degree of dissociation α = Λm/Λ°m"
+  ],
+  "keyPoints": [
+    "Conductance chain: G = 1/R → conductivity κ = G·(l/A) → molar conductivity Λm = κ × 1000/C — each step normalises away geometry and concentration so different solutions can be compared.",
+    "Kohlrausch's law: Λ°m = ν₊·λ°₊ + ν₋·λ°₋ — limiting molar conductivities add independently; it lets you compute Λ° for weak electrolytes (CH₃COOH) that never fully dissociate to measure directly.",
+    "Strong vs weak electrolytes: Λm for KCl falls only slightly with dilution (more ions already free), while acetic acid's Λm rises steeply (dissociation increases) — the Λm-vs-√C plot shape identifies the type."
+  ]
+}

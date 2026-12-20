@@ -1,1 +1,72 @@
-{"title": "Vapour pressure vs composition (Raoult's law)", "unitSlug": "solutions", "topicSlug": "vapour-pressure-vs-composition", "topicTitle": "Vapour Pressure–Composition Diagram", "relevance": 88, "notes": ["For an ideal solution of two volatile liquids, each component obeys Raoult's law: its partial pressure varies linearly with its mole fraction in the liquid, $p_A = p_A^{\\circ}x_A$ and $p_B = p_B^{\\circ}x_B$.", "The total vapour pressure $P_{total} = p_A^{\\circ}x_A + p_B^{\\circ}x_B$ is also a straight line between the two pure-component vapour pressures — the signature of ideal behaviour ($\\Delta H_{mix} = 0$, $\\Delta V_{mix} = 0$).", "The vapour is always richer in the more volatile component (higher $p^{\\circ}$): the vapour-composition line lies above the liquid-composition line on a P–x plot.", "Non-ideal solutions deviate: positive deviation (both lines bow upward, azeotrope at pressure maximum, e.g. ethanol + acetone) and negative deviation (bow downward, e.g. HNO3 + water)."], "type": "graph", "order": 1, "graph": {"title": "Partial and total vapour pressure vs mole fraction of A (ideal solution, p°A = 100, p°B = 40)", "xLabel": "Mole fraction of A (xB)", "yLabel": "Vapour pressure (partial and total)", "xUnit": "mole fraction (no unit)", "yUnit": "mm Hg", "curve": "Straight lines: pA rises linearly from 0 to 100; pB falls linearly from 40 to 0; total pressure is their sum, a straight line from 40 to 100.", "peak": {"x": 1, "y": 100, "label": "Pure A: total vapour pressure = p°A = 100 mm Hg when xB = 1"}, "points": [{"x": 0, "y": 40}, {"x": 0.25, "y": 55}, {"x": 0.5, "y": 70}, {"x": 0.75, "y": 85}, {"x": 1, "y": 100}]}, "confusion": ["❌ 'The vapour has the same composition as the liquid in an ideal solution.' ✅ 'The vapour is richer in the more volatile component; at xB = 0.5 with p°A = 100 and p°B = 40, the vapour contains 50/(50+20) = 71.4% A.'", "❌ 'A positive deviation means the solution boils at a higher temperature.' ✅ 'Positive deviation raises vapour pressure above Raoult prediction, so boiling occurs at a lower temperature; strong A–B attraction gives negative deviation and higher boiling.'", "❌ 'Total vapour pressure is constant for all ideal mixtures.' ✅ 'Total pressure varies linearly with composition between p°B (pure B) and p°A (pure A); it is constant only at the azeotrope of a non-ideal mixture."], "keyPoints": ["Raoult's law gives straight-line partial pressure vs mole fraction for ideal solutions.", "Total pressure line joins the two pure-component vapour pressures.", "Deviation from linearity identifies non-ideal (azeotrope-forming) mixtures."], "importantStatements": ["$p_A = p_A^{\\circ} x_A$ — Raoult's law for each volatile component.", "$P_{total} = p_A^{\\circ}x_A + p_B^{\\circ}(1 - x_A)$ — linear total pressure for ideal solutions."], "formulas": ["$p_A = p_A^{\\circ} x_A$", "$y_A = p_A / P_{total}$"], "practiceQuestions": ["Pure benzene (p° = 75 mm Hg) and toluene (p° = 22 mm Hg) form an ideal solution. Find the total pressure at xB = 0.4.", "At xB = 0.5 the vapour above an ideal mixture contains 71% A. If p°A = 100 mm Hg, find p°B.", "Sketch and label the P–x diagram for a solution showing positive deviation."], "summary": "An ideal binary solution shows linear partial-pressure lines and a straight total-pressure line, and its vapour is always richer in the more volatile component."}
+{
+  "title": "Vapour pressure vs composition (Raoult's law)",
+  "unitSlug": "solutions",
+  "relevance": 88,
+  "notes": [
+    "For an ideal solution of two volatile liquids, each component obeys Raoult's law: its partial pressure varies linearly with its mole fraction in the liquid, $p_A = p_A^{\\circ}x_A$ and $p_B = p_B^{\\circ}x_B$.",
+    "The total vapour pressure $P_{total} = p_A^{\\circ}x_A + p_B^{\\circ}x_B$ is also a straight line between the two pure-component vapour pressures — the signature of ideal behaviour ($\\Delta H_{mix} = 0$, $\\Delta V_{mix} = 0$).",
+    "The vapour is always richer in the more volatile component (higher $p^{\\circ}$): the vapour-composition line lies above the liquid-composition line on a P–x plot.",
+    "Non-ideal solutions deviate: positive deviation (both lines bow upward, azeotrope at pressure maximum, e.g. ethanol + acetone) and negative deviation (bow downward, e.g. HNO3 + water)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Partial and total vapour pressure vs mole fraction of A (ideal solution, p°A = 100, p°B = 40)",
+    "xLabel": "Mole fraction of A (xB)",
+    "yLabel": "Vapour pressure (partial and total)",
+    "xUnit": "mole fraction (no unit)",
+    "yUnit": "mm Hg",
+    "curve": "Straight lines: pA rises linearly from 0 to 100; pB falls linearly from 40 to 0; total pressure is their sum, a straight line from 40 to 100.",
+    "peak": {
+      "x": 1,
+      "y": 100,
+      "label": "Pure A: total vapour pressure = p°A = 100 mm Hg when xB = 1"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 40
+      },
+      {
+        "x": 0.25,
+        "y": 55
+      },
+      {
+        "x": 0.5,
+        "y": 70
+      },
+      {
+        "x": 0.75,
+        "y": 85
+      },
+      {
+        "x": 1,
+        "y": 100
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The vapour has the same composition as the liquid in an ideal solution.' ✅ 'The vapour is richer in the more volatile component; at xB = 0.5 with p°A = 100 and p°B = 40, the vapour contains 50/(50+20) = 71.4% A.'",
+    "❌ 'A positive deviation means the solution boils at a higher temperature.' ✅ 'Positive deviation raises vapour pressure above Raoult prediction, so boiling occurs at a lower temperature; strong A–B attraction gives negative deviation and higher boiling.'",
+    "❌ 'Total vapour pressure is constant for all ideal mixtures.' ✅ 'Total pressure varies linearly with composition between p°B (pure B) and p°A (pure A); it is constant only at the azeotrope of a non-ideal mixture."
+  ],
+  "keyPoints": [
+    "Raoult's law gives straight-line partial pressure vs mole fraction for ideal solutions.",
+    "Total pressure line joins the two pure-component vapour pressures.",
+    "Deviation from linearity identifies non-ideal (azeotrope-forming) mixtures."
+  ],
+  "importantStatements": [
+    "$p_A = p_A^{\\circ} x_A$ — Raoult's law for each volatile component.",
+    "$P_{total} = p_A^{\\circ}x_A + p_B^{\\circ}(1 - x_A)$ — linear total pressure for ideal solutions."
+  ],
+  "formulas": [
+    "$p_A = p_A^{\\circ} x_A$",
+    "$y_A = p_A / P_{total}$"
+  ],
+  "practiceQuestions": [
+    "Pure benzene (p° = 75 mm Hg) and toluene (p° = 22 mm Hg) form an ideal solution. Find the total pressure at xB = 0.4.",
+    "At xB = 0.5 the vapour above an ideal mixture contains 71% A. If p°A = 100 mm Hg, find p°B.",
+    "Sketch and label the P–x diagram for a solution showing positive deviation."
+  ],
+  "summary": "An ideal binary solution shows linear partial-pressure lines and a straight total-pressure line, and its vapour is always richer in the more volatile component."
+}

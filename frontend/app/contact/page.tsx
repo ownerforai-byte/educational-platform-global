@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { PublicPage, Panel, Action } from "@/components/platform/public-page";
-import { ConfidentialBlur } from "@/components/platform/confidential-blur";
+import { ContactForm } from "@/components/support/contact-form";
 export const metadata: Metadata = { title: "Contact & Corrections | Ravikisan's Platform", description: "Get help with access, report content mistakes, and prepare a useful support request." };
 export default function ContactPage() {
   return <PublicPage current="/contact" eyebrow="Let's make it clearer" title="Questions, corrections, and how to get in touch." intro="Tell us what happened and where. A specific report makes it easier to understand the issue and fix the right thing.">
-    <Panel title="Leave a message to this email (see below)" eyebrow="The direct route"><p>For account, access, corrections and enquiries, leave a message to this email; <ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur>. Create your account and sign in to open your study home. Contact details are also on the notice board.</p><Action href="/notice">Open contact details</Action><p>This page does not submit or store messages. There is no support form pretending to send a request, and no guaranteed response time.</p></Panel>
+    <Panel title="Send us a message" eyebrow="Contact form"><p>Fill in the form and we will get back to you by email. You can also write directly to ravikisan1814@gmail.com. Sign-in is required so the reply reaches the right account.</p><div className="mt-4"><ContactForm /></div></Panel>
+    <Panel title="Leave a message to this email (see below)" eyebrow="The direct route"><p>For account, access, corrections and enquiries, leave a message to this email; ravikisan1814@gmail.com. Create your account and sign in to open your study home. Contact details are also on the notice board.</p><Action href="/notice">Open contact details</Action><p>Response time is not guaranteed.</p></Panel>
     <div className="grid gap-6 md:grid-cols-2">{[
       ["Account or access", "Include the account email you used, the section you cannot open, and a short description of the problem. Do not send a password, one-time code, or access token."],
       ["Content correction", "Include the class, subject, chapter, exact page URL, and the sentence or calculation that needs review. Add a trusted reference and your suggested correction when possible."],

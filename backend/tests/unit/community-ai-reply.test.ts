@@ -17,6 +17,12 @@ vi.mock("../../src/ai/curriculum-retrieval", () => ({
   DEFAULT_RECORD_LIMIT: 8,
 }));
 
+const searchAsContext = vi.fn();
+
+vi.mock("../../src/ai/search-engine", () => ({
+  getSearchService: () => ({ searchAsContext }),
+}));
+
 vi.mock("../../src/ai/community-bot-daily-provider", () => ({
   configuredCommunityBotProviderPool: () => ["nvidia", "groq"],
   getCommunityBotDailyProvider: (_now: number, live?: readonly string[]) => {
@@ -30,6 +36,8 @@ describe("generateCommunityAssistantReply", () => {
     tryChatProvider.mockReset();
     chat.mockReset();
     getProviders.mockReset();
+    searchAsContext.mockReset();
+    searchAsContext.mockResolvedValue("");
     getProviders.mockReturnValue(["groq", "nvidia"]);
   });
 
@@ -122,5 +130,39 @@ describe("generateCommunityAssistantReply", () => {
     expect(messages[0].content).toContain("**Sita Sharma**");
     expect(messages[0].content).toContain("@sita12");
     expect(messages[0].content).toMatch(/zero discrimination/i);
+  });
+
+  it("performs a live web search and feeds the results to the model", async () => {
+    searchAsContext.mockResolvedValue("[REAL-TIME INTERNET SEARCH RESULTS]\n1. DMO Nepal\n   Source: https://example.org\n   District Medical Officer office.");
+    tryChatProvider.mockResolvedValue("DMO stands for District Medical Officer.");
+
+    const { generateCommunityAssistantReply } = await import("../../src/services/community-ai-reply");
+    await generateCommunityAssistantReply({
+      title: "What is the result of DMO?",
+      body: "@community-bot can you search?",
+      category: "general",
+    });
+
+    expect(searchAsContext).toHaveBeenCalledWith("What is the result of DMO?\n\n@community-bot can you search?", 4);
+    const messages = tryChatProvider.mock.calls[0][1] as Array<{ role: string; content: string }>;
+    expect(messages[0].content).toMatch(/live web search/i);
+    expect(messages[1].content).toContain("[REAL-TIME INTERNET SEARCH RESULTS]");
+    expect(messages[1].content).toContain("District Medical Officer office.");
+  });
+
+  it("still replies when web search returns nothing", async () => {
+    searchAsContext.mockResolvedValue("");
+    tryChatProvider.mockResolvedValue("Here is a general-knowledge answer.");
+
+    const { generateCommunityAssistantReply } = await import("../../src/services/community-ai-reply");
+    const text = await generateCommunityAssistantReply({
+      title: "q",
+      body: "b",
+      category: "general",
+    });
+
+    expect(text).toBe("Here is a general-knowledge answer.");
+    const messages = tryChatProvider.mock.calls[0][1] as Array<{ role: string; content: string }>;
+    expect(messages[1].content).toBe("q\n\nb");
   });
 });

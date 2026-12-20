@@ -3,15 +3,12 @@
 import Link from "next/link";
 import { Flame, Target, ListChecks, PlayCircle, Compass, GraduationCap, Layers, CircleCheck } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { entryStatus, topicHref } from "@/lib/progress/catalog";
+import { latestStudyTopic, topicHref } from "@/features/progress/catalog";
 import { getStreak, streakLabel } from "@/lib/streaks";
 import { daysUntilExam, seedDailyPlan } from "@/lib/study-goals";
 import { ACCESS_LABELS, accessLevelFor } from "@/lib/core/access-level";
-import {
-  QUICK_LINKS,
-  quickLinkMinTier,
-  quickLinkUnlocked,
-} from "@/lib/core/navigation";
+import { navigationAccess } from "@/lib/core/study-navigation";
+import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
 import {
   buildCards,
   dueQueue,
@@ -36,12 +33,28 @@ const readStreakCount = () => getStreak().count;
 export function DashboardView() {
   const { user } = useSession();
   const { goals, ready } = useStudyGoals();
+  const overrides = useSectionTierOverrides();
+  const grade = goals.subjects[0]?.split("/")[0]?.match(/^class-(6|7|8|9|10|11|12)-notes$/)?.[1];
+  const shortcuts = [
+    ...(grade ? [{ href: "/class-" + grade + "-notes", label: "Class " + grade }] : []),
+    { href: "/subjects", label: "Learn" },
+    { href: "/practice", label: "Practice" },
+    { href: "/srs", label: "Review" },
+    { href: "/goals", label: "Study goals" },
+    { href: "/ai/community", label: "Community" },
+  ].filter(link => {
+    const access = navigationAccess(link.href, user, overrides);
+    return access.visible && !access.locked;
+  }).slice(0, 4);
   const { entries, summary, loading } = useJourney();
   const streak = useSyncExternalStore(EMPTY_SUB, readStreakCount, () => 0);
 
   const plan = seedDailyPlan(goals);
   const days = daysUntilExam(goals);
-  const nextUp = entries.find((e) => entryStatus(e) === "in_progress");
+  const nextUp = latestStudyTopic(entries, href => {
+    const { visible, locked } = navigationAccess(href, user, overrides);
+    return visible && !locked;
+  });
 
   // Due SRS reviews across the viewer's goal subjects — the SM-2 scheduler
   // already exists; the dashboard is where it becomes visible daily.
@@ -233,25 +246,12 @@ export function DashboardView() {
 
       <WeakTopics />
 
-      <div>
+      <div role="navigation" aria-label="Quick start">
         <h2 className="mb-2 flex items-center gap-2 text-base font-semibold">
           <Compass className="h-4 w-4" /> Quick start
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {QUICK_LINKS.map((link) => {
-            const tier = accessLevelFor(user);
-            if (!quickLinkUnlocked(tier, link.href)) {
-              return (
-                <span
-                  key={link.href}
-                  aria-disabled="true"
-                  title={`${link.label} opens at ${ACCESS_LABELS[quickLinkMinTier(link.href)]}`}
-                  className="cursor-not-allowed rounded-lg border border-border/60 bg-muted/40 p-3 text-center text-sm font-medium text-muted-foreground/50 opacity-60 grayscale"
-                >
-                  {link.label}
-                </span>
-              );
-            }
+          {shortcuts.map((link) => {
             return (
               <Link
                 key={link.href}

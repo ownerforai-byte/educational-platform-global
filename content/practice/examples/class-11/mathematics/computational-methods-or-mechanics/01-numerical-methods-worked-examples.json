@@ -1,8 +1,6 @@
 {
   "title": "Computational Methods (XI) — Worked Examples: Iterations, Rules & Forces",
   "unitSlug": "computational-methods-or-mechanics",
-  "topicSlug": "computational-methods-worked-examples",
-  "topicTitle": "Worked examples on bisection, Newton-Raphson, trapezoidal/Simpson and mechanics",
   "relevance": 100,
   "notes": [
     "**Example 1 (bisection, 3 steps).** $f(x) = x^3 - x - 1$, start $[1, 2]$ ($f(1) = -1$, $f(2) = 5$).\nStep 1: $m = 1.5$, $f = 0.875 > 0$ → $[1, 1.5]$. Step 2: $m = 1.25$, $f = -0.297 < 0$ → $[1.25, 1.5]$. Step 3: $m = 1.375$, $f = 0.225 > 0$ → $[1.25, 1.375]$. Root ≈ 1.32 (true root of $x^3 - x - 1$: 1.3247…), error bound $\\frac{2}{2^3} = 0.25$ after 3 steps.",

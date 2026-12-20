@@ -1,8 +1,6 @@
 {
   "title": "Hydrogen emission series lines — wavelength vs upper level n",
   "unitSlug": "atomic-structure",
-  "topicSlug": "hydrogen-emission-series-lines",
-  "topicTitle": "Hydrogen emission line series",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is the upper principal quantum number $n_2$; y-axis is the emitted wavelength in nm for transitions ending at a fixed lower level $n_1$.",
@@ -18,15 +16,39 @@
     "yLabel": "Wavelength of emitted line",
     "xUnit": "n",
     "yUnit": "nm",
-    "curve": { "type": "decreasing curve converging to the series limit ~365 nm (λ ∝ 1/(1/4 − 1/n₂²))" },
-    "peak": { "x": 3, "y": 656, "label": "Longest wavelength: Hα line at 656 nm (3 → 2)" },
+    "curve": {
+      "type": "decreasing curve converging to the series limit ~365 nm (λ ∝ 1/(1/4 − 1/n₂²))"
+    },
+    "peak": {
+      "x": 3,
+      "y": 656,
+      "label": "Longest wavelength: Hα line at 656 nm (3 → 2)"
+    },
     "points": [
-      { "x": 3, "y": 656 },
-      { "x": 4, "y": 486 },
-      { "x": 5, "y": 434 },
-      { "x": 6, "y": 410 },
-      { "x": 8, "y": 389 },
-      { "x": 10, "y": 380 }
+      {
+        "x": 3,
+        "y": 656
+      },
+      {
+        "x": 4,
+        "y": 486
+      },
+      {
+        "x": 5,
+        "y": 434
+      },
+      {
+        "x": 6,
+        "y": 410
+      },
+      {
+        "x": 8,
+        "y": 389
+      },
+      {
+        "x": 10,
+        "y": 380
+      }
     ]
   },
   "confusion": [

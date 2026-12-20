@@ -713,7 +713,7 @@ object PendingRoute {
 
 /**
  * App frame tabs — the website's `APP_TABS` (Home / Learn / AI Tools /
- * Community / Info; see `frontend/lib/core/navigation.ts`), resolved to the
+ * Community / My Space; see `frontend/lib/core/navigation.ts`), resolved to the
  * native routes the website hrefs map to. Order, labels and icons are the
  * web's, not an invented set.
  */
@@ -986,7 +986,7 @@ fun RnNavHost() {
             under("credits", StudyAccessLevel.MEMBER),
             under("achievements", StudyAccessLevel.MEMBER),
             under("announcements", StudyAccessLevel.MEMBER),
-            under("changelog", StudyAccessLevel.MEMBER),
+            under(Routes.CHANGELOG, StudyAccessLevel.PLUS),
             under("feedback", StudyAccessLevel.MEMBER),
             under("status", StudyAccessLevel.MEMBER),
             under("notice", StudyAccessLevel.MEMBER),
@@ -1126,6 +1126,26 @@ fun RnNavHost() {
         when {
             currentRoute == null -> Routes.HOME
             currentRoute in topLevelRouteSet -> currentRoute
+            currentRoute == Routes.PRACTICE ||
+                currentRoute.startsWith("practice/") ||
+                currentRoute == Routes.QUIZ_BANK ||
+                currentRoute == Routes.AI_QUIZ ||
+                currentRoute == Routes.AI_QUIZ_HISTORY ||
+                currentRoute == Routes.SRS ||
+                currentRoute == Routes.REVISION ||
+                currentRoute == Routes.MOCK_EXAMS ||
+                currentRoute == Routes.EXAMS ||
+                currentRoute.startsWith("exams/") ||
+                currentRoute == Routes.STUDY_UNIT -> Routes.SUBJECTS
+            currentRoute == Routes.MY_NOTES ||
+                currentRoute == Routes.DOWNLOADS ||
+                currentRoute == Routes.BOOKMARKS ||
+                currentRoute == Routes.JOURNAL ||
+                currentRoute == Routes.PROFILE_EDIT ||
+                currentRoute == Routes.CREDITS ||
+                currentRoute == Routes.BILLING ||
+                currentRoute == Routes.REFERRALS ||
+                currentRoute == Routes.SETTINGS -> Routes.PROFILE
             currentRoute == Routes.AI_TUTOR ||
                 currentRoute.startsWith("ai") ||
                 currentRoute.startsWith("chat/") -> Routes.AI_TOOLS
@@ -1153,7 +1173,7 @@ fun RnNavHost() {
                 currentRoute.startsWith("lessons") ||
                 currentRoute.startsWith("loksewa") ||
                 currentRoute.startsWith("world-knowledge") -> Routes.SUBJECTS
-            // Unmapped utility pages (search/settings/dashboard…) light no tab.
+            // Unmapped utility pages (search/dashboard…) light no tab.
             else -> null
         }
     }

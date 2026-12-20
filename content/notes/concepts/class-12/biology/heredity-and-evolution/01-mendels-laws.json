@@ -1,0 +1,165 @@
+{
+  "title": "Mendel's Laws of Inheritance",
+  "unitSlug": "heredity-and-evolution",
+  "topicSlug": "mendels-laws",
+  "topicTitle": "Mendel's Laws of Inheritance",
+  "relevance": 100,
+  "notes": [
+    "**Mendel's Laws of Inheritance:** This topic covers the fundamental concepts of mendel's laws of inheritance in the biology curriculum.",
+    "Understanding mendel's laws of inheritance is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to mendel's laws of inheritance should be memorized and practiced regularly.",
+    "**Mendelian ratios — classified**\n\n| Cross | Monohybrid | Dihybrid |\n|---|---|---|\n| F1 | All dominant (Aa) | All AaBb |\n| F2 phenotype | 3:1 | 9:3:3:1 |\n| Test cross | 1:1 | 1:1:1:1 |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in mendel's laws of inheritance.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on mendel's laws of inheritance from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve three crosses: Tt × tt (test cross), Tt × Tt (monohybrid), RrYy × RrYy (dihybrid) — give phenotype and genotype ratios for each and state which of Mendel's laws each demonstrates."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
+    "Understanding mendel's laws of inheritance builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of mendel's laws of inheritance span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "heredity-evolution",
+  "motionGraphics": "heredity-evolution",
+  "examples": [
+    "Example: Tt × Tt → 1TT : 2Tt : 1tt — three tall : one dwarf; the 3 is a ratio of GENOTYPES 1:2, not three identical genotypes.",
+    "Example: dihybrid test cross TtRr × ttrr → 1:1:1:1 — proves the four gamete types are equally frequent (independent assortment)."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Mendel's Laws of Inheritance with suitable example.",
+    "Q2. Solve problems related to Mendel's Laws of Inheritance.",
+    "Q3. Differentiate between various aspects of Mendel's Laws of Inheritance.",
+    "Q4. Derive the key formula related to Mendel's Laws of Inheritance.",
+    "Q5. What are the applications of Mendel's Laws of Inheritance?"
+  ],
+  "summary": "Mendel's Laws of Inheritance is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Linkage and epistasis are the standard 'when laws fail' follow-ups — mention them briefly."
+  ],
+  "importantStatements": [
+    "Mendel's law of segregation states that allele pairs separate during gamete formation and unite randomly at fertilisation.",
+    "The law of independent assortment applies to gene pairs located on different chromosomes, each pair segregating independently of the others."
+  ],
+  "importantNotes": [
+    "Monohybrid 3:1; dihybrid 9:3:3:1; test cross diagnoses genotype.",
+    "Chromosomal basis: meiosis I mechanics."
+  ],
+  "examShortTricks": [
+    "Recognise test crosses: any 1:1 (monohybrid) or 1:1:1:1 (dihybrid) ratio means an unknown was crossed with the recessive — ratio identifies the cross type.",
+    "For dihybrid phenotype probabilities, multiply independent monohybrid probabilities: P(tall AND round) = 3/4 × 3/4 = 9/16."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Mendel's Laws of Inheritance",
+    "Exam Tip 2: Practice previous year questions on Mendel's Laws of Inheritance",
+    "Exam Tip 4: Learn the derivations for Mendel's Laws of Inheritance thoroughly",
+    "Exam Tip 5: Review common mistakes related to Mendel's Laws of Inheritance"
+  ],
+  "mcs": [
+    {
+      "question": "A test cross reveals the genotype by crossing with:",
+      "options": [
+        "Homozygous dominant",
+        "Homozygous recessive",
+        "Heterozygote",
+        "Itself"
+      ],
+      "answer": "B",
+      "explanation": "Recessive unmasks alleles."
+    },
+    {
+      "question": "Independent assortment reflects:",
+      "options": [
+        "Linkage",
+        "Random metaphase-I alignment",
+        "Mitosis",
+        "DNA repair"
+      ],
+      "answer": "B",
+      "explanation": "Meiotic orientation."
+    },
+    {
+      "question": "Which statement about Mendel's Laws of Inheritance is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Law of dominance: in a heterozygote the dominant allele masks the recessive phenotypically but does not destroy it — the recessive reappears in F₂.",
+    "Law of segregation: the two alleles separate cleanly during gamete formation — every gamete carries ONE allele, which is why recessive traits skip generations.",
+    "Law of independent assortment: allele pairs for different characters segregate independently — valid only for genes on DIFFERENT chromosomes or far apart on the same one."
+  ],
+  "importantTasks": [
+    "Solve three crosses (monohybrid, test, dihybrid) with full Punnett squares from memory."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Solve a monohybrid and a dihybrid cross with ratios.",
+      "steps": [
+        "Monohybrid Tt × Tt → 3:1 phenotype, 1:2:1 genotype",
+        "Dihybrid RrYy × RrYy → 9:3:3:1",
+        "Show Punnett squares",
+        "Test cross concept (F1 × recessive)"
+      ],
+      "answer": "Cross-solving with Punnett squares and standard ratios."
+    },
+    {
+      "id": "2",
+      "question": "Explain Mendel's laws and their chromosomal basis.",
+      "steps": [
+        "Segregation — alleles separate; parallels homolog separation in meiosis I",
+        "Independent assortment — different chromosome pairs align independently",
+        "Exceptions preview — linkage"
+      ],
+      "answer": "Mendelian behaviour maps directly onto meiotic chromosome behaviour."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A test cross reveals the genotype by crossing with:",
+      "options": [
+        "Homozygous dominant",
+        "Homozygous recessive",
+        "Heterozygote",
+        "Itself"
+      ],
+      "answer": "B",
+      "explanation": "Recessive unmasks alleles."
+    },
+    {
+      "question": "Independent assortment reflects:",
+      "options": [
+        "Linkage",
+        "Random metaphase-I alignment",
+        "Mitosis",
+        "DNA repair"
+      ],
+      "answer": "B",
+      "explanation": "Meiotic orientation."
+    }
+  ],
+  "numericals": [
+    "Cross-drill: three crosses (monohybrid, test, dihybrid) with full squares and ratios."
+  ],
+  "formulas": [
+    "Monohybrid F₂ ratio 3:1; test cross with recessive gives 1:1 if heterozygous",
+    "Dihybrid F₂ ratio 9:3:3:1 — the product of two independent 3:1 ratios",
+    "Punnett bookkeeping: gametes YyRr → YR, Yr, yR, yr (four types, equal frequency)"
+  ],
+  "keyPoints": [
+    "Monohybrid cross: Tt × Tt gives 3 tall : 1 dwarf (phenotype) and 1:2:1 (genotype) — the law of segregation read straight off the Punnett square.",
+    "Dihybrid cross: RrYy × RrYy gives 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green — the 9:3:3:1 fingerprint of independent assortment."
+  ]
+}

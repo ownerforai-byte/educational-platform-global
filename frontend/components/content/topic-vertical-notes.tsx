@@ -27,7 +27,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { loadData } from "@/lib/data-loader";
-import { classDirOfTrack, parseContentPath, type ContentKind } from "@/lib/content/paths";
+import { classDirOfTrack, parseContentPath } from "@/lib/content/paths";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { NoteBlocks } from "@/components/content/rich-note";
 import { EntranceQuiz } from "@/components/content/entrance-quiz";
@@ -49,6 +49,7 @@ import { getLabVisualNode } from "@/lib/lab-visual-loaders";
 import { getActivityForTopic } from "@/lib/lab-manifest";
 import { noteMatchQuality, noteMatchesTopic, pickCanonicalNoteEntry } from "@/lib/note-topic-match";
 import { resolveUnitSlug } from "@/lib/syllabus-notes-manifest";
+import { isContentUnlockKind, type ContentUnlockTarget } from "@/lib/api/credits";
 import { revealTopicNote } from "@/lib/content/note-reveal";
 import { ActivityJourney } from "@/components/lab/activity-journey";
 import type { LanguageStudy } from "@/lib/content/schema/language-study";
@@ -466,7 +467,7 @@ function answerIndex(answer: string, options: string[]): number {
 }
 
 /** Map ManifestItem.source to the ContentKind the backend expects. */
-function kindForSource(source: ManifestItem["source"]): ContentKind {
+function kindForSource(source: ManifestItem["source"]): ContentUnlockTarget["kind"] {
   if (source === "ravikishan") return "concepts";
   return "theory";
 }
@@ -500,13 +501,7 @@ function filenameFromContentPath(relPath: string): string | undefined {
  * Fetch one paid note body from the spark-gated server endpoint.
  * The backend derives the unlock-window identity from these content coordinates.
  */
-async function fetchTopicNoteBody(params: {
-  kind: ContentKind;
-  classSlug: string;
-  subjectSlug: string;
-  unitSlug: string;
-  filename: string;
-}): Promise<RichTopicConcept> {
+async function fetchTopicNoteBody(params: ContentUnlockTarget): Promise<RichTopicConcept> {
   // The proxy has no timeout and the backend can stall on its auth lookups; an
   // unbounded await left the topic workspace on the loading spinner forever.
   const controller = new AbortController();
@@ -611,6 +606,7 @@ export function TopicVerticalNotes({
           .map((item, index) => {
             const parsed = parseContentPath(item.path);
             if (!parsed || parsed.classDir !== classDir || parsed.unitSlug !== unitId) return null;
+            if (!isContentUnlockKind(parsed.kind)) return null;
             const filename = filenameFromContentPath(item.path);
             const topicSlugOfItem =
               typeof item.data?.topicSlug === "string" ? item.data.topicSlug : undefined;
@@ -618,20 +614,20 @@ export function TopicVerticalNotes({
             const noteChars = Array.isArray(item.data?.notes)
               ? item.data.notes.reduce((sum, n) => sum + (typeof n === "string" ? n.length : 0), 0)
               : 0;
-            return { topicSlug: topicSlugOfItem, filename, noteChars, index, item };
+            return { topicSlug: topicSlugOfItem, filename, noteChars, index, item, kind: parsed.kind };
           })
           .filter((c): c is NonNullable<typeof c> => c !== null);
         const best = pickCanonicalNoteEntry(corpusCandidates, topicSlug);
         const match = best?.item;
 
-        if (match) {
+        if (match && best) {
           const parsed = parseContentPath(match.path);
           const filename = filenameFromContentPath(match.path);
           let body: RichTopicConcept | null = null;
-          if (filename && parsed) {
+          if (filename && parsed && isContentUnlockKind(best.kind)) {
             try {
               body = await fetchTopicNoteBody({
-                kind: parsed.kind,
+                kind: best.kind,
                 classSlug,
                 subjectSlug: parsed.subjectSlug ?? subjectSlug,
                 unitSlug: unitId,

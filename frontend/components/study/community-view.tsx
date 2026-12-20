@@ -10,17 +10,17 @@ export function CommunityView() {
     <div className="container max-w-5xl py-8 space-y-6">
       <div className="space-y-1">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Users className="h-6 w-6" /> Community
+          <Users className="h-6 w-6" /> Study spaces
         </h1>
         <p className="text-sm text-muted-foreground">
-          Each card is a subject study space. The main board is the{" "}
+          Choose a subject below or browse the{" "}
           <Link href="/ai/community" className="font-medium text-primary hover:underline">
             community feed
           </Link>
-          {" "}— questions, notes, and resources by subject. Join a space to track it; optional.
-          For a private tutor question, use the{" "}
+          {" "}for questions, notes and resources.
+          {" "}For private study help, use{" "}
           <Link href="/ask" className="font-medium text-primary hover:underline">
-            <HelpCircle className="inline h-3.5 w-3.5" /> Ask board
+            <HelpCircle className="inline h-3.5 w-3.5" /> Ask Veer
           </Link>
           .
         </p>

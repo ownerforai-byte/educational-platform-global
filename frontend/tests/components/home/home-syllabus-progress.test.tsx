@@ -41,6 +41,7 @@ vi.mock("@/components/study/use-journey", () => ({
   useJourney: () => journey.current,
 }));
 
+import { latestStudyTopic } from "@/features/progress/catalog";
 import { HomeSyllabusProgressBar } from "@/components/home/home-syllabus-progress";
 
 const TOPIC_PATH = "class-11-notes/physics/kinematics";
@@ -140,6 +141,16 @@ describe("HomeSyllabusProgressBar", () => {
       "href",
       "/class-11-notes/physics/chapters/kinematics/topics/friction",
     );
+  });
+
+  it("resumes the newest permitted topic without reordering the syllabus", () => {
+    const entries = [
+      entry("vectors", { status: "in_progress", lastViewedAt: "2026-12-01T12:00:00Z" }),
+      entry("friction", { status: "in_progress", lastViewedAt: "2026-12-19T12:00:00Z" }),
+      entry("blocked", { status: "in_progress", lastViewedAt: "2026-12-20T12:00:00Z" }),
+    ];
+    expect(latestStudyTopic(entries, (path) => !path.endsWith("/blocked"))?.topicSlug).toBe("friction");
+    expect(entries[0].topicSlug).toBe("vectors");
   });
 
   it("omits Continue when nothing is in progress", () => {

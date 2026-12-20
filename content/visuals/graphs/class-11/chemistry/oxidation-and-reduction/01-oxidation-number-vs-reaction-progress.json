@@ -1,8 +1,6 @@
 {
   "title": "Oxidation number of copper vs extent of reaction (Cu + dilute HNO₃)",
   "unitSlug": "oxidation-and-reduction",
-  "topicSlug": "oxidation-number-vs-reaction-progress",
-  "topicTitle": "Oxidation number change during reaction",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is the fraction of reaction completed (0 to 1); y-axis shows oxidation numbers of Cu (rising) and N (falling) in $3Cu+8HNO_3\\rightarrow3Cu(NO_3)_2+2NO+4H_2O$.",
@@ -18,14 +16,35 @@
     "yLabel": "Oxidation number",
     "xUnit": "fraction",
     "yUnit": "ON",
-    "curve": { "type": "one increasing line (Cu: 0 → +2) and one decreasing line (N: +5 → +2), equal total change 6 e⁻" },
-    "peak": { "x": 1, "y": 2, "label": "Full reaction: Cu reaches +2 while N reaches +2 in NO" },
+    "curve": {
+      "type": "one increasing line (Cu: 0 → +2) and one decreasing line (N: +5 → +2), equal total change 6 e⁻"
+    },
+    "peak": {
+      "x": 1,
+      "y": 2,
+      "label": "Full reaction: Cu reaches +2 while N reaches +2 in NO"
+    },
     "points": [
-      { "x": 0, "y": 0 },
-      { "x": 0.25, "y": 0.5 },
-      { "x": 0.5, "y": 1 },
-      { "x": 0.75, "y": 1.5 },
-      { "x": 1, "y": 2 }
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.25,
+        "y": 0.5
+      },
+      {
+        "x": 0.5,
+        "y": 1
+      },
+      {
+        "x": 0.75,
+        "y": 1.5
+      },
+      {
+        "x": 1,
+        "y": 2
+      }
     ]
   },
   "confusion": [

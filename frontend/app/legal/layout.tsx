@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./legal.css";
-import { ConfidentialBlur } from "@/components/platform/confidential-blur";
 
 export const metadata: Metadata = {
   title: "Legal — Ravikisan's Platform",
@@ -48,7 +47,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
           ← Back to home
         </Link>
         <span className="mx-2">·</span>
-        Support:{" "}<ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur>
+        Support:{" "}ravikisan1814@gmail.com
       </p>
     </main>
   );

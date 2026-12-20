@@ -37,9 +37,12 @@ const api = vi.hoisted(() => ({
   getProfileFollowing: vi.fn(),
 }));
 
+const pushRecord = vi.fn();
+let query = new URLSearchParams();
 vi.mock("next/navigation", () => ({
+  useSearchParams: () => query,
   usePathname: () => state.pathname,
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
+  useRouter: () => ({ push: pushRecord, replace: vi.fn(), refresh: vi.fn() }),
 }));
 
 vi.mock("next/link", () => ({
@@ -193,8 +196,12 @@ function renderPublic(tab: Parameters<typeof PublicProfileShell>[0]["initialTab"
 }
 
 async function renderOwner() {
-  render(<ProfilePage />);
+  query = new URLSearchParams();
+  const { rerender } = render(<ProfilePage />);
   fireEvent.click(await screen.findByRole("button", { name: /my profile/i }));
+  expect(pushRecord).toHaveBeenCalledWith("/profile?view=record");
+  query = new URL(pushRecord.mock.lastCall![0], "https://example.test").searchParams;
+  rerender(<ProfilePage />);
   await screen.findByRole("tab", { name: /overview/i });
 }
 

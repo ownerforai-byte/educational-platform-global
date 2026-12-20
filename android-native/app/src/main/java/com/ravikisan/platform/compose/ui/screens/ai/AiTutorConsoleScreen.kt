@@ -253,9 +253,10 @@ class AiTutorConsoleViewModel @Inject constructor(
         if (content.isEmpty() || isStreaming.value || !unlocked) return
         _state.value = _state.value.copy(attachments = emptyList())
         val session = _state.value.activeSession
-        val history = _messages.value
-            .filter { it.text.isNotBlank() }
-            .takeLast(8)
+        // Full conversation budget (owner 2026-12-20: "ai dont lose context
+        // everywhere") — newest-first, message + character capped, never a
+        // flat 8-message cut that makes the model forget the thread.
+        val history = VeerChatViewModel.contextTurns(_messages.value)
             .map { AiChatTurn(if (it.role == ChatRole.USER) "user" else "assistant", it.text) }
         streamReply(
             turns = history + AiChatTurn("user", content, images = pendingImages),

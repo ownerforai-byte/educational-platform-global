@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { PLATFORM_SITE_URL } from "@/lib/ai/prompts";
-import { SYLLABUS, getUnitTopicEntries } from "@/lib/core/syllabus";
 import { guides } from "@/lib/platform-content";
 
 /**
@@ -8,14 +7,23 @@ import { guides } from "@/lib/platform-content";
  * index. The human page (/sitemap-page) and the route registry (/site-index)
  * already exist; this is the artifact robots.ts points crawlers at.
  *
- * Built from the same canonical syllabus the pages are generated from, so a
- * topic page cannot exist without appearing here (and vice versa — a removed
- * topic drops out on the next deploy).
+ * Only pages that render indexable content for a signed-out crawler belong
+ * here. The class-11/12 study corpus is deliberately NOT listed: it sits
+ * behind the tier gate, so signed-out crawlers get the paywall shell and
+ * `proxy.ts` marks it `noindex, follow` (see TIER_GATED_SPACES). Listing it made
+ * Google report the sitemap as failed ("Submitted URL marked noindex").
+ * Re-add the corpus loop when the gate opens that content to guests.
  */
 
 const BASE = (PLATFORM_SITE_URL || "").replace(/\/+$/, "");
 
-/** Marketing / hub routes worth indexing (auth-gated pages are omitted). */
+/**
+ * Marketing / hub routes worth indexing.
+ *
+ * Only pages that actually render indexable content for a signed-out crawler
+ * may be listed: a sitemap entry that redirects (e.g. /home → / for guests) or
+ * is tier-gated (noindex) is reported as a validation failure by Google.
+ */
 const HUB_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/home", priority: 0.9 },
@@ -23,12 +31,6 @@ const HUB_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/what-it-has", priority: 0.8 },
   { path: "/features", priority: 0.8 },
   { path: "/about", priority: 0.7 },
-  { path: "/class-11-notes", priority: 0.9 },
-  { path: "/class-12-notes", priority: 0.9 },
-  { path: "/syllabus", priority: 0.8 },
-  { path: "/formulas", priority: 0.8 },
-  { path: "/theorems", priority: 0.7 },
-  { path: "/derivations", priority: 0.7 },
   { path: "/exams", priority: 0.8 },
   { path: "/exams/neb", priority: 0.8 },
   { path: "/exams/cee", priority: 0.8 },
@@ -41,6 +43,10 @@ const HUB_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/exams/ioe/english", priority: 0.7 },
   { path: "/blog", priority: 0.6 },
   { path: "/official-sources", priority: 0.6 },
+  { path: "/neb-updates", priority: 0.6 },
+  { path: "/parents", priority: 0.6 },
+  { path: "/teachers", priority: 0.6 },
+  { path: "/school", priority: 0.6 },
   { path: "/help", priority: 0.5 },
   { path: "/contact", priority: 0.5 },
 ];
@@ -55,35 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  // Subject → chapter → topic pages, straight from the syllabus registry.
-  const corpus: MetadataRoute.Sitemap = [];
-  for (const cls of SYLLABUS) {
-    for (const subject of cls.subjects) {
-      corpus.push({
-        url: `${BASE}/${cls.slug}/${subject.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.8,
-      });
-      for (const unit of subject.units) {
-        corpus.push({
-          url: `${BASE}/${cls.slug}/${subject.slug}/chapters/${unit.id}`,
-          lastModified: now,
-          changeFrequency: "weekly",
-          priority: 0.7,
-        });
-        for (const topic of getUnitTopicEntries(unit)) {
-          corpus.push({
-            url: `${BASE}/${cls.slug}/${subject.slug}/chapters/${unit.id}/topics/${topic.slug}`,
-            lastModified: now,
-            changeFrequency: "monthly",
-            priority: 0.6,
-          });
-        }
-      }
-    }
-  }
-
   // Every public journal article, so answer engines can discover the full
   // citable corpus from sitemap.xml — not just the /blog index.
   const articles: MetadataRoute.Sitemap = guides.map((guide) => ({
@@ -93,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...hubs, ...articles, ...corpus];
+  return [...hubs, ...articles];
 }

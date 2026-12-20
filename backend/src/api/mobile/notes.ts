@@ -144,6 +144,11 @@ const CONCEPT_PREFIX = "notes/concepts/";
 
 /** Port of `LEGACY_CLASS_DIRS` + `classDirOfTrack` (frontend/lib/content/paths.ts). */
 const LEGACY_CLASS_DIRS: Record<string, string> = {
+  "class-6": "class-6",
+  "class-7": "class-7",
+  "class-8": "class-8",
+  "class-9": "class-9",
+  "class-10": "class-10",
   "class-11": "class-11",
   "class-11-notes": "class-11",
   "class-11e": "class-11",
@@ -159,7 +164,6 @@ function normalizeClassDir(value: string): string {
 /** Port of `UNIT_DIR_ALIASES` (frontend/lib/content/paths.ts): legacy dir → canonical unit id. */
 const UNIT_DIR_ALIASES: Record<string, string> = {
   "work-energy-power": "work-energy-and-power",
-  "bhasha-tatha-vyakaran": "bhasha-ra-vyakarana",
   "basic-concept-organic": "basic-concept-of-organic-chemistry",
   "chemical-bonding": "chemical-bonding-and-shapes-of-molecules",
 };

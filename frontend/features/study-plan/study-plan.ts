@@ -5,7 +5,7 @@
  */
 
 import { daysUntilExam, listGoalSubjects, type StudyGoals } from "./study-goals";
-import { entryStatus } from "@/lib/progress/catalog";
+import { entryStatus, topicHref } from "@/lib/progress/catalog";
 import type { ProgressEntry } from "@/types/api";
 
 export interface WeakTopic {
@@ -44,10 +44,8 @@ export function weakTopicsFromJourney(entries: ProgressEntry[]): WeakTopic[] {
     if (!e.classSlug || !e.subjectSlug) continue;
     const title = e.topic?.title ?? e.topicSlug ?? "";
     if (!title) continue;
-    const href =
-      e.unitSlug && e.topicSlug && (e.classSlug === "class-11-notes" || e.classSlug === "class-12-notes")
-        ? `/${e.classSlug}/${e.subjectSlug}/chapters/${e.unitSlug}/topics/${e.topicSlug}`
-        : null;
+    const route = topicHref(e);
+    const href = route === "/progress" ? null : route;
     out.push({ subjectKey: `${e.classSlug}/${e.subjectSlug}`, title, href, status });
   }
   return [...out.filter((t) => t.status === "in_progress"), ...out.filter((t) => t.status === "not_started")];

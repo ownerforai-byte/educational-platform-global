@@ -21,10 +21,10 @@ import {
  *              Community bot answers; no private Veer chat.
  *   plus   → search, Student Desk, Class 11 + 12 notes, formula sheets,
  *              practice sets, the notice board, labs, simulations, and Veer
- *              studio — 25 Veer sparks a day.
+ *              studio. Pro: every index and the full exam suite.
  *   pro    → journal, worked numericals, the CEE and board-exam suite, plus
  *              all indexes: derivations, theorems, the PDF library, graph
- *              banks, knowledge hubs, and Loksewa — 50 Veer sparks a day.
+ *              banks, knowledge hubs, and Loksewa.
  *   owner  → everything: all indexes, owner rails, owner console, unlimited
  *              Veer sparks. Resolved first and bypasses every gate.
  *
@@ -67,7 +67,7 @@ export const ACCESS_TAGLINES: Record<AccessLevel, string> = {
   guest: "Home chat widget only",
   member: "Community, chat, and bot answers (no private Veer)",
   plus: "Search, notes, labs, and Veer studio",
-  pro: "Every index, 50 Veer sparks a day",
+  pro: "Every index and the full exam suite",
   owner: "Everything, plus the rails and console",
 };
 
@@ -106,12 +106,15 @@ export function tierHomePathFor(
   return level === "guest" ? "/" : TIER_HOME_PATHS[level];
 }
 
-/** Veer AI sparks per UTC day, hardcoded by rung (client-safe display map). */
+/**
+ * Veer access per rung (client-safe display map). Daily allowance numbers are
+ * intentionally not advertised; live usage is shown from GET /api/ai/spark.
+ */
 export const TIER_SPARKS: Record<AccessLevel, string> = {
   guest: "Home guide",
-  member: "Plus plan",
-  plus: "25 / day",
-  pro: "50 / day",
+  member: "Community chat",
+  plus: "Veer studio",
+  pro: "Every index",
   owner: "Unlimited",
 };
 

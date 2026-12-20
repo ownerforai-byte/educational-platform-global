@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 
 const push = vi.fn();
 
+vi.mock("@/lib/hooks/use-section-tiers", () => ({ useSectionTierOverrides: () => ({}) }));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push }),
   usePathname: () => "/home",
@@ -45,13 +47,12 @@ describe("sidebar theme section", () => {
   it("links the destinations as collapsible directory sections, not a scroll strip", () => {
     render(<SidebarNavigation />);
 
-    // Curriculum lives on the Info page now; the sidebar keeps the Labs &
-    // Reference directory card, which still expands/collapses in place.
-    const labs = screen.getByRole("button", { name: "Collapse Labs & Reference" });
+    fireEvent.click(screen.getByRole("button", { name: "Expand Labs & visuals" }));
+    const labs = screen.getByRole("button", { name: "Collapse Labs & visuals" });
     expect(labs).toHaveAttribute("aria-expanded", "true");
 
     fireEvent.click(labs);
-    expect(screen.getByRole("button", { name: "Expand Labs & Reference" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Expand Labs & visuals" })).toHaveAttribute(
       "aria-expanded",
       "false",
     );

@@ -37,7 +37,8 @@ describe("home subject rails skeleton", () => {
 
   it("mounts the syllabus bar on the tier shell above the owner-only rails", () => {
     const tierShell = read("components/home/tier-interfaces.tsx");
-    expect(tierShell).toContain("<HomeSyllabusProgressBar />");
+    expect(tierShell).toContain("<SyllabusCoverage journey={journey} next={next} />");
+    expect(tierShell.indexOf("<StudyDesk ")).toBeLessThan(tierShell.indexOf('tier === "owner" ? rails : null'));
     expect(tierShell).toContain('tier === "owner" ? rails : null');
     expect(tierShell).not.toMatch(/<SparkGate[\s\S]*?\{rails\}[\s\S]*?<\/SparkGate>/);
 

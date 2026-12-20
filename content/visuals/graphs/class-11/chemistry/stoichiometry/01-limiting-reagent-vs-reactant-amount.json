@@ -1,8 +1,6 @@
 {
   "title": "Product formed vs amount of second reactant — limiting reagent behaviour",
   "unitSlug": "stoichiometry",
-  "topicSlug": "limiting-reagent-vs-reactant-amount",
-  "topicTitle": "Limiting reagent vs reactant amount",
   "relevance": 88,
   "notes": [
     "**Axes:** x-axis is mass of $H_2$ added (mol shown in moles) reacting with a fixed 1 mol of $N_2$; y-axis is mass of $NH_3$ produced.",
@@ -18,15 +16,39 @@
     "yLabel": "Mass of $NH_3$ formed",
     "xUnit": "mol",
     "yUnit": "g",
-    "curve": { "type": "linear increase up to 3 mol H₂, then horizontal plateau (N₂ limiting)" },
-    "peak": { "x": 3, "y": 34, "label": "Stoichiometric point: 1 mol N₂ + 3 mol H₂ → 2 mol NH₃ = 34 g" },
+    "curve": {
+      "type": "linear increase up to 3 mol H₂, then horizontal plateau (N₂ limiting)"
+    },
+    "peak": {
+      "x": 3,
+      "y": 34,
+      "label": "Stoichiometric point: 1 mol N₂ + 3 mol H₂ → 2 mol NH₃ = 34 g"
+    },
     "points": [
-      { "x": 1, "y": 11.3 },
-      { "x": 2, "y": 22.7 },
-      { "x": 3, "y": 34 },
-      { "x": 4, "y": 34 },
-      { "x": 5, "y": 34 },
-      { "x": 6, "y": 34 }
+      {
+        "x": 1,
+        "y": 11.3
+      },
+      {
+        "x": 2,
+        "y": 22.7
+      },
+      {
+        "x": 3,
+        "y": 34
+      },
+      {
+        "x": 4,
+        "y": 34
+      },
+      {
+        "x": 5,
+        "y": 34
+      },
+      {
+        "x": 6,
+        "y": 34
+      }
     ]
   },
   "confusion": [

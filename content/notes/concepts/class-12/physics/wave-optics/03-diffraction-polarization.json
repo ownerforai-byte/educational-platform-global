@@ -1,0 +1,180 @@
+{
+  "title": "Diffraction and Polarization",
+  "unitSlug": "wave-optics",
+  "topicSlug": "diffraction-polarization",
+  "topicTitle": "Diffraction and Polarization",
+  "relevance": 100,
+  "notes": [
+    "Diffraction is the spreading of a wave when it passes an edge or a narrow opening. It is noticeable when the opening is comparable with the wavelength.",
+    "A single slit of width a has a bright central band. The first dark band on each side satisfies sinθ = λ / a. A smaller a means a larger angle, so a narrower slit makes a wider pattern.",
+    "The central band is twice as wide as the side bands. Most of the light is in that centre. This is not the equal spacing of Young's two-slit fringes.",
+    "A diffraction grating has many slits. The principal maxima are sharp and satisfy d sinθ = m λ, and they are used to measure wavelength.",
+    "Polarisation is included here as the other wave property. Unpolarised light through one Polaroid emerges plane polarised at about half the intensity. A second Polaroid at angle θ then follows Malus.",
+    "This exercise is the single-slit angle. Brewster's angle was the other page, so the numbers are not repeated.",
+    "**Diffraction vs polarisation — classified**\n\n| Phenomenon | Shows | Key formula |\n|---|---|---|\n| Single slit | Wave bending | minima at a sin = n lambda |\n| Polarisation | Transverse nature | Malus: I = I0 cos^2 |"
+  ],
+  "confusion": [
+    "❌ 'Diffraction and interference are the same thing.' ✅ Diffraction is bending of waves around obstacles/slits; interference is superposition of waves from *two or more coherent sources*.",
+    "❌ 'Polarization applies to all waves.' ✅ Only *transverse* waves can be polarized; longitudinal waves (e.g., sound) cannot.",
+    "❌ 'A single slit produces no diffraction pattern.' ✅ A single slit produces a *diffraction* pattern with a central bright maximum and weaker side fringes.",
+    "Single-slit fringes are not equally spaced like Young's.",
+    "A narrower slit gives a wider diffraction pattern.",
+    "The centre of a single slit is bright.",
+    "Half intensity is the first Polaroid on unpolarised light, before Malus."
+  ],
+  "practice": [
+    "Solve at least 5 problems on diffraction and polarization from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Compute one diffraction angle."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding diffraction and polarization builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of diffraction and polarization span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "wave-optics-12",
+  "motionGraphics": "wave-optics-12",
+  "examples": [
+    "Example: slit a = 0.2 mm, λ = 500 nm, D = 1 m: central fringe width = 2λD/a = 5 mm — diffraction is easily visible for this geometry.",
+    "Example: Brewster angle for glass (n = 1.5): θ_p = tan⁻¹(1.5) ≈ 56.3° — reflected light fully polarised there."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Diffraction and Polarization with suitable example.",
+    "Q2. Solve problems related to Diffraction and Polarization.",
+    "Q3. Differentiate between various aspects of Diffraction and Polarization.",
+    "Q4. Derive the key formula related to Diffraction and Polarization.",
+    "Q5. What are the applications of Diffraction and Polarization?"
+  ],
+  "summary": "Diffraction and Polarization is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Polaroid sunglasses cut glare from horizontal surfaces (Brewster-reflected light) — a daily-life link."
+  ],
+  "importantStatements": [
+    "Diffraction is the spreading of a wave when it passes an edge or a narrow opening. It is noticeable when the opening is comparable with the wavelength.",
+    "A single slit of width a has a bright central band. The first dark band on each side satisfies sinθ = λ / a. A smaller a means a larger angle, so a narrower slit makes a wider pattern.",
+    "The central band is twice as wide as the side bands. Most of the light is in that centre. This is not the equal spacing of Young's two-slit fringes."
+  ],
+  "importantNotes": [
+    "Single-slit minima at a sin θ = nλ: a 0.2 mm slit and 600 nm light put the first dark edges at ±0.17° — the central bright band spans twice that; the width varies inversely with a.",
+    "Brewster: tan θ_p = n — glass (1.5) polarises at 57°, water (1.33) at 53°; the reflected ray at these angles is fully plane-polarised and perpendicular to the refracted ray."
+  ],
+  "examShortTricks": [
+    "Central diffraction maximum is TWICE the width of subsidiary maxima — the one number that answers most diffraction comparisons.",
+    "Brewster: reflected ⊥ refracted at θ_p, tan θ_p = n — quote the perpendicularity, it is the physical content."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Diffraction and Polarization",
+    "Exam Tip 2: Practice previous year questions on Diffraction and Polarization",
+    "Exam Tip 4: Learn the derivations for Diffraction and Polarization thoroughly",
+    "Exam Tip 5: Review common mistakes related to Diffraction and Polarization"
+  ],
+  "mcs": [
+    {
+      "question": "Diffraction is significant when the slit width is:",
+      "options": [
+        "Much larger than λ",
+        "Comparable to λ",
+        "Zero",
+        "Independent of λ"
+      ],
+      "answer": "B",
+      "explanation": "Wave bending needs matching scales."
+    },
+    {
+      "question": "Brewster's angle for n = 1.5 is about:",
+      "options": [
+        "33°",
+        "45°",
+        "56°",
+        "60°"
+      ],
+      "answer": "C",
+      "explanation": "tan⁻¹ 1.5."
+    },
+    {
+      "question": "Which statement about Diffraction and Polarization is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Diffraction vs interference: diffraction fringes UNEQUAL width and rapidly falling intensity; YDSE fringes equal width — the visual difference is the exam discriminator.",
+    "Polarisation proves light is a TRANSVERSE wave — longitudinal waves (sound) cannot be polarised; this argument is the classic theory question."
+  ],
+  "importantTasks": [
+    "Compute one diffraction minimum and one Brewster angle."
+  ],
+  "mcqs": [
+    {
+      "question": "The first single-slit minimum has",
+      "options": [
+        "sinθ = λ / a",
+        "sinθ = a / λ",
+        "θ = 0 as the minimum",
+        "No formula"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A narrower slit makes the pattern",
+      "options": [
+        "Narrower",
+        "Wider",
+        "Disappear for every wavelength",
+        "Equal to Young's spacing"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The single-slit centre is",
+      "options": [
+        "Dark",
+        "Bright",
+        "A grating order",
+        "Polarised by the slit width alone"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "One Polaroid on unpolarised light transmits about",
+      "options": [
+        "All of it",
+        "Half",
+        "Nothing",
+        "The Brewster angle"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A slit of width 0.020 mm is lit by light of wavelength 600 nm. Find the angle of the first minimum.",
+      "steps": [
+        "a = 2.0 × 10^−5 m and λ = 6.0 × 10^−7 m.",
+        "sinθ = λ / a = 6.0 × 10^−7 / 2.0 × 10^−5.",
+        "sinθ = 0.030.",
+        "θ is about 1.7°, because sinθ is small and θ in radians is about 0.030.",
+        "A narrower slit would make this angle larger."
+      ],
+      "answer": "sinθ = 0.030, so θ ≈ 1.7°."
+    }
+  ],
+  "numericals": [
+    "Problem: Light of 500 nm passes a slit of 0.2 mm — find the angular width of the central maximum.",
+    "Problem: Find Brewster's angle for glass (n = 1.5)."
+  ],
+  "formulas": [
+    "Single slit: minima at a sin θ = nλ; central maximum width = 2λD/a (double the others)",
+    "Resolving limit (Rayleigh): θ_min = 1.22λ/D; Brewster's law: n = tan θ_p (polarising angle)",
+    "Malus' law: I = I₀cos²θ (transmitted through analyser at angle θ)"
+  ],
+  "keyPoints": [
+    "Single-slit minima at a sin θ = nλ: a 0.2 mm slit and 600 nm light put the first dark edges at ±0.17° — the central band spans twice that; Brewster's law n = tan i_p polarises at 57° for glass."
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "title": "Continuity of a Function (Intuitive Definition)",
+  "unitSlug": "calculus",
+  "topicSlug": "continuity-intuitive",
+  "topicTitle": "Continuity of a Function (Intuitive)",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-continuity",
+  "notes": [
+    "## 1. Topic Introduction — Continuity You Can See\n\n**Intuitive continuity**: a function is continuous where its graph can be drawn **without lifting the pen**. This topic formalises the picture into the three-part test and surveys how it fails — the map of discontinuities.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The pen test\n\n- **Continuous at a** ⟺ small changes in x produce small changes in f(x) — no jumps, holes or tears at a. Globally continuous on an interval ⟹ drawable in one stroke there.\n\n### 2.2 The three-part test (the theorem)\n\n- f is continuous at a ⟺ **(1)** f(a) exists, **(2)** lim_{x→a} f(x) exists, **(3)** f(a) = lim_{x→a} f(x).\n- Each condition can fail independently — and each failure has a name (rows 36–38): missing value, missing limit, mismatched value.\n\n### 2.3 Continuous families\n\n- **Theorems:** polynomials are continuous on ℝ; rational functions are continuous wherever the denominator ≠ 0; roots on their domains; sin, cos everywhere; sums, products, quotients (non-zero denominator) and **compositions** of continuous functions are continuous.\n- **Composition theorem:** g continuous at a and f continuous at g(a) ⟹ f∘g continuous at a — the chain rule's continuity shadow.\n\n### 2.4 Continuity on intervals\n\n- **Continuous on [a, b]** means continuous on (a, b) plus one-sided continuity at the endpoints — the hypothesis of the Extreme Value and Intermediate Value theorems that calculus will invoke.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Pen test** | Graph drawable without lifting | polynomials |\n| **Three-part test** | value, limit, equality | the checklist |\n| **Composition theorem** | f∘g continuous if both are | sin(x²) |\n| **Continuity on [a,b]** | interior + one-sided ends | EVT hypothesis |",
+    "## 4. Detailed Explanation\n\n### 4.1 Small change, small response\n\n- Continuity is a stability contract: inputs perturbed slightly yield outputs perturbed slightly. Jumps violate it; holes violate it mildly (fixable); blow-ups violate it violently.\n\n### 4.2 Building continuity from parts\n\n- The closure theorems mean you rarely test continuity from scratch: build expressions from continuous families and quote the closure rules — the continuity analogue of \"well-formed formulas stay well-formed\".\n\n### 4.3 Why endpoints get one-sided treatment\n\n- At a domain edge only one neighbourhood exists; demanding two-sided agreement there would disqualify every endpoint. One-sided continuity is the honest localisation.",
+    "## 5. Comparison Tables\n\n**The three failures**\n\n| Failing part | Name | Repairable? |\n|---|---|---|\n| f(a) missing | removable (hole) | yes — define f(a) |\n| limit missing | jump / infinite | no (jump) / no (infinite) |\n| value ≠ limit | removable | yes — redefine |",
+    "## 6. Common Confusions\n\n**Existence of f(a) alone is not continuity:** the limit must also exist and match — three boxes, all needed.",
+    "**Continuous ≠ differentiable:** |x| is continuous everywhere but not differentiable at 0 — continuity is the weaker contract.",
+    "**Composition preserves continuity, not necessarily differentiability** at kinks — the same distinction one level up.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Show that f(x) = x² sin(1/x) (x ≠ 0), f(0) = 0 is continuous at 0.** — **Limit:** |x² sin(1/x)| ≤ x²·1 = x² → 0 (squeeze: sin(1/x) is trapped in [−1, 1]), so lim_{x→0} f(x) = 0. **Value:** f(0) = 0. **Match:** 0 = 0 ⟹ **continuous at 0** — the composition/closure theorems fail here (sin(1/x) is discontinuous at 0), but the x² damping saves the day: continuity can be earned by squeeze, not only by closure.",
+    "**NEB-style (2m): State where f(x) = (x² − 1)/(x + 1) is continuous, and classify any break.** — Rational function: continuous wherever x + 1 ≠ 0, i.e. on **ℝ \\ {−1}**. At x = −1: f undefined (condition 1 fails) ⟹ discontinuous; but the limit exists — (x²−1)/(x+1) = x − 1 for x ≠ −1 gives lim = −2 ⟹ **removable** discontinuity (a hole at (−1, −2), repairable by defining f(−1) = −2).",
+    "**NEB-style (2m): Prove that the composition of continuous functions is continuous at a.** — Let g be continuous at a and f continuous at g(a). Take any sequence... (ε–δ sketch): given ε > 0, continuity of f at g(a) supplies δ₁ with |f(u) − f(g(a))| < ε whenever |u − g(a)| < δ₁; continuity of g at a supplies δ with |g(x) − g(a)| < δ₁ whenever |x − a| < δ. Chaining: |x − a| < δ ⟹ |f(g(x)) − f(g(a))| < ε. Hence f∘g is continuous at a ∎ — the neighbourhoods nest, which is all the proof needs.",
+    "## 8. Deep Conceptual — The Pen Test as a Physical Model\n\n- Intuitive continuity models **unbroken processes**: temperature over an afternoon, water level while filling a tank, position along a walk. The pen never lifts because the quantity never teleports — intermediate values are physically occupied on the way between any two.\n- **This physical reading powers the IVT intuition:** if the temperature went from 15° to 25°, it *was* every temperature between at some moment — no continuous process skips a value. Discontinuities are exactly the events where the model breaks: an instant switch, a jump cut, a step.\n- **The limits of the intuition:** the pen test catches jumps and holes but is silent about finer structure (it cannot distinguish differentiable from non-differentiable — a corner is still drawable in one stroke). Intuition certifies continuity, not smoothness.",
+    "## 9. Deep Conceptual — Continuity as Composition Insurance\n\n- The composition theorem — lim f(g(x)) = f(lim g(x)) when f is continuous at the inner limit — is continuity's *purpose*: continuous functions commute with limits. That commutation is what lets you substitute inside composed expressions.\n- **Chain of custody:** a limit's value passes through each continuous function unchanged. Every \"evaluate by substitution\" step in a composite limit is an appeal to this licence; the licence is granted precisely by continuity.\n- **Where the licence expires:** at f's discontinuity points the limit and the value can part ways — f(lim g) may differ from lim f(g). Locating a function's discontinuities is therefore locating exactly where substitution reasoning must stop and one-sided analysis must begin.",
+    "## 10. Deep Conceptual — Continuous Functions Preserve Connectedness and Compactness\n\n- A continuous image of an interval is an interval: the function cannot tear the line apart. This is the **Intermediate Value Theorem's** deep content — f([a,b]) contains every value between f(a) and f(b).\n- A continuous image of a closed bounded interval is closed and bounded: the **Extreme Value Theorem's** content — maxima and minima are actually attained, not merely approached.\n- **Why these theorems matter before calculus:** they guarantee solutions exist (roots, extrema) before any technique finds them — continuity is the hypothesis that converts \"should exist\" into \"does exist,\" and the derivative-based machinery later only *locates* what continuity already promised.",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Continuity intuitive - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity intuitive - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity intuitive - figure 1</text>\n</svg>\n```",
+    "### Diagram: Continuity intuitive - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity intuitive - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity intuitive - figure 2</text>\n</svg>\n```",
+    "### Diagram: Continuity intuitive - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity intuitive - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity intuitive - figure 3</text>\n</svg>\n```",
+    "### Diagram: Continuity intuitive - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity intuitive - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity intuitive - figure 4</text>\n</svg>\n```",
+    "### Diagram: Continuity intuitive - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity intuitive - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity intuitive - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ A continuous function can be drawn without lifting the pen, so polynomials are the only continuous functions. ✅ Many non-polynomial functions (sin, eˣ, √x on [0,∞)) are continuous too — the pen test is intuition, not a proof."
+  ],
+  "practice": [
+    "Show f(x) = x² sin(1/x) (x≠0), f(0) = 0 is continuous at 0.",
+    "Locate and classify the discontinuity of (x² − 1)/(x + 1).",
+    "Prove the composition theorem for continuity."
+  ],
+  "universalFacts": [
+    "Thermostats and volume knobs are continuous controls: tiny turns make tiny changes - jumps (switches) are the discontinuous alternative."
+  ],
+  "animation3D": "limits-and-continuity-continuity",
+  "motionGraphics": "limits-and-continuity-continuity",
+  "examples": [
+    "***The damped wiggler*** - x^2 sin(1/x) fails every closure route at 0 yet is continuous there: the x^2 factor squeezes the wild oscillation to 0."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (2m): Show that f(x) = x² sin(1/x) for x ≠ 0, with f(0) = 0, is continuous at x = 0.** — **The obstacle:** sin(1/x) has no limit at 0 (oscillation), so no closure theorem applies — continuity must be earned directly. **Squeeze argument:** −1 ≤ sin(1/x) ≤ 1 for every x ≠ 0, so multiplying by the non-negative x²: **−x² ≤ x² sin(1/x) ≤ x²**. Both bounds → 0 as x → 0, so by the **squeeze theorem** lim_{x→0} x² sin(1/x) = 0. **Three-part test:** (1) f(0) = 0 exists ✓; (2) the limit exists and equals 0 ✓; (3) f(0) = 0 = limit ✓ ⟹ **f is continuous at 0**. The moral: damping factors can tame oscillation — continuity by squeeze where composition fails.",
+    "**NEB-style (2m): Determine where f(x) = (x² − 1)/(x + 1) is continuous and classify the discontinuity.** — **Closure route:** f is a rational function, continuous wherever its denominator is non-zero: **continuous on ℝ \\ {−1}**. **At x = −1:** condition 1 of the three-part test fails — f(−1) is undefined (0/0). **Limit check:** factoring, (x² − 1)/(x + 1) = x − 1 for x ≠ −1, so lim_{x→−1} f(x) = −2 — the limit **exists**. **Classification:** missing value with existing limit ⟹ **removable discontinuity**: a hole at the point (−1, −2); defining f(−1) = −2 would make f continuous on all of ℝ. The factor-and-cancel pattern is the signature of every removable rational break.",
+    "**NEB-style (2m): Prove that if g is continuous at a and f is continuous at g(a), then f∘g is continuous at a.** — **Proof (ε–δ chaining).** Let ε > 0 be given. Since f is continuous at g(a), there is δ₁ > 0 such that |u − g(a)| < δ₁ ⟹ |f(u) − f(g(a))| < ε. Since g is continuous at a, there is δ > 0 such that |x − a| < δ ⟹ |g(x) − g(a)| < δ₁. **Chain the implications:** for |x − a| < δ, set u = g(x); then |u − g(a)| < δ₁, so |f(g(x)) − f(g(a))| < ε. This is precisely the ε–δ statement that f∘g is continuous at a. ∎ **Reading:** the neighbourhoods **nest** — f's tolerance δ₁ becomes g's target — which is the entire mechanism; the theorem is why sin(x²), e^{sin x} and √(1 + x²) inherit continuity for free.",
+    "**NEB-style (6m): Use the Intermediate Value Theorem to show that x³ + x − 3 = 0 has a root between 1 and 2, and explain what continuity contributes.** — **Setup:** let f(x) = x³ + x − 3, continuous everywhere (polynomial). **Evaluate the endpoints:** f(1) = 1 + 1 − 3 = **−1** (negative); f(2) = 8 + 2 − 3 = **7** (positive). **Apply the IVT:** f is continuous on [1, 2] and 0 lies between f(1) = −1 and f(2) = 7 ⟹ there exists c ∈ (1, 2) with **f(c) = 0** — a root exists in (1, 2). **What continuity contributes:** the IVT is *false* without it — a discontinuous function can step over 0 between its endpoint values (e.g. a function that is −1 just below 1.5 and +7 just above, never 0). Continuity is the hypothesis that the graph, in travelling from −1 to 7, must pass through every intermediate height. **Deep point:** the IVT certifies *existence*, not location or uniqueness — pinning c tighter needs more endpoint bisections or monotonicity, but the guarantee itself cost only two evaluations and one continuity check.",
+    "**NEB-style (5m): The function f(x) = (x² − 4)/(x − 2) for x ≠ 2, f(2) = 3. Is f continuous on [0, 4]? Justify with the three-part test at the suspect point.** — **Where continuity can fail:** f is a rational function — continuous at every point of its domain — so the only suspect is the excluded point x = 2. **Part 1:** f(2) = 3 exists ✓. **Part 2:** lim_{x→2} f(x) — factoring gives x + 2 for x ≠ 2 ⟹ limit = **4** ✓. **Part 3:** f(2) = 3 ≠ 4 ✗ — the test fails. **Verdict:** f is continuous on [0, 4] **except at x = 2**; the discontinuity is **removable** (redefine f(2) = 4). **Deep point:** the triage is domain-first — rational functions are continuous wherever defined, so all scrutiny concentrates on the excluded point; the three-part test then localises the failure to the value (Part 3), which is what makes the break repairable.",
+    "**NEB-style (5m): Explain, with a sketch-reasoned example, why the pen test alone cannot decide differentiability, using f(x) = |x| at 0.** — **Pen test verdict:** |x| is **continuous** at 0 — the V-shape is drawn in one stroke, no lift, no jump; the pen test passes. **Differentiability test:** the one-sided slopes disagree — from the right the slope is +1, from the left −1 ⟹ f′(0) does not exist; the graph has a **corner**. **The gap between the tests:** continuity asks whether the *values* connect; differentiability asks whether the *slopes* connect. A corner connects values while breaking slopes, so it passes the pen test and fails the derivative test. **Deep point:** the pen test certifies the coarsest level of smoothness only; each finer level (differentiable, continuously differentiable) needs its own test, and |x| is the canonical witness that drawable-without-lifting is strictly weaker than having a tangent line.",
+    "**NEB-style (6m): A tank's water level V(t) in litres is V(t) = 100 − 4t for 0 ≤ t ≤ 10, V(t) = 120 − 6t for 10 < t ≤ 20. Is V continuous at t = 10, and what does the answer mean physically?** — **LHL (t → 10⁻, first piece):** 100 − 4(10) = **60**. **RHL (t → 10⁺, second piece):** 120 − 6(10) = **60**. **Existence:** LHL = RHL = 60 ⟹ lim_{t→10} V(t) = 60. **Value:** V(10) = 100 − 40 = **60** (the ≤ condition puts 10 in the first piece). **Verdict:** value = limit ⟹ **V is continuous at t = 10**. **Physical meaning:** the level passes through 60 L at the switch — the outflow *rate* changed (4 L/min → 6 L/min) but the *amount* did not jump; water cannot teleport, so continuity is the physically mandatory answer, while the rate change is a corner in the graph (the slope drops... steepens from −4 to −6). **Deep point:** continuity models conserved quantities (amount, position, temperature); rates may jump even when amounts cannot — the graph is continuous with a kink, which is exactly the pen-test-passes, derivative-fails signature."
+  ],
+  "formulas": [
+    "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+    "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous",
+    "rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ"
+  ],
+  "keyPoints": [
+    "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0)."
+  ],
+  "summary": "**Intuitive continuity** is the pen test — drawable without lifting — and its formal face is the **three-part theorem**: f(a) exists, lim_{x→a} f(x) exists, and they are **equal**. Each part can fail alone, and the failure names the discontinuity (removable hole, jump, infinite). **Closure theorems** make continuity cheap: polynomials, rationals (off denominator zeros), roots, sin, cos are continuous, and sums, products, quotients and **compositions** inherit it — f∘g continuous by neighbourhood-nesting ε–δ chaining. Where closure fails, the **squeeze** can still certify continuity: x² sin(1/x) with f(0) = 0 is continuous at 0 because x² damps the oscillation to 0. **Continuity on [a, b]** adds one-sided endpoint tests — the hypothesis the Extreme Value and Intermediate Value theorems will demand. And continuity ≠ differentiability: |x| bends without breaking. Three boxes, closure shortcuts, squeeze rescues — the whole continuity toolkit.",
+  "specialNotes": [
+    "Continuity type checklist: polynomials/sin/cos/eˣ always; rationals except poles; roots on their domain.",
+    "Corner points (|x| at 0) are continuous but not differentiable — don't confuse the two failures."
+  ],
+  "importantStatements": [
+    "\"f is continuous at a iff f(a) = lim_{x->a} f(x) with both existing; compositions and sums/products/quotients of continuous functions are continuous.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Test the three parts in order. Build continuity by closure theorems. Rational functions: continuous off the denominator zeros. Endpoints: one-sided test."
+  ],
+  "examNotes": [
+    "Quote which part of the three-part test fails - naming the failing condition is the analysis the marker wants."
+  ],
+  "mcs": [
+    {
+      "question": "A continuous function's graph:",
+      "options": [
+        "Has holes",
+        "Has jumps",
+        "Has no breaks",
+        "Is always a line"
+      ],
+      "answer": "C",
+      "explanation": "Unbroken curve."
+    },
+    {
+      "question": "If f and g are continuous, f∘g is:",
+      "options": [
+        "Discontinuous",
+        "Continuous",
+        "Undefined",
+        "Linear"
+      ],
+      "answer": "B",
+      "explanation": "Composition preserves continuity."
+    },
+    {
+      "question": "tan x is discontinuous at:",
+      "options": [
+        "0",
+        "π/2 + nπ",
+        "π",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "cos x = 0 — vertical asymptotes."
+    }
+  ],
+  "importantConcepts": [
+    "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests."
+  ],
+  "importantTasks": [
+    "List the continuity status of eight standard functions.",
+    "Identify discontinuity points of two rational and one trig function."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Continuity You Can See\n\n**Intuitive continuity**: a function is continuous where its graph can be drawn **without lifting the pen**. This topic formalises the picture into the three-part test and surveys how it fails — the map of discontinuities.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The pen test\n\n- **Continuous at a** ⟺ small changes in x produce small changes in f(x) — no jumps, holes or tears at a. Globally continuous on an interval ⟹ drawable in one stroke there.\n\n### 2.2 The three-part test (the theorem)\n\n- f is continuous at a ⟺ **(1)** f(a) exists, **(2)** lim_{x→a} f(x) exists, **(3)** f(a) = lim_{x→a} f(x).\n- Each condition can fail independently — and each failure has a name (rows 36–38): missing value, missing limit, mismatched value.\n\n### 2.3 Continuous families\n\n- **Theorems:** polynomials are continuous on ℝ; rational functions are continuous wherever the denominator ≠ 0; roots on their domains; sin, cos everywhere; sums, products, quotients (non-zero denominator) and **compositions** of continuous functions are continuous.\n- **Composition theorem:** g continuous at a and f continuous at g(a) ⟹ f∘g continuous at a — the chain rule's continuity shadow.\n\n### 2.4 Continuity on intervals\n\n- **Continuous on [a, b]** means continuous on (a, b) plus one-sided continuity at the endpoints — the hypothesis of the Extreme Value and Intermediate Value theorems that calculus will invoke.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Pen test** | Graph drawable without lifting | polynomials |\n| **Three-part test** | value, limit, equality | the checklist |\n| **Composition theorem** | f∘g continuous if both are | sin(x²) |\n| **Continuity on [a,b]** | interior + one-sided ends | EVT hypothesis |",
+      "## 4. Detailed Explanation\n\n### 4.1 Small change, small response\n\n- Continuity is a stability contract: inputs perturbed slightly yield outputs perturbed slightly. Jumps violate it; holes violate it mildly (fixable); blow-ups violate it violently.\n\n### 4.2 Building continuity from parts\n\n- The closure theorems mean you rarely test continuity from scratch: build expressions from continuous families and quote the closure rules — the continuity analogue of \"well-formed formulas stay well-formed\".\n\n### 4.3 Why endpoints get one-sided treatment\n\n- At a domain edge only one neighbourhood exists; demanding two-sided agreement there would disqualify every endpoint. One-sided continuity is the honest localisation.",
+      "## 5. Comparison Tables\n\n**The three failures**\n\n| Failing part | Name | Repairable? |\n|---|---|---|\n| f(a) missing | removable (hole) | yes — define f(a) |\n| limit missing | jump / infinite | no (jump) / no (infinite) |\n| value ≠ limit | removable | yes — redefine |",
+      "## 6. Common Confusions\n\n**Existence of f(a) alone is not continuity:** the limit must also exist and match — three boxes, all needed.",
+      "**Continuous ≠ differentiable:** |x| is continuous everywhere but not differentiable at 0 — continuity is the weaker contract.",
+      "**Composition preserves continuity, not necessarily differentiability** at kinks — the same distinction one level up.",
+      "## 7. Exam Application\n\n**NEB-style (2m): Show that f(x) = x² sin(1/x) (x ≠ 0), f(0) = 0 is continuous at 0.** — **Limit:** |x² sin(1/x)| ≤ x²·1 = x² → 0 (squeeze: sin(1/x) is trapped in [−1, 1]), so lim_{x→0} f(x) = 0. **Value:** f(0) = 0. **Match:** 0 = 0 ⟹ **continuous at 0** — the composition/closure theorems fail here (sin(1/x) is discontinuous at 0), but the x² damping saves the day: continuity can be earned by squeeze, not only by closure.",
+      "**NEB-style (2m): State where f(x) = (x² − 1)/(x + 1) is continuous, and classify any break.** — Rational function: continuous wherever x + 1 ≠ 0, i.e. on **ℝ \\ {−1}**. At x = −1: f undefined (condition 1 fails) ⟹ discontinuous; but the limit exists — (x²−1)/(x+1) = x − 1 for x ≠ −1 gives lim = −2 ⟹ **removable** discontinuity (a hole at (−1, −2), repairable by defining f(−1) = −2).",
+      "**NEB-style (2m): Prove that the composition of continuous functions is continuous at a.** — Let g be continuous at a and f continuous at g(a). Take any sequence... (ε–δ sketch): given ε > 0, continuity of f at g(a) supplies δ₁ with |f(u) − f(g(a))| < ε whenever |u − g(a)| < δ₁; continuity of g at a supplies δ with |g(x) − g(a)| < δ₁ whenever |x − a| < δ. Chaining: |x − a| < δ ⟹ |f(g(x)) − f(g(a))| < ε. Hence f∘g is continuous at a ∎ — the neighbourhoods nest, which is all the proof needs.",
+      "## 8. Deep Conceptual — The Pen Test as a Physical Model\n\n- Intuitive continuity models **unbroken processes**: temperature over an afternoon, water level while filling a tank, position along a walk. The pen never lifts because the quantity never teleports — intermediate values are physically occupied on the way between any two.\n- **This physical reading powers the IVT intuition:** if the temperature went from 15° to 25°, it *was* every temperature between at some moment — no continuous process skips a value. Discontinuities are exactly the events where the model breaks: an instant switch, a jump cut, a step.\n- **The limits of the intuition:** the pen test catches jumps and holes but is silent about finer structure (it cannot distinguish differentiable from non-differentiable — a corner is still drawable in one stroke). Intuition certifies continuity, not smoothness.",
+      "## 9. Deep Conceptual — Continuity as Composition Insurance\n\n- The composition theorem — lim f(g(x)) = f(lim g(x)) when f is continuous at the inner limit — is continuity's *purpose*: continuous functions commute with limits. That commutation is what lets you substitute inside composed expressions.\n- **Chain of custody:** a limit's value passes through each continuous function unchanged. Every \"evaluate by substitution\" step in a composite limit is an appeal to this licence; the licence is granted precisely by continuity.\n- **Where the licence expires:** at f's discontinuity points the limit and the value can part ways — f(lim g) may differ from lim f(g). Locating a function's discontinuities is therefore locating exactly where substitution reasoning must stop and one-sided analysis must begin.",
+      "## 10. Deep Conceptual — Continuous Functions Preserve Connectedness and Compactness\n\n- A continuous image of an interval is an interval: the function cannot tear the line apart. This is the **Intermediate Value Theorem's** deep content — f([a,b]) contains every value between f(a) and f(b).\n- A continuous image of a closed bounded interval is closed and bounded: the **Extreme Value Theorem's** content — maxima and minima are actually attained, not merely approached.\n- **Why these theorems matter before calculus:** they guarantee solutions exist (roots, extrema) before any technique finds them — continuity is the hypothesis that converts \"should exist\" into \"does exist,\" and the derivative-based machinery later only *locates* what continuity already promised."
+    ],
+    "keyPoints": [
+      "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0)."
+    ],
+    "importantConcepts": [
+      "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests."
+    ],
+    "examples": [
+      "***The damped wiggler*** - x^2 sin(1/x) fails every closure route at 0 yet is continuous there: the x^2 factor squeezes the wild oscillation to 0."
+    ],
+    "universalFacts": [
+      "Thermostats and volume knobs are continuous controls: tiny turns make tiny changes - jumps (switches) are the discontinuous alternative."
+    ],
+    "importantStatements": [
+      "\"f is continuous at a iff f(a) = lim_{x->a} f(x) with both existing; compositions and sums/products/quotients of continuous functions are continuous.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Test the three parts in order. Build continuity by closure theorems. Rational functions: continuous off the denominator zeros. Endpoints: one-sided test."
+    ],
+    "examNotes": [
+      "Quote which part of the three-part test fails - naming the failing condition is the analysis the marker wants."
+    ],
+    "formulas": [
+      "- continuity at a: f(a) = lim_{x→a} f(x), both existing\n- closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous\n- rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ"
+    ],
+    "practice": [
+      "Show f(x) = x² sin(1/x) (x≠0), f(0) = 0 is continuous at 0.",
+      "Locate and classify the discontinuity of (x² − 1)/(x + 1).",
+      "Prove the composition theorem for continuity."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (2m): Show that f(x) = x² sin(1/x) for x ≠ 0, with f(0) = 0, is continuous at x = 0.** — **The obstacle:** sin(1/x) has no limit at 0 (oscillation), so no closure theorem applies — continuity must be earned directly. **Squeeze argument:** −1 ≤ sin(1/x) ≤ 1 for every x ≠ 0, so multiplying by the non-negative x²: **−x² ≤ x² sin(1/x) ≤ x²**. Both bounds → 0 as x → 0, so by the **squeeze theorem** lim_{x→0} x² sin(1/x) = 0. **Three-part test:** (1) f(0) = 0 exists ✓; (2) the limit exists and equals 0 ✓; (3) f(0) = 0 = limit ✓ ⟹ **f is continuous at 0**. The moral: damping factors can tame oscillation — continuity by squeeze where composition fails.",
+      "**NEB-style (2m): Determine where f(x) = (x² − 1)/(x + 1) is continuous and classify the discontinuity.** — **Closure route:** f is a rational function, continuous wherever its denominator is non-zero: **continuous on ℝ \\ {−1}**. **At x = −1:** condition 1 of the three-part test fails — f(−1) is undefined (0/0). **Limit check:** factoring, (x² − 1)/(x + 1) = x − 1 for x ≠ −1, so lim_{x→−1} f(x) = −2 — the limit **exists**. **Classification:** missing value with existing limit ⟹ **removable discontinuity**: a hole at the point (−1, −2); defining f(−1) = −2 would make f continuous on all of ℝ. The factor-and-cancel pattern is the signature of every removable rational break.",
+      "**NEB-style (2m): Prove that if g is continuous at a and f is continuous at g(a), then f∘g is continuous at a.** — **Proof (ε–δ chaining).** Let ε > 0 be given. Since f is continuous at g(a), there is δ₁ > 0 such that |u − g(a)| < δ₁ ⟹ |f(u) − f(g(a))| < ε. Since g is continuous at a, there is δ > 0 such that |x − a| < δ ⟹ |g(x) − g(a)| < δ₁. **Chain the implications:** for |x − a| < δ, set u = g(x); then |u − g(a)| < δ₁, so |f(g(x)) − f(g(a))| < ε. This is precisely the ε–δ statement that f∘g is continuous at a. ∎ **Reading:** the neighbourhoods **nest** — f's tolerance δ₁ becomes g's target — which is the entire mechanism; the theorem is why sin(x²), e^{sin x} and √(1 + x²) inherit continuity for free.",
+      "**NEB-style (6m): Use the Intermediate Value Theorem to show that x³ + x − 3 = 0 has a root between 1 and 2, and explain what continuity contributes.** — **Setup:** let f(x) = x³ + x − 3, continuous everywhere (polynomial). **Evaluate the endpoints:** f(1) = 1 + 1 − 3 = **−1** (negative); f(2) = 8 + 2 − 3 = **7** (positive). **Apply the IVT:** f is continuous on [1, 2] and 0 lies between f(1) = −1 and f(2) = 7 ⟹ there exists c ∈ (1, 2) with **f(c) = 0** — a root exists in (1, 2). **What continuity contributes:** the IVT is *false* without it — a discontinuous function can step over 0 between its endpoint values (e.g. a function that is −1 just below 1.5 and +7 just above, never 0). Continuity is the hypothesis that the graph, in travelling from −1 to 7, must pass through every intermediate height. **Deep point:** the IVT certifies *existence*, not location or uniqueness — pinning c tighter needs more endpoint bisections or monotonicity, but the guarantee itself cost only two evaluations and one continuity check.",
+      "**NEB-style (5m): The function f(x) = (x² − 4)/(x − 2) for x ≠ 2, f(2) = 3. Is f continuous on [0, 4]? Justify with the three-part test at the suspect point.** — **Where continuity can fail:** f is a rational function — continuous at every point of its domain — so the only suspect is the excluded point x = 2. **Part 1:** f(2) = 3 exists ✓. **Part 2:** lim_{x→2} f(x) — factoring gives x + 2 for x ≠ 2 ⟹ limit = **4** ✓. **Part 3:** f(2) = 3 ≠ 4 ✗ — the test fails. **Verdict:** f is continuous on [0, 4] **except at x = 2**; the discontinuity is **removable** (redefine f(2) = 4). **Deep point:** the triage is domain-first — rational functions are continuous wherever defined, so all scrutiny concentrates on the excluded point; the three-part test then localises the failure to the value (Part 3), which is what makes the break repairable.",
+      "**NEB-style (5m): Explain, with a sketch-reasoned example, why the pen test alone cannot decide differentiability, using f(x) = |x| at 0.** — **Pen test verdict:** |x| is **continuous** at 0 — the V-shape is drawn in one stroke, no lift, no jump; the pen test passes. **Differentiability test:** the one-sided slopes disagree — from the right the slope is +1, from the left −1 ⟹ f′(0) does not exist; the graph has a **corner**. **The gap between the tests:** continuity asks whether the *values* connect; differentiability asks whether the *slopes* connect. A corner connects values while breaking slopes, so it passes the pen test and fails the derivative test. **Deep point:** the pen test certifies the coarsest level of smoothness only; each finer level (differentiable, continuously differentiable) needs its own test, and |x| is the canonical witness that drawable-without-lifting is strictly weaker than having a tangent line.",
+      "**NEB-style (6m): A tank's water level V(t) in litres is V(t) = 100 − 4t for 0 ≤ t ≤ 10, V(t) = 120 − 6t for 10 < t ≤ 20. Is V continuous at t = 10, and what does the answer mean physically?** — **LHL (t → 10⁻, first piece):** 100 − 4(10) = **60**. **RHL (t → 10⁺, second piece):** 120 − 6(10) = **60**. **Existence:** LHL = RHL = 60 ⟹ lim_{t→10} V(t) = 60. **Value:** V(10) = 100 − 40 = **60** (the ≤ condition puts 10 in the first piece). **Verdict:** value = limit ⟹ **V is continuous at t = 10**. **Physical meaning:** the level passes through 60 L at the switch — the outflow *rate* changed (4 L/min → 6 L/min) but the *amount* did not jump; water cannot teleport, so continuity is the physically mandatory answer, while the rate change is a corner in the graph (the slope drops... steepens from −4 to −6). **Deep point:** continuity models conserved quantities (amount, position, temperature); rates may jump even when amounts cannot — the graph is continuous with a kink, which is exactly the pen-test-passes, derivative-fails signature."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the intuitive definition of continuity.",
+      "steps": [
+        "Small change in x → small change in f(x)",
+        "No jumps, holes or breaks",
+        "Graph drawn in one stroke"
+      ],
+      "answer": "No break in the graph near the point."
+    },
+    {
+      "id": "2",
+      "question": "Which functions are continuous everywhere?",
+      "steps": [
+        "Polynomials",
+        "sin x, cos x, eˣ",
+        "|x| too (continuous, corner non-differentiable)"
+      ],
+      "answer": "Polynomials, sin, cos, eˣ, |x|."
+    },
+    {
+      "id": "3",
+      "question": "Where can f(x) = 1/x fail continuity?",
+      "steps": [
+        "Denominator zero at x = 0",
+        "Infinite discontinuity",
+        "Continuous on ℝ − {0}"
+      ],
+      "answer": "Only at x = 0."
+    }
+  ],
+  "numericals": [
+    "Rational functions P/Q are continuous wherever Q ≠ 0 — state the domain of (x+1)/(x²−1): x ≠ ±1.",
+    "Composition of continuous functions is continuous — sin(x²) is continuous everywhere."
+  ],
+  "mcqs": [
+    {
+      "question": "A continuous function's graph:",
+      "options": [
+        "Has holes",
+        "Has jumps",
+        "Has no breaks",
+        "Is always a line"
+      ],
+      "answer": "C",
+      "explanation": "Unbroken curve."
+    },
+    {
+      "question": "If f and g are continuous, f∘g is:",
+      "options": [
+        "Discontinuous",
+        "Continuous",
+        "Undefined",
+        "Linear"
+      ],
+      "answer": "B",
+      "explanation": "Composition preserves continuity."
+    },
+    {
+      "question": "tan x is discontinuous at:",
+      "options": [
+        "0",
+        "π/2 + nπ",
+        "π",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "cos x = 0 — vertical asymptotes."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    }
+  ]
+}

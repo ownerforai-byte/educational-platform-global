@@ -1,0 +1,207 @@
+{
+  "title": "Binomial Distribution",
+  "unitSlug": "probability",
+  "topicSlug": "binomial-distribution",
+  "topicTitle": "Binomial Distribution",
+  "relevance": 100,
+  "notes": [
+    "**Binomial Distribution:** This topic covers the fundamental concepts of binomial distribution in the mathematics curriculum.",
+    "Understanding binomial distribution is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to binomial distribution should be memorized and practiced regularly.",
+    "**Binomial — requirements classified**\n\n| Requirement | Meaning | Failure mode |\n|---|---|---|\n| Fixed n | Number of trials | Runs change n |\n| Two outcomes | Success/failure | Ties break it |\n| Constant p | Independent trials | Dependence breaks |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in binomial distribution.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on binomial distribution from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
+    "Understanding binomial distribution builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of binomial distribution span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "probability-12",
+  "motionGraphics": "probability-12",
+  "examples": [
+    "Example: 5 coins tossed, P(exactly 3 heads) = C(5,3)(1/2)⁵ = 10/32 = 5/16.",
+    "Example: 6% defective, sample of 10: P(no defective) = (0.94)¹⁰ ≈ 0.539; E(defectives) = 0.6."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Binomial Distribution with suitable example.",
+    "Q2. Solve problems related to Binomial Distribution.",
+    "Q3. Differentiate between various aspects of Binomial Distribution.",
+    "Q4. Derive the key formula related to Binomial Distribution.",
+    "Q5. What are the applications of Binomial Distribution?"
+  ],
+  "summary": "Binomial Distribution is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "The binomial coefficient counts ARRANGEMENTS of successes — the ⁿCᵣ is combinatorial, not decorative.",
+    "Poisson is the n → ∞, p → 0 limit (np fixed) — the bridge to the next topic."
+  ],
+  "importantStatements": [
+    "The binomial distribution models the number of successes in n independent trials each with the same success probability p.",
+    "For a binomial distribution the mean is np and the variance is npq, so the variance is always less than the mean."
+  ],
+  "importantNotes": [
+    "P(X=r) = ⁿCᵣpʳq^(n−r); mean np, variance npq.",
+    "Conditions: fixed n, two outcomes, constant p, independent trials."
+  ],
+  "examShortTricks": [
+    "'At least one' → 1 − P(none) — the complement is always shorter than summing the upper tail.",
+    "Memorise mean = np and variance = npq as a pair; questions give one and ask for the other via p and q."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Binomial Distribution",
+    "Exam Tip 2: Practice previous year questions on Binomial Distribution",
+    "Exam Tip 4: Learn the derivations for Binomial Distribution thoroughly",
+    "Exam Tip 5: Review common mistakes related to Binomial Distribution"
+  ],
+  "mcs": [
+    {
+      "question": "Binomial mean and variance are:",
+      "options": [
+        "np, np",
+        "np, npq",
+        "npq, np",
+        "p, pq"
+      ],
+      "answer": "B",
+      "explanation": "Mean np ≥ variance npq."
+    },
+    {
+      "question": "P(X = 0) in binomial equals:",
+      "options": [
+        "pⁿ",
+        "qⁿ",
+        "1",
+        "np"
+      ],
+      "answer": "B",
+      "explanation": "All failures."
+    },
+    {
+      "question": "Binomial trials must be:",
+      "options": [
+        "Dependent",
+        "Independent with constant p",
+        "Unlimited",
+        "Continuous"
+      ],
+      "answer": "B",
+      "explanation": "The two core conditions."
+    },
+    {
+      "question": "Which statement about Binomial Distribution is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Binomial needs all four conditions; drawing WITHOUT replacement from a small population violates independence — that case is hypergeometric, not binomial (exam trap).",
+    "Mean > variance is the binomial fingerprint; Poisson (its limit) has mean = variance — comparing these two statistics identifies the distribution in data questions."
+  ],
+  "importantTasks": [
+    "Compute three binomial probabilities (exact r, at least, at most).",
+    "Derive mean = np from the distribution sum."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the binomial distribution and its conditions.",
+      "steps": [
+        "P(X = r) = ⁿCᵣ pʳ q^(n−r)",
+        "n fixed trials, p constant, two outcomes, independent trials",
+        "q = 1 − p"
+      ],
+      "answer": "P(X=r) = ⁿCᵣ pʳq^(n−r), r = 0…n."
+    },
+    {
+      "id": "2",
+      "question": "Find the mean and variance of a binomial distribution.",
+      "steps": [
+        "Mean = np",
+        "Variance = npq",
+        "SD = √(npq)"
+      ],
+      "answer": "Mean np, variance npq."
+    },
+    {
+      "id": "3",
+      "question": "A die is thrown 5 times. Find P(exactly two sixes).",
+      "steps": [
+        "p = 1/6, q = 5/6, n = 5",
+        "⁵C₂ (1/6)² (5/6)³",
+        "= 10 · 25/6⁵ = 250/7776"
+      ],
+      "answer": "125/3888 ≈ 0.032."
+    }
+  ],
+  "numericals": [
+    "Mean/variance check: n = 10, p = 0.3 → mean 3, variance 2.1 — variance < mean always (q < 1).",
+    "P(at least one success) = 1 − qⁿ — the complement inside binomial."
+  ],
+  "mcqs": [
+    {
+      "question": "Binomial mean and variance are:",
+      "options": [
+        "np, np",
+        "np, npq",
+        "npq, np",
+        "p, pq"
+      ],
+      "answer": "B",
+      "explanation": "Mean np ≥ variance npq."
+    },
+    {
+      "question": "P(X = 0) in binomial equals:",
+      "options": [
+        "pⁿ",
+        "qⁿ",
+        "1",
+        "np"
+      ],
+      "answer": "B",
+      "explanation": "All failures."
+    },
+    {
+      "question": "Binomial trials must be:",
+      "options": [
+        "Dependent",
+        "Independent with constant p",
+        "Unlimited",
+        "Continuous"
+      ],
+      "answer": "B",
+      "explanation": "The two core conditions."
+    },
+    {
+      "question": "Which statement about Binomial Distribution is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "formulas": [
+    "B(n, p): P(X = r) = C(n,r) pʳ qⁿ⁻ʳ, q = 1 − p",
+    "Mean = np; Variance = npq (SD = √npq); mean > variance always",
+    "Conditions: fixed n trials, two outcomes, constant p, independent trials"
+  ],
+  "keyPoints": [
+    "Binomial checklist: fixed n, independent trials, constant p, counting successes — fail one and the model does not apply.",
+    "μ = np and σ² = npq: n = 10, p = 0.7 gives mean 7, variance 2.1 — quote both with the distribution."
+  ]
+}

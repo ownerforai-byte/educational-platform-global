@@ -32,10 +32,10 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { key: "feed", label: "Public feed", href: "/ai/community", icon: MessageSquare },
+  { key: "spaces", label: "Study spaces", href: "/community", icon: GraduationCap },
   { key: "saved", label: "Saved posts", href: "/ai/community?view=saved", icon: Bookmark },
   { key: "mine", label: "My posts", href: "/ai/community/me", icon: UserRound },
   { key: "notifications", label: "Notifications", href: "/ai/community/notifications", icon: Bell },
-  { key: "spaces", label: "Study spaces", href: "/community", icon: GraduationCap },
   {
     key: "chat",
     label: "Lobby chat",

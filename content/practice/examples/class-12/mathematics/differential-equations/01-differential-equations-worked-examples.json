@@ -1,8 +1,6 @@
 {
   "title": "Differential Equations (XII) — Worked Examples",
   "unitSlug": "differential-equations",
-  "topicSlug": "differential-equations-worked-examples",
-  "topicTitle": "Worked examples: formation, separable, homogeneous, linear and applications",
   "relevance": 100,
   "notes": [
     "**Example 1 (formation).** Family $y = A e^{2x} + B e^{-x}$: two constants → second order. $y' = 2Ae^{2x} - Be^{-x}$, $y'' = 4Ae^{2x} + Be^{-x}$. Note $y'' - y' = 2Ae^{2x} + 2Be^{-x}$… cleaner: the characteristic roots 2 and −1 give $(D-2)(D+1)y = 0$: $y'' - y' - 2y = 0$. Verify by substituting: $y'' - y' - 2y = (4Ae^{2x} + Be^{-x}) - (2Ae^{2x} - Be^{-x}) - 2(Ae^{2x} + Be^{-x}) = e^{2x}(4-2-2)A + e^{-x}(1+1-2)B = 0$ ✓.",

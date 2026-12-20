@@ -1,0 +1,157 @@
+{
+  "title": "Hardy-Weinberg Equilibrium",
+  "unitSlug": "heredity-and-evolution",
+  "topicSlug": "hardy-weinberg",
+  "topicTitle": "Hardy-Weinberg Equilibrium",
+  "relevance": 100,
+  "notes": [
+    "**Hardy-Weinberg Equilibrium:** This topic covers the fundamental concepts of hardy-weinberg equilibrium in the biology curriculum.",
+    "Understanding hardy-weinberg equilibrium is essential for solving problems and building higher-level mathematical skills.",
+    "Key definitions and theorems related to hardy-weinberg equilibrium should be memorized and practiced regularly.",
+    "**Hardy-Weinberg — conditions classified**\n\n| Condition | Meaning | If violated |\n|---|---|---|\n| No mutation | Alleles stable | New alleles enter |\n| Random mating | No mate choice | Non-random shifts |\n| No selection | Equal fitness | Adaptive change |\n| Large population | No drift | Allele frequencies wander |"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in hardy-weinberg equilibrium.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding."
+  ],
+  "practice": [
+    "Solve at least 5 problems on hardy-weinberg equilibrium from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Compute one Hardy–Weinberg distribution: if the homozygous recessive frequency q² = 0.04, then q = 0.2, p = 0.8, and carriers 2pq = 0.32 — state every step."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
+    "Understanding hardy-weinberg equilibrium builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of hardy-weinberg equilibrium span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "heredity-evolution",
+  "motionGraphics": "heredity-evolution",
+  "examples": [
+    "Example: 16% of a population shows a recessive trait: q² = 0.16 → q = 0.4, p = 0.6, carriers 2pq = 0.48 — nearly half the population hides the allele.",
+    "Example: PKU incidence 1/10,000 → q² = 0.0001 → q = 0.01 → carriers 2(0.99)(0.01) ≈ 2% — rare diseases hide common carriers."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Hardy-Weinberg Equilibrium with suitable example.",
+    "Q2. Solve problems related to Hardy-Weinberg Equilibrium.",
+    "Q3. Differentiate between various aspects of Hardy-Weinberg Equilibrium.",
+    "Q4. Derive the key formula related to Hardy-Weinberg Equilibrium.",
+    "Q5. What are the applications of Hardy-Weinberg Equilibrium?"
+  ],
+  "summary": "Hardy-Weinberg Equilibrium is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Heterozygote advantage (sickle-cell) shows balancing selection — a favourite extension."
+  ],
+  "importantStatements": [
+    "The Hardy–Weinberg principle states that allele and genotype frequencies remain constant across generations in a large randomly mating population free of evolutionary forces.",
+    "Disturbance of Hardy–Weinberg equilibrium by natural selection, mutation, migration or drift is the mechanism of evolutionary change."
+  ],
+  "importantNotes": [
+    "Evolution evidence: fossils, homology, biogeography, molecules.",
+    "HW: p² + 2pq + q² = 1 under five conditions."
+  ],
+  "examShortTricks": [
+    "Given phenotype frequency of the recessive, take its square root to get q — then everything else follows from the two equations.",
+    "Five violations to name for 'why do populations evolve?': mutation, selection, drift, migration, non-random mating — list them in one line each."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Hardy-Weinberg Equilibrium",
+    "Exam Tip 2: Practice previous year questions on Hardy-Weinberg Equilibrium",
+    "Exam Tip 4: Learn the derivations for Hardy-Weinberg Equilibrium thoroughly",
+    "Exam Tip 5: Review common mistakes related to Hardy-Weinberg Equilibrium"
+  ],
+  "mcs": [
+    {
+      "question": "Hardy–Weinberg equilibrium assumes:",
+      "options": [
+        "Selection acting",
+        "No mutation, migration, selection, drift; random mating",
+        "Small population",
+        "Mutation pressure"
+      ],
+      "answer": "B",
+      "explanation": "Five null conditions."
+    },
+    {
+      "question": "Darwin's finches illustrate:",
+      "options": [
+        "Convergent evolution",
+        "Adaptive radiation",
+        "Genetic drift",
+        "Polyploidy"
+      ],
+      "answer": "B",
+      "explanation": "Beak-form divergence."
+    },
+    {
+      "question": "Which statement about Hardy-Weinberg Equilibrium is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Allele frequency p is the fraction of all alleles that are dominant; genotype frequencies p², 2pq, q² follow from random combination of gametes — a binomial, not a biological, result.",
+    "Hardy–Weinberg is the NULL MODEL of evolution: a population matching its predictions is NOT evolving; deviation from p²:2pq:q² measures the evolutionary forces at work."
+  ],
+  "importantTasks": [
+    "Compute one Hardy–Weinberg distribution and list the five equilibrium conditions."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss evidences of evolution, adaptive radiation and Hardy–Weinberg equilibrium.",
+      "steps": [
+        "Evidences — fossils, homology, biogeography, molecular",
+        "Adaptive radiation — Darwin's finches; one ancestor → many niches",
+        "Hardy–Weinberg: p² + 2pq + q² = 1; equilibrium conditions",
+        "Disturbance — selection, drift, migration, mutation, non-random mating"
+      ],
+      "answer": "Convergent evidence lines, niche-driven radiation, and a population-genetics null model."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Hardy–Weinberg equilibrium assumes:",
+      "options": [
+        "Selection acting",
+        "No mutation, migration, selection, drift; random mating",
+        "Small population",
+        "Mutation pressure"
+      ],
+      "answer": "B",
+      "explanation": "Five null conditions."
+    },
+    {
+      "question": "Darwin's finches illustrate:",
+      "options": [
+        "Convergent evolution",
+        "Adaptive radiation",
+        "Genetic drift",
+        "Polyploidy"
+      ],
+      "answer": "B",
+      "explanation": "Beak-form divergence."
+    }
+  ],
+  "numericals": [
+    "HW drill: given p = 0.6, compute p², 2pq, q² and state conditions for equilibrium."
+  ],
+  "formulas": [
+    "p + q = 1 (allele frequencies); p² + 2pq + q² = 1 (genotype frequencies)",
+    "p² = homozygous dominant, 2pq = heterozygote, q² = homozygous recessive",
+    "Five conditions for equilibrium: no mutation, no selection, random mating, infinite population, no migration"
+  ],
+  "keyPoints": [
+    "Evolution — descent with modification: populations change genetically over generations, individuals never do.",
+    "Evidences — homologous forelimbs, vestigial organs (appendix), fossils (Archaeopteryx), embryology and molecular homology (cytochrome c).",
+    "Adaptive radiation — one ancestor diversifies into many niches: Darwin's finches split into beak forms across the Galapagos islands.",
+    "Hardy–Weinberg equilibrium — p² + 2pq + q² = 1 holds allele frequencies constant only without selection, mutation, migration or drift; deviation is evolution measured.",
+    "Human evolution — Australopithecus → Homo habilis → H. erectus → H. sapiens, with brain volume rising from ~450 to ~1,400 cc."
+  ]
+}

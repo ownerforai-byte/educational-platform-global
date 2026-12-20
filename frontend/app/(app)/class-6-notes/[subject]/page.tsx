@@ -35,7 +35,7 @@ export default function SubjectPage() {
         {subject.units.map((unit) => (
           <Link
             key={unit.id}
-            href={`/class-${classNum}-notes/${subjectSlug}/${unit.id}`}
+            href={`/class-${classNum}-notes/${subjectSlug}/chapters/${unit.id}`}
             className="p-4 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between"
           >
             <div className="flex items-center gap-3">

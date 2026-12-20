@@ -1,0 +1,180 @@
+{
+  "title": "Self and Mutual Induction",
+  "unitSlug": "electromagnetic-induction",
+  "topicSlug": "self-mutual-induction",
+  "topicTitle": "Self and Mutual Induction",
+  "relevance": 100,
+  "notes": [
+    "Self-induction and mutual induction are the same Faraday effect with different flux. In self-induction the coil links its own changing flux. In mutual induction a second coil links flux from the first.",
+    "The self emf is −L dI/dt and it opposes the change of that coil's current. The mutual emf is −M dI_1/dt in the second coil.",
+    "A coil can have both at once. Its total induced emf is −L dI/dt from itself plus −M dI_other/dt from its neighbour.",
+    "L and M are both in henries. M cannot exceed √(L1 L2), and it reaches that limit only when every flux line of one coil links the other.",
+    "Opening a switch in a self-inductive circuit produces a large dI/dt and a spark. A mutual pair does the same in the second coil if the first current is interrupted.",
+    "The transformer, the induction coil and the coupled windings of a radio are mutual induction. The choke that opposes a change in a single circuit is self-induction.",
+    "**Inductance — two kinds classified**\n\n| Kind | Definition | Unit |\n|---|---|---|\n| Self | Own flux per own current | henry |\n| Mutual | Flux in coil 2 from coil 1 | henry |"
+  ],
+  "confusion": [
+    "❌ 'Self-induction only happens in a coil.' ✅ It happens whenever the current *within* a conductor changes, creating a changing magnetic flux through itself.",
+    "❌ 'Mutual induction is the same as self-induction.' ✅ Self-induction is EMF induced by a coil's *own* current change; mutual induction is EMF induced in a *secondary* coil due to current changes in a *primary* coil.",
+    "❌ 'Inductance depends on the current flowing.' ✅ Like capacitance, inductance is a *geometric property* of the coil (turns, core material, shape), not dependent on the magnitude of the current.",
+    "Do not use M for a single isolated coil.",
+    "Do not use L for the emf in the neighbouring coil.",
+    "A steady current gives neither emf.",
+    "M is not added to L as if they were resistors."
+  ],
+  "practice": [
+    "Solve at least 5 problems on self and mutual induction from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve one LR-transient problem."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding self and mutual induction builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of self and mutual induction span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "emi",
+  "motionGraphics": "emi",
+  "examples": [
+    "Example: solenoid 1000 turns, 0.5 m, A = 10 cm²: L = (4π×10⁻⁷ × 10⁶ × 10⁻³)/0.5 ≈ 2.5 mH; at I changing 4 A/s, ε = 2.5×10⁻³ × 4 = 10 mV back-EMF.",
+    "Example: energy at 2 A through 0.5 H: U = ½ × 0.5 × 4 = 1 J — stored in the magnetic field, returned when current falls."
+  ],
+  "practiceQuestions": [
+    "Q1. Define and explain Self and Mutual Induction with suitable example.",
+    "Q2. Solve problems related to Self and Mutual Induction.",
+    "Q3. Differentiate between various aspects of Self and Mutual Induction.",
+    "Q4. Derive the key formula related to Self and Mutual Induction.",
+    "Q5. What are the applications of Self and Mutual Induction?"
+  ],
+  "summary": "Self and Mutual Induction is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Self-inductance is the electrical analogue of inertia — a standard conceptual comparison."
+  ],
+  "importantStatements": [
+    "Self-induction and mutual induction are the same Faraday effect with different flux. In self-induction the coil links its own changing flux. In mutual induction a second coil links flux from the first.",
+    "The self emf is −L dI/dt and it opposes the change of that coil's current. The mutual emf is −M dI_1/dt in the second coil.",
+    "A coil can have both at once. Its total induced emf is −L dI/dt from itself plus −M dI_other/dt from its neighbour."
+  ],
+  "importantNotes": [
+    "ε = −L dI/dt; mutual ε₂ = −M dI₁/dt.",
+    "Self and mutual together: self-inductance L gives ε = −L dI/dt within a coil; mutual M gives ε₂ = −M dI₁/dt between coils — and the LR transient τ = L/R is self-induction's exponential signature."
+  ],
+  "examShortTricks": [
+    "Energy questions mirror capacitors: ½LI² ↔ ½CV² — quote the pair and you answer both chapters' energy questions.",
+    "Back-EMF direction: opposes the change (Lenz); at switch-ON it fights the rise, at switch-OFF it sustains the current (sparks at switch opening)."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Self and Mutual Induction",
+    "Exam Tip 2: Practice previous year questions on Self and Mutual Induction",
+    "Exam Tip 4: Learn the derivations for Self and Mutual Induction thoroughly",
+    "Exam Tip 5: Review common mistakes related to Self and Mutual Induction"
+  ],
+  "mcs": [
+    {
+      "question": "The unit of inductance is:",
+      "options": [
+        "Farad",
+        "Henry",
+        "Weber",
+        "Tesla"
+      ],
+      "answer": "B",
+      "explanation": "V·s/A."
+    },
+    {
+      "question": "Time constant of an LR circuit:",
+      "options": [
+        "L/R",
+        "R/L",
+        "LR",
+        "L²R"
+      ],
+      "answer": "A",
+      "explanation": "τ = L/R."
+    },
+    {
+      "question": "Which statement about Self and Mutual Induction is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Self-inductance is electrical inertia: it resists CHANGES in current just as mass resists changes in velocity — the reason inductors smooth current in filters.",
+    "M = k√(L₁L₂) with k ≤ 1 the coupling coefficient; k = 1 only when all flux from one coil threads the other (iron core)."
+  ],
+  "importantTasks": [
+    "Compute one LR time constant and one induced EMF."
+  ],
+  "mcqs": [
+    {
+      "question": "An isolated coil uses",
+      "options": [
+        "M only",
+        "L",
+        "Neither",
+        "The speed of light"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "M cannot exceed",
+      "options": [
+        "√(L1 L2)",
+        "L1 + L2 always as a current",
+        "Zero",
+        "The resistance"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A transformer uses",
+      "options": [
+        "Mutual induction",
+        "A steady DC flux only",
+        "No coils",
+        "Self-induction of one wire and nothing else"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A steady current produces",
+      "options": [
+        "A constant self emf",
+        "No induced emf",
+        "Infinite M",
+        "A spark by definition"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A coil with L = 0.40 H has a neighbour with M = 0.10 H. Its own current rises at 2.0 A/s and the neighbour's current is steady. Find the magnitude of the emf in the first coil.",
+      "steps": [
+        "The neighbour's current is steady, so the mutual contribution is zero.",
+        "The self emf has magnitude L dI/dt.",
+        "emf = 0.40 × 2.0 = 0.80 V.",
+        "It opposes the rise of the first coil's current.",
+        "If the neighbour's current also changed, a second term M dI_2/dt would be added."
+      ],
+      "answer": "0.80 V, from self-induction only."
+    }
+  ],
+  "numericals": [
+    "Problem: An inductor of 2 H carries a current changing at 5 A/s. Find the induced EMF.",
+    "Problem: An LR circuit with L = 4 H, R = 8 Ω — find the time constant and current after one time constant."
+  ],
+  "formulas": [
+    "Self-inductance: ε = −L dI/dt; L = μ₀N²A/l (solenoid, henry = Wb/A)",
+    "Mutual inductance: ε₂ = −M dI₁/dt; M = μ₀N₁N₂A/l for coaxial solenoids",
+    "Energy stored: U = ½LI² (magnetic analog of ½CV²)"
+  ],
+  "keyPoints": [
+    "Self-inductance L = NΦ/I: the coil's own back-emf ε = −L dI/dt; a 2 H coil carrying 3 A stores U = ½LI² = 9 J — the spark at switch-off is that energy leaving."
+  ]
+}

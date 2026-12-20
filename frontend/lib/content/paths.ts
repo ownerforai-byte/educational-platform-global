@@ -57,10 +57,22 @@ export const KIND_SECTIONS = {
   pyqs: "practice/questions",
   sets: "practice/problem-sets",
   examples: "practice/examples",
+  /** Authored textbook-exercise solutions (served by the practice-history API + mobile bank). */
+  solutions: "practice/solutions",
+  /** Exam blueprint sheets (`features/pyqs/neb-blueprint.ts`). */
+  blueprint: "practice/blueprint",
+  /** Mistake-guide banks (`features/pyqs/mistake-guide.ts`). */
+  mistakes: "practice/mistakes",
+  /** PYQ ↔ syllabus link index (`features/pyqs/pyq-sources.ts`). */
+  "pyq-links": "practice/pyq-links",
   exams: "practice/exams",
   "practice-practicals": "practice/practicals",
   practicals: "practicals",
   drills: "drills",
+  /** Legacy question bank directory (old curriculum layout, read by the AI corpus). */
+  "legacy-pyqs": "pyqs",
+  /** Community-authored model sets. */
+  "community-model-sets": "community/model-sets",
   mindmap: "visuals/mindmaps",
   rails: "visuals/rails",
   graph: "visuals/graphs",
@@ -83,8 +95,16 @@ export const CONTENT_SECTIONS = [
   "archive",
 ] as const;
 
-/** The two normalized class directories. */
-export const CLASS_DIRS = ["class-11", "class-12"] as const;
+/** Every normalized class directory: classes 6–10 (school) and 11–12 (higher secondary). */
+export const CLASS_DIRS = [
+  "class-6",
+  "class-7",
+  "class-8",
+  "class-9",
+  "class-10",
+  "class-11",
+  "class-12",
+] as const;
 export type ClassDir = (typeof CLASS_DIRS)[number];
 
 /** Route track slug (`class-11-notes`) → class directory (`class-11`). */
@@ -102,6 +122,16 @@ export function trackOfClassDir(classDir: string): string {
  * still meet old paths in generated reports or historic manifests.
  */
 export const LEGACY_CLASS_DIRS: Record<string, ClassDir> = {
+  "class-6": "class-6",
+  "class-6-notes": "class-6",
+  "class-7": "class-7",
+  "class-7-notes": "class-7",
+  "class-8": "class-8",
+  "class-8-notes": "class-8",
+  "class-9": "class-9",
+  "class-9-notes": "class-9",
+  "class-10": "class-10",
+  "class-10-notes": "class-10",
   "class-11": "class-11",
   "class-11-notes": "class-11",
   "class-11e": "class-11",
@@ -120,9 +150,11 @@ export function normalizeClassDir(value: string): string {
  */
 export const UNIT_DIR_ALIASES: Record<string, string> = {
   "work-energy-power": "work-energy-and-power",
-  "bhasha-tatha-vyakaran": "bhasha-ra-vyakarana",
   "basic-concept-organic": "basic-concept-of-organic-chemistry",
   "chemical-bonding": "chemical-bonding-and-shapes-of-molecules",
+  // NOTE: no `bhasha-tatha-vyakaran` alias — that is the canonical class-12
+  // Nepali unit id itself; aliasing it to class-11's `bhasha-ra-vyakarana`
+  // re-homed all 35 class-12 files onto the wrong class.
 };
 
 export type ParsedContentPath = {
@@ -161,6 +193,18 @@ export function parseContentPath(rel: string): ParsedContentPath | undefined {
   const segments = norm.slice(hit.prefix.length).split("/").filter(Boolean);
   const [maybeClass, maybeSubject, ...tail] = segments;
   const classDir = maybeClass && maybeClass in LEGACY_CLASS_DIRS ? normalizeClassDir(maybeClass) : undefined;
+  // Subject-level file with no subject directory — `practice/blueprint/class-11/biology.json`:
+  // the filename IS the subject slug.
+  if (classDir && maybeSubject && maybeSubject.endsWith(".json") && tail.length === 0) {
+    return {
+      section: hit.prefix.replace(/\/$/, ""),
+      kind: hit.kind,
+      classDir,
+      subjectSlug: maybeSubject.slice(0, -5),
+      unitSlug: undefined,
+      rest: [maybeSubject],
+    };
+  }
   const subjectSlug = classDir ? maybeSubject : undefined;
   const afterCoords = classDir ? tail : segments;
   const unitSlug = afterCoords.length >= 2 ? afterCoords[0] : undefined;

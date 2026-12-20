@@ -3,11 +3,10 @@
 import { useEffect, useState, Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { PanelLeftClose, PanelLeftOpen, Atom } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Atom, Inbox } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
-import { hasLevel } from "@/lib/core/access-level";
+import { navigationAccess, STUDY_NAV_ENABLED } from "@/lib/core/study-navigation";
 import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
-import { minTierForHref, sectionById } from "@/lib/sections";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
 import { HeaderClock } from "./header-clock";
@@ -43,10 +42,9 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
   // THE PLAN (plan.md §3 row "Search"): the global search input opens at the
   // Search section's rung — the same tier the public /plans matrix shows.
   const overrides = useSectionTierOverrides();
-  const searchUnlocked = hasLevel(
-    user,
-    minTierForHref("/search", sectionById("search")?.minTier ?? "member", overrides),
-  );
+  const search = navigationAccess("/search", user, overrides);
+  const searchUnlocked = search.visible && !search.locked;
+  const inbox = navigationAccess("/notifications", user, overrides);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [inNativeApp, setInNativeApp] = useState(
@@ -134,7 +132,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
                 <span className="text-sm font-extrabold text-white">R</span>
               </div>
               {!inNativeApp && (
-                <span className="font-semibold text-sm tracking-tight text-foreground">Ravikisan&apos;s Platform</span>
+                <span className="hidden md:inline font-semibold text-sm tracking-tight text-foreground">Ravikisan&apos;s Platform</span>
               )}
             </Link>
           </div>
@@ -162,9 +160,17 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
 
           <div className="col-start-2 row-start-1 flex items-center justify-end gap-1.5 shrink-0 lg:col-start-3">
 
-            {/* Owner direction: the header carries the time, not the
-                notification bell (notifications stay in the drawer/nav). */}
             <HeaderClock className="!flex" />
+            {STUDY_NAV_ENABLED && !inNativeApp && user && inbox.visible && !inbox.locked && (
+              <Link
+                href="/notifications"
+                aria-label="Inbox"
+                title="Notifications"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Inbox className="h-5 w-5" />
+              </Link>
+            )}
 
             <CreditBadge className="hidden sm:flex" />
 

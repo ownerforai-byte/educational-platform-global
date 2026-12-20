@@ -1,8 +1,6 @@
 {
   "title": "Mass vs moles for a substance — direct proportionality line",
   "unitSlug": "foundation-and-fundamentals",
-  "topicSlug": "mass-vs-moles-stoichiometry-line",
-  "topicTitle": "Mass–mole relationship (stoichiometry line)",
   "relevance": 88,
   "notes": [
     "**Axes:** The x-axis shows moles of water (mol) and the y-axis shows mass in grams; each point plots a sample of $H_2O$.",
@@ -18,16 +16,43 @@
     "yLabel": "Mass of $H_2O$",
     "xUnit": "mol",
     "yUnit": "g",
-    "curve": { "type": "straight line through origin, slope = molar mass (18 g/mol)" },
-    "peak": { "x": 5, "y": 90, "label": "5 mol of water has mass 90 g (90/18 = 5)" },
+    "curve": {
+      "type": "straight line through origin, slope = molar mass (18 g/mol)"
+    },
+    "peak": {
+      "x": 5,
+      "y": 90,
+      "label": "5 mol of water has mass 90 g (90/18 = 5)"
+    },
     "points": [
-      { "x": 0.5, "y": 9 },
-      { "x": 1, "y": 18 },
-      { "x": 1.5, "y": 27 },
-      { "x": 2, "y": 36 },
-      { "x": 3, "y": 54 },
-      { "x": 4, "y": 72 },
-      { "x": 5, "y": 90 }
+      {
+        "x": 0.5,
+        "y": 9
+      },
+      {
+        "x": 1,
+        "y": 18
+      },
+      {
+        "x": 1.5,
+        "y": 27
+      },
+      {
+        "x": 2,
+        "y": 36
+      },
+      {
+        "x": 3,
+        "y": 54
+      },
+      {
+        "x": 4,
+        "y": 72
+      },
+      {
+        "x": 5,
+        "y": 90
+      }
     ]
   },
   "confusion": [

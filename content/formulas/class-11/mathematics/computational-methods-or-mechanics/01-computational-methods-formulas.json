@@ -1,8 +1,6 @@
 {
   "title": "Computational Methods or Mechanics (XI) — Formula Sheet",
   "unitSlug": "computational-methods-or-mechanics",
-  "topicSlug": "computational-methods-formula-sheet",
-  "topicTitle": "Numerical computation, numerical integration and mechanics (optional): key formulas",
   "relevance": 100,
   "notes": [
     "**Bisection error bound:** after $n$ steps, $|x_n - \\alpha| \\le \\frac{b - a}{2^n}$ (start interval $[a,b]$, root $\\alpha$).",

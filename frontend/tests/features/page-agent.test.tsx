@@ -41,6 +41,7 @@ vi.mock("../../features/page-agent/api", () => ({
 }));
 
 vi.mock("@/lib/api/ai", () => ({
+  saveChatHistory: vi.fn().mockResolvedValue(undefined),
   streamChat: vi.fn(async function* () {
     yield [
       "# Periodic Trends",

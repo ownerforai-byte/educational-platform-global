@@ -9,7 +9,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { SYLLABUS, slugifySyllabusTopic } from "@/lib/core/syllabus";
 import { noteMatchesTopic } from "@/lib/note-topic-match";
 import { TopicDocView } from "@/features/docs/doc-view";
@@ -19,7 +19,7 @@ const files: string[] = [];
 function walk(d: string) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith(".json")) files.push(p); } }
 
 describe("all 696 syllabus topics render a real document", () => {
-  it("every topic mounts doc sections and a concept map", () => {
+  it("every topic mounts doc sections and a concept map", async () => {
     walk(ROOT);
     const idx = files.map((f) => {
       const j = JSON.parse(readFileSync(f, "utf8"));
@@ -34,7 +34,7 @@ describe("all 696 syllabus topics render a real document", () => {
       const hit = idx.find((e) => noteMatchesTopic(e.slug, e.fn, slug));
       if (!hit) { failures.push(`NO DATA ${slug}`); continue; }
 
-      const { container, unmount } = render(
+      const { container } = render(
         <TopicDocView
           classSlug={c.slug}
           subjectSlug={s.slug}
@@ -58,7 +58,9 @@ describe("all 696 syllabus topics render a real document", () => {
 
       if (missing.length) failures.push(`${s.slug}/${slug} :: ${missing.join(",")}`);
       count++;
-      unmount();
+      // Release Testing Library's root registry and let pending DOM callbacks drain.
+      cleanup();
+      if (count % 10 === 0) await new Promise<void>(resolve => setTimeout(resolve, 0));
     }
 
     console.log(`\nRENDERED ${count} topics, ${failures.length} failures`);

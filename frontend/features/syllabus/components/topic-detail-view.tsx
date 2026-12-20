@@ -8,6 +8,7 @@ import { buildClassificationTree } from "@/features/mindmap/classification-tree"
 import { OfficialSyllabusPanel } from "./official-syllabus-panel";
 import { SubjectSectionNav } from "./subject-section-nav";
 import { getUnitTopic } from "../queries";
+import { nextSyllabusTopic } from "../next-topic";
 import { ContentTabs } from "@/components/content/content-tabs";
 import { TopicProgressControls } from "@/components/progress/topic-progress-controls";
 import { TopicVideo } from "@/features/lab/components/topic-video";
@@ -75,6 +76,7 @@ export async function TopicDetailView({
   }
 
   const { unit, topic } = data;
+  const next = nextSyllabusTopic(classSlug, subjectSlug, unit.id, topic.slug);
 
   // Classified JSON filed under this exact topic (guides, worked examples,
   // practice sets, PYQs, formula sheets, graphs). Selected here rather than in
@@ -250,7 +252,7 @@ export async function TopicDetailView({
         </Link>
       </div>
 
-      <div className="pt-4 border-t border-border/60">
+      <nav aria-label="Topic navigation" className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
         <Link
           href={`${basePath}/chapters/${unit.id}`}
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-1 -mx-1"
@@ -258,7 +260,20 @@ export async function TopicDetailView({
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Unit Syllabus &amp; Topics</span>
         </Link>
-      </div>
+        {next && (
+          <Link
+            href={next.href}
+            rel="next"
+            className="inline-flex min-h-11 max-w-full items-center gap-3 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:max-w-[55%]"
+          >
+            <span className="min-w-0 break-words">
+              <span className="block text-xs font-medium">Next topic</span>
+              <span className="block text-sm font-semibold">{next.title}</span>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        )}
+      </nav>
     </div>
   );
 }
