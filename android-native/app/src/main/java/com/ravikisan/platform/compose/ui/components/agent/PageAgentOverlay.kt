@@ -1265,7 +1265,7 @@ private fun AgentHistorySection(
                                 fontWeight = FontWeight.Bold,
                                 color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            ChatMarkdown(text = msg.content)
+                            ChatMarkdown(content = msg.content)
                         }
                     }
                 }
