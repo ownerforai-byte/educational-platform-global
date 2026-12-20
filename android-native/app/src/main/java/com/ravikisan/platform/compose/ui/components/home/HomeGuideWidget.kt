@@ -305,7 +305,7 @@ fun HomeGuideWidget(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Ask where any setting, formula, or resource is",
+                        text = "Helper (not official Veer AI) · Ask anything or find settings",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -487,7 +487,7 @@ fun HomeGuideWidget(
                     onValueChange = { input = it },
                     placeholder = {
                         Text(
-                            "Ask about settings, formulas, labs…",
+                            "Ask anything or where a setting is…",
                             style = MaterialTheme.typography.bodySmall,
                         )
                     },
