@@ -75,7 +75,7 @@
     },
     {
       "label": "Classified table",
-      "text": "Power formulas and when each is the honest comparison · Formula | Best when | Series example | Parallel example · $P = VI$ | always valid | &#8212; | &#8212; · $P = I&#178;R$ | same I (series) | bigger R wins | misleading · $P = V&#178;/R$ | same V (parallel) | misleading | smaller R wins · Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212;  ·  Everyday power ratings (NEB context) · Appliance | Power | Energy in 1 h · LED bulb | 9 W | 9 Wh · Filament bulb | 60 W | 60 Wh · Fan | 75 W | 75 Wh · Heater | 1500 W | 1.5 kWh · 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ"
+      "text": "Power formulas and when each is the honest comparison · Formula | Best when | Series example | Parallel example · $P = VI$ | always valid | &#8212; | &#8212; · $P = I²R$ | same I (series) | bigger R wins | misleading · $P = V²/R$ | same V (parallel) | misleading | smaller R wins · Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212;  ·  Everyday power ratings (NEB context) · Appliance | Power | Energy in 1 h · LED bulb | 9 W | 9 Wh · Filament bulb | 60 W | 60 Wh · Fan | 75 W | 75 Wh · Heater | 1500 W | 1.5 kWh · 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ"
     },
     {
       "label": "Quick concepts",
@@ -95,7 +95,7 @@
     },
     {
       "label": "Study notes",
-      "text": "**Power formulas and when each is the honest comparison** | Formula | Best when | Series example | Parallel example | |---|---|---|---| | $P = VI$ | always valid | &#8212; | &#8212; | | $P = I&#178;R$ | same I (series) | bigger R wins | misleading | | $P = V&#178;/R$ | same V (parallel) | misleading | smaller R wins | | Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212; |  ·  **Everyday power ratings (NEB context)** | Appliance | Power | Energy in 1 h | |---|---|---| | LED bulb | 9 W | 9 Wh | | Filament bulb | 60 W | 60 Wh | | Fan | 75 W | 75 Wh | | Heater | 1500 W | 1.5 kWh | | 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ |  ·  ### Deep dive: one watt, three formulas — pick by what is shared Electrical work is $W = VIt$ and power $P = VI = I^2R = V^2/R$; the three forms are algebraically identical *only* when you know which quantity is common to the elements. In series, the same I flows, so comparing $I^2R$ is honest — the larger R dissipates more.…"
+      "text": "**Power formulas and when each is the honest comparison** | Formula | Best when | Series example | Parallel example | |---|---|---|---| | $P = VI$ | always valid | &#8212; | &#8212; | | $P = I²R$ | same I (series) | bigger R wins | misleading | | $P = V²/R$ | same V (parallel) | misleading | smaller R wins | | Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212; |  ·  **Everyday power ratings (NEB context)** | Appliance | Power | Energy in 1 h | |---|---|---| | LED bulb | 9 W | 9 Wh | | Filament bulb | 60 W | 60 Wh | | Fan | 75 W | 75 Wh | | Heater | 1500 W | 1.5 kWh | | 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ |  ·  ### Deep dive: one watt, three formulas — pick by what is shared Electrical work is $W = VIt$ and power $P = VI = I^2R = V^2/R$; the three forms are algebraically identical *only* when you know which quantity is common to the elements. In series, the same I flows, so comparing $I^2R$ is honest — the larger R dissipates more.…"
     },
     {
       "label": "More ideas",

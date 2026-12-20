@@ -55,7 +55,7 @@
     },
     {
       "label": "Derivation",
-      "text": "**EMF vs terminal voltage** | Situation | Terminal voltage V | Comment | |---|---|---| | Open circuit (I = 0) | $V = \\mathcal{E}$ | EMF measured directly | | Discharging | $V = \\mathcal{E} - Ir$ | less than EMF | | Charging | $V = \\mathcal{E} + Ir$ | more than EMF | | Short circuit (R = 0) | $I_{sc} = \\mathcal{E}/r$ | V = 0, dangerous current | | Maximum power to load | R = r | $P_{max} = \\mathcal{E}&#178;/4r$ |  ·  **Cells in combination (n identical cells)** | Combination | EMF | Internal resistance | Best for | |---|---|---|---| | Series (n cells) | $n\\mathcal{E}$ | $nr$ | high-voltage needs | | Parallel (n cells) | $\\mathcal{E}$ | $r/n$ | high-current needs | | Mixed grid (m rows &#215; n) | $n\\mathcal{E}$ | $nr/m$ | matched to load R = nr/m |"
+      "text": "**EMF vs terminal voltage** | Situation | Terminal voltage V | Comment | |---|---|---| | Open circuit (I = 0) | $V = \\mathcal{E}$ | EMF measured directly | | Discharging | $V = \\mathcal{E} - Ir$ | less than EMF | | Charging | $V = \\mathcal{E} + Ir$ | more than EMF | | Short circuit (R = 0) | $I_{sc} = \\mathcal{E}/r$ | V = 0, dangerous current | | Maximum power to load | R = r | $P_{max} = \\mathcal{E}²/4r$ |  ·  **Cells in combination (n identical cells)** | Combination | EMF | Internal resistance | Best for | |---|---|---|---| | Series (n cells) | $n\\mathcal{E}$ | $nr$ | high-voltage needs | | Parallel (n cells) | $\\mathcal{E}$ | $r/n$ | high-current needs | | Mixed grid (m rows &#215; n) | $n\\mathcal{E}$ | $nr/m$ | matched to load R = nr/m |"
     },
     {
       "label": "Shortcut",
@@ -75,7 +75,7 @@
     },
     {
       "label": "Classified table",
-      "text": "EMF vs terminal voltage · Situation | Terminal voltage V | Comment · Open circuit (I = 0) | $V = \\mathcal{E}$ | EMF measured directly · Discharging | $V = \\mathcal{E} - Ir$ | less than EMF · Charging | $V = \\mathcal{E} + Ir$ | more than EMF · Short circuit (R = 0) | $I_{sc} = \\mathcal{E}/r$ | V = 0, dangerous current · Maximum power to load | R = r | $P_{max} = \\mathcal{E}&#178;/4r$  ·  Cells in combination (n identical cells) · Combination | EMF | Internal resistance | Best for · Series (n cells) | $n\\mathcal{E}$ | $nr$ | high-voltage needs · Parallel (n cells) | $\\mathcal{E}$ | $r/n$ | high-current needs · Mixed grid (m rows &#215; n) | $n\\mathcal{E}$ | $nr/m$ | matched to load R = nr/m"
+      "text": "EMF vs terminal voltage · Situation | Terminal voltage V | Comment · Open circuit (I = 0) | $V = \\mathcal{E}$ | EMF measured directly · Discharging | $V = \\mathcal{E} - Ir$ | less than EMF · Charging | $V = \\mathcal{E} + Ir$ | more than EMF · Short circuit (R = 0) | $I_{sc} = \\mathcal{E}/r$ | V = 0, dangerous current · Maximum power to load | R = r | $P_{max} = \\mathcal{E}²/4r$  ·  Cells in combination (n identical cells) · Combination | EMF | Internal resistance | Best for · Series (n cells) | $n\\mathcal{E}$ | $nr$ | high-voltage needs · Parallel (n cells) | $\\mathcal{E}$ | $r/n$ | high-current needs · Mixed grid (m rows &#215; n) | $n\\mathcal{E}$ | $nr/m$ | matched to load R = nr/m"
     },
     {
       "label": "Universal facts",
