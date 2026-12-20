@@ -75,6 +75,7 @@ describe("NVIDIA NIM home platform guide", () => {
     expect((init?.headers as Record<string, string>)?.Authorization).toBe("Bearer nvapi-test-key");
     const sentBody = JSON.parse(String(init?.body));
     expect(sentBody.model).toBe("nvidia/nemotron-3-ultra-550b-a55b");
+    expect(sentBody.chat_template_kwargs).toEqual({ enable_thinking: false });
     expect(sentBody.messages[0]).toEqual({ role: "system", content: HOME_GUIDE_SYSTEM_PROMPT });
   });
 

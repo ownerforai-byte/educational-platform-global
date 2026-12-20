@@ -36,11 +36,11 @@ function getNimModels(): string[] {
   const candidates = [
     process.env.NVIDIA_HOME_GUIDE_MODEL?.trim(),
     process.env.NVIDIA_MODEL?.trim(),
-    "nvidia/nemotron-3-ultra-550b-a55b",
-    process.env.NVIDIA_MODEL_2?.trim(),
     "nvidia/nemotron-3.5-lightning-30b-a3b",
+    process.env.NVIDIA_MODEL_2?.trim(),
+    "google/gemma-3-12b-it",
     process.env.NVIDIA_MODEL_3?.trim(),
-    "mistralai/mistral-large-4-1t-a52b",
+    "nvidia/nemotron-3.5-bolt-e4b",
   ].filter((m): m is string => Boolean(m && m.length > 0));
   return Array.from(new Set(candidates));
 }
@@ -89,18 +89,23 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
 
   for (const model of models) {
     try {
+      const payload: Record<string, unknown> = {
+        model,
+        messages,
+        max_tokens: 320,
+        temperature: 0.35,
+      };
+      if (/nemotron|qwen/i.test(model)) {
+        payload.chat_template_kwargs = { enable_thinking: false };
+      }
+
       const upstream = await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${apiKey}`,
         },
-        body: JSON.stringify({
-          model,
-          messages,
-          max_tokens: 320,
-          temperature: 0.35,
-        }),
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(timeoutMs),
       });
 
