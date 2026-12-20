@@ -58,7 +58,7 @@ internal fun tableCells(line: String): List<String> {
 /** `|---|---|` / `|:--|--:|` - the alignment row under a table header. */
 internal fun isTableDivider(line: String): Boolean {
     val cells = tableCells(line)
-    return cells.isNotEmpty() && cells.all { it.matches(Regex(""":?-{3,}:?""")) }
+    return cells.isNotEmpty() && cells.all { it.matches(Regex(""":?-{1,}:?""")) }
 }
 
 /**
