@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.social
 
+import android.content.Intent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -16,9 +17,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,10 +31,21 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Reply
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.ChatBubbleOutline
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MenuBook
@@ -41,17 +55,25 @@ import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,8 +90,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.core.contract.CommunityCommentDto
 import com.ravikisan.platform.compose.core.contract.CommunityFeedPostDto
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -187,22 +212,71 @@ fun CommunityScreen(
             )
             else -> PostsBoard(
                 state = postsState,
+                access = access,
                 onSelectTab = postsViewModel::select,
                 onRetry = postsViewModel::refresh,
                 onLoadMore = postsViewModel::loadMore,
+                onLike = postsViewModel::toggleLike,
+                onSave = postsViewModel::toggleSave,
+                onShare = { post ->
+                    val webOrigin = com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN
+                    val link = "$webOrigin/ai/community/posts/${post.id}"
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, post.title.ifBlank { "Verner Community" })
+                        putExtra(Intent.EXTRA_TEXT, "${post.title}\n\n$link")
+                    }
+                    runCatching {
+                        context.startActivity(Intent.createChooser(sendIntent, "Share post"))
+                    }
+                    postsViewModel.recordShare(post.id)
+                },
+                onOpenComments = postsViewModel::openComments,
+                onCloseComments = postsViewModel::closeComments,
+                onSetReplyTarget = postsViewModel::setReplyTarget,
+                onSubmitComment = postsViewModel::submitComment,
+                onLikeComment = postsViewModel::toggleCommentLike,
+                onCreatePost = postsViewModel::createPost,
+                onClearMessage = postsViewModel::clearActionMessage,
+                onSignIn = onSignIn,
             )
         }
     }
 }
 
-/** The post board: Feed / My posts / Saved, with shimmer skeletons and stale-while-revalidate refresh. */
+private val POST_CATEGORIES = listOf(
+    "general" to "General",
+    "physics" to "Physics",
+    "chemistry" to "Chemistry",
+    "biology" to "Biology",
+    "mathematics" to "Math",
+    "english" to "English",
+    "nepali" to "Nepali",
+)
+
+/** The post board: all-tier composer + Feed/My posts/Saved + official Like/Comment/Share/Save + threaded comments. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PostsBoard(
     state: CommunityPostsState,
+    access: StudyAccessLevel,
     onSelectTab: (PostsTab) -> Unit,
     onRetry: () -> Unit,
     onLoadMore: () -> Unit,
+    onLike: (String) -> Unit,
+    onSave: (String) -> Unit,
+    onShare: (CommunityFeedPostDto) -> Unit,
+    onOpenComments: (CommunityFeedPostDto) -> Unit,
+    onCloseComments: () -> Unit,
+    onSetReplyTarget: (CommunityCommentDto?) -> Unit,
+    onSubmitComment: (String, String, () -> Unit) -> Unit,
+    onLikeComment: (String) -> Unit,
+    onCreatePost: (String, String, String, Boolean, () -> Unit) -> Unit,
+    onClearMessage: () -> Unit,
+    onSignIn: () -> Unit,
 ) {
+    var showComposer by remember { mutableStateOf(false) }
+
     Column(Modifier.fillMaxSize()) {
         Row(
             Modifier
@@ -212,6 +286,68 @@ private fun PostsBoard(
         ) {
             PostsTab.entries.forEach { tab ->
                 FilterChip(selected = state.tab == tab, onClick = { onSelectTab(tab) }, label = { Text(tab.label) })
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        // All-tier "Ask @Veer or share a post…" composer trigger bar.
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .clickable {
+                    if (access == StudyAccessLevel.GUEST && !state.isSignedIn) onSignIn()
+                    else showComposer = true
+                },
+        ) {
+            Row(
+                Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Box(
+                    Modifier
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(Brush.linearGradient(listOf(RnAccent.teal, RnAccent.blue))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                }
+                Text(
+                    "Ask @Veer AI or share a post…",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Icon(Icons.Filled.Edit, contentDescription = "Create post", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            }
+        }
+        if (!state.actionMessage.isNullOrBlank()) {
+            Spacer(Modifier.height(6.dp))
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        state.actionMessage,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = onClearMessage, modifier = Modifier.size(24.dp)) {
+                        Icon(Icons.Filled.Close, contentDescription = "Dismiss", modifier = Modifier.size(14.dp))
+                    }
+                }
             }
         }
         if (state.refreshing) {
@@ -247,13 +383,436 @@ private fun PostsBoard(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(state.posts, key = { it.id }) { post -> PostCard(post) }
+                items(state.posts, key = { it.id }) { post ->
+                    PostCard(
+                        post = post,
+                        onLike = { onLike(post.id) },
+                        onComment = { onOpenComments(post) },
+                        onShare = { onShare(post) },
+                        onSave = { onSave(post.id) },
+                    )
+                }
                 if (state.nextCursor != null) {
                     item(key = "load-more") {
                         TextButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth()) {
                             Text(if (state.refreshing) "Loading more…" else "Load more posts")
                         }
                     }
+                }
+            }
+        }
+    }
+
+    if (showComposer) {
+        NewCommunityPostDialog(
+            creating = state.creatingPost,
+            onDismiss = { if (!state.creatingPost) showComposer = false },
+            onPublish = { title, body, category, askVeer ->
+                onCreatePost(title, body, category, askVeer) { showComposer = false }
+            },
+        )
+    }
+
+    val activePost = state.activePost
+    if (activePost != null) {
+        CommentsBottomSheet(
+            post = activePost,
+            state = state,
+            onDismiss = onCloseComments,
+            onReply = onSetReplyTarget,
+            onLikeComment = onLikeComment,
+            onSubmit = { text, clear -> onSubmitComment(activePost.id, text, clear) },
+        )
+    }
+}
+
+@Composable
+private fun NewCommunityPostDialog(
+    creating: Boolean,
+    onDismiss: () -> Unit,
+    onPublish: (title: String, body: String, category: String, askVeer: Boolean) -> Unit,
+) {
+    var title by remember { mutableStateOf("") }
+    var body by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("general") }
+    var askVeer by remember { mutableStateOf(true) }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .imePadding(),
+        ) {
+            Column(
+                Modifier
+                    .padding(18.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text("Create Post", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, contentDescription = "Close")
+                    }
+                }
+                Text(
+                    "Open to everyone. Mention @Veer or keep Ask Veer AI on for a friendly reply highlighting your name.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    POST_CATEGORIES.forEach { (slug, label) ->
+                        FilterChip(
+                            selected = category == slug,
+                            onClick = { category = slug },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { if (it.length <= 160) title = it },
+                    label = { Text("Title / Question headline") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = body,
+                    onValueChange = { if (it.length <= 4000) body = it },
+                    label = { Text("Write your question, notes, or mention @Veer…") },
+                    minLines = 4,
+                    maxLines = 8,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FilterChip(
+                        selected = askVeer,
+                        onClick = { askVeer = !askVeer },
+                        leadingIcon = {
+                            Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                        },
+                        label = { Text("Ask @Veer AI") },
+                    )
+                    TextButton(
+                        onClick = {
+                            if (!body.contains("@veer", ignoreCase = true)) {
+                                body = if (body.isBlank()) "@Veer " else "${body.trimEnd()} @Veer "
+                            }
+                            askVeer = true
+                        },
+                    ) {
+                        Icon(Icons.Filled.AlternateEmail, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Mention Veer")
+                    }
+                }
+                Button(
+                    onClick = { onPublish(title, body, category, askVeer) },
+                    enabled = !creating && title.trim().length >= 4 && body.trim().isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                ) {
+                    if (creating) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("Publishing…")
+                    } else {
+                        Text(if (askVeer) "Post & Ask @Veer" else "Publish post")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CommentsBottomSheet(
+    post: CommunityFeedPostDto,
+    state: CommunityPostsState,
+    onDismiss: () -> Unit,
+    onReply: (CommunityCommentDto?) -> Unit,
+    onLikeComment: (String) -> Unit,
+    onSubmit: (String, () -> Unit) -> Unit,
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var draft by remember { mutableStateOf("") }
+
+    LaunchedEffect(state.replyTarget?.id) {
+        val target = state.replyTarget ?: return@LaunchedEffect
+        val handle = target.author?.username?.takeIf { it.isNotBlank() }
+            ?: if (target.author?.id == "rn-study-assistant") "Veer" else null
+        if (handle != null && !draft.startsWith("@$handle", ignoreCase = true)) {
+            draft = "@$handle ${draft.trimStart()}"
+        }
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.86f)
+                .imePadding()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    "Comments (${maxOf(post.commentCount, state.comments.size)})",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                TextButton(onClick = onDismiss) { Text("Close") }
+            }
+            if (state.botReplyPending) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = RnAccent.teal.copy(alpha = 0.12f),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = RnAccent.teal)
+                        Text(
+                            "Veer AI is writing a friendly reply…",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = RnAccent.teal,
+                        )
+                    }
+                }
+            }
+            if (!state.commentsError.isNullOrBlank()) {
+                Text(
+                    state.commentsError,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            if (state.commentsLoading) {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            } else {
+                LazyColumn(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(bottom = 12.dp),
+                ) {
+                    if (state.comments.isEmpty()) {
+                        item {
+                            Text(
+                                "No comments yet. Be the first to reply or mention @Veer!",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 18.dp),
+                            )
+                        }
+                    } else {
+                        items(state.comments, key = { it.id }) { comment ->
+                            CommentItemRow(
+                                comment = comment,
+                                isNested = comment.parentId != null,
+                                onLike = { onLikeComment(comment.id) },
+                                onReply = { onReply(comment) },
+                            )
+                        }
+                    }
+                }
+            }
+            HorizontalDivider()
+            state.replyTarget?.let { target ->
+                val targetName = target.author?.fullName?.ifBlank { null }
+                    ?: target.author?.username
+                    ?: "Student"
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        "Replying to $targetName",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    TextButton(onClick = { onReply(null) }) { Text("Cancel") }
+                }
+            }
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FilterChip(
+                    selected = draft.contains("@veer", ignoreCase = true),
+                    onClick = {
+                        if (!draft.contains("@veer", ignoreCase = true)) {
+                            draft = if (draft.isBlank()) "@Veer " else "${draft.trimEnd()} @Veer "
+                        }
+                    },
+                    leadingIcon = { Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                    label = { Text("@Veer") },
+                )
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(bottom = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    placeholder = { Text("Write a comment, reply, or @mention…") },
+                    modifier = Modifier.weight(1f),
+                    maxLines = 4,
+                    shape = RoundedCornerShape(14.dp),
+                )
+                IconButton(
+                    onClick = { onSubmit(draft) { draft = "" } },
+                    enabled = !state.submittingComment && draft.trim().isNotEmpty(),
+                ) {
+                    if (state.submittingComment) {
+                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                    } else {
+                        Icon(
+                            Icons.AutoMirrored.Filled.Send,
+                            contentDescription = "Send comment",
+                            tint = if (draft.trim().isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommentItemRow(
+    comment: CommunityCommentDto,
+    isNested: Boolean,
+    onLike: () -> Unit,
+    onReply: () -> Unit,
+) {
+    val authorName = comment.author?.fullName?.ifBlank { null } ?: comment.author?.username ?: "Student"
+    val isVeerAi = comment.author?.id == "rn-study-assistant" || authorName.equals("Veer AI", ignoreCase = true)
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (isVeerAi) RnAccent.teal.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        border = if (isVeerAi) BorderStroke(1.dp, RnAccent.teal.copy(alpha = 0.35f)) else null,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = if (isNested) 20.dp else 0.dp),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    authorName,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isVeerAi) RnAccent.teal else MaterialTheme.colorScheme.onSurface,
+                )
+                if (isVeerAi) {
+                    Surface(shape = RoundedCornerShape(999.dp), color = RnAccent.teal.copy(alpha = 0.16f)) {
+                        Text(
+                            "Veer AI",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = RnAccent.teal,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                        )
+                    }
+                } else {
+                    comment.author?.username?.takeIf { it.isNotBlank() }?.let { handle ->
+                        Text("@$handle", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            comment.replyTo?.let { ref ->
+                val refLabel = ref.fullName.ifBlank { ref.username.orEmpty() }
+                if (refLabel.isNotBlank()) {
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                    ) {
+                        Text(
+                            "Replying to $refLabel",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        )
+                    }
+                }
+            }
+            ChatMarkdown(content = comment.body, modifier = Modifier.fillMaxWidth())
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Row(
+                    modifier = Modifier.clickable(onClick = onLike).padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        if (comment.likedByYou) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = "Like comment",
+                        tint = if (comment.likedByYou) RnAccent.rose else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        comment.likeCount.toString(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (comment.likedByYou) RnAccent.rose else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Row(
+                    modifier = Modifier.clickable(onClick = onReply).padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.Reply,
+                        contentDescription = "Reply",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text("Reply", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -463,13 +1022,19 @@ private fun ResourcesTab(
     }
 }
 
-/** Elevated post card with avatar, role badge, sanitized scenic caption, and SVG/photo markdown support. */
+/** Elevated post card with highlighted asker name, real nature photography, and 4-option social bar (Like, Comment, Share, Save). */
 @Composable
-private fun PostCard(post: CommunityFeedPostDto) {
+private fun PostCard(
+    post: CommunityFeedPostDto,
+    onLike: () -> Unit,
+    onComment: () -> Unit,
+    onShare: () -> Unit,
+    onSave: () -> Unit,
+) {
     val webOrigin = com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN
-    val bodyText = remember(post.body) { sanitizePostBody(post.body, webOrigin) }
+    val bodyText = remember(post.body, post.title) { sanitizePostBody(post.body, webOrigin, post.title) }
     val authorName = post.author?.fullName?.ifBlank { null } ?: post.author?.username ?: "Student"
-    val isVeerAi = authorName.equals("Veer AI", ignoreCase = true)
+    val isVeerAi = post.author?.id == "rn-study-assistant" || authorName.equals("Veer AI", ignoreCase = true)
     val initials = remember(authorName) {
         authorName.split(' ').mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifEmpty { "S" }
     }
@@ -492,13 +1057,13 @@ private fun PostCard(post: CommunityFeedPostDto) {
             ) {
                 Box(
                     Modifier
-                        .size(34.dp)
+                        .size(36.dp)
                         .clip(CircleShape)
                         .background(
                             if (isVeerAi) {
                                 Brush.linearGradient(listOf(RnAccent.teal, RnAccent.blue))
                             } else {
-                                Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.85f), MaterialTheme.colorScheme.primary))
+                                Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.9f), RnAccent.blue))
                             },
                         ),
                     contentAlignment = Alignment.Center,
@@ -514,15 +1079,15 @@ private fun PostCard(post: CommunityFeedPostDto) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Text(
-                            authorName,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
                         if (isVeerAi) {
+                            Text(
+                                authorName,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
                                 color = RnAccent.teal.copy(alpha = 0.14f),
@@ -535,14 +1100,52 @@ private fun PostCard(post: CommunityFeedPostDto) {
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                                 )
                             }
+                        } else {
+                            // Highlight the asker / author name clearly for every tier.
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.11f),
+                            ) {
+                                Text(
+                                    authorName,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                )
+                            }
+                            post.author?.username?.takeIf { it.isNotBlank() }?.let { handle ->
+                                Text(
+                                    "@$handle",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
-                    if (post.createdAt.isNotBlank()) {
-                        Text(
-                            post.createdAt.take(10),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (post.createdAt.isNotBlank()) {
+                            Text(
+                                post.createdAt.take(10),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (post.category.isNotBlank() && post.category != "general") {
+                            Text(
+                                "· ${post.category.replaceFirstChar { it.uppercase() }}",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = RnAccent.teal,
+                            )
+                        }
                     }
                 }
             }
@@ -555,7 +1158,63 @@ private fun PostCard(post: CommunityFeedPostDto) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+            Row(
+                Modifier.fillMaxWidth().padding(top = 2.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FeedActionPill(
+                    icon = if (post.likedByYou) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    label = post.likeCount.toString(),
+                    contentDescription = "Like (${post.likeCount})",
+                    tint = if (post.likedByYou) RnAccent.rose else MaterialTheme.colorScheme.onSurfaceVariant,
+                    onClick = onLike,
+                )
+                FeedActionPill(
+                    icon = Icons.Filled.ChatBubbleOutline,
+                    label = post.commentCount.toString(),
+                    contentDescription = "Comments (${post.commentCount})",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    onClick = onComment,
+                )
+                FeedActionPill(
+                    icon = Icons.Filled.Share,
+                    label = post.shareCount.toString(),
+                    contentDescription = "Share (${post.shareCount})",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    onClick = onShare,
+                )
+                FeedActionPill(
+                    icon = if (post.savedByYou) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                    label = if (post.savedByYou) "Saved" else "Save",
+                    contentDescription = if (post.savedByYou) "Remove from saved" else "Save post",
+                    tint = if (post.savedByYou) RnAccent.teal else MaterialTheme.colorScheme.onSurfaceVariant,
+                    onClick = onSave,
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun FeedActionPill(
+    icon: ImageVector,
+    label: String,
+    contentDescription: String,
+    tint: Color,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Icon(icon, contentDescription = contentDescription, tint = tint, modifier = Modifier.size(18.dp))
+        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = tint)
     }
 }
 
@@ -614,20 +1273,49 @@ private fun CommunityPostSkeletonList() {
     }
 }
 
+private val LEGACY_VIBE_PHOTO_MAP = mapOf(
+    "/community/vibes/himalaya.svg" to "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    "/community/vibes/dawn.svg" to "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1200&q=80",
+    "/community/vibes/wildflower.svg" to "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80",
+    "/community/vibes/monsoon.svg" to "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+    "/community/vibes/terrace.svg" to "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
+)
+
 /**
- * Rewrite relative markdown image URLs to absolute website URLs and sanitize
- * any historical dev placeholder caption (`GOOGLE_CSE_API_KEY`) stored in older posts.
+ * Rewrite relative markdown image URLs, upgrade legacy cartoon scenic SVGs
+ * (`/community/vibes/*.svg`) to real high-res photography, and sanitize any
+ * historical dev placeholder caption (`GOOGLE_CSE_API_KEY`).
  */
-private fun sanitizePostBody(body: String, webOrigin: String): String {
+private fun sanitizePostBody(body: String, webOrigin: String, title: String = ""): String {
     val cleaned = body.replace(
         Regex("""Study pause\s*[—-]\s*local scenic placeholder\s*\(add GOOGLE_CSE_API_KEY[^)]*\)\.?"""),
         "Daily study pause — take a breath, then dive back into your next topic.",
     )
-    if (!cleaned.contains("](") || cleaned.contains("](http")) return cleaned
-    return Regex("""!\[([^\]]*)\]\((/(?!/)[^)\s]+)(\s+"[^"]*")?\)""").replace(cleaned) { match ->
+    val upgradedSvgs = Regex("""!\[([^\]]*)\]\((/community/vibes/[a-z0-9_-]+\.svg)(\s+"[^"]*")?\)""", RegexOption.IGNORE_CASE)
+        .replace(cleaned) { match ->
+            val alt = match.groupValues[1]
+            val path = match.groupValues[2].lowercase()
+            val quoteTitle = match.groupValues[3]
+            val lowerTitle = title.lowercase()
+            val realUrl = when {
+                lowerTitle.contains("amazon") || lowerTitle.contains("forest") || lowerTitle.contains("bamboo") ->
+                    "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80"
+                lowerTitle.contains("waterfall") || lowerTitle.contains("iguazu") || lowerTitle.contains("foss") ->
+                    "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80"
+                lowerTitle.contains("antarctica") || lowerTitle.contains("penguin") || lowerTitle.contains("arctic") ->
+                    "https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?auto=format&fit=crop&w=1200&q=80"
+                lowerTitle.contains("iceland") || lowerTitle.contains("northern lights") || lowerTitle.contains("aurora") ->
+                    "https://images.unsplash.com/photo-1504829857797-ddff29c27927?auto=format&fit=crop&w=1200&q=80"
+                else -> LEGACY_VIBE_PHOTO_MAP[path]
+                    ?: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80"
+            }
+            "![$alt]($realUrl$quoteTitle)"
+        }
+    if (!upgradedSvgs.contains("](") || upgradedSvgs.contains("](http")) return upgradedSvgs
+    return Regex("""!\[([^\]]*)\]\((/(?!/)[^)\s]+)(\s+"[^"]*")?\)""").replace(upgradedSvgs) { match ->
         val alt = match.groupValues[1]
         val path = match.groupValues[2]
-        val title = match.groupValues[3]
-        "![$alt]($webOrigin$path$title)"
+        val quoteTitle = match.groupValues[3]
+        "![$alt]($webOrigin$path$quoteTitle)"
     }
 }

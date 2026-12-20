@@ -1,0 +1,63 @@
+{
+  "title": "Critical Thinking",
+  "confusion": [
+    "❌ 'Critical thinking means finding fault with everything.' ✅ Critical thinking means judging claims by their reasons and evidence — it can just as strongly confirm a claim as reject it. The target is reasoning quality, not negativity.",
+    "❌ 'A strong argument is one whose conclusion I believe.' ✅ Belief is irrelevant: an argument is strong if its premises, **even if true**, would make the conclusion probable, and weak if the evidence could easily be true while the conclusion false. Test structure, not feelings.",
+    "❌ 'Correlation proves causation — ice cream sales and drowning both rise in summer, so ice cream causes drowning.' ✅ Correlated changes may share a **common cause** (summer heat), run in reverse, or be coincidence. Causation needs a mechanism and the elimination of alternatives.",
+    "❌ 'If an argument has emotional language, it must be a fallacy.' ✅ Pathos is legitimate when the facts are also present. The fallacy is not emotion but emotion **instead of** evidence — e.g., ad hominem attacks, fear appeals with no supporting reason."
+  ],
+  "notes": [
+    "**Claims, Reasons and Evidence:** Every argument has three examinable parts: a **claim** (the conclusion being pushed), **reasons** (the 'because' statements supporting it) and **evidence** (facts, data, examples, testimony backing the reasons). Train the habit of reconstructing any passage as 'The author claims X, because Y, on the evidence of Z.' Missing links become visible: a claim with no reason is an opinion; a reason with no evidence is an assertion. NEB 'what is the writer's main argument' questions are claim-identification questions.",
+    "**Deductive vs Inductive Reasoning:** Deduction moves from general to certain: if all men are mortal and Socrates is a man, he is mortal — true premises guarantee the conclusion (**validity**). Induction moves from specific to probable: every swan observed was white, so all swans are probably white — conclusions are strengthened, never guaranteed. Examiners test both: 'Does the conclusion follow?' (deductive: is the form valid?) and 'Does the evidence make the conclusion likely?' (inductive: is the sample fair and large enough?).",
+    "**Common Fallacies Inventory:** NEB and comprehension passages deploy the classics: **ad hominem** (attacking the person, not the claim), **straw man** (refuting a distorted version), **false dilemma** ('either you support us or you are against us'), **hasty generalisation** (two examples → all cases), **false cause** (post hoc: after it, therefore because of it), **appeal to authority/Tradition/emotion** in place of evidence, **circular reasoning** (the conclusion assumed as a premise), and **equivocation** (a word shifts meaning mid-argument). Learn each with one example sentence; spotting the name is half the mark, explaining the defect is the other half.",
+    "**Evaluating Evidence:** Ask of any data: Who produced it (interest/bias)? How collected (sample size, fairness, method)? What is omitted (cherry-picking)? Can it be verified? A single anecdote illustrates; a fair sample proves. Weakening evidence questions ('which finding, if true, weakens the argument?') are answered by attacking the link between evidence and claim — find the alternative cause, the unfair sample, or the missing control.",
+    "**Strengthen–Weaken Logic (NEB format):** In 'strengthen/weaken' items, first diagram the argument: premise(s) → conclusion, naming the **assumption** that joins them. To **strengthen**: confirm the assumption, add a case, rule out an alternative cause, or show the evidence is representative. To **weaken**: break the assumption, offer an alternative cause/effect direction, show the sample is biased, or point to a counter-case. The strongest answer attacks the **assumption**, not a side detail — mark schemes reward answers that hit the join between evidence and claim.",
+    "**Bias, Perspective and Fact vs Opinion:** Detect loaded language ('fanatical activists' vs 'committed activists' — same referent, different frame), omitted context, and false balance. Separate **facts** (verifiable: 'the bridge opened in 2019') from **opinions** ('the bridge is well designed') and **value claims** ('the bridge reflects our priorities'). Critical readers note the speaker's stake: whose interest does this framing serve? These skills power the 'tone and purpose' and 'the writer implies' comprehension families.",
+    "**Problem-Solution and Cause-Effect Chains:** Analytical writing tasks often reduce to chains: cause → condition → effect → response. Build them explicitly: list causes, distinguish root from surface causes (the symptom vs the disease), and test proposed solutions against the root cause. A solution that treats the symptom fails even when popular — the classic exam insight is that the best answer names the mechanism connecting cause to effect.",
+    "**Applying Critical Thinking to Literature and Writing:** The same toolkit analyses texts: an essay's persuasive force = its claims + evidence + rhetorical devices; a character's self-justification = unreliable reasoning to expose; a poem's imagery = evidence for its theme. In your own writing, pre-empt the counter-argument, cite evidence for every factual sentence, and check your own conclusions for hidden assumptions. Critical thinking is thus not a separate subject — it is the quality control running through comprehension, literature and composition alike."
+  ],
+  "tables": [
+    {
+      "caption": "Fallacy quick-reference: name, defect, one-line example",
+      "headers": ["Fallacy", "Defect in reasoning", "Example"],
+      "rows": [
+        ["Ad hominem", "Attacks the person, ignores the claim", "'Don't trust her policy — she failed maths.'"],
+        ["Straw man", "Refutes a distorted version of the opposing view", "'He wants school uniforms? So he wants to destroy individuality.'"],
+        ["False dilemma", "Presents two options where many exist", "'Either ban phones or accept declining results.'"],
+        ["Hasty generalisation", "Conclusion broader than the evidence", "'Two students cheated, so all students are dishonest.'"],
+        ["False cause", "After it ≠ because of it", "'The coach changed and we lost — the coach caused it.'"],
+        ["Circular reasoning", "Conclusion smuggled in as premise", "'The law is just because it is fair; it is fair because it is just.'"],
+        ["Appeal to emotion", "Feeling replaces evidence", "'Buy this or think of the orphans.'"],
+        ["Equivocation", "Key word shifts meaning mid-argument", "'Signs are meaningful; traffic signs are obvious; so signs are obvious.'"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Analyse any argument (strengthen/weaken style)",
+      "steps": [
+        "Find the conclusion — what is the author actually pushing?",
+        "List the stated reasons and the evidence behind them.",
+        "Name the hidden assumption joining evidence to conclusion.",
+        "To strengthen: confirm the assumption or rule out alternatives; to weaken: break it or offer an alternative cause.",
+        "Check your answer attacks the join, not a side detail."
+      ]
+    },
+    {
+      "label": "Test a cause-effect claim",
+      "steps": [
+        "Verify the two events are actually correlated (does the effect track the cause?).",
+        "Ask: could the cause be the effect, or a third factor cause both?",
+        "Look for a plausible mechanism linking cause to effect.",
+        "Check for counter-examples or a control case where the cause is absent.",
+        "State the conclusion as probability with reasons, never as certainty."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Argument anatomy map — claims, reasons, evidence, assumptions",
+      "searchQuery": "argument structure diagram claim reason evidence assumption Toulmin model"
+    }
+  ]
+}

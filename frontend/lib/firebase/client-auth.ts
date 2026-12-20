@@ -107,6 +107,7 @@ export async function firebaseGoogleSignIn(mode: "popup" | "redirect"): Promise<
   const auth = getFirebaseAuth();
   if (!auth) throw new Error("Firebase Auth is not configured");
   const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
   if (mode === "redirect") {
     await signInWithRedirect(auth, provider);
     return null;

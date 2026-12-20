@@ -199,6 +199,7 @@ const loginSchema = z
     email: z.string().email().optional(),
     password: z.string().min(1).optional(),
     idToken: z.string().min(1).max(8192).optional(),
+    referralCode: z.string().trim().max(2048).optional(),
   })
   .refine((body) => Boolean(body.idToken?.trim()) || Boolean(body.email && body.password), {
     message: "Invalid email or password format",
@@ -228,6 +229,7 @@ const oauthSessionSchema = z.object({
   accessToken: z.string().min(1).max(8192),
   refreshToken: z.string().min(1).max(8192).optional(),
   state: z.string().regex(/^[a-f0-9]{64}$/),
+  referralCode: z.string().trim().max(2048).optional(),
 });
 
 const APP_BRIDGE_COLLECTION = "app_bridge_codes";
@@ -548,10 +550,9 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       return;
     }
 
-    await ensureAuthProfile(identity.id, {
+    const { created } = await ensureAuthProfile(identity.id, {
       email: identity.email,
       fullName: identity.fullName,
-      isSignup: true,
     });
 
     const accessStatus = await readAccessStatus(identity.id);
@@ -569,6 +570,14 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       role,
       identity.fullName,
     );
+    const referral = created
+      ? await applyReferralForResponse(
+          identity.id,
+          identity.email,
+          readReferralInput(req, parsed.data.referralCode),
+          getRequestDeviceIds(req, res).all,
+        )
+      : {};
     setSessionCookie(res, parsed.data.accessToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
     if (useFirebaseAuth()) {
       setDeviceAccountCookie(res, identity.id);
@@ -591,7 +600,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
         metadata: { plan: user.plan, role: user.role },
       }).catch(() => { });
     }
-    res.json({ user, accessToken: parsed.data.accessToken });
+    res.json({ user, accessToken: parsed.data.accessToken, ...referral });
   } catch (err) {
     console.error("[auth] OAuth session validation failed:", err);
     res.status(500).json({ error: "Could not complete sign-in" });
@@ -644,7 +653,7 @@ router.post("/login", async (req: Request, res: Response) => {
       });
       return;
     }
-    await ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName });
+    const { created } = await ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName });
     const accessStatus = await readAccessStatus(verified.uid);
     if (accessStatus === "REJECTED") {
       accessDenied(res, accessStatus, verified.uid);
@@ -653,6 +662,15 @@ router.post("/login", async (req: Request, res: Response) => {
     await alignNonOwnerToMemberBaseline(verified.uid, accountEmail);
     const user = await resolveSessionUser(verified.uid, accountEmail);
     const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
+    const referral =
+      created && verified.providerIds.includes("google.com")
+        ? await applyReferralForResponse(
+            verified.uid,
+            accountEmail,
+            readReferralInput(req, parsed.data.referralCode),
+            getRequestDeviceIds(req, res).all,
+          )
+        : {};
     // 30 days like the refresh cookie: the signed-in device should not be
     // asked to log in again just because an hour passed.
     setSessionCookie(res, idToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
@@ -673,8 +691,7 @@ router.post("/login", async (req: Request, res: Response) => {
       }).catch(() => { });
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
-    // Referrals are applied at account creation only — never at sign-in.
-    res.json(body);
+    res.json({ ...body, ...referral });
     return;
   }
 

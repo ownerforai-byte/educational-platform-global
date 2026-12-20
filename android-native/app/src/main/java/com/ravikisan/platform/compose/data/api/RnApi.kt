@@ -8,7 +8,16 @@ import com.ravikisan.platform.compose.core.contract.ForgotPasswordResponse
 import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.MeResponse
 import com.ravikisan.platform.compose.core.contract.MarkNotificationsReadRequest
+import com.ravikisan.platform.compose.core.contract.CommunityCommentLikeResponse
 import com.ravikisan.platform.compose.core.contract.CommunityFeedResponse
+import com.ravikisan.platform.compose.core.contract.CommunityLikeResponse
+import com.ravikisan.platform.compose.core.contract.CommunityPostDetailResponse
+import com.ravikisan.platform.compose.core.contract.CommunitySaveResponse
+import com.ravikisan.platform.compose.core.contract.CommunityShareResponse
+import com.ravikisan.platform.compose.core.contract.CreateCommunityCommentRequest
+import com.ravikisan.platform.compose.core.contract.CreateCommunityCommentResponse
+import com.ravikisan.platform.compose.core.contract.CreateCommunityPostRequest
+import com.ravikisan.platform.compose.core.contract.CreateCommunityPostResponse
 import com.ravikisan.platform.compose.core.contract.MobileCommunityResponse
 import com.ravikisan.platform.compose.core.contract.MobileHomeResponse
 import com.ravikisan.platform.compose.core.contract.MobileNotesResponse
@@ -214,9 +223,60 @@ interface RnApi {
      */
     @GET("api/community/feed")
     suspend fun communityFeed(
+        @Header("Authorization") authorization: String? = null,
         @Query("cursor") cursor: Int? = null,
         @Query("limit") limit: Int? = null,
     ): Response<CommunityFeedResponse> = throw UnsupportedOperationException("Fake must override communityFeed")
+
+    /** `POST /api/community/feed` - create a post (all signed-in tiers). */
+    @POST("api/community/feed")
+    suspend fun createCommunityPost(
+        @Header("Authorization") authorization: String? = null,
+        @Body body: CreateCommunityPostRequest,
+    ): Response<CreateCommunityPostResponse> = throw UnsupportedOperationException("Fake must override createCommunityPost")
+
+    /** `GET /api/community/feed/{postId}` - post detail with comments & replies. */
+    @GET("api/community/feed/{postId}")
+    suspend fun communityPostDetail(
+        @Header("Authorization") authorization: String? = null,
+        @Path("postId") postId: String,
+    ): Response<CommunityPostDetailResponse> = throw UnsupportedOperationException("Fake must override communityPostDetail")
+
+    /** `POST /api/community/feed/{postId}/like` - toggle like on a post. */
+    @POST("api/community/feed/{postId}/like")
+    suspend fun toggleCommunityPostLike(
+        @Header("Authorization") authorization: String? = null,
+        @Path("postId") postId: String,
+    ): Response<CommunityLikeResponse> = throw UnsupportedOperationException("Fake must override toggleCommunityPostLike")
+
+    /** `POST /api/community/feed/{postId}/save` - toggle save/bookmark on a post. */
+    @POST("api/community/feed/{postId}/save")
+    suspend fun toggleCommunityPostSave(
+        @Header("Authorization") authorization: String? = null,
+        @Path("postId") postId: String,
+    ): Response<CommunitySaveResponse> = throw UnsupportedOperationException("Fake must override toggleCommunityPostSave")
+
+    /** `POST /api/community/feed/{postId}/share` - increment share counter on a post. */
+    @POST("api/community/feed/{postId}/share")
+    suspend fun recordCommunityPostShare(
+        @Header("Authorization") authorization: String? = null,
+        @Path("postId") postId: String,
+    ): Response<CommunityShareResponse> = throw UnsupportedOperationException("Fake must override recordCommunityPostShare")
+
+    /** `POST /api/community/feed/{postId}/comments` - add a comment or reply (optional @Veer follow-up). */
+    @POST("api/community/feed/{postId}/comments")
+    suspend fun createCommunityComment(
+        @Header("Authorization") authorization: String? = null,
+        @Path("postId") postId: String,
+        @Body body: CreateCommunityCommentRequest,
+    ): Response<CreateCommunityCommentResponse> = throw UnsupportedOperationException("Fake must override createCommunityComment")
+
+    /** `POST /api/community/feed/comments/{commentId}/like` - toggle like on a comment. */
+    @POST("api/community/feed/comments/{commentId}/like")
+    suspend fun toggleCommunityCommentLike(
+        @Header("Authorization") authorization: String? = null,
+        @Path("commentId") commentId: String,
+    ): Response<CommunityCommentLikeResponse> = throw UnsupportedOperationException("Fake must override toggleCommunityCommentLike")
 
     /** `GET /api/community/feed/mine` - my own posts (auth). */
     @GET("api/community/feed/mine")

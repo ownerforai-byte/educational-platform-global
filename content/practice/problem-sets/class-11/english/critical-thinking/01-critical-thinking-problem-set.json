@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Critical Thinking (NEB questions)",
+  "unitSlug": "critical-thinking",
+  "notes": [
+    "**Qn.** Identify the conclusion and the premise: 'The village well has dried, the yield has halved, and the young have left; therefore the village is dying.'\n**Answer:** Conclusion: **'the village is dying.'** Premises: the well dried, yield halved, youth left (three reasons marked by 'therefore'). Method: conclusions follow markers like therefore/thus/so; premises carry because/since or precede the conclusion. Diagramming premise → conclusion is step one of every analysis item.",
+    "**Qn.** Name the fallacy: 'My opponent says we should fund the park. So she wants to leave our children without schools.'\n**Answer:** **Straw man** — the response attacks a distorted version of the opponent's position (anti-school) instead of the actual claim (fund the park). Full-mark answer: name + quote the distortion + explain that refuting an invented position proves nothing about the real one.",
+    "**Qn.** 'Ice-cream sales rise and drownings rise in the same months, so ice cream causes drowning.' What is wrong, and what is the likely truth?\n**Answer:** **False cause (cum hoc / common-cause error)** — correlation does not establish causation (1). Both rise because of a third factor: **summer heat** sends people to ice cream and to swimming alike (1). Test: is there a mechanism by which ice cream causes drowning? None plausible — the shared cause explains both.",
+    "**Qn.** Identify the hidden assumption: 'Since the new manager shortened meetings, productivity has improved. The meetings policy works.'\n**Answer:** Assumption: **that the meeting change caused the productivity gain** — i.e., no other factor (season, new tools, staff changes) produced it, and productivity was accurately measured before and after. To weaken, show an alternative cause; to strengthen, show productivity tracks only the meeting change. Naming the W (why the evidence supports the claim) is the scored move.",
+    "**Qn.** Is this deduction valid? 'All mountain rivers are cold. The Kali Gandaki is cold. Therefore it is a mountain river.'\n**Answer:** **Invalid** — it affirms the consequent: coldness is a property of mountain rivers, but other rivers can be cold too. The form 'All A are B; x is B; therefore x is A' fails; valid forms are 'All A are B; x is A; therefore x is B' (modus) and its contrapositive. Validity is about form, not about whether the conclusion happens to be true.",
+    "**Qn.** 'A survey of twelve students in one classroom found that 92% prefer online classes, so most Nepali students prefer online classes.' Evaluate the evidence.\n**Answer:** **Hasty generalisation** — the sample (twelve students, one classroom, one school context) is far too small and unrepresentative of 'most Nepali students' (1). Fair sampling needs size, spread (urban/rural, grade levels) and freedom from selection bias (1). The survey may **suggest** a trend worth testing; it cannot establish one.",
+    "**Qn.** Strengthen: 'Because the library's opening hours were extended, reference queries have risen 40%. Extending hours boosts library use.' Which fact helps most?\n**Answer:** A fact showing **the rise tracks the hours change and nothing else**: e.g., 'Queries rose only in evenings after 5 p.m., the newly opened window, while daytime queries stayed flat' (1). That rules out alternative causes and confirms the mechanism. Weakening would be: 'A new online catalogue launched the same month' — an alternative cause. Attack/strengthen the join, not the numbers.",
+    "**Qn.** Distinguish fact, opinion and value claim: 'The bridge opened in 2021. It is the finest bridge in the district. The government should maintain it properly.'\n**Answer:** **'Opened in 2021'** = fact (verifiable) (1). **'Finest bridge'** = opinion (judgement; unfalsifiable without criteria) (0.5). **'Should maintain'** = value claim (prescription — what ought to be, resting on values about public spending) (0.5). Keeping the three sharp is the base skill of evidence evaluation.",
+    "**Qn.** Circular reasoning check: 'The rule is fair because it treats everyone equally; we know it treats everyone equally because the rule is fair.' Explain the defect.\n**Answer:** The conclusion (the rule is fair) is smuggled in as its own premise (it treats everyone equally **because** it is fair) — **circular reasoning**: nothing is actually proven; the argument merely restates itself (1). Repair: supply independent evidence of equal treatment (e.g., disciplinary records showing uniform application).",
+    "**Qn.** A speaker says: 'Either we adopt this policy or the city is ruined.' What should a critical reader ask?\n**Answer:** Ask whether the **false dilemma** holds — are there genuinely only two options, or do intermediate policies exist? (1) Then ask for the mechanism: why would rejecting this exact policy ruin the city specifically? (1) Named + mechanism-questioned, the answer is complete."
+  ],
+  "confusion": [
+    "❌ 'A valid argument must have a true conclusion.' ✅ Validity is about form: premises genuinely guaranteeing the conclusion. A valid argument can have false premises; an invalid one can land on a true conclusion by luck.",
+    "❌ 'Emotional language automatically makes an argument fallacious.' ✅ Pathos is fine when facts accompany it; the fallacy is emotion **instead of** reasons, not emotion in the mix.",
+    "❌ 'One strong example disproves a generalisation.' ✅ A single counter-case can break an 'all' claim, but one confirming example never proves a general rule — sample fairness decides inductive strength."
+  ],
+  "keyPoints": [
+    "Reconstruct every argument: claim → reasons → evidence → hidden assumption (the W).",
+    "Validity = form (deduction); probability = sample quality (induction).",
+    "Fallacy answers: name + quote + explain the specific defect.",
+    "Strengthen/weaken at the assumption level; evidence tests: source, sample, omission, verifiability."
+  ],
+  "formulas": [
+    "Argument map: Premises → [Assumption W] → Conclusion; strengthen = confirm/rule-out alternatives; weaken = break/alternative cause.",
+    "Valid deductive forms: modus ponens (A→B, A, ∴B) and modus tollens (A→B, ¬B, ∴¬A); invalid: affirming the consequent, denying the antecedent.",
+    "Cause test: correlate? mechanism? alternative cause? counter-case? — all four before accepting 'X causes Y'."
+  ],
+  "practiceQuestions": [
+    "Name the fallacy: 'Don't listen to him on taxes; he pays very little himself.'",
+    "Give the strongest weakening fact for: 'Students who join the debate club get better jobs, so clubs cause success.'",
+    "Reconstruct: 'We must act on climate change now, because records show extreme weather is increasing every decade.'"
+  ],
+  "examNotes": [
+    "Critical-thinking items appear inside comprehension ('what does the writer assume'), functional writing (argumentative essays need counter-argument paragraphs) and literature (judging a character's or essayist's reasoning).",
+    "The highest-value habit: never answer 'why' questions with more description — answer with the mechanism (the because-chain) the question demands."
+  ],
+  "summary": "This set trains the analytical core: argument reconstruction, validity vs probability, the fallacy inventory with quote-plus-defect answers, evidence evaluation, and assumption-level strengthen/weaken moves. Each answer demonstrates the naming discipline markers reward."
+}

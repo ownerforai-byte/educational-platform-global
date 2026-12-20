@@ -93,8 +93,17 @@ data class CommunityFeedPostDto(
     val id: String = "",
     val title: String = "",
     val body: String = "",
+    val category: String = "general",
+    val kind: String = "discussion",
     val createdAt: String = "",
+    val updatedAt: String = "",
     val author: CommunityAuthorDto? = null,
+    val likeCount: Int = 0,
+    val likedByYou: Boolean = false,
+    val commentCount: Int = 0,
+    val shareCount: Int = 0,
+    val saveCount: Int = 0,
+    val savedByYou: Boolean = false,
 )
 
 @Serializable
@@ -102,4 +111,99 @@ data class CommunityAuthorDto(
     val id: String = "",
     val fullName: String? = null,
     val username: String? = null,
+    val role: String? = null,
+    val avatarUrl: String? = null,
+)
+
+@Serializable
+data class CreateCommunityPostRequest(
+    val title: String,
+    val body: String,
+    val category: String = "general",
+    val kind: String = "question",
+    val askVeer: Boolean = false,
+)
+
+@Serializable
+data class CreateCommunityPostResponse(
+    val post: CommunityFeedPostDto? = null,
+)
+
+@Serializable
+data class CommunityLikeResponse(
+    val likeCount: Int = 0,
+    val likedByYou: Boolean = false,
+)
+
+@Serializable
+data class CommunitySaveResponse(
+    val saveCount: Int = 0,
+    val savedByYou: Boolean = false,
+)
+
+@Serializable
+data class CommunityShareResponse(
+    val shareCount: Int = 0,
+)
+
+@Serializable
+data class CommunityReplyToDto(
+    val id: String = "",
+    val fullName: String = "",
+    val username: String? = null,
+)
+
+@Serializable
+data class CommunityCommentDto(
+    val id: String = "",
+    val body: String = "",
+    val createdAt: String = "",
+    val updatedAt: String = "",
+    val parentId: String? = null,
+    val replyTo: CommunityReplyToDto? = null,
+    val likeCount: Int = 0,
+    val likedByYou: Boolean = false,
+    val author: CommunityAuthorDto? = null,
+)
+
+@Serializable
+data class CommunityPostDetailDto(
+    val id: String = "",
+    val title: String = "",
+    val body: String = "",
+    val category: String = "general",
+    val createdAt: String = "",
+    val author: CommunityAuthorDto? = null,
+    val likeCount: Int = 0,
+    val likedByYou: Boolean = false,
+    val commentCount: Int = 0,
+    val shareCount: Int = 0,
+    val saveCount: Int = 0,
+    val savedByYou: Boolean = false,
+    val comments: List<CommunityCommentDto> = emptyList(),
+)
+
+@Serializable
+data class CommunityPostDetailResponse(
+    val post: CommunityPostDetailDto? = null,
+    val migrated: Boolean = true,
+)
+
+@Serializable
+data class CreateCommunityCommentRequest(
+    val body: String,
+    val followUpToBot: Boolean = false,
+    val replyToCommentId: String? = null,
+)
+
+@Serializable
+data class CreateCommunityCommentResponse(
+    val comment: CommunityCommentDto? = null,
+    val botReplyPending: Boolean = false,
+)
+
+@Serializable
+data class CommunityCommentLikeResponse(
+    val likeCount: Int = 0,
+    val likedByYou: Boolean = false,
 )

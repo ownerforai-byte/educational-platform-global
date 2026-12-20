@@ -23,7 +23,7 @@ export async function ensureAuthProfile(
     /** First-time signup path — applies the member/owner tier defaults. */
     isSignup?: boolean;
   } = {},
-): Promise<void> {
+): Promise<{ created: boolean }> {
   const owner = isOwnerEmail(options.email);
   const fullName = options.fullName?.trim() || null;
   const email = options.email?.trim() || null;
@@ -88,6 +88,7 @@ export async function ensureAuthProfile(
       console.error("[auth] ensureAuthProfile failed:", error.message);
     }
   }
+  return { created: !doc && !legacyRow };
 }
 
 /**

@@ -83,6 +83,7 @@ function AuthCallbackContent() {
 
         const csrfState = sessionStorage.getItem("neb_oauth_csrf");
         if (!csrfState) throw new Error("Your sign-in session could not be verified. Please try signing in again, or contact support if the problem persists.");
+        const pendingReferral = sessionStorage.getItem("neb_oauth_referral")?.trim() || "";
 
         const response = await apiFetch<OAuthSessionResponse>("/api/auth/oauth/session", {
           method: "POST",
@@ -90,9 +91,11 @@ function AuthCallbackContent() {
           body: JSON.stringify({
             accessToken,
             state: csrfState,
+            ...(pendingReferral ? { referralCode: pendingReferral } : {}),
           }),
         });
         sessionStorage.removeItem("neb_oauth_csrf");
+        sessionStorage.removeItem("neb_oauth_referral");
 
         if (!response.accessToken) throw new Error("The server did not issue an application session.");
         setStoredToken(response.accessToken);
@@ -100,6 +103,7 @@ function AuthCallbackContent() {
         refresh();
         router.replace(tierHomePathFor(response.user));
       } catch (callbackError) {
+        sessionStorage.removeItem("neb_oauth_referral");
         if (callbackError instanceof FirebaseMfaRequiredError) {
           const mfaMessage =
             "Google sign-in needs your SMS verification code. Use email and password on the login page, then enter the code when prompted.";

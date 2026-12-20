@@ -38,6 +38,7 @@ export function GoogleIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 interface SocialAuthButtonsProps {
   mode?: "login" | "signup";
+  referralCode?: string;
   disabled?: boolean;
   onError?: (error: string, detail?: string | null) => void;
 }
@@ -76,6 +77,7 @@ export async function requestOAuthCsrf(): Promise<string> {
 
 export function SocialAuthButtons({
   mode = "login",
+  referralCode,
   disabled = false,
   onError,
 }: SocialAuthButtonsProps) {
@@ -87,6 +89,7 @@ export function SocialAuthButtons({
     setSocialLoading(true);
     onError?.("");
     let redirected = false;
+    const cleanedReferral = referralCode?.trim() || "";
 
     try {
       // Start CSRF handshake immediately, WITHOUT awaiting before signInWithPopup:
@@ -106,13 +109,21 @@ export function SocialAuthButtons({
           if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") {
             void csrfPromise.catch(() => {});
             sessionStorage.removeItem("neb_oauth_csrf");
+            sessionStorage.removeItem("neb_oauth_referral");
             setSocialLoading(false);
             return;
           }
           // If popup is blocked by browser or environment doesn't support it, fall back to redirect
-          if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+          if (
+            err?.code === "auth/popup-blocked" ||
+            err?.code === "auth/operation-not-supported-in-this-environment" ||
+            err?.code === "auth/web-storage-unsupported" ||
+            err?.code === "auth/internal-error"
+          ) {
             const csrfToken = await csrfPromise;
             sessionStorage.setItem("neb_oauth_csrf", csrfToken);
+            if (cleanedReferral) sessionStorage.setItem("neb_oauth_referral", cleanedReferral);
+            else sessionStorage.removeItem("neb_oauth_referral");
             window.location.assign(publicUrl("/auth/callback?firebase_start=1"));
             redirected = true;
             return;
@@ -127,6 +138,8 @@ export function SocialAuthButtons({
 
       if (!idToken) {
         // Fallback to the canonical redirect round-trip through the app callback.
+        if (cleanedReferral) sessionStorage.setItem("neb_oauth_referral", cleanedReferral);
+        else sessionStorage.removeItem("neb_oauth_referral");
         window.location.assign(publicUrl("/auth/callback?firebase_start=1"));
         redirected = true;
         return;
@@ -139,9 +152,11 @@ export function SocialAuthButtons({
         body: JSON.stringify({
           accessToken: idToken,
           state: csrfToken,
+          ...(cleanedReferral ? { referralCode: cleanedReferral } : {}),
         }),
       });
       sessionStorage.removeItem("neb_oauth_csrf");
+      sessionStorage.removeItem("neb_oauth_referral");
 
       if (!response.accessToken) {
         throw new Error("The server did not issue an application session.");
@@ -153,6 +168,7 @@ export function SocialAuthButtons({
       redirected = true;
     } catch (oauthError) {
       sessionStorage.removeItem("neb_oauth_csrf");
+      sessionStorage.removeItem("neb_oauth_referral");
       onError?.(authFailureMessage(oauthError, "oauth"), authFailureDetail(oauthError));
     } finally {
       if (!redirected) setSocialLoading(false);

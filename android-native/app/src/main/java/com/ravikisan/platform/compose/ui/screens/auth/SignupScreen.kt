@@ -48,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -101,8 +102,8 @@ fun SignupScreen(
     // Referral code: pre-filled from an invite deep link (`?ref=<code>`) and
     // editable so a friend can type a code they were given. The server is
     // authoritative — an unknown or self code credits nothing.
-    var referralCode by remember { mutableStateOf(initialReferralCode) }
-    var referralOpen by remember { mutableStateOf(initialReferralCode.isNotBlank()) }
+    var referralCode by rememberSaveable(initialReferralCode) { mutableStateOf(initialReferralCode) }
+    var referralOpen by rememberSaveable(initialReferralCode) { mutableStateOf(initialReferralCode.isNotBlank()) }
     var googleError by remember { mutableStateOf<String?>(null) }
     var googleBusy by remember { mutableStateOf(false) }
     var lastAuthViaGoogle by remember { mutableStateOf(false) }
@@ -112,10 +113,11 @@ fun SignupScreen(
     val completeGoogleSuccess: (GoogleSignInResult.Success) -> Unit = { success ->
         lastAuthViaGoogle = true
         googleError = null
+        val refCode = referralCode.trim().takeIf { it.isNotEmpty() }
         if (success.isFirebaseIdToken) {
-            viewModel.googleFirebaseTokenSignIn(success.idToken)
+            viewModel.googleFirebaseTokenSignIn(success.idToken, refCode)
         } else {
-            viewModel.googleSignIn(success.idToken)
+            viewModel.googleSignIn(success.idToken, refCode)
         }
     }
 
@@ -182,7 +184,12 @@ fun SignupScreen(
         } else {
             googleBusy = true
             scope.launch {
-                when (val credResult = googleSignInManager.signInWithCredentialManager(activity)) {
+                val credResult = runCatching {
+                    googleSignInManager.signInWithCredentialManager(activity)
+                }.getOrElse { err ->
+                    GoogleSignInResult.FallbackNeeded(err.message ?: "Credential Manager failed")
+                }
+                when (credResult) {
                     is GoogleSignInResult.Success -> {
                         googleBusy = false
                         completeGoogleSuccess(credResult)
@@ -192,8 +199,11 @@ fun SignupScreen(
                     }
                     is GoogleSignInResult.FallbackNeeded -> {
                         if (isGooglePlayAvailable) {
-                            val launched = runCatching {
-                                googleSignInLauncher.launch(googleSignInManager.prepareLegacySignInIntent())
+                            val legacyIntent = runCatching {
+                                googleSignInManager.prepareLegacySignInIntent()
+                            }.getOrNull()
+                            val launched = legacyIntent != null && runCatching {
+                                googleSignInLauncher.launch(legacyIntent)
                             }.isSuccess
                             if (!launched) {
                                 googleBusy = false

@@ -57,25 +57,27 @@ class AuthRepository(
      * via [FirebaseAuthBridge], then POSTs it to /api/auth/login with a
      * bounded retry on transient Cloud Functions cold-start failures.
      */
-    suspend fun googleLogin(idToken: String): Result = try {
+    suspend fun googleLogin(idToken: String, referralCode: String? = null): Result = try {
         val firebaseIdToken = firebaseAuth?.signInWithGoogleIdToken(idToken) ?: idToken
-        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken)))
+        val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
+        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken, referralCode = code)))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+        Result.Failure(friendlyAuthErrorMessage(e, isSignup = false))
     }
 
     /**
      * Direct Firebase ID token login (used when FirebaseAuth OAuthProvider already
      * issued the Firebase ID token for Google Sign-In).
      */
-    suspend fun loginWithFirebaseIdToken(firebaseIdToken: String): Result = try {
-        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken)))
+    suspend fun loginWithFirebaseIdToken(firebaseIdToken: String, referralCode: String? = null): Result = try {
+        val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
+        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken, referralCode = code)))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+        Result.Failure(friendlyAuthErrorMessage(e, isSignup = false))
     }
 
     private suspend fun loginWithColdStartRetry(request: LoginRequest): retrofit2.Response<AuthResponse> {

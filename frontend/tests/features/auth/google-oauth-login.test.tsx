@@ -319,4 +319,55 @@ describe("Social login", () => {
     expect(localStorage.getItem("neb_signup_access_outcome")).toBeNull();
     expect(document.cookie).not.toContain("neb_signup_session=");
   });
+
+  it("forwards referralCode on Google signup popup exchange", async () => {
+    mocks.firebaseMode = true;
+    mocks.firebaseGoogleSignIn.mockResolvedValueOnce("firebase-ref-id-token");
+    mocks.apiFetch
+      .mockResolvedValueOnce({ csrfToken: "1".repeat(64) })
+      .mockResolvedValueOnce({
+        user: { id: "user-ref", email: "ref@example.com" },
+        accessToken: "ref-access",
+      });
+
+    render(<SocialAuthButtons mode="signup" referralCode="RN7K9MP2QL4VB8NZ3X" />);
+    fireEvent.click(screen.getByRole("button", { name: /sign up with google/i }));
+
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/home/member"));
+    expect(mocks.apiFetch).toHaveBeenCalledWith("/api/auth/oauth/session", {
+      method: "POST",
+      headers: { "X-CSRF-Token": "1".repeat(64) },
+      body: JSON.stringify({
+        accessToken: "firebase-ref-id-token",
+        state: "1".repeat(64),
+        referralCode: "RN7K9MP2QL4VB8NZ3X",
+      }),
+    });
+  });
+
+  it("forwards neb_oauth_referral from sessionStorage on callback and clears it", async () => {
+    mocks.firebaseMode = true;
+    const state = "2".repeat(64);
+    sessionStorage.setItem("neb_oauth_csrf", state);
+    sessionStorage.setItem("neb_oauth_referral", "RN7K9MP2QL4VB8NZ3X");
+    mocks.firebaseConsumeRedirectResult.mockResolvedValueOnce("firebase-cb-id-token");
+    mocks.apiFetch.mockResolvedValueOnce({
+      user: { id: "user-cb", email: "cb@example.com" },
+      accessToken: "cb-access",
+    });
+
+    render(<AuthCallbackPage />);
+
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/home/member"));
+    expect(mocks.apiFetch).toHaveBeenCalledWith("/api/auth/oauth/session", {
+      method: "POST",
+      headers: { "X-CSRF-Token": state },
+      body: JSON.stringify({
+        accessToken: "firebase-cb-id-token",
+        state,
+        referralCode: "RN7K9MP2QL4VB8NZ3X",
+      }),
+    });
+    expect(sessionStorage.getItem("neb_oauth_referral")).toBeNull();
+  });
 });

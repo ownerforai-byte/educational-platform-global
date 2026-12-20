@@ -104,4 +104,23 @@ describe("generateCommunityAssistantReply", () => {
       generateCommunityAssistantReply({ title: "t", body: "b", category: "general" }),
     ).rejects.toMatchObject({ status: 503 });
   });
+
+  it("highlights the asker's name warmly without discrimination when provided", async () => {
+    tryChatProvider.mockResolvedValue("**Sita** — great question! Here is how it works.");
+
+    const { generateCommunityAssistantReply } = await import("../../src/services/community-ai-reply");
+    await generateCommunityAssistantReply({
+      title: "Why is sky blue?",
+      body: "@Veer please explain Rayleigh scattering",
+      category: "physics",
+      tagged: true,
+      askerName: "Sita Sharma",
+      askerUsername: "sita12",
+    });
+
+    const messages = tryChatProvider.mock.calls[0][1] as Array<{ content: string }>;
+    expect(messages[0].content).toContain("**Sita Sharma**");
+    expect(messages[0].content).toContain("@sita12");
+    expect(messages[0].content).toMatch(/zero discrimination/i);
+  });
 });

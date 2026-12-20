@@ -196,7 +196,12 @@ fun LoginScreen(
         } else {
             googleBusy = true
             scope.launch {
-                when (val credResult = googleSignInManager.signInWithCredentialManager(activity)) {
+                val credResult = runCatching {
+                    googleSignInManager.signInWithCredentialManager(activity)
+                }.getOrElse { err ->
+                    GoogleSignInResult.FallbackNeeded(err.message ?: "Credential Manager failed")
+                }
+                when (credResult) {
                     is GoogleSignInResult.Success -> {
                         googleBusy = false
                         completeGoogleSuccess(credResult)
@@ -206,8 +211,11 @@ fun LoginScreen(
                     }
                     is GoogleSignInResult.FallbackNeeded -> {
                         if (isGooglePlayAvailable) {
-                            val launched = runCatching {
-                                googleSignInLauncher.launch(googleSignInManager.prepareLegacySignInIntent())
+                            val legacyIntent = runCatching {
+                                googleSignInManager.prepareLegacySignInIntent()
+                            }.getOrNull()
+                            val launched = legacyIntent != null && runCatching {
+                                googleSignInLauncher.launch(legacyIntent)
                             }.isSuccess
                             if (!launched) {
                                 googleBusy = false

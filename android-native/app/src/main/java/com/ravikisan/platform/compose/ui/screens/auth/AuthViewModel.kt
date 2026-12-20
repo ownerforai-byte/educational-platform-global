@@ -36,12 +36,12 @@ class AuthViewModel @Inject constructor(
         repository.login(email, password)
     }
 
-    fun googleSignIn(idToken: String) = submit {
-        repository.googleLogin(idToken)
+    fun googleSignIn(idToken: String, referralCode: String? = null) = submit {
+        repository.googleLogin(idToken, referralCode)
     }
 
-    fun googleFirebaseTokenSignIn(firebaseIdToken: String) = submit {
-        repository.loginWithFirebaseIdToken(firebaseIdToken)
+    fun googleFirebaseTokenSignIn(firebaseIdToken: String, referralCode: String? = null) = submit {
+        repository.loginWithFirebaseIdToken(firebaseIdToken, referralCode)
     }
 
     fun signup(fullName: String, email: String, password: String, referralCode: String? = null) = submit {

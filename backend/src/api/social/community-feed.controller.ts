@@ -47,6 +47,7 @@ import {
   generateCommunityAssistantReply,
   generateCommunityFollowUpReply,
 } from "../../services/community-ai-reply";
+import { upgradeLegacyScenicMarkdown } from "../../services/community-bot-nature-image";
 import {
   runCommunityBotDailyPublicPost,
   runCommunityBotProfileDiscoveryPost,
@@ -188,6 +189,8 @@ const postSchema = z.object({
   body: z.string().trim().min(1).max(20000),
   category: z.enum(CATEGORIES),
   kind: z.enum(POST_KINDS).optional().default("discussion"),
+  /** Explicitly ask @Veer to reply publicly once the post is published. */
+  askVeer: z.boolean().optional(),
   quotedPostId: z
     .string()
     .trim()
@@ -414,6 +417,9 @@ async function publishReservedBotThreadReply(opts: {
   question: string;
   /** Human comment that triggered the follow-up; the reply threads under it. */
   parentCommentId?: string | null;
+  askerId?: string | null;
+  askerName?: string | null;
+  askerUsername?: string | null;
 }): Promise<{
   comment: {
     id: string;
@@ -440,6 +446,8 @@ async function publishReservedBotThreadReply(opts: {
       category: opts.post.category,
       question: opts.question,
       priorAssistantReply: priorAssistant,
+      askerName: opts.askerName,
+      askerUsername: opts.askerUsername,
     });
     const now = new Date().toISOString();
     const commentId = randomUUID();
@@ -453,6 +461,15 @@ async function publishReservedBotThreadReply(opts: {
       updated_at: now,
     });
     if (error) return null;
+    if (opts.askerId && opts.askerId !== COMMUNITY_BOT_ID) {
+      void recordSocialNotification({
+        userId: opts.askerId,
+        actorId: COMMUNITY_BOT_ID,
+        kind: "reply",
+        postId: opts.postId,
+        commentId,
+      });
+    }
     const botProfiles = await profilesById([COMMUNITY_BOT_ID]);
     return {
       comment: {
@@ -522,9 +539,13 @@ async function notifyMentionedProfiles(opts: {
  * When a post tags @community-bot, publish one neutral reply.
  * A failed generation leaves the post in place.
  */
-async function publishTaggedBotReply(row: PostRow, approvedBy: string): Promise<void> {
+async function publishTaggedBotReply(
+  row: PostRow,
+  approvedBy: string,
+  opts?: { forceAskVeer?: boolean; askerName?: string | null; askerUsername?: string | null },
+): Promise<void> {
   if (isCommunityBotId(row.author_id)) return;
-  if (!mentionsCommunityBot(`${row.title}\n${row.body}`)) return;
+  if (!opts?.forceAskVeer && !mentionsCommunityBot(`${row.title}\n${row.body}`)) return;
   if (assistantReplyInFlight.has(row.id)) return;
   const existing = await assistantReplyMeta(row.id, row.author_id, null);
   if (existing.posted) return;
@@ -533,11 +554,16 @@ async function publishTaggedBotReply(row: PostRow, approvedBy: string): Promise<
   assistantReplyInFlight.add(row.id);
   try {
     await ensureCommunityBotProfile();
+    const authorProfile = (await profilesById([row.author_id])).get(row.author_id);
+    const askerName = opts?.askerName ?? authorProfile?.full_name ?? null;
+    const askerUsername = opts?.askerUsername ?? authorProfile?.username ?? null;
     const body = await generateCommunityAssistantReply({
       title: row.title,
       body: row.body,
       category: row.category,
       tagged: true,
+      askerName,
+      askerUsername,
     });
     const now = new Date().toISOString();
     const commentId = randomUUID();
@@ -559,7 +585,15 @@ async function publishTaggedBotReply(row: PostRow, approvedBy: string): Promise<
     });
     if (ledgerError && !isMissingTable(ledgerError)) {
       await supabaseAdmin.from("community_feed_comments").delete().eq("id", commentId);
+      return;
     }
+    void recordSocialNotification({
+      userId: row.author_id,
+      actorId: COMMUNITY_BOT_ID,
+      kind: "reply",
+      postId: row.id,
+      commentId,
+    });
   } catch {
     /* The post is already saved. A missed reply can be asked again with Ask AI. */
   } finally {
@@ -648,10 +682,14 @@ function presentPost(
     .filter((file) => file.post_id === row.id && isPublishedAttachment(file))
     .sort((a, b) => String(a.created_at ?? "").localeCompare(String(b.created_at ?? "")));
   const quotedPostId = quotePostIdFromBody(row.body);
+  const rawBody = stripQuoteMarker(row.body);
+  const body = isCommunityBotId(row.author_id)
+    ? upgradeLegacyScenicMarkdown(rawBody, row.title)
+    : rawBody;
   return {
     id: row.id,
     title: row.title,
-    body: stripQuoteMarker(row.body),
+    body,
     quotedPostId: quotedPostId ?? null,
     category: row.category,
     kind: row.kind && POST_KINDS.includes(row.kind as (typeof POST_KINDS)[number])
@@ -1251,9 +1289,12 @@ router.post(
       serverError(res, error, "community-feed");
       return;
     }
-    // Fire-and-forget: the tagged Veer reply is generated in the background so
-    // publishing feels instant. The client polls for the reply once it lands.
-    void publishTaggedBotReply(data as PostRow, user.id).catch((err) => {
+    // Fire-and-forget: the tagged (or askVeer) reply is generated in the
+    // background so publishing feels instant across all tiers.
+    void publishTaggedBotReply(data as PostRow, user.id, {
+      forceAskVeer: parsed.data.askVeer === true,
+      askerName: user.fullName ?? null,
+    }).catch((err) => {
       const errorId = newErrorId();
       logServerError(err, errorId, "community-feed-tagged-reply");
     });
@@ -2781,6 +2822,8 @@ router.post(
           post: found.row,
           question: parsed.data.body,
           parentCommentId: id,
+          askerId: user.id,
+          askerName: user.fullName ?? null,
         }).catch((err) => {
           const errorId = newErrorId();
           logServerError(err, errorId, "community-feed-bot-deferred");

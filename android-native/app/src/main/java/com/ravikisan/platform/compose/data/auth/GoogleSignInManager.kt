@@ -57,15 +57,21 @@ class GoogleSignInManager @Inject constructor(
 ) {
 
     private val webClientId: String by lazy {
-        context.getString(R.string.default_web_client_id)
+        runCatching { context.getString(R.string.default_web_client_id) }
+            .getOrNull()
+            ?.trim()
+            .orEmpty()
     }
 
-    private val googleSignInClient: GoogleSignInClient by lazy {
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(webClientId)
-            .requestEmail()
-            .build()
-        GoogleSignIn.getClient(context, gso)
+    private val googleSignInClient: GoogleSignInClient? by lazy {
+        if (webClientId.isBlank()) return@lazy null
+        runCatching {
+            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(webClientId)
+                .requestEmail()
+                .build()
+            GoogleSignIn.getClient(context, gso)
+        }.getOrNull()
     }
 
     fun isGooglePlayServicesAvailable(): Boolean {
@@ -80,21 +86,28 @@ class GoogleSignInManager @Inject constructor(
      * falls back to [GetSignInWithGoogleOption] explicit account picker.
      */
     suspend fun signInWithCredentialManager(activity: Activity): GoogleSignInResult {
-        val credentialManager = CredentialManager.create(activity)
-        val googleIdOption = GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(webClientId)
-            .setAutoSelectEnabled(false)
-            .build()
+        if (webClientId.isBlank()) {
+            return GoogleSignInResult.FallbackNeeded("Missing default_web_client_id")
+        }
+        return try {
+            val credentialManager = CredentialManager.create(activity)
+            val googleIdOption = GetGoogleIdOption.Builder()
+                .setFilterByAuthorizedAccounts(false)
+                .setServerClientId(webClientId)
+                .setAutoSelectEnabled(false)
+                .build()
 
-        when (val firstPass = requestCredential(activity, credentialManager, googleIdOption)) {
-            is GoogleSignInResult.Success,
-            GoogleSignInResult.Cancelled,
-            is GoogleSignInResult.Error -> return firstPass
-            is GoogleSignInResult.FallbackNeeded -> {
-                val explicitOption = GetSignInWithGoogleOption.Builder(webClientId).build()
-                return requestCredential(activity, credentialManager, explicitOption)
+            when (val firstPass = requestCredential(activity, credentialManager, googleIdOption)) {
+                is GoogleSignInResult.Success,
+                GoogleSignInResult.Cancelled,
+                is GoogleSignInResult.Error -> firstPass
+                is GoogleSignInResult.FallbackNeeded -> {
+                    val explicitOption = GetSignInWithGoogleOption.Builder(webClientId).build()
+                    requestCredential(activity, credentialManager, explicitOption)
+                }
             }
+        } catch (e: Exception) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "Credential Manager failed")
         }
     }
 
@@ -141,15 +154,17 @@ class GoogleSignInManager @Inject constructor(
         }
     }
 
-    fun getSignInIntent(): Intent = googleSignInClient.signInIntent
+    fun getSignInIntent(): Intent? = googleSignInClient?.signInIntent
 
     /**
      * Tier 2 helper: clears any stale failed GMS Sign-In state so the chooser
-     * starts cleanly before returning the sign-in intent.
+     * starts cleanly before returning the sign-in intent (or null to skip
+     * directly to Tier 3 Firebase OAuth when GMS isn't configured).
      */
-    suspend fun prepareLegacySignInIntent(): Intent {
-        runCatching { googleSignInClient.signOut().awaitOAuthTask() }
-        return googleSignInClient.signInIntent
+    suspend fun prepareLegacySignInIntent(): Intent? {
+        val client = googleSignInClient ?: return null
+        runCatching { client.signOut().awaitOAuthTask() }
+        return runCatching { client.signInIntent }.getOrNull()
     }
 
     fun handleSignInResult(data: Intent?): GoogleSignInResult {
@@ -203,6 +218,11 @@ class GoogleSignInManager @Inject constructor(
      * returning a ready-to-verify Firebase ID token directly for `POST /api/auth/login`.
      */
     suspend fun signInWithFirebaseWebOAuth(activity: Activity): GoogleSignInResult {
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            return GoogleSignInResult.Error(
+                "Google sign-in isn't configured for this build. Use email and password for now.",
+            )
+        }
         return try {
             val auth = FirebaseAuth.getInstance()
             val provider = OAuthProvider.newBuilder("google.com")
@@ -280,7 +300,7 @@ class GoogleSignInManager @Inject constructor(
     }
 
     fun signOut() {
-        runCatching { googleSignInClient.signOut() }
+        runCatching { googleSignInClient?.signOut() }
         CoroutineScope(SupervisorJob() + Dispatchers.IO + safeCoroutineExceptionHandler).launch {
             runCatching {
                 CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())

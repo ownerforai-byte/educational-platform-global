@@ -109,18 +109,7 @@ export default function PrivacyPolicy() {
 
       <section>
         <h2>5. Who we share it with (processors)</h2>
-        <p>We do <strong>not sell</strong> personal data. We use these service providers:</p>
-        <table>
-          <thead>
-            <tr><th>Provider</th><th>Handles</th><th>Role</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Supabase</td><td>Accounts, learning data, uploads, password emails</td><td>Processor / host</td></tr>
-            <tr><td>Vercel</td><td>Front-end hosting</td><td>Host</td></tr>
-            <tr><td>Google Firebase (Cloud Functions)</td><td>Back-end API hosting</td><td>Host</td></tr>
-            <tr><td>AI provider (Veer)</td><td>AI prompt/response processing</td><td>Third-party AI</td></tr>
-          </tbody>
-        </table>
+        <p>We do <strong>not sell</strong> personal data.</p>
         <p>
           Data may be processed in <strong>Nepal</strong> and in provider
           regions including the <strong>United States</strong> (API) and{" "}

@@ -17,9 +17,9 @@ export function isCommunityBotId(id: string): boolean {
   return id === COMMUNITY_BOT_ID;
 }
 
-/** True when the text tags the community bot, e.g. `@community-bot`. */
+/** True when the text tags the community bot, e.g. `@veer`, `@VeerAI`, `@community-bot`. */
 export function mentionsCommunityBot(text: string): boolean {
-  return /(?:^|[^\w@])@(?:community-bot|veer(?:-ai)?)\b/i.test(text);
+  return /(?:^|[^\w@])@(?:community-bot|veer(?:[-_]?ai)?)\b/i.test(text);
 }
 
 /** @deprecated Use {@link isCommunityBotId} */

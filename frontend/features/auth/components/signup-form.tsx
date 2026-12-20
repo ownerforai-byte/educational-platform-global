@@ -172,6 +172,7 @@ export function SignupForm() {
 
       <SocialAuthButtons
         mode="signup"
+        referralCode={referralCode}
         disabled={loading}
         onError={(msg, detail) => {
           setError(msg);

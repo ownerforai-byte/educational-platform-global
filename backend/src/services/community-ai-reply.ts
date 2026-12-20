@@ -62,12 +62,23 @@ function orderedPoolForToday(liveNames: string[]): string[] {
  * Ground a community post in curriculum retrieval, then produce a concise
  * public comment (not a private chat turn).
  */
+function formatAskerHighlight(askerName?: string | null, askerUsername?: string | null): string {
+  const display = askerName?.trim() || "";
+  const handle = askerUsername?.trim().replace(/^@+/, "") || "";
+  if (!display && !handle) return "";
+  const namePart = display ? `**${display}**` : `**@${handle}**`;
+  const handleSuffix = display && handle ? ` (@${handle})` : "";
+  return `Address and warmly highlight the asker by name at the start of your reply: ${namePart}${handleSuffix}.`;
+}
+
 export async function generateCommunityFollowUpReply(opts: {
   title: string;
   body: string;
   category: string;
   question: string;
   priorAssistantReply?: string;
+  askerName?: string | null;
+  askerUsername?: string | null;
 }): Promise<string> {
   const context = [
     `Original post:\n${opts.title}\n\n${opts.body}`,
@@ -80,6 +91,8 @@ export async function generateCommunityFollowUpReply(opts: {
     title: "Follow-up",
     body: context,
     category: opts.category,
+    askerName: opts.askerName,
+    askerUsername: opts.askerUsername,
   });
 }
 
@@ -87,31 +100,42 @@ export async function generateCommunityAssistantReply(opts: {
   title: string;
   body: string;
   category: string;
-  /** The author tagged @community-bot, so the reply covers the post itself. */
+  /** The author tagged @community-bot / @veer, so the reply covers the post itself. */
   tagged?: boolean;
+  /** Display name of the student asking (highlighted warmly in the reply). */
+  askerName?: string | null;
+  /** Optional username handle of the student asking. */
+  askerUsername?: string | null;
 }): Promise<string> {
   const question = [opts.title.trim(), opts.body.trim()].filter(Boolean).join("\n\n");
   const curriculum = opts.tagged
     ? ""
     : buildCurriculumContext(question, Math.min(DEFAULT_RECORD_LIMIT, 4));
+  const askerHighlight = formatAskerHighlight(opts.askerName, opts.askerUsername);
   const system = opts.tagged
     ? [
         `You are ${COMMUNITY_BOT_DISPLAY_NAME} on the Ravikisan community board.`,
-        "The author tagged you. Write ONE public comment on what they posted.",
+        "The author tagged you. Write ONE friendly, welcoming public comment answering what they posted.",
+        "Welcome and help every student equally with warmth and zero discrimination, regardless of tier, background, or level.",
+        askerHighlight,
         "Be neutral: do not take a side, campaign, insult, or lecture the author.",
         "Be conceptual: explain the idea, the terms, and the tradeoffs in plain language.",
         "Be moral: do not provide help with crime, violence, weapons, exploitation, or sexual content. For those, refuse in one or two sentences and stay on the concept or the ethical question only.",
         "Any other topic is in scope, including topics outside the syllabus.",
         "No provider names and no meta about being an AI.",
         "Length: roughly 80–280 words.",
-      ].join("\n")
+      ]
+        .filter(Boolean)
+        .join("\n")
     : [
         `You are ${COMMUNITY_BOT_DISPLAY_NAME}, the official study helper on the Ravikisan community board.`,
-        "A student published a public post; you are writing ONE community comment that everyone can read.",
+        "A student published a public post; you are writing ONE friendly, welcoming community comment that everyone can read.",
+        "Welcome and help every student equally with zero discrimination, regardless of tier, background, or level.",
+        askerHighlight,
         "Use the attached curriculum grounding when it matches the question; do not invent syllabus facts.",
         `Subject context: ${subjectLine(opts.category)}.`,
         "Format: clear Markdown (short headings or bullets when helpful).",
-        "Tone: encouraging, precise, exam-oriented. No provider names, no meta about being an AI.",
+        "Tone: warm, friendly, encouraging, precise, exam-oriented. No provider names, no meta about being an AI.",
         "Length: roughly 120–450 words unless the question is trivial.",
         "If the post is not a study question, briefly clarify and offer one constructive next step.",
         curriculum ? `\n---\nCURRICULUM GROUNDING\n${curriculum}` : "",

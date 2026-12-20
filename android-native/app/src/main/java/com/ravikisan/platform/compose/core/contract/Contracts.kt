@@ -34,6 +34,7 @@ data class LoginRequest(
     val email: String? = null,
     val password: String? = null,
     val idToken: String? = null,
+    val referralCode: String? = null,
 )
 
 @Serializable

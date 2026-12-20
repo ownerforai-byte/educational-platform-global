@@ -1,0 +1,63 @@
+{
+  "title": "Grammar & Vocabulary — Language and Grammar",
+  "confusion": [
+    "❌ 'The verb agrees with the noun nearest to it.' ✅ The verb agrees with the true subject: 'The box of toys **is** heavy', 'The quality of these mangoes **is** excellent' — intervening phrases never control the verb.",
+    "❌ 'Present perfect can be used with finished time words like yesterday or last year.' ✅ Present perfect connects past to present and refuses finished time markers: 'I **have seen** him today' is fine; 'I have seen him yesterday' is wrong — use simple past.",
+    "❌ 'Passive voice is just a different way to write — any tense works with be + past participle.' ✅ The auxiliary *be* carries the whole tense: 'were written' (past), 'will be written' (future), 'have been written' (perfect). Losing the tense on *be* loses the meaning.",
+    "❌ 'Synonyms mean words can be swapped anywhere.' ✅ Synonyms overlap, they do not equal: 'big', 'large' and 'great' share size meaning but 'a great man' ≠ 'a big man'. Choose by collocation and register, never by dictionary equivalence."
+  ],
+  "notes": [
+    "**Tenses:** Twelve tense forms reduce to three times × four aspects. Decide by meaning, not by the time word alone: simple past seals finished time ('visited yesterday'), present perfect links past to now without a finished-time word ('has visited twice'), past perfect orders two past events ('the train had left before we reached'), and continuous forms stress duration in progress. The most costly NEB error is tense shift inside one sentence — set the frame tense first and keep it.",
+    "**Subject-Verb Agreement:** Core rule: singular subject → singular verb. Then the traps: 'each/every + singular'; 'one of the + plural + who/that' takes a plural verb ('one of the boys who **are** absent') but 'the only one of the + plural + who' takes singular; 'either/or, neither/nor, not only/but also' agree with the **nearer** subject; collective nouns are singular as a body, plural as members ('the committee **has** decided' vs 'the committee **are** arguing'); money, time and distance measure as single units ('Ten rupees **is** enough').",
+    "**Modifiers:** A modifier must sit beside what it modifies. 'Walking along the road, the hills appeared beautiful' dangles — the hills do not walk. Also watch misplaced modifiers: 'Only she explained the lesson' (she alone) vs 'She explained only the lesson' (nothing else). Comparative logic: 'Kathmandu is larger than any city in Nepal' is illogical (Kathmandu is in Nepal) — it must be 'than any **other** city'.",
+    "**Voice:** Active → passive recipe: object becomes subject; verb becomes *be (in the original tense) + past participle*; agent joins with *by* (often omitted when unknown or obvious). Intransitive verbs have no passive ('He arrived' — never 'He was arrived'). Some verbs are always passive in exam use: 'He was killed', 'She is interested'. Double-object verbs allow two passives: 'She gave me a pen' → 'I was given a pen' / 'A pen was given to me'.",
+    "**Narration:** Three shifts at once when the reporting verb is past: **pronouns** to the reporter's viewpoint, **tense** back one step (present → past, past → past perfect, will → would, can → could), and **deictics** (now → then, today → that day, here → there, this → that). Questions become statements ('Where do you live?' → he asked me where I **lived**) and imperatives become reported commands with to-infinitive ('Don't make noise' → he told us **not to make** noise). Universal truths keep the present tense.",
+    "**Clauses:** Adjective clauses modify nouns and use who/whom/whose/which/that/where; adverb clauses give time (when, while, after), reason (because, since), condition (if, unless), contrast (although, though), result (so…that). Remember: no double conjunctions — 'Although… but' and 'Because… therefore' in one clause pair are errors; keep one connector. Non-defining clauses take commas, defining ones do not.",
+    "**Prepositions and Conjunctions:** Prepositions are collocations to be learned whole: arrive **at/in**, married **to**, prefer X **to** Y, angry **with** someone **about/at** something, consist **of**, depend **on**, suffer **from**. Conjunctions join equals: coordinating (and, but, or, so) join like structures; correlative pairs (both/and, either/or, neither/nor, not only/but also) demand parallel grammar on both sides.",
+    "**Phrasal Verbs and Word Power:** High-frequency NEB sets: give up, put off, put up with, look after, look into, carry out, bring up, set off, run out of, get over. Word power items test roots and affixes:spect (see) → inspect, respect, spectator, prospective; dict (say) → dictate, dictionary, predict. Learn roots in families — one root unlocks five exam words."
+  ],
+  "tables": [
+    {
+      "caption": "Right vs wrong: the eight grammar errors NEB markers see most often",
+      "headers": ["Area", "✅ Correct", "❌ Wrong"],
+      "rows": [
+        ["Agreement", "One of the players who **are** injured rested.", "One of the players who **is** injured rested."],
+        ["Tense", "The train **had left** before we **reached** the station.", "The train **left** before we **had reached** the station."],
+        ["Dangling modifier", "Walking home, **I** saw the accident.", "Walking home, **the accident** was seen by me."],
+        ["Comparative", "She is **taller than any other** student.", "She is taller than any student."],
+        ["Collocation", "They **discussed** the issue.", "They discussed **about** the issue."],
+        ["Double connector", "**Although** he tried, he failed.", "Although he tried, **but** he failed."],
+        ["Narration", "She said she **was** busy.", "She said she **is** busy."],
+        ["Passive", "Letters **were written** by her.", "Letters **was written** by her."]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Convert active to passive correctly",
+      "steps": [
+        "Find the object of the active verb — it becomes the new subject.",
+        "Put be in the same tense as the original verb.",
+        "Add the past participle of the main verb.",
+        "Add the agent with by, or drop it if unknown or unimportant.",
+        "Check the sentence still means the same and that the verb is transitive."
+      ]
+    },
+    {
+      "label": "Change direct speech to indirect speech",
+      "steps": [
+        "Choose the reporting verb (said, told, asked, advised…) to match the sentence type.",
+        "Convert punctuation: statements take that, questions take if/whether or the question word, imperatives take to-infinitive.",
+        "Shift pronouns to the reporter's point of view.",
+        "Back-shift the tense if the reporting verb is past; shift time and place words.",
+        "Re-read for natural word order — reported questions are statements, not questions."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Tense timeline map — three times crossed with four aspects",
+      "searchQuery": "english verb tenses chart timeline present past future simple continuous perfect diagram"
+    }
+  ]
+}
