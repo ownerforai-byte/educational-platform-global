@@ -183,6 +183,16 @@
       "concept": "Limiting reagent in kitchen",
       "question": "You have 10 eggs and 3 cups of flour; one cake needs 2 eggs + 1 cup flour. How many cakes — and why does chemistry's limiting reagent decide everything from factories to airbags?",
       "solution": "3 cakes (flour runs out; 4 eggs strand unused) — product is set by the scarcest input RATIO, not the biggest pile. Industry lives by this: excess cheap reactant (air's O₂) drives costly ones to full conversion; airbags meter NaN₃ against fixed gas volume. The limiting reagent is the bottleneck principle in chemical dress: output = min over inputs of (available ÷ required). Find the flour, find the future."
+    },
+    {
+      "id": "prac-che11-fund-app",
+      "type": "practical",
+      "marks": 3,
+      "difficulty": "easy",
+      "unitSlug": "fundamentals-of-applied-chemistry",
+      "concept": "Why soap fails in hard water",
+      "question": "A soap sample lathers freely in rain water but forms a sticky scum with a tube-well sample. What is dissolved in the well water, how is each kind of hardness removed, and which laboratory titration measures the total hardness?",
+      "solution": "The well water carries **Ca²⁺ and Mg²⁺ ions** in solution. Soap (sodium stearate) swaps its Na⁺ for these ions and precipitates an insoluble **calcium/magnesium stearate scum** before any lather can form — the lather appears only after all Ca²⁺/Mg²⁺ is used up. **Temporary hardness** comes from Ca(HCO₃)₂ / Mg(HCO₃)₂ and is removed simply by **boiling** (the bicarbonates decompose to insoluble carbonates). **Permanent hardness** comes from sulphates and chlorides (CaSO₄, MgCl₂) and is removed chemically — by adding **washing soda** (Na₂CO₃) or by ion-exchange resin. Total hardness is found by **complexometric titration with EDTA** (standard Na₂EDTA) using Eriochrome Black-T indicator at pH ≈ 10: at the end point colour changes wine-red → blue, and hardness in ppm = V(EDTA) × M(EDTA) × 10⁵ / V(sample). Hardness in units of CaCO₃: 1 ppm = 1 mg L⁻¹ CaCO₃. Detergents (sodium alkyl sulphonates) do not form scum with Ca²⁺/Mg²⁺, which is why they clean better than soap in hard water."
     }
   ]
 }
