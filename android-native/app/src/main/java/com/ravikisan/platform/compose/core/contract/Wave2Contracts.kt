@@ -78,6 +78,18 @@ data class FeedbackData(
 @Serializable
 data class FeedbackResponse(val ok: Boolean, val data: FeedbackData)
 
+/** `POST /api/user/support-requests` body (backend schema is strict). */
+@Serializable
+data class SupportRequestDto(
+    val kind: String,
+    val message: String,
+    val category: String? = null,
+    val rating: Int? = null,
+)
+
+@Serializable
+data class SupportRequestResponse(val message: String)
+
 @Serializable
 data class PlatformStatusService(
     val api: String,

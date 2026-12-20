@@ -118,6 +118,22 @@ fun MindmapScreen(
         }
 
         item {
+            // Grade first: the catalog is per class dir, so without this row a
+            // subject showed one grade's units and the other grade's were gone.
+            SectionKicker("Grade")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MindmapViewModel.CLASSES.forEach { klass ->
+                    val active = klass.dir == state.activeClass
+                    FilterChip(
+                        selected = active,
+                        onClick = { viewModel.selectClass(klass.dir) },
+                        label = { Text(klass.label) },
+                    )
+                }
+            }
+        }
+
+        item {
             SectionKicker("Choose a subject")
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MindmapViewModel.SUBJECTS.forEach { subject ->
@@ -146,7 +162,7 @@ fun MindmapScreen(
 
         item {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                SectionKicker("${MindmapViewModel.SUBJECTS.firstOrNull { it.slug == state.activeSubject }?.name.orEmpty()} · ${state.units.size} units")
+                SectionKicker("${MindmapViewModel.CLASSES.firstOrNull { it.dir == state.activeClass }?.label.orEmpty()} · ${MindmapViewModel.SUBJECTS.firstOrNull { it.slug == state.activeSubject }?.name.orEmpty()} · ${state.units.size} units")
                 if (state.catalogLoading) RnListCardSkeleton(count = 3, showBottomBar = false)
             }
             OutlinedTextField(

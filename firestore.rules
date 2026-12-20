@@ -165,6 +165,18 @@ service cloud.firestore {
       }
     }
     
+    // ===== FEEDBACK QUEUE =====
+    // Server-only (written by the backend admin SDK, read by the confirmation
+    // Cloud Function). Clients never touch these documents.
+
+    match /feedback_queue/{docId} {
+      allow read, write: if false;
+    }
+
+    match /feedback_queue_counters/{docId} {
+      allow read, write: if false;
+    }
+
     // ===== DEFAULT DENY =====
     
     match /{document=**} {

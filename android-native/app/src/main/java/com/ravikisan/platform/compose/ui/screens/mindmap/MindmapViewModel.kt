@@ -27,13 +27,28 @@ import javax.inject.Inject
  */
 data class MindmapSubject(val slug: String, val name: String, val emoji: String, val tag: String)
 
-data class MindmapUnit(val id: String, val title: String, val path: String)
+/**
+ * A class row in the picker. The catalog is keyed by manifest class dir
+ * (`class-11` / `class-12`) — without this selector a subject's Grade 11 and
+ * Grade 12 units merged into one list, and one unit slug could only ever open
+ * one of the two maps.
+ */
+data class MindmapClass(val dir: String, val label: String)
+
+data class MindmapUnit(
+    val id: String,
+    val title: String,
+    val path: String,
+    /** Maps filed under this unit (the unit map plus its topic maps). */
+    val mapCount: Int = 1,
+)
 
 data class MindmapUiState(
     val loading: Boolean = true,
     val signedIn: Boolean = false,
     val error: String? = null,
     val activeSubject: String = "physics",
+    val activeClass: String = MindmapViewModel.DEFAULT_CLASS,
     val units: List<MindmapUnit> = emptyList(),
     val activeUnitId: String? = null,
     val unitSearch: String = "",
@@ -59,6 +74,7 @@ data class MindmapUiState(
 class MindmapViewModel @Inject constructor(
     private val repository: ClusterEMindmapRepository,
     private val session: SessionStore,
+    private val bundledUnits: com.ravikisan.platform.compose.ui.screens.study.BundledUnitSource,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(MindmapUiState())
@@ -76,16 +92,26 @@ class MindmapViewModel @Inject constructor(
         else _state.value = _state.value.copy(error = "Sign in to explore visual mindmaps.")
     }
 
+    /** Grade 11 / Grade 12 — reloads the catalog for the chosen class. */
+    fun selectClass(dir: String) {
+        if (dir == _state.value.activeClass) return
+        _state.value = _state.value.copy(activeClass = dir)
+        selectSubject(_state.value.activeSubject)
+    }
+
     fun selectSubject(slug: String) {
         if (!session.isSignedIn) return
         _state.value = _state.value.copy(
             activeSubject = slug, units = emptyList(), activeUnitId = null,
             unitSearch = "", nodeSearch = "", catalogLoading = true, tree = null, error = null,
         )
+        val classDir = _state.value.activeClass
         viewModelScope.launch {
-            repository.loadCatalog(subject = slug).fold(
-                onSuccess = { page ->
-                    val units = groupUnits(page.items)
+            // Full catalog: the repository drains the cursor, so every unit of
+            // the subject is present rather than just the first 50 map files.
+            repository.loadCatalog(classDir = classDir, subject = slug).fold(
+                onSuccess = { rows ->
+                    val units = groupUnits(rows)
                     _state.value = _state.value.copy(catalogLoading = false, units = units)
                     units.firstOrNull()?.let { selectUnit(it.id) }
                 },
@@ -175,19 +201,65 @@ class MindmapViewModel @Inject constructor(
         }?.id
     }
 
+    /**
+     * Rows → one picker entry per unit.
+     *
+     * A unit's own map (`mindmap.json`, no `topicSlug`) is the entry that
+     * opens; its topic maps ride along under it. The label prefers the
+     * official NEB unit title for that slug, so the picker reads "Kinematics"
+     * instead of a file slug; unknown slugs fall back to a humanized form and
+     * then to the map's own title.
+     */
     private fun groupUnits(items: List<MobileMindmapItemDto>): List<MindmapUnit> {
         val byUnit = LinkedHashMap<String, MutableList<MobileMindmapItemDto>>()
         for (row in items) {
             val key = row.unit ?: row.subject
             byUnit.getOrPut(key) { mutableListOf() }.add(row)
         }
+        val titles = unitTitles()
         return byUnit.map { (unit, rows) ->
             val rep = rows.firstOrNull { it.topicSlug == null } ?: rows.first()
-            MindmapUnit(id = unit, title = rep.title, path = rep.id)
+            MindmapUnit(
+                id = unit,
+                title = titles[unit] ?: humanizeUnit(unit).ifBlank { rep.title },
+                path = rep.id,
+                mapCount = rows.size,
+            )
         }
     }
 
+    /**
+     * Official NEB unit titles for the selected class, keyed by unit slug,
+     * across every subject. Read from the bundled `syllabus/syllabus-tree.json`
+     * — the same source the subject hub lists units from — so the picker and
+     * the hub can never disagree about a unit's name or order. Empty when the
+     * asset is unavailable, which just falls back to the humanized slug.
+     */
+    private fun unitTitles(): Map<String, String> {
+        val classSlug = "${_state.value.activeClass}-notes"
+        val titles = LinkedHashMap<String, String>()
+        for (subject in SUBJECTS) {
+            runCatching { bundledUnits.units(classSlug, subject.slug, 0) }
+                .getOrDefault(emptyList())
+                .forEach { unit -> if (unit.slug.isNotBlank() && unit.title.isNotBlank()) titles[unit.slug] = unit.title }
+        }
+        return titles
+    }
+
+    /** `refraction-at-curved-mirror` → `Refraction At Curved Mirror`. */
+    private fun humanizeUnit(slug: String): String =
+        slug.split('-', '_')
+            .filter { it.isNotBlank() }
+            .joinToString(" ") { part -> part.replaceFirstChar { c -> if (c.isLowerCase()) c.titlecase() else c.toString() } }
+
     companion object {
+        /** Grade selector shown above the subject row. */
+        val CLASSES: List<MindmapClass> = listOf(
+            MindmapClass("class-11", "Class 11"),
+            MindmapClass("class-12", "Class 12"),
+        )
+        const val DEFAULT_CLASS = "class-11"
+
         /** app/(app)/mindmap/page.tsx SUBJECTS config (color as ARGB). */
         val SUBJECTS: List<MindmapSubject> = listOf(
             MindmapSubject("physics", "Physics", "⚛️", "Mechanics · Waves · Modern"),

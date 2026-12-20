@@ -335,6 +335,14 @@ interface RnApi {
     @GET("api/mobile/feedback")
     suspend fun mobileFeedback(): Response<com.ravikisan.platform.compose.core.contract.FeedbackResponse>
 
+    /** `POST /api/user/support-requests` - delivers feedback to the owner's inbox. */
+    @POST("api/user/support-requests")
+    suspend fun submitSupportRequest(
+        @Header("Authorization") authorization: String? = null,
+        @Body body: com.ravikisan.platform.compose.core.contract.SupportRequestDto,
+    ): Response<com.ravikisan.platform.compose.core.contract.SupportRequestResponse> =
+        throw UnsupportedOperationException("Fake must override submitSupportRequest")
+
     @GET("api/mobile/status")
     suspend fun mobileStatus(): Response<com.ravikisan.platform.compose.core.contract.PlatformStatusResponse>
 

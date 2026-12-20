@@ -125,6 +125,36 @@ function collectSourceFiles() {
   return found;
 }
 
+/**
+ * Every source file under content/visuals/mindmaps, as corpus paths.
+ *
+ * WHY: the manifest carries mindmap entries too (780 of them) but this script
+ * only ever refreshed `notes/concepts/**`, so a mindmap edit on disk —
+ * including the 65 `root` trees added by
+ * scripts/build/backfill-mindmap-roots.mjs on 2026-12-20 — never reached the
+ * manifest, and the mobile mindmap catalog kept serving stale entries.
+ * Mindmap `notes` lines stay guarded by the teaching-line loss gate.
+ */
+function collectMindmapFiles() {
+  const base = path.join(SRC, "visuals", "mindmaps");
+  const found = new Map();
+  if (!fs.existsSync(base)) return found;
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(abs);
+      } else if (entry.isFile() && entry.name.endsWith(".json") && !entry.name.startsWith("_")) {
+        const rel = path.relative(SRC, abs).split(path.sep).join("/");
+        found.set(rel, abs);
+      }
+    }
+  };
+  walk(base);
+  return found;
+}
+
 function main() {
   const sourceFiles = collectSourceFiles();
   const manifest = fs.existsSync(MANIFEST)
@@ -144,11 +174,15 @@ function main() {
 
   // 1. Retain existing entries in their current order; refresh the
   //    notes/concepts ones from disk, prune the ones whose file is gone.
+  //    Mindmap entries are refreshed from disk too (collectMindmapFiles):
+  //    the pre-built `root` trees the native canvas renders live there.
   let pruned = 0;
   let deduped = 0;
+  const mindmapFiles = collectMindmapFiles();
   for (const item of manifest) {
     const isCorpus = typeof item.path === "string" && item.path.startsWith("notes/concepts/");
-    if (!isCorpus) {
+    const isMindmap = typeof item.path === "string" && item.path.startsWith("visuals/mindmaps/");
+    if (!isCorpus && !isMindmap) {
       next.push(item);
       continue;
     }
@@ -158,9 +192,16 @@ function main() {
       deduped += 1;
       continue;
     }
-    const file = sourceFiles.get(item.path);
+    const familyFiles = isCorpus ? sourceFiles : mindmapFiles;
+    const file = familyFiles.get(item.path);
     if (!file) {
-      pruned += 1;
+      // Prune only corpus entries; a mindmap whose file moved is not silently
+      // dropped — the append step below adds whatever is on disk.
+      if (isCorpus) {
+        pruned += 1;
+        continue;
+      }
+      next.push(item);
       continue;
     }
     const data = JSON.parse(fs.readFileSync(file, "utf-8"));

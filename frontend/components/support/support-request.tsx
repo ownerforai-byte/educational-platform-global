@@ -5,22 +5,30 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-client";
 import { useSession } from "@/features/auth/hooks/use-session";
 
-export function SupportRequest({ kind, floating = false }: { kind: "account_deletion" | "ai_report"; floating?: boolean }) {
+export function SupportRequest({ kind, floating = false }: { kind: "account_deletion" | "ai_report" | "feedback"; floating?: boolean }) {
   const [message, setMessage] = useState("");
+  const [category, setCategory] = useState("Content correction");
+  const [rating, setRating] = useState("");
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const { user, isLoading } = useSession();
   const deletion = kind === "account_deletion";
+  const feedback = kind === "feedback";
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isLoading || !user) return;
     setPending(true); setStatus(""); setError("");
     try {
       const result = await apiFetch<{ message: string }>("/api/user/support-requests", {
-        method: "POST", body: JSON.stringify({ kind, message }),
+        method: "POST",
+        body: JSON.stringify({
+          kind,
+          message,
+          ...(feedback && rating ? { category, rating: Number(rating) } : feedback ? { category } : {}),
+        }),
       });
-      setStatus(result.message); setMessage("");
+      setStatus(result.message); setMessage(""); setRating("");
     } catch {
       setError("Your request was not confirmed. Retry, sign in if needed, or email ravikisan1814@gmail.com.");
     } finally { setPending(false); }
@@ -30,24 +38,41 @@ export function SupportRequest({ kind, floating = false }: { kind: "account_dele
       ? "fixed bottom-24 right-4 z-[100] w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-border bg-card text-sm shadow-xl"
       : "my-4 rounded-xl border border-border bg-card p-4 text-sm"}>
       <summary className={floating ? "cursor-pointer list-none p-3 font-semibold" : "cursor-pointer font-semibold"}>
-        {deletion ? "Request account deletion" : "Report AI content"}
+        {feedback ? "Send feedback" : deletion ? "Request account deletion" : "Report AI content"}
       </summary>
       <form onSubmit={submit} className={floating
         ? "absolute bottom-full right-0 mb-2 max-h-[70vh] w-full space-y-3 overflow-y-auto rounded-xl border border-border bg-card p-4 text-sm shadow-xl"
         : "mt-3 space-y-3"}>
-        <p>{deletion
-          ? "Request deletion of your account and associated data. Support will verify your identity before deletion; submitting this form does not immediately delete data."
-          : "Paste the offensive or unsafe AI answer and describe the problem. Support uses reports to review content and improve filtering."}</p>
+        <p>{feedback
+          ? "Tell us what to fix or improve. This form emails your message to the platform owner; no response time is guaranteed."
+          : deletion
+            ? "Request deletion of your account and associated data. Support will verify your identity before deletion; submitting this form does not immediately delete data."
+            : "Paste the offensive or unsafe AI answer and describe the problem. Support uses reports to review content and improve filtering."}</p>
         {isLoading
           ? <p>Checking sign-in status…</p>
           : user
             ? <p>Your account ID, email and this message are sent to support. Include only information needed to handle your request.</p>
             : <p>Sign in to submit this request. <Link href="/login" className="underline">Sign in</Link>.</p>}
-        <label className="block">{deletion ? "Deletion request details" : "AI content and reason"}
+        {feedback && (
+          <div className="flex flex-wrap gap-3">
+            <label className="block flex-1 min-w-40">Category
+              <select value={category} onChange={event => setCategory(event.target.value)} className="mt-1 block w-full rounded border border-border bg-background p-2">
+                {["Content correction", "Suggest a topic", "Bug report", "Feature request", "Other"].map(c => <option key={c}>{c}</option>)}
+              </select>
+            </label>
+            <label className="block">Rating (optional)
+              <select value={rating} onChange={event => setRating(event.target.value)} className="mt-1 block rounded border border-border bg-background p-2">
+                <option value="">No rating</option>
+                {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{"★".repeat(n)} ({n}/5)</option>)}
+              </select>
+            </label>
+          </div>
+        )}
+        <label className="block">{feedback ? "Your feedback" : deletion ? "Deletion request details" : "AI content and reason"}
           <textarea required minLength={10} maxLength={4000} value={message} onChange={event => setMessage(event.target.value)} className="mt-1 block min-h-24 w-full rounded border border-border bg-background p-2" />
         </label>
         {deletion && <label className="flex items-center gap-3 p-3 rounded border border-transparent hover:border-border hover:bg-muted/50 cursor-pointer transition-colors"><input type="checkbox" required className="w-5 h-5 cursor-pointer accent-primary" />I want support to delete my account and associated data after verification.</label>}
-        <button type="submit" disabled={pending || isLoading || !user} className="min-h-12 rounded bg-primary px-4 py-3 font-medium text-primary-foreground disabled:opacity-50">{pending ? "Sending…" : "Send request"}</button>
+        <button type="submit" disabled={pending || isLoading || !user} className="min-h-12 rounded bg-primary px-4 py-3 font-medium text-primary-foreground disabled:opacity-50">{pending ? "Sending…" : feedback ? "Send feedback" : "Send request"}</button>
         {status && <p role="status">{status}</p>}
         {error && <p role="alert">{error}</p>}
       </form>

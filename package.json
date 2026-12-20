@@ -87,6 +87,8 @@
     "content:practical:check": "node scripts/build/build-practical-corpus.mjs --check",
     "content:supplemental": "node scripts/build/build-supplemental-index.mjs",
     "content:supplemental:check": "node scripts/build/build-supplemental-index.mjs --check",
+    "content:mindmap-roots": "node scripts/build/backfill-mindmap-roots.mjs",
+    "content:mindmap-roots:check": "node scripts/build/backfill-mindmap-roots.mjs --check",
     "content:doctor": "npx tsx frontend/scripts/content/doctor.ts",
     "graphify": "node scripts/graphify.mjs",
     "graphify:update": "node scripts/graphify.mjs update .",

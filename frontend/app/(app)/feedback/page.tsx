@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquare, ArrowLeft, ExternalLink } from "lucide-react";
+import { SupportRequest } from "@/components/support/support-request";
 
 export const metadata: Metadata = {
   title: "Feedback",
@@ -54,6 +55,8 @@ export default function FeedbackPage() {
         </div>
       </div>
 
+      <SupportRequest kind="feedback" />
+
       <div className="grid gap-3 sm:grid-cols-2">
         {CATEGORIES.map((c) => (
           <Link
@@ -74,9 +77,9 @@ export default function FeedbackPage() {
 
       <div className="rounded-2xl border border-border bg-muted/40 p-5">
         <p className="text-sm text-muted-foreground">
-          All feedback is routed through the contact channel. There
-          is no automated form that pretends to send — your report goes to a real
-          person who reads it. Include as much detail as you can.
+          The form above emails your message to the platform owner
+          (ravikisan1814@gmail.com) from your signed-in account. No guaranteed
+          response time; include as much detail as you can.
         </p>
       </div>
 
