@@ -6,7 +6,11 @@
     "❌ 'Temperature measures the total kinetic energy of the molecules.' ✅ It measures the **average** translational kinetic energy per molecule, $\\bar E=\\tfrac32k_BT$.",
     "❌ 'Heat flows from a hotter body because heat is a substance.' ✅ Heat flows because a temperature difference is a non-equilibrium (random energy transfer) condition; the driving quantity is the temperature difference $\\Delta T$.",
     "❌ 'The Zeroth law is a consequence of the second law.' ✅ The Zeroth law is the independent basis that makes temperature — and temperature scales — well defined.",
-    "❌ 'Ice at 0 °C and water at 0 °C have the same energy.' ✅ Water contains $3.36\\times10^{5}\\ \\text{J kg}^{-1}$ MORE (latent heat of fusion) — phase change energy is not seen by a thermometer."
+    "❌ 'Ice at 0 °C and water at 0 °C have the same energy.' ✅ Water contains $3.36\\times10^{5}\\ \\text{J kg}^{-1}$ MORE (latent heat of fusion) — phase change energy is not seen by a thermometer.",
+    "❌ 'In an isothermal process no heat is exchanged.' ✅ In an isothermal process $\\Delta U=0$, so $Q=W$ — all the heat becomes work. It is the *adiabatic* process that has $Q=0$.",
+    "❌ 'In an adiabatic process the temperature stays constant.' ✅ Adiabatic means $Q=0$, so $\\Delta U=-W$: the temperature changes whenever work is done.",
+    "❌ 'The first law forbids every perpetual motion machine.' ✅ The first law forbids a machine that creates energy (PMM1); the second law forbids one that converts heat completely into work (PMM2).",
+    "❌ 'Entropy can decrease, so the second law is wrong.' ✅ Entropy may decrease locally, but the entropy of the universe increases in every spontaneous process: $\\Delta S_{\\text{universe}}>0$."
   ],
   "notes": [
     "**Molecular picture:** matter consists of molecules in continuous random motion. **Thermal (internal) energy** is the total kinetic and potential energy of all its molecules. **Temperature** is a measure of the *average translational kinetic energy* per molecule, $\\bar E_k\\propto T$ (with $T$ in kelvin).",
@@ -16,7 +20,11 @@
     "**Zeroth law of thermodynamics:** if body A is in thermal equilibrium with body C and body B is in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. Its consequence: there is a single property called **temperature** that has the same value for every pair of bodies in thermal equilibrium — these three laws form the basis of temperature measurement.",
     "**Mercury thermometer — thermal equilibrium at work:** the bulb and the mercury column exchange heat with the body being measured until they reach the same temperature ($T_{\\text{thermometer}}=T_{\\text{body}}$). Only *after* thermal equilibrium is the length of the mercury column a reliable measure of the body's temperature. Hence a clinical thermometer is left in place for about one minute.",
     "**Thermometric property:** a measurable property X that varies monotonically with temperature — mercury-column length, resistance, pressure of a fixed mass of gas, thermoelectric emf. Calibration: $T = T_0 + \\dfrac{X-X_0}{X_{100}-X_0}\\times 100°$ (linear interpolation between the ice point and the steam point).",
-    "**Temperature scales:** $T(\\text{K}) = t(°\\text{C}) + 273.15$; $T(°\\text{F}) = \\tfrac95 t(°\\text{C}) + 32$; the triple point of water is $273.16$ K $=0.01°$C."
+    "**Temperature scales:** $T(\\text{K}) = t(°\\text{C}) + 273.15$; $T(°\\text{F}) = \\tfrac95 t(°\\text{C}) + 32$; the triple point of water is $273.16$ K $=0.01°$C.",
+    "**First law of thermodynamics:** $\\Delta Q=\\Delta U+\\Delta W$ — the heat supplied to a gas partly raises its internal energy and partly does external work. It is energy conservation written for heat and work.",
+    "**Four gas processes:** isochoric (constant $V$, $W=0$), isobaric (constant $p$, $W=p\\Delta V$), isothermal (constant $T$, $\\Delta U=0$ so $Q=W=nRT\\ln(V_2/V_1)$) and adiabatic ($Q=0$, $\\Delta U=-W$ with $pV^\\gamma=\\text{constant}$).",
+    "**Second law and entropy:** heat never flows spontaneously from a colder to a hotter body, and the entropy of the universe always increases in a spontaneous process, $\\Delta S=\\Delta Q/T$. The first law says *what can happen*; the second law says *which way*.",
+    "**Carnot engine:** the efficiency of a reversible engine working between a source at $T_1$ and a sink at $T_2$ is $\\eta=1-\\dfrac{T_2}{T_1}$, independent of the working substance. No real engine reaches it."
   ],
   "tables": [
     {
@@ -109,6 +117,36 @@
           "C = (5/9)(F − 32)"
         ]
       ]
+    },
+    {
+      "caption": "The laws of thermodynamics",
+      "headers": [
+        "Law",
+        "Statement",
+        "Consequence"
+      ],
+      "rows": [
+        [
+          "Zeroth",
+          "Bodies in equilibrium with a third body are in equilibrium with each other",
+          "Temperature is a well-defined quantity"
+        ],
+        [
+          "First",
+          "ΔQ = ΔU + ΔW",
+          "Energy is conserved across heat and work"
+        ],
+        [
+          "Second",
+          "Heat cannot flow spontaneously from cold to hot",
+          "No heat engine reaches 100% efficiency"
+        ],
+        [
+          "Third",
+          "Entropy approaches a minimum as temperature approaches absolute zero",
+          "Absolute zero is unattainable"
+        ]
+      ]
     }
   ],
   "flows": [
@@ -129,6 +167,24 @@
         "Apply T = 100 × (X − X₀)/(X₁₀₀ − X₀).",
         "State the scale and the least count of the instrument."
       ]
+    },
+    {
+      "label": "Apply the first law to a gas process",
+      "steps": [
+        "Identify the process: isochoric, isobaric, isothermal or adiabatic.",
+        "Write what happens to Q and W in that process.",
+        "Use ΔU = Q − W, watching the sign of the work done by the gas.",
+        "Cross-check with the ideal gas relation whenever the temperature changes."
+      ]
+    },
+    {
+      "label": "Judge whether a proposed process is possible",
+      "steps": [
+        "Check energy conservation with the first law.",
+        "Check the direction of heat flow with the second law.",
+        "Compare the claimed efficiency with the Carnot limit rather than with 100%.",
+        "Name the law that rules the process out if it fails."
+      ]
     }
   ],
   "diagrams": [
@@ -143,6 +199,10 @@
     {
       "caption": "Mercury thermometer in thermal equilibrium with a body",
       "searchQuery": "mercury thermometer thermal equilibrium working principle diagram"
+    },
+    {
+      "caption": "pV diagram for isothermal and adiabatic processes",
+      "searchQuery": "pV diagram isothermal adiabatic process physics class 11"
     }
   ],
   "keyPoints": [
@@ -150,20 +210,32 @@
     "Direction of heat flow is always from higher to lower temperature.",
     "Zeroth law makes temperature a well-defined property shared at equilibrium — the working basis of the mercury thermometer.",
     "A thermometer reads the object's temperature only when both are in thermal equilibrium.",
-    "Two bodies in thermal equilibrium share the same temperature, not the same heat."
+    "Two bodies in thermal equilibrium share the same temperature, not the same heat.",
+    "The first law is energy conservation written for heat and work; the second law fixes the direction of spontaneous change.",
+    "Work done by a gas equals the area under its pV curve.",
+    "No real engine reaches the Carnot efficiency set by the two reservoir temperatures."
   ],
   "formulas": [
     "$\\bar E_k=\\tfrac32k_BT$ (average translational KE per molecule)",
     "$T(\\text{K})=t(°\\text{C})+273.15$",
     "$T(°\\text{F})=\\tfrac95 t(°\\text{C})+32$",
     "$T=100\\times\\dfrac{X-X_0}{X_{100}-X_0}$ (calibration)",
-    "$Q=mc\\Delta T$ (heat transferred without phase change)"
+    "$Q=mc\\Delta T$ (heat transferred without phase change)",
+    "$\\Delta U=Q-W$ (first law)",
+    "$W=p\\Delta V$ (isobaric)",
+    "$W=nRT\\ln\\dfrac{V_2}{V_1}$ (isothermal)",
+    "$\\eta=1-\\dfrac{T_2}{T_1}$ (Carnot efficiency)",
+    "$C_p-C_v=R$ (ideal gas)",
+    "$pV^\\gamma=\\text{constant}$ (adiabatic)"
   ],
   "examples": [
     "A 60 kg student at 37 °C has $\\bar E_k=\\tfrac32k_BT=\\tfrac32(1.38\\times10^{-23})(310)=6.4\\times10^{-21}\\ \\text{J}$ per molecule.",
     "A pan of water at 80 °C (mass 2 kg) and a cup at 90 °C (mass 0.2 kg): the pan holds far more internal energy because Q ∝ mcΔT.",
     "A thermometer reads X = 6.0 cm at the ice point and 9.5 cm at the steam point; at the unknown temperature X = 8.0 cm, so $T = 100\\times\\dfrac{8.0-6.0}{9.5-6.0}=57°$C.",
-    "Body temperature 37.0 °C = 310.15 K = 98.6 °F."
+    "Body temperature 37.0 °C = 310.15 K = 98.6 °F.",
+    "A gas absorbs 500 J and does 200 J of work: $\\Delta U=500-200=300\\ \\text{J}$.",
+    "An engine working between 500 K and 300 K cannot exceed $\\eta=1-300/500=40\\%$.",
+    "Compressing a gas adiabatically raises its temperature although no heat is exchanged ($Q=0$, $\\Delta U=-W>0$)."
   ],
   "mcqs": [
     "Heat flows spontaneously from: (a) a cold body to a hot body (b) a hot body to a cold body (c) only in solids (d) never — Answer: (b).",
@@ -171,6 +243,9 @@
     "Temperature is directly proportional to: (a) the total kinetic energy (b) the average molecular kinetic energy (c) the mass (d) the volume — Answer: (b).",
     "A clinical thermometer is held in the mouth for about a minute because: (a) mercury is heavy (b) heat transfer is slow (c) thermal equilibrium must be reached (d) it must be sterilised — Answer: (c).",
     "The SI unit of heat is: (a) kelvin (b) watt (c) joule (d) newton — Answer: (c).",
-    "Two bodies are in thermal equilibrium when they have equal: (a) heat (b) mass (c) temperature (d) specific heat — Answer: (c)."
+    "Two bodies are in thermal equilibrium when they have equal: (a) heat (b) mass (c) temperature (d) specific heat — Answer: (c).",
+    "In an isothermal process for an ideal gas: (a) ΔU = 0 (b) Q = 0 (c) W = 0 (d) ΔT is large — Answer: (a).",
+    "The efficiency of a Carnot engine depends only on: (a) the working substance (b) the two reservoir temperatures (c) the engine size (d) the pressure — Answer: (b).",
+    "For an adiabatic process: (a) Q = 0 (b) W = 0 (c) ΔU = 0 (d) ΔT = 0 — Answer: (a)."
   ]
 }

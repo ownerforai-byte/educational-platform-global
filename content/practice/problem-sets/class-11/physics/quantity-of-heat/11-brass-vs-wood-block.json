@@ -1,13 +1,13 @@
 {
-  "title": "Q: Brass vs wooden block â€” which cools faster, and why does this matter for 'water equivalent'?",
+  "title": "Q: Brass vs wooden block — which cools faster, and why does this matter for 'water equivalent'?",
   "unitSlug": "quantity-of-heat",
   "topicSlug": "specific-latent-heat-of-fusion-and-vaporization",
   "topicTitle": "Specific latent heat of fusion and vaporization",
   "relevance": 94,
   "notes": [
-    "**Setup:** a brass block (100 g) and a wooden block (100 g) are both initially at 100Â°C and left in the same room",
-    "Wood has a much lower thermal conductivity and typically a lower specific heat capacity than brass, but under Newton's Law of Cooling the key factor is mÂ·c: a lower mÂ·c means a faster rate of temperature fall for the same rate of heat loss",
-    "This is exactly why 'water equivalent' is useful â€” instead of tracking each material's own c, every object can be converted to 'an equivalent mass of water' (W = mc/c_w), letting heat calculations for mixtures of different materials be done as if everything were water",
+    "**Setup:** a brass block (100 g) and a wooden block (100 g) are both initially at 100°C and left in the same room",
+    "Wood has a much lower thermal conductivity and typically a lower specific heat capacity than brass, but under Newton's Law of Cooling the key factor is m·c: a lower m·c means a faster rate of temperature fall for the same rate of heat loss",
+    "This is exactly why 'water equivalent' is useful — instead of tracking each material's own c, every object can be converted to 'an equivalent mass of water' (W = mc/c_w), letting heat calculations for mixtures of different materials be done as if everything were water",
     "A 100 g brass block and a 100 g wooden block, both at 100°C in the same room, do not cool at the same rate. Newton's law makes the rate of fall proportional to K/(mc) times the excess.",
     "If the surfaces were identical, the block with the smaller specific heat would have the smaller mc and would lose temperature faster. Wood's specific heat and its poor conductivity both matter in a real block, because the inside of the wood does not stay at one temperature as easily as brass.",
     "For a body that is all at one temperature, the mc factor is the one the law names. A smaller heat capacity means each joule that leaves causes a larger drop in temperature."

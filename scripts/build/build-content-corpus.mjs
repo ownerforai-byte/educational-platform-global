@@ -145,10 +145,17 @@ function main() {
   // 1. Retain existing entries in their current order; refresh the
   //    notes/concepts ones from disk, prune the ones whose file is gone.
   let pruned = 0;
+  let deduped = 0;
   for (const item of manifest) {
     const isCorpus = typeof item.path === "string" && item.path.startsWith("notes/concepts/");
     if (!isCorpus) {
       next.push(item);
+      continue;
+    }
+    // A manifest is an index — one path, one entry. The shipped file carried
+    // notes/concepts/class-11/physics/work-energy-and-power/02-power.json twice.
+    if (kept.has(item.path)) {
+      deduped += 1;
       continue;
     }
     const file = sourceFiles.get(item.path);
@@ -204,11 +211,11 @@ function main() {
   }
 
   console.log(
-    `content corpus: ${sourceFiles.size} source files · ${added.length} added · ${refreshed} refreshed · ${unchanged} unchanged · ${pruned} stale pruned · ${next.length} entries total`,
+    `content corpus: ${sourceFiles.size} source files · ${added.length} added · ${refreshed} refreshed · ${unchanged} unchanged · ${pruned} stale pruned · ${deduped} duplicate entries dropped · ${next.length} entries total`,
   );
 
   if (CHECK_ONLY) {
-    const drift = added.length + refreshed + pruned;
+    const drift = added.length + refreshed + pruned + deduped;
     if (drift > 0) {
       console.error(`DRIFT: the corpus manifest is out of date (${drift} changes pending).`);
       process.exit(1);

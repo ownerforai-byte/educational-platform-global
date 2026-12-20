@@ -1,11 +1,11 @@
 {
-  "title": "Parallelogram Law â€” Worked Examples",
+  "title": "Parallelogram Law — Worked Examples",
   "unitSlug": "vectors",
   "topicSlug": "triangle-parallelogram-and-polygon-laws-of-vectors",
   "topicTitle": "Triangle, parallelogram and polygon laws of vectors",
   "relevance": 94,
   "notes": [
-    "**Q1. Two equal vectors have a resultant equal in magnitude to either vector. Find the angle between them.** Let $P=Q=x$ and $R=x$. Then $x^2=x^2+x^2+2x^2\\cos\\theta \\Rightarrow \\cos\\theta=-\\tfrac12 \\Rightarrow \\theta=120Â°$.",
+    "**Q1. Two equal vectors have a resultant equal in magnitude to either vector. Find the angle between them.** Let $P=Q=x$ and $R=x$. Then $x^2=x^2+x^2+2x^2\\cos\\theta \\Rightarrow \\cos\\theta=-\\tfrac12 \\Rightarrow \\theta=120°$.",
     "**Q2. Two equal vectors are inclined at angle $\\theta$ to each other. Show that the angle $\\alpha$ between the resultant and each vector is $\\theta/2$.** With $P=Q$: $\\tan\\alpha=\\dfrac{Q\\sin\\theta}{Q+Q\\cos\\theta}=\\dfrac{\\sin\\theta}{1+\\cos\\theta}$. Using half-angle identities $\\sin\\theta=2\\sin(\\theta/2)\\cos(\\theta/2)$ and $1+\\cos\\theta=2\\cos^2(\\theta/2)$, this simplifies to $\\tan\\alpha=\\tan(\\theta/2)$, so $\\alpha=\\theta/2$.",
     "The parallelogram law gives the resultant of two vectors P and Q with angle θ between them: R^2 = P^2 + Q^2 + 2PQ cosθ. The direction from P satisfies tanα = Q sinθ / (P + Q cosθ).",
     "If the vectors are equal and the resultant equals either of them, set P = Q = R = x. Then x^2 = x^2 + x^2 + 2x^2 cosθ, so cosθ = −1/2 and θ = 120°.",

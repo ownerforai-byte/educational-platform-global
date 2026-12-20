@@ -1,12 +1,12 @@
 {
-  "title": "Dot Product â€” Worked Examples",
+  "title": "Dot Product — Worked Examples",
   "unitSlug": "vectors",
   "topicSlug": "collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors",
   "topicTitle": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
   "relevance": 94,
   "notes": [
     "**Q1. Find $|\\vec{A}|$, $|\\vec{B}|$, $|\\vec{A}+\\vec{B}|$ and $|\\vec{A}-\\vec{B}|$ for $\\vec{A}=5\\hat{i}+4\\hat{j}$ and $\\vec{B}=4\\hat{i}+6\\hat{j}$.** $|\\vec{A}|=\\sqrt{5^2+4^2}=\\sqrt{41}$. $|\\vec{B}|=\\sqrt{4^2+6^2}=\\sqrt{16+36}=\\sqrt{52}$. $\\vec{A}+\\vec{B}=9\\hat{i}+10\\hat{j} \\Rightarrow |\\vec{A}+\\vec{B}|=\\sqrt{81+100}=\\sqrt{181}$. $\\vec{A}-\\vec{B}=\\hat{i}-2\\hat{j} \\Rightarrow |\\vec{A}-\\vec{B}|=\\sqrt{1+4}=\\sqrt5$.",
-    "**Q2. Find the angle between $\\vec{a}=2\\hat{i}+3\\hat{j}+4\\hat{k}$ and $\\vec{c}=2\\hat{i}+3\\hat{j}-4\\hat{k}$.** $\\vec{a}\\cdot\\vec{c}=2(2)+3(3)+4(-4)=4+9-16=-3$. $|\\vec{a}|=|\\vec{c}|=\\sqrt{4+9+16}=\\sqrt{29}$ (both vectors have the same magnitude here). $\\cos\\theta=\\dfrac{-3}{29}\\approx-0.103 \\Rightarrow \\theta\\approx95.9Â°$ (obtuse, since the dot product is negative).",
+    "**Q2. Find the angle between $\\vec{a}=2\\hat{i}+3\\hat{j}+4\\hat{k}$ and $\\vec{c}=2\\hat{i}+3\\hat{j}-4\\hat{k}$.** $\\vec{a}\\cdot\\vec{c}=2(2)+3(3)+4(-4)=4+9-16=-3$. $|\\vec{a}|=|\\vec{c}|=\\sqrt{4+9+16}=\\sqrt{29}$ (both vectors have the same magnitude here). $\\cos\\theta=\\dfrac{-3}{29}\\approx-0.103 \\Rightarrow \\theta\\approx95.9°$ (obtuse, since the dot product is negative).",
     "The magnitude of a vector aî + bĵ + ck̂ is sqrt(a^2 + b^2 + c^2). For A = 5î + 4ĵ, |A| = sqrt(25 + 16) = sqrt(41). For B = 4î + 6ĵ, |B| = sqrt(16 + 36) = sqrt(52).",
     "A + B = 9î + 10ĵ, so |A + B| = sqrt(81 + 100) = sqrt(181). A − B = î − 2ĵ, so |A − B| = sqrt(1 + 4) = sqrt(5).",
     "The dot product uses components: A·B = 5×4 + 4×6 = 20 + 24 = 44. The angle between A and B then satisfies cosφ = 44 / sqrt(41×52).",

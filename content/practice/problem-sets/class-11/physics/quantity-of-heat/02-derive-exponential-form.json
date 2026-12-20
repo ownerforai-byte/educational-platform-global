@@ -5,12 +5,13 @@
   "topicTitle": "Newton's law of cooling",
   "relevance": 100,
   "notes": [
-    "Starting from âˆ’mcÂ·(dÎ¸/dt) = K(Î¸ âˆ’ Î¸â‚€), separate variables: dÎ¸/(Î¸ âˆ’ Î¸â‚€) = âˆ’(K/mc) dt",
-    "Integrating from Î¸â‚ at t = 0 to Î¸ at time t: ln[(Î¸ âˆ’ Î¸â‚€)/(Î¸â‚ âˆ’ Î¸â‚€)] = âˆ’(K/mc)t",
-    "**Result:** Î¸ âˆ’ Î¸â‚€ = (Î¸â‚ âˆ’ Î¸â‚€)Â·e^(âˆ’Kt/mc) â€” temperature approaches the surrounding temperature exponentially, never crossing it",
+    "Starting from −mc·(dθ/dt) = K(θ − θ₀), separate variables: dθ/(θ − θ₀) = −(K/mc) dt",
+    "Integrating from θ₁ at t = 0 to θ at time t: ln[(θ − θ₀)/(θ₁ − θ₀)] = −(K/mc)t",
+    "**Result:** θ − θ₀ = (θ₁ − θ₀)·e^(−Kt/mc) — temperature approaches the surrounding temperature exponentially, never crossing it",
     "The derivation starts from the rate statement −mc dθ/dt = K (θ − θ0). The left side is the heat lost by a body whose temperature is falling, written per unit time.",
     "Divide both sides by (θ − θ0) and by −mc: dθ / (θ − θ0) = −(K/mc) dt. The variables are now separated.",
-    "Integrate the left side from the initial temperature θ1 to the later temperature θ, and the right side from t = 0 to t. The integral of dθ/(θ − θ0) is a natural logarithm of the excess."
+    "Integrate the left side from the initial temperature θ1 to the later temperature θ, and the right side from t = 0 to t. The integral of dθ/(θ − θ0) is a natural logarithm of the excess.",
+    "That gives ln[(θ − θ0)/(θ1 − θ0)] = −(K/mc) t. The constant of integration is fixed by θ = θ1 at t = 0, which makes the logarithm zero."
   ],
   "confusion": [
     "Do not integrate θ itself if the denominator is the excess.",

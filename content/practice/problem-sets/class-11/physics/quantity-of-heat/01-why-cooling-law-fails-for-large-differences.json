@@ -5,8 +5,8 @@
   "topicTitle": "Newton's law of cooling",
   "relevance": 100,
   "notes": [
-    "The law assumes (Î¸ âˆ’ Î¸â‚€) is small â€” typically within about 30Â°C of the surroundings â€” and that cooling happens mainly by natural convection and radiation, not forced convection",
-    "For large differences, radiative loss actually follows the Stefanâ€“Boltzmann law, where the rate depends on (Î¸â´ âˆ’ Î¸â‚€â´), not simply (Î¸ âˆ’ Î¸â‚€), so the linear approximation breaks down",
+    "The law assumes (θ − θ₀) is small — typically within about 30°C of the surroundings — and that cooling happens mainly by natural convection and radiation, not forced convection",
+    "For large differences, radiative loss actually follows the Stefan–Boltzmann law, where the rate depends on (θ⁴ − θ₀⁴), not simply (θ − θ₀), so the linear approximation breaks down",
     "Newton's law replaces the heat-loss rate by K times the excess temperature. That linear replacement is fitted to natural convection and to radiation only when the excess is small, typically within about 30°C of the room.",
     "The Stefan–Boltzmann law says a surface radiates power proportional to the fourth power of its absolute temperature. The net radiative loss between a body and the room is proportional to θ^4 − θ0^4, with temperatures in kelvin.",
     "θ^4 − θ0^4 factors as (θ − θ0) times a polynomial in the temperatures. When θ is close to θ0 that polynomial is nearly constant, and the loss looks linear. When θ is far above θ0 the polynomial changes and the linear law fails.",

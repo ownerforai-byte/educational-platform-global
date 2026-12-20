@@ -5,8 +5,8 @@
   "topicTitle": "Newton's law of cooling",
   "relevance": 94,
   "notes": [
-    "The solution Î¸ âˆ’ Î¸â‚€ = (Î¸â‚ âˆ’ Î¸â‚€)Â·e^(âˆ’Kt/mc) is an exponential decay â€” it approaches zero asymptotically as t â†’ âˆž, but never equals exactly zero for any finite time",
-    "Physically, as Î¸ gets very close to Î¸â‚€, the driving temperature difference (Î¸ âˆ’ Î¸â‚€) shrinks toward zero, so the rate of heat loss also shrinks toward zero â€” cooling effectively stalls near room temperature well before the math says it's 'finished'",
+    "The solution θ − θ₀ = (θ₁ − θ₀)·e^(−Kt/mc) is an exponential decay — it approaches zero asymptotically as t → ∞, but never equals exactly zero for any finite time",
+    "Physically, as θ gets very close to θ₀, the driving temperature difference (θ − θ₀) shrinks toward zero, so the rate of heat loss also shrinks toward zero — cooling effectively stalls near room temperature well before the math says it's 'finished'",
     "The solution θ − θ0 = (θ1 − θ0) e^(−t/τ) is positive for every finite t if the body starts above room temperature. An exponential e^(−t/τ) reaches zero only in the limit t → infinity.",
     "So the mathematical temperature never becomes exactly θ0 at a time you can write down. It gets as close as you like if you wait long enough.",
     "The physical reason is in the rate equation itself. The rate of fall is proportional to the remaining excess. As the excess shrinks, the rate shrinks, so the last part of the fall takes longer and longer.",

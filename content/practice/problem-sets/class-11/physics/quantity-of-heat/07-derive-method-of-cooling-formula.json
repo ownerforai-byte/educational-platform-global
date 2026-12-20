@@ -5,13 +5,14 @@
   "topicTitle": "Newton's law of cooling",
   "relevance": 82,
   "notes": [
-    "Start from the identical-conditions result: mâ‚câ‚(dÎ¸/dt)â‚ = mâ‚‚câ‚‚(dÎ¸/dt)â‚‚",
-    "Replace each cooling rate with its time-based form: (dÎ¸/dt)â‚ = Î”Î¸/tâ‚ and (dÎ¸/dt)â‚‚ = Î”Î¸/tâ‚‚, where Î”Î¸ is the same fixed temperature range for both liquids",
-    "Substituting and cancelling Î”Î¸ from both sides: mâ‚câ‚/tâ‚ = mâ‚‚câ‚‚/tâ‚‚",
-    "**Solving for the unknown:** câ‚‚ = (mâ‚câ‚Â·tâ‚‚)/(mâ‚‚Â·tâ‚) â€” only masses, water's known câ‚, and the two cooling times are needed",
+    "Start from the identical-conditions result: m₁c₁(dθ/dt)₁ = m₂c₂(dθ/dt)₂",
+    "Replace each cooling rate with its time-based form: (dθ/dt)₁ = Δθ/t₁ and (dθ/dt)₂ = Δθ/t₂, where Δθ is the same fixed temperature range for both liquids",
+    "Substituting and cancelling Δθ from both sides: m₁c₁/t₁ = m₂c₂/t₂",
+    "**Solving for the unknown:** c₂ = (m₁c₁·t₂)/(m₂·t₁) — only masses, water's known c₁, and the two cooling times are needed",
     "Under identical cooling conditions, two liquids that fall through the same temperature interval lose heat in proportion to their heat capacities. The one with the larger heat capacity takes longer. The times therefore replace the rates, and the unknown specific heat is read from the two masses, the known specific heat and the two times.",
     "The working relations are m1 c1 / t1 = m2 c2 / t2 for the same temperature range and c2 = m1 c1 t2 / (m2 t1). Name each symbol, convert the data into SI units, and only then substitute.",
-    "Derive c2 = m1 c1 t2 / (m2 t1) from equal rates of heat loss over the same temperature interval. Identical conditions give m1 c1 (Δθ/t1) = m2 c2 (Δθ/t2). Δθ is the same and cancels."
+    "Derive c2 = m1 c1 t2 / (m2 t1) from equal rates of heat loss over the same temperature interval. Identical conditions give m1 c1 (Δθ/t1) = m2 c2 (Δθ/t2). Δθ is the same and cancels.",
+    "m1 c1 / t1 = m2 c2 / t2. c2 = m1 c1 t2 / (m2 t1). The surface, the room and the temperature interval must match, or the cancellation is not valid."
   ],
   "confusion": [
     "A symbol is not a number until the unit is named.",

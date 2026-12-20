@@ -36,9 +36,11 @@
  *   • `notes/concepts/**` and every other section of the manifest are left
  *     exactly as they are — `build-content-corpus.mjs` owns those.
  *
- * Usage:  node scripts/build/build-supplemental-index.mjs [--check] [--refresh] [--allow-note-loss]
+ * Usage:  node scripts/build/build-supplemental-index.mjs [--check] [--refresh[=substr]] [--allow-note-loss]
  *   --check            report drift and exit 1 instead of writing (CI guard).
  *   --refresh          re-read existing managed entries from disk too.
+ *   --refresh=substr   only re-read entries whose path contains `substr`
+ *                      (e.g. `--refresh=class-11/physics` after a repair pass).
  *   --allow-note-loss  accept a deliberate deletion of authored lines.
  */
 
@@ -51,7 +53,9 @@ const SRC = path.join(ROOT, "content");
 const MANIFEST = path.join(ROOT, "frontend", "public", "data", "content", "manifest.json");
 const SYLLABUS = path.join(ROOT, "frontend", "lib", "core", "syllabus.ts");
 const CHECK_ONLY = process.argv.includes("--check");
-const REFRESH = process.argv.includes("--refresh");
+const refreshArg = process.argv.find((a) => a === "--refresh" || a.startsWith("--refresh="));
+const REFRESH = Boolean(refreshArg);
+const REFRESH_FILTER = refreshArg?.includes("=") ? refreshArg.slice("--refresh=".length) : "";
 const ALLOW_NOTE_LOSS = process.argv.includes("--allow-note-loss");
 
 /** Families this script owns. Keep in sync with the readers' prefix checks. */
@@ -211,9 +215,11 @@ function main() {
   const unreadable = [];
   const next = [];
   const kept = new Set();
+  const seenPaths = new Set();
   let unchanged = 0;
   let refreshed = 0;
   let pruned = 0;
+  let deduped = 0;
   const contentLosses = [];
 
   // `notes/theory/**` entries are emitted as one block, in syllabus chapter
@@ -227,6 +233,14 @@ function main() {
   // 1. Existing entries keep their order. Non-managed sections are untouched;
   //    managed ones are pruned when their file is gone, refreshed only on request.
   for (const item of manifest) {
+    if (typeof item.path === "string" && seenPaths.has(item.path)) {
+      // The shipped manifest carried one path twice
+      // (notes/concepts/class-11/physics/work-energy-and-power/02-power.json).
+      // A manifest is an index: one path, one entry.
+      deduped += 1;
+      continue;
+    }
+    if (typeof item.path === "string") seenPaths.add(item.path);
     if (!isManaged(item.path)) {
       next.push(item);
       continue;
@@ -238,7 +252,8 @@ function main() {
     }
     kept.add(item.path);
     let entry = item;
-    if (!REFRESH) {
+    const wantRefresh = REFRESH && (!REFRESH_FILTER || item.path.includes(REFRESH_FILTER));
+    if (!wantRefresh) {
       unchanged += 1;
     } else {
       const data = JSON.parse(fs.readFileSync(file, "utf-8"));
@@ -316,11 +331,12 @@ function main() {
 
   console.log(
     `supplemental index: ${files.size} managed files · ${added.length} added · ${refreshed} refreshed · ` +
-      `${unchanged} unchanged · ${pruned} stale pruned · ${unreadable.length} unreadable · ${next.length} entries total`,
+      `${unchanged} unchanged · ${pruned} stale pruned · ${deduped} duplicate entries dropped · ` +
+      `${unreadable.length} unreadable · ${next.length} entries total`,
   );
 
   if (CHECK_ONLY) {
-    const drift = added.length + refreshed + pruned;
+    const drift = added.length + refreshed + pruned + deduped;
     if (drift > 0) {
       console.error(`DRIFT: the content manifest is missing/stale for ${drift} supplemental file(s).`);
       process.exit(1);
