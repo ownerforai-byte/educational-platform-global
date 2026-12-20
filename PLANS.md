@@ -1,5 +1,15 @@
 # Ravikisan's Platform | App architecture plan
 
+## Android 1.0.011 (70) · 21 December 2026
+
+Codex completed the Android and API implementation. Release verification is in progress.
+
+- Home links to Learn, My Notes, Community, My Space and Help & Support. Existing route access checks still apply.
+- Community keeps the public feed and lounge separate from Friends and Chats. Students exchange a code and accept a request before sharing messages or revision challenges.
+- Help & Support groups the searchable guide, contact form and ticket history. Owners can answer tickets from the same inbox. Owners have no special access to friend chats.
+- The API authorizes each read and write. Firestore holds membership, ticket subjects, state, revision pointers and encryption keys. R2 holds encrypted message pages. A conflicting update leaves the current revision intact and asks the sender to retry.
+- Local checks passed for Android compilation, ticket isolation, friend consent, blocking, concurrent writes and an encrypted R2 round trip. Signed app installation and multi-account device testing are separate release checks.
+
 **20 December 2026 · Implementation record · Web and native Android**
 Codex is the implementation owner. Navigation and study changes are implemented locally. The sections below record the design and release criteria. Device checks, live account verification and rollout remain pending.
 

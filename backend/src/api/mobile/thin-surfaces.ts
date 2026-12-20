@@ -47,6 +47,16 @@ router.get("/announcements", (_req: Request, res: Response) => {
 // ── Changelog ───────────────────────────────────────────────────────────────
 const CHANGES = [
   {
+    version: "2.12.0",
+    date: "Dec 21, 2026",
+    type: "feature",
+    entries: [
+      "On Android, exchange friend codes and accept requests in Community.",
+      "Send private study messages and revision challenges to friends.",
+      "Open Help & Support to submit tickets and follow replies in the app.",
+    ],
+  },
+  {
     version: "2.11.0",
     date: "Dec 20, 2026",
     type: "feature",

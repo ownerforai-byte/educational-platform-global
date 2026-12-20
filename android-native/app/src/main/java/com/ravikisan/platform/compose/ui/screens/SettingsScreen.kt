@@ -433,6 +433,9 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
                     onNavigatePath("/change-password")
                 }
+                SettingsLink(Icons.Filled.Users, RnAccent.teal, "Help & Support", "Find answers, contact us and track tickets") {
+                    onNavigatePath("/help")
+                }
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
                     // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
                     onNavigatePath("/legal/delete-account")

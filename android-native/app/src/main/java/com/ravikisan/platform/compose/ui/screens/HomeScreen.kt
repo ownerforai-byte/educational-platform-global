@@ -43,6 +43,9 @@ import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.NoteAlt
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Button
@@ -202,6 +205,7 @@ fun HomeScreen(
                             onGoCommunity = onOpenCommunity,
                         )
                     }
+                    item { MemberShortcuts(open) }
                     // Public & Member ONLY: NVIDIA NIM Platform Guide assistant widget
                     item {
                         HomeGuideWidget(
@@ -340,6 +344,36 @@ private fun PublicSimpleWelcomeCard(onOpenAuth: () -> Unit) {
 }
 
 @Composable
+private fun MemberShortcuts(open: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        listOf(
+            Triple("Learn", "Subjects, practice and revision", Icons.Filled.School) to "/subjects",
+            Triple("My Notes", "Keep a personal study notebook", Icons.Filled.NoteAlt) to "/my-notes",
+            Triple("Community", "Ask questions, add friends and chat", Icons.Filled.Groups) to "/ai/community",
+            Triple("My Space", "Your profile, progress and saved work", Icons.Filled.Person) to "/profile",
+            Triple("Help & Support", "Find answers and track tickets", Icons.Filled.Help) to "/help",
+        ).forEach { (entry, path) ->
+            val (title, subtitle, icon) = entry
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(colors.surface)
+                    .border(1.dp, colors.outlineVariant, RoundedCornerShape(18.dp))
+                    .clickable { open(path) }.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Icon(icon, null, Modifier.background(colors.primaryContainer, CircleShape).padding(12.dp), tint = colors.onPrimaryContainer)
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                }
+                Text("›", style = MaterialTheme.typography.headlineSmall, color = colors.primary)
+            }
+        }
+    }
+}
+
+@Composable
 private fun MemberSimpleWelcomeCard(
     displayName: String?,
     onGoCommunity: () -> Unit,
@@ -372,7 +406,7 @@ private fun MemberSimpleWelcomeCard(
                 color = fg,
             )
             Text(
-                text = "Will be available here soon",
+                text = "Bring a question to the community or challenge a friend to explain today’s lesson.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = mutedFg,
             )
@@ -393,7 +427,7 @@ private fun MemberSimpleWelcomeCard(
                         contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
                     ),
                 ) {
-                    Text("Go", fontWeight = FontWeight.Bold)
+                    Text("Join in", fontWeight = FontWeight.Bold)
                 }
             }
         }

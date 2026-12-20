@@ -44,6 +44,24 @@ import retrofit2.http.Query
 
 /** Retrofit surface over the backend auth + mobile content contracts. */
 interface RnApi {
+    @GET("api/mobile/connections")
+    suspend fun connections(@Header("Authorization") auth: String): Response<ConnectionList> =
+        throw UnsupportedOperationException("Fake must override connections")
+
+    @GET("api/mobile/connections/{id}")
+    suspend fun conversation(
+        @Header("Authorization") auth: String,
+        @Path("id") id: String,
+        @Query("since") since: Long?,
+        @Query("page") page: Int?,
+    ): Response<Conversation> = throw UnsupportedOperationException("Fake must override conversation")
+
+    @POST("api/mobile/connections")
+    suspend fun changeConnection(
+        @Header("Authorization") auth: String,
+        @Body body: ConnectionAction,
+    ): Response<ConnectionResult> = throw UnsupportedOperationException("Fake must override changeConnection")
+
 
     /** `PUT /api/user-state/study-goals` — push device study goals (exam date,
      *  preferences) to the account so the server-side reminder cron can schedule

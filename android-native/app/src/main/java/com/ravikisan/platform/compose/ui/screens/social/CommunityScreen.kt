@@ -132,9 +132,13 @@ fun CommunityScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Community", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(if (selectedTab in listOf("Friends", "Chats")) selectedTab else "Community", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    "Study feed, CEE sets & resources",
+                    when (selectedTab) {
+                        "Friends" -> "Connect with a study partner"
+                        "Chats" -> "Study together in private"
+                        else -> "Study feed, CEE sets & resources"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -182,7 +186,7 @@ fun CommunityScreen(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf("Posts", "CEE sets", "Resources").forEach { tab ->
+            listOf("Posts", "Friends", "Chats", "CEE sets", "Resources").forEach { tab ->
                 FilterChip(
                     selected = selectedTab == tab,
                     onClick = { selectedTab = tab },
@@ -191,6 +195,7 @@ fun CommunityScreen(
             }
         }
         when (selectedTab) {
+            "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
             "CEE sets" -> {
                 if (ceeSets.isNotEmpty()) {
                     CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)

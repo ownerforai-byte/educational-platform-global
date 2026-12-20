@@ -2713,7 +2713,9 @@ fun RnNavHost() {
             // website's platform-content.ts, and the directory lists real app
             // routes — no WebView on either screen.
             composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
-                com.ravikisan.platform.compose.ui.screens.info.HelpCenterScreen(
+                com.ravikisan.platform.compose.ui.screens.social.SupportHub(
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    openPath = openPath,
                     onNavigateRoute = { route -> navController.navigateSafely(route) },
                 )
             }

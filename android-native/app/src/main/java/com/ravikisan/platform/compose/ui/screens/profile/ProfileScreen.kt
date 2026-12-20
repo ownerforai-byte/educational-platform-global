@@ -474,6 +474,8 @@ private fun OverviewTab(
         MenuList {
             MenuRow(Icons.Filled.Person, "Profile details", "Name, bio and public fields", onClick = openEditor)
             MenuRow(Icons.Filled.Bell, "Notifications", "Everything new on your account") { onNavigatePath("/notifications") }
+            MenuRow(Icons.Filled.Person, "Friends & chats", "Community and study partners") { onNavigatePath("/ai/community") }
+            MenuRow(Icons.Filled.Settings, "Help & Support", "Contact us and track tickets") { onNavigatePath("/help") }
             MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
         }
 
