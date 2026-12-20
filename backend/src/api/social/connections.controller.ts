@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireAuth, isOwnerAccount, type AuthedRequest } from "../../middleware/auth.js";
 import { asyncHandler } from "../../middleware/asyncHandler.js";
 import { supportRequestLimit } from "../../middleware/rateLimit.js";
-import { connectionIndex as database } from "../../storage/connection-index.js";
+import { connectionIndex as database } from "../../storage/adapters/connection-index.js";
 import { isR2StorageActive, r2Delete } from "../../storage/r2.js";
 import { readPage, writePage, type Revision, type Page } from "../../services/connection-storage.js";
 
