@@ -18,6 +18,21 @@ vi.mock("@/lib/data-loader", () => ({
           questions: [{ question: "Manifest fallback question", marks: 3 }],
         },
       },
+      // class-12: absent from the (retired) index — drills and practicals must
+      // ride the manifest fallback, exactly like production after 7bb51358.
+      {
+        path: "drills/class-12/physics/kinematics/01-drills.json",
+        data: {
+          unitSlug: "kinematics",
+          questions: [{ id: "manifest-drill", question: "Manifest drill question", solution: "because", marks: 1 }],
+        },
+      },
+      {
+        path: "practicals/class-12/physics/kinematics/01-practicals.json",
+        data: {
+          questions: [{ question: "Manifest practical question", unitSlug: "kinematics" }],
+        },
+      },
     ];
     if (path === "r-export/manifest.json") return [];
     if (path !== "content/_index.json") throw new Error(`Unexpected source: ${path}`);
@@ -111,6 +126,29 @@ describe("subject bank loader", () => {
     expect(bank.pyqs[1].units).toEqual(["dynamics"]);
     expect(bank.pyqs[1].questions).toEqual([
       { question: "Manifest fallback question", marks: 3 },
+    ]);
+  });
+
+  it("reads drills and practicals from the manifest when the index has none", async () => {
+    // content/_index.json was retired from public/data; the manifest entries
+    // indexed by build-supplemental-index.mjs are the only shipped source.
+    const bank = await getSubjectPyqBank("class-12-notes", "physics");
+
+    expect(bank.drills).toEqual([
+      {
+        id: "manifest-drill",
+        question: "Manifest drill question",
+        solution: "because",
+        unit: "kinematics",
+        marks: 1,
+        kind: "concept",
+      },
+      {
+        id: "practicals/class-12/physics/kinematics/01-practicals.json#0",
+        question: "Manifest practical question",
+        unit: "kinematics",
+        kind: "practical",
+      },
     ]);
   });
 });

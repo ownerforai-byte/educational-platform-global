@@ -19,6 +19,11 @@
  *   formulas/**              → formula sheets
  *   practice/problem-sets/** → problem sets
  *   practice/examples/**     → worked examples
+ *   practice/questions/**    → PYQ year banks (pyq-bank manifest fallback)
+ *   practice/solutions/**    → textbook exercise solutions (mobile subject bank)
+ *   practice/practicals/**   → practical question sets
+ *   drills/**                → concept drills (pyq-bank drills list)
+ *   practicals/**            → lab practicals (pyq-bank drills list, kind practical)
  *   visuals/graphs/**        → graph specs
  *
  * Behaviour:
@@ -65,6 +70,11 @@ const FAMILIES = [
   "formulas",
   "practice/problem-sets",
   "practice/examples",
+  "practice/questions",
+  "practice/solutions",
+  "practice/practicals",
+  "drills",
+  "practicals",
   "visuals/graphs",
 ];
 

@@ -217,8 +217,14 @@ function main() {
   }
 
   // 2. Append corpus files the manifest has never seen (the stale-manifest bug).
+  //    Mindmaps are refreshed above but were never APPENDED, so maps authored
+  //    later (the three class-11/12 English maps) stayed invisible.
   const added = [];
   for (const [rel, abs] of [...sourceFiles.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    if (kept.has(rel) || existing.has(rel)) continue;
+    added.push({ path: rel, data: JSON.parse(fs.readFileSync(abs, "utf-8")) });
+  }
+  for (const [rel, abs] of [...mindmapFiles.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     if (kept.has(rel) || existing.has(rel)) continue;
     added.push({ path: rel, data: JSON.parse(fs.readFileSync(abs, "utf-8")) });
   }

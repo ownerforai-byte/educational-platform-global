@@ -66,15 +66,21 @@ function aggregate(subjectSlug: string, classSlug = "class-11-notes"): Map<numbe
 }
 
 describe("PYQ bank — data source actually carries questions", () => {
-  it("manifest.json is NOT a usable PYQ source (why _index.json is read)", () => {
+  it("manifest.json carries question bodies as the fallback for the retired index", () => {
+    // `content/_index.json` was retired from public/data (7bb51358), so the
+    // manifest is now the shipped source of PYQ/drill/practical questions:
+    // build-supplemental-index.mjs indexes practice/questions, practice/solutions,
+    // drills and practicals, and getSubjectPyqBank reads them from there.
     const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8")) as Array<{
       path: string;
       data: { questions?: unknown[] };
     }>;
     const withQuestions = manifest.filter((e) => Array.isArray(e.data.questions) && e.data.questions.length > 0);
-    // If this ever becomes non-zero the loader could read either source — fine,
-    // but the test documents why _index.json is the primary.
-    expect(withQuestions.length).toBe(0);
+    const hasPrefix = (prefix: string) => withQuestions.some((e) => e.path.startsWith(prefix));
+    expect(withQuestions.length).toBeGreaterThan(0);
+    expect(hasPrefix("practice/questions/")).toBe(true);
+    expect(hasPrefix("drills/")).toBe(true);
+    expect(hasPrefix("practicals/")).toBe(true);
   });
 
   it.each(SUBJECTS)("%s has indexed PYQ questions", (subject) => {

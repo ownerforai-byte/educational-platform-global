@@ -258,15 +258,27 @@ export async function getSubjectPyqBank(
 
   // ── Concept drills + mind-opening practicals: year-less Q&A under the
   // `drills/` and `practicals/` sections. Practical files hold one question
-  // per syllabus unit, so the unit comes from each question first. ──
+  // per syllabus unit, so the unit comes from each question first.
+  //
+  // Sources: the content index when it is shipped, then manifest entries — the
+  // index (`content/_index.json`) was retired from public/data (7bb51358), so
+  // without the manifest fallback every drill and practical was invisible.
   const drills: ConceptDrill[] = [];
-  for (const [path, file] of Object.entries(index)) {
-    const norm = normPath(path);
-    const segments = norm.split("/");
-    const isDrill = segments.includes("drills");
-    const isPractical = segments.includes("practicals");
-    if (!belongs(norm) || (!isDrill && !isPractical)) continue;
-    const questions = Array.isArray(file?.questions) ? file.questions : [];
+  const absorbedDrills = new Set<string>();
+  const absorbDrills = (
+    norm: string,
+    section: "drills" | "practicals",
+    file: { questions?: unknown; unitSlug?: unknown } | undefined,
+    manifestData?: ManifestItem["data"],
+  ) => {
+    if (absorbedDrills.has(norm)) return;
+    absorbedDrills.add(norm);
+    const questions = Array.isArray(file?.questions)
+      ? file.questions
+      : Array.isArray(manifestData?.questions)
+        ? manifestData.questions
+        : [];
+    const fileUnit = file?.unitSlug ?? manifestData?.unitSlug;
     for (const [i, q] of questions.entries()) {
       const raw = q as {
         question?: unknown;
@@ -282,7 +294,7 @@ export async function getSubjectPyqBank(
       const unit =
         (typeof raw.unitSlug === "string" && raw.unitSlug) ||
         (typeof raw.unit === "string" && raw.unit) ||
-        file?.unitSlug ||
+        (typeof fileUnit === "string" && fileUnit) ||
         "general";
       drills.push({
         id: typeof raw.id === "string" && raw.id ? raw.id : `${norm}#${i}`,
@@ -291,9 +303,26 @@ export async function getSubjectPyqBank(
         concept: typeof raw.concept === "string" ? raw.concept : undefined,
         unit,
         marks: typeof raw.marks === "string" || typeof raw.marks === "number" ? raw.marks : undefined,
-        kind: isPractical ? "practical" : raw.kind === "practical" ? "practical" : "concept",
+        kind: section === "practicals" ? "practical" : raw.kind === "practical" ? "practical" : "concept",
       });
     }
+  };
+  for (const [path, file] of Object.entries(index)) {
+    const norm = normPath(path);
+    const segments = norm.split("/");
+    const isDrill = segments.includes("drills");
+    const isPractical = segments.includes("practicals");
+    if (!belongs(norm) || (!isDrill && !isPractical)) continue;
+    absorbDrills(norm, isPractical ? "practicals" : "drills", file);
+  }
+  for (const item of manifest) {
+    const norm = normPath(item.path);
+    if (!belongs(norm)) continue;
+    const segments = norm.split("/");
+    const isDrill = segments.includes("drills");
+    const isPractical = segments.includes("practicals");
+    if (!isDrill && !isPractical) continue;
+    absorbDrills(norm, isPractical ? "practicals" : "drills", undefined, item.data);
   }
 
   const pyqs: PyqYear[] = [...byYear.entries()]
