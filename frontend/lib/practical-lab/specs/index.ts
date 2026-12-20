@@ -17,6 +17,9 @@ import { CHEMISTRY_CLASS12_LABS } from "./chemistry-class12";
 import { BIOLOGY_CLASS11_LABS } from "./biology-class11";
 import { BIOLOGY_CLASS12_LABS_A } from "./biology-class12-a";
 import { BIOLOGY_CLASS12_LABS_B } from "./biology-class12-b";
+import { BIOLOGY_CLASS11_LABS_C } from "./biology-class11-c";
+import { PHYSICS_CLASS11_LABS_B } from "./physics-class11-b";
+import { CHEMISTRY_CLASS11_LABS_C } from "./chemistry-class11-c";
 
 export const PRACTICAL_LABS: PracticalLabSpec[] = [
   ...PHYSICS_CLASS11_LABS,
@@ -27,6 +30,9 @@ export const PRACTICAL_LABS: PracticalLabSpec[] = [
   ...BIOLOGY_CLASS11_LABS,
   ...BIOLOGY_CLASS12_LABS_A,
   ...BIOLOGY_CLASS12_LABS_B,
+  ...BIOLOGY_CLASS11_LABS_C,
+  ...PHYSICS_CLASS11_LABS_B,
+  ...CHEMISTRY_CLASS11_LABS_C,
 ];
 
 const BY_SLUG = new Map(PRACTICAL_LABS.map((spec) => [spec.slug, spec]));

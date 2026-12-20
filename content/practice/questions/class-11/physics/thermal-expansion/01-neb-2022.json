@@ -14,8 +14,8 @@
       "marks": 3,
       "year": 2022,
       "source": "NEB Model",
-      "solution": "**Linear expansivity (Î±):** Fractional change in length per degree temperature rise: Î”L = Î±Lâ‚€Î”T\n**Superficial expansivity (Î²):** Fractional change in area: Î”A = Î²Aâ‚€Î”T\n**Cubical expansivity (Î³):** Fractional change in volume: Î”V = Î³Vâ‚€Î”T\n\nRelationship: For isotropic solids, Î² = 2Î± and Î³ = 3Î±. This comes from expanding each dimension: L â†’ L(1+Î±Î”T), so A â†’ A(1+Î±Î”T)Â² â‰ˆ A(1+2Î±Î”T), and V â†’ V(1+Î±Î”T)Â³ â‰ˆ V(1+3Î±Î”T).",
-      "knowledgeNote": "For metals, Î± â‰ˆ 10â»âµ to 10â»â¶ Kâ»Â¹. Steel: Î± â‰ˆ 11Ã—10â»â¶ Kâ»Â¹",
+      "solution": "**Linear expansivity (α):** Fractional change in length per degree temperature rise: ΔL = αL₀ΔT\n**Superficial expansivity (β):** Fractional change in area: ΔA = βA₀ΔT\n**Cubical expansivity (γ):** Fractional change in volume: ΔV = γV₀ΔT\n\nRelationship: For isotropic solids, β = 2α and γ = 3α. This comes from expanding each dimension: L → L(1+αΔT), so A → A(1+αΔT)² ≈ A(1+2αΔT), and V → V(1+αΔT)³ ≈ V(1+3αΔT).",
+      "knowledgeNote": "For metals, α ≈ 10⁻⁵ to 10⁻⁶ K⁻¹. Steel: α ≈ 11×10⁻⁶ K⁻¹",
       "answer": "**Linear expansivity (α):** the fractional increase in **length** per degree temperature rise: α = ΔL/(L ΔT), so ΔL = αLΔT; unit K⁻¹. **Superficial expansivity (β):** the fractional increase in **area** per degree rise: β = ΔA/(A ΔT); unit K⁻¹. **Cubical expansivity (γ):** the fractional increase in **volume** per degree rise: γ = ΔV/(V ΔT); unit K⁻¹. **Relationship:** consider a square of side L expanding to L(1 + αΔT): A′ = L²(1 + αΔT)² ≈ L²(1 + 2αΔT) (neglecting α²ΔT²) ⟹ ΔA/A = 2αΔT ⟹ **β = 2α**. Similarly a cube: V′ = L³(1 + αΔT)³ ≈ L³(1 + 3αΔT) ⟹ **γ = 3α**. Hence **α : β : γ = 1 : 2 : 3**. **Deep point:** the 1:2:3 ladder is just the binomial expansion of (1 + αΔT)ⁿ — area squares the length scale, volume cubes it; the cross terms are dropped because αΔT ~ 10⁻⁵ is tiny."
     },
     {

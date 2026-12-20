@@ -8,6 +8,9 @@ import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,6 +66,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -217,9 +221,21 @@ fun VeerChatScreen(
         messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true || phase != null
         )
 
-    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length, imeVisible) {
-        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
+    val density = LocalDensity.current
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
+    // Animated composer dock: a low-stiffness spring follows the IME height so
+    // the input glides up with the keyboard instead of snapping. When the
+    // keyboard opens the conversation scrolls back to the latest messages so
+    // they stay in view above the raised input.
+    val imeBottom by animateFloatAsState(
+        targetValue = WindowInsets.ime.getBottom(density).toFloat(),
+        animationSpec = spring(dampingRatio = 0.92f, stiffness = Spring.StiffnessLow),
+        label = "composer-ime",
+    )
+    LaunchedEffect(imeVisible, messages.size) {
+        if (imeVisible && messages.isNotEmpty()) {
+            listState.scrollToItem(messages.lastIndex)
+        }
     }
 
     // Include Veer's reply in the notification feed once a stream finishes:
@@ -603,25 +619,35 @@ fun VeerChatScreen(
             }
         }
 
-        // ── Composer ──────────────────────────────────────────────────────
-        ChatComposer(
-            value = input,
-            onValueChange = { input = it },
-            onSend = {
-                viewModel.send(input)
-                input = ""
-            },
-            onStop = viewModel::stopStreaming,
-            isStreaming = isStreaming,
-            placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask me anything…",
-            onEnhance = { viewModel.enhance(input) },
-            enhancing = enhancing,
-            attachments = attachments,
-            onAttach = attachSources.open,
-            onRemoveAttachment = viewModel::removeAttachment,
-            onVoiceInput = voiceInput,
-            footerHint = "Each conversation is saved as its own chat history.",
-        )
+        // ── Composer (animated dock; spring-lifted above the keyboard) ──
+        Box(
+            Modifier
+                .fillMaxWidth()
+                // Only this spring-driven offset lifts the input; the composer
+                // no longer applies its own imePadding (animatedImePadding =
+                // false), so the lift never double-counts the keyboard inset.
+                .padding(bottom = with(density) { imeBottom.toDp() }),
+        ) {
+            ChatComposer(
+                value = input,
+                onValueChange = { input = it },
+                onSend = {
+                    viewModel.send(input)
+                    input = ""
+                },
+                onStop = viewModel::stopStreaming,
+                isStreaming = isStreaming,
+                placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask me anything…",
+                onEnhance = { viewModel.enhance(input) },
+                enhancing = enhancing,
+                attachments = attachments,
+                onAttach = attachSources.open,
+                onRemoveAttachment = viewModel::removeAttachment,
+                onVoiceInput = voiceInput,
+                footerHint = "Each conversation is saved as its own chat history.",
+                animatedImePadding = false,
+            )
+        }
 
         pendingDeleteSession?.let { targetSession ->
             AlertDialog(

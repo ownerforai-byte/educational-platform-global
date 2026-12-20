@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { z } from "zod";
-import { FieldValue } from "firebase-admin/firestore";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { supportRequestLimit } from "../../middleware/rateLimit";
 import { getFirestore } from "../../storage/firebase-admin";
@@ -103,7 +102,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
           accountEmail: user.email,
           status: "queued",
           confirmationSent: false,
-          createdAt: FieldValue.serverTimestamp(),
+          createdAt: new Date().toISOString(),
         });
         queueNumber = number;
         queueId = added.id;
@@ -136,7 +135,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
       .doc(queueId)
       .set(
         result.sent
-          ? { status: "forwarded", forwardedAt: FieldValue.serverTimestamp() }
+          ? { status: "forwarded", forwardedAt: new Date().toISOString() }
           : { status: "failed" },
         { merge: true },
       )

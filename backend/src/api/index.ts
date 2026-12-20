@@ -11,6 +11,7 @@ import v2Router from "./v2/index.js";
 import mobileRouter from "./mobile/index.js";
 import { serveExam } from "./mobile/practice.js";
 import accessRequestsRoutes from "./access-requests.js";
+import loungeRouter from "./social/lounge.controller.js";
 import periodicUnlockRouter from "./content/periodic-unlock.controller.js";
 import revealRouter from "./content/reveal.controller.js";
 import stateRouter from "./user/state.controller.js";
@@ -27,6 +28,7 @@ apiRouter.use("/ai-quiz-history", quizHistoryRouter);
 apiRouter.use("/user-state", stateRouter);
 apiRouter.use("/content", revealRouter);
 apiRouter.use("/access-requests", accessRequestsRoutes);
+apiRouter.use("/mobile/lounge", loungeRouter);
 apiRouter.use("/periodic-table/unlock", periodicUnlockRouter);
 
 apiRouter.use("/v2", v2Router);

@@ -125,6 +125,12 @@ fun ChatComposer(
     onRemoveAttachment: ((Int) -> Unit)? = null,
     onVoiceInput: (() -> Unit)? = null,
     showStudyWidgets: Boolean = true,
+    /**
+     * When false the composer does not apply its own imePadding — the caller
+     * lifts it with an animated offset instead (see the spring-driven dock in
+     * VeerChatScreen), so the keyboard inset is never counted twice.
+     */
+    animatedImePadding: Boolean = true,
 ) {
     val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
     val darkTheme = LocalRnDarkTheme.current
@@ -139,7 +145,7 @@ fun ChatComposer(
     Column(
         modifier
             .fillMaxWidth()
-            .imePadding()
+            .then(if (animatedImePadding) Modifier.imePadding() else Modifier)
             .padding(bottom = if (imeVisible) 2.dp else 6.dp),
         verticalArrangement = Arrangement.spacedBy(if (imeVisible) 4.dp else 6.dp),
     ) {

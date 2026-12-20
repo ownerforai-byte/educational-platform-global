@@ -101,6 +101,8 @@ import com.ravikisan.platform.compose.ui.screens.certificates.CertificatesScreen
 import com.ravikisan.platform.compose.ui.screens.dashboard.DashboardScreen
 import com.ravikisan.platform.compose.ui.screens.leaderboard.LeaderboardScreen
 import com.ravikisan.platform.compose.ui.screens.practicehistory.PracticeHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankScreen
+import com.ravikisan.platform.compose.ui.screens.lounge.LoungeChatScreen
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressScreen
 import com.ravikisan.platform.compose.ui.screens.reportcard.ReportCardScreen
 import com.ravikisan.platform.compose.ui.screens.streaks.StreaksScreen
@@ -238,6 +240,8 @@ object Routes {
     const val AI_QUIZ = "ai-quiz"
     const val AI_QUIZ_HISTORY = "ai-quiz/history"
     const val PRACTICE_HISTORY = "practice/history"
+    const val MISTAKE_BANK = "practice/mistakes"
+    const val LOUNGE_CHAT = "community/chat"
     const val QUIZ_BANK = "quiz-bank"
     const val EXAM_COUNTDOWN = "exam-countdown"
     const val EXAM_NEB = "exams/neb"
@@ -425,6 +429,7 @@ object WebParity {
         "/ask" to Routes.AI_TUTOR,
         "/chat" to Routes.AI_TUTOR, // same Veer chat surface
         "/ai/community" to Routes.COMMUNITY,
+        "/ai/community/chat" to Routes.LOUNGE_CHAT,
         "/search" to Routes.SEARCH,
         "/practice" to Routes.PRACTICE,
         "/profile" to Routes.PROFILE,
@@ -2055,6 +2060,21 @@ fun RnNavHost() {
                     onPracticeAgain = { navController.navigateSafely(Routes.PRACTICE) },
                     onStartPractice = { navController.navigateSafely(Routes.PRACTICE) },
                 )
+            }
+            composable(
+                route = Routes.MISTAKE_BANK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practice/mistakes" }),
+            ) {
+                MistakeBankScreen(
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onStartPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                )
+            }
+            composable(
+                route = Routes.LOUNGE_CHAT,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/community/chat" }),
+            ) {
+                LoungeChatScreen()
             }
 
             // ── Wave 3 Cluster B: manifest corpus and native math (12) ──────

@@ -67,14 +67,14 @@ class ClusterEMindmapRepositoryTest {
         val repo = ClusterEMindmapRepository(api, session, cache, json)
         val fresh = repo.loadCatalog(subject = "physics")
         assertTrue(fresh.isSuccess)
-        assertEquals(1, fresh.getOrThrow().items.size)
+        assertEquals(1, fresh.getOrThrow().size)
         assertEquals("Bearer tok", api.lastAuth)
         assertTrue(cache.rows.isNotEmpty())
 
         api.mindmapsError = IOException("offline")
         val cached = repo.loadCatalog(subject = "physics")
         assertTrue(cached.isSuccess)
-        assertEquals("T", cached.getOrThrow().items.first().title)
+        assertEquals("T", cached.getOrThrow().first().title)
     }
 
     @Test

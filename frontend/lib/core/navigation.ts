@@ -352,6 +352,7 @@ const toolsItems: NavItem[] = [
   { href: "/ai-quiz",      label: "Adaptive Veer Quiz",      icon: HelpCircle, minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
   { href: "/ai-quiz/history", label: "Quiz History",         icon: History,    minLevel: "plus", hideWhenLocked: true },
   { href: "/practice/history", label: "Practice History",    icon: History,    minLevel: "plus", hideWhenLocked: true },
+  { href: "/practice/mistakes", label: "Mistake Bank",        icon: History,    minLevel: "plus", hideWhenLocked: true },
   { href: "/quiz",         label: "Practice Quiz Bank",      icon: Target,     minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
   { href: "/exam-countdown", label: "Exam Countdown",        icon: Target,     minLevel: "pro"   },
 

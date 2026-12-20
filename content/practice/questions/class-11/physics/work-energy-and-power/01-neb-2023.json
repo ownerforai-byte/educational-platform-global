@@ -14,8 +14,8 @@
       "marks": 5,
       "year": 2023,
       "source": "NEB Model",
-      "solution": "**Work-energy theorem:** The work done by the net force on a body equals the change in its kinetic energy.\n\nProof: Let a constant force F act on a body of mass m, producing acceleration a. From vÂ² = uÂ² + 2as:\n  W = FÂ·s = (ma)s = m(aÂ·s)\nFrom vÂ² = uÂ² + 2as â†’ as = (vÂ²-uÂ²)/2\n  W = m(vÂ²-uÂ²)/2 = Â½mvÂ² - Â½muÂ² = Î”KE\n\nThus, work done = change in kinetic energy. Proved. âœ“",
-      "knowledgeNote": "Work-energy theorem applies to ALL forces (conservative and non-conservative). KE = Â½mvÂ²",
+      "solution": "**Work-energy theorem:** The work done by the net force on a body equals the change in its kinetic energy.\n\nProof: Let a constant force F act on a body of mass m, producing acceleration a. From v² = u² + 2as:\n  W = F·s = (ma)s = m(a·s)\nFrom v² = u² + 2as → as = (v²-u²)/2\n  W = m(v²-u²)/2 = ½mv² - ½mu² = ΔKE\n\nThus, work done = change in kinetic energy. Proved. ✓",
+      "knowledgeNote": "Work-energy theorem applies to ALL forces (conservative and non-conservative). KE = ½mv²",
       "answer": "**Statement:** the **net work done on a body equals the change in its kinetic energy**: W_net = ΔKE = ½mv² − ½mu². **Proof (constant force):** a body of mass m starts with velocity u; a constant net force F acts over displacement s, bringing it to v. (1) **Newton's second law:** F = ma. (2) **Equation of motion:** v² = u² + 2as ⟹ a = (v² − u²)/(2s). (3) **Work done:** W = Fs = ma·s = m × (v² − u²)/(2s) × s = m(v² − u²)/2. **W = ½mv² − ½mu² = ΔKE** — proved. **Interpretation:** work is the currency, kinetic energy the balance — the theorem holds for any net force (it is the work–energy bookkeeping of Newton's second law integrated over distance) and extends to variable forces by integration. **Deep point:** the proof is one substitution — a from the equation of motion dropped into F = ma; the theorem's power is that it bypasses time and force details entirely, needing only end-point speeds."
     },
     {

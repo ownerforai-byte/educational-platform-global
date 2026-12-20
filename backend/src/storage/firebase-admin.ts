@@ -64,6 +64,8 @@ type AdminNamespace = {
 type FirebaseDocRef = {
   set: (data: object, opts?: { merge?: boolean }) => Promise<void>;
   get: () => Promise<{ exists: boolean; data: () => Record<string, unknown> | undefined }>;
+  /** Subcollection access (e.g. realtime_chats/<room>/messages). */
+  collection: (name: string) => FirebaseCollection;
 };
 
 type FirebaseTransaction = {
@@ -77,16 +79,21 @@ type FirebaseQuerySnap = {
 
 type FirebaseQuery = {
   limit: (count: number) => FirebaseQuery;
+  orderBy: (field: string, direction?: "asc" | "desc") => FirebaseQuery;
+  get: () => Promise<FirebaseQuerySnap>;
+};
+
+type FirebaseCollection = {
+  doc: (id: string) => FirebaseDocRef;
+  add: (data: object) => Promise<{ id: string }>;
+  limit: (count: number) => FirebaseQuery;
+  orderBy: (field: string, direction?: "asc" | "desc") => FirebaseQuery;
   get: () => Promise<FirebaseQuerySnap>;
 };
 
 type FirebaseFirestore = {
   runTransaction: <T>(update: (transaction: FirebaseTransaction) => Promise<T>) => Promise<T>;
-  collection: (name: string) => {
-    doc: (id: string) => FirebaseDocRef;
-    add: (data: object) => Promise<{ id: string }>;
-    limit: (count: number) => FirebaseQuery;
-  };
+  collection: (name: string) => FirebaseCollection;
 };
 
 type FirebaseBucket = {
@@ -384,4 +391,23 @@ export function firebaseAdminHealth(): {
     error: initError,
     storageBucket: process.env.FIREBASE_STORAGE_BUCKET?.trim() || null,
   };
+}
+
+/**
+ * Firestore sentinel values (serverTimestamp, increment, …) for callers that
+ * must not import firebase-admin themselves (the storage/vendor boundary).
+ * Falls back to null so callers can substitute a plain ISO string.
+ */
+export function getFirestoreFieldValue(): {
+  serverTimestamp: () => unknown;
+  increment: (n: number) => unknown;
+} | null {
+  try {
+    const mod = require("firebase-admin/firestore") as {
+      FieldValue?: { serverTimestamp: () => unknown; increment: (n: number) => unknown };
+    };
+    return mod.FieldValue ?? null;
+  } catch {
+    return null;
+  }
 }

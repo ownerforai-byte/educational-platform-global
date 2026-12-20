@@ -10,12 +10,12 @@
   "source": "NEB Grade 11 Model Questions / NEB Past Papers 2020-2024",
   "questions": [
     {
-      "question": "Two forces P and Q are acting at a point. The magnitude of P is 10 N and Q is 20 N. If the angle between them is 60Â°, find the magnitude and direction of the resultant.",
+      "question": "Two forces P and Q are acting at a point. The magnitude of P is 10 N and Q is 20 N. If the angle between them is 60°, find the magnitude and direction of the resultant.",
       "marks": 5,
       "year": 2021,
       "source": "NEB Past",
-      "solution": "Magnitude: R = âˆš(PÂ² + QÂ² + 2PQ cos Î¸)\nR = âˆš(10Â² + 20Â² + 2Ã—10Ã—20Ã—cos 60Â°) = âˆš(100 + 400 + 200) = âˆš700 = **26.46 N**\n\nDirection: tan Î± = (Q sin Î¸)/(P + Q cos Î¸)\ntan Î± = (20 sin 60Â°)/(10 + 20 cos 60Â°) = (20Ã—0.866)/(10+10) = 17.32/20 = 0.866\nÎ± = **40.89Â°** from P.",
-      "knowledgeNote": "Resultant magnitude formula: RÂ² = PÂ² + QÂ² + 2PQ cos Î¸. This is the law of cosines applied to vector addition.",
+      "solution": "Magnitude: R = √(P² + Q² + 2PQ cos θ)\nR = √(10² + 20² + 2×10×20×cos 60°) = √(100 + 400 + 200) = √700 = **26.46 N**\n\nDirection: tan α = (Q sin θ)/(P + Q cos θ)\ntan α = (20 sin 60°)/(10 + 20 cos 60°) = (20×0.866)/(10+10) = 17.32/20 = 0.866\nα = **40.89°** from P.",
+      "knowledgeNote": "Resultant magnitude formula: R² = P² + Q² + 2PQ cos θ. This is the law of cosines applied to vector addition.",
       "answer": "**Magnitude (law of cosines/parallelogram law):** R = √(P² + Q² + 2PQ cos θ) = √(10² + 20² + 2 × 10 × 20 × cos 60°) = √(100 + 400 + 400 × 0.5) = √(500 + 200) = √700 ≈ **26.5 N**. **Direction:** angle α with P: tan α = (Q sin θ)/(P + Q cos θ) = (20 × sin 60°)/(10 + 20 × 0.5) = (20 × 0.866)/20 = 0.866 ⟹ **α ≈ 40.9° from the 10 N force** (toward the 20 N force). **Deep point:** the parallelogram law's two formulas (cosine for size, tangent for direction) are the whole toolkit — and checking the extremes (θ = 0 ⟹ R = 30 N; θ = 180° ⟹ R = 10 N) confirms 26.5 N sits plausibly between them."
     },
     {

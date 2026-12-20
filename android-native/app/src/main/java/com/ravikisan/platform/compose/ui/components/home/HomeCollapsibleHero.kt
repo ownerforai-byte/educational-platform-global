@@ -171,7 +171,7 @@ fun HomeCollapsibleHeroHeader(
     val displayName = remember(fullName, email) {
         fullName?.trim()?.takeIf { it.isNotEmpty() }
             ?: email?.substringBefore('@')?.takeIf { it.isNotBlank() }
-            ?: "Explorer"
+            ?: "Learner"
     }
     val firstName = remember(displayName) {
         displayName.substringBefore(' ').ifBlank { displayName }
@@ -181,7 +181,7 @@ fun HomeCollapsibleHeroHeader(
             .filter { it.isNotBlank() }
             .take(2)
             .joinToString("") { it.first().uppercase() }
-            .ifBlank { "E" }
+            .ifBlank { "L" }
     }
     val greeting = remember { homeGreeting(LocalTime.now().hour) }
 

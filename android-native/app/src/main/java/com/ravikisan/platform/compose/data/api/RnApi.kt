@@ -335,6 +335,21 @@ interface RnApi {
     @GET("api/mobile/feedback")
     suspend fun mobileFeedback(): Response<com.ravikisan.platform.compose.core.contract.FeedbackResponse>
 
+    /** `GET /api/mobile/lounge/messages` - shared lobby chat history. */
+    @GET("api/mobile/lounge/messages")
+    suspend fun loungeMessages(
+        @Header("Authorization") authorization: String? = null,
+    ): Response<com.ravikisan.platform.compose.core.contract.LoungeMessagesResponse> =
+        throw UnsupportedOperationException("Fake must override loungeMessages")
+
+    /** `POST /api/mobile/lounge/messages` - send a lounge chat message. */
+    @POST("api/mobile/lounge/messages")
+    suspend fun sendLoungeMessage(
+        @Header("Authorization") authorization: String? = null,
+        @Body body: com.ravikisan.platform.compose.core.contract.LoungeSendRequest,
+    ): Response<com.ravikisan.platform.compose.core.contract.LoungeSendResponse> =
+        throw UnsupportedOperationException("Fake must override sendLoungeMessage")
+
     /** `POST /api/user/support-requests` - delivers feedback to the owner's inbox. */
     @POST("api/user/support-requests")
     suspend fun submitSupportRequest(

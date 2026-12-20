@@ -164,15 +164,15 @@ export const guides: Guide[] = [
     tags: ["physics", "Class 11", "Newton's laws", "mechanics", "NEB"],
     sections: [
       { title: "The first law: inertia", paragraphs: [
-        "An object stays at rest or continues in uniform straight-line motion unless a net external force acts on it. The key idea is inertia — the tendency of a body to resist changes in its motion, which is measured by its mass.",
+        "An object stays at rest or continues in uniform straight-line motion unless a net external force acts on it. The key idea is inertia — the tendency of a body to resist changes in its motion, which is measured by its mass. In symbols, when the net force is zero ($\\sum \\vec{F} = 0$) the velocity stays constant.",
         "A common trap is to think a force is needed to keep something moving. In the absence of a net force (for example, friction and thrust balancing), motion continues at constant velocity. The law defines when a net force exists."
       ] },
       { title: "The second law: F = ma", paragraphs: [
-        "The acceleration of a body is proportional to the net force on it and inversely proportional to its mass; in the usual form, the net force equals mass times acceleration. Acceleration points in the direction of the net force, not necessarily in the direction of the velocity.",
+        "The acceleration of a body is proportional to the net force on it and inversely proportional to its mass; in the usual form, the net force equals mass times acceleration:\n\n$$\\vec{F}_{\\text{net}} = m\\vec{a}$$\n\nAcceleration points in the direction of the net force, not necessarily in the direction of the velocity.",
         "Work with a clear free-body diagram and choose a consistent positive direction. Students often add forces that are not really acting on the chosen body, or forget that the law uses the net (resultant) force, not a single force."
       ] },
       { title: "The third law: action and reaction", paragraphs: [
-        "When one body exerts a force on another, the second exerts an equal and opposite force on the first. The two forces act on different bodies, are equal in magnitude and opposite in direction, and are of the same type.",
+        "When one body exerts a force on another, the second exerts an equal and opposite force on the first. The two forces act on different bodies, are equal in magnitude and opposite in direction, and are of the same type:\n\n$$\\vec{F}_{AB} = -\\vec{F}_{BA}$$\n\n",
         "The classic confusion is to pair action and reaction with the normal force and weight on the same object. Those are not an action–reaction pair because they act on the same body; a genuine pair always acts on two different bodies."
       ] },
       { title: "How to practise", paragraphs: [
@@ -190,15 +190,15 @@ export const guides: Guide[] = [
     tags: ["physics", "Class 11", "energy", "mechanics", "NEB"],
     sections: [
       { title: "The idea", paragraphs: [
-        "Mechanical energy is the sum of kinetic energy (due to motion) and potential energy (due to position or configuration). In a system where only conservative forces such as gravity or an ideal spring do work, the total mechanical energy stays constant: it changes form but not amount.",
+        "Mechanical energy is the sum of kinetic energy (due to motion) and potential energy (due to position or configuration):\n\n$$E = KE + PE = \\frac{1}{2}mv^2 + mgh$$\n\nIn a system where only conservative forces such as gravity or an ideal spring do work, the total mechanical energy stays constant: it changes form but not amount.",
         "This is a shortcut for problems where tracking forces and accelerations step by step would be long. It connects the speed at one position to the speed at another without needing the path between them."
       ] },
       { title: "When the shortcut is valid", paragraphs: [
-        "The conservation form applies when non-conservative forces such as friction or air resistance do no net work. If friction is present and does work, mechanical energy is not conserved — some is transformed to thermal energy, and the full work–energy theorem is needed.",
+        "The conservation form applies when non-conservative forces such as friction or air resistance do no net work. If friction is present and does work, mechanical energy is not conserved — some is transformed to thermal energy, and the full work–energy theorem is needed:\n\n$$W_{\\text{net}} = \\Delta KE = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$$\n\n",
         "Choose a reference level for potential energy and keep it consistent. Only changes in potential energy have physical meaning, so the zero you pick is a convenience, not a fact about the problem."
       ] },
       { title: "A simple procedure", paragraphs: [
-        "Write the total energy at the starting point and at the point of interest, set them equal, and solve for the unknown. Include every moving part that contributes kinetic energy and every stored form that contributes potential energy.",
+        "Write the total energy at the starting point and at the point of interest, set them equal, and solve for the unknown:\n\n$$\\frac{1}{2}mv_i^2 + mgh_i = \\frac{1}{2}mv_f^2 + mgh_f$$\n\nInclude every moving part that contributes kinetic energy and every stored form that contributes potential energy.",
         "After solving, check dimensions and limiting behaviour. This article is a learning aid, not official NEB course material; follow your textbook for the exact conventions used in your class."
       ] },
     ],
@@ -216,7 +216,7 @@ export const guides: Guide[] = [
         "The octet rule is a useful pattern, not a universal law. There are well-known exceptions, including incomplete octets and expanded octets in some compounds, so treat it as a starting point rather than a rule to force every case into."
       ] },
       { title: "Ionic and covalent bonding", paragraphs: [
-        "An ionic bond results from the electrostatic attraction between oppositely charged ions, typically formed when electrons are transferred between atoms with very different tendencies to attract electrons. A covalent bond is the sharing of an electron pair between atoms, usually between non-metals.",
+        "An ionic bond results from the electrostatic attraction between oppositely charged ions, typically formed when electrons are transferred between atoms with very different tendencies to attract electrons. A covalent bond is the sharing of an electron pair between atoms, usually between non-metals. For example, sodium transfers one electron to chlorine:\n\n$$\\text{Na} \\longrightarrow \\text{Na}^+ + e^-$$\n\n",
         "Real bonding often lies between these ideal pictures. Electronegativity difference helps predict the character of a bond, but it is a guide to bonding type, not a sharp boundary."
       ] },
       { title: "Coordinate bonds and shape", paragraphs: [
@@ -237,15 +237,15 @@ export const guides: Guide[] = [
     tags: ["mathematics", "Class 11", "quadratic equations", "algebra", "NEB"],
     sections: [
       { title: "What a quadratic equation is", paragraphs: [
-        "A quadratic equation has the form ax² + bx + c = 0 with a not equal to zero. Its solutions (roots) are the values of x that make the expression zero, and the graph of the corresponding function is a parabola.",
+        "A quadratic equation has the form $ax^2 + bx + c = 0$ with $a \\ne 0$. Its solutions (roots) are the values of $x$ that make the expression zero, and the graph of the corresponding function is a parabola.",
         "Before choosing a method, put the equation in this standard form. Many errors come from trying to factorise or apply a formula to an expression that has not been rearranged and simplified first."
       ] },
       { title: "Factorising and the formula", paragraphs: [
-        "When the expression factorises neatly, writing it as a product of two linear factors and setting each to zero is the fastest route. When it does not, the quadratic formula gives the roots directly for any coefficients.",
-        "The formula divides by 2a, so a must be non-zero — that is exactly what makes the equation quadratic. Substitute carefully, keep signs with their terms, and simplify the discriminant before taking the square root."
+        "When the expression factorises neatly, writing it as a product of two linear factors and setting each to zero is the fastest route. When it does not, the quadratic formula gives the roots directly for any coefficients:\n\n$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n\n",
+        "The formula divides by $2a$, so $a$ must be non-zero — that is exactly what makes the equation quadratic. Substitute carefully, keep signs with their terms, and simplify the discriminant before taking the square root."
       ] },
       { title: "Reading the discriminant", paragraphs: [
-        "The quantity under the square root in the formula is the discriminant. If it is positive there are two distinct real roots; if it is zero there is one repeated real root; if it is negative there are no real roots (the roots are complex conjugates).",
+        "The quantity under the square root in the formula is the discriminant $D = b^2 - 4ac$. If $D > 0$ there are two distinct real roots; if $D = 0$ there is one repeated real root $x = -\\dfrac{b}{2a}$; if $D < 0$ there are no real roots (the roots are complex conjugates).",
         "The discriminant is also a quick check on factorisability over the reals and on how many times the parabola crosses the x-axis. Use it to sanity-check an answer before committing to it."
       ] },
       { title: "How to practise", paragraphs: [

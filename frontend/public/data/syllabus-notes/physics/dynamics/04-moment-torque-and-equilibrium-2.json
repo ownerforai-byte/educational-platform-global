@@ -15,7 +15,7 @@
       "**Equilibrium of a rigid body:** two conditions must BOTH hold: (1) translational equilibrium: $\\sum F = 0$ (no net force → no linear acceleration); (2) rotational equilibrium: $\\sum \\tau = 0$ (no net torque → no angular acceleration). A body at rest or rotating at constant angular velocity satisfies both.",
       "**Couple:** two equal and opposite forces separated by a distance d produce a pure torque (independent of pivot): $\\tau = F \\times d$. The net force is zero, so there is no linear acceleration — only rotation. The turning effect is the same about ANY point.",
       "**Centre of gravity (CG):** the single point where the entire weight of a body may be considered to act. For regular uniform bodies, the CG is at the geometric centre. For irregular bodies, it can be found by balancing or suspension.",
-      "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
+      "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \\rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
       "**Worked example — ladder:** a uniform ladder of length L leans against a smooth wall at angle $\\theta$. The wall reaction is horizontal (smooth), the ground reaction has both normal and friction components. Torque about the base eliminates the unknown ground reaction: $N_{\\text{wall}} \\times L \\sin \\theta = mg \\times (L/2) \\cos \\theta$.",
       "**Equilibrium in the NEB exam:** the standard problem is a beam/ladder/plank with multiple forces — apply $\\sum F_x = 0$, $\\sum F_y = 0$, and $\\sum \\tau = 0$ (choosing the pivot wisely to eliminate unknowns). Three equations for up to three unknowns.",
       "**Practical examples:** opening a door (push at the handle, not near the hinge — larger r gives more $\\tau$), using a spanner (longer handle = more torque for the same force), a wheelbarrow (load CG near the wheel reduces the lifting torque).",
@@ -46,7 +46,7 @@
     "examples": [
       "Seesaw: A 30 kg child sits 1.5 m from the fulcrum. A 45 kg child sits on the other side. Balance distance = $30 \\times 1.5 / 45 = 1.0 \\text{ m}$.",
       "Spanner: A 200 N force is applied at 0.25 m from a bolt. Torque = $200 \\times 0.25 = 50 \\text{ Nm}$.",
-      "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \rightarrow T = 196 \\text{ N}$.",
+      "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \\rightarrow T = 196 \\text{ N}$.",
       "Ladder: A 5 m uniform ladder (mass 15 kg) leans at $60^\\circ$ against a smooth wall. Wall reaction $N = \\frac{15 \\times 9.8 \\times 2.5 \\times \\cos 60^\\circ}{5 \\times \\sin 60^\\circ} = 42.4 \\text{ N}$.",
       "Couple: Two 30 N forces act on opposite sides of a wheel (radius 0.4 m). Torque = $30 \\times 0.8 = 24 \\text{ Nm}$ (same about any point)."
     ],
@@ -182,7 +182,7 @@
       "**Equilibrium of a rigid body:** two conditions must BOTH hold: (1) translational equilibrium: $\\sum F = 0$ (no net force → no linear acceleration); (2) rotational equilibrium: $\\sum \\tau = 0$ (no net torque → no angular acceleration). A body at rest or rotating at constant angular velocity satisfies both.",
       "**Couple:** two equal and opposite forces separated by a distance d produce a pure torque (independent of pivot): $\\tau = F \\times d$. The net force is zero, so there is no linear acceleration — only rotation. The turning effect is the same about ANY point.",
       "**Centre of gravity (CG):** the single point where the entire weight of a body may be considered to act. For regular uniform bodies, the CG is at the geometric centre. For irregular bodies, it can be found by balancing or suspension.",
-      "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
+      "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \\rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
       "**Worked example — ladder:** a uniform ladder of length L leans against a smooth wall at angle $\\theta$. The wall reaction is horizontal (smooth), the ground reaction has both normal and friction components. Torque about the base eliminates the unknown ground reaction: $N_{\\text{wall}} \\times L \\sin \\theta = mg \\times (L/2) \\cos \\theta$.",
       "**Equilibrium in the NEB exam:** the standard problem is a beam/ladder/plank with multiple forces — apply $\\sum F_x = 0$, $\\sum F_y = 0$, and $\\sum \\tau = 0$ (choosing the pivot wisely to eliminate unknowns). Three equations for up to three unknowns.",
       "**Practical examples:** opening a door (push at the handle, not near the hinge — larger r gives more $\\tau$), using a spanner (longer handle = more torque for the same force), a wheelbarrow (load CG near the wheel reduces the lifting torque)."
@@ -212,7 +212,7 @@
     "examples": [
       "Seesaw: A 30 kg child sits 1.5 m from the fulcrum. A 45 kg child sits on the other side. Balance distance = $30 \\times 1.5 / 45 = 1.0 \\text{ m}$.",
       "Spanner: A 200 N force is applied at 0.25 m from a bolt. Torque = $200 \\times 0.25 = 50 \\text{ Nm}$.",
-      "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \rightarrow T = 196 \\text{ N}$.",
+      "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \\rightarrow T = 196 \\text{ N}$.",
       "Ladder: A 5 m uniform ladder (mass 15 kg) leans at $60^\\circ$ against a smooth wall. Wall reaction $N = \\frac{15 \\times 9.8 \\times 2.5 \\times \\cos 60^\\circ}{5 \\times \\sin 60^\\circ} = 42.4 \\text{ N}$.",
       "Couple: Two 30 N forces act on opposite sides of a wheel (radius 0.4 m). Torque = $30 \\times 0.8 = 24 \\text{ Nm}$ (same about any point)."
     ],
@@ -342,9 +342,9 @@
     "exercises": [],
     "visualization": {},
     "specificConditions": [
-      "**Two Independent Equilibrium Conditions:** A rigid body is in static equilibrium if and only if BOTH $\\sum \\vec{F} = 0$ (translational) AND $\\sum \\vec{\tau} = 0$ (rotational) are satisfied. Zero net force alone is insufficient (e.g., a couple produces rotation with zero net force).",
+      "**Two Independent Equilibrium Conditions:** A rigid body is in static equilibrium if and only if BOTH $\\sum \\vec{F} = 0$ (translational) AND $\\sum \\vec{\\tau} = 0$ (rotational) are satisfied. Zero net force alone is insufficient (e.g., a couple produces rotation with zero net force).",
       "**Pivot Independence of Net Torque:** While the torque of individual forces depends on the pivot choice, the *net* torque in equilibrium is zero about ANY point. Choose the pivot at an unknown force to eliminate it from the torque equation.",
-      "**Couple = Pure Torque:** A couple (equal and opposite forces separated by distance $d$) produces a torque $\tau = Fd$ that is *independent of pivot position*. It causes pure rotation without translation and cannot be balanced by a single force."
+      "**Couple = Pure Torque:** A couple (equal and opposite forces separated by distance $d$) produces a torque $\\tau = Fd$ that is *independent of pivot position*. It causes pure rotation without translation and cannot be balanced by a single force."
     ]
   },
   "notes": [
@@ -352,7 +352,7 @@
     "**Equilibrium of a rigid body:** two conditions must BOTH hold: (1) translational equilibrium: $\\sum F = 0$ (no net force → no linear acceleration); (2) rotational equilibrium: $\\sum \\tau = 0$ (no net torque → no angular acceleration). A body at rest or rotating at constant angular velocity satisfies both.",
     "**Couple:** two equal and opposite forces separated by a distance d produce a pure torque (independent of pivot): $\\tau = F \\times d$. The net force is zero, so there is no linear acceleration — only rotation. The turning effect is the same about ANY point.",
     "**Centre of gravity (CG):** the single point where the entire weight of a body may be considered to act. For regular uniform bodies, the CG is at the geometric centre. For irregular bodies, it can be found by balancing or suspension.",
-    "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
+    "**Worked example — seesaw:** a 40 kg child sits 2 m from the fulcrum. Where must a 50 kg child sit to balance? Torque balance: $40 \\times 9.8 \\times 2 = 50 \\times 9.8 \\times x \\rightarrow x = 1.6 \\text{ m}$. The heavier child sits closer to the fulcrum.",
     "**Worked example — ladder:** a uniform ladder of length L leans against a smooth wall at angle $\\theta$. The wall reaction is horizontal (smooth), the ground reaction has both normal and friction components. Torque about the base eliminates the unknown ground reaction: $N_{\\text{wall}} \\times L \\sin \\theta = mg \\times (L/2) \\cos \\theta$.",
     "**Equilibrium in the NEB exam:** the standard problem is a beam/ladder/plank with multiple forces — apply $\\sum F_x = 0$, $\\sum F_y = 0$, and $\\sum \\tau = 0$ (choosing the pivot wisely to eliminate unknowns). Three equations for up to three unknowns.",
     "**Practical examples:** opening a door (push at the handle, not near the hinge — larger r gives more $\\tau$), using a spanner (longer handle = more torque for the same force), a wheelbarrow (load CG near the wheel reduces the lifting torque).",
@@ -440,7 +440,7 @@
   "examples": [
     "Seesaw: A 30 kg child sits 1.5 m from the fulcrum. A 45 kg child sits on the other side. Balance distance = $30 \\times 1.5 / 45 = 1.0 \\text{ m}$.",
     "Spanner: A 200 N force is applied at 0.25 m from a bolt. Torque = $200 \\times 0.25 = 50 \\text{ Nm}$.",
-    "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \rightarrow T = 196 \\text{ N}$.",
+    "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \\rightarrow T = 196 \\text{ N}$.",
     "Ladder: A 5 m uniform ladder (mass 15 kg) leans at $60^\\circ$ against a smooth wall. Wall reaction $N = \\frac{15 \\times 9.8 \\times 2.5 \\times \\cos 60^\\circ}{5 \\times \\sin 60^\\circ} = 42.4 \\text{ N}$.",
     "Couple: Two 30 N forces act on opposite sides of a wheel (radius 0.4 m). Torque = $30 \\times 0.8 = 24 \\text{ Nm}$ (same about any point).",
     "Real-world application of Moment, torque and equilibrium",

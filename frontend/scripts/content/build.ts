@@ -185,7 +185,27 @@ function emit(outRoot: string, rel: string, data: unknown) {
   }
   const target = path.join(outRoot, rel);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, body);
+  // Windows: a dev-server file watcher can hold a transient handle on a file we
+  // just wrote, surfacing as a bare `UNKNOWN: unknown error` on the next write.
+  // Retry a few times with a short backoff instead of failing the whole build.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      fs.writeFileSync(target, body);
+      break;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException)?.code;
+      const retryable = code === "UNKNOWN" || code === "EBUSY" || code === "EPERM" || code === "EACCES";
+      if (!retryable || attempt >= 12) throw e;
+      // Backoff up to ~2s per attempt: the lock holder (a repo indexer or
+      // dev-server watcher) releases within a second or two, but a burst of
+      // 900+ writes can queue behind it.
+      const waitMs = Math.min(200 * (attempt + 1), 2000);
+      const until = Date.now() + waitMs;
+      while (Date.now() < until) {
+        /* busy-wait: keeps this synchronous writer simple */
+      }
+    }
+  }
 }
 
 /**

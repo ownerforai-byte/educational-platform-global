@@ -127,9 +127,13 @@ object QuizAnalyticsCalculator {
         return if (safe < 60.0) "%.1fs".format(safe) else formatDuration(safe.roundToLong())
     }
 
-    /** Progress percentage clamped to 0..100 and rounded for display. */
+    /**
+     * Progress percentage clamped to 0..100 and rounded for display.
+     * All arithmetic stays in Long — mixing Int/Long here is what the
+     * 2026-12-20 compile caught (`max(0, …)` type mismatch).
+     */
     fun progressPercent(answered: Int, total: Int): Int =
-        if (total <= 0) 0 else min(100, max(0, ((answered * 100L) / total).roundToLong().toInt()))
+        if (total <= 0) 0 else min(100L, max(0L, (answered * 100L) / total)).toInt()
 
     /** Timer urgency: coral-red when under 60s left or under 15% of the budget. */
     fun isUrgent(remainingMs: Long, totalMs: Long): Boolean {

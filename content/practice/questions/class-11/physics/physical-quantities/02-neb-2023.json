@@ -10,11 +10,11 @@
   "source": "NEB Grade 11 Model Questions / NEB Past Papers 2020-2024",
   "questions": [
     {
-      "question": "State the principle of homogeneity of dimensions. Check the dimensional consistency of the equation vÂ² = uÂ² + 2as.",
+      "question": "State the principle of homogeneity of dimensions. Check the dimensional consistency of the equation v² = u² + 2as.",
       "marks": 3,
       "year": 2023,
       "source": "NEB Past",
-      "solution": "**Principle:** An equation is dimensionally consistent only if the dimensions of every term on the LHS match those on the RHS.\n\nvÂ² â†’ [L Tâ»Â²]Â² = [LÂ²Tâ»Â²]\nuÂ² â†’ [L Tâ»Â²]Â² = [LÂ²Tâ»Â²]\n2as â†’ [L Tâ»Â²][L] = [LÂ²Tâ»Â²]\n\nAll three terms have dimensions [LÂ²Tâ»Â²], so the equation is **dimensionally consistent**. âœ“",
+      "solution": "**Principle:** An equation is dimensionally consistent only if the dimensions of every term on the LHS match those on the RHS.\n\nv² → [L T⁻²]² = [L²T⁻²]\nu² → [L T⁻²]² = [L²T⁻²]\n2as → [L T⁻²][L] = [L²T⁻²]\n\nAll three terms have dimensions [L²T⁻²], so the equation is **dimensionally consistent**. ✓",
       "knowledgeNote": "Dimensional consistency is necessary but not sufficient for correctness. A dimensionally correct equation could still be numerically wrong.",
       "answer": "**Principle of homogeneity of dimensions:** a physical equation is valid only if **every term added to (or equated with) another has the same dimensional formula** — dimensions cannot be added or subtracted across different kinds of quantity. **Check v² = u² + 2as:** [v²] = (LT⁻¹)² = **L²T⁻²**; [u²] = (LT⁻¹)² = **L²T⁻²**; [2as] = [a][s] = (LT⁻²)(L) = **L²T⁻²**. All three terms are L²T⁻² ⟹ the equation is dimensionally consistent. **Deep point:** consistency is necessary but not sufficient — a dimensionally correct equation can still be physically wrong (a factor of ½ is dimensionless and invisible to the check), but a dimensionally *wrong* equation is certainly wrong."
     },
