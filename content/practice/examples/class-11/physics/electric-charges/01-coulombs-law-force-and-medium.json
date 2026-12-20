@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Coulomb's law in air and in a dielectric medium",
+  "unitSlug": "electric-charges",
+  "topicSlug": "coulomb-s-law-force-between-two-point-charges",
+  "topicTitle": "Coulomb's law: force between two point charges",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Two point charges $q_1=+3.0\\ \\mu\\text{C}$ and $q_2=-5.0\\ \\mu\\text{C}$ are placed $0.20\\ \\text{m}$ apart in air. (a) Find the force. (b) The region between them is filled with a dielectric of constant $\\varepsilon_r=2.5$ — find the new force. (c) How many electrons were added to make the charge of $q_2$ negative?",
+    "**Given →** $q_1=3.0\\times10^{-6}$ C, $q_2=-5.0\\times10^{-6}$ C, $r=0.20$ m, $\\varepsilon_r=2.5$.",
+    "**Formula →** $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{|q_1q_2|}{r^{2}}$; $F_m=\\dfrac{F}{\\varepsilon_r}$; $n=\\dfrac{|q_2|}{e}$.",
+    "**Working (a) →** $F=9\\times10^{9}\\times\\dfrac{3.0\\times10^{-6}\\times5.0\\times10^{-6}}{(0.20)^{2}}=9\\times10^{9}\\times\\dfrac{1.5\\times10^{-11}}{0.04}=3.375\\ \\text{N}$.\n**Working (b) →** $F_m=\\dfrac{3.375}{2.5}=1.35\\ \\text{N}$.\n**Working (c) →** $n=\\dfrac{5.0\\times10^{-6}}{1.6\\times10^{-19}}=3.125\\times10^{13}$ electrons.",
+    "**Answer →** (a) $\\mathbf{3.4\\ \\text{N}}$ attractive; (b) $\\mathbf{1.4\\ \\text{N}}$ in the dielectric; (c) $\\mathbf{3.1\\times10^{13}}$ electrons were transferred to make it negative.",
+    "**Pitfall →** the charge magnitude is used in the force law; the sign only tells attraction or repulsion."
+  ],
+  "type": "example",
+  "order": 1
+}

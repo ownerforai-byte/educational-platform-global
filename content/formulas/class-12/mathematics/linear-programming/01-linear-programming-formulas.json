@@ -1,0 +1,19 @@
+{
+  "title": "Linear Programming (XII) — Formula Sheet",
+  "unitSlug": "linear-programming",
+  "topicSlug": "linear-programming-formula-sheet",
+  "topicTitle": "LPP formulation, graphical method, maximisation/minimisation",
+  "relevance": 100,
+  "notes": [
+    "**Standard LPP:** optimise $Z = ax + by$ subject to $a_i x + b_i y \\le (\\ge)\\ c_i$ and $x \\ge 0$, $y \\ge 0$.",
+    "**Objective value at a vertex** $(x_0, y_0)$: $Z_0 = ax_0 + by_0$; compare across all vertices.",
+    "**Corner theorem:** if the feasible region is bounded, the max and the min of $Z$ both occur at vertices; if the optimum is attained on an edge, the full edge is optimal (objective parallel to it, coefficients proportional to the edge's line).",
+    "**Intersection of two boundary lines** $a_1x + b_1y = c_1$, $a_2x + b_2y = c_2$: $x = \\frac{c_1b_2 - c_2b_1}{a_1b_2 - a_2b_1}$, $y = \\frac{a_1c_2 - a_2c_1}{a_1b_2 - a_2b_1}$ (Cramer: determinant $\\ne 0$).",
+    "**Half-plane test:** substitute $(0,0)$ into $ax + by \\le c$: true ⇒ shade the origin side; false ⇒ the other side.",
+    "**Unbounded region:** max may be unbounded (if the objective increases in the unbounded direction); a min may still exist at a vertex.",
+    "**Infeasible:** no common point of half-planes: empty region, no solution.",
+    "**Multiple optima:** two adjacent vertices give the same $Z$ ⇒ every point of that edge gives the same value.",
+    "**Word-problem dictionary:** profit/income → maximise; cost → minimise; 'at most' → ≤; 'at least' → ≥; count/quantity → $x, y \\ge 0$.",
+    "**Slack form (optional view):** $ax + by \\le c \\Rightarrow ax + by + s = c$, $s \\ge 0$; vertices have enough tight constraints (equalities) to solve a square system."
+  ]
+}

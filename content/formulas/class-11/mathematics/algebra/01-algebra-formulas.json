@@ -1,0 +1,25 @@
+{
+  "title": "Algebra — Formula Sheet",
+  "unitSlug": "algebra",
+  "topicSlug": "algebra-formula-sheet",
+  "topicTitle": "Algebra: logic and set, functions, sequences and series, matrices and determinants, quadratic equations, complex numbers",
+  "relevance": 100,
+  "notes": [
+    "**Set operations:** $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$; $n(A \\cup B \\cup C) = \\sum n(A) - \\sum n(A \\cap B) + n(A \\cap B \\cap C)$; $n(A') = n(U) - n(A)$.",
+    "**Logic laws:** $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$; $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$; $p \\Rightarrow q \\equiv \\neg q \\Rightarrow \\neg p$; $p \\Rightarrow q \\equiv \\neg p \\lor q$.",
+    "**Absolute value:** $|x| \\le a \\iff -a \\le x \\le a$; $|x| \\ge a \\iff x \\le -a$ or $x \\ge a$; $|xy| = |x||y|$.",
+    "**AP:** $t_n = a + (n-1)d$; $S_n = \\frac{n}{2}[2a + (n-1)d] = \\frac{n}{2}(a + l)$.",
+    "**GP:** $t_n = ar^{n-1}$; $S_n = \\frac{a(r^n - 1)}{r-1}$ for $r \\ne 1$; $S_\\infty = \\frac{a}{1-r}$ for $|r| < 1$.",
+    "**HP:** $\\frac{1}{t_n} = \\frac{1}{a} + (n-1)d$ where the reciprocals are in AP; general term $t_n = \\frac{1}{a + (n-1)d}$.",
+    "**Means:** $AM = \\frac{a+b}{2}$; $GM = \\sqrt{ab}$; $HM = \\frac{2ab}{a+b}$; $AM \\ge GM \\ge HM$; $GM^2 = AM \\cdot HM$.",
+    "**Matrix transpose:** $(A^T)^T = A$; $(A+B)^T = A^T + B^T$; $(AB)^T = B^T A^T$; $(kA)^T = k A^T$.",
+    "**Determinant:** $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc$; $|A^T| = |A|$; $|AB| = |A||B|$; $|kA| = k^n|A|$ for $n \\times n$ $A$.",
+    "**Inverse:** $A^{-1} = \\frac{\\operatorname{adj} A}{|A|}$ for $|A| \\ne 0$; $\\operatorname{adj} A$ = transpose of the cofactor matrix; $A \\cdot \\operatorname{adj} A = |A| I$.",
+    "**Quadratic:** roots $\\alpha, \\beta = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$; $\\alpha + \\beta = -\\frac{b}{a}$; $\\alpha\\beta = \\frac{c}{a}$; equation from roots: $x^2 - (\\alpha+\\beta)x + \\alpha\\beta = 0$.",
+    "**Discriminant:** $D = b^2 - 4ac$: $D > 0$ real distinct, $D = 0$ real equal, $D < 0$ conjugate complex roots.",
+    "**Symmetric functions:** $\\alpha^2 + \\beta^2 = (\\alpha+\\beta)^2 - 2\\alpha\\beta$; $\\alpha^3 + \\beta^3 = (\\alpha+\\beta)^3 - 3\\alpha\\beta(\\alpha+\\beta)$; $\\alpha - \\beta = \\frac{\\sqrt{D}}{a}$.",
+    "**Complex numbers:** $z = x + iy$; $|z| = \\sqrt{x^2 + y^2}$; $\\bar z = x - iy$; $z\\bar z = |z|^2$; $\\frac{z_1}{z_2} = \\frac{z_1 \\bar z_2}{|z_2|^2}$; $|z_1 z_2| = |z_1||z_2|$; $\\arg z = \\tan^{-1}(y/x)$.",
+    "**Square root of $z = x + iy$:** $\\sqrt{z} = \\pm\\left( \\sqrt{\\frac{|z|+x}{2}} + i\\,\\text{sgn}(y)\\sqrt{\\frac{|z|-x}{2}} \\right)$.",
+    "**Cube roots of unity:** $1, \\omega, \\omega^2$ with $\\omega = \\frac{-1 + i\\sqrt{3}}{2}$; $1 + \\omega + \\omega^2 = 0$; $\\omega^3 = 1$."
+  ]
+}

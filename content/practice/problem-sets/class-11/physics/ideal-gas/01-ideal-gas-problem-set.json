@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Ideal Gas (NEB numericals)",
+  "unitSlug": "ideal-gas",
+  "notes": [
+    "**Q1.** Find the volume of $2$ mol of an ideal gas at 300 K and $1\\times10^{5}$ Pa.\n**Answer:** $V=\\dfrac{nRT}{P}=\\dfrac{2\\times8.314\\times300}{10^{5}}=\\mathbf{0.0499\\ \\text{m}^{3}}$ (≈ 50 L).",
+    "**Q2.** A gas occupies $5\\ \\text{L}$ at $27°$C and $1$ atm. Find its volume at $127°$C and the same pressure.\n**Answer:** $\\dfrac{V_1}{T_1}=\\dfrac{V_2}{T_2}\\Rightarrow V_2=5\\times\\dfrac{400}{300}=\\mathbf{6.67\\ \\text{L}}$.",
+    "**Q3.** At constant temperature a gas at $2$ atm in $3\\ \\text{L}$ is compressed to $1\\ \\text{L}$. Find the new pressure.\n**Answer:** $P_1V_1=P_2V_2\\Rightarrow P_2=\\dfrac{2\\times3}{1}=\\mathbf{6\\ \\text{atm}}$.",
+    "**Q4.** Find the number of molecules in $1\\ \\text{cm}^{3}$ of a gas at STP.\n**Answer:** $n=\\dfrac{PV}{RT}=\\dfrac{1.013\\times10^{5}\\times10^{-6}}{8.314\\times273}=4.46\\times10^{-5}$ mol; $N=4.46\\times10^{-5}\\times6.022\\times10^{23}=\\mathbf{2.69\\times10^{19}}$.",
+    "**Q5.** Find the rms speed of hydrogen molecules (M = 2 g mol⁻¹) at 300 K.\n**Answer:** $c_{\\rm rms}=\\sqrt{\\dfrac{3\\times8.314\\times300}{0.002}}=\\sqrt{3.74\\times10^{6}}=\\mathbf{1.94\\times10^{3}\\ \\text{m s}^{-1}}$.",
+    "**Q6.** At what temperature is the rms speed of oxygen (M = 32 g mol⁻¹) equal to $500\\ \\text{m s}^{-1}$?\n**Answer:** $T=\\dfrac{Mc^{2}}{3R}=\\dfrac{0.032\\times2.5\\times10^{5}}{3\\times8.314}=\\mathbf{321\\ \\text{K}}$.",
+    "**Q7.** Find the average kinetic energy per molecule at $27°$C.\n**Answer:** $\\tfrac32k_BT=1.5\\times1.38\\times10^{-23}\\times300=\\mathbf{6.21\\times10^{-21}\\ \\text{J}}$.",
+    "**Q8.** A gas at $10^{5}$ Pa has density $1.2\\ \\text{kg m}^{-3}$. Find its rms speed.\n**Answer:** $c_{\\rm rms}=\\sqrt{\\dfrac{3P}{\\rho}}=\\sqrt{\\dfrac{3\\times10^{5}}{1.2}}=\\mathbf{500\\ \\text{m s}^{-1}}$.",
+    "**Q9.** Find $C_p$ of a monatomic gas with $C_v=12.5\\ \\text{J mol}^{-1}\\text{K}^{-1}$ and its γ.\n**Answer:** $C_p=C_v+R=12.5+8.314=\\mathbf{20.8\\ \\text{J mol}^{-1}\\text{K}^{-1}}$; $\\gamma=\\dfrac{20.8}{12.5}=\\mathbf{1.66}$.",
+    "**Q10.** A gas at $300$ K in a rigid vessel is heated to $600$ K. Its pressure changes from $1$ atm to — and its density changes by —?\n**Answer:** $P_2=2P_1=\\mathbf{2\\ \\text{atm}}$ (V constant); density is **unchanged** because the mass and volume are fixed."
+  ],
+  "confusion": [
+    "❌ 'Temperature used in °C.' ✅ Convert to K: T = t + 273.",
+    "❌ 'Density doubles when pressure doubles at constant volume.' ✅ Density depends on mass/volume, not pressure, in a rigid vessel.",
+    "❌ 'c_rms ∝ T.' ✅ c_rms ∝ √T."
+  ],
+  "keyPoints": [
+    "Combine into P₁V₁/T₁ = P₂V₂/T₂ for fixed mass.",
+    "Use M in kg mol⁻¹ in c_rms = √(3RT/M).",
+    "Average KE depends only on T, not on the gas."
+  ],
+  "formulas": [
+    "$PV=nRT$",
+    "$c_{\\rm rms}=\\sqrt{3RT/M}$",
+    "$\\tfrac12m\\overline{c^{2}}=\\tfrac32k_BT$",
+    "$C_p=C_v+R$"
+  ],
+  "practiceQuestions": [
+    "A gas of density 2 kg m⁻³ at 10⁵ Pa — find its rms speed.",
+    "Show that the average KE per molecule depends only on temperature.",
+    "Why does a real gas deviate from PV = nRT at high pressure?"
+  ],
+  "examNotes": [
+    "State the gas law you use (Boyle, Charles or combined) before substitution.",
+    "Keep units of R consistent: 8.314 J mol⁻¹ K⁻¹ with SI volumes and Pa."
+  ],
+  "summary": "Ten NEB-style numericals on the ideal gas equation, gas laws, kinetic theory, rms speed and heat capacities."
+}

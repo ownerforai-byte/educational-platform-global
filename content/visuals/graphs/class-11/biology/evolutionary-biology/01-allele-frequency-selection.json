@@ -1,0 +1,48 @@
+{
+  "title": "Allele frequency change under natural selection",
+  "unitSlug": "evolutionary-biology",
+  "topicSlug": "theories-of-evolution-lamarckism-darwinism-and-concept-of-neo-darwinism",
+  "topicTitle": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism",
+  "relevance": 87,
+  "notes": [
+    "Evolution is a change in allele frequency. If one allele (A) gives a survival advantage s, its frequency p rises from generation to generation: slowly when s is small, fast when s is large, and it approaches 1 (fixation) asymptotically. The graph plots p against generation number for three selection strengths.",
+    "The recurrence under simple viability selection is $p' = \\dfrac{p(1+s)}{1 + sp}$ for a dominant beneficial allele, so the change is $\\Delta p = \\dfrac{sp(1-p)}{1+sp}$. When p is near 0.5 the change is fastest; near 0 or 1 it slows, giving the S-shaped (logistic-like) curve.",
+    "This is the mathematical content of 'survival of the fittest': fitness differences translate into frequency change. For NEB, remember that selection acts on phenotypes, but evolution is measured as allele-frequency change.",
+    "The dashed curve shows the neutral case (s = 0) where p stays roughly flat (random drift aside)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Frequency of a beneficial allele over generations",
+    "xLabel": "Generation",
+    "yLabel": "Allele frequency p",
+    "xUnit": "generations",
+    "yUnit": "fraction (0–1)",
+    "curve": {
+      "type": "s-curve-logistic",
+      "x0": 50,
+      "y0": 0.5
+    },
+    "peak": {
+      "x": 100,
+      "y": 0.99,
+      "label": "Fixation → p ≈ 1"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Beneficial allele frequency rises to fixation.",
+    "Rate fastest near p = 0.5, slow near 0 and 1.",
+    "Selection strength s sets the steepness.",
+    "Neutral allele (s = 0) roughly flat."
+  ],
+  "formulas": [
+    "$\\Delta p = \\dfrac{s\\,p(1-p)}{1+sp}$",
+    "$p' = \\dfrac{p(1+s)}{1+sp}$"
+  ],
+  "confusion": [
+    "This is population genetics, not 'an individual evolving'.",
+    "The curve is about allele frequency, not phenotype frequency."
+  ],
+  "summary": "Under selection a beneficial allele spreads with an S-shaped curve toward fixation, the quantitative form of Darwinian natural selection."
+}

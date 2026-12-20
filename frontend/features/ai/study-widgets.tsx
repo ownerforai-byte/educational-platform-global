@@ -3,10 +3,14 @@
 import React, { useCallback, useState } from "react";
 import { Network, BookOpenCheck, ListChecks, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/auth-provider";
+import { aiSparkTierFor, type AiSparkUserLike } from "@/features/ai/ai-spark-tiers";
 
 export type StudyWidgetKey = "understanding" | "theory" | "objective";
 
 const DEFAULT_STUDY_WIDGET: StudyWidgetKey = "understanding";
+const ALL_STUDY_WIDGETS: StudyWidgetKey[] = ["understanding", "theory", "objective"];
+const MEMBER_STUDY_WIDGETS: StudyWidgetKey[] = ["theory"];
 const STUDY_WIDGET_LS_KEY = "neb_study_widget_v1";
 
 export interface StudyWidgetInfo {
@@ -35,7 +39,7 @@ Explain the answer as a rich, easy-to-follow classification tree in the SIMPLEST
   },
   {
     key: "theory",
-    label: "Theory",
+    label: "Subjective",
     Icon: BookOpenCheck,
     subtitle: "Full subject learning · concepts & derivations",
     activeClass:
@@ -92,17 +96,48 @@ export function saveStudyWidget(key: StudyWidgetKey): void {
   }
 }
 
+/**
+ * Allowed chat study widgets based strictly on plan tier (NOT earned referral
+ * sparks). Members see only Subjective; Understanding and Objective are
+ * reserved for Plus, Pro, and Owner without displaying plan labels in the UI.
+ */
+export function allowedStudyWidgetsForUser(
+  user: AiSparkUserLike | null | undefined,
+): StudyWidgetKey[] {
+  const tier = aiSparkTierFor(user);
+  if (tier === "plus" || tier === "pro" || tier === "owner") {
+    return ALL_STUDY_WIDGETS;
+  }
+  return MEMBER_STUDY_WIDGETS;
+}
+
+function resolveAllowedWidgets(
+  user: AiSparkUserLike | null | undefined,
+  isLoading: boolean,
+): StudyWidgetKey[] {
+  if (user != null) return allowedStudyWidgetsForUser(user);
+  if (!isLoading) return MEMBER_STUDY_WIDGETS;
+  return ALL_STUDY_WIDGETS;
+}
+
 export function useStudyWidget(
   initial?: StudyWidgetKey,
 ): [StudyWidgetKey, (key: StudyWidgetKey) => void] {
+  const { user, isLoading } = useAuth();
+  const allowed = resolveAllowedWidgets(user, isLoading);
   const [widget, setWidget] = useState<StudyWidgetKey>(
     () => loadStudyWidget() ?? initial ?? DEFAULT_STUDY_WIDGET,
   );
-  const set = useCallback((next: StudyWidgetKey) => {
-    saveStudyWidget(next);
-    setWidget(next);
-  }, []);
-  return [widget, set];
+  const effectiveWidget: StudyWidgetKey = allowed.includes(widget) ? widget : "theory";
+  const set = useCallback(
+    (next: StudyWidgetKey) => {
+      const coerced = allowed.includes(next) ? next : "theory";
+      saveStudyWidget(coerced);
+      setWidget(coerced);
+    },
+    [allowed, setWidget],
+  );
+  return [effectiveWidget, set];
 }
 
 export function getStudyWidgetInfo(key: StudyWidgetKey): StudyWidgetInfo {
@@ -142,20 +177,28 @@ export function formatObjectiveSpacing(content: string): string {
 interface StudyWidgetSelectorProps {
   value: StudyWidgetKey;
   onChange: (next: StudyWidgetKey) => void;
+  allowedWidgets?: StudyWidgetKey[];
   compact?: boolean;
   className?: string;
 }
 
 /**
- * Three selectable study widgets visible while chatting across Veer Chat,
- * Page Agent, and all AI tools: Understanding · Theory · Objective.
+ * Selectable study widgets visible while chatting across Veer Chat, Page Agent,
+ * and AI tools. Silently filters to Subjective for Member tier while Plus, Pro,
+ * and Owner see Understanding · Subjective · Objective.
  */
 export function StudyWidgetSelector({
   value,
   onChange,
+  allowedWidgets,
   compact = false,
   className,
 }: StudyWidgetSelectorProps) {
+  const { user, isLoading } = useAuth();
+  const allowed = allowedWidgets ?? resolveAllowedWidgets(user, isLoading);
+  const visibleOptions = STUDY_WIDGET_OPTIONS.filter((opt) => allowed.includes(opt.key));
+  const activeKey = allowed.includes(value) ? value : (allowed[0] ?? "theory");
+
   return (
     <div
       role="group"
@@ -166,9 +209,9 @@ export function StudyWidgetSelector({
         className,
       )}
     >
-      {STUDY_WIDGET_OPTIONS.map((opt) => {
+      {visibleOptions.map((opt) => {
         const Icon = opt.Icon;
-        const active = opt.key === value;
+        const active = opt.key === activeKey;
         return (
           <button
             key={opt.key}

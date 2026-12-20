@@ -41,6 +41,8 @@ export interface AiSparkUserLike {
   plan?: string | null;
   /** Legacy PRO flag; maps to the pro tier. */
   premiumStatus?: boolean | null;
+  /** Wallet sparks (profiles.credits); earned referral sparks unlock AI tools & non-owner tier content. */
+  credits?: number | null;
 }
 
 /**

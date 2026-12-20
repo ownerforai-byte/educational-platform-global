@@ -1,0 +1,30 @@
+{
+  "title": "Formula Sheet — Reflection at Curved Mirror",
+  "unitSlug": "reflection-at-curved-mirror",
+  "notes": [
+    "- **Focal length and radius:** $f=\\dfrac{R}{2}$.",
+    "- **Mirror formula:** $\\dfrac1f=\\dfrac1v+\\dfrac1u$ (alternatively $\\dfrac1v+\\dfrac1u=\\dfrac2R$).",
+    "- **Magnification:** $m=\\dfrac{h'}{h}=-\\dfrac vu$; image height $h'=m\\,h$.",
+    "- **Sign convention:** concave $f=-R/2$; convex $f=+R/2$; real object $u<0$; real image $v<0$; virtual image $v>0$.",
+    "- **Object at C:** $u=v=-R$, $m=-1$. **Object at F:** $v=\\infty$. **Object at infinity:** $v=f$.",
+    "- **Convex mirror image:** $v=\\dfrac{uf}{u+f}$ (positive, between P and F), $m=\\dfrac{f}{f+u}<1$.",
+    "- **Rotating a mirror by θ:** the reflected ray rotates by $2\\theta$.",
+    "- **Concave mirror as a shaving mirror:** magnification $m=\\dfrac{f}{f-u}$ for $|u|<|f|$ (magnified, erect, virtual)."
+  ],
+  "formulas": [
+    "$\\dfrac1f=\\dfrac1v+\\dfrac1u$",
+    "$f=\\dfrac{R}{2}$",
+    "$m=-\\dfrac vu$",
+    "$h'=mh$"
+  ],
+  "keyPoints": [
+    "Concave converging, convex diverging.",
+    "Sign of v tells real/virtual; sign of m tells inverted/erect.",
+    "Convex mirrors always give a diminished erect virtual image."
+  ],
+  "confusion": [
+    "❌ 'v positive means a real image.' ✅ With the New Cartesian convention (light left to right, P at origin), a real image in front of the mirror has a negative v.",
+    "❌ 'A convex mirror can form a real image.' ✅ Never — the reflected rays diverge for any real object.",
+    "❌ 'f is measured from the centre of curvature.' ✅ f is measured from the pole."
+  ]
+}

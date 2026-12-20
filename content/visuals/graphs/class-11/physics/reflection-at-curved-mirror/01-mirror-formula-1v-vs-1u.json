@@ -1,0 +1,75 @@
+{
+  "title": "Mirror formula as a straight line — 1/v against 1/u",
+  "unitSlug": "reflection-at-curved-mirror",
+  "topicSlug": "mirror-formula",
+  "topicTitle": "Mirror formula",
+  "relevance": 88,
+  "notes": [
+    "The mirror formula $\\dfrac1v+\\dfrac1u=\\dfrac1f$ is **linear** in the variables $X=\\dfrac1u$ and $Y=\\dfrac1v$: $Y=-X+\\dfrac1f$. A graph of $1/v$ against $1/u$ is therefore a straight line of slope $-1$.",
+    "**Read the graph (f = 20 cm):** the line cuts both axes at $\\dfrac1f=-0.05\\ \\text{cm}^{-1}$ — the x-intercept is the object at the focus ($v\\to\\infty$) and the y-intercept is the image at the focus (object at infinity).",
+    "The **slope of −1** is a universal property of the mirror formula and gives an easy experimental check: any departure from slope −1 means an error in the sign convention or a non-paraxial (spherical aberration) region.",
+    "**Real and virtual zones:** points with $1/v<0$ correspond to real images (v negative), while $1/v>0$ corresponds to virtual images behind the mirror (object inside the focus)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "1/v against 1/u for a concave mirror — slope −1, intercept 1/f",
+    "xLabel": "1/u",
+    "yLabel": "1/v",
+    "xUnit": "cm⁻¹",
+    "yUnit": "cm⁻¹",
+    "curve": {
+      "type": "straight line of slope −1 with intercepts 1/f on both axes"
+    },
+    "peak": {
+      "x": -0.05,
+      "y": 0,
+      "label": "1/u = 1/f = −0.05 cm⁻¹ → v = ∞ (object at focus)"
+    },
+    "points": [
+      {
+        "x": -0.1,
+        "y": -0.05,
+        "note": "u = 10 cm, v = 20 cm"
+      },
+      {
+        "x": -0.05,
+        "y": 0,
+        "note": "object at F → image at infinity"
+      },
+      {
+        "x": 0,
+        "y": -0.05,
+        "note": "object at infinity → image at F"
+      },
+      {
+        "x": 0.05,
+        "y": -0.1,
+        "note": "virtual object case"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The graph is a straight line of positive slope.' ✅ The mirror formula has a minus sign on the inverse-u term, so slope = −1.",
+    "❌ 'Intercept on the y-axis is f.' ✅ It is 1/f.",
+    "❌ 'The line applies only to real images.' ✅ It covers the whole mirror formula, including the virtual-image region."
+  ],
+  "keyPoints": [
+    "1/v vs 1/u is a straight line of slope −1.",
+    "Both intercepts equal 1/f.",
+    "Virtual image region: 1/v > 0 (object inside F)."
+  ],
+  "importantStatements": [
+    "The mirror formula $\\frac1v+\\frac1u=\\frac1f$ graphs as a straight line of slope −1 when $\\frac1v$ is plotted against $\\frac1u$; the intercepts on both axes give $\\frac1f$."
+  ],
+  "formulas": [
+    "$\\dfrac1v+\\dfrac1u=\\dfrac1f$",
+    "$Y=-X+\\dfrac1f$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find f and the image distance when u = 30 cm.",
+    "Where does the line cross the x-axis and what does that point mean physically?",
+    "Mark the region corresponding to a virtual image."
+  ],
+  "summary": "Plotting 1/v against 1/u turns the mirror formula into a straight line of slope −1, with both intercepts equal to 1/f."
+}

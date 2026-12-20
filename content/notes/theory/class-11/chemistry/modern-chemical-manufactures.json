@@ -1,0 +1,59 @@
+{
+  "title": "Modern Chemical Manufactures",
+  "confusion": [
+    "❌ 'The Haber process works best at high temperature because yield is what matters.' ✅ High temperature speeds the rate but *lowers* the equilibrium yield (exothermic forward reaction); industry compromise is ~450 °C with an iron catalyst.",
+    "❌ 'The Solvay process uses the sodium chloride directly to give Na₂CO₃.' ✅ NaCl first becomes NaHCO₃ (which precipitates because it is sparingly soluble); the soda ash is obtained only after heating the NaHCO₃.",
+    "❌ 'Polymers are small molecules like alkanes.' ✅ Polymers are macromolecules built by joining many monomer units — addition polymerisation (PE, PVC) or condensation polymerisation (nylon, terylene)."
+  ],
+  "notes": [
+    "**Haber process (ammonia):** $\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons 2\\text{NH}_3(g)$, $\\Delta H=-92\\ \\text{kJ mol}^{-1}$. Optimised conditions: 200 atm, 450 °C, iron catalyst with K₂O/Al₂O₃ promoters; unreacted gases are recycled, giving ~98% overall conversion of N₂ and H₂.",
+    "**Contact process (sulphuric acid):** sulphur (or pyrites) is burned to SO₂, which is oxidised catalytically: $2\\text{SO}_2+\\text{O}_2\\xrightarrow{\\text{V}_2\\text{O}_5}2\\text{SO}_3$; the SO₃ is absorbed in 98% H₂SO₄ (not water — water causes a mist) to give oleum, which is diluted: $\\text{SO}_3+\\text{H}_2\\text{SO}_4\\rightarrow\\text{H}_2\\text{S}_2\\text{O}_7$; $\\text{H}_2\\text{S}_2\\text{O}_7+\\text{H}_2\\text{O}\\rightarrow2\\text{H}_2\\text{SO}_4$.",
+    "**Solvay process (sodium carbonate):** ammonia-saturated brine absorbs CO₂ (from limestone kiln $\\text{CaCO}_3\\xrightarrow{\\Delta}\\text{CaO}+\\text{CO}_2$) and precipitates sparingly soluble NaHCO₃: $\\text{NaCl}+\\text{NH}_3+\\text{CO}_2+\\text{H}_2\\text{O}\\rightarrow\\text{NaHCO}_3\\downarrow+\\text{NH}_4\\text{Cl}$; heating gives soda ash: $2\\text{NaHCO}_3\\xrightarrow{\\Delta}\\text{Na}_2\\text{CO}_3+\\text{H}_2\\text{O}+\\text{CO}_2$. NH₄Cl is recycled with CaO from the lime kiln.",
+    "**Ostwald process (nitric acid):** catalytic oxidation of ammonia over hot Pt gauze (~800 °C): $4\\text{NH}_3+5\\text{O}_2\\rightarrow4\\text{NO}+6\\text{H}_2\\text{O}$; NO oxidises to NO₂ which is absorbed in water: $4\\text{NO}_2+\\text{O}_2+2\\text{H}_2\\text{O}\\rightarrow4\\text{HNO}_3$.",
+    "**Polymer industries:** addition polymers form from unsaturated monomers — polythene (ethene, high or low pressure) and PVC (chloroethene/vinyl chloride). Condensation polymers lose a small molecule (water or HCl) per link — nylon-6,6 (adipic acid + hexamethylenediamine) and terylene (ethylene glycol + terephthalic acid).",
+    "**Cement, glass and ceramics:** Portland cement (clinker + gypsum) sets by hydration of calcium silicates; soda-lime glass is fused Na₂SiO₃–CaSiO₃–SiO₂; ceramics are fired clays (silicates of Al) — the three oldest large-scale chemical industries now run on continuous kiln chemistry.",
+    "**Fertilizer-linked manufactures:** most industrial NH₃ goes to ammonium sulphate/nitrate and urea fertilizers, so the Haber plant is the hub of the nitrogen-fertilizer industry."
+  ],
+  "tables": [
+    {
+      "caption": "Key industrial processes at a glance",
+      "headers": ["Process", "Product", "Key conditions", "Catalyst"],
+      "rows": [
+        ["Haber", "NH₃", "200 atm, 450 °C", "Fe with K₂O/Al₂O₃"],
+        ["Contact", "H₂SO₄", "400–450 °C, 1–2 atm", "V₂O₅"],
+        ["Solvay", "Na₂CO₃", "30–40 °C absorption; calcine NaHCO₃", "none (NH₃ recycled)"],
+        ["Ostwald", "HNO₃", "~800 °C oxidation", "Pt/Rh gauze"],
+        ["Addition polymerisation", "PE, PVC", "high pressure or Ziegler–Natta", "peroxide / TiCl₄"],
+        ["Condensation polymerisation", "nylon, terylene", "melt, ~200–280 °C", "none"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Haber process — flow of the ammonia plant",
+      "steps": [
+        "Purify and compress N₂:H₂ = 1:3 to 200 atm.",
+        "Preheat the gas and pass over the iron catalyst at 450 °C.",
+        "Cool the exit gas — NH₃ liquefies and is drawn off.",
+        "Recycle unreacted N₂ and H₂ back to the converter.",
+        "Keep conditions a compromise: high pressure favours yield, moderate temperature favours rate."
+      ]
+    },
+    {
+      "label": "Contact process — manufacture of sulphuric acid",
+      "steps": [
+        "Burn sulphur or roast pyrites: $\\text{S}+\\text{O}_2\\rightarrow\\text{SO}_2$.",
+        "Purify and dry the SO₂–air mixture.",
+        "Oxidise over V₂O₅ at 400–450 °C: $2\\text{SO}_2+\\text{O}_2\\rightleftharpoons2\\text{SO}_3$.",
+        "Absorb SO₃ in 98% H₂SO₄ to form oleum.",
+        "Dilute the oleum with water to give H₂SO₄ of the required concentration."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Le Chatelier applied: NH₃ yield against pressure at two temperatures",
+      "searchQuery": "haber process equilibrium ammonia yield pressure temperature graph"
+    }
+  ]
+}

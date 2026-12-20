@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — field of a solenoid and a toroid using Ampere's law",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "topicSlug": "",
+  "topicTitle": "Ampere's circuital law and its applications",
+  "relevance": 90,
+  "notes": [
+    "**Question:** (a) A solenoid $0.40\\ \\text{m}$ long has 800 turns and carries $2.5\\ \\text{A}$. Find the field inside it. (b) A toroid of mean radius $0.15\\ \\text{m}$ has 600 turns carrying the same current — find the field inside the toroid. (c) Compare and comment.",
+    "**Given →** solenoid: $l=0.40$ m, $N=800$, $I=2.5$ A; toroid: $r=0.15$ m, $N=600$, $I=2.5$ A.",
+    "**Formula →** solenoid $B=\\mu_0nI$ with $n=\\dfrac Nl$; toroid $B=\\dfrac{\\mu_0NI}{2\\pi r}$.",
+    "**Working (a) →** $n=\\dfrac{800}{0.40}=2000$ turns m⁻¹; $B=4\\pi\\times10^{-7}\\times2000\\times2.5=6.28\\times10^{-3}$ T.\n**Working (b) →** $B=\\dfrac{4\\pi\\times10^{-7}\\times600\\times2.5}{2\\pi\\times0.15}=\\dfrac{1.885\\times10^{-3}}{0.9425}=2.00\\times10^{-3}$ T.",
+    "**Answer →** (a) $\\mathbf{6.28\\times10^{-3}\\ \\text{T}}$ (uniform inside the solenoid, nearly zero outside); (b) $\\mathbf{2.0\\times10^{-3}\\ \\text{T}}$ inside the toroid, and zero outside it.",
+    "**Comment →** the solenoid field is uniform and set by the turn density alone ($nI$), whereas the toroid field falls as $1/r$ from the axis — Ampere's law applied to a circular path gives $B\\propto\\dfrac NI{r}$."
+  ],
+  "type": "example",
+  "order": 2
+}

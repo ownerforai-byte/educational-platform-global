@@ -1,0 +1,30 @@
+{
+  "title": "Formula Sheet — Refraction through Prisms",
+  "unitSlug": "refraction-through-prisms",
+  "notes": [
+    "- **Geometry:** $r_1+r_2=A$ (angle of prism).",
+    "- **Deviation:** $\\delta=i+e-A$; equivalently $i+e=A+\\delta$.",
+    "- **Minimum deviation condition:** $i=e$, $r_1=r_2=\\dfrac A2$, $i=\\dfrac{A+\\delta_m}{2}$.",
+    "- **Prism formula:** $n=\\dfrac{\\sin\\left(\\dfrac{A+\\delta_m}{2}\\right)}{\\sin\\left(\\dfrac A2\\right)}$.",
+    "- **Small-angle (thin) prism:** $\\delta=(n-1)A$; angular dispersion $=(n_v-n_r)A$.",
+    "- **Snell at each face:** $\\sin i=n\\sin r_1$, $n\\sin r_2=\\sin e$ (surroundings air).",
+    "- **Dispersive power:** $\\omega=\\dfrac{n_v-n_r}{n_y-1}$.",
+    "- **Refracting angle from a spectrometer:** $A=\\dfrac{180°-\\text{angle between the reflected beams}}{2}$ with the prism at the collimator."
+  ],
+  "formulas": [
+    "$r_1+r_2=A$",
+    "$\\delta=i+e-A$",
+    "$n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$",
+    "$\\delta=(n-1)A$"
+  ],
+  "keyPoints": [
+    "At minimum deviation the ray is symmetric and parallel to the base.",
+    "Prism formula holds only at minimum deviation.",
+    "Thin prism deviation = (n − 1)A."
+  ],
+  "confusion": [
+    "❌ 'Apply the prism formula at any incidence.' ✅ Only at minimum deviation.",
+    "❌ 'r₁ = r₂ always.' ✅ Only at minimum deviation; in general r₁ + r₂ = A.",
+    "❌ 'δ decreases as i increases.' ✅ δ first falls to a minimum and then rises."
+  ]
+}

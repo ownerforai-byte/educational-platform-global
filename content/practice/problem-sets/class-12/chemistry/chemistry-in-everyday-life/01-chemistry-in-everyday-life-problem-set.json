@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Chemistry in Everyday Life (NEB numericals)",
+  "unitSlug": "chemistry-in-everyday-life",
+  "notes": [
+    "**Qn.** Find the pH of a soft drink with $[H^+] = 2.5\\times10^{-4}$ M.\n**Answer:** $pH = -\\log(2.5\\times10^{-4}) = 4 - \\log 2.5 = 4 - 0.40 = \\mathbf{3.60}$.",
+    "**Qn.** Stomach acid is 0.01 M HCl. What is its pH, and how many moles of Mg(OH)₂ neutralise 1 L of it?\n**Answer:** $pH = -\\log(10^{-2}) = \\mathbf{2}$. Moles HCl = 0.01; from $Mg(OH)_2 + 2HCl \\rightarrow MgCl_2 + 2H_2O$, moles Mg(OH)₂ $= 0.01/2 = \\mathbf{0.005\\ mol}$ (= 0.29 g).",
+    "**Qn.** Calculate the molar mass of sodium stearate C₁₇H₃₅COONa (C = 12, H = 1, O = 16, Na = 23).\n**Answer:** $M_r = 18(12) + 35(1) + 2(16) + 23 = 216 + 35 + 32 + 23 = \\mathbf{306\\ g\\ mol^{-1}}$.",
+    "**Qn.** Why does 1 mole of soap waste more soap in 1 L of hard water containing 0.001 mol Ca²⁺? Find the moles of soap precipitated.\n**Answer:** $2C_{17}H_{35}COO^- + Ca^{2+} \\rightarrow (C_{17}H_{35}COO)_2Ca\\downarrow$. Each mole Ca²⁺ precipitates 2 mol soap → $2 \\times 0.001 = \\mathbf{0.002\\ mol}$ scum (0.612 g), so that much soap cleans nothing.",
+    "**Qn.** Find the pH of a buffer that is 0.1 M in CH₃COOH and 0.1 M in CH₃COONa ($pK_a = 4.75$).\n**Answer:** $pH = pK_a + \\log\\dfrac{0.1}{0.1} = 4.75 + \\log 1 = \\mathbf{4.75}$.",
+    "**Qn.** What [CH₃COO⁻]/[CH₃COOH] ratio gives pH 5.0 in an acetate buffer ($pK_a = 4.75$)?\n**Answer:** $\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{pH - pK_a} = 10^{5.00-4.75} = 10^{0.25} \\approx \\mathbf{1.78}$.",
+    "**Qn.** A buffer contains 0.2 mol CH₃COOH and 0.2 mol CH₃COONa in 1 L. Find the pH after adding 0.02 mol NaOH ($pK_a = 4.75$).\n**Answer:** NaOH converts acid to salt: acid $= 0.2 - 0.02 = 0.18$; salt $= 0.2 + 0.02 = 0.22$. $pH = 4.75 + \\log(0.22/0.18) = 4.75 + \\log 1.22 = 4.75 + 0.09 = \\mathbf{4.84}$ — the buffer barely changed pH (was 4.75, Δ = 0.09).",
+    "**Qn.** Find the % nitrogen in urea, CO(NH₂)₂ (C = 12, O = 16, N = 14, H = 1).\n**Answer:** $M_r = 12 + 16 + 2(14) + 4(1) = 60$. $\\%N = \\dfrac{28}{60}\\times100 = \\mathbf{46.7\\%}$ (≈ 46%).",
+    "**Qn.** 0.1 M CH₃COOH is 1.32% ionized. Find [H⁺] and Ka.\n**Answer:** $[H^+] = 0.0132 \\times 0.1 = \\mathbf{1.32\\times10^{-3}\\ M}$. $K_a = \\dfrac{(1.32\\times10^{-3})^2}{0.1} = \\dfrac{1.74\\times10^{-6}}{0.1} \\approx \\mathbf{1.74\\times10^{-5}}$ (close to the accepted $1.8\\times10^{-5}$).",
+    "**Qn.** A jam contains 65% sugar. How much sugar is in 500 g of jam, and why does this preserve it?\n**Answer:** Sugar $= 0.65 \\times 500 = \\mathbf{325\\ g}$. Such a high sugar concentration makes the water activity so low that microbial cells lose water by osmosis (plasmolysis) and cannot grow."
+  ],
+  "confusion": [
+    "❌ 'Antacids cure ulcers by killing bacteria.' ✅ They only neutralise excess HCl (e.g., Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O); they have no antibacterial action.",
+    "❌ 'pH measures how much acid is present.' ✅ pH measures free [H⁺] (strength of ionization), not total acid concentration — 0.1 M strong acid has lower pH than 0.1 M weak acid.",
+    "❌ 'A buffer keeps pH exactly constant.' ✅ A buffer only resists pH change; adding enough strong acid/base or dilution eventually shifts the pH."
+  ],
+  "keyPoints": [
+    "pH = −log[H⁺]; [H⁺] = 10^−pH.",
+    "Henderson-Hasselbalch: pH = pKa + log([salt]/[acid]); equal concentrations → pH = pKa.",
+    "Hard water wastes soap as Ca/Mg stearate scum; detergents avoid this.",
+    "Buffers resist pH change; capacity is greatest at [salt] = [acid]."
+  ],
+  "formulas": [
+    "$pH = -\\log[H^+]$",
+    "$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",
+    "\\%\\text{ ionization} = \\dfrac{\\text{ionized}}{\\text{initial}} \\times 100\\%"
+  ],
+  "practiceQuestions": [
+    "Find the pH of a 0.001 M HCl solution and the pH of its acetate buffer at equal concentration (pKa 4.75).",
+    "Write the scum reaction of sodium stearate with Ca²⁺ and balance it.",
+    "Calculate the % nitrogen in ammonium sulfate, (NH₄)₂SO₄ (N = 14, H = 1, S = 32, O = 16)."
+  ],
+  "examNotes": [
+    "State Ka or pKa given in the question before substituting into Henderson-Hasselbalch.",
+    "In hard-water sums use the 2 : 1 soap : Ca²⁺ (or Mg²⁺) ratio explicitly."
+  ],
+  "summary": "Ten NEB-style numericals covering pH, antacid neutralisation, soap molar mass and scum stoichiometry, Henderson-Hasselbalch buffers, percent nitrogen in fertilizers, percent ionization and preservative concentrations."
+}

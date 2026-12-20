@@ -1,0 +1,33 @@
+{
+  "title": "Statistics and Probability (XI) — Overview Notes",
+  "unitSlug": "statistics-and-probability",
+  "topicSlug": "measure-of-dispersion",
+  "topicTitle": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+  "relevance": 100,
+  "notes": [
+    "**Two questions of statistics:** where is the data centred (mean, median, mode) and how far does it spread (dispersion)? This unit answers the second and adds a third: which way it leans (skewness).",
+    "**Why dispersion matters:** two classes can share the same mean score with totally different reliability. SD, variance and C.V. turn 'spread' into numbers, and the smaller C.V. identifies the more consistent set.",
+    "**Variance vs SD:** variance squares deviations (so it is in units²) and is additive in neat ways in theory; SD is its square root in the original units. Both are built from $\\sum (x_i - \\bar x)^2$, the total squared deviation.",
+    "**Skewness** distinguishes a symmetric bell from a lopsided one: sign tells the tail direction, magnitude the strength. Karl Pearson's coefficient uses $\\frac{\\bar x - M_o}{\\sigma}$ with the median substitution when the mode is unavailable.",
+    "**Probability** then models uncertainty: classical counting for equally likely outcomes, relative frequency for real data, and the two laws (addition for unions, multiplication for independent intersections) that make compound events computable.",
+    "**Where it connects:** the normal-ish symmetric curves met here reappear in Class 12 probability (random variables, binomial and Poisson distributions), which generalise the mean/SD ideas to random variables."
+  ],
+  "confusion": [
+    "SD never exceeds the range and is zero iff all observations are equal.",
+    "Multiplying every observation by k multiplies SD by |k| (variance by k²) and leaves C.V. unchanged.",
+    "Karl Pearson's skewness sign follows the tail, not the bulk of the data.",
+    "For independent events the multiplication law holds; for disjoint events the addition law simplifies. Do not mix the two."
+  ],
+  "practice": [
+    "Find mean, variance, SD and C.V. of 4, 6, 8, 10, 12 (answer check: mean 8, σ² = 8, σ ≈ 2.83, C.V. ≈ 35.36%).",
+    "Two batsmen: A mean 45, SD 12; B mean 30, SD 9. Who is more consistent? (A: C.V. ≈ 26.7%; B: 30% — smaller C.V. wins, so A.)",
+    "Compute Karl Pearson's coefficient of skewness with mean 40, mode 36, SD 5, and interpret the sign.",
+    "A bag has 4 red and 6 black balls: two draws with replacement vs without replacement. Compare P(both red).",
+    "For P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2: are A and B independent? Find P(A ∪ B) either way."
+  ],
+  "universalFacts": [
+    "Σ(xi − x̄) = 0 always: the mean is the balance point of deviations.",
+    "Variance is unchanged by shifting all data by a constant; it scales by k² when data is multiplied by k.",
+    "Relative frequency approaches theoretical probability as trials increase (empirical evidence for the classical model)."
+  ]
+}

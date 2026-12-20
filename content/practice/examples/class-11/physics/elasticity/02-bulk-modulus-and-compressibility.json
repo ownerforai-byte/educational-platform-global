@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — bulk modulus, compressibility and Poisson's ratio",
+  "unitSlug": "elasticity",
+  "topicSlug": "poisson-s-ratio",
+  "topicTitle": "Poisson's ratio",
+  "relevance": 86,
+  "notes": [
+    "**Question:** (a) The bulk modulus of water is $2.2\\times10^{9}\\ \\text{Pa}$. Find the percentage decrease in volume when the pressure is increased by $1.5\\times10^{6}\\ \\text{Pa}$, and the compressibility. (b) A steel rod of $Y=2.0\\times10^{11}\\ \\text{Pa}$, shear modulus $\\eta=8.0\\times10^{10}\\ \\text{Pa}$ — find Poisson's ratio.",
+    "**Given →** (a) $B=2.2\\times10^{9}\\ \\text{Pa}$, $\\Delta p=1.5\\times10^{6}\\ \\text{Pa}$; (b) $Y=2.0\\times10^{11}\\ \\text{Pa}$, $\\eta=8.0\\times10^{10}\\ \\text{Pa}$.",
+    "**Formula →** $\\dfrac{\\Delta V}{V}=\\dfrac{\\Delta p}{B}$; compressibility $K=\\dfrac1B$; $Y=2\\eta(1+\\sigma)\\Rightarrow\\sigma=\\dfrac{Y}{2\\eta}-1$.",
+    "**Working (a) →** $\\dfrac{\\Delta V}{V}=\\dfrac{1.5\\times10^{6}}{2.2\\times10^{9}}=6.82\\times10^{-4}=0.0682\\%$; $K=\\dfrac{1}{2.2\\times10^{9}}=4.55\\times10^{-10}\\ \\text{Pa}^{-1}$.",
+    "**Working (b) →** $\\sigma=\\dfrac{2.0\\times10^{11}}{2\\times8.0\\times10^{10}}-1=1.25-1=0.25$.",
+    "**Answer →** (a) fractional volume decrease $\\mathbf{6.8\\times10^{-4}}$ (0.068%), compressibility $\\mathbf{4.5\\times10^{-10}\\ \\text{Pa}^{-1}}$; (b) Poisson's ratio $\\mathbf{0.25}$ — a typical value for steel, inside the allowed range $0<\\sigma<0.5$."
+  ],
+  "type": "example",
+  "order": 2
+}

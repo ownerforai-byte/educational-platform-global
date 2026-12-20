@@ -1,0 +1,48 @@
+{
+  "title": "Atmospheric CO₂ and global mean temperature (schematic)",
+  "unitSlug": "environmental-issues",
+  "topicSlug": "greenhouse-effect-global-warming-climate-change",
+  "topicTitle": "Greenhouse effect, global warming, climate change",
+  "relevance": 93,
+  "notes": [
+    "The two curves are schematic but follow the real record: atmospheric CO₂ (Keeling curve and ice-core data) rose from about 280 ppm before industrialisation to over 420 ppm today, and the global mean temperature anomaly rose by about 1.1–1.2 °C above the pre-industrial mean over the same period. The two series track each other closely because CO₂ (with CH₄, N₂O, CFCs) absorbs outgoing infrared radiation.",
+    "The dashed line shows pre-industrial levels (280 ppm and 0 °C anomaly): anything above it is the human-caused enhancement of the natural greenhouse effect. The relation is not perfectly linear: temperature responds with lags (ocean heat capacity) and feedbacks (water vapour, ice-albedo), so even after CO₂ stops rising, warming continues for decades.",
+    "For NEB: plot x = year (1850–2020), y left = CO₂ (ppm), y right = temperature anomaly (°C); label the industrial revolution and note the link to fossil-fuel burning and deforestation.",
+    "Consequences drawn from the same data: glacier retreat and GLOF risk in the Himalayas, sea-level rise, more heatwaves, shifted monsoon and agriculture."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "CO₂ and temperature anomaly since 1850",
+    "xLabel": "Year",
+    "yLabel": "CO₂ (ppm) / ΔT (°C)",
+    "xUnit": "AD",
+    "yUnit": "ppm / °C",
+    "curve": {
+      "type": "exponential",
+      "x0": 1950,
+      "y0": 310
+    },
+    "peak": {
+      "x": 2024,
+      "y": 422,
+      "label": "CO₂ > 420 ppm, ΔT ≈ +1.2 °C"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "CO₂ from ~280 ppm to >420 ppm",
+    "Temperature anomaly ≈ +1.1–1.2 °C",
+    "Both curves rise together",
+    "Feedbacks add lag",
+    "Nepal: glacier retreat, GLOF, monsoon shift"
+  ],
+  "formulas": [
+    "$\\Delta T \\approx \\lambda \\ln(C/C_0)$ (logarithmic forcing–response, schematic)"
+  ],
+  "confusion": [
+    "Correlation of the curves + the physics of greenhouse absorption = causation",
+    "A single cold winter does not refute the long-term trend"
+  ],
+  "summary": "Since 1850 atmospheric CO₂ has risen from ~280 to >420 ppm and global temperature by more than 1 °C, the observed signature of the enhanced greenhouse effect."
+}

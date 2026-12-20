@@ -205,12 +205,11 @@ internal fun PracticalObservationEngine(initialSubjectFilter: String) {
     val (slope, intercept, rSquared) = linearRegression(points)
     val result = preset.calculateResult(points, slope)
 
-    LazyColumn(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
+        run {
             Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Live Observation Table & Graph Engine", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -222,7 +221,7 @@ internal fun PracticalObservationEngine(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -236,7 +235,7 @@ internal fun PracticalObservationEngine(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -287,7 +286,7 @@ internal fun PracticalObservationEngine(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             // Best-fit regression canvas (same 400×200 plot geometry as the web SVG).
             Card(Modifier.fillMaxWidth(), shape = RnShapes.xl, colors = CardDefaults.cardColors(containerColor = Color(0xFF020617))) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -344,7 +343,7 @@ internal fun PracticalObservationEngine(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {

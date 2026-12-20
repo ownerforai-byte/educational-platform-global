@@ -59,6 +59,7 @@ export function ReferralField({
   const checking = code.length >= 6 && checkingCode === code;
   const resolved = activePreview?.valid === true;
   const notFound = activePreview?.valid === false && activePreview.reason === "not_found";
+  const sameDevice = activePreview?.valid === false && activePreview.reason === "same_device";
 
   return (
     <div className="space-y-1.5">
@@ -82,8 +83,13 @@ export function ReferralField({
           <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
             Valid referral code
-            {mode === "signup" ? " — you both get 500 sparks." : " — 500 sparks each, once."}
+            {mode === "signup" ? " — you both get 100 sparks." : " — 100 sparks each, once."}
           </span>
+        </p>
+      ) : sameDevice ? (
+        <p className="flex items-start gap-1.5 px-1 text-[11px] text-destructive">
+          <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>This referral code was created on this device. Use it on another device to earn the reward.</span>
         </p>
       ) : notFound ? (
         <p className="flex items-start gap-1.5 px-1 text-[11px] text-destructive">
@@ -93,8 +99,8 @@ export function ReferralField({
       ) : (
         <p className="px-1 text-[11px] text-muted-foreground">
           {mode === "signup"
-            ? "You and your friend each get 500 sparks when you sign up with a code."
-            : "New here? A valid code gives you and your friend 500 sparks each."}
+            ? "You and your friend each get 100 sparks when you sign up with a code."
+            : "New here? A valid code gives you and your friend 100 sparks each."}
         </p>
       )}
     </div>

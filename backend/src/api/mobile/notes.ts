@@ -1271,10 +1271,11 @@ router.get("/resources", async (req: Request, res) => {
     const subjectLower = subject.toLowerCase();
     const unitLower = unit.toLowerCase();
 
-    const [flags, snapshot, locations, nepalenotes, noteswift, nepalieducate, oldIsGold] = await Promise.all([
+    const [flags, snapshot, locations, chapterSnapshot, nepalenotes, noteswift, nepalieducate, oldIsGold] = await Promise.all([
       loadStreamFlags(),
       loadDocsCatalogSnapshot(),
       loadChapterDocLocations(),
+      loadChapterResourcesSnapshot(),
       loadNepalEnotesRecords(),
       loadGeneratedStreamEntries(
         "lib/streams/noteswift-catalog.generated.json",
@@ -1421,6 +1422,27 @@ router.get("/resources", async (req: Request, res) => {
           description: doc.description,
           source: "platform",
           scope: "subject",
+        });
+      }
+    }
+
+    // Stream PDFs filed under this unit (the website's "Direct stream" blocks),
+    // from the build-time snapshot: the frontend registry they come from is not
+    // staged into the deployed bundle. Added last so every named source above
+    // keeps its slot when two entries share one URL.
+    for (const [scope, entry] of Object.entries(chapterSnapshot)) {
+      const [snapClass, snapSubject, snapUnit] = scope.split("/");
+      if (snapClass !== track || snapSubject !== subjectLower || !unitMatches(snapUnit ?? "")) continue;
+      for (const streamBlock of entry.streams ?? []) {
+        const source = String(streamBlock.source ?? "");
+        push({
+          id: String(streamBlock.id ?? ""),
+          title: String(streamBlock.title ?? ""),
+          url: String(streamBlock.src ?? ""),
+          kind: source === "platform" ? "pdf" : "link",
+          description: String(streamBlock.sourceLabel ?? ""),
+          source: `stream:${source}`,
+          scope: streamBlock.scope === "subject" ? "subject" : "chapter",
         });
       }
     }

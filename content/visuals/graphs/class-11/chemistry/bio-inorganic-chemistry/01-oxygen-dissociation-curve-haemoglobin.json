@@ -1,0 +1,55 @@
+{
+  "title": "Oxygen dissociation curve — saturation of haemoglobin vs pO₂",
+  "unitSlug": "bio-inorganic-chemistry",
+  "topicSlug": "oxygen-dissociation-curve-haemoglobin",
+  "topicTitle": "Haemoglobin oxygen dissociation curve",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is partial pressure of oxygen $pO_2$ (kPa); y-axis is percentage saturation of haemoglobin with $O_2$.",
+    "**Shape/slope:** A sigmoid (S-shaped) curve — steep rise at low $pO_2$ reflects cooperative binding of the 4 haem sites; it plateaus near 97–100% once all Fe²⁺ sites are occupied at lung pressures.",
+    "**Worked read:** In the lungs ($pO_2\\approx13.3$ kPa) saturation ≈ 97–100%, so Hb loads $O_2$ fully; in tissues ($pO_2\\approx5.3$ kPa) saturation falls to ≈75%, unloading about a quarter of its cargo exactly where respiration needs it.",
+    "**Why it matters:** The plateau protects against altitude/lung $pO_2$ drops (still nearly saturated), while the steep middle region guarantees efficient unloading — the physiological reason for cooperative binding."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Hb saturation vs pO₂ (sigmoid dissociation curve)",
+    "xLabel": "Partial pressure of $O_2$ ($pO_2$)",
+    "yLabel": "Haemoglobin saturation",
+    "xUnit": "kPa",
+    "yUnit": "%",
+    "curve": { "type": "sigmoidal (cooperative binding; plateau at lung pO₂, steep unloading in tissues)" },
+    "peak": { "x": 13.3, "y": 97, "label": "Lungs: ~97% saturated at pO₂ = 13.3 kPa" },
+    "points": [
+      { "x": 1.3, "y": 10 },
+      { "x": 2.7, "y": 30 },
+      { "x": 5.3, "y": 75 },
+      { "x": 8.0, "y": 92 },
+      { "x": 10.7, "y": 96 },
+      { "x": 13.3, "y": 97 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Haemoglobin saturation is a straight-line function of pO₂.' ✅ 'It is sigmoid: the first O₂ binding makes the next ones easier (cooperativity between the 4 haems).'",
+    "❌ 'Haemoglobin unloads all its oxygen in tissues.' ✅ 'It stays ~75% saturated at tissue pO₂ — a reserve for exercise or low-oxygen stress.'",
+    "❌ 'CO poisoning shifts the curve but saturation is unchanged.' ✅ 'CO occupies Fe²⁺ sites ~200× more strongly, lowering effective O₂ capacity and shifting the curve left/up — tissue delivery collapses.'"
+  ],
+  "keyPoints": [
+    "Sigmoid curve = cooperative binding at 4 Fe²⁺ sites.",
+    "Lungs (13.3 kPa): ≈97% loading; tissues (5.3 kPa): ≈75% — net delivery.",
+    "Plateau gives a safety margin at lower pO₂."
+  ],
+  "importantStatements": [
+    "$Hb+4O_2\\rightleftharpoons Hb(O_2)_4$ (reversible coordination at Fe²⁺)",
+    "One haemoglobin molecule carries 4 O₂ molecules."
+  ],
+  "formulas": [
+    "Saturation (%) $=\\dfrac{\\text{O}_2\\ \\text{bound sites}}{4}\\times100$"
+  ],
+  "practiceQuestions": [
+    "Estimate the saturation at pO₂ = 8.0 kPa from the curve and state where in the body this occurs.",
+    "Explain why mountaineers have higher haemoglobin counts.",
+    "How does a right-shift (higher temperature, more CO₂) affect tissue unloading?"
+  ],
+  "summary": "The sigmoid oxygen dissociation curve shows cooperative, reversible O₂ coordination at haemoglobin's Fe²⁺ — loading fully in lungs and unloading precisely in tissues."
+}

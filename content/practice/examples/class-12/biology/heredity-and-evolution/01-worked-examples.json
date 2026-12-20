@@ -1,0 +1,17 @@
+{
+  "title": "Worked Examples — Heredity and Evolution",
+  "unitSlug": "heredity-and-evolution",
+  "topicSlug": "evolution-evidences-adaptive-radiation-hardy-weinberg-equilibrium-human-evolution",
+  "topicTitle": "Evolution: evidences, adaptive radiation, Hardy-Weinberg equilibrium, human evolution",
+  "relevance": 92,
+  "notes": [
+    "**Example 1 — Hardy–Weinberg from affected frequency.** 16% of a population shows a recessive disorder. Find q, p and the heterozygous carrier frequency.\n**Solution:** q² = 0.16 → q = 0.4; p = 1 − q = 0.6; 2pq = 2(0.6)(0.4) = 0.48.\n**Answer:** q = 0.4, p = 0.6, carriers = 48%.",
+    "**Example 2 — Hardy–Weinberg from allele counts.** In 1 000 individuals, 90 are AA, 420 Aa, 490 aa. Find the allele frequencies.\n**Solution:** A = (2×90 + 420)/(2×1 000) = 600/2 000 = 0.3; a = 0.7. Expected next generation: AA = 0.09, Aa = 0.42, aa = 0.49 (× 1 000 = 90, 420, 490), so the population is at equilibrium.\n**Answer:** p = 0.3, q = 0.7, already in equilibrium.",
+    "**Example 3 — Test for equilibrium.** A population has observed AA = 50, Aa = 20, aa = 30. Is it at Hardy–Weinberg equilibrium?\n**Solution:** A = (100 + 20)/200 = 0.6, a = 0.4. Expected AA = 0.36×100 = 36, Aa = 0.48×100 = 48, aa = 16. Observed (50, 20, 30) differs strongly from expected → not at equilibrium (heterozygote deficit, maybe inbreeding or selection).\n**Answer:** not at equilibrium.",
+    "**Example 4 — Recombination frequency.** In a test cross 1 000 offspring are counted: 420 + 430 parental types and 80 + 70 recombinant types. Find the map distance.\n**Solution:** recombinants = 150; frequency = 150/1 000 × 100 = 15%.\n**Answer:** 15 map units (centiMorgans).",
+    "**Example 5 — Dihybrid ratio count.** In an F2 of 1 600 plants from a dihybrid cross, how many are expected to be round-yellow?\n**Solution:** 9/16 × 1 600 = 900.\n**Answer:** 900 round-yellow.",
+    "**Example 6 — Adaptive radiation.** Name an example and explain it briefly.\n**Solution:** Darwin's finches on the Galápagos: one ancestral species diversified into several species with different beaks, each suited to a different food (seeds, insects, cactus).\n**Answer:** adaptive radiation = one ancestor → many forms in different niches."
+  ],
+  "type": "example",
+  "order": 1
+}

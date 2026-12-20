@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Solids (NEB conceptual and numerical)",
+  "unitSlug": "solids",
+  "notes": [
+    "**Q1.** What is the forbidden energy gap? Why does a conductor have almost none?\n**Answer:** the energy range between the valence band and the conduction band, where no electron states exist. In a metal the bands overlap or the conduction band is partly filled, so the effective gap is ≈ 0.",
+    "**Q2.** Distinguish metals, insulators and semiconductors by band theory.\n**Answer:** metal: overlapping/partly filled bands (E_g ≈ 0); semiconductor: small gap (≈ 1 eV); insulator: large gap (> 3 eV).",
+    "**Q3.** Explain why the resistance of a semiconductor decreases with temperature.\n**Answer:** heating frees more electron–hole pairs across the narrow gap ($n_i\\propto e^{-E_g/2k_BT}$); the rise in carriers outweighs the increased lattice scattering, so ρ falls.",
+    "**Q4.** Silicon (E_g = 1.1 eV) and diamond (E_g = 5.5 eV): which is the better insulator at 300 K and why?\n**Answer:** **diamond**, since its gap is five times larger and exponentially fewer electrons can be thermally excited.",
+    "**Q5.** Name the dopant and majority carriers for an n-type semiconductor.\n**Answer:** pentavalent dopant (P, As, Sb); majority carriers are **electrons**, minority holes.",
+    "**Q6.** Name the dopant and majority carriers for a p-type semiconductor.\n**Answer:** trivalent dopant (B, Al, In); majority carriers are **holes**, minority electrons.",
+    "**Q7.** What is the mass-action law? Evaluate n_e in an n-type sample where n_h = 1 × 10¹⁴ m⁻³ and n_i = 1.5 × 10¹⁶ m⁻³.\n**Answer:** $n_en_h=n_i^{2}$; $n_e=\\dfrac{(1.5\\times10^{16})^{2}}{10^{14}}=\\mathbf{2.25\\times10^{18}\\ \\text{m}^{-3}}$.",
+    "**Q8.** Explain the depletion layer and barrier potential of a p-n junction.\n**Answer:** diffusion of electrons into the p-side and holes into the n-side leaves a region of immobile ions without free carriers (the depletion layer) and an internal field opposing further diffusion — the barrier potential (~0.7 V for Si, 0.3 V for Ge).",
+    "**Q9.** Why does a diode conduct in forward bias but not in reverse bias?\n**Answer:** forward bias opposes the barrier field, narrowing the depletion layer and letting majority carriers cross; reverse bias reinforces the barrier and only a tiny leakage current flows.",
+    "**Q10.** A semiconductor has n_i = 1.5 × 10¹⁶ m⁻³. Find the electron and hole concentrations when 3 × 10²⁰ m⁻³ donor atoms are added.\n**Answer:** $n_e\\approx3\\times10^{20}\\ \\text{m}^{-3}$ (majority); $n_h=\\dfrac{n_i^{2}}{n_e}=\\dfrac{2.25\\times10^{32}}{3\\times10^{20}}=\\mathbf{7.5\\times10^{11}\\ \\text{m}^{-3}}$."
+  ],
+  "confusion": [
+    "❌ 'Doping charges the crystal.' ✅ The crystal stays neutral.",
+    "❌ 'Majority carriers exist in both types equally.' ✅ n-type: electrons dominate; p-type: holes dominate.",
+    "❌ 'A semiconductor behaves as an insulator at all temperatures.' ✅ Only at very low temperature."
+  ],
+  "keyPoints": [
+    "Band gap: metal ≈ 0, semiconductor ≈ 1 eV, insulator > 3 eV.",
+    "n-type majority electrons; p-type majority holes.",
+    "Semiconductor resistance falls as temperature rises."
+  ],
+  "formulas": [
+    "$n_en_h=n_i^{2}$",
+    "$n_i\\propto e^{-E_g/2k_BT}$",
+    "$\\sigma=\\dfrac1\\rho$"
+  ],
+  "practiceQuestions": [
+    "Why is silicon preferred over germanium for making diodes?",
+    "Compare the temperature dependence of resistance of copper and silicon.",
+    "Explain how a p-n junction diode works as a rectifier."
+  ],
+  "examNotes": [
+    "Draw the band diagram with E_g labelled for each class.",
+    "State the dopant type and majority carrier clearly."
+  ],
+  "summary": "Ten NEB-style questions on band theory, conductors, semiconductors, dopants and the p-n junction."
+}

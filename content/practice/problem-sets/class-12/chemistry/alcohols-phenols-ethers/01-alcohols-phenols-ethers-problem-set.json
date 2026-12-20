@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Alcohols, Phenols and Ethers (NEB numericals)",
+  "unitSlug": "alcohols-phenols-ethers",
+  "notes": [
+    "**Q1.** Arrange in decreasing acidity: phenol, ethanol, 2,4-dinitrophenol, picric acid.\n**Answer:** Picric acid (2,4,6-trinitrophenol) > 2,4-dinitrophenol > phenol > ethanol — −NO₂ groups stabilise the phenoxide by −R/−I; ethanol has no resonance stabilisation at all.",
+    "**Q2.** Why does ethanol boil at 78 °C while its isomer dimethyl ether boils at −24 °C?\n**Answer:** Ethanol molecules form intermolecular hydrogen bonds (O–H⋯O); dimethyl ether has no O–H, so only weak dipole–dipole forces hold it together — same molar mass, much less energy to vaporise.",
+    "**Q3.** Describe what you would observe when 2-methylpropan-2-ol, propan-2-ol and propan-1-ol are treated with Lucas reagent.\n**Answer:** Immediate turbidity (3°), turbidity in about 5 minutes (2°), turbidity only on heating (1°) — rate follows carbocation stability.",
+    "**Q4.** How is phenol prepared industrially from cumene? Write the equation of the final step.\n**Answer:** Cumene is air-oxidised to cumene hydroperoxide, which on dilute acid hydrolysis gives phenol and acetone: $C_6H_5C(CH_3)_2OOH\\xrightarrow{H^+}C_6H_5OH+(CH_3)_2CO$.",
+    "**Q5.** Write the Reimer–Tiemann reaction and name the product.\n**Answer:** $C_6H_5OH+CHCl_3+4NaOH\\rightarrow o\\text{-}HOC_6H_4CHO+3NaCl$ + water products; the intermediate is dichlorocarbene $:CCl_2$; the product is **salicylaldehyde** (2-hydroxybenzaldehyde).",
+    "**Q6.** Phenol reacts with bromine water to give a white precipitate. Name it and explain why no CS₂ solvent is needed.\n**Answer:** 2,4,6-tribromophenol; in water phenol ionises slightly to phenoxide, which is far more activated than phenol, so tri-substitution occurs instantly.",
+    "**Q7.** How would you prepare tert-butyl methyl ether, $(CH_3)_3C-O-CH_3$, by the Williamson synthesis?\n**Answer:** Sodium tert-butoxide + methyl iodide: $(CH_3)_3CONa+CH_3I\\rightarrow (CH_3)_3COCH_3+NaI$. Using methoxide + tert-butyl bromide fails — the bulky 3° halide undergoes elimination (E2) to isobutylene instead of SN2.",
+    "**Q8.** An alcohol on treatment with Lucas reagent shows no turbidity even on heating, but evolves H₂ with sodium metal. Classify it and suggest a possible identity.\n**Answer:** Not 1°/2°/3° aliphatic alcohol behaviour but H₂ evolution means an O–H exists → it is a **phenol** (e.g. C₆H₅OH), which does not give the Lucas substitution.",
+    "**Q9.** Calculate the molar mass of an alcohol if 2.3 g of it contains 0.05 mol of −OH groups (monohydric).\n**Answer:** $M=\\dfrac{2.3}{0.05}=\\mathbf{46\\ g\\ mol^{-1}}$ → ethanol, C₂H₅OH.",
+    "**Q10.** What happens when anisole (methoxybenzene) is heated with hot conc. HI?\n**Answer:** The ether cleaves: $C_6H_5OCH_3+HI\\rightarrow C_6H_5OH+CH_3I$ — the aryl–oxygen bond is not broken (SN2 at the methyl group; phenyl cation is too unstable)."
+  ],
+  "confusion": [
+    "❌ 'Phenol gives the Lucas test like an alcohol.' ✅ Phenols do not form alkyl halides with HCl/ZnCl₂ — no turbidity.",
+    "❌ 'Any alkoxide + halide gives a good Williamson yield.' ✅ The halide must be methyl/primary; tertiary halides eliminate.",
+    "❌ 'Ethers dissolve in water because they hydrogen-bond with each other.' ✅ Ethers only accept H-bonds from water; they cannot donate."
+  ],
+  "keyPoints": [
+    "Acidity order: picric acid > dinitrophenol > phenol > ethanol (conjugate-base resonance/induction).",
+    "Lucas reagent times: 3° immediate, 2° ~5 min, 1° on heating.",
+    "Williamson = SN2: alkoxide + primary halide.",
+    "Reimer–Tiemann installs −CHO ortho via :CCl₂; Kolbe installs −COOH via CO₂."
+  ],
+  "formulas": [
+    "$C_6H_5OH+3Br_2\\rightarrow C_6H_2Br_3OH\\downarrow+3HBr$",
+    "$RONa+R'X\\rightarrow ROR'+NaX$",
+    "$ROR'+HI\\rightarrow RI+R'OH$"
+  ],
+  "practiceQuestions": [
+    "Rank ethanol, phenol and o-nitrophenol in decreasing acid strength and justify.",
+    "Distinguish between phenol and benzyl alcohol using two simple tests.",
+    "Write equations for the preparation of diethyl ether and ethene from ethanol under different temperatures."
+  ],
+  "examNotes": [
+    "Justify acidity by drawing phenoxide resonance structures, not by assertion.",
+    "State solvent and temperature when writing phenol substitution reactions (water vs CS₂)."
+  ],
+  "summary": "Ten NEB-style items on acidity ranking, H-bonding boiling points, Lucas test, phenol substitutions, Williamson and Reimer–Tiemann chemistry."
+}

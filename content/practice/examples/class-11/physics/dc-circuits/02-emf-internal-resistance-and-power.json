@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — emf, internal resistance, terminal p.d. and power",
+  "unitSlug": "dc-circuits",
+  "topicSlug": "electromotive-force-of-a-source-internal-resistance",
+  "topicTitle": "Electromotive force of a source, internal resistance",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A battery of emf $12\\ \\text{V}$ and internal resistance $0.50\\ \\Omega$ is connected to a $5.5\\ \\Omega$ resistor. Find (a) the current, (b) the terminal p.d., (c) the power delivered to the external resistor, (d) the power wasted inside the cell and (e) the efficiency.",
+    "**Given →** $E=12$ V, $r=0.50\\ \\Omega$, $R=5.5\\ \\Omega$.",
+    "**Formula →** $I=\\dfrac{E}{R+r}$; $V=E-Ir$; $P_{\\rm ext}=I^{2}R$; $P_{\\rm int}=I^{2}r$; $\\eta=\\dfrac{P_{\\rm ext}}{EI}$.",
+    "**Working (a) →** $I=\\dfrac{12}{5.5+0.5}=2.0\\ \\text{A}$.\n**Working (b) →** $V=E-Ir=12-2\\times0.5=11\\ \\text{V}$ (also $IR=2\\times5.5=11$ V ✓).\n**Working (c) →** $P_{\\rm ext}=2^{2}\\times5.5=22\\ \\text{W}$.",
+    "**Working (d) →** $P_{\\rm int}=I^{2}r=4\\times0.5=2\\ \\text{W}$.\n**Working (e) →** total $P=EI=12\\times2=24$ W; $\\eta=\\dfrac{22}{24}\\times100\\%=91.7\\%$.",
+    "**Answer →** $I=\\mathbf{2.0\\ \\text{A}}$; $V=\\mathbf{11\\ \\text{V}}$; external power $\\mathbf{22\\ \\text{W}}$; internal loss $\\mathbf{2\\ \\text{W}}$; efficiency $\\mathbf{91.7\\%}$. Note $P_{\\rm ext}+P_{\\rm int}=24\\ \\text{W}=EI$, the total power of the source ✓."
+  ],
+  "type": "example",
+  "order": 2
+}

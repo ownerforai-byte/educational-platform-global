@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Refraction at Plane Surfaces",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "notes": [
+    "- **Snell's law:** $n_1\\sin i=n_2\\sin r$; relative index $n_{21}=\\dfrac{\\sin i}{\\sin r}=\\dfrac{n_2}{n_1}$.",
+    "- **Absolute index:** $n=\\dfrac{c}{v}=\\dfrac{\\lambda_0}{\\lambda_{\\rm medium}}$; $n_{12}=\\dfrac{1}{n_{21}}$.",
+    "- **Lateral shift:** $d=t\\dfrac{\\sin(i-r)}{\\cos r}$; small angles $d\\approx ti\\left(1-\\dfrac1n\\right)$.",
+    "- **Apparent depth:** $\\dfrac{\\text{real depth}}{\\text{apparent depth}}=\\dfrac{n_2}{n_1}$ (denser medium object).",
+    "- **Normal shift:** $\\Delta=t\\left(1-\\dfrac1n\\right)$.",
+    "- **Critical angle:** $\\sin C=\\dfrac{1}{n}=\\dfrac{n_{\\rm rarer}}{n_{\\rm denser}}$; $n=\\dfrac{1}{\\sin C}$.",
+    "- **Deviation at a plane boundary:** $\\delta=i-r$ (entering denser) and $\\delta=r-i$ (leaving denser).",
+    "- **Speed and wavelength in a medium:** $v=\\dfrac{c}{n}$, $\\lambda=\\dfrac{\\lambda_0}{n}$, frequency unchanged."
+  ],
+  "formulas": [
+    "$\\dfrac{\\sin i}{\\sin r}=n$",
+    "$n=\\dfrac{c}{v}$",
+    "$d=t\\dfrac{\\sin(i-r)}{\\cos r}$",
+    "$\\sin C=\\dfrac{1}{n}$",
+    "$\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$"
+  ],
+  "keyPoints": [
+    "Refractive index = ratio of speeds; dimensionless.",
+    "A glass slab shifts the ray but does not deviate it.",
+    "TIR needs denser → rarer and i > C."
+  ],
+  "confusion": [
+    "❌ 'Angles measured from the boundary.' ✅ Always from the normal.",
+    "❌ 'n has units of m s⁻¹.' ✅ n is a pure ratio; the speed v = c/n has units m s⁻¹.",
+    "❌ 'Critical angle exists for any pair of media.' ✅ Only when light passes from denser to rarer medium."
+  ]
+}

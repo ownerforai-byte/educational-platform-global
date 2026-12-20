@@ -1,0 +1,43 @@
+{
+  "title": "Practice Set — Modern Chemical Manufactures (NEB numericals)",
+  "unitSlug": "modern-chemical-manufactures",
+  "notes": [
+    "**Q1.** In the Haber process, how many tonnes of NH₃ can 17 tonnes of H₂ theoretically produce? (N₂ + 3H₂ → 2NH₃; H₂ = 2, NH₃ = 17.)\n**Answer:** $n(\\text{H}_2)=17/2=8.5$ t-mol; NH₃ $=\\tfrac{2}{3}\\times8.5=5.67$ t-mol → $5.67\\times17=\\mathbf{96.3\\ t}$ (theoretical).",
+    "**Q2.** If the answer to Q1 is achieved at 80% yield, find the actual mass of ammonia.\n**Answer:** $96.3\\times0.80=\\mathbf{77.1\\ \\text{t}}$.",
+    "**Q3.** How much SO₃ (M = 80) is obtained from 32 g of sulphur through the Contact process? (S → SO₂ → SO₃.)\n**Answer:** $n(\\text{S})=32/32=1$ mol → 1:1:1 chain → $1\\times80=\\mathbf{80\\ \\text{g}}$ SO₃ (theoretical).",
+    "**Q4.** Find the mass of H₂SO₄ (M = 98) producible from 80 g of SO₃.\n**Answer:** $\\text{SO}_3+\\text{H}_2\\text{O}\\rightarrow\\text{H}_2\\text{SO}_4$; $n=80/80=1$ mol → $\\mathbf{98\\ \\text{g}}$.",
+    "**Q5.** In the Solvay process, how much Na₂CO₃ (M = 106) is obtained from 168 g of NaHCO₃ after calcination? (2NaHCO₃ → Na₂CO₃ + H₂O + CO₂.)\n**Answer:** $n(\\text{NaHCO}_3)=168/84=2$ mol → 1 mol Na₂CO₃ → $\\mathbf{106\\ \\text{g}}$.",
+    "**Q6.** How much limestone (CaCO₃, M = 100) must be calcined to supply the CO₂ for 16.8 tonnes of NaHCO₃? (NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl; CaCO₃ → CaO + CO₂.)\n**Answer:** $n(\\text{NaHCO}_3)=16.8\\times10^{6}/84=2\\times10^{5}$ mol → same moles of CO₂ → $2\\times10^{5}\\times100=2\\times10^{7}$ g $=\\mathbf{20\\ t}$ of CaCO₃.",
+    "**Q7.** In the Ostwald process, find the mass of HNO₃ (M = 63) from 34 g of NH₃ (NH₃ → NO → NO₂ → HNO₃, 1:1 overall).\n**Answer:** $n(\\text{NH}_3)=34/17=2$ mol → $2\\times63=\\mathbf{126\\ \\text{g}}$ HNO₃ (theoretical).",
+    "**Q8.** Why is 200 atm used but only 450 °C in the Haber process? Justify with Le Chatelier's principle and rate arguments.\n**Answer:** Forward reaction is exothermic and mole-decreasing ($4\\rightarrow2$), so high pressure raises yield while low temperature raises equilibrium yield; but low temperature is too slow, so 450 °C with an Fe catalyst is the rate–yield compromise, and 200 atm keeps yield ≈15% per pass with ~98% overall after recycling.",
+    "**Q9.** A polymer plant makes PVC from chloroethene (C₂H₃Cl, M = 62.5). Find the mass of PVC from 50 kg of chloroethene at 100% conversion (addition polymerisation).\n**Answer:** Addition polymerisation conserves all monomer mass: $\\mathbf{50\\ kg}$ of PVC (plus any initiator residue — atom economy is 100%).",
+    "**Q10.** Find the mass of NH₄Cl (M = 53.5) co-produced in the Solvay process when 84 g of NaHCO₃ precipitates.\n**Answer:** 1:1 ratio → $n=84/84=1$ mol → $\\mathbf{53.5\\ \\text{g}}$ NH₄Cl, which is recycled with Ca(OH)₂ to recover NH₃."
+  ],
+  "confusion": [
+    "❌ 'Higher temperature always improves industrial yield.' ✅ For exothermic equilibria (Haber, Contact) temperature lowers yield; it is chosen only as a rate compromise.",
+    "❌ 'SO₃ is absorbed directly in water in the Contact process.' ✅ Direct absorption forms an acid mist; SO₃ is absorbed in 98% H₂SO₄ to give oleum first.",
+    "❌ 'Addition polymerisation releases a small molecule.' ✅ Only condensation polymerisation loses H₂O/HCl; addition polymerisation has 100% atom economy."
+  ],
+  "keyPoints": [
+    "Haber: N₂ + 3H₂ ⇌ 2NH₃, 200 atm, 450 °C, Fe catalyst; recycle unreacted gas.",
+    "Contact: S → SO₂ → SO₃ → (98% H₂SO₄) oleum → H₂SO₄, V₂O₅ catalyst.",
+    "Solvay: NaCl + NH₃ + CO₂ + H₂O → NaHCO₃↓ + NH₄Cl; calcine NaHCO₃ to Na₂CO₃.",
+    "Ostwald: 4NH₃ + 5O₂ → 4NO + 6H₂O over hot Pt, then NO₂ absorbed in water."
+  ],
+  "formulas": [
+    "$\\text{N}_2+3\\text{H}_2\\rightleftharpoons2\\text{NH}_3\\quad \\Delta H=-92\\ \\text{kJ mol}^{-1}$",
+    "$2\\text{SO}_2+\\text{O}_2\\xrightarrow{\\text{V}_2\\text{O}_5}2\\text{SO}_3$",
+    "$\\text{NaCl}+\\text{NH}_3+\\text{CO}_2+\\text{H}_2\\text{O}\\rightarrow\\text{NaHCO}_3\\downarrow+\\text{NH}_4\\text{Cl}$",
+    "$4\\text{NH}_3+5\\text{O}_2\\xrightarrow{\\text{Pt}}4\\text{NO}+6\\text{H}_2\\text{O}$"
+  ],
+  "practiceQuestions": [
+    "How many tonnes of NH₃ form from 56 tonnes of N₂ at 85% yield?",
+    "Find the mass of NaHCO₃ needed to produce 53 g of Na₂CO₃.",
+    "Explain why the Ostwald oxidation uses platinum gauze rather than V₂O₅."
+  ],
+  "examNotes": [
+    "State the balanced equation and the mole ratio before any yield arithmetic.",
+    "For equilibrium processes, always connect conditions to Le Chatelier (pressure/temperature) and rate (catalyst/temperature) before giving numbers."
+  ],
+  "summary": "Ten NEB-style problems on yield calculations in the Haber, Contact, Solvay and Ostwald processes and on polymer atom economy."
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Crop yield after breeding: local vs improved vs hybrid variety",
+  "unitSlug": "strategies-for-food-production",
+  "topicSlug": "plant-breeding-methods-and-examples",
+  "topicTitle": "Plant breeding — methods and examples",
+  "relevance": 88,
+  "notes": [
+    "The bar chart compares the yield of a local variety (low, but stable), an improved pure-line variety (moderate, uniform) and a hybrid F1 (highest, heterosis) for the same crop and field. The gain of the hybrid over the better parent is hybrid vigour (heterosis); the gap between the local and improved lines is the gain from selection.",
+    "Heterosis is not permanent: the F2 of a hybrid segregates so farmers must buy fresh hybrid seed each season, which is why apomixis (seed without fertilisation, cloning the hybrid) is researched for producing true-to-type hybrid seed cheaply.",
+    "Read the graph as three bars: the height is the mean yield, and the error bar is the variation. A wider error bar means less stable yield. The lesson: breeding raises the mean; good management (biofertiliser, IPM, irrigation) raises and stabilises it further."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Yield comparison: local vs improved vs hybrid",
+    "xLabel": "Variety",
+    "yLabel": "Grain yield",
+    "xUnit": "variety",
+    "yUnit": "t/ha",
+    "curve": {
+      "type": "bar",
+      "x0": 3,
+      "y0": 4
+    },
+    "peak": {
+      "x": 3,
+      "y": 6.5,
+      "label": "Hybrid F1 (heterosis)"
+    },
+    "dashedCurve": false
+  },
+  "keyPoints": [
+    "Hybrid > improved > local (typically)",
+    "Gain = heterosis",
+    "F2 does not keep the hybrid yield",
+    "Error bars show stability"
+  ],
+  "formulas": [
+    "$\\text{Heterosis } \\% = \\dfrac{F_1 - \\text{better parent}}{\\text{better parent}} \\times 100$"
+  ],
+  "confusion": [
+    "Hybrid vigour is not the same as inbreeding depression (the reverse)",
+    "A higher mean does not always mean more stable yield"
+  ],
+  "summary": "Breeding increases the mean yield from local to improved to hybrid (heterosis), but the hybrid's advantage is not inherited in the F2."
+}

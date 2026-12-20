@@ -1,0 +1,55 @@
+{
+  "title": "Boiling point vs carbon chain length (straight-chain alkanes)",
+  "unitSlug": "basic-concept-of-organic-chemistry",
+  "topicSlug": "boiling-point-vs-carbon-chain-length",
+  "topicTitle": "Boiling point vs chain length",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is number of carbon atoms in the straight-chain alkane (C₁–C₆); y-axis is boiling point in °C.",
+    "**Shape/slope:** Boiling point climbs steadily with chain length because each extra $-CH_2-$ adds surface area and stronger van der Waals forces; the rise is gradual (roughly 20–30°C per carbon at these sizes).",
+    "**Worked read:** Methane boils at −162°C but hexane at 69°C; butane (4 C, 58 carbons' worth of rise) sits at −0.5°C — just above the readings of propane (−42°C) and pentane (36°C).",
+    "**Why it matters:** The same logic explains why branched isomers boil lower (less contact) and why longer-chain alcohols are waxy solids — intermolecular force scaling is the single trend behind physical organic properties."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Boiling points of straight-chain alkanes vs carbon number",
+    "xLabel": "Number of carbon atoms",
+    "yLabel": "Boiling point",
+    "xUnit": "C atoms",
+    "yUnit": "°C",
+    "curve": { "type": "increasing curve, roughly linear rise ~25°C per CH₂ (van der Waals grows with size)" },
+    "peak": { "x": 6, "y": 69, "label": "Hexane boils at 69°C — 231°C above methane" },
+    "points": [
+      { "x": 1, "y": -162 },
+      { "x": 2, "y": -89 },
+      { "x": 3, "y": -42 },
+      { "x": 4, "y": -0.5 },
+      { "x": 5, "y": 36 },
+      { "x": 6, "y": 69 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Boiling point depends only on molar mass randomly.' ✅ 'Within a homologous series it rises predictably with each CH₂ added — stronger dispersion forces from greater surface area.'",
+    "❌ 'Branching increases boiling point because molecules are heavier.' ✅ 'Isomers have equal mass; branching compacts the shape and lowers bp (neopentane 9.5°C < pentane 36°C).'",
+    "❌ 'All C₆ compounds boil near 69°C.' ✅ 'Only straight-chain hexane; branched 2,2-dimethylbutane boils at 50°C — shape matters.'"
+  ],
+  "keyPoints": [
+    "bp ↑ with chain length (dispersion ∝ surface area).",
+    "≈ +25°C per additional CH₂ in the small alkane range.",
+    "Branching lowers bp at equal molecular formula."
+  ],
+  "importantStatements": [
+    "Methane −162°C → hexane 69°C across six carbons.",
+    "Intermolecular (van der Waals) forces, not bond breaking, are overcome at boiling."
+  ],
+  "formulas": [
+    "Alkanes: $C_nH_{2n+2}$; bp increases monotonically with n"
+  ],
+  "practiceQuestions": [
+    "Predict the approximate boiling point of heptane (7 C) from the trend.",
+    "Why does ethanol (78°C) boil above hexane (69°C) despite similar molar mass?",
+    "Order pentane, 2-methylbutane and 2,2-dimethylpropane by increasing bp."
+  ],
+  "summary": "Boiling point of alkanes rises smoothly with carbon chain length as van der Waals forces grow — the trend behind all physical organic comparisons."
+}

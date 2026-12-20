@@ -1,0 +1,17 @@
+{
+  "title": "Worked Examples — Biotechnology: Principles and Processes",
+  "unitSlug": "biotechnology-principles",
+  "topicSlug": "processes-dna-isolation-pcr-gel-electrophoresis-gene-transfer",
+  "topicTitle": "Processes: DNA isolation, PCR, gel electrophoresis, gene transfer",
+  "relevance": 93,
+  "notes": [
+    "**Example 1 — PCR amplification.** Starting from one DNA molecule, how many copies after 20 cycles?\n**Solution:** N = N₀ 2ⁿ = 1 × 2²⁰ = 1 048 576.\n**Answer:** about 1.05 million copies.",
+    "**Example 2 — Cycles needed.** How many PCR cycles give at least 1 000 copies from 1 molecule?\n**Solution:** 2ⁿ ≥ 1 000 → n = 10 (2¹⁰ = 1 024).\n**Answer:** 10 cycles.",
+    "**Example 3 — Gel-reading.** Three bands of 500, 1 500 and 3 000 bp are loaded in one lane. Which is nearest to the anode, and which is nearest the well?\n**Solution:** the smallest 500 bp travels farthest (toward the anode), the largest 3 000 bp stays nearest the well.\n**Answer:** 500 bp farthest, 3 000 bp nearest the well.",
+    "**Example 4 — Sticky-end check.** EcoRI cuts GAATTC as G|AATTC. What overhang results?\n**Solution:** the cut leaves the 5′ overhang AATT on each cut end.\n**Answer:** 5′-AATT sticky end.",
+    "**Example 5 — Choose the vector.** You must put a 250 kb human gene into a host. Plasmid or BAC/YAC?\n**Solution:** a normal plasmid holds only a few kb to ~10 kb; 250 kb needs a BAC or YAC.\n**Answer:** BAC/YAC artificial chromosome.\n",
+    "**Example 6 — Select transformed cells.** After transfer a mix of transformed and non-transformed cells is plated. How do you select?\n**Solution:** plate on medium containing the antibiotic the vector confers resistance to; only cells carrying the vector grow.\n**Answer:** antibiotic selection."
+  ],
+  "type": "example",
+  "order": 1
+}

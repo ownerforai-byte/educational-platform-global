@@ -1,0 +1,57 @@
+{
+  "title": "Hydrocarbons",
+  "confusion": [
+    "❌ 'Alkanes are so unreactive they never react.' ✅ 'Alkanes undergo free-radical substitution with halogens under UV light: $CH_4+Cl_2\\xrightarrow{h\\nu}CH_3Cl+HCl$, and combustion at high T.'",
+    "❌ 'Ethene and ethyne give the same addition products.' ✅ 'Ethyne (triple bond) adds two molecules of reagent where ethene adds one: $C_2H_2+2Br_2\\rightarrow C_2H_2Br_4$.'",
+    "❌ 'Benzene behaves like a typical alkene and decolourises bromine water easily.' ✅ 'Benzene's delocalised 6 π electrons make it prefer substitution over addition; it does not decolourise bromine water without a catalyst.'",
+    "❌ 'Degree of unsaturation counts only double bonds.' ✅ 'A ring also counts as one degree: benzene ($C_6H_6$) has DoU = 4 (3 double bonds + 1 ring).'"
+  ],
+  "notes": [
+    "**Alkanes (paraffins, $C_nH_{2n+2}$):** Saturated, $sp^3$, tetrahedral 109.5°. Reactions: combustion ($CH_4+2O_2\\rightarrow CO_2+2H_2O$), substitution with $Cl_2/Br_2$ under UV (free-radical chain: initiation → propagation → termination), pyrocracking. Inert to acids/bases/KMnO₄ at room temperature.",
+    "**Isomerism in alkanes:** $C_4H_{10}$: n-butane, isobutane; $C_5H_{12}$: n-pentane, isopentane, neopentane — three isomers. Branching lowers bp (less van der Waals contact) as in the physical trends chapter.",
+    "**Alkenes (olefins, $C_nH_{2n}$):** Contain $C=C$ (σ + π), $sp^2$, planar 120°. Reactions: electrophilic addition — $H_2$ (Ni catalyst), HX (Markovnikov), $H_2O$ (acid), $Br_2$ (decolourises — unsaturation test), oxidation (KMnO₄/Baeyer's test), ozonolysis. Polymerisation: $nCH_2=CH_2\\rightarrow(-CH_2-CH_2-)_n$ (polythene).",
+    "**Alkynes ($C_nH_{2n-2}$):** Contain $C\\equiv C$ (σ + 2π), $sp$, linear 180°. Ethyne (acetylene) from $CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2$; burns with a sooty flame; oxyacetylene torch reaches ~3000°C for welding. Terminal alkynes are weakly acidic (form metal acetylides with ammoniacal $AgNO_3$/$Cu_2Cl_2$).",
+    "**Degree of unsaturation (DoU):** $DoU=\\dfrac{2C+2+N-H-X}{2}$; each π bond or ring = 1. Examples: benzene $C_6H_6$: $\\dfrac{14-6}{2}=4$; cyclohexene $C_6H_{10}$: 2 (1 ring + 1 double bond).",
+    "**Aromatic character preview — benzene:** Planar hexagon, all C–C 139 pm (between single 154 and double 134), 6 delocalised π electrons (Hückel $4n+2$, n=1); resonance energy ≈150 kJ/mol explains substitution preference: $C_6H_6+HNO_3\\xrightarrow{H_2SO_4}C_6H_5NO_2+H_2O$ (nitration).",
+    "**Laboratory tests to distinguish:** Bromine water: alkenes/alkynes decolourise, alkanes and benzene do not (without catalyst). Baeyer's (dilute alkaline KMnO₄): decolourised by alkenes/alkynes. Terminal alkyne test: white/red precipitate with ammoniacal silver/copper salt. Sooty flame: high C:H ratio (ethyne > benzene > alkene > alkane).",
+    "**Uses:** Natural gas/LPG (C₁–C₄ alkanes), petrol refining by fractional distillation, ethene as ripening agent and polythene feedstock, ethyne for welding, benzene/toluene/xylenes (BTX) as industrial solvents and raw materials."
+  ],
+  "tables": [
+    {
+      "caption": "Distinguishing alkanes, alkenes and alkynes",
+      "headers": ["Test", "Alkane", "Alkene", "Alkyne (terminal)"],
+      "rows": [
+        ["Bromine water", "No change (dark)", "Decolourises quickly", "Decolourises (2 equivalents)"],
+        ["Baeyer's reagent (KMnO₄)", "No reaction", "Decolourises, brown MnO₂", "Decolourises"],
+        ["Ammoniacal AgNO₃", "No reaction", "No reaction", "White precipitate (acetylide)"],
+        ["Combustion flame", "Clean blue", "Smoky", "Very sooty"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Free-radical chlorination of methane (substitution)",
+      "steps": [
+        "Initiation: $Cl_2\\xrightarrow{h\\nu}2Cl\\bullet$ (UV breaks the bond homolytically).",
+        "Propagation: $Cl\\bullet + CH_4\\rightarrow CH_3\\bullet + HCl$; $CH_3\\bullet + Cl_2\\rightarrow CH_3Cl + Cl\\bullet$.",
+        "Further substitution gives $CH_2Cl_2$, $CHCl_3$, $CCl_4$ sequentially.",
+        "Termination: two radicals combine ($Cl\\bullet+Cl\\bullet\\rightarrow Cl_2$)."
+      ]
+    },
+    {
+      "label": "Distinguishing an unknown hydrocarbon in the lab",
+      "steps": [
+        "Add bromine water: no change → alkane or aromatic; decolourised → alkene/alkyne.",
+        "If decolourised, test with ammoniacal AgNO₃: precipitate → terminal alkyne.",
+        "If unchanged, check smell/fuming with Br₂ catalyst: aromatic likely (substitutes, not adds).",
+        "Confirm saturation with Baeyer's reagent (alkene/alkyne decolourise it)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Resonance structures of benzene showing delocalised pi electron cloud above and below the ring",
+      "searchQuery": "benzene resonance delocalised electron ring"
+    }
+  ]
+}

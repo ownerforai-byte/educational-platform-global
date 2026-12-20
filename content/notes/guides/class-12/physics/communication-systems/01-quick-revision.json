@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Communication Systems",
+  "notes": [
+    "- **Elements:** transmitter (signal → modulate → antenna), channel, receiver (antenna → demodulate → amplifier → transducer); repeaters amplify and retransmit.",
+    "- **Need for modulation:** antenna size $l\\ge\\lambda/4$ (a 20 kHz signal has λ = 15 km); enables multiplexing, frequency allocation and noise reduction.",
+    "- **AM:** carrier amplitude varies; μ = A_m/A_c ≤ 1; sidebands at f_c ± f_m; bandwidth = 2f_m; simple receivers, but noisy.",
+    "- **FM:** carrier frequency varies; μ_f = Δf/f_m (>1 allowed); bandwidth ≈ 2(Δf + f_m) ≈ 200 kHz; good noise immunity and sound quality, line-of-sight.",
+    "- **Bandwidth:** range occupied by the signal (AM 10 kHz, FM 200 kHz, TV ~7 MHz); more bandwidth = more information but scarcer.**",
+    "- **Ground wave:** < 1.5 MHz, follows the Earth's curvature, medium/long-wave broadcasts; more attenuation at high frequency.",
+    "- **Sky wave:** 3–30 MHz reflected by the ionosphere (65–400 km); skip distance, day/night changes, used for short-wave radio.",
+    "- **Space wave:** > 30 MHz, line of sight, range $d=\\sqrt{2Rh}$; used for TV, FM and satellite links; the ionosphere is transparent to it.",
+    "- **Optical fibre:** light guided by total internal reflection; huge bandwidth, low loss, noise-immune; backbone of modern networks.",
+    "- **Exam trap:** in AM the *amplitude* of the carrier changes but its *frequency* stays constant; in FM the amplitude is constant and the frequency varies. Never confuse the modulation index of AM (≤1) with that of FM (can exceed 1)."
+  ]
+}

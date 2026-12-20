@@ -1,0 +1,14 @@
+{
+  "title": "Quick Revision — Quantity of Heat",
+  "notes": [
+    "- **Heat for a temperature change:** $Q=mc\\Delta\\theta$; specific heat $c$ (J kg⁻¹ K⁻¹); heat capacity $C=mc$ (J K⁻¹).",
+    "- **Latent heat:** $Q=mL$; $L_f$ of ice $=3.34\\times10^{5}$ J kg⁻¹, $L_v$ of water $=2.26\\times10^{6}$ J kg⁻¹. Temperature is constant during a phase change.",
+    "- **Method of mixtures:** heat lost = heat gained, including the calorimeter: $m_1c_1(T_1-T)=m_2c_2(T-T_2)+C_{\\rm cal}(T-T_2)$.",
+    "- **Measuring c of a solid:** heat the solid to 100 °C, drop into water in a calorimeter, solve for c. **Measuring L_f:** drop ice into warm water. **Measuring L_v:** pass steam into cold water or use an electric heater ($L=Pt/m$).",
+    "- **Newton's law of cooling:** rate of heat loss ∝ excess temperature; $\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$; solution exponential; $\\ln(\\theta-\\theta_0)$ vs $t$ is a straight line of slope −k.",
+    "- **Verification:** plot ln(θ − θ₀) against time — straight line; or plot cooling rate against excess temperature — straight line through the origin.",
+    "- **Triple point:** all three phases coexist at 273.16 K and 611 Pa for water; it defines the Kelvin.",
+    "- **Exam trap:** in calorimetry problems include the calorimeter's heat capacity when it is given; never forget that melting ice first absorbs $mL_f$ *and* then the melt water warms up with $mc_w\\Delta T$.",
+    "- **Units:** keep mass in kg for L (J kg⁻¹) but many questions use g and J g⁻¹ — convert consistently."
+  ]
+}

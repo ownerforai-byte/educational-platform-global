@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Capacitor",
+  "unitSlug": "capacitor",
+  "notes": [
+    "- **Definition:** $C=\\dfrac qV$; $q=CV$; unit farad (1 F = 1 C V⁻¹).",
+    "- **Parallel plate (air):** $C=\\dfrac{\\varepsilon_0A}{d}$; with dielectric $C=\\dfrac{K\\varepsilon_0A}{d}$.",
+    "- **Combinations:** series $\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}+\\ldots$; parallel $C=C_1+C_2+\\ldots$.",
+    "- **Energy:** $U=\\tfrac12qV=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$; energy density $u=\\tfrac12\\varepsilon_0K E^{2}$.",
+    "- **Charge sharing between two capacitors:** common $V=\\dfrac{C_1V_1+C_2V_2}{C_1+C_2}$, heat lost $=\\dfrac{C_1C_2(V_1-V_2)^{2}}{2(C_1+C_2)}$.",
+    "- **Field and pd:** $E=\\dfrac{V}{d}=\\dfrac{q}{\\varepsilon_0A}$; $V=Ed$.",
+    "- **Dielectric effects:** isolated → $q$ fixed, $V\\to V/K$, $U\\to U/K$; battery → $V$ fixed, $q\\to Kq$, $U\\to KU$.",
+    "- **Energy supplied by battery while charging:** $W=qV=CV^{2}$, of which half is stored and half dissipated as heat — the \"half-charge\" result."
+  ],
+  "formulas": [
+    "$C=\\dfrac qV$",
+    "$C=\\dfrac{\\varepsilon_0A}{d}$",
+    "$\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}$",
+    "$U=\\tfrac12CV^{2}$",
+    "$u=\\tfrac12\\varepsilon_0E^{2}$"
+  ],
+  "keyPoints": [
+    "C depends on geometry only — not on q or V.",
+    "Series reduces, parallel increases the equivalent capacitance.",
+    "A dielectric increases the capacitance by K."
+  ],
+  "confusion": [
+    "❌ 'C ∝ q.' ✅ C is independent of q; q = CV rises with V but C is fixed by geometry.",
+    "❌ 'Energy stored is ½qV².' ✅ It is ½qV = ½CV² = q²/2C.",
+    "❌ 'Dielectric reduces capacitance.' ✅ It increases it by K."
+  ]
+}

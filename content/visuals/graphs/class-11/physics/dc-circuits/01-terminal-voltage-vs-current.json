@@ -1,0 +1,76 @@
+{
+  "title": "Terminal potential difference against current for a cell",
+  "unitSlug": "dc-circuits",
+  "topicSlug": "electromotive-force-of-a-source-internal-resistance",
+  "topicTitle": "Electromotive force of a source, internal resistance",
+  "relevance": 90,
+  "notes": [
+    "For a cell of emf E and internal resistance r, the terminal p.d. is $V=E-Ir$. Plotting V against I gives a **straight line** with vertical intercept **E** (the open-circuit voltage) and slope **−r**.",
+    "**Read the graph:** the intercept at $I=0$ is $1.5\\ \\text{V}$ — the emf of a dry cell. The slope $=\\dfrac{1.2-1.5}{0.6}=-0.5\\ \\Omega$, so $r=0.5\\ \\Omega$.",
+    "**Short-circuit point:** the line meets the current axis ($V=0$) at $I=\\dfrac Er=\\dfrac{1.5}{0.5}=3$ A — the maximum (short-circuit) current.",
+    "**Experimental use:** measuring V for several currents and plotting this line is the standard laboratory method to find both E and r of a cell."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "V = E − Ir — straight line with intercept E and slope −r",
+    "xLabel": "Current I",
+    "yLabel": "Terminal potential difference V",
+    "xUnit": "A",
+    "yUnit": "V",
+    "curve": {
+      "type": "straight line with negative slope (slope = −internal resistance r)"
+    },
+    "peak": {
+      "x": 0,
+      "y": 1.5,
+      "label": "I = 0 → V = emf E = 1.5 V (open circuit)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 1.5
+      },
+      {
+        "x": 0.2,
+        "y": 1.4
+      },
+      {
+        "x": 0.4,
+        "y": 1.3
+      },
+      {
+        "x": 0.6,
+        "y": 1.2
+      },
+      {
+        "x": 1.5,
+        "y": 0.75
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The slope is the internal resistance.' ✅ The slope is −r: read its magnitude.",
+    "❌ 'The intercept is the terminal voltage.' ✅ The intercept at I = 0 is the emf.",
+    "❌ 'V rises with current.' ✅ V falls as V = E − Ir when the cell is discharging; it rises only when being charged (V = E + Ir)."
+  ],
+  "keyPoints": [
+    "V–I graph: intercept = emf, slope = −internal resistance.",
+    "Short-circuit current = E/r.",
+    "Terminal p.d. falls as the current drawn increases."
+  ],
+  "importantStatements": [
+    "For a cell of emf E and internal resistance r, the terminal potential difference is $V=E-Ir$: the V–I graph is a straight line whose intercept is the emf and whose (negative) slope gives the internal resistance."
+  ],
+  "formulas": [
+    "$V=E-Ir$",
+    "$I_{\\max}=\\dfrac Er$",
+    "$I=\\dfrac{E}{R+r}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the emf and the internal resistance.",
+    "What current flows when the cell is short-circuited?",
+    "Sketch the graph if the cell is being charged."
+  ],
+  "summary": "The terminal voltage of a cell falls linearly with the current drawn: intercept = emf, slope = −internal resistance."
+}

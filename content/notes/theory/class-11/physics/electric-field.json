@@ -1,0 +1,155 @@
+{
+  "title": "Electric Field — Field Intensity, Field Lines and Gauss's Law",
+  "confusion": [
+    "❌ 'Electric field lines start on a negative charge and end on a positive charge.' ✅ Outside the charges they start on positive and end on negative.",
+    "❌ 'Electric field lines can cross.' ✅ They never cross — the field would then have two directions at one point.",
+    "❌ 'A test charge in a uniform field feels a force proportional to its distance.' ✅ In a uniform field the force $F=qE$ is the same everywhere.",
+    "❌ 'Gauss's law needs a symmetric surface.' ✅ Gauss's law is always valid; a *symmetrical Gaussian surface* only makes the calculation easy."
+  ],
+  "notes": [
+    "**Electric field intensity (E):** the force per unit positive test charge: $\\vec E=\\dfrac{\\vec F}{q_0}$ (N C⁻¹ or V m⁻¹). It is a **vector** directed along the force on a positive test charge.",
+    "**Field of a point charge:** $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^{2}}$ radially outwards from a positive charge, inwards for a negative one. **Uniform field** between parallel plates: $E=\\dfrac{V}{d}$ — parallel, equally spaced lines.",
+    "**Electric field lines (general properties):** start on positive charges and end on negative (or go to infinity); the tangent gives the field direction; density ∝ field strength; they never intersect; they are always perpendicular to a conductor's surface; in the uniform field they are parallel and equally spaced.",
+    "**Electric flux:** $\\Phi_E=\\vec E\\cdot\\vec A=EA\\cos\\theta$ (N m² C⁻¹); the total number of field lines through an area. For a closed surface it measures the net charge inside.",
+    "**Gauss's law:** the total electric flux through any closed surface is $\\dfrac{1}{\\varepsilon_0}$ times the net charge enclosed: $\\oint\\vec E\\cdot d\\vec A=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$. The flux is independent of the position of the charge inside, and zero for any external charge.",
+    "**Applications:** (i) **point charge/sphere:** $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^{2}}$ outside, $E=0$ inside a conductor (all charge on the surface, $E=\\dfrac{\\sigma}{\\varepsilon_0}$ at the surface). (ii) **line charge** (linear density λ): using a cylindrical surface, $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$ ∝ 1/r. (iii) **charged plane sheet** (surface density σ): $E=\\dfrac{\\sigma}{2\\varepsilon_0}$ — uniform and independent of distance; for a charged conducting plate (two faces) $E=\\dfrac{\\sigma}{\\varepsilon_0}$ outside and zero inside.",
+    "**Field of two parallel sheets:** between oppositely charged plates $E=\\dfrac{\\sigma}{\\varepsilon_0}$; outside $E=0$. This is the uniform field of a capacitor.",
+    "**Force on a charge and comparison with gravity:** $F=qE$; the work done moving a charge between two points is $W=\\vec F\\cdot\\vec d=qE d\\cos\\theta$; if $E$ is uniform, the work depends only on the endpoints."
+  ],
+  "tables": [
+    {
+      "caption": "Field due to standard charge distributions",
+      "headers": [
+        "Distribution",
+        "Field E",
+        "Depends on"
+      ],
+      "rows": [
+        [
+          "Point charge q at distance r",
+          "q/(4πε₀r²)",
+          "1/r²"
+        ],
+        [
+          "Infinite line charge λ",
+          "λ/(2πε₀r)",
+          "1/r"
+        ],
+        [
+          "Infinite plane sheet σ",
+          "σ/(2ε₀)",
+          "independent of r"
+        ],
+        [
+          "Charged conducting plate",
+          "σ/ε₀ (outside), 0 inside",
+          "independent of r"
+        ],
+        [
+          "Inside a spherical conductor",
+          "0",
+          "—"
+        ]
+      ]
+    },
+    {
+      "caption": "Field quantities and their units",
+      "headers": [
+        "Quantity",
+        "Symbol",
+        "SI unit"
+      ],
+      "rows": [
+        [
+          "Electric field",
+          "E",
+          "N C⁻¹ = V m⁻¹"
+        ],
+        [
+          "Electric flux",
+          "Φ_E",
+          "N m² C⁻¹"
+        ],
+        [
+          "Surface charge density",
+          "σ",
+          "C m⁻²"
+        ],
+        [
+          "Linear charge density",
+          "λ",
+          "C m⁻¹"
+        ],
+        [
+          "Force",
+          "F = qE",
+          "N"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Apply Gauss's law to a symmetric distribution",
+      "steps": [
+        "Identify the symmetry: spherical, cylindrical or planar.",
+        "Choose a Gaussian surface of that symmetry through the point where E is wanted.",
+        "Evaluate the flux: Φ = EA (or E·4πr², E·2πrL, E·2A).",
+        "Set it equal to q_enclosed/ε₀ and solve for E."
+      ]
+    },
+    {
+      "label": "Find the field due to several point charges",
+      "steps": [
+        "Compute each field magnitude E = kq/r² at the point, directed away from + and towards − charges.",
+        "Resolve each field into x and y components.",
+        "Add components algebraically.",
+        "Give the magnitude √(E_x² + E_y²) and the direction tan θ = E_y/E_x."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Electric field lines of a positive charge and between two opposite charges",
+      "searchQuery": "electric field lines positive negative charge diagram class 11"
+    },
+    {
+      "caption": "Gauss's law — Gaussian surface of a sphere, cylinder and plane",
+      "searchQuery": "Gauss law Gaussian surface diagram sphere cylinder plane"
+    },
+    {
+      "caption": "Uniform electric field between two parallel charged plates",
+      "searchQuery": "uniform electric field between parallel plates diagram"
+    }
+  ],
+  "keyPoints": [
+    "E = F/q (N C⁻¹): the force per unit positive charge.",
+    "Point charge: E = kq/r², radially outward for positive.",
+    "Field lines never cross and are perpendicular to conductors.",
+    "Gauss's law: total flux = q_enclosed/ε₀.",
+    "Line charge E ∝ 1/r; infinite sheet E = σ/2ε₀ (uniform)."
+  ],
+  "formulas": [
+    "$\\vec E=\\dfrac{\\vec F}{q_0}$",
+    "$E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^{2}}$",
+    "$\\Phi_E=\\vec E\\cdot\\vec A=EA\\cos\\theta$",
+    "$\\oint\\vec E\\cdot d\\vec A=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$",
+    "$E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$ (line charge)",
+    "$E=\\dfrac{\\sigma}{2\\varepsilon_0}$ (plane sheet), $\\dfrac{\\sigma}{\\varepsilon_0}$ (conducting plate)",
+    "$E=\\dfrac{V}{d}$ (uniform field), $F=qE$"
+  ],
+  "examples": [
+    "Field of a 1 µC charge at 1 m: $E=9\\times10^{9}\\times10^{-6}/1=9\\times10^{3}\\ \\text{N C}^{-1}$.",
+    "Two parallel plates 2 cm apart at 200 V: $E=V/d=200/0.02=1\\times10^{4}\\ \\text{V m}^{-1}$.",
+    "A 5 µC charge in a field of 2 × 10⁴ N C⁻¹: $F=qE=5\\times10^{-6}\\times2\\times10^{4}=0.1\\ \\text{N}$.",
+    "Surface charge density on a conductor giving E = 1 × 10⁴ V m⁻¹: $\\sigma=\\varepsilon_0 E=8.85\\times10^{-12}\\times10^{4}=8.85\\times10^{-8}\\ \\text{C m}^{-2}$.",
+    "Flux through a closed surface enclosing 2 µC: $\\Phi=\\dfrac{2\\times10^{-6}}{8.85\\times10^{-12}}=2.26\\times10^{5}\\ \\text{N m}^{2}\\text{C}^{-1}$."
+  ],
+  "mcqs": [
+    "The SI unit of electric field intensity is: (a) N C⁻¹ (b) C N⁻¹ (c) J C⁻¹ (d) A m⁻¹ — Answer: (a).",
+    "The electric field inside a charged spherical conductor is: (a) uniform (b) zero (c) infinite (d) σ/ε₀ — Answer: (b).",
+    "Gauss's law states that the total electric flux through a closed surface equals: (a) q_enc ε₀ (b) q_enc/ε₀ (c) ε₀ q_enc (d) E·A — Answer: (b).",
+    "The electric field due to an infinite charged plane sheet is: (a) proportional to r (b) proportional to 1/r² (c) independent of distance (d) zero — Answer: (c).",
+    "Electric field lines: (a) can cross each other (b) never cross (c) are closed loops (d) start at negative charges — Answer: (b)."
+  ]
+}

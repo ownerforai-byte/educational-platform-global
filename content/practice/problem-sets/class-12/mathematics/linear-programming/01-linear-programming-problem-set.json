@@ -1,0 +1,32 @@
+{
+  "title": "Linear Programming (XII) — Graded Problem Set",
+  "unitSlug": "linear-programming",
+  "topicSlug": "maximization-and-minimization-problems",
+  "topicTitle": "Maximization and minimization problems",
+  "relevance": 100,
+  "notes": [
+    "<h2>Group A — Short (1-2 marks)</h2>",
+    "<p><b>A1.</b> Test which half-plane $2x + y \\le 6$ defines: does it contain the origin?</p>",
+    "<p><b>Solution:</b> $2(0) + 0 = 0 \\le 6$ true ⇒ the origin side is feasible.</p>",
+    "<p><b>A2.</b> Find the intersection of $x + y = 4$ and $x - y = 0$.</p>",
+    "<p><b>Solution:</b> $x = y = 2$: point $(2, 2)$.</p>",
+    "<p><b>A3.</b> For $Z = 5x + 4y$ at $(1, 2)$, $(3, 0)$, $(0, 4)$: which point is best for maximisation?</p>",
+    "<p><b>Solution:</b> $Z$ values 13, 15, 16: $(0, 4)$ wins (16).</p>",
+    "<h2>Group B — Medium (3-4 marks)</h2>",
+    "<p><b>B1.</b> Maximise $Z = 3x + 2y$ subject to $x + y \\le 4$, $x \\le 3$, $y \\le 3$, $x, y \\ge 0$.</p>",
+    "<p><b>Solution:</b> Vertices: $(0,0)$, $(3,0)$, $(3,1)$, $(1,3)$, $(0,3)$. $Z$: 0, 9, 11, 9, 6. Max $= 11$ at $(3, 1)$.</p>",
+    "<p><b>B2.</b> Minimise $Z = 2x + 3y$ subject to $x + y \\ge 5$, $x + 2y \\ge 8$, $x, y \\ge 0$.</p>",
+    "<p><b>Solution:</b> Boundary intersections: $x + y = 5$ with $x + 2y = 8$ → $y = 3$, $x = 2$; with axes: $(5,0)$, $(0,5)$, $(8,0)$, $(0,4)$. Feasible vertices: $(8, 0)$, $(2, 3)$, $(0, 5)$. $Z$: 16, 13, 15. Min $= 13$ at $(2, 3)$.</p>",
+    "<p><b>B3.</b> If $Z = 2x + 4y$ on $x + 2y \\le 8$, $x + y \\le 5$, $x, y \\ge 0$, show two vertices are optimal.</p>",
+    "<p><b>Solution:</b> Vertices $(0,0), (5,0), (2,3), (0,4)$: $Z = 0, 10, 16, 16$: $(2,3)$ and $(0,4)$ tie (objective parallel to $x + 2y = 8$ edge? check: edge between them lies on $x + 2y = 8$; objective coefficients $(2,4) = 2(1,2)$ ∝ the edge's normal $(1,2)$… the objective is proportional to the edge's normal, meaning Z is constant on lines parallel to the edge: yes, tie). Every convex combination is optimal.</p>",
+    "<h2>Group C — Long / board level (5-6 marks)</h2>",
+    "<p><b>C1 (production mix).</b> A workshop makes chairs (x) and tables (y). Each chair needs 2 h carpentry and 1 h painting; each table 1 h carpentry and 2 h painting. Available: 12 h carpentry, 12 h painting. Profit: Rs 300 per chair, Rs 400 per table. Maximise profit.</p>",
+    "<p><b>Solution:</b> Constraints $2x + y \\le 12$, $x + 2y \\le 12$, $x, y \\ge 0$; $Z = 300x + 400y$. Vertices: $(0,0)$, $(6,0)$, $(4,4)$ (solve $2x + y = 12$, $x + 2y = 12$), $(0,6)$. $Z$: 0, 1800, 2800, 2400: max Rs 2800 at 4 chairs + 4 tables.</p>",
+    "<p><b>C2 (diet).</b> A diet needs at least 8 units of vitamin A and 10 of vitamin B. Food 1 (x) gives 2 A and 2 B units per pack at Rs 20; Food 2 (y) gives 1 A and 3 B at Rs 30. Minimise cost.</p>",
+    "<p><b>Solution:</b> $2x + y \\ge 8$, $2x + 3y \\ge 10$, $x, y \\ge 0$; $Z = 20x + 30y$. Vertices: $(4, 0)$, $(0, 8)$, intersection $2x + y = 8$, $2x + 3y = 10$ → $2y = 2$, $y = 1$, $x = 3.5$: $(3.5, 1)$. Also $(0, \\frac{10}{3})$ is dominated by $(0,8)$. $Z$: 80, 240, 100: min Rs 80 at 4 packs of Food 1.</p>",
+    "<p><b>C3 (infeasible).</b> Show $x + y \\le 3$, $x + y \\ge 5$ has no solution.</p>",
+    "<p><b>Solution:</b> Adding gives $x + y \\le 3$ and $\\ge 5$ simultaneously: impossible. The two half-planes are disjoint: empty feasible region.</p>",
+    "<p><b>C4 (transport).</b> Two warehouses: W1 has 8 crates, W2 has 12; two shops need 10 and 10. Cost matrix: W1→S1 Rs 2, W1→S2 Rs 3, W2→S1 Rs 4, W2→S2 Rs 1. Formulate and solve the min-cost plan with total shipments fixed (this is a 2×2 transportation LPP).</p>",
+    "<p><b>Solution:</b> Let $x$ = W1→S1, $y$ = W2→S1. Then S1 needs $x + y = 10$, W1 sends $8 - x$ to S2, W2 sends $12 - y$ to S2, and S2 needs $(8 - x) + (12 - y) = 20 - (x + y) = 10$ ✓ consistent. Cost $= 2x + 4y + 3(8 - x) + 1(12 - y) = 36 - x + 3y$ with $x + y = 10$, $0 \\le x \\le 8$, $0 \\le y \\le 10$. Substituting $y = 10 - x$: cost $= 36 - x + 30 - 3x = 66 - 4x$, minimised at $x = 8$: cost $66 - 32 = 34$, i.e. W1→S1 = 8, W2→S1 = 2, W2→S2 = 10.</p>"
+  ]
+}

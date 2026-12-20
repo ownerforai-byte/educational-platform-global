@@ -1,0 +1,142 @@
+{
+  "title": "Removable discontinuity — the hole in (x² − 1)/(x − 1) at (1, 2)",
+  "unitSlug": "limits-and-continuity",
+  "topicSlug": "continuity-functions",
+  "topicTitle": "Continuity of algebraic, trigonometric, exponential, logarithmic functions",
+  "relevance": 90,
+  "notes": [
+    "For $x \\ne 1$, $\\frac{x^2 - 1}{x - 1} = x + 1$: the graph is the straight line $y = x + 1$ except at $x = 1$, where the original expression is $0/0$ and the point is missing.",
+    "The limit exists: $\\lim_{x\\to1} \\frac{x^2-1}{x-1} = \\lim (x+1) = 2$. The hole is exactly at $(1, 2)$.",
+    "Continuity fails only because $f(1)$ is undefined (or, if defined differently, unequal to 2). Redefining $f(1) = 2$ repairs it: hence REMOVABLE.",
+    "Contrast: a jump discontinuity has different one-sided limits; an infinite one has a vertical asymptote. Only the removable kind can be patched by a single value."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "y = (x² − 1)/(x − 1) with the hole at (1, 2)",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "straight line y = x + 1 with an open hole at (1, 2)",
+      "x0": 0,
+      "y0": 1
+    },
+    "peak": {
+      "x": 1,
+      "y": 2,
+      "label": "hole (limit exists, value missing)"
+    }
+  },
+  "confusion": [
+    "The hole is one point: the LIMIT is 2 even though the value is absent.",
+    "Cancelling the factor changes the function at exactly one point, which is why the domain matters."
+  ],
+  "keyPoints": [
+    "Limit exists but value missing ⇒ removable.",
+    "Patch by defining f(1) = 2.",
+    "Graph is a line minus one point."
+  ],
+  "importantStatements": [
+    "$\\frac{x^2-1}{x-1}$ and $x+1$ agree everywhere except at $x=1$."
+  ],
+  "examples": [
+    "$\\frac{x^2 - 4}{x - 2}$: hole at $(2, 4)$; patch with $f(2) = 4$."
+  ],
+  "universalFacts": [
+    "A function with a removable discontinuity becomes continuous after one value is changed."
+  ],
+  "formulas": [
+    "$\\lim_{x\\to a}\\frac{x^n - a^n}{x - a} = n a^{n-1}$"
+  ],
+  "practice": [
+    "Sketch the three discontinuity types and label limit/value at each.",
+    "For $g(x) = \\frac{\\sin x}{x}$, describe the hole at $x=0$ and the natural patch."
+  ],
+  "practiceQuestions": [
+    "Why can't a jump discontinuity be patched by one value?",
+    "What is the limit at the hole?",
+    "Does the derivative exist after patching? (It becomes the slope of the line.)"
+  ],
+  "examNotes": [
+    "State all three continuity conditions before classifying.",
+    "Name the type: removable / jump / infinite / oscillatory."
+  ],
+  "examShortTricks": [
+    "Factor and cancel to see the hole's height.",
+    "Undefined at a but finite limit ⇒ removable."
+  ],
+  "specialNotes": [
+    "The drawing is schematic; coordinates come from the algebra."
+  ],
+  "importantNotes": [
+    "Domain restriction is part of the function's definition, not a cosmetic detail."
+  ],
+  "importantConcepts": [
+    "Limit at a point",
+    "Removable discontinuity",
+    "Continuity conditions"
+  ],
+  "importantTasks": [
+    "Factor before graphing.",
+    "Distinguish limit from value."
+  ],
+  "mcs": [
+    {
+      "question": "The limit of (x² − 1)/(x − 1) as x → 1 is",
+      "options": ["0", "1", "2", "Does not exist"],
+      "answer": "C"
+    },
+    {
+      "question": "The discontinuity at the hole is",
+      "options": ["Jump", "Removable", "Infinite", "Oscillatory"],
+      "answer": "B"
+    },
+    {
+      "question": "Patching a removable discontinuity requires",
+      "options": [
+        "Changing the slope",
+        "Defining the missing value equal to the limit",
+        "Deleting a point",
+        "Nothing"
+      ],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The limit of (x² − 1)/(x − 1) as x → 1 is",
+      "options": ["0", "1", "2", "Does not exist"],
+      "answer": "C"
+    },
+    {
+      "question": "The discontinuity at the hole is",
+      "options": ["Jump", "Removable", "Infinite", "Oscillatory"],
+      "answer": "B"
+    },
+    {
+      "question": "Patching a removable discontinuity requires",
+      "options": [
+        "Changing the slope",
+        "Defining the missing value equal to the limit",
+        "Deleting a point",
+        "Nothing"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Classify the discontinuity of $f(x) = \\frac{|x|}{x}$ at $x = 0$.",
+      "steps": [
+        "$f(0)$ undefined.",
+        "Left limit: $\\frac{-x}{x} = -1$.",
+        "Right limit: $1$.",
+        "One-sided limits differ ⇒ jump discontinuity (not patchable)."
+      ],
+      "answer": "Jump discontinuity at 0."
+    }
+  ],
+  "summary": "A hole in the graph where the limit still exists is a removable discontinuity: the single missing value equal to the limit makes the function continuous."
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Magnetism and Magnetic Effect of Current (Class 12, NEB numericals)",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "notes": [
+    "**Q1.** A proton moves at 10⁶ m s⁻¹ perpendicular to a 0.5 T field. Find the force and the radius of its path ($m_p=1.67\\times10^{-27}$ kg).\n**Answer:** $F=1.6\\times10^{-19}\\times10^{6}\\times0.5=\\mathbf{8\\times10^{-14}\\ \\text{N}}$; $r=\\dfrac{mv}{qB}=\\dfrac{1.67\\times10^{-27}\\times10^{6}}{1.6\\times10^{-19}\\times0.5}=\\mathbf{0.021\\ \\text{m}}$.",
+    "**Q2.** Find the magnetic field at 20 cm from a long straight wire carrying 15 A.\n**Answer:** $B=\\dfrac{4\\pi\\times10^{-7}\\times15}{2\\pi\\times0.2}=\\mathbf{1.5\\times10^{-5}\\ \\text{T}}$.",
+    "**Q3.** A circular coil of 50 turns and radius 10 cm carries 2 A. Find B at its centre.\n**Answer:** $B=\\dfrac{\\mu_0NI}{2R}=\\dfrac{4\\pi\\times10^{-7}\\times50\\times2}{0.2}=\\mathbf{6.28\\times10^{-4}\\ \\text{T}}$.",
+    "**Q4.** A solenoid 0.5 m long with 500 turns carries 3 A. Find the field inside.\n**Answer:** $n=1000$ turns/m; $B=\\mu_0nI=4\\pi\\times10^{-7}\\times1000\\times3=\\mathbf{3.77\\times10^{-3}\\ \\text{T}}$.",
+    "**Q5.** Two long parallel wires 10 cm apart carry 5 A and 8 A in the same direction. Find the force per metre.\n**Answer:** $\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}=\\dfrac{4\\pi\\times10^{-7}\\times40}{2\\pi\\times0.1}=\\mathbf{8\\times10^{-5}\\ \\text{N m}^{-1}}$ (attractive).",
+    "**Q6.** A wire 0.5 m long carrying 4 A lies at 30° to a 0.2 T field. Find the force.\n**Answer:** $F=BIL\\sin30°=0.2\\times4\\times0.5\\times0.5=\\mathbf{0.2\\ \\text{N}}$.",
+    "**Q7.** A galvanometer of resistance 100 Ω gives full-scale deflection at 1 mA. Find the shunt to convert it into a 1 A ammeter.\n**Answer:** $S=\\dfrac{I_gG}{I-I_g}=\\dfrac{10^{-3}\\times100}{1-10^{-3}}=\\mathbf{0.1\\ \\Omega}$.",
+    "**Q8.** Convert the same galvanometer into a 10 V voltmeter.\n**Answer:** $R=\\dfrac{V}{I_g}-G=\\dfrac{10}{10^{-3}}-100=10000-100=\\mathbf{9900\\ \\Omega}$.",
+    "**Q9.** An electron is accelerated through 100 V and enters a 10⁻³ T field perpendicular. Find the radius ($m_e=9.1\\times10^{-31}$ kg).\n**Answer:** $v=\\sqrt{2qV/m}=5.93\\times10^{6}$ m s⁻¹; $r=\\dfrac{9.1\\times10^{-31}\\times5.93\\times10^{6}}{1.6\\times10^{-19}\\times10^{-3}}=\\mathbf{0.0337\\ \\text{m}}$.",
+    "**Q10.** A toroid has 500 turns, mean radius 20 cm and carries 2 A. Find B inside.\n**Answer:** $B=\\dfrac{\\mu_0NI}{2\\pi r}=\\dfrac{4\\pi\\times10^{-7}\\times500\\times2}{2\\pi\\times0.2}=\\mathbf{1\\times10^{-3}\\ \\text{T}}$."
+  ],
+  "confusion": [
+    "❌ 'Using sin θ with θ measured from the wire.' ✅ θ is between the velocity (or length) and the magnetic field.",
+    "❌ 'Forgetting to convert cm to m in B = μ₀I/2πr.' ✅ r must be in metres.",
+    "❌ 'Assuming the shunt goes in series for an ammeter.' ✅ A shunt is in parallel; the multiplier is in series."
+  ],
+  "keyPoints": [
+    "F = qvB sin θ and r = mv/qB.",
+    "B = μ₀I/2πr and B = μ₀nI.",
+    "Ammeter: parallel shunt; voltmeter: series high resistance."
+  ],
+  "formulas": [
+    "$F=qvB\\sin\\theta$",
+    "$B=\\dfrac{\\mu_0I}{2\\pi r}$",
+    "$B=\\mu_0nI$",
+    "$S=\\dfrac{I_gG}{I-I_g}$"
+  ],
+  "practiceQuestions": [
+    "Find the field at the centre of a 20-turn loop of radius 5 cm carrying 1 A.",
+    "A proton moves along the field direction — find the force.",
+    "Convert a galvanometer (G = 20 Ω, I_g = 5 mA) into a 5 A ammeter."
+  ],
+  "examNotes": [
+    "State the direction of each force from the right-hand rule.",
+    "Write the formula and identify each symbol before substituting."
+  ],
+  "summary": "Ten NEB-style numericals on Lorentz force, radius of circular motion, Biot–Savart, solenoid, parallel wires and galvanometer conversions."
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Limits and Continuity: Concept, Indeterminate Forms, Continuity & Differentiability",
+  "confusion": [
+    "❌ 'The limit is the value of the function.' ✅ The limit describes where $f(x)$ heads as $x \\to a$; $f(a)$ may be different or undefined. $\\lim_{x\\to a} f(x) = f(a)$ is exactly the extra condition of continuity.",
+    "❌ '$0/0$ means the limit is 0 or undefined.' ✅ $0/0$ is an indeterminate FORM: the actual limit can be any number (e.g. $\\lim_{x\\to0}\\frac{\\sin x}{x} = 1$). Factor, rationalise or use standard limits.",
+    "❌ '$1^\\infty = 1$.' ✅ It is indeterminate: $\\lim (1 + x)^{1/x} = e$, not 1. Use logarithms.",
+    "❌ 'Continuous implies differentiable.' ✅ $|x|$ is continuous at 0 but not differentiable there. Differentiable DOES imply continuous.",
+    "❌ 'A limit exists if both one-sided limits are finite.' ✅ They must also be EQUAL: $\\lim_{x\\to0}|x|/x$ gives $-1$ and $1$: no limit."
+  ],
+  "notes": [
+    "**Concept of limit:** $\\lim_{x \\to a} f(x) = L$ means $f(x)$ can be made as close to $L$ as we like by taking $x$ close enough to $a$ (but $\\ne a$). Geometric reading: the graph approaches height $L$ near $x = a$; physical reading: instantaneous velocity as an average over shrinking time intervals.",
+    "**Algebraic properties (without proof):** sum, difference, product, quotient (denominator limit non-zero), power and constant-multiple rules. They justify direct substitution for polynomials and rationals away from zero denominators.",
+    "**Standard limits:** $\\lim_{x\\to0}\\frac{\\sin x}{x} = 1$, $\\lim_{x\\to0}\\frac{\\tan x}{x} = 1$, $\\lim_{x\\to0}\\frac{1 - \\cos x}{x} = 0$, $\\lim_{x\\to0}\\frac{e^x - 1}{x} = 1$, $\\lim_{x\\to0}\\frac{\\ln(1+x)}{x} = 1$, $\\lim_{x\\to0}(1+x)^{1/x} = e$, $\\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x = e$, $\\lim_{x\\to0}\\frac{a^x - 1}{x} = \\ln a$.",
+    "**Indeterminate forms:** $\\frac00$, $\\frac{\\infty}{\\infty}$, $0 \\cdot \\infty$, $\\infty - \\infty$, $1^\\infty$, $0^0$, $\\infty^0$. Strategies: factor/cancel, rationalise, LCD for $\\infty - \\infty$, divide by highest power for $\\infty/\\infty$, logarithms for the exponential forms (take $\\ln L$ then exponentiate).",
+    "**Continuity at a point:** $f$ continuous at $a$ iff (i) $f(a)$ defined, (ii) $\\lim_{x\\to a} f(x)$ exists, (iii) they are equal. Types of discontinuity: removable (limit exists, value differs or is missing), jump (one-sided limits differ), infinite (asymptote), oscillatory.",
+    "**Continuity on intervals:** continuous on $(a,b)$ pointwise; on $[a,b]$ also one-sided at endpoints. Polynomials are continuous everywhere, rationals wherever the denominator is non-zero.",
+    "**Differentiability:** $f'(a) = \\lim_{h\\to0}\\frac{f(a+h) - f(a)}{h}$ exists. Differentiable at $a$ ⇒ continuous at $a$ (the converse fails: $|x|$ at 0; also $x^{2/3}$ has a vertical tangent). For piecewise functions, check continuity first, then match left and right derivatives."
+  ],
+  "tables": [
+    {
+      "caption": "Indeterminate forms and the matching strategy",
+      "headers": [
+        "Form",
+        "Strategy",
+        "Example"
+      ],
+      "rows": [
+        [
+          "0/0",
+          "factor, rationalise, standard limits",
+          "sin x / x → 1"
+        ],
+        [
+          "∞/∞",
+          "divide by highest power",
+          "(3x² + 1)/(x² − 4) → 3"
+        ],
+        [
+          "∞ − ∞",
+          "combine (LCD) or rationalise",
+          "√(x²+x) − x → 1/2"
+        ],
+        [
+          "0 · ∞",
+          "rewrite as 0/0 or ∞/∞",
+          "x ln x → 0 as x → 0⁺"
+        ],
+        [
+          "1^∞, 0^0, ∞^0",
+          "take ln, use e^{lim}",
+          "(1 + 1/x)^x → e"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Evaluate a limit",
+      "steps": [
+        "Try direct substitution.",
+        "If a finite number: done (and continuity holds there).",
+        "If an indeterminate form: identify which one and pick its strategy.",
+        "Simplify algebraically or use a standard limit.",
+        "Check one-sided limits if the function is piecewise or has an absolute value."
+      ]
+    },
+    {
+      "label": "Continuity and differentiability of a piecewise function at the join x = a",
+      "steps": [
+        "Compute f(a) from the definition.",
+        "Compute the left limit and right limit.",
+        "Equal limits and equal to f(a) ⇒ continuous.",
+        "Compute left and right derivatives from the limit definition.",
+        "Equal ⇒ differentiable (and then continuous is automatic)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Removable, jump and infinite discontinuities side by side",
+      "searchQuery": "types of discontinuity removable jump infinite graph diagram"
+    },
+    {
+      "caption": "Tangent line as the limit of secants (differentiability picture)",
+      "searchQuery": "secant to tangent limit derivative diagram"
+    }
+  ]
+}

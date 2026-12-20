@@ -376,7 +376,7 @@ fun SignupScreen(
                         onValueChange = { referralCode = it.trim().uppercase().filter(Char::isLetterOrDigit).take(32) },
                         placeholder = { Text("Referral code (optional)", color = mutedInk) },
                         leadingIcon = { Icon(Icons.Filled.Gift, contentDescription = null, tint = mutedInk) },
-                        supportingText = { Text("You and your friend each get 500 sparks.") },
+                        supportingText = { Text("You and your friend each get 100 sparks.") },
                         singleLine = true,
                         shape = RoundedCornerShape(12.dp),
                         colors = fieldColors,

@@ -1,0 +1,33 @@
+{
+  "title": "Chemistry Formulas — Amines (NEB Grade 12)",
+  "notes": [
+    "**Classification and nomenclature**",
+    "- Primary RNH₂ (1 C–N), secondary R₂NH (2 C–N), tertiary R₃N (3 C–N); aromatic amine: N bonded to aryl ring (C₆H₅NH₂ aniline).",
+    "- Molar masses: CH₃NH₂ = 31, (CH₃)₂NH = 45, (CH₃)₃N = 59, C₂H₅NH₂ = 45, C₆H₅NH₂ = 93 g mol⁻¹.",
+    "**Preparation of amines**",
+    "- $$\\text{CH}_3\\text{Br} + \\text{NH}_3(\\text{excess}) \\rightarrow \\text{CH}_3\\text{NH}_2 + \\text{HBr}\\ \\text{(Hofmann's alkyl halide route; mixtures form)}$$",
+    "- Gabriel synthesis: potassium phthalimide + R–X → N-alkylphthalimide → hydrolysis → **1° aliphatic amine only** (no aryl amines).",
+    "- $$\\text{C}_6\\text{H}_5\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Sn/HCl}} \\text{C}_6\\text{H}_5\\text{NH}_2 + 2\\text{H}_2\\text{O}\\ \\text{(nitro reduction — main aniline route)}$$",
+    "- $$\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}\\ \\text{(Hofmann bromamide degradation)}$$",
+    "- Reduction of nitriles/amides: $\\text{RCN} + 4[\\text{H}] \\xrightarrow{\\text{LiAlH}_4} \\text{RCH}_2\\text{NH}_2$; $\\text{RCONH}_2 + 4[\\text{H}] \\rightarrow \\text{RCH}_2\\text{NH}_2 + \\text{H}_2\\text{O}$.",
+    "- $\\text{RCH}_2\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Sn/HCl}} \\text{RCH}_2\\text{NH}_2 + 2\\text{H}_2\\text{O}$\\ (\\text{aliphatic nitro reduction})",
+    "**Basicity of amines**",
+    "- $$\\text{RNH}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{RNH}_3^+ + \\text{OH}^-;\\qquad K_b=\\frac{[\\text{RNH}_3^+][\\text{OH}^-]}{[\\text{RNH}_2]},\\quad pK_b=-\\log K_b$$",
+    "- Aqueous order: $(\\text{CH}_3)_2\\text{NH}\\ (3.27) > \\text{CH}_3\\text{NH}_2\\ (3.38) > (\\text{CH}_3)_3\\text{N}\\ (4.20) > \\text{NH}_3\\ (4.75) > \\text{C}_6\\text{H}_5\\text{NH}_2\\ (9.38)$ — lower pKb = stronger base; NEB aqueous order: 2° > 1° > 3° > NH₃ > aryl. The +I effect (3° strongest) is offset in water by poorer solvation of (CH₃)₃NH⁺ (one N–H bond).",
+    "- Gas-phase (no solvation) order follows +I only: $(\\text{CH}_3)_3\\text{N} > (\\text{CH}_3)_2\\text{NH} > \\text{CH}_3\\text{NH}_2 > \\text{NH}_3$.",
+    "- Aniline's weak basicity: lone pair delocalised into ring (resonance), so $\\text{C}_6\\text{H}_5\\text{NH}_3^+$ loses stabilisation on protonation.",
+    "- EWG (–NO₂, –X) lower basicity; –NH₂/–OCH₃/alkyl raise it. p-nitroaniline is much weaker than aniline.",
+    "**Tests and characteristic reactions**",
+    "- Carbylamine (1° amines only): $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$ (foul-smelling isocyanide).",
+    "- Hinsberg: $\\text{RNH}_2 + \\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl} \\rightarrow \\text{C}_6\\text{H}_5\\text{SO}_2\\text{NHR}$ (1°, alkali-soluble); $\\text{R}_2\\text{NH} \\rightarrow \\text{C}_6\\text{H}_5\\text{SO}_2\\text{NR}_2$ (2°, alkali-insoluble); 3° → no reaction.",
+    "- Acylation: $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CH}_3\\text{COCl} \\rightarrow \\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{HCl}$ (acetanilide — protecting the ring).",
+    "- Bromination of aniline: $\\text{C}_6\\text{H}_5\\text{NH}_2 + 3\\text{Br}_2(\\text{aq}) \\rightarrow 2,4,6\\text{-Br}_3\\text{C}_6\\text{H}_2\\text{NH}_2\\downarrow(\\text{white}) + 3\\text{HBr}$.",
+    "**Diazotization and coupling**",
+    "- $$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{278\\ \\text{K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$$",
+    "- Azo coupling with phenol: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{OH} \\xrightarrow{\\text{NaOH}} p\\text{-HO-C}_6\\text{H}_4\\text{-N=N-C}_6\\text{H}_5\\ (\\text{orange-yellow dye}) + \\text{NaCl} + \\text{H}_2\\text{O}$.",
+    "- Coupling with aniline (mild acid): gives p-aminoazobenzene, $\\text{H}_2\\text{N-C}_6\\text{H}_4\\text{-N=N-C}_6\\text{H}_5$ (yellow dye).",
+    "- $$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{OH} + \\text{N}_2\\uparrow + \\text{HCl}\\ \\text{(warm diazonium)}$$",
+    "- Sandmeyer: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{CuCl/HCl}} \\text{C}_6\\text{H}_5\\text{Cl} + \\text{N}_2$; with CuBr/HBr → C₆H₅Br; with CuCN → C₆H₅CN.",
+    "- Aliphatic diazonium instability: $\\text{RN}_2^+\\text{Cl}^- + \\text{H}_2\\text{O} \\rightarrow \\text{ROH} + \\text{N}_2\\uparrow + \\text{HCl}$."
+  ]
+}

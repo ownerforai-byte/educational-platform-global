@@ -87,6 +87,7 @@ abstract class AiStreamingViewModel(
         onComplete: (finalText: String, remaining: Int?) -> Unit = { _, _ -> },
     ) {
         if (_isStreaming.value) return
+        com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.syncForUser(sessionStore.getUser())
         val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
         val outboundTurns = buildList {
             val firstSystem = turns.firstOrNull { it.role == "system" }

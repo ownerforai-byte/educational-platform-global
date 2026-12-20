@@ -1,0 +1,18 @@
+{
+  "title": "Worked example — hardness of water as CaCO₃ equivalent",
+  "unitSlug": "fundamentals-of-applied-chemistry",
+  "topicSlug": "water-hardness",
+  "topicTitle": "Hardness of water",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A 2 L sample of hard water contains Ca²⁺ ions equivalent to 200 mg of Ca²⁺ and Mg²⁺ ions equivalent to 48 mg of Mg²⁺. Express the total hardness in ppm as CaCO₃ equivalent. (Ca = 40, Mg = 24, CaCO₃ = 100.)",
+    "**Given →** Ca²⁺ = 200 mg in 2 L; Mg²⁺ = 48 mg in 2 L; hardness reference is CaCO₃ (M = 100 g/mol).",
+    "**Formula →** ppm hardness (as CaCO₃) $=\\dfrac{\\text{mass of CaCO}_3\\text{-equivalent in mg}}{\\text{volume in L}}$; the conversion factor is $\\dfrac{M(\\text{CaCO}_3)}{M(\\text{metal})}=\\dfrac{100}{40}$ for Ca²⁺ and $\\dfrac{100}{24}$ for Mg²⁺.",
+    "**Working (Ca²⁺) →** moles Ca²⁺ $=\\dfrac{200}{40}=5$ mmol → CaCO₃-equivalent $=5\\times100=500$ mg.",
+    "**Working (Mg²⁺) →** moles Mg²⁺ $=\\dfrac{48}{24}=2$ mmol → CaCO₃-equivalent $=2\\times100=200$ mg.",
+    "**Working (total) →** total $=500+200=700$ mg CaCO₃-equivalent in 2 L → $\\dfrac{700}{2}=350$ mg/L.",
+    "**Answer →** Total hardness $=\\mathbf{350\\ ppm}$ as CaCO₃ (Ca²⁺ alone contributes 250 ppm, Mg²⁺ alone 100 ppm). Since this far exceeds 100 ppm the water is *hard*; if the hardness were due to bicarbonates it would be temporary (boilable), if due to sulphates/chlorides it would be permanent (needs Na₂CO₃, zeolite or ion exchange)."
+  ],
+  "type": "example",
+  "order": 1
+}

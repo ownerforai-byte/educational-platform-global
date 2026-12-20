@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Young's double-slit experiment: fringe width and fringe position",
+  "unitSlug": "wave-optics",
+  "topicSlug": "",
+  "topicTitle": "Interference of light — Young's double slit experiment",
+  "relevance": 92,
+  "notes": [
+    "**Question:** In Young's double-slit experiment the two slits are $0.40\\ \\text{mm}$ apart and the screen is $2.0\\ \\text{m}$ away. Light of wavelength $600\\ \\text{nm}$ is used. Find (a) the fringe width, (b) the distance of the 4th bright fringe from the centre, (c) the distance of the 3rd dark fringe and (d) the fringe width if the whole apparatus is immersed in a liquid of refractive index 1.5.",
+    "**Given →** $d=0.40\\times10^{-3}$ m, $D=2.0$ m, $\\lambda=6.0\\times10^{-7}$ m, $n=1.5$.",
+    "**Formula →** $\\beta=\\dfrac{\\lambda D}{d}$; $y_n=n\\beta$ (bright); $y_n=\\left(n-\\tfrac12\\right)\\beta$ (dark); in a medium $\\beta'=\\dfrac{\\lambda D}{nd}$.",
+    "**Working (a) →** $\\beta=\\dfrac{6.0\\times10^{-7}\\times2.0}{0.40\\times10^{-3}}=\\dfrac{1.2\\times10^{-6}}{4.0\\times10^{-4}}=3.0\\times10^{-3}\\ \\text{m}=3.0$ mm.\n**Working (b) →** $y_4=4\\times3.0=12.0$ mm.\n**Working (c) →** $y_3=(3-0.5)\\times3.0=7.5$ mm.\n**Working (d) →** $\\beta'=\\dfrac{3.0}{1.5}=2.0$ mm.",
+    "**Answer →** (a) $\\beta=\\mathbf{3.0\\ \\text{mm}}$; (b) $y_4=\\mathbf{12.0\\ \\text{mm}}$; (c) $y_3=\\mathbf{7.5\\ \\text{mm}}$; (d) $\\beta'=\\mathbf{2.0\\ \\text{mm}}$. Immersing the apparatus shortens the wavelength in the medium (λ/n), so the fringes move closer together."
+  ],
+  "type": "example",
+  "order": 1
+}

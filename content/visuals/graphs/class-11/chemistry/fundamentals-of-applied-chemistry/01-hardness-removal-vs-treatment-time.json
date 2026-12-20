@@ -1,0 +1,61 @@
+{
+  "title": "Hardness removal — zeolite capacity falls as treatment time runs on",
+  "unitSlug": "fundamentals-of-applied-chemistry",
+  "topicSlug": "water-softening",
+  "topicTitle": "Softening of water",
+  "relevance": 88,
+  "notes": [
+    "The graph follows the hardness of water leaving a zeolite (permutit) softener as treatment time passes: hardness stays near zero while the exchanger is fresh, then climbs as the zeolite saturates with Ca²⁺/Mg²⁺.",
+    "While active, the exchange $\\text{Na}_2\\text{Z}+\\text{Ca}^{2+}\\rightarrow\\text{CaZ}+2\\text{Na}^{+}$ is essentially complete, so the outlet water is soft — a long flat baseline.",
+    "After the breakthrough point the exchange capacity is exhausted and hardness rises steeply toward the feed-water value — this is why the bed must be regenerated with brine (10% NaCl) before breakthrough.",
+    "Regeneration restores the baseline: $\\text{CaZ}+2\\text{NaCl}\\rightarrow\\text{Na}_2\\text{Z}+\\text{CaCl}_2$, so the sawtooth pattern (soft → exhausted → regenerated → soft) repeats every cycle."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Outlet hardness of a zeolite softener against treatment time — flat then breakthrough",
+    "xLabel": "Treatment time",
+    "yLabel": "Hardness of outlet water",
+    "xUnit": "h",
+    "yUnit": "ppm as CaCO₃",
+    "curve": {
+      "type": "flat near zero, then steep rise after zeolite saturation (breakthrough)"
+    },
+    "peak": {
+      "x": 20,
+      "y": 320,
+      "label": "After ~12 h the bed exhausts; by 20 h outlet hardness reaches ≈320 ppm (near feed hardness 350 ppm) — regenerate with brine"
+    },
+    "points": [
+      {"x": 0, "y": 0},
+      {"x": 4, "y": 5},
+      {"x": 8, "y": 10},
+      {"x": 12, "y": 40},
+      {"x": 16, "y": 180},
+      {"x": 20, "y": 320}
+    ]
+  },
+  "confusion": [
+    "❌ 'A zeolite softener keeps working indefinitely.' ✅ The exchanger saturates with Ca²⁺/Mg²⁺ and must be regenerated with brine before breakthrough.",
+    "❌ 'Softening removes all dissolved salts.' ✅ Only Ca²⁺ and Mg²⁺ are exchanged; Na⁺ salts remain, which is why softened water is not distilled water.",
+    "❌ 'Boiling can regenerate a zeolite bed.' ✅ Boiling only removes temporary (bicarbonate) hardness; zeolite is regenerated chemically with concentrated NaCl."
+  ],
+  "keyPoints": [
+    "Outlet hardness stays ~0 until the zeolite exhausts, then rises steeply.",
+    "Regeneration: CaZ + 2NaCl → Na₂Z + CaCl₂ restores the bed.",
+    "Feed hardness 350 ppm — outlet approaches it once the bed is spent."
+  ],
+  "importantStatements": [
+    "$\\text{Na}_2\\text{Z}+\\text{Ca}^{2+}\\rightarrow\\text{CaZ}+2\\text{Na}^{+}$ removes hardness; $\\text{CaZ}+2\\text{NaCl}\\rightarrow\\text{Na}_2\\text{Z}+\\text{CaCl}_2$ regenerates the zeolite."
+  ],
+  "formulas": [
+    "$\\text{Hardness (ppm)}=\\dfrac{\\text{mg CaCO}_3\\text{-equivalent}}{\\text{L of water}}$",
+    "$\\text{Na}_2\\text{Z}+\\text{Ca}^{2+}\\rightarrow\\text{CaZ}+2\\text{Na}^{+}$"
+  ],
+  "practiceQuestions": [
+    "Estimate from the graph when regeneration should begin and explain why.",
+    "If the feed hardness were 700 ppm, how would the curve change?",
+    "Why does boiling not show this breakthrough behaviour?"
+  ],
+  "summary": "A zeolite softener gives soft water until its exchange capacity is exhausted, after which outlet hardness climbs steeply toward the feed value — the signal to regenerate with brine."
+}

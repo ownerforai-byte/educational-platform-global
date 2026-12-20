@@ -1,0 +1,47 @@
+{
+  "title": "Latitudinal species-richness gradient",
+  "unitSlug": "biodiversity-and-conservation",
+  "topicSlug": "patterns-of-biodiversity-global-and-nepal",
+  "topicTitle": "Patterns of biodiversity — global and Nepal",
+  "relevance": 90,
+  "notes": [
+    "Plotting species richness of a group (e.g. birds or trees) against latitude gives a hump: richness is maximum near the equator (low latitude) and falls toward the poles. This latitudinal gradient is one of ecology's most general patterns.",
+    "Why: more solar energy and warmth, stable climate, higher net primary productivity, longer evolutionary time without glaciation, larger tropical area, and more complex habitats. In Nepal, the same gradient appears altitudinally: tropical Terai (about 200 m) is richest in species, temperate middle mountains next, alpine zone above 4 000 m least; but endemism of specific Himalayan species is highest in the high mountains.",
+    "On the graph, x = latitude (0° equator to 90° pole) or altitude for Nepal, y = species number. The dashed line marks Nepal's latitudinal band (26–30° N) to show where it sits.",
+    "For NEB: state the pattern, give three reasons, and add a Nepal example (Terai Sal forest vs alpine meadow)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Species richness vs latitude",
+    "xLabel": "Latitude",
+    "yLabel": "Species richness",
+    "xUnit": "degrees",
+    "yUnit": "species",
+    "curve": {
+      "type": "hump",
+      "x0": 0,
+      "y0": 100
+    },
+    "peak": {
+      "x": 0,
+      "y": 100,
+      "label": "Maximum near equator"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Maximum richness near the equator",
+    "Decreases toward the poles",
+    "Reasons: energy, stability, area, evolution, habitat complexity",
+    "Nepal: altitudinal mirror of the same gradient"
+  ],
+  "formulas": [
+    "$S = cA^{z}$ (companion law: richer areas hold more species)"
+  ],
+  "confusion": [
+    "Richness ≠ endemism: Nepal is rich in Himalayan endemics in smaller numbers",
+    "The gradient is a trend, not an exact curve"
+  ],
+  "summary": "Species richness peaks near the equator and declines toward the poles, driven by energy, climate stability, area and evolutionary history."
+}

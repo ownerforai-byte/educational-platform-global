@@ -1,0 +1,34 @@
+{
+  "title": "Differential Equations (XII) — Overview Notes",
+  "unitSlug": "differential-equations",
+  "topicSlug": "formation-of-differential-equations",
+  "topicTitle": "Formation of differential equations",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** a differential equation describes a whole FAMILY of curves by their local behaviour (slope); solving reverses that and the initial condition picks the one curve.",
+    "**Vocabulary first:** order (highest derivative), degree (its power after clearing radicals), linear vs non-linear (linear in y and its derivatives), general vs particular solution (with vs without constants). Board questions often ask just these classifications.",
+    "**Formation:** constants become derivatives: 1 constant → first order, 2 constants → second order. Differentiate and eliminate.",
+    "**The three solvable first-order types** in the syllabus: variable separable, homogeneous (substitute $y = vx$), linear (integrating factor). Recognise which by the shape of the equation.",
+    "**Applications:** growth and decay ($e^{kt}$), half-life, Newton's cooling, population dynamics. These are separable equations with exponential solutions; the constants come from data points.",
+    "**Where it connects:** every integral computed in the previous chapter is a DE solution in disguise ($\\frac{dy}{dx} = f(x)$), and the mechanics equations $a = \\frac{dv}{dt}$ are DEs too."
+  ],
+  "confusion": [
+    "Degree only defined when the DE is polynomial in its derivatives; clear roots first.",
+    "The integrating factor needs $\\int P\\,dx$ with the coefficient of $y'$ normalised to 1.",
+    "Homogeneous DEs are not the same as homogeneous LINEAR equations with constant coefficients (a later topic in higher study); here 'homogeneous' means $F$ depends on $y/x$.",
+    "In separable equations, dividing by $g(y)$ can remove solutions ($g(y) = 0$) from the family: note them."
+  ],
+  "practice": [
+    "Classify order and degree: $\\left(\\frac{d^2y}{dx^2}\\right)^3 + \\left(\\frac{dy}{dx}\\right)^5 = y$; and $y' = \\sqrt{1 + y'^2}$ (clear the root first).",
+    "Form the DE of the family $y = A\\cos x + B\\sin x$.",
+    "Solve $\\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}$ (homogeneous).",
+    "Solve $\\frac{dy}{dx} + 2y = e^{-x}$ with $y(0) = 1$.",
+    "Solve $\\frac{dy}{dx} = xy^2$ with $y(0) = 1$ and note the constant solution $y = 0$.",
+    "Population doubles in 25 years: find $k$, then the time to triple from $N = N_0 e^{kt}$."
+  ],
+  "universalFacts": [
+    "The number of arbitrary constants in the general solution equals the order of the DE.",
+    "For linear DEs the IF turns the left side into an exact derivative $(y \\cdot IF)'$, which is why the method works.",
+    "Solutions of $y' = ky$ are exponential: the only functions whose derivative is proportional to themselves."
+  ]
+}

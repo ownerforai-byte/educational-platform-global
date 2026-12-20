@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — apparent and real expansion of a liquid in a glass vessel",
+  "unitSlug": "thermal-expansion",
+  "topicSlug": "liquid-expansion-absolute-and-apparent",
+  "topicTitle": "Liquid expansion: absolute and apparent",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A glass vessel of volume $500\\ \\text{cm}^{3}$ at $20°$C is filled with a liquid and heated to $120°$C. The volume of liquid that overflows is $7.4\\ \\text{cm}^{3}$. Take $\\alpha_{\\rm glass}=9\\times10^{-6}\\ \\text{K}^{-1}$. Find (a) the apparent expansion coefficient, (b) the real expansion coefficient and (c) the real volume increase of the liquid.",
+    "**Given →** $V_0=500\\ \\text{cm}^{3}$, $\\Delta\\theta=100$ K, $V_{\\rm overflow}=7.4\\ \\text{cm}^{3}$, $\\alpha_{\\rm glass}=9\\times10^{-6}$ K⁻¹.",
+    "**Formula →** $\\gamma_a=\\dfrac{V_{\\rm overflow}}{V_0\\Delta\\theta}$; $\\gamma_{\\rm vessel}=3\\alpha$; $\\gamma_r=\\gamma_a+\\gamma_{\\rm vessel}$; $\\Delta V_{\\rm real}=V_0\\gamma_r\\Delta\\theta$.",
+    "**Working (a) →** $\\gamma_a=\\dfrac{7.4}{500\\times100}=1.48\\times10^{-4}\\ \\text{K}^{-1}$.\n**Working (b) →** $\\gamma_{\\rm vessel}=3\\times9\\times10^{-6}=2.7\\times10^{-5}\\ \\text{K}^{-1}$; $\\gamma_r=1.48\\times10^{-4}+2.7\\times10^{-5}=1.75\\times10^{-4}\\ \\text{K}^{-1}$.\n**Working (c) →** $\\Delta V_{\\rm real}=500\\times1.75\\times10^{-4}\\times100=8.75\\ \\text{cm}^{3}$.",
+    "**Answer →** $\\gamma_a=\\mathbf{1.48\\times10^{-4}\\ \\text{K}^{-1}}$; $\\gamma_r=\\mathbf{1.75\\times10^{-4}\\ \\text{K}^{-1}}$; real expansion $\\mathbf{8.75\\ \\text{cm}^{3}}$ — of which $7.4\\ \\text{cm}^{3}$ spills and $1.35\\ \\text{cm}^{3}$ is taken up by the expanding vessel."
+  ],
+  "type": "example",
+  "order": 2
+}

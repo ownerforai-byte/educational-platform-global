@@ -1,0 +1,62 @@
+{
+  "title": "pH vs salt/acid ratio — Henderson-Hasselbalch buffer curve",
+  "unitSlug": "chemistry-in-everyday-life",
+  "topicSlug": "ph-vs-buffer-ratio",
+  "topicTitle": "pH and buffer ratio",
+  "relevance": 88,
+  "notes": [
+    "For an acetate buffer, $pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$ with pKa = 4.75, so pH rises logarithmically as the salt/acid ratio increases.",
+    "When ratio = 1 (equal concentrations), pH = pKa = 4.75 — the point of maximum buffering action.",
+    "A tenfold excess of salt over acid (ratio 10) lifts the pH only by one unit, to 5.75 — the log scale flattens the curve.",
+    "Outside the ratio range 0.1–10 the solution is no longer an effective buffer (outside pH ≈ pKa ± 1)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "pH vs [CH₃COO⁻]/[CH₃COOH] ratio for an acetate buffer (pKa = 4.75)",
+    "xLabel": "Salt/Acid ratio [CH₃COO⁻]/[CH₃COOH]",
+    "yLabel": "pH of buffer",
+    "xUnit": "ratio (dimensionless)",
+    "yUnit": "pH",
+    "curve": "Logarithmic rise: pH = 4.75 + log(ratio), flat at first, rising gently, no sharp breaks",
+    "peak": {
+      "x": 1,
+      "y": 4.75,
+      "label": "Ratio 1 → pH = pKa = 4.75 (maximum buffer capacity)"
+    },
+    "points": [
+      {"x": 0.1, "y": 3.75},
+      {"x": 0.5, "y": 4.45},
+      {"x": 1, "y": 4.75},
+      {"x": 1.78, "y": 5.0},
+      {"x": 2, "y": 5.05},
+      {"x": 5, "y": 5.45},
+      {"x": 10, "y": 5.75}
+    ]
+  },
+  "confusion": [
+    "❌ 'Doubling the salt doubles the pH.' ✅ pH depends on log(ratio): doubling the salt raises pH by only log 2 ≈ 0.30 units.",
+    "❌ 'A buffer works at any salt/acid ratio.' ✅ Effective buffering needs the ratio roughly between 0.1 and 10 (pH = pKa ± 1).",
+    "❌ 'pH = pKa at any buffer.' ✅ pH = pKa only when [salt] = [acid]; each acid–base pair has its own pKa."
+  ],
+  "keyPoints": [
+    "pH = pKa + log([salt]/[acid]); ratio 1 → pH = pKa.",
+    "Tenfold change in ratio changes pH by exactly one unit.",
+    "Buffering range: pH = pKa ± 1 (ratio 0.1 to 10)."
+  ],
+  "importantStatements": [
+    "$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",
+    "\\text{at } [\\text{salt}] = [\\text{acid}],\\ pH = pK_a = 4.75$",
+    "\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{pH - pK_a} = 10^{0.25} \\approx 1.78 \\text{ at pH } 5.00$"
+  ],
+  "formulas": [
+    "$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",
+    "$[\\text{salt}]/[\\text{acid}] = 10^{pH - pK_a}$"
+  ],
+  "practiceQuestions": [
+    "Find the salt/acid ratio needed for pH 4.45 with pKa 4.75.",
+    "By how much does the pH rise when the ratio changes from 1 to 10?",
+    "Why is an equal-concentration acetate buffer chosen for pH 4.75?"
+  ],
+  "summary": "The buffer curve is logarithmic: pH equals pKa at a 1:1 salt/acid ratio and rises only one unit per tenfold increase in the ratio, giving an effective buffering range of pKa ± 1."
+}

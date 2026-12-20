@@ -1,0 +1,140 @@
+{
+  "title": "Capacitor — Capacitance, Parallel Plate Capacitor, Combinations, Energy and Dielectrics",
+  "confusion": [
+    "❌ 'Capacitance depends on the charge stored.' ✅ C = q/V depends only on the geometry and the medium (A, d, ε_r) — it is the charge per volt needed.",
+    "❌ 'Adding capacitors in parallel decreases the total capacitance.' ✅ In parallel the capacitances add (C = C₁ + C₂); in series the reciprocals add.",
+    "❌ 'A dielectric decreases the capacitance.' ✅ It increases it by the factor ε_r (the dielectric constant).",
+    "❌ 'Energy stored in a capacitor is qV.' ✅ It is $\\tfrac12qV=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$ — the ½ comes from the ramping voltage."
+  ],
+  "notes": [
+    "**Capacitance:** $C=\\dfrac{q}{V}$ (farad, F = C V⁻¹); a capacitor stores charge and electric energy. Practical units: 1 µF = 10⁻⁶ F, 1 nF = 10⁻⁹ F, 1 pF = 10⁻¹² F.",
+    "**Parallel plate capacitor (air):** $C=\\dfrac{\\varepsilon_0 A}{d}$; with a dielectric filling the space: $C=\\dfrac{\\varepsilon_0\\varepsilon_r A}{d}=K\\dfrac{\\varepsilon_0 A}{d}$ where K = ε_r is the dielectric constant. C ∝ area, ∝ 1/d.",
+    "**Charging and the field:** the plates carry ±q; the uniform field between them $E=\\dfrac{\\sigma}{\\varepsilon_0}=\\dfrac{q}{\\varepsilon_0A}$ and the p.d. $V=Ed=\\dfrac{qd}{\\varepsilon_0A}$ — giving the formula above.",
+    "**Combinations:** **series** $\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}+\\ldots$ — the same charge on each, the p.d. divides (smaller capacitor takes the larger share); **parallel** $C=C_1+C_2+\\ldots$ — the same p.d. across each, charges add. Series gives a smaller total, parallel a larger one.",
+    "**Energy stored:** the work done in charging is the area under the q–V graph: $W=\\tfrac12qV=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$. **Energy density** $u=\\dfrac12\\varepsilon_0E^{2}=\\dfrac{E^{2}\\varepsilon}{2}$.",
+    "**Dielectric and polarisation:** in an electric field the molecules of a dielectric become polarised (aligned dipoles), creating a surface charge that partly cancels the applied field. The field inside is reduced to $E_0/K$, so V falls and C rises by K. If the capacitor is **isolated** (charge constant) V drops to V/K and the stored energy falls; if it stays **connected to the battery** (V constant) the charge rises to Kq and the energy rises to KW.",
+    "**Common uses:** energy storage (flash units, defibrillators), tuning in radio circuits (with an inductor), smoothing in power supplies, and as the basis of capacitive touch screens."
+  ],
+  "tables": [
+    {
+      "caption": "Capacitors in series and parallel",
+      "headers": [
+        "Feature",
+        "Series",
+        "Parallel"
+      ],
+      "rows": [
+        [
+          "Equivalent C",
+          "1/C = 1/C₁ + 1/C₂ + …",
+          "C = C₁ + C₂ + …"
+        ],
+        [
+          "Charge",
+          "same on each",
+          "divides; total q = q₁ + q₂"
+        ],
+        [
+          "Potential difference",
+          "divides; V = V₁ + V₂",
+          "same across each"
+        ],
+        [
+          "Result",
+          "smaller than the smallest",
+          "larger than the largest"
+        ]
+      ]
+    },
+    {
+      "caption": "Effect of a dielectric (constant K)",
+      "headers": [
+        "Situation",
+        "Field",
+        "pd",
+        "Charge",
+        "Energy"
+      ],
+      "rows": [
+        [
+          "Isolated (q constant)",
+          "E/K",
+          "V/K",
+          "q unchanged",
+          "U/K"
+        ],
+        [
+          "Battery connected (V constant)",
+          "E unchanged",
+          "V unchanged",
+          "Kq",
+          "KU"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a capacitor combination numerical",
+      "steps": [
+        "Reduce series and parallel groups step by step, or find the total charge from the supply.",
+        "For each series element remember q is the same; for each parallel element V is the same.",
+        "Use q = CV, V = q/C at each step.",
+        "Check that the equivalent capacitance lies in the right range (series smaller, parallel larger)."
+      ]
+    },
+    {
+      "label": "Compute the energy stored and the effect of a dielectric",
+      "steps": [
+        "Choose the right form: U = ½CV² (V known), ½q²/C (q known), ½qV.",
+        "Decide whether the capacitor is isolated (q fixed) or on a battery (V fixed).",
+        "If a dielectric K is inserted: C → KC and the other quantity follows accordingly.",
+        "Energy density if needed: u = ½ε₀E² (J m⁻³)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Parallel plate capacitor with a dielectric slab between the plates",
+      "searchQuery": "parallel plate capacitor dielectric slab diagram class 11"
+    },
+    {
+      "caption": "Capacitors in series and parallel circuits",
+      "searchQuery": "capacitors in series and parallel diagram physics"
+    },
+    {
+      "caption": "Polarisation of a dielectric in an electric field",
+      "searchQuery": "dielectric polarisation electric field diagram physics"
+    }
+  ],
+  "keyPoints": [
+    "C = q/V; parallel plate C = ε₀A/d (×K with dielectric).",
+    "Series: 1/C = Σ1/Cᵢ; parallel: C = ΣCᵢ.",
+    "Energy stored U = ½CV² = ½qV = q²/2C.",
+    "Dielectric increases C by K; field inside becomes E/K.",
+    "An isolated charged capacitor loses energy when a dielectric is inserted."
+  ],
+  "formulas": [
+    "$C=\\dfrac qV$",
+    "$C=\\dfrac{\\varepsilon_0 A}{d}$, $C=K\\dfrac{\\varepsilon_0 A}{d}$",
+    "$\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}$ (series), $C=C_1+C_2$ (parallel)",
+    "$U=\\tfrac12CV^{2}=\\tfrac12qV=\\dfrac{q^{2}}{2C}$",
+    "$u=\\tfrac12\\varepsilon_0E^{2}$ (energy density)",
+    "$E=\\dfrac{q}{\\varepsilon_0A}=\\dfrac Vd$",
+    "Charge on a capacitor: $q=CV$"
+  ],
+  "examples": [
+    "A 2 µF capacitor charged to 100 V holds $q=CV=2\\times10^{-4}$ C and stores $U=\\tfrac12CV^{2}=0.01$ J.",
+    "Parallel plate with A = 0.01 m², d = 1 mm: $C=\\dfrac{8.85\\times10^{-12}\\times0.01}{10^{-3}}=8.85\\times10^{-11}$ F = 88.5 pF.",
+    "A 3 µF and a 6 µF capacitor in series: $\\dfrac1C=\\dfrac13+\\dfrac16=\\dfrac12\\Rightarrow C_{\\rm eq}=2\\ \\mu\\text{F}$. In parallel: 9 µF.",
+    "Same pair (3 µF and 6 µF) across 100 V in parallel: $q_1=3\\times10^{-4}$ C, $q_2=6\\times10^{-4}$ C, total 900 µC; energy $\\tfrac12(9\\times10^{-6})(10^{4})=0.045$ J.",
+    "A dielectric K = 4 inserted in an isolated 2 µF capacitor charged to 100 V: C becomes 8 µF, q stays 200 µC, V falls to 25 V, energy falls from 0.01 J to 0.0025 J."
+  ],
+  "mcqs": [
+    "The SI unit of capacitance is: (a) farad (b) coulomb (c) volt (d) henry — Answer: (a).",
+    "The capacitance of a parallel plate capacitor is: (a) proportional to d (b) inversely proportional to d (c) independent of A (d) proportional to q — Answer: (b).",
+    "Two 4 µF capacitors in series give: (a) 8 µF (b) 2 µF (c) 4 µF (d) 16 µF — Answer: (b).",
+    "When a dielectric is inserted between the plates of an isolated charged capacitor, its energy: (a) increases (b) decreases (c) stays the same (d) doubles — Answer: (b).",
+    "Energy stored in a capacitor of capacitance C charged to potential V is: (a) CV (b) ½CV² (c) CV² (d) q²C — Answer: (b)."
+  ]
+}

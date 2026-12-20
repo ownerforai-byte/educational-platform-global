@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — astronomical telescope and its magnification",
+  "unitSlug": "ray-optics",
+  "topicSlug": "",
+  "topicTitle": "Optical instruments — microscope and telescope",
+  "relevance": 88,
+  "notes": [
+    "**Question:** An astronomical telescope in normal adjustment has an objective of focal length $120\\ \\text{cm}$ and an eyepiece of focal length $4.0\\ \\text{cm}$. Find (a) the magnifying power, (b) the tube length, (c) the magnifying power if the final image is formed at the near point ($D=25\\ \\text{cm}$) and (d) explain how the aperture of the objective affects performance.",
+    "**Given →** $f_0=120$ cm, $f_e=4.0$ cm, $D=25$ cm.",
+    "**Formula →** normal adjustment: $M=\\dfrac{f_0}{f_e}$, $L=f_0+f_e$; near point: $M=\\dfrac{f_0}{f_e}\\left(1+\\dfrac{f_e}{D}\\right)$.",
+    "**Working (a) →** $M=\\dfrac{120}{4.0}=30$.\n**Working (b) →** $L=120+4.0=124$ cm.\n**Working (c) →** $M=30\\left(1+\\dfrac{4.0}{25}\\right)=30\\times1.16=34.8$ (a little more magnification, but the image must be focused at 25 cm, which is tiring for long viewing).",
+    "**Working (d) →** a large objective aperture collects more light (brighter image) and improves the resolving power ($\\propto$ aperture diameter), though it does not change the magnifying power.",
+    "**Answer →** (a) $M=\\mathbf{30}$; (b) $L=\\mathbf{124\\ \\text{cm}}$; (c) $M=\\mathbf{34.8}$; (d) a wide objective gives a brighter, better-resolved image even though the magnification stays f₀/f_e."
+  ],
+  "type": "example",
+  "order": 2
+}

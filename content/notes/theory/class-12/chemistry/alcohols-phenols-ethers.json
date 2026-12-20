@@ -1,0 +1,93 @@
+{
+  "title": "Alcohols, Phenols and Ethers",
+  "confusion": [
+    "❌ 'Phenol and ethanol have similar acidity because both contain −OH.' ✅ Phenol (pKa ≈ 10) is about a million times more acidic than ethanol (pKa ≈ 16) because the phenoxide ion is resonance-stabilised while ethoxide is not.",
+    "❌ 'Ethers can form hydrogen bonds with each other.' ✅ Ethers accept H-bonds from water (hence slight solubility) but cannot donate them, so their boiling points are close to alkanes of similar mass and far below isomeric alcohols.",
+    "❌ 'Lucas test distinguishes phenol from alcohol by turbidity speed alone.' ✅ The Lucas test (conc. HCl + ZnCl₂) classifies 1°, 2°, 3° aliphatic alcohols (turbidity: 3° immediate, 2° in ~5 min, 1° only on heating); phenols simply do not react.",
+    "❌ 'The Williamson synthesis works with any alcohol + alkyl halide pair.' ✅ It is an SN2 reaction, so the alkyl halide must be primary (or methyl); tertiary halides with alkoxides give elimination (alkene) instead."
+  ],
+  "notes": [
+    "**Classification:** alcohols R–OH (1°, 2°, 3° by the carbon bearing −OH), phenols Ar–OH (−OH on an aromatic ring) and ethers R–O–R′. Functional isomers: ethanol (C₂H₆O) and dimethyl ether (C₂H₆O).",
+    "**Preparation of alcohols:** from alkyl halides by aqueous KOH (SN); from carbonyl compounds by reduction (LiAlH₄/H₂-Ni reduces aldehydes → 1° and ketones → 2° alcohols) or by nucleophilic addition of Grignard reagents (HCHO → 1°, other aldehydes → 2°, ketones → 3°); industrially by hydration of alkenes (Markovnikov) and fermentation of sugars for ethanol.",
+    "**Preparation of phenol:** from chlorobenzene by the Dow process (NaOH, 623 K, 300 atm then acidification); from cumene (cumene process: air oxidation → cumene hydroperoxide → phenol + acetone); from benzenesulphonic acid by alkali fusion.",
+    "**Physical properties — boiling points:** alcohols boil much higher than ethers/hydrocarbons of similar molar mass because of intermolecular **hydrogen bonding** (e.g. ethanol 78 °C vs dimethyl ether −24 °C). Among isomeric alcohols, branching lowers surface area and bp: 1° > 2° > 3° (propan-1-ol 97 °C > propan-2-ol 82 °C > 2-methylpropan-2-ol 82–83 °C). Phenols also H-bond, and are solids of higher bp than corresponding alcohols.",
+    "**Acidity:** phenol > alcohol. The phenoxide ion spreads its negative charge into the ring (five resonance structures), stabilising it; alkoxides localise the charge on oxygen. Electron-withdrawing substituents increase phenol acidity: 2,4,6-trinitrophenol (picric acid) ≫ phenol > p-cresol. Alcohols are weaker acids than water-competitive comparisons suggest — roughly comparable to water or weaker.",
+    "**Lucas test:** warm alcohol with conc. HCl + anhydrous ZnCl₂; turbidity of the alkyl chloride appears **immediately for 3°, within ~5 minutes for 2°, and only on heating for 1°** (carbocation stability route). Phenols give no turbidity — a simple field distinction.",
+    "**Reactions of phenol — electrophilic substitution:** −OH is strongly activating and o/p-directing. Bromination with dilute bromine water gives 2,4,6-tribromophenol (white precipitate) at once; with Br₂ in CS₂ (low temperature) the main product is p-bromophenol. Nitration with dilute HNO₃ gives o- and p-nitrophenol. Kolbe's reaction (phenoxide + CO₂, then H⁺) gives salicylic acid; **Reimer–Tiemann reaction** (phenol + CHCl₃ + dilute NaOH, then H₃O⁺) gives salicylaldehyde (o-hydroxybenzaldehyde) via the dichlorocarbene :CCl₂ intermediate.",
+    "**Williamson ether synthesis:** $R-O^-Na^+ + R'-X \\rightarrow R-O-R' + NaX$ (SN2). Best with methyl/primary halides. Example: tert-buty methyl ether is made from sodium tert-butoxide + methyl iodide, NOT from methoxide + tert-butyl bromide (which would eliminate).",
+    "**Reactions of ethers:** remarkably inert — used as solvents; cleavage by hot conc. HI (alkyl iodide + alcohol; excess HI → 2 R–I); aromatic ethers resist cleavage."
+  ],
+  "tables": [
+    {
+      "caption": "Distinguishing tests among alcohols, phenol and ethers",
+      "headers": [
+        "Test",
+        "1° alcohol",
+        "2° alcohol",
+        "3° alcohol",
+        "Phenol",
+        "Ether"
+      ],
+      "rows": [
+        [
+          "Lucas reagent (HCl/ZnCl₂)",
+          "Turbidity only on heating",
+          "Turbidity in ~5 min",
+          "Immediate turbidity",
+          "No reaction",
+          "No reaction"
+        ],
+        [
+          "Neutral FeCl₃",
+          "No colour",
+          "No colour",
+          "No colour",
+          "Violet colour",
+          "No colour"
+        ],
+        [
+          "Dilute NaOH",
+          "Insoluble",
+          "Insoluble",
+          "Insoluble",
+          "Dissolves (sodium phenoxide)",
+          "Insoluble"
+        ],
+        [
+          "Na metal",
+          "H₂ evolved",
+          "H₂ evolved",
+          "H₂ evolved",
+          "H₂ evolved (slow)",
+          "No reaction"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Explain acidity: phenol vs ethanol",
+      "steps": [
+        "Write both conjugate bases: phenoxide and ethoxide.",
+        "Draw resonance structures moving the phenoxide charge into the ring (ortho/para).",
+        "Note ethoxide has no resonance — charge stays on oxygen.",
+        "Conclude: more delocalised charge = more stable base = stronger acid (phenol pKa ≈ 10 vs ethanol ≈ 16)."
+      ]
+    },
+    {
+      "label": "Choose reagents for a Williamson ether",
+      "steps": [
+        "Identify the two halves R and R′ of the target ether.",
+        "Convert the simpler half to its sodium alkoxide (R–ONa, from R–OH + Na).",
+        "Pick the halide: always the primary (or methyl) fragment as R′–X.",
+        "Run SN2; if the halide would be tertiary, swap the roles or use a different route (avoid elimination)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Resonance stabilisation of the phenoxide ion",
+      "searchQuery": "phenoxide ion resonance structures charge delocalisation diagram"
+    }
+  ]
+}

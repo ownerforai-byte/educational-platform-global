@@ -1,0 +1,56 @@
+{
+  "title": "Hydrogen emission series lines — wavelength vs upper level n",
+  "unitSlug": "atomic-structure",
+  "topicSlug": "hydrogen-emission-series-lines",
+  "topicTitle": "Hydrogen emission line series",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is the upper principal quantum number $n_2$; y-axis is the emitted wavelength in nm for transitions ending at a fixed lower level $n_1$.",
+    "**Shape/slope:** Wavelength decreases steeply at first and then levels off toward the series limit (convergence), because $\\dfrac{1}{\\lambda}$ approaches the constant $\\dfrac{R_H}{n_1^2}$ as $n_2\\to\\infty$.",
+    "**Worked read (Balmer, $n_1=2$):** $n_2=3$ gives 656 nm (red), $n_2=4$ gives 486 nm (blue-green), $n_2=6$ gives 410 nm (violet); as $n_2\\to\\infty$, $\\lambda\\to\\dfrac{36}{5R_H}\\approx365\\ nm$ (series limit).",
+    "**Why it matters:** Lines crowding together toward a short-wavelength limit is the visual signature of quantised energy levels — energy levels converge as $n$ increases ($E_n\\propto-\\dfrac{1}{n^2}$)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Balmer series: wavelength vs upper level n₂",
+    "xLabel": "Upper level $n_2$",
+    "yLabel": "Wavelength of emitted line",
+    "xUnit": "n",
+    "yUnit": "nm",
+    "curve": { "type": "decreasing curve converging to the series limit ~365 nm (λ ∝ 1/(1/4 − 1/n₂²))" },
+    "peak": { "x": 3, "y": 656, "label": "Longest wavelength: Hα line at 656 nm (3 → 2)" },
+    "points": [
+      { "x": 3, "y": 656 },
+      { "x": 4, "y": 486 },
+      { "x": 5, "y": 434 },
+      { "x": 6, "y": 410 },
+      { "x": 8, "y": 389 },
+      { "x": 10, "y": 380 }
+    ]
+  },
+  "confusion": [
+    "❌ 'All spectral lines have similar wavelengths.' ✅ 'Within a series wavelengths shrink toward a limit: Balmer lines run 656, 486, 434, 410 nm and converge near 365 nm.'",
+    "❌ 'Higher transitions emit lower energy photons.' ✅ 'Higher $n_2\\to n_1$ jumps release more energy and shorter-wavelength light ($E=h\\nu=hc/\\lambda$).'",
+    "❌ 'The series limit means the electron disappears.' ✅ 'It corresponds to ionisation ($n_2\\to\\infty$); below the limit, lines crowd because energy levels converge.'"
+  ],
+  "keyPoints": [
+    "Balmer series ($n_1=2$) lies in the visible region.",
+    "Wavelength decreases and lines converge as $n_2$ increases.",
+    "Series limit corresponds to ionisation energy of hydrogen."
+  ],
+  "importantStatements": [
+    "$\\dfrac{1}{\\lambda}=R_H\\left(\\dfrac{1}{n_1^2}-\\dfrac{1}{n_2^2}\\right)$",
+    "Lyman ($n_1=1$, UV), Balmer ($n_1=2$, visible), Paschen ($n_1=3$, IR)"
+  ],
+  "formulas": [
+    "$\\dfrac{1}{\\lambda}=R_H\\left(\\dfrac{1}{n_1^2}-\\dfrac{1}{n_2^2}\\right)$",
+    "$E=h\\nu=\\dfrac{hc}{\\lambda}$"
+  ],
+  "practiceQuestions": [
+    "Calculate the wavelength of the Lyman line for $n_2=2$ and state its region.",
+    "Which Balmer line has the longest wavelength and what colour is it?",
+    "Find the series limit wavelength of the Balmer series."
+  ],
+  "summary": "Hydrogen emission lines shorten and crowd toward a convergence limit as the upper level n rises, revealing quantised energy levels."
+}

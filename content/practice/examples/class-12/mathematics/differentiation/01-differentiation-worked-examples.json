@@ -1,0 +1,21 @@
+{
+  "title": "Differentiation (XII) — Worked Examples",
+  "unitSlug": "differentiation",
+  "topicSlug": "differentiation-worked-examples",
+  "topicTitle": "Worked examples across rules, implicit/parametric, higher order and extrema",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (product + chain).** $y = x^2 e^{3x}$: $y' = 2x e^{3x} + x^2 \\cdot 3e^{3x} = x e^{3x}(2 + 3x)$.",
+    "**Example 2 (quotient).** $y = \\frac{\\ln x}{x}$: $y' = \\frac{\\frac1x \\cdot x - \\ln x}{x^2} = \\frac{1 - \\ln x}{x^2}$; max of this function at $x = e$ (set $y' = 0$).",
+    "**Example 3 (chain, triple).** $y = \\sin^3(2x)$: $y' = 3\\sin^2(2x)\\cdot\\cos(2x)\\cdot 2 = 6\\sin^2 2x\\cos 2x$.",
+    "**Example 4 (implicit, second derivative too).** $x^2 + y^2 = 25$: $y' = -\\frac xy$; then $y'' = -\\frac{1\\cdot y - x y'}{y^2} = -\\frac{y - x\\left(-\\frac xy\\right)}{y^2} = -\\frac{y^2 + x^2}{y^3} = -\\frac{25}{y^3}$ (used the circle equation!).",
+    "**Example 5 (parametric).** $x = t^2$, $y = t^3$: $\\frac{dy}{dx} = \\frac{3t^2}{2t} = \\frac{3t}{2}$; $\\frac{d^2y}{dx^2} = \\frac{\\frac32}{2t} = \\frac{3}{4t}$ (divide by $\\dot x$ again).",
+    "**Example 6 (logarithmic, variable exponent).** $y = (\\sin x)^x$, $0 < x < \\pi$: $\\ln y = x\\ln\\sin x \\Rightarrow \\frac{y'}{y} = \\ln\\sin x + x\\cot x \\Rightarrow y' = (\\sin x)^x(\\ln\\sin x + x\\cot x)$.",
+    "**Example 7 (Leibniz).** $y = x^2 e^x$: $y^{(n)} = e^x\\left[x^2 + 2nx + n(n-1)\\right]$ using $(x^2)^{(k)} = 0$ for $k \\ge 3$: the binomial sum collapses to 3 terms.",
+    "**Example 8 (tangent & normal).** $y = x^3 - 3x$ at $x = 2$: $y(2) = 2$, $y'(2) = 9$; tangent $y - 2 = 9(x - 2)$; normal $y - 2 = -\\frac19(x - 2)$.",
+    "**Example 9 (extrema, full test).** $f(x) = x^3 - 3x^2 + 1$: $f' = 3x(x - 2)$; signs $+$ on $(-\\infty,0)$, $-$ on $(0,2)$, $+$ on $(2,\\infty)$: local max $f(0) = 1$, local min $f(2) = -3$; $f'' = 6x - 6$ confirms ($-6 < 0$ at 0, $6 > 0$ at 2). Inflection at $x = 1$.",
+    "**Example 10 (related rate).** Ladder 13 m leaning on a wall, foot sliding out at 2 m/s. $x^2 + y^2 = 169$: when $x = 5$, $2x\\dot x + 2y\\dot y = 0 \\Rightarrow 10(2) + 24\\dot y = 0 \\Rightarrow \\dot y = -\\frac56$ m/s (top sliding down)."
+  ],
+  "type": "example",
+  "order": 1
+}

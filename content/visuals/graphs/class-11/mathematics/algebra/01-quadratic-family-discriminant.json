@@ -1,0 +1,162 @@
+{
+  "title": "Quadratic function family — how $D$ moves the parabola",
+  "unitSlug": "algebra",
+  "topicSlug": "curve-sketching",
+  "topicTitle": "Curve sketching: odd and even functions, periodicity, symmetry, monotonicity; graphs of quadratic, cubic and rational functions",
+  "relevance": 96,
+  "notes": [
+    "Every quadratic $y = ax^2 + bx + c$ ($a \\ne 0$) is a **parabola** opening up when $a > 0$ and down when $a < 0$. Completing the square writes it as $y = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}$ with vertex $\\left(-\\frac{b}{2a}, -\\frac{D}{4a}\\right)$ and axis of symmetry $x = -\\frac{b}{2a}$.",
+    "**The discriminant decides where the curve meets the x-axis:** $D = b^2 - 4ac > 0$ cuts it twice (two distinct real roots), $D = 0$ touches it at the vertex (equal roots), $D < 0$ misses it (no real root; the curve floats above or below the axis depending on sign of $a$).",
+    "The **y-intercept is always $c$** (set $x = 0$), and the **vertex** is where the minimum ($a>0$) or maximum ($a<0$) value $y = -\\frac{D}{4a}$ occurs. Moving $c$ shifts the whole curve vertically; changing $b$ slides the vertex along a parabola itself.",
+    "Compare $y = x^2 - 4x + 3$ ($D = 4$, roots $1$ and $3$, vertex $(2,-1)$) with $y = x^2 - 4x + 4$ ($D = 0$, root $2$ only, vertex on the axis at $(2,0)$) and $y = x^2 - 4x + 5$ ($D = -4$, no real root, vertex $(2,1)$ above the axis): the three sketches below differ only in $c$, yet the x-axis behaviour changes completely.",
+    "**Range from the vertex:** for $a > 0$ the range is $\\left[-\\frac{D}{4a}, \\infty\\right)$; for $a < 0$ it is $\\left(-\\infty, -\\frac{D}{4a}\\right]$. That single point answers most 'find the minimum/maximum' NEB questions."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Quadratic family y = x² − 4x + c for c = 3, 4, 5",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "parabola (upward): three curves with the same axis x = 2 and vertices at (2, −1), (2, 0) and (2, 1)",
+      "x0": 2,
+      "y0": -1
+    },
+    "peak": {
+      "x": 2,
+      "y": -1,
+      "label": "vertex (2, −1) when c = 3"
+    }
+  },
+  "confusion": [
+    "The vertex is a MINIMUM when $a > 0$, not a maximum: 'peak' just marks the turning point.",
+    "$D = 0$ does not mean 'one point of the graph' — it means the curve touches the axis there, and the vertex is that point.",
+    "Sign of $D$ and sign of $a$ do separate jobs: $a$ decides opening direction, $D$ decides x-axis intersections."
+  ],
+  "keyPoints": [
+    "Vertex: $\\left(-\\frac{b}{2a}, -\\frac{D}{4a}\\right)$; axis: $x = -\\frac{b}{2a}$.",
+    "$D > 0$: two x-intercepts; $D = 0$: one; $D < 0$: none.",
+    "y-intercept is $(0, c)$.",
+    "$a > 0$: minimum value $-\\frac{D}{4a}$; $a < 0$: maximum value $-\\frac{D}{4a}$."
+  ],
+  "importantStatements": [
+    "A quadratic function is symmetric about its axis $x = -\\frac{b}{2a}$: $f\\left(-\\frac{b}{2a} + h\\right) = f\\left(-\\frac{b}{2a} - h\\right)$ for every $h$.",
+    "The sign of $a(x - \\alpha)(x - \\beta)$ on the intervals between the roots follows the sign chart: same as $a$ outside the roots, opposite inside."
+  ],
+  "examples": [
+    "Sketch $y = x^2 - 2x - 3$: vertex $(1, -4)$, roots $-1$ and $3$, y-intercept $-3$, opens upward.",
+    "A ball's height $h = 20t - 5t^2$ (m): vertex at $t = 2$ s gives maximum height $20$ m; $D = 400 > 0$ gives landing times $t = 0$ and $t = 4$ s."
+  ],
+  "universalFacts": [
+    "$y = ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}$",
+    "Maximum/minimum value $= -\\dfrac{D}{4a}$"
+  ],
+  "formulas": [
+    "Vertex: $\\left(-\\dfrac{b}{2a},\\ -\\dfrac{D}{4a}\\right)$",
+    "Roots: $x = \\dfrac{-b \\pm \\sqrt{D}}{2a}$",
+    "Sum & product of roots: $-\\dfrac{b}{a}$, $\\dfrac{c}{a}$"
+  ],
+  "practice": [
+    "For $y = 2x^2 - 8x + 5$: find the vertex, discriminant, roots and sketch.",
+    "Decide from $a$ and $D$ alone the sign of $y = -x^2 + 2x - 5$ for every real $x$."
+  ],
+  "practiceQuestions": [
+    "Why does the vertex have y-coordinate $-D/(4a)$?",
+    "For which $k$ does $y = x^2 + kx + 4$ touch the x-axis?",
+    "Sketch $y = |x^2 - 1|$ and state where it is not differentiable."
+  ],
+  "examNotes": [
+    "Always state $a$, $D$, vertex, axis and intercepts before sketching.",
+    "Range answers must come from the vertex value, not from guessing."
+  ],
+  "examShortTricks": [
+    "Maximum/minimum immediately: $-\\dfrac{D}{4a}$.",
+    "If $D < 0$ and $a > 0$ the curve lies entirely above the axis, so $y > 0$ for all $x$."
+  ],
+  "specialNotes": [
+    "$a = 1$ keeps the parabola congruent to $y = x^2$; larger $|a|$ narrows it, smaller widens it."
+  ],
+  "importantNotes": [
+    "The graph drawn here is a teaching sketch of the shape; the vertex and intercept values come from the formulas, not from measuring the picture."
+  ],
+  "importantConcepts": [
+    "Parabola",
+    "Discriminant",
+    "Vertex",
+    "Axis of symmetry",
+    "Sign chart"
+  ],
+  "importantTasks": [
+    "Complete the square before sketching.",
+    "Mark vertex, axis and intercepts, then draw a symmetric curve through them."
+  ],
+  "mcs": [
+    {
+      "question": "The vertex of $y = x^2 - 6x + 5$ is",
+      "options": ["(3, −4)", "(3, 4)", "(−3, −4)", "(3, 5)"],
+      "answer": "A"
+    },
+    {
+      "question": "If $D < 0$ and $a > 0$, the graph of $y = ax^2+bx+c$",
+      "options": [
+        "Crosses the x-axis twice",
+        "Touches the x-axis",
+        "Lies entirely above the x-axis",
+        "Lies entirely below the x-axis"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "The y-intercept of $y = 3x^2 - 7x + 2$ is",
+      "options": ["−7", "3", "2", "−2"],
+      "answer": "C"
+    },
+    {
+      "question": "The maximum value of $y = -x^2 + 4x - 1$ is",
+      "options": ["3", "−3", "1", "4"],
+      "answer": "A"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The vertex of $y = x^2 - 6x + 5$ is",
+      "options": ["(3, −4)", "(3, 4)", "(−3, −4)", "(3, 5)"],
+      "answer": "A"
+    },
+    {
+      "question": "If $D < 0$ and $a > 0$, the graph of $y = ax^2+bx+c$",
+      "options": [
+        "Crosses the x-axis twice",
+        "Touches the x-axis",
+        "Lies entirely above the x-axis",
+        "Lies entirely below the x-axis"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "The y-intercept of $y = 3x^2 - 7x + 2$ is",
+      "options": ["−7", "3", "2", "−2"],
+      "answer": "C"
+    },
+    {
+      "question": "The maximum value of $y = -x^2 + 4x - 1$ is",
+      "options": ["3", "−3", "1", "4"],
+      "answer": "A"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the range of $y = x^2 - 4x + 7$.",
+      "steps": [
+        "$a = 1 > 0$, so the range starts at the vertex value.",
+        "$D = 16 - 28 = -12$.",
+        "Minimum $= -\\frac{D}{4a} = -\\frac{-12}{4} = 3$.",
+        "Range: $y \\ge 3$, i.e. $[3, \\infty)$."
+      ],
+      "answer": "Range $[3, \\infty)$."
+    }
+  ],
+  "summary": "The parabola $y = ax^2 + bx + c$ is fully described by three numbers: $a$ (opening), the vertex $(-b/2a, -D/4a)$ and $D$ (number of x-intercepts). Sketch axis and vertex first, place intercepts from $D$, then draw the symmetric curve."
+}

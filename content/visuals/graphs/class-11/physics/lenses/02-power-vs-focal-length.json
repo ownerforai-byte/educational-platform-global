@@ -1,0 +1,71 @@
+{
+  "title": "Power of a lens against focal length",
+  "unitSlug": "lenses",
+  "topicSlug": "power-of-a-lens",
+  "topicTitle": "Power of a lens",
+  "relevance": 86,
+  "notes": [
+    "Power $P=\\dfrac{1}{f(\\text{m})}$ is the reciprocal of the focal length: the shorter the focal length, the stronger the lens. The graph is a **hyperbola** — small f gives very large power.",
+    "**Read the graph:** $f=0.05\\ \\text{m}\\Rightarrow P=+20\\ \\text{D}$; $f=0.1\\ \\text{m}\\Rightarrow +10\\ \\text{D}$; $f=0.2\\ \\text{m}\\Rightarrow +5\\ \\text{D}$; $f=0.5\\ \\text{m}\\Rightarrow +2\\ \\text{D}$. A concave lens gives the *negative* branch below the axis.",
+    "**Why the sign matters:** the sign says whether the lens is converging (positive) or diverging (negative). A lens of −2 D is used to correct myopia (short sight) and +2 D for hypermetropia (long sight).",
+    "**Combination rule:** powers of lenses in contact **add**, $P=P_1+P_2$; a +5 D lens with a −2 D lens gives a +3 D combination (F = 33 cm)."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "P = 1/f — power against focal length",
+    "xLabel": "Focal length f",
+    "yLabel": "Power P",
+    "xUnit": "m",
+    "yUnit": "D (dioptre)",
+    "curve": {
+      "type": "hyperbola P = 1/f, positive (convex) and negative (concave) branches"
+    },
+    "peak": {
+      "x": 0.1,
+      "y": 10,
+      "label": "f = 0.1 m → P = +10 D (convex)"
+    },
+    "points": [
+      {
+        "x": 0.05,
+        "y": 20
+      },
+      {
+        "x": 0.1,
+        "y": 10
+      },
+      {
+        "x": 0.2,
+        "y": 5
+      },
+      {
+        "x": 0.5,
+        "y": 2
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'P ∝ f.' ✅ P ∝ 1/f: long focal length means weak power.",
+    "❌ 'Power is always positive.' ✅ Concave (diverging) lenses have negative power.",
+    "❌ 'Dioptre = cm⁻¹.' ✅ Dioptre = m⁻¹."
+  ],
+  "keyPoints": [
+    "P = 1/f with f in metres; unit dioptre.",
+    "Short f → strong lens (large |P|).",
+    "Sign of P: + converging, − diverging; powers add in contact."
+  ],
+  "importantStatements": [
+    "The power of a lens is the reciprocal of its focal length in metres, $P=1/f$, measured in dioptres; it is positive for a converging lens and negative for a diverging lens, and powers of thin lenses in contact add."
+  ],
+  "formulas": [
+    "$P=\\dfrac1{f(\\text{m})}$",
+    "$P=P_1+P_2$"
+  ],
+  "practiceQuestions": [
+    "From the graph, which lens is stronger: f = 0.1 m or f = 0.5 m?",
+    "Find the focal length of a −4 D lens and its type.",
+    "A +3 D and −3 D lens in contact — what is the combination?"
+  ],
+  "summary": "Power is the reciprocal of focal length in metres: short focal lengths give high power, with the sign showing converging (+) or diverging (−)."
+}

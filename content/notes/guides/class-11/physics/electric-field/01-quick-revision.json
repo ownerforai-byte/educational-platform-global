@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Electric Field",
+  "notes": [
+    "- **Field intensity:** $E=F/q$ (N C⁻¹ = V m⁻¹); a vector pointing along the force on a positive test charge.",
+    "- **Point charge:** $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^{2}}$; $k=9\\times10^{9}$; radially outward for +q, inward for −q.",
+    "- **Uniform field:** between parallel plates, $E=\\dfrac Vd$; lines parallel and equally spaced; force $F=qE$ everywhere.",
+    "- **Field lines:** start on + charges, end on −; density ∝ strength; never cross; perpendicular to conductors.",
+    "- **Flux:** $\\Phi=EA\\cos\\theta$ (N m² C⁻¹); for a closed surface $\\Phi=q_{\\rm enc}/\\varepsilon_0$.",
+    "- **Gauss's law:** $\\oint\\vec E\\cdot d\\vec A=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$ — valid for any closed surface; choose a symmetric surface to compute E.",
+    "- **Results:** line charge $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$; infinite plane sheet $E=\\dfrac{\\sigma}{2\\varepsilon_0}$; charged conducting plate $E=\\dfrac{\\sigma}{\\varepsilon_0}$ outside, 0 inside; sphere outside $E=kq/r^{2}$, inside 0.",
+    "- **Two opposite sheets:** $E=\\dfrac{\\sigma}{\\varepsilon_0}$ between, zero outside.",
+    "- **Exam trap:** Gauss's law gives the flux regardless of symmetry; the *field magnitude* can only be extracted with a symmetric Gaussian surface. Also E is a vector — resolve components when several charges contribute.",
+    "- **Units link:** 1 N C⁻¹ = 1 V m⁻¹; σ in C m⁻², λ in C m⁻¹."
+  ]
+}

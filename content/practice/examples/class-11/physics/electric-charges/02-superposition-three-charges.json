@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — superposition: net force on a charge due to three charges",
+  "unitSlug": "electric-charges",
+  "topicSlug": "force-between-multiple-electric-charges",
+  "topicTitle": "Force between multiple electric charges",
+  "relevance": 90,
+  "notes": [
+    "**Question:** Three charges lie on a straight line: $q_1=+2\\ \\mu\\text{C}$ at $x=0$, $q_2=-3\\ \\mu\\text{C}$ at $x=0.30\\ \\text{m}$ and $q_3=+1\\ \\mu\\text{C}$ at $x=0.60\\ \\text{m}$. Find the net force on $q_2$.",
+    "**Given →** $q_1=2\\times10^{-6}$ C, $q_2=-3\\times10^{-6}$ C, $q_3=1\\times10^{-6}$ C; $r_{12}=0.30$ m, $r_{23}=0.30$ m.",
+    "**Formula →** $F=k\\dfrac{|q_iq_j|}{r^{2}}$; superposition: $\\vec F_2=\\vec F_{12}+\\vec F_{32}$ (vectors).",
+    "**Working →** force of $q_1$ on $q_2$: $F_{12}=9\\times10^{9}\\times\\dfrac{2\\times10^{-6}\\times3\\times10^{-6}}{(0.3)^{2}}=0.60\\ \\text{N}$ — **attraction**, so towards $q_1$ (negative x).\nForce of $q_3$ on $q_2$: $F_{32}=9\\times10^{9}\\times\\dfrac{1\\times10^{-6}\\times3\\times10^{-6}}{(0.3)^{2}}=0.30\\ \\text{N}$ — **attraction**, so towards $q_3$ (positive x).",
+    "**Net →** $F_{\\rm net}=0.60-0.30=0.30\\ \\text{N}$ directed towards $q_1$ (i.e. towards the left, the −x direction).",
+    "**Answer →** net force on $q_2$ is $\\mathbf{0.30\\ \\text{N}}$ to the left. Because $q_2$ is negative it is attracted by both positive charges — the nearer/larger one ($q_1$) wins."
+  ],
+  "type": "example",
+  "order": 2
+}

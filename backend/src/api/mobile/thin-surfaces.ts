@@ -46,6 +46,23 @@ router.get("/announcements", (_req: Request, res: Response) => {
 // ── Changelog ───────────────────────────────────────────────────────────────
 const CHANGES = [
   {
+    version: "2.10.0",
+    date: "Dec 2026",
+    type: "content",
+    entries: [
+      "Class 11 and Class 12 Physics now carry complete chapter-wise study material for every unit: theory notes, quick-revision guides, formula sheets, problem sets, step-by-step worked examples and graph cards.",
+      "Each Physics unit page now shows its revision guide, formula sheet, problem sets, worked examples and graphs beside the chapter, and the Theory tab lists chapters in textbook order.",
+    ],
+  },
+  {
+    version: "2.9.0",
+    date: "Dec 2026",
+    type: "feature",
+    entries: [
+      "Referrals are now open to every signed-in tier — refer a friend to get 100 sparks each, usable directly on Veer AI tools and tier study content.",
+    ],
+  },
+  {
     version: "2.8.0",
     date: "Dec 2026",
     type: "feature",

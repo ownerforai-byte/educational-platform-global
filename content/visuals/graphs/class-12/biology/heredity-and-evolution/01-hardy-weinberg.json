@@ -1,0 +1,49 @@
+{
+  "title": "Hardy–Weinberg equilibrium frequencies",
+  "unitSlug": "heredity-and-evolution",
+  "topicSlug": "evolution-evidences-adaptive-radiation-hardy-weinberg-equilibrium-human-evolution",
+  "topicTitle": "Evolution: evidences, adaptive radiation, Hardy-Weinberg equilibrium, human evolution",
+  "relevance": 94,
+  "notes": [
+    "For one gene with two alleles A (frequency p) and a (frequency q = 1 − p), random mating gives genotype frequencies $p^2$ (AA), $2pq$ (Aa) and $q^2$ (aa). The graph plots these three against p: AA rises smoothly from 0 to 1, aa falls, and the heterozygote 2pq is a parabola peaking at p = q = 0.5 with value 0.5 (maximum heterozygosity).",
+    "Reading the graph: at p = 0.8 the heterozygote frequency is 2(0.8)(0.2) = 0.32; at p = 0.2 it is the same 0.32, because 2pq is symmetric. The equilibrium is stable when no evolutionary force acts; selection, drift, mutation, migration or non-random mating shift the frequencies, and the population then moves away from the parabola point it would occupy.",
+    "For NEB numericals: if you are given the recessive phenotype frequency, it equals q² → take its square root to get q → p = 1 − q → carriers = 2pq. Always check that a population with given genotype counts is or is not at equilibrium by comparing observed with expected.",
+    "The dashed vertical line marks p = q = 0.5 where the heterozygote frequency is maximum; that point is also where genetic variation is maximal."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Hardy–Weinberg genotype frequencies vs allele frequency",
+    "xLabel": "Allele frequency p (A)",
+    "yLabel": "Genotype frequency",
+    "xUnit": "0–1",
+    "yUnit": "fraction",
+    "curve": {
+      "type": "parabola",
+      "x0": 0.5,
+      "y0": 0.5
+    },
+    "peak": {
+      "x": 0.5,
+      "y": 0.5,
+      "label": "2pq max = 0.5 at p = q"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "p² + 2pq + q² = 1",
+    "Heterozygote 2pq is maximal at p = q = 0.5",
+    "Recessive phenotype frequency = q²",
+    "Deviation from the curve indicates the action of an evolutionary force"
+  ],
+  "formulas": [
+    "$p + q = 1$",
+    "$p^{2} + 2pq + q^{2} = 1$",
+    "$q = \\sqrt{\\text{affected fraction}}$"
+  ],
+  "confusion": [
+    "q² is the affected fraction only for a recessive trait",
+    "p² is not the dominant phenotype frequency (AA + Aa is p² + 2pq)"
+  ],
+  "summary": "Random mating gives AA = p², Aa = 2pq, aa = q²; the heterozygote frequency peaks at p = q = 0.5 and deviation from the curve signals evolution."
+}

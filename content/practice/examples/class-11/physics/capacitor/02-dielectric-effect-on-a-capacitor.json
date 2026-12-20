@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — effect of a dielectric on an isolated capacitor",
+  "unitSlug": "capacitor",
+  "topicSlug": "effect-of-a-dielectric-polarization-and-displacement",
+  "topicTitle": "Effect of a dielectric: polarization and displacement",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A $2.0\\ \\mu\\text{F}$ air capacitor is charged to $300\\ \\text{V}$ and then disconnected from the battery. A dielectric slab of constant $K=5$ is inserted to fill the gap. Find (a) the initial charge, (b) the new capacitance, (c) the new potential difference, (d) the initial and final energies, and (e) the energy lost.",
+    "**Given →** $C_0=2.0\\times10^{-6}$ F, $V_0=300$ V, $K=5$, isolated (q constant).",
+    "**Formula →** $q=C_0V_0$; $C=KC_0$; $V=\\dfrac qC$; $U=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$.",
+    "**Working (a) →** $q=2.0\\times10^{-6}\\times300=6.0\\times10^{-4}\\ \\text{C}$.\n**Working (b) →** $C=5\\times2.0\\times10^{-6}=1.0\\times10^{-5}\\ \\text{F}$.\n**Working (c) →** $V=\\dfrac{6.0\\times10^{-4}}{1.0\\times10^{-5}}=60\\ \\text{V}$.",
+    "**Working (d) →** $U_0=\\tfrac12C_0V_0^{2}=0.5\\times2\\times10^{-6}\\times9\\times10^{4}=0.09\\ \\text{J}$; $U=\\dfrac{q^{2}}{2C}=\\dfrac{(6\\times10^{-4})^{2}}{2\\times10^{-5}}=0.018\\ \\text{J}$.\n**Working (e) →** energy lost $=0.09-0.018=0.072\\ \\text{J}$.",
+    "**Answer →** (a) $q=\\mathbf{6.0\\times10^{-4}\\ \\text{C}}$; (b) $C=\\mathbf{10\\ \\mu\\text{F}}$; (c) $V=\\mathbf{60\\ \\text{V}}$ (fell to V₀/K); (d) $U$ falls from $\\mathbf{0.09\\ \\text{J}}$ to $\\mathbf{0.018\\ \\text{J}}$; (e) $\\mathbf{0.072\\ \\text{J}}$ is released — appearing as work done by the electrostatic attraction pulling the slab in (and a little heat)."
+  ],
+  "type": "example",
+  "order": 2
+}

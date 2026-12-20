@@ -1,0 +1,35 @@
+{
+  "title": "Formula Sheet — Work, Energy and Power",
+  "unitSlug": "work-energy-and-power",
+  "notes": [
+    "- **Work (constant force):** $W=Fd\\cos\\theta$; **variable force:** $W=\\int_{x_1}^{x_2}F\\,dx$ = area under F–x graph.",
+    "- **Spring:** $F=kx$, $W=\\tfrac12kx^{2}$, elastic $PE=\\tfrac12kx^{2}$.",
+    "- **Kinetic energy:** $KE=\\tfrac12mv^{2}=\\dfrac{p^{2}}{2m}$; **gravitational PE:** $PE=mgh$.",
+    "- **Work–energy theorem:** $W_{\\rm net}=\\tfrac12mv^{2}-\\tfrac12mu^{2}$.",
+    "- **Power:** $P=\\dfrac{W}{t}=Fv$ (constant velocity), $1\\ \\text{W}=1\\ \\text{J s}^{-1}$.",
+    "- **Efficiency:** $\\eta=\\dfrac{\\text{useful output}}{\\text{total input}}\\times100\\%$.",
+    "- **Conservation of energy:** $mgh_1+\\tfrac12mu_1^{2}=mgh_2+\\tfrac12mu_2^{2}$.",
+    "- **Elastic collision (1-D, target at rest):** $v_1=\\dfrac{m_1-m_2}{m_1+m_2}u_1$, $v_2=\\dfrac{2m_1}{m_1+m_2}u_1$.",
+    "- **Perfectly inelastic:** $v=\\dfrac{m_1u_1+m_2u_2}{m_1+m_2}$, $\\Delta KE=\\dfrac{m_1m_2(u_1-u_2)^{2}}{2(m_1+m_2)}$.",
+    "- **Coefficient of restitution:** $e=\\dfrac{v_2-v_1}{u_1-u_2}$; **height after n bounces:** $h_n=e^{2n}h_0$."
+  ],
+  "formulas": [
+    "$W=\\vec F\\cdot\\vec d=Fd\\cos\\theta$",
+    "$W=\\int F\\,dx$ (area under F–x graph)",
+    "$KE=\\tfrac12mv^{2}=\\dfrac{p^{2}}{2m}$",
+    "$W_{\\rm net}=\\Delta KE$",
+    "$P=\\dfrac{W}{t}=Fv$",
+    "$PE_{\\rm spring}=\\tfrac12kx^{2}$",
+    "$e=\\dfrac{v_2-v_1}{u_1-u_2}=\\sqrt{\\dfrac{h_n}{h_0}}$"
+  ],
+  "keyPoints": [
+    "Work and energy are scalars measured in joules; power is the rate of transferring energy.",
+    "The work–energy theorem uses only the net work — friction enters with a negative sign.",
+    "Momentum is conserved in every collision; kinetic energy only in elastic collisions."
+  ],
+  "confusion": [
+    "❌ 'Work is done whenever a force acts.' ✅ No displacement in the direction of the force → no work.",
+    "❌ 'Kinetic energy doubles when momentum doubles.' ✅ KE = p²/2m means doubling p quadruples KE.",
+    "❌ 'Energy is lost in an inelastic collision.' ✅ It is converted to heat, sound and deformation — total energy is still conserved."
+  ]
+}

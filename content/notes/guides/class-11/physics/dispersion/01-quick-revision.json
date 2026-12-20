@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Dispersion",
+  "notes": [
+    "- **Dispersion:** the splitting of white light because $n$ depends on $\\lambda$; $n_v>n_r$, so violet is deviated most, red least (Cauchy $n=a+b/\\lambda^{2}$).",
+    "- **Pure spectrum:** narrow slit + collimating lens + prism at minimum deviation + focusing lens; each colour forms a separate sharp line with no overlap.",
+    "- **Angular dispersion:** $\\delta_v-\\delta_r$; **dispersive power** $\\omega=\\dfrac{n_v-n_r}{n_y-1}=\\dfrac{\\delta_v-\\delta_r}{\\delta_y}$, dimensionless, a material property.",
+    "- **Chromatic aberration:** $f$ varies with colour (dispersion), so a lens focuses red and violet at different distances — coloured fringes. Corrected by an **achromatic doublet**.",
+    "- **Spherical aberration:** marginal rays focus differently from paraxial rays — corrected by a small aperture/stop, aspherical surfaces, or a paraboloidal mirror.",
+    "- **Achromatism condition (two lenses in contact):** $\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$ with $\\dfrac1F=\\dfrac1{f_1}+\\dfrac1{f_2}>0$. Use a crown convex + flint concave lens.",
+    "- **Apochromatic system:** brings three colours to a single focus.",
+    "- **Rainbow:** refraction + internal reflection + refraction inside raindrops; red outside, violet inside.",
+    "- **Exam trap:** the dispersive power depends only on the material and the pair of colours chosen (usually red and violet with yellow as reference) — it is independent of the prism angle.",
+    "- **Sign convention in achromatism:** the two lenses must have opposite focal lengths (convex + concave) and ω values in the ratio of the focal lengths."
+  ]
+}

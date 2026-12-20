@@ -1,0 +1,71 @@
+{
+  "title": "Boyle's law — pressure against volume isotherms",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "ideal-gas-equation",
+  "topicTitle": "Ideal gas equation",
+  "relevance": 86,
+  "notes": [
+    "Boyle's law: at constant temperature $PV=\\text{constant}$, so the graph of P against V is a **hyperbola** — the pressure halves when the volume doubles.",
+    "**Read the graph:** the isotherm passes through $(1\\ \\text{L}, 8\\ \\text{atm})$, $(2,4)$, $(4,2)$ and $(8,1)$; every point gives $PV\\approx8\\ \\text{L atm}$ — the signature of a constant.",
+    "**Isotherms at different T:** a higher temperature gives a curve lying **further from the origin** (larger PV), and the curves never cross.",
+    "**Note:** plotting $P$ against $1/V$ instead gives a **straight line through the origin** — the standard experimental check of Boyle's law."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "PV = constant: pressure vs volume at constant temperature",
+    "xLabel": "Volume V",
+    "yLabel": "Pressure P",
+    "xUnit": "L",
+    "yUnit": "atm",
+    "curve": {
+      "type": "hyperbola (P ∝ 1/V) — rectangular isotherms, further right for higher T"
+    },
+    "peak": {
+      "x": 2,
+      "y": 4,
+      "label": "V = 2 L → P = 4 atm (PV = 8 L atm)"
+    },
+    "points": [
+      {
+        "x": 1,
+        "y": 8
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 1
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'P–V graph is a straight line.' ✅ It is a hyperbola; P vs 1/V is the straight line.",
+    "❌ 'The product PV changes along the curve.' ✅ PV is constant along an isotherm.",
+    "❌ 'Higher temperature curves lie closer to the origin.' ✅ Higher T → larger PV → curve further out."
+  ],
+  "keyPoints": [
+    "PV = constant is a hyperbola on a P–V diagram.",
+    "P vs 1/V is a straight line through the origin.",
+    "Each isotherm corresponds to one temperature; higher T lies further out."
+  ],
+  "importantStatements": [
+    "For a fixed mass of ideal gas at constant temperature, $PV=\\text{constant}$: the P–V graph is a rectangular hyperbola and the P–(1/V) graph is a straight line through the origin."
+  ],
+  "formulas": [
+    "$P_1V_1=P_2V_2$",
+    "$PV=nRT$"
+  ],
+  "practiceQuestions": [
+    "Read from the graph the pressure at 2.5 L.",
+    "Sketch the isotherm for twice the temperature on the same axes.",
+    "Convert the P–V curve to a P–(1/V) straight line for the data above."
+  ],
+  "summary": "Boyle's law gives a hyperbolic P–V isotherm: the product PV stays constant and the curve moves outward for higher temperatures."
+}

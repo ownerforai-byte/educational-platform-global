@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Circular Motion (NEB numericals)",
+  "unitSlug": "circular-motion",
+  "notes": [
+    "**Q1.** A particle moves in a circle of radius $0.4\\ \\text{m}$ with a period of $0.2\\ \\text{s}$. Find its angular velocity and linear speed.\n**Answer:** $\\omega=\\dfrac{2\\pi}{T}=\\dfrac{2\\pi}{0.2}=31.4\\ \\text{rad s}^{-1}$; $v=r\\omega=0.4\\times31.4=\\mathbf{12.6\\ \\text{m s}^{-1}}$.",
+    "**Q2.** A wheel rotating at $300\\ \\text{rpm}$ is brought to rest in $10\\ \\text{s}$. Find the angular retardation and the number of revolutions.\n**Answer:** $\\omega_0=\\dfrac{2\\pi\\times300}{60}=31.4\\ \\text{rad s}^{-1}$; $\\alpha=\\dfrac{0-31.4}{10}=-3.14\\ \\text{rad s}^{-2}$; $\\theta=\\dfrac{\\omega_0^{2}}{2\\alpha}=157\\ \\text{rad}=25\\ \\text{rev}$.",
+    "**Q3.** Find the centripetal acceleration of the Earth's surface point at the equator ($R=6.4\\times10^{6}\\ \\text{m}$, $T=86400\\ \\text{s}$).\n**Answer:** $\\omega=\\dfrac{2\\pi}{86400}=7.27\\times10^{-5}\\ \\text{rad s}^{-1}$; $a_c=R\\omega^{2}=6.4\\times10^{6}\\times5.29\\times10^{-9}=\\mathbf{0.034\\ \\text{m s}^{-2}}$.",
+    "**Q4.** A $0.2\\ \\text{kg}$ stone is whirled in a horizontal circle of radius $1.5\\ \\text{m}$ at $3\\ \\text{rev s}^{-1}$. Find the tension.\n**Answer:** $\\omega=2\\pi n=18.85\\ \\text{rad s}^{-1}$; $T=mr\\omega^{2}=0.2\\times1.5\\times355.3=\\mathbf{106.6\\ \\text{N}}$.",
+    "**Q5.** A car of $800\\ \\text{kg}$ rounds a flat curve of radius $60\\ \\text{m}$ at $72\\ \\text{km h}^{-1}$. Find the minimum coefficient of friction.\n**Answer:** $v=20\\ \\text{m s}^{-1}$; $\\mu=\\dfrac{v^{2}}{rg}=\\dfrac{400}{60\\times9.8}=\\mathbf{0.68}$.",
+    "**Q6.** A conical pendulum of length $1\\ \\text{m}$ makes an angle of $30°$ with the vertical. Find the period and tension for a $0.5\\ \\text{kg}$ bob.\n**Answer:** $T=2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}=2\\pi\\sqrt{\\dfrac{1\\times0.866}{9.8}}=\\mathbf{1.87\\ \\text{s}}$; string tension $=\\dfrac{mg}{\\cos\\theta}=\\dfrac{0.5\\times9.8}{0.866}=\\mathbf{5.66\\ \\text{N}}$.",
+    "**Q7.** Find the minimum speed at the highest point of a vertical circle of radius $1.6\\ \\text{m}$ and the corresponding speed at the lowest point.\n**Answer:** $v_{\\rm top}=\\sqrt{gr}=\\sqrt{9.8\\times1.6}=\\mathbf{3.96\\ \\text{m s}^{-1}}$; $v_{\\rm bottom}=\\sqrt{5gr}=\\mathbf{8.85\\ \\text{m s}^{-1}}$.",
+    "**Q8.** A bob of mass $0.4\\ \\text{kg}$ completes a vertical circle of radius $0.9\\ \\text{m}$ at the critical speed. Find the tension at the lowest point.\n**Answer:** At the critical speed $T_{\\rm bottom}=6mg=6\\times0.4\\times9.8=\\mathbf{23.5\\ \\text{N}}$.",
+    "**Q9.** A road of radius $120\\ \\text{m}$ is to be banked for a speed of $54\\ \\text{km h}^{-1}$. Find the banking angle.\n**Answer:** $v=15\\ \\text{m s}^{-1}$; $\\tan\\theta=\\dfrac{v^{2}}{rg}=\\dfrac{225}{120\\times9.8}=0.191$; $\\theta=\\mathbf{10.8°}$.",
+    "**Q10.** A $500\\ \\text{kg}$ car takes a banked curve (θ = 20°) of radius $150\\ \\text{m}$ at its designed speed. Find the speed and the normal reaction.\n**Answer:** $v=\\sqrt{rg\\tan20°}=\\sqrt{150\\times9.8\\times0.364}=\\mathbf{23.1\\ \\text{m s}^{-1}}$; $N=\\dfrac{mg}{\\cos20°}=\\dfrac{500\\times9.8}{0.94}=\\mathbf{5.21\\times10^{3}\\ \\text{N}}$.",
+    "**Q11.** What is the relation between angular and linear acceleration for a point at $r=0.25\\ \\text{m}$ when $\\alpha=6\\ \\text{rad s}^{-2}$?\n**Answer:** $a_t=r\\alpha=0.25\\times6=\\mathbf{1.5\\ \\text{m s}^{-2}}$ (tangential).",
+    "**Q12.** The tip of a ceiling fan blade of radius $0.6\\ \\text{m}$ moves at $5\\ \\text{m s}^{-1}$. Find the fan's rpm.\n**Answer:** $\\omega=\\dfrac{v}{r}=8.33\\ \\text{rad s}^{-1}$; $N=\\dfrac{60\\omega}{2\\pi}=\\mathbf{79.6\\ \\text{rpm}}$."
+  ],
+  "confusion": [
+    "❌ 'A body in uniform circular motion has zero acceleration.' ✅ It has centripetal acceleration v²/r.",
+    "❌ 'Tension at the bottom of a vertical circle is 5mg.' ✅ At the critical speed it is 6mg (mv²/r with v² = 5gr gives 5mg, plus mg = 6mg).",
+    "❌ 'The banking angle depends on the mass.' ✅ mass cancels in tan θ = v²/rg."
+  ],
+  "keyPoints": [
+    "Convert rpm to rad s⁻¹ with ω = 2πN/60.",
+    "Use the radius r of the circular path, not the string length, in mv²/r.",
+    "For a vertical circle use energy conservation between the two positions first."
+  ],
+  "formulas": [
+    "$\\omega=\\dfrac{2\\pi N}{60}$",
+    "$F_c=\\dfrac{mv^{2}}{r}=mr\\omega^{2}$",
+    "$\\tan\\theta=\\dfrac{v^{2}}{rg}$",
+    "$v_{\\rm top}=\\sqrt{gr}$, $v_{\\rm bottom}=\\sqrt{5gr}$"
+  ],
+  "practiceQuestions": [
+    "A coin on a turntable of radius 0.2 m slips at 30 rpm. Find μ.",
+    "A 2 kg mass on a string of 1.5 m is whirled in a vertical circle. Find the minimum speed at the bottom.",
+    "Show that for a perfect banking the speed is independent of the vehicle's mass."
+  ],
+  "examNotes": [
+    "Name the force that supplies the centripetal force before you set F = mv²/r.",
+    "For a vertical circle always write the energy equation and the tension equation separately."
+  ],
+  "summary": "Twelve NEB-style numericals covering angular kinematics, centripetal force, the conical pendulum, the vertical circle and banking of roads."
+}

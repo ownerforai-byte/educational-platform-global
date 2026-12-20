@@ -1,0 +1,18 @@
+{
+  "title": "Worked example — preparing an acetate buffer (Henderson-Hasselbalch)",
+  "unitSlug": "chemistry-in-everyday-life",
+  "topicSlug": "buffer-pH-henderson-hasselbalch",
+  "topicTitle": "Buffer pH and Henderson-Hasselbalch equation",
+  "relevance": 92,
+  "notes": [
+    "**Question:** (a) You must prepare a buffer of pH 4.75 from acetic acid CH₃COOH ($pK_a = 4.75$) and sodium acetate CH₃COONa. What concentration ratio of salt to acid is required? (b) What ratio gives pH 5.00? (c) If 1 L of an equimolar 0.2 M/0.2 M acetate buffer receives 0.02 mol of NaOH, what is the new pH? ($\\log 1.78 = 0.25$, $\\log 1.22 = 0.09$.)",
+    "**Given →** $pK_a = 4.75$; targets pH = 4.75 and 5.00; part (c): 0.2 mol acid, 0.2 mol salt, 1 L, +0.02 mol NaOH.",
+    "**Formula →** Henderson-Hasselbalch: $pH = pK_a + \\log\\dfrac{[CH_3COO^-]}{[CH_3COOH]}$.",
+    "**Working (a) →** For pH = pKa: $\\log\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 0 \\Rightarrow \\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^0 = 1$. **Equal concentrations** of CH₃COOH and CH₃COONa give pH 4.75 — e.g., mix 0.2 M acetic acid with 0.2 M sodium acetate in equal volumes.",
+    "**Working (b) →** $\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{pH - pK_a} = 10^{5.00 - 4.75} = 10^{0.25} \\approx \\mathbf{1.78}$. So about 1.78 mol of sodium acetate per 1 mol of acetic acid (e.g., 0.356 M salt with 0.200 M acid).",
+    "**Working (c) →** NaOH converts acid into salt: $CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O$. New acid $= 0.20 - 0.02 = 0.18$ mol; new salt $= 0.20 + 0.02 = 0.22$ mol. $pH = 4.75 + \\log\\dfrac{0.22}{0.18} = 4.75 + \\log 1.22 = 4.75 + 0.09 = 4.84$. The same NaOH added to 1 L pure water would give $[OH^-] = 0.02$ M → pOH ≈ 1.7 → pH ≈ 12.3.",
+    "**Answer →** (a) ratio $[\\text{salt}]/[\\text{acid}] = \\mathbf{1}$ (equal concentrations, pH = pKa = 4.75); (b) ratio $= 10^{0.25} \\approx \\mathbf{1.78}$; (c) new $pH = \\mathbf{4.84}$ — the buffer resists the change (pure water would jump to pH ≈ 12.3). Note the buffer works best while the salt/acid ratio stays within about 0.1–10 (pH = pKa ± 1)."
+  ],
+  "type": "example",
+  "order": 1
+}

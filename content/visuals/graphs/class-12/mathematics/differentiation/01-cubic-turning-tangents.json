@@ -1,0 +1,137 @@
+{
+  "title": "Derivative as slope of tangent — cubic y = x³ − 3x at its turning points",
+  "unitSlug": "differentiation",
+  "topicSlug": "geometric-interpretation-tangent-and-normal",
+  "topicTitle": "Geometric interpretation — tangent and normal; monotonicity, maxima and minima",
+  "relevance": 92,
+  "notes": [
+    "$y = x^3 - 3x$ has $y' = 3x^2 - 3 = 3(x-1)(x+1)$: slope zero exactly at $x = \\pm1$, positive outside $[-1, 1]$, negative inside.",
+    "The horizontal tangents at $(-1, 2)$ (local max) and $(1, -2)$ (local min) are the picture of $f' = 0$: the curve flattens exactly at the turning points.",
+    "Between the turning points the curve descends (negative slope), outside it ascends (positive slope): the sign chart of $f'$ IS the shape of the graph.",
+    "At an inflection-like interior point $x = 0$ the slope is $-3$ (steepest descent in magnitude on the middle stretch): steepest slope does not mean extremum.",
+    "$y'' = 6x$: concave down for $x < 0$, concave up for $x > 0$, inflection at $x = 0$ where $y''$ changes sign."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "y = x³ − 3x with horizontal tangents at (−1, 2) and (1, −2)",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "cubic rising, turning at (−1, 2) with horizontal tangent, falling through (0, 0) to (1, −2) with horizontal tangent, then rising; slope values 0 at both turning points",
+      "x0": 0,
+      "y0": 0
+    },
+    "peak": {
+      "x": -1,
+      "y": 2,
+      "label": "local max (−1, 2), f′ = 0"
+    }
+  },
+  "confusion": [
+    "$f' = 0$ does not imply a maximum: at $x=1$ it is a minimum.",
+    "The steepest point ($x = 0$, slope −3) is neither extremum nor inflection in slope's sense: it IS the inflection of the curve.",
+    "Monotonic intervals are read from signs of $f'$, not from the height of the curve."
+  ],
+  "keyPoints": [
+    "Horizontal tangent ⇔ f′ = 0.",
+    "Sign + → − : max; − → + : min.",
+    "f″ decides concavity, not extremum by itself."
+  ],
+  "importantStatements": [
+    "If $f'$ changes sign from positive to negative at $c$, then $f(c)$ is a local maximum (first derivative test)."
+  ],
+  "examples": [
+    "For $y = x^3$: $y' = 3x^2 = 0$ at 0 but no sign change: neither max nor min (stationary inflection)."
+  ],
+  "universalFacts": [
+    "Between two zeros of a differentiable function there is a zero of its derivative (Rolle)."
+  ],
+  "formulas": [
+    "$y' = 3x^2 - 3$",
+    "Tangent at $a$: $y - f(a) = f'(a)(x - a)$",
+    "Normal slope: $-1/f'(a)$"
+  ],
+  "practice": [
+    "Find the tangent and normal at $x = 2$ and verify perpendicularity of slopes.",
+    "Sketch $y = x^3$ and mark the stationary point: classify it."
+  ],
+  "practiceQuestions": [
+    "Where is the slope negative?",
+    "What does $f'' = 0$ at $x=0$ tell us?",
+    "Can the normal be vertical? When?"
+  ],
+  "examNotes": [
+    "Show the sign chart, not only the roots of f'.",
+    "Distinguish 'stationary' from 'extremum'."
+  ],
+  "examShortTricks": [
+    "For cubics, turning points are often symmetric: check $x = \\pm\\sqrt{|b|/3}$ in $y = x^3 + bx$.",
+    "Normal slope is the negative reciprocal."
+  ],
+  "specialNotes": [
+    "The sketch is schematic; coordinates from the algebra."
+  ],
+  "importantNotes": [
+    "The left turning point is the local maximum only because the sign changes + to −; verify each time instead of assuming."
+  ],
+  "importantConcepts": [
+    "Tangent slope",
+    "Stationary point",
+    "Sign chart",
+    "Concavity"
+  ],
+  "importantTasks": [
+    "Factor f' fully before sign analysis.",
+    "Test f'' at each critical point as confirmation."
+  ],
+  "mcs": [
+    {
+      "question": "The slope of y = x³ − 3x at x = 0 is",
+      "options": ["0", "−3", "3", "Undefined"],
+      "answer": "B"
+    },
+    {
+      "question": "x = 1 is a",
+      "options": ["Local max", "Local min", "Inflection", "Vertical tangent"],
+      "answer": "B"
+    },
+    {
+      "question": "y″ = 6x is negative for",
+      "options": ["x > 0", "x < 0", "all x", "no x"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The slope of y = x³ − 3x at x = 0 is",
+      "options": ["0", "−3", "3", "Undefined"],
+      "answer": "B"
+    },
+    {
+      "question": "x = 1 is a",
+      "options": ["Local max", "Local min", "Inflection", "Vertical tangent"],
+      "answer": "B"
+    },
+    {
+      "question": "y″ = 6x is negative for",
+      "options": ["x > 0", "x < 0", "all x", "no x"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the equations of the tangent and normal to $y = x^3 - 3x$ at $x = 1$.",
+      "steps": [
+        "Point: $f(1) = -2$.",
+        "Slope: $f'(1) = 0$: tangent is horizontal $y = -2$.",
+        "Normal slope: $-1/0$ undefined ⇒ the normal is the vertical line $x = 1$.",
+        "Check perpendicularity: horizontal vs vertical ✓."
+      ],
+      "answer": "Tangent $y = -2$; normal $x = 1$."
+    }
+  ],
+  "summary": "The derivative's sign chart draws the graph: zeros with sign changes are extrema, zero without sign change is a stationary inflection, and the second derivative splits concave-up from concave-down."
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Heating curve of water — plateaus at melting and boiling",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "change-of-phases-latent-heat",
+  "topicTitle": "Change of phases: latent heat",
+  "relevance": 92,
+  "notes": [
+    "The graph shows $1\\ \\text{kg}$ of ice starting at $-20°$C heated at a steady rate. There are **three rising segments** (single phase warming) and **two horizontal plateaus** (phase change).",
+    "**Rising segments:** $Q=mc\\Delta\\theta$ — the slope $\\dfrac{dQ}{d\\theta}=mc$ depends on the specific heat of the phase present (ice 2100, water 4200, steam 1990 J kg⁻¹ K⁻¹). Water's slope is the gentlest because c is largest.",
+    "**Plateaus:** temperature stays constant while ice melts at $0°$C (334 kJ kg⁻¹) and water boils at $100°$C (2260 kJ kg⁻¹). The supplied energy is used to break bonds, increasing potential energy, not kinetic energy.",
+    "**Read the graph:** the boiler plateau is **about 6.8 times longer** than the melting plateau — the latent heat of vapourisation of water greatly exceeds the latent heat of fusion. Note the plateaus sit at 0 °C and 100 °C because these are the normal melting and boiling points at 1 atm.",
+    "**Note:** the two plateaus are at the *same* temperatures for pure water only; for a mixture or an alloy the melting plateau is replaced by a sloping range."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Temperature against heat supplied — warming, melting, warming, boiling",
+    "xLabel": "Heat supplied Q",
+    "yLabel": "Temperature",
+    "xUnit": "kJ",
+    "yUnit": "°C",
+    "curve": {
+      "type": "stepwise: rising slope, flat plateau at 0 °C, rising slope, flat plateau at 100 °C"
+    },
+    "peak": {
+      "x": 3020,
+      "y": 100,
+      "label": "Plateau at 100 °C — latent heat of vapourisation (2260 kJ kg⁻¹)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": -20,
+        "stage": "ice warms"
+      },
+      {
+        "x": 42,
+        "y": 0,
+        "stage": "ice at 0 °C"
+      },
+      {
+        "x": 376,
+        "y": 0,
+        "stage": "melting plateau (Q = mL_f = 334 kJ)"
+      },
+      {
+        "x": 796,
+        "y": 100,
+        "stage": "water warms (Q = mcΔT = 420 kJ)"
+      },
+      {
+        "x": 3056,
+        "y": 100,
+        "stage": "boiling plateau (Q = mL_v = 2260 kJ)"
+      },
+      {
+        "x": 3100,
+        "y": 120,
+        "stage": "steam superheats"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The temperature keeps rising while ice melts.' ✅ The plateau is the melting point — heat goes into latent heat.",
+    "❌ 'Both plateaus have the same length.' ✅ Boiling needs 2260 kJ kg⁻¹ against 334 kJ kg⁻¹ for melting.",
+    "❌ 'The slope of a rising part is the specific heat.' ✅ The slope is mc; divide by m to get c."
+  ],
+  "keyPoints": [
+    "Flat plateaus at 0 °C (melting) and 100 °C (boiling) show latent heat.",
+    "Slope of a rising segment = mc.",
+    "L_v (2260 kJ kg⁻¹) ≈ 6.8 × L_f (334 kJ kg⁻¹) for water."
+  ],
+  "importantStatements": [
+    "During a phase change the temperature remains constant although heat is being supplied: the energy $Q=mL$ increases the potential energy of the molecules (the separation), not their kinetic energy."
+  ],
+  "formulas": [
+    "$Q=mc\\Delta\\theta$ (rising segments)",
+    "$Q=mL_f$ (melting plateau)",
+    "$Q=mL_v$ (boiling plateau)",
+    "slope $=\\dfrac{dQ}{d\\theta}=mc$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the energy needed to melt 1 kg of ice and to boil 1 kg of water.",
+    "Why is the water-warming segment longer than the ice-warming one for the same 20 K rise?",
+    "Sketch the same curve for 0.5 kg of ice."
+  ],
+  "summary": "The heating curve of water alternates rising runs (Q = mcΔT) with flat plateaus at 0 °C and 100 °C (Q = mL): the latent heat of boiling is about 6.8 times that of melting."
+}

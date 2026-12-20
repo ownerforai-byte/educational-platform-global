@@ -1,0 +1,80 @@
+{
+  "title": "Work done = area under the force–displacement graph",
+  "unitSlug": "work-energy-and-power",
+  "topicSlug": "work-done-by-a-constant-force-and-a-variable-force",
+  "topicTitle": "Work done by a constant force and a variable force",
+  "relevance": 90,
+  "notes": [
+    "For a **variable force** the work is not $Fd$; it is the **area under the F–x graph**: $W=\\int_{x_1}^{x_2}F\\,dx$.",
+    "**Read the graph (spring, k = 800 N m⁻¹):** the line has slope $k=800\\ \\text{N m}^{-1}$ and passes through the origin. Extending it from $0$ to $0.05\\ \\text{m}$ sweeps out a **triangle** of base $0.05\\ \\text{m}$ and height $40\\ \\text{N}$.",
+    "Area $=\\tfrac12\\times0.05\\times40=1.0\\ \\text{J}$, which agrees with $\\tfrac12kx^{2}=\\tfrac12(800)(0.05)^{2}=1.0\\ \\text{J}$. The same area is the elastic potential energy stored in the spring.",
+    "If the force were constant, the graph would be a horizontal line and the area a rectangle $Fd$ — the constant-force case is the special case of the same rule."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "F–x graph for a spring: F = kx, area = ½kx²",
+    "xLabel": "Extension x",
+    "yLabel": "Applied force F",
+    "xUnit": "m",
+    "yUnit": "N",
+    "curve": {
+      "type": "straight line through the origin (F = kx, slope k)"
+    },
+    "peak": {
+      "x": 0.05,
+      "y": 40,
+      "label": "x = 0.05 m → F = kx = 800 × 0.05 = 40 N"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.01,
+        "y": 8
+      },
+      {
+        "x": 0.02,
+        "y": 16
+      },
+      {
+        "x": 0.03,
+        "y": 24
+      },
+      {
+        "x": 0.04,
+        "y": 32
+      },
+      {
+        "x": 0.05,
+        "y": 40
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Work = height of the graph.' ✅ Work = area under the F–x graph, not the force value itself.",
+    "❌ 'Area is a triangle for every force.' ✅ Only for a linear spring force; for a constant force it is a rectangle.",
+    "❌ 'The stored energy is kx².' ✅ It is ½kx² — the ½ comes from the triangular area."
+  ],
+  "keyPoints": [
+    "W = area under the F–x graph between the two positions.",
+    "Spring force F = kx is linear; area = ½kx² = elastic PE.",
+    "Constant force: rectangle area Fd (same rule, different shape)."
+  ],
+  "importantStatements": [
+    "For a variable force the work done between two positions is $W=\\int F\\,dx$, the area under the force–displacement graph. For a spring $F=kx$ the area is a triangle, giving $W=\\tfrac12kx^{2}$."
+  ],
+  "formulas": [
+    "$W=\\int_{x_1}^{x_2}F\\,dx$",
+    "$F=kx$",
+    "$W=\\tfrac12kx^{2}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the work to extend the spring from 0.02 m to 0.05 m (area of a trapezium).",
+    "What is the elastic PE stored at x = 0.04 m?",
+    "Sketch the F–x graph for a constant friction of 20 N and find the work over 5 m."
+  ],
+  "summary": "Work is the area under the force–displacement graph; for a linear spring this area is the triangle ½kx²."
+}

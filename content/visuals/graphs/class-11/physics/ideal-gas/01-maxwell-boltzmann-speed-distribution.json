@@ -1,0 +1,75 @@
+{
+  "title": "Maxwell–Boltzmann distribution of molecular speeds",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "average-translational-kinetic-energy-of-gas-molecule",
+  "topicTitle": "Average translational kinetic energy of gas molecule",
+  "relevance": 88,
+  "notes": [
+    "Molecules of a gas do **not** all move at the same speed. The Maxwell–Boltzmann distribution gives the fraction with each speed: it starts at zero, rises steeply, peaks at the **most probable speed** and dies away in a long high-speed tail.",
+    "**Three speeds on one curve:** $c_{\\rm mp}=\\sqrt{\\dfrac{2RT}{M}}$, $\\bar c=\\sqrt{\\dfrac{8RT}{\\pi M}}$, $c_{\\rm rms}=\\sqrt{\\dfrac{3RT}{M}}$, in the order $c_{\\rm rms}>\\bar c>c_{\\rm mp}$ (each slightly to the right of the peak).",
+    "**Effect of temperature:** heating raises the peak (more molecules at higher speed) and **shifts the whole curve to the right and lowers it** — the area under the curve is fixed at the total number of molecules. Here raising T from 300 K to 600 K moves the peak from 422 to 597 m s⁻¹ (×√2).",
+    "**Area under a small strip** = number of molecules with speeds in that range; the *area under the whole curve* is constant. The high-speed tail explains evaporation and chemical reaction rates."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Number of molecules against speed at two temperatures",
+    "xLabel": "Molecular speed v",
+    "yLabel": "Number of molecules N(v)",
+    "xUnit": "m s⁻¹",
+    "yUnit": "arbitrary units",
+    "curve": {
+      "type": "asymmetric Maxwell–Boltzmann hump: rises fast, peaks at c_mp, long tail to high speeds"
+    },
+    "peak": {
+      "x": 422,
+      "y": 100,
+      "label": "300 K → c_mp = 422 m s⁻¹; at 600 K the peak shifts to 597 m s⁻¹ and lowers"
+    },
+    "points": [
+      {
+        "x": 422,
+        "T": 300,
+        "region": "most probable speed at 300 K"
+      },
+      {
+        "x": 476,
+        "T": 300,
+        "region": "average speed at 300 K"
+      },
+      {
+        "x": 517,
+        "T": 300,
+        "region": "rms speed at 300 K"
+      },
+      {
+        "x": 597,
+        "T": 600,
+        "region": "most probable speed at 600 K"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'All molecules move at the same speed.' ✅ The speeds are distributed; only the average quantities are well-defined.",
+    "❌ 'The peak is the average speed.' ✅ The peak is the most probable speed, which is smaller than the average.",
+    "❌ 'Heating raises the curve but keeps the peak position.' ✅ The peak shifts right (∝ √T) and drops."
+  ],
+  "keyPoints": [
+    "Asymmetric curve with a long tail at high speeds.",
+    "c_rms > c_avg > c_mp.",
+    "Raising T shifts the peak right (∝ √T) and flattens the curve; the total area stays constant."
+  ],
+  "importantStatements": [
+    "The Maxwell–Boltzmann distribution shows that molecular speeds in a gas are spread out, with most probable, average and rms speeds in the ratio $\\sqrt2:\\sqrt{8/\\pi}:\\sqrt3$; raising the temperature shifts the whole distribution towards higher speeds."
+  ],
+  "formulas": [
+    "$c_{\\rm mp}=\\sqrt{2RT/M}$, $\\bar c=\\sqrt{8RT/\\pi M}$, $c_{\\rm rms}=\\sqrt{3RT/M}$",
+    "$\\tfrac12m\\overline{c^{2}}=\\tfrac32k_BT$"
+  ],
+  "practiceQuestions": [
+    "From the graph, why does the 600 K curve lie below the 300 K curve near the peak?",
+    "Mark the average and rms speeds on the 300 K curve.",
+    "Explain why the high-speed tail matters for evaporation."
+  ],
+  "summary": "Gas molecules have a spread of speeds; the Maxwell–Boltzmann peak is the most probable speed, and heating shifts the distribution to higher speeds while keeping its area fixed."
+}

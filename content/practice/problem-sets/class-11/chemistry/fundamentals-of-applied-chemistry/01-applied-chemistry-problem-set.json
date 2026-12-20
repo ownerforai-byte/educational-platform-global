@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Fundamentals of Applied Chemistry (NEB numericals)",
+  "unitSlug": "fundamentals-of-applied-chemistry",
+  "notes": [
+    "**Q1.** A water sample contains 100 mg of Ca²⁺ per litre. Express the hardness as ppm of CaCO₃ equivalent. (Ca = 40, CaCO₃ = 100.)\n**Answer:** 100 mg Ca²⁺ $=100/40=2.5$ mmol $=2.5$ mmol CaCO₃ $=2.5\\times100=250$ mg CaCO₃ per litre → hardness $=\\mathbf{250\\ ppm}$.",
+    "**Q2.** A sample of 500 mL hard water required 0.01 M EDTA equivalent to 10 mL. Find the hardness in ppm of CaCO₃. (CaCO₃ = 100 g/mol; 1 mL of 0.01 M EDTA ≡ 1 mg CaCO₃.)\n**Answer:** mass $=10\\times0.01\\times100\\times1000/1000=10$ mg CaCO₃ in 0.5 L → $10/0.5=20$ mg/L → $\\mathbf{20\\ ppm}$.",
+    "**Q3.** 200 g of a water sample on boiling deposits 2.0 g of CaCO₃ (temporary hardness only). Find the temporary hardness in ppm.\n**Answer:** $\\text{Ca(HCO}_3)_2\\xrightarrow{\\Delta}\\text{CaCO}_3\\downarrow+\\text{H}_2\\text{O}+\\text{CO}_2\\uparrow$; 2.0 g = 2000 mg in 0.2 L → $2000/0.2=\\mathbf{10{,}000\\ ppm}$.",
+    "**Q4.** Find the percentage of nitrogen in ammonium sulphate, (NH₄)₂SO₄. (N = 14, H = 1, S = 32, O = 16.)\n**Answer:** $M=2(14+4)+32+4\\times16=132$; %N $=\\dfrac{28}{132}\\times100=\\mathbf{21.2\\%}$.",
+    "**Q5.** Find the mass of urea, CO(NH₂)₂, needed to supply 1.4 kg of nitrogen. (M = 60, 46.7% N.)\n**Answer:** mass $=1.4\\times\\dfrac{60}{28}=1.4\\times\\dfrac{15}{7}=\\mathbf{3.0\\ \\text{kg}}$.",
+    "**Q6.** Calculate the mass of bleaching powder of 35% available chlorine obtainable from 7.1 g of Cl₂. (Cl₂ = 71.)\n**Answer:** $\\text{Ca(OH)}_2+\\text{Cl}_2\\rightarrow\\text{CaOCl}_2+\\text{H}_2\\text{O}$; $n(\\text{Cl}_2)=7.1/71=0.1$ mol → 0.1 mol CaOCl₂ = $0.1\\times127=12.7$ g pure bleaching powder; if the product is only 35% available chlorine the market sample mass differs — the pure CaOCl₂ formed is $\\mathbf{12.7\\ g}$.",
+    "**Q7.** A soap sample of 2.0 g is dissolved in 100 mL hard water; 0.6 g of scum forms. If the scum is calcium stearate (M ≈ 600) estimate the Ca²⁺ content causing it. (Ca = 40.)\n**Answer:** 0.6 g Ca-stearate $=0.6/600=0.001$ mol → Ca²⁺ $=0.001\\times40=0.04$ g $=40$ mg in 0.1 L → 400 mg/L → equivalent to $1000\\ ppm$ as CaCO₃ ($400\\times100/40$).",
+    "**Q8.** Which water — A (temporary hardness 150 ppm) or B (permanent hardness 300 ppm) — is softened by boiling, and what remains?\n**Answer:** Only temporary hardness is removed by boiling, so A is fully softened; B is unchanged by boiling and needs Na₂CO₃/zeolite/ion exchange.",
+    "**Q9.** Permanent hardness in 2000 L of water (present as gypsum, CaSO₄·2H₂O, M = 172) is due to 100 mg of Ca²⁺ per litre. Find the mass of gypsum causing the hardness and the mass of washing soda needed to remove it.\n**Answer:** Ca²⁺ total $=100\\ \\text{mg/L}\\times2000\\ \\text{L}=200$ g $=200/40=5$ mol; washing soda (Na₂CO₃) needed in a 1:1 mole ratio: 5 mol Na₂CO₃ $=5\\times106=530$ g; gypsum causing the hardness: $5\\times172=\\mathbf{860\\ g}$ of CaSO₄·2H₂O.",
+    "**Q10.** Calculate the %P₂O₅ in Ca₃(PO₄)₂ fertilizer. (Ca = 40, P = 31, O = 16.)\n**Answer:** $M=3\\times40+2\\times31+8\\times16=310$; P₂O₅ mass from 310 g $=142$ g (2P + 5O) → %P₂O₅ $=\\dfrac{142}{310}\\times100=\\mathbf{45.8\\%}$."
+  ],
+  "confusion": [
+    "❌ 'Hardness in ppm means mg of Ca²⁺ per litre.' ✅ ppm hardness is expressed as mg of CaCO₃ *equivalent* per litre — 100 mg Ca²⁺/L = 250 ppm as CaCO₃.",
+    "❌ 'Boiling removes all hardness.' ✅ Boiling removes only temporary (bicarbonate) hardness; permanent hardness needs Na₂CO₃, zeolite or ion exchange.",
+    "❌ 'Soap and detergent behave the same in hard water.' ✅ Soap forms insoluble Ca/Mg stearate scum; detergent salts of Ca/Mg are soluble."
+  ],
+  "keyPoints": [
+    "Hardness as CaCO₃: multiply Ca²⁺ (or Mg²⁺) mg/L by 100/40 (or 100/24).",
+    "Boiling removes temporary hardness; washing soda/zeolite/ion exchange removes permanent hardness.",
+    "Urea is 46% N; ammonium sulphate 21% N — compute %N = 14×n(H)/M × 100."
+  ],
+  "formulas": [
+    "$\\text{Hardness (ppm as CaCO}_3)=\\dfrac{\\text{mg CaCO}_3\\text{-equivalent}}{\\text{litres of water}}$",
+    "$\\text{Ca(HCO}_3)_2\\xrightarrow{\\Delta}\\text{CaCO}_3\\downarrow+\\text{H}_2\\text{O}+\\text{CO}_2\\uparrow$",
+    "$\\%N=\\dfrac{14\\times n_{\\text{N}}}{M}\\times100$"
+  ],
+  "practiceQuestions": [
+    "Convert a temporary hardness of 500 ppm as CaCO₃ into mg/L of Ca(HCO₃)₂. (M = 162.)",
+    "Find the %N in ammonium nitrate, NH₄NO₃.",
+    "Why is washing soda added to a zeolite-softened water before use in boilers?"
+  ],
+  "examNotes": [
+    "Always state the CaCO₃ reference (M = 100) before converting ion concentrations to hardness.",
+    "For fertilizer problems, compute molar mass first, then %element = (atoms × atomic mass)/M × 100."
+  ],
+  "summary": "Ten NEB-style problems on water hardness calculation, softening methods, soaps and detergents, bleaching powder and fertilizer analysis."
+}

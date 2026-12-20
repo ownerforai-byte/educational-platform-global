@@ -1,0 +1,37 @@
+{
+  "title": "Algebra — Overview Notes",
+  "unitSlug": "algebra",
+  "topicSlug": "sequence-and-series",
+  "topicTitle": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+  "relevance": 100,
+  "notes": [
+    "**What this chapter is:** the NEB Class 11 algebra unit builds one toolkit out of eight ideas — logic and sets, real numbers, functions, curve sketching, sequences and series, matrices and determinants, quadratic equations and complex numbers. Every later chapter uses at least one of them: calculus differentiates the polynomial and rational shapes you sketch here, and trigonometry reuses quadratic equations and complex numbers.",
+    "**Logic and set:** a statement is a sentence that is true or false, never both. Connectives combine statements: $p \\land q$ (and), $p \\lor q$ (or), $\\neg p$ (not), $p \\Rightarrow q$ (implies), $p \\Leftrightarrow q$ (iff). De Morgan's laws are the workhorses: $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ and $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$.",
+    "**Real numbers and intervals:** every real number is a point on the line. $|x|$ is the distance of $x$ from 0, so $|x-a| < \\delta$ means $x$ lies within $\\delta$ of $a$; closed interval $[a,b]$, open $(a,b)$, half-open $[a,b)$ follow from that picture.",
+    "**Functions:** a function assigns exactly one output to each input. Domain = allowed inputs, range = realised outputs. $f \\circ g$ means $(f \\circ g)(x) = f(g(x))$ (apply the inside function first); $f^{-1}$ undoes $f$ and exists only when $f$ is one-to-one and onto on the chosen domain.",
+    "**Sequences and series:** a sequence is an ordered list $t_1, t_2, t_3, \\dots$; a series is their sum. AP: constant difference $d$. GP: constant ratio $r$. HP: reciprocals form an AP (so solve harmonic questions by inverting). AM of $a,b$ = $(a+b)/2$, GM = $\\sqrt{ab}$, HM = $2ab/(a+b)$, and $AM \\ge GM \\ge HM$ with equality only when $a = b$.",
+    "**Matrices and determinants:** a matrix is a rectangular array; the identity $I$ plays the role of 1 under multiplication. The determinant $|A|$ measures the scale factor of the transformation and decides invertibility: $A^{-1} = \\frac{\\operatorname{adj} A}{|A|}$ exists iff $|A| \\ne 0$. Matrix inverse solves simultaneous equations exactly like elimination does.",
+    "**Quadratic equations:** $ax^2+bx+c = 0$ has roots $\\alpha,\\beta$ with $\\alpha+\\beta = -b/a$ and $\\alpha\\beta = c/a$. The discriminant $D = b^2-4ac$ decides the nature: $D>0$ two real distinct, $D=0$ real equal, $D<0$ conjugate complex.",
+    "**Complex numbers:** $i^2 = -1$ extends the reals to $z = x+iy$. Modulus $|z| = \\sqrt{x^2+y^2}$ is the distance from the origin, conjugate $\\bar z = x-iy$ reflects in the real axis, and $z\\bar z = |z|^2$ turns division into multiplication by a conjugate.",
+    "**How the ideas connect:** complex roots of a quadratic appear exactly when $D<0$; matrices solve the linear systems that appear in coordinate geometry; GP sums reappear in calculus as geometric-series limits. Practise moving between the algebraic form and the graph/geometry of each object."
+  ],
+  "confusion": [
+    "Sequence vs series: a sequence is the list, a series is the SUM of the list. $S_n$ denotes the series value, $t_n$ the nth term.",
+    "$S_\\infty = \\frac{a}{1-r}$ only when $|r| < 1$; for $|r| \\ge 1$ the series diverges even though the formula can be written down.",
+    "The inverse function $f^{-1}$ is not $1/f$: $f^{-1}(f(x)) = x$ while $\\frac{1}{f(x)}$ is a reciprocal.",
+    "$A^{-1}$ exists only when $|A| \\ne 0$; dividing by a zero determinant is exactly the 'division by zero' of matrices.",
+    "$i^2 = -1$ does not make $i$ a real number; complex numbers are a genuinely larger system."
+  ],
+  "practice": [
+    "Prove $\\neg(p \\Rightarrow q) \\equiv p \\land \\neg q$ with a truth table, then use it in a word problem.",
+    "For the GP 3, 6, 12, ..., find $t_{10}$ and the least $n$ with $S_n > 1000$.",
+    "Show $AM \\ge GM$ for $a,b \\ge 0$ by expanding $(\\sqrt a - \\sqrt b)^2 \\ge 0$, and state when equality holds.",
+    "Solve $\\begin{pmatrix} 2 & 3 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ by matrix inverse and check by substitution.",
+    "Form the quadratic whose roots are the reciprocals of the roots of $3x^2 - 5x + 2 = 0$."
+  ],
+  "universalFacts": [
+    "The three means satisfy $GM^2 = AM \\times HM$ for any two positive numbers.",
+    "Cramer's rule, matrix inversion and row elimination are three views of the same linear-system solution.",
+    "Every polynomial equation with real coefficients has non-real roots in conjugate pairs."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "Perpendicular distance from a point to a line",
+  "unitSlug": "analytic-geometry",
+  "topicSlug": "straight-line",
+  "topicTitle": "Straight line: length of perpendicular from a given point to a given line",
+  "relevance": 92,
+  "notes": [
+    "The distance from $P(x_1, y_1)$ to $ax + by + c = 0$ is measured along the NORMAL $(a, b)$, not along the axes: $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$.",
+    "Geometrically it is the length of the segment from $P$ to its foot on the line, the shortest of all segments from $P$ to a point of the line.",
+    "For $4x - 3y + 5 = 0$ and $P(3, -2)$: numerator $|12 + 6 + 5| = 23$, normal length $5$, so $d = 4.6$. The foot is found from $\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = -\\frac{ax_1 + by_1 + c}{a^2+b^2} = -\\frac{23}{25}$, giving $\\left(\\frac{52}{25}, \\frac{42}{25}\\right)$.",
+    "The signed distance is positive on the side toward which the normal points; it is exactly what the bisector equations equate."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Line 4x − 3y + 5 = 0 with P(3, −2)",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "straight line 4x − 3y + 5 = 0 (slope 4/3) with point P(3, −2) and the perpendicular segment to the line",
+      "x0": 0,
+      "y0": 1.6667
+    }
+  },
+  "confusion": [
+    "Do not drop the absolute value unless a signed side matters.",
+    "The normal vector is $(a, b) = (4, -3)$, so the perpendicular direction is not $(1, 4/3)$ unless normalised correctly."
+  ],
+  "keyPoints": [
+    "Denominator is $\\sqrt{a^2 + b^2}$, the normal's length.",
+    "Distance is the shortest path: along the normal.",
+    "Signed distance decides sides; absolute distance decides length."
+  ],
+  "importantStatements": [
+    "Among all points $Q$ on a line, the minimum of $PQ$ is attained when $PQ$ is perpendicular to the line."
+  ],
+  "examples": [
+    "$d((2, 1),\\ 3x - 4y + 10 = 0) = \\frac{|6 - 4 + 10|}{5} = \\frac{12}{5}$."
+  ],
+  "universalFacts": [
+    "The formula is the projection of any $P$→line vector onto the unit normal."
+  ],
+  "formulas": [
+    "$d = \\dfrac{|ax_1 + by_1 + c|}{\\sqrt{a^2+b^2}}$",
+    "Foot: $\\dfrac{x - x_1}{a} = \\dfrac{y - y_1}{b} = -\\dfrac{ax_1 + by_1 + c}{a^2 + b^2}$"
+  ],
+  "practice": [
+    "Compute the distance from the origin to $12x - 5y + 26 = 0$.",
+    "Find the image of $(1, 1)$ in the line $x - y + 1 = 0$."
+  ],
+  "practiceQuestions": [
+    "Why is the denominator $\\sqrt{a^2 + b^2}$?",
+    "What does a zero numerator mean?",
+    "How does the formula extend to $ax + by + cz + d = 0$ in space?"
+  ],
+  "examNotes": [
+    "Write the line in general form first.",
+    "Show the substitution before simplifying."
+  ],
+  "examShortTricks": [
+    "Numerator zero ⇒ the point is ON the line.",
+    "Distance between parallels: reuse the same denominator."
+  ],
+  "specialNotes": [
+    "Works for every orientation, including vertical lines ($b = 0$)."
+  ],
+  "importantNotes": [
+    "The drawn line is schematic; the numeric distance comes from the formula."
+  ],
+  "importantConcepts": [
+    "Normal vector",
+    "Signed distance",
+    "Foot of perpendicular"
+  ],
+  "importantTasks": [
+    "Identify $a, b, c$ accurately, including signs.",
+    "Square before adding: never mix $2a$ with $a^2$."
+  ],
+  "mcs": [
+    {
+      "question": "The distance of $(0,0)$ from $3x + 4y - 10 = 0$ is",
+      "options": ["10", "2", "1", "5"],
+      "answer": "B"
+    },
+    {
+      "question": "The normal to $2x - 5y + 7 = 0$ is",
+      "options": ["(2, 5)", "(2, −5)", "(−5, 2)", "(5, 2)"],
+      "answer": "B"
+    },
+    {
+      "question": "If $P$ lies on the line, the signed distance is",
+      "options": ["1", "0", "−1", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The distance of $(0,0)$ from $3x + 4y - 10 = 0$ is",
+      "options": ["10", "2", "1", "5"],
+      "answer": "B"
+    },
+    {
+      "question": "The normal to $2x - 5y + 7 = 0$ is",
+      "options": ["(2, 5)", "(2, −5)", "(−5, 2)", "(5, 2)"],
+      "answer": "B"
+    },
+    {
+      "question": "If $P$ lies on the line, the signed distance is",
+      "options": ["1", "0", "−1", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the distance between $6x - 8y + 5 = 0$ and $3x - 4y - 10 = 0$.",
+      "steps": [
+        "Make the coefficients equal: multiply the second by 2: $6x - 8y - 20 = 0$.",
+        "$d = \\frac{|5 - (-20)|}{\\sqrt{36 + 64}} = \\frac{25}{10} = 2.5$.",
+        "Parallel check: slopes both $\\frac34$ ✓."
+      ],
+      "answer": "$2.5$ units."
+    }
+  ],
+  "summary": "The perpendicular distance $\\frac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}}$ measures along the normal; its sign encodes the side of the line, which is exactly what angle-bisector equations equate."
+}

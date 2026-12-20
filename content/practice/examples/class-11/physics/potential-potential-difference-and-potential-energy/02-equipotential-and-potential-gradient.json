@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — potential gradient and acceleration of a charge",
+  "unitSlug": "potential-potential-difference-and-potential-energy",
+  "topicSlug": "potential-gradient",
+  "topicTitle": "Potential gradient",
+  "relevance": 88,
+  "notes": [
+    "**Question:** In a uniform electric field the potential difference between two parallel plates $2.0\\ \\text{cm}$ apart is $400\\ \\text{V}$. (a) Find the field strength and the potential gradient. (b) An electron is released from rest at the negative plate — find the energy it gains in eV and its speed just before reaching the positive plate. ($m_e=9.1\\times10^{-31}$ kg, $e=1.6\\times10^{-19}$ C.)",
+    "**Given →** $V=400\\ \\text{V}$, $d=0.020\\ \\text{m}$.",
+    "**Formula →** $E=\\dfrac Vd$; $K=qV$; $v=\\sqrt{\\dfrac{2qV}{m}}$ (non-relativistic).",
+    "**Working (a) →** $E=\\dfrac{400}{0.020}=2.0\\times10^{4}\\ \\text{V m}^{-1}$; the potential gradient $\\dfrac{dV}{dr}=2.0\\times10^{4}\\ \\text{V m}^{-1}$ (equal in magnitude, opposite in sign to E).",
+    "**Working (b) →** energy gained $=eV=400\\ \\text{eV}=400\\times1.6\\times10^{-19}=6.4\\times10^{-17}\\ \\text{J}$; $v=\\sqrt{\\dfrac{2\\times6.4\\times10^{-17}}{9.1\\times10^{-31}}}=\\sqrt{1.407\\times10^{14}}=1.19\\times10^{7}\\ \\text{m s}^{-1}$.",
+    "**Answer →** $E=\\mathbf{2.0\\times10^{4}\\ \\text{V m}^{-1}}$; energy $\\mathbf{400\\ \\text{eV}=6.4\\times10^{-17}\\ \\text{J}}$; speed $\\mathbf{1.2\\times10^{7}\\ \\text{m s}^{-1}}$ (about 4% of c — the non-relativistic formula is acceptable here)."
+  ],
+  "type": "example",
+  "order": 2
+}

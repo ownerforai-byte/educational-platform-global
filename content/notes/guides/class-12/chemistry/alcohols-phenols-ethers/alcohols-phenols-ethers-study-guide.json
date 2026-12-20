@@ -1,0 +1,36 @@
+{
+  "title": "Class 12 Chemistry — Alcohols, Phenols and Ethers Study Guide",
+  "unitSlug": "alcohols-phenols-ethers",
+  "topicSlug": "alcohols-phenols-ethers-study-guide",
+  "topicTitle": "Alcohols, Phenols and Ethers",
+  "relevance": 100,
+  "notes": [
+    "Alcohols (R–OH), phenols (Ar–OH) and ethers (R–O–R′) all revolve around the hydroxyl/ether oxygen, but the attachment of that oxygen to an sp³ versus aromatic carbon changes everything: boiling point through hydrogen bonding, acidity through resonance, and reactivity through carbocation versus aryl stability.",
+    "Preparations to have ready: alcohols from alkyl halides (aqueous KOH), from reduction of aldehydes/ketones (LiAlH₄ or H₂/Ni) and from Grignard reagents with carbonyls (HCHO → 1°, RCHO → 2°, ketone → 3°); phenol by the cumene process (industrially dominant: cumene + O₂ → hydroperoxide → phenol + acetone), the Dow process (chlorobenzene + NaOH at 623 K/300 atm) and from benzenesulphonic acid by fusion with NaOH.",
+    "Boiling points follow hydrogen bonding: ethanol (78 °C) far exceeds its isomer dimethyl ether (−24 °C) despite identical formula C₂H₆O, because only the alcohol O–H can donate an H-bond. Within alcohols, more branching reduces surface contact and lowers bp, so primary > secondary > tertiary for the same carbon count; phenols are still higher owing to stronger polarity and H-bonding of the aromatic O–H.",
+    "Acidity is the chapter's signature comparison. Phenol loses H⁺ easily (pKa ≈ 10) because the phenoxide's negative charge delocalises into the ring at ortho and para positions; ethanol (pKa ≈ 16) traps the charge on oxygen. Substituent effects follow the same logic: −NO₂ groups pull electron density and strengthen the acid (2,4,6-trinitrophenol is the strongest), while −CH₃/−OCH₃ (+R) weaken it (p-cresol).",
+    "The Lucas test uses conc. HCl with anhydrous ZnCl₂: a 3° alcohol clouds immediately, a 2° alcohol within about five minutes, and a 1° alcohol only on heating, because the rate follows carbocation stability. Phenols and ethers do not react — making Lucas reagent a quick class test for low alcohols.",
+    "Phenol's −OH strongly activates the ring toward electrophilic substitution: bromine water instantly gives the 2,4,6-tribromophenol white precipitate (a phenol test), while Br₂ in CS₂ at low temperature favours p-bromophenol; dilute nitration gives o-/p-nitrophenol. Two named reactions: Kolbe's (phenoxide + CO₂ under pressure, then acid → salicylic acid) and the **Reimer–Tiemann reaction** (phenol + CHCl₃ + NaOH → the dichlorocarbene :CCl₂ inserts a −CHO at the ortho position → salicylaldehyde after hydrolysis).",
+    "The **Williamson ether synthesis** builds ethers by SN2: sodium alkoxide + alkyl halide → ether + NaX. The halide must be methyl or primary; a tertiary halide would undergo elimination with the basic alkoxide. For tert-butyl methyl ether, use sodium tert-butoxide + CH₃I, never methoxide + tert-butyl bromide.",
+    "Ethers are inert solvents; the key reaction is cleavage with hot conc. HI giving an alkyl iodide and an alcohol (excess HI converts both to iodides), following SN1 for tertiary and SN2 for primary groups. Exam checks: always justify acidity with resonance structures of the conjugate base; quote the Lucas observation time; and write Reimer–Tiemann with the :CCl₂ intermediate.",
+    "Practical distinction table: neutral FeCl₃ gives a violet colour only with phenol; phenol dissolves in NaOH (sodium phenoxide) but alcohols do not; sodium metal liberates H₂ from alcohols/phenol but not ethers; Lucas reagent separates 1°/2°/3° alcohols."
+  ],
+  "formulas": [
+    "$C_6H_5OH+NaOH\\rightarrow C_6H_5O^-Na^++H_2O$ (phenol dissolves in alkali)",
+    "$R-ONa+R'-X\\rightarrow R-O-R'+NaX$ (Williamson, SN2)",
+    "$C_6H_5OH+CHCl_3+4NaOH\\rightarrow o\\text{-}HOC_6H_4CHO+3NaCl+\\dots$ (Reimer–Tiemann, via :CCl₂)"
+  ],
+  "keyPoints": [
+    "H-bonding: alcohol bp ≫ ether bp of equal molar mass; branching lowers bp.",
+    "Phenol is ~10⁶ times more acidic than ethanol due to phenoxide resonance.",
+    "Lucas test: 3° immediate, 2° ~5 min, 1° on heating; phenol unreactive.",
+    "Williamson synthesis needs a primary/methyl halide; Reimer–Tiemann installs o-CHO via :CCl₂."
+  ],
+  "practiceQuestions": [
+    "Explain why phenol is more acidic than ethanol but less acidic than picric acid.",
+    "Describe the Lucas test and give the observations for propan-1-ol, propan-2-ol and 2-methylpropan-2-ol.",
+    "Write the Reimer–Tiemann reaction with intermediates and name the product.",
+    "How would you synthesise ethyl methyl ether by the Williamson route? Which pair of reagents, and why that order?"
+  ],
+  "summary": "Hydrogen bonding sets boiling points, phenoxide resonance sets acidity, the Lucas test classifies alcohols, and the Williamson and Reimer–Tiemann reactions are the key synthetic tools of this unit."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Kc from equilibrium concentrations",
+  "unitSlug": "chemical-equilibrium",
+  "topicSlug": "kec-from-equilibrium-concentrations",
+  "topicTitle": "Calculating Kc from equilibrium concentrations",
+  "relevance": 92,
+  "notes": [
+    "**Question:** In a 2 L vessel, 1.0 mol of $PCl_5$ is heated until equilibrium: $PCl_5\\rightleftharpoons PCl_3+Cl_2$. At equilibrium, 0.5 mol of $PCl_5$ remains. Calculate Kc.",
+    "**Given →** Volume = 2 L; initial $PCl_5$ = 1.0 mol; equilibrium $PCl_5$ = 0.5 mol; dissociated = 0.5 mol giving 0.5 mol each of $PCl_3$ and $Cl_2$.",
+    "**Formula →** $K_c=\\dfrac{[PCl_3][Cl_2]}{[PCl_5]}$ with concentrations in mol/L.",
+    "**Working →** Convert moles to concentrations: $[PCl_5]=\\dfrac{0.5}{2}=0.25$ M, $[PCl_3]=[Cl_2]=\\dfrac{0.5}{2}=0.25$ M. Substitute: $K_c=\\dfrac{0.25\\times0.25}{0.25}=0.25$.",
+    "**Answer →** $K_c = \\mathbf{0.25}$ (dimensionless as defined)"
+  ],
+  "type": "example",
+  "order": 1
+}

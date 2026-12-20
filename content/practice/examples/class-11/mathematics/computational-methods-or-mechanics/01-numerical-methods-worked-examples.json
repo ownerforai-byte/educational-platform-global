@@ -1,0 +1,19 @@
+{
+  "title": "Computational Methods (XI) — Worked Examples: Iterations, Rules & Forces",
+  "unitSlug": "computational-methods-or-mechanics",
+  "topicSlug": "computational-methods-worked-examples",
+  "topicTitle": "Worked examples on bisection, Newton-Raphson, trapezoidal/Simpson and mechanics",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (bisection, 3 steps).** $f(x) = x^3 - x - 1$, start $[1, 2]$ ($f(1) = -1$, $f(2) = 5$).\\nStep 1: $m = 1.5$, $f = 0.875 > 0$ → $[1, 1.5]$. Step 2: $m = 1.25$, $f = -0.297 < 0$ → $[1.25, 1.5]$. Step 3: $m = 1.375$, $f = 0.225 > 0$ → $[1.25, 1.375]$. Root ≈ 1.32 (true root of $x^3 - x - 1$: 1.3247…), error bound $\\frac{2}{2^3} = 0.25$ after 3 steps.",
+    "**Example 2 (Newton-Raphson, faster).** Same $f$, $x_0 = 1.5$: $x_1 = 1.5 - \\frac{0.875}{5.75} = 1.3478$, $x_2 = 1.3478 - \\frac{0.1007}{4.45} = 1.3252$, $x_3 \\approx 1.3247$: three steps already beat 3 bisections (0.25 error).",
+    "**Example 3 (trapezoidal vs Simpson).** $\\int_0^{\\pi/2} \\sin x\\,dx$ with $n = 4$ ($h = \\frac{\\pi}{8} \\approx 0.3927$): ordinates 0, 0.3827, 0.7071, 0.9239, 1. Trapezoid: $\\frac{0.3927}{2}[0 + 2(2.0137) + 1] = 0.9871$. Simpson: $\\frac{0.3927}{3}[0 + 4(1.3066) + 2(0.7071) + 1] = 1.00013$. Exact $= 1$: Simpson nearly exact, trapezoid off by 1.3%.",
+    "**Example 4 (why Simpson needs even n).** With $n = 3$ the pattern $[f_0 + f_3] + 4f_1 + 2f_2 + 4f_?$ runs out of ordinates: the parabola-fit requires PAIRS of intervals, so the rule is undefined. Always use even $n$.",
+    "**Example 5 (resultant of two forces).** $P = 6$ N, $Q = 8$ N at 60° between them: $R = \\sqrt{36 + 64 + 2(48)(\\cos60°)} = \\sqrt{100 + 48} = \\sqrt{148} \\approx 12.17$ N. Note NOT $\\sqrt{36+64} = 10$: the formula without the cross term applies only at 90°.",
+    "**Example 6 (three-force equilibrium by components).** A weight $W = 10$ N hangs from two strings at 30° and 60° to the horizontal. Tensions $T_1, T_2$: $T_1\\cos30 = T_2\\cos60$ and $T_1\\sin30 + T_2\\sin60 = 10$. From the first $T_2 = T_1\\sqrt3$; substitute: $T_1(0.5) + T_1\\sqrt3 \\cdot \\frac{\\sqrt3}{2} = T_1(0.5 + 1.5) = 2T_1 = 10 \\Rightarrow T_1 = 5$ N, $T_2 = 5\\sqrt3 \\approx 8.66$ N.",
+    "**Example 7 (incline).** Body from rest down a smooth 30° incline of length 10 m ($g = 10$): $a = 5$ m/s², $t = \\sqrt{\\frac{2(10)}{5}} = 2$ s, final speed $v = at = 10$ m/s. Check by energy: $\\frac12 v^2 = gh = 10 \\cdot 10\\sin30° = 50$ → $v = 10$ ✓.",
+    "**Example 8 (vertical throw).** $u = 20$ m/s up ($g = 10$): max height $\\frac{u^2}{2g} = 20$ m, time up 2 s, total flight 4 s, lands with $v = -20$ m/s (same speed, reversed)."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Vector Algebra: Products, Triple Products & Applications",
+  "confusion": [
+    "❌ 'Dot product gives a vector.' ✅ $\\vec a \\cdot \\vec b$ is a SCALAR; $\\vec a \\times \\vec b$ is a vector.",
+    "❌ 'a · b = 0 means one of them is zero.' ✅ It means they are perpendicular (any two non-zero perpendicular vectors have zero dot product).",
+    "❌ 'a × b = 0 means perpendicular.' ✅ Cross product zero means PARALLEL (or one is zero): $\\vec a \\times \\vec b = \\vec 0 \\iff \\vec a \\parallel \\vec b$.",
+    "❌ 'Dot product is commutative, so cross is too.' ✅ $\\vec a \\times \\vec b = -\\vec b \\times \\vec a$ (anticommutative).",
+    "❌ 'Scalar triple product is just a number with no meaning.' ✅ It equals the signed volume of the parallelepiped; zero ⇔ coplanar vectors.",
+    "❌ 'Work is F × d.' ✅ Work is the DOT product $\\vec F \\cdot \\vec d$ (scalar); torque is the CROSS product $\\vec r \\times \\vec F$ (vector)."
+  ],
+  "notes": [
+    "**Vectors & types:** quantities with magnitude and direction. Types: zero vector $\\vec 0$, unit $\\hat a = \\frac{\\vec a}{|\\vec a|}$, equal (same magnitude+direction), negative (reversed), collinear/parallel ($\\vec b = \\lambda\\vec a$), coplanar, position vector $\\vec{OP}$.",
+    "**Algebra:** $\\vec a + \\vec b$ (triangle/parallelogram), $\\vec a - \\vec b = \\vec a + (-\\vec b)$, $\\lambda\\vec a$ (scales magnitude by $|\\lambda|$, reverses if $\\lambda < 0$). Components: $\\vec a = a_1\\hat i + a_2\\hat j + a_3\\hat k$, $|\\vec a| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$.",
+    "**Dot (scalar) product:** $\\vec a \\cdot \\vec b = |\\vec a||\\vec b|\\cos\\theta = a_1b_1 + a_2b_2 + a_3b_3$. Properties: commutative, distributive, $\\vec a\\cdot\\vec a = |\\vec a|^2$. Uses: angle $\\cos\\theta = \\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$, perpendicularity test, projection $\\frac{\\vec a\\cdot\\vec b}{|\\vec b|}$ of $\\vec a$ on $\\vec b$, work $\\vec F\\cdot\\vec d$.",
+    "**Cross (vector) product:** $\\vec a \\times \\vec b = \\begin{vmatrix} \\hat i & \\hat j & \\hat k \\\\ a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\end{vmatrix}$, magnitude $|\\vec a||\\vec b|\\sin\\theta$ = area of parallelogram, direction perpendicular to both (right-hand rule). Properties: anticommutative, distributive, $\\vec a \\times \\vec a = \\vec 0$. Uses: torque $\\vec\\tau = \\vec r \\times \\vec F$, unit normal $\\frac{\\vec a \\times \\vec b}{|\\vec a \\times \\vec b|}$, area of triangle $\\frac12|\\vec a \\times \\vec b|$.",
+    "**Scalar triple product:** $[\\vec a\\ \\vec b\\ \\vec c] = \\vec a \\cdot (\\vec b \\times \\vec c) = \\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix}$ = signed volume of the parallelepiped. Coplanarity test: zero. Cyclic symmetry: $[\\vec a\\ \\vec b\\ \\vec c] = [\\vec b\\ \\vec c\\ \\vec a] = [\\vec c\\ \\vec a\\ \\vec b]$.",
+    "**Vector triple product:** $\\vec a \\times (\\vec b \\times \\vec c) = (\\vec a\\cdot\\vec c)\\vec b - (\\vec a\\cdot\\vec b)\\vec c$ (BAC-CAB): lies in the plane of $\\vec b, \\vec c$.",
+    "**Applications:** work $W = \\vec F \\cdot \\vec d$; torque $\\vec\\tau = \\vec r \\times \\vec F$; angular momentum $\\vec L = \\vec r \\times \\vec p$; area of parallelogram $|\\vec a \\times \\vec b|$, triangle half of it; volume of tetrahedron $\\frac16|[\\vec a\\ \\vec b\\ \\vec c]|$.",
+    "**Geometry links:** line through $A$ along $\\vec d$: $\\vec r = \\vec a + t\\vec d$; plane normal $\\vec n$: $\\vec r\\cdot\\vec n = d$; shortest distance between skew lines uses $\\frac{|(\\vec a_2 - \\vec a_1)\\cdot(\\vec d_1 \\times \\vec d_2)|}{|\\vec d_1 \\times \\vec d_2|}$."
+  ],
+  "tables": [
+    {
+      "caption": "Dot vs cross product",
+      "headers": [
+        "Property",
+        "a · b",
+        "a × b"
+      ],
+      "rows": [
+        [
+          "Result",
+          "scalar",
+          "vector"
+        ],
+        [
+          "Magnitude formula",
+          "|a||b| cos θ",
+          "|a||b| sin θ"
+        ],
+        [
+          "Zero when",
+          "perpendicular",
+          "parallel"
+        ],
+        [
+          "Commutative?",
+          "yes",
+          "no: a × b = −b × a"
+        ],
+        [
+          "Physical use",
+          "work",
+          "torque, angular momentum"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Find the angle between two vectors",
+      "steps": [
+        "Compute $\\vec a \\cdot \\vec b$ from components.",
+        "Compute $|\\vec a|$ and $|\\vec b|$.",
+        "Use $\\cos\\theta = \\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$.",
+        "Check quadrant sense: dot positive → acute, negative → obtuse."
+      ]
+    },
+    {
+      "label": "Test coplanarity of three vectors",
+      "steps": [
+        "Write the 3×3 determinant of components.",
+        "Evaluate the scalar triple product.",
+        "Zero → coplanar (dependent); non-zero → they form a parallelepiped (independent)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Right-hand rule for the cross product",
+      "searchQuery": "cross product right hand rule diagram vectors"
+    },
+    {
+      "caption": "Parallelepiped volume as scalar triple product",
+      "searchQuery": "scalar triple product parallelepiped volume diagram"
+    }
+  ]
+}

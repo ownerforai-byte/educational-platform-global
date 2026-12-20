@@ -1,0 +1,48 @@
+{
+  "title": "Biomagnification of a pesticide along a food chain",
+  "unitSlug": "biota-and-environment",
+  "topicSlug": "environmental-pollution-sources-effects-and-control-measures-of-air-water-and-soil-pollution",
+  "topicTitle": "Environmental pollution: Sources, effects and control measures of air, water and soil pollution",
+  "relevance": 90,
+  "notes": [
+    "Fat-soluble pesticides such as DDT are absorbed faster than they are excreted, so they accumulate in body fat (**bioaccumulation**). Because each predator eats many prey, the concentration rises at each trophic level (**biomagnification**). The graph plots the concentration on a log scale against trophic level: water (0.003 ppb) → plankton → small fish → large fish → fish-eating bird (tens of ppm).",
+    "The increase is multiplicative, not additive: a few thousand-fold at each step can become millions overall. This is why top predators (and humans) receive the highest dose even when the environment is only lightly contaminated. DDT caused eggshell thinning in birds of prey, which is one reason it was banned.",
+    "On a log–log plot the points lie roughly on a straight line, slope = the magnification exponent. Draw the x axis as trophic level (water, plankton, fish, bird) and the y axis as log concentration, and mark the values.",
+    "For NEB: define both terms, give the DDT example, and name one consequence (eggshell thinning, human health risk) and one control (ban, IPM, biocontrol)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "DDT concentration up a food chain",
+    "xLabel": "Trophic level",
+    "yLabel": "Concentration (log)",
+    "xUnit": "level",
+    "yUnit": "ppb (log)",
+    "curve": {
+      "type": "exponential",
+      "x0": 0,
+      "y0": 0.003
+    },
+    "peak": {
+      "x": 4,
+      "y": 25000,
+      "label": "Bird ≈ 25 ppm"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Bioaccumulation in one organism, biomagnification across levels.",
+    "Concentration multiplies along the chain.",
+    "Top predators get the highest dose.",
+    "Fat-soluble, non-degradable pesticides magnify most."
+  ],
+  "formulas": [
+    "$\\text{Magnification factor} = \\dfrac{C_{n}}{C_0}$",
+    "$\\log C_n = \\log C_0 + n\\,k$ (straight line on log–log)"
+  ],
+  "confusion": [
+    "Biomagnification needs a food chain; bioaccumulation happens in one body.",
+    "Water-soluble pesticides wash out instead of magnifying in fat."
+  ],
+  "summary": "Fat-soluble pesticides like DDT concentrate multiplicatively up a food chain, reaching the highest levels in top predators."
+}

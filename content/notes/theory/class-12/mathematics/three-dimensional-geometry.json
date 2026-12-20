@@ -1,0 +1,83 @@
+{
+  "title": "Three Dimensional Geometry: Direction Cosines, Lines, Planes, Angles & Distances",
+  "confusion": [
+    "❌ 'Direction ratios are the same as direction cosines.' ✅ Ratios $(a,b,c)$ are any proportional triple; cosines are the normalized triple $(l,m,n) = \\frac{(a,b,c)}{\\sqrt{a^2+b^2+c^2}}$ with $l^2+m^2+n^2=1$.",
+    "❌ 'Direction cosines can be anything with l² + m² + n² = 1.' ✅ Both sign choices $(\\pm l, \\pm m, \\pm n)$ are allowed (the line has two directions) but only the normalized triples qualify.",
+    "❌ 'The line's equation must use the direction vector of unit length.' ✅ Any direction ratios work: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$.",
+    "❌ 'Angle between a line and a plane uses the line's angle with the normal.' ✅ It is the COMPLEMENT: $\\sin\\theta = \\frac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}$ for angle θ between line and plane.",
+    "❌ 'Distance of a point from a plane is the same formula as a line with one more coordinate.' ✅ It is $\\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}$: the same normalised-projection idea, but the projection is onto the plane's normal in 3-D."
+  ],
+  "notes": [
+    "**Coordinates & distance:** $P(x_1,y_1,z_1)$, $Q(x_2,y_2,z_2)$: $PQ = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$; midpoint $\\left(\\frac{x_1+x_2}{2}, \\dots\\right)$.",
+    "**Direction cosines/ratios:** for a line making angles $\\alpha,\\beta,\\gamma$ with the axes, $l = \\cos\\alpha$ etc., $l^2+m^2+n^2 = 1$; ratios satisfy $a : b : c = l : m : n$.",
+    "**Line in space:** through $A(x_1,y_1,z_1)$ with direction $(a,b,c)$: $\\vec r = \\vec a + t\\vec d$, or symmetric form $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$; general form = intersection of two planes; through two points: ratios $(x_2-x_1, y_2-y_1, z_2-z_1)$.",
+    "**Plane:** normal $(a,b,c)$ through $(x_1,y_1,z_1)$: $a(x-x_1)+b(y-y_1)+c(z-z_1) = 0$, general $ax+by+cz+d = 0$; normal form $lx+my+nz = p$ ($l,m,n$ direction cosines of the normal, $p$ the signed distance from the origin); intercept form $\\frac xa+\\frac yb+\\frac zc = 1$.",
+    "**Angle between two lines** (directions $\\vec d_1, \\vec d_2$): $\\cos\\theta = \\frac{|\\vec d_1\\cdot\\vec d_2|}{|\\vec d_1||\\vec d_2|}$; perpendicular iff $\\vec d_1\\cdot\\vec d_2 = 0$; parallel iff proportional.",
+    "**Angle between two planes** = angle between normals: $\\cos\\theta = \\frac{|\\vec n_1\\cdot\\vec n_2|}{|\\vec n_1||\\vec n_2|}$; perpendicular iff $\\vec n_1\\cdot\\vec n_2 = 0$.",
+    "**Angle between line and plane:** $\\sin\\theta = \\frac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}$ (complement of the angle with the normal); parallel iff $\\vec d\\cdot\\vec n = 0$; perpendicular iff $\\vec d \\parallel \\vec n$.",
+    "**Distance point-plane:** $\\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}$; between parallel planes $\\frac{|d_1-d_2|}{\\sqrt{a^2+b^2+c^2}}$.",
+    "**Distance point-line** through $A$ direction $\\vec d$: $\\frac{|\\vec{AP}\\times\\vec d|}{|\\vec d|}$ (cross product = area/base = height).",
+    "**Shortest distance between skew lines** $\\vec r = \\vec a_1 + t\\vec d_1$ and $\\vec r = \\vec a_2 + s\\vec d_2$: $\\frac{|(\\vec a_2 - \\vec a_1)\\cdot(\\vec d_1\\times\\vec d_2)|}{|\\vec d_1\\times\\vec d_2|}$."
+  ],
+  "tables": [
+    {
+      "caption": "Angle formulas summary",
+      "headers": [
+        "Pair",
+        "Formula",
+        "Parallel when",
+        "Perpendicular when"
+      ],
+      "rows": [
+        [
+          "line-line",
+          "cos θ = |d1·d2|/(|d1||d2|)",
+          "d1 ∥ d2",
+          "d1·d2 = 0"
+        ],
+        [
+          "plane-plane",
+          "cos θ = |n1·n2|/(|n1||n2|)",
+          "n1 ∥ n2",
+          "n1·n2 = 0"
+        ],
+        [
+          "line-plane",
+          "sin θ = |d·n|/(|d||n|)",
+          "d·n = 0",
+          "d ∥ n"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Line-plane intersection",
+      "steps": [
+        "Write the line parametrically $x = x_1 + at$, etc.",
+        "Substitute into the plane equation.",
+        "Solve the single linear equation for $t$.",
+        "Substitute back for the point.",
+        "If no solution: line parallel to plane; if identity: line lies in the plane."
+      ]
+    },
+    {
+      "label": "Find the foot of the perpendicular from P to a plane",
+      "steps": [
+        "Take the plane's normal as the line direction through P.",
+        "Intersect that line with the plane (previous flow).",
+        "The intersection is the foot; distance = |PF|."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Line and plane in space with normal and direction vectors",
+      "searchQuery": "line and plane in three dimensional geometry direction vector normal diagram"
+    },
+    {
+      "caption": "Skew lines and their shortest distance segment",
+      "searchQuery": "skew lines shortest distance diagram 3d geometry"
+    }
+  ]
+}

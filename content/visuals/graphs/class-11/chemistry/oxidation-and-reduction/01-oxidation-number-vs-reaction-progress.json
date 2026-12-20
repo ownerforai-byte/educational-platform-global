@@ -1,0 +1,54 @@
+{
+  "title": "Oxidation number of copper vs extent of reaction (Cu + dilute HNO₃)",
+  "unitSlug": "oxidation-and-reduction",
+  "topicSlug": "oxidation-number-vs-reaction-progress",
+  "topicTitle": "Oxidation number change during reaction",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is the fraction of reaction completed (0 to 1); y-axis shows oxidation numbers of Cu (rising) and N (falling) in $3Cu+8HNO_3\\rightarrow3Cu(NO_3)_2+2NO+4H_2O$.",
+    "**Shape/slope:** Cu climbs linearly from 0 to +2 while N falls linearly from +5 to +2 — the two straight lines cross where 2 electrons transferred per Cu match the accepted 3:2 stoichiometry bookkeeping.",
+    "**Worked read:** At 50% completion each Cu atom already shows +1 (as $Cu^+$-equivalent intermediate bookkeeping) and N shows +3.5 in the averaged mixture; at full completion Cu = +2 and NO nitrogen = +2 exactly.",
+    "**Why it matters:** Equal rise and fall (3 × 2 = 2 × 3 = 6 electrons exchanged) is the visual reason the equation balances with coefficients 3 and 8."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Oxidation numbers changing with reaction progress",
+    "xLabel": "Fraction of reaction completed",
+    "yLabel": "Oxidation number",
+    "xUnit": "fraction",
+    "yUnit": "ON",
+    "curve": { "type": "one increasing line (Cu: 0 → +2) and one decreasing line (N: +5 → +2), equal total change 6 e⁻" },
+    "peak": { "x": 1, "y": 2, "label": "Full reaction: Cu reaches +2 while N reaches +2 in NO" },
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 0.25, "y": 0.5 },
+      { "x": 0.5, "y": 1 },
+      { "x": 0.75, "y": 1.5 },
+      { "x": 1, "y": 2 }
+    ]
+  },
+  "confusion": [
+    "❌ 'The oxidised element's oxidation number falls.' ✅ 'Oxidation means an increase — Cu goes 0 → +2; the reduced element (N) falls +5 → +2.'",
+    "❌ 'Electrons lost and gained can differ slightly.' ✅ 'They are exactly equal (6 = 6 here); that is why redox equations balance.'",
+    "❌ 'All nitrogen atoms end at +2.' ✅ 'Only the 2 reduced N atoms form NO (+2); the other 6 stay as spectator nitrate (+5) in $Cu(NO_3)_2$.'"
+  ],
+  "keyPoints": [
+    "Oxidised species: ON increases; reduced species: ON decreases.",
+    "Total increase = total decrease = electrons exchanged.",
+    "LCM balancing gives coefficients 3 Cu : 8 HNO₃."
+  ],
+  "importantStatements": [
+    "$3Cu+8HNO_3\\rightarrow3Cu(NO_3)_2+2NO+4H_2O$",
+    "Cu: 0 → +2 (oxidised); N: +5 → +2 (reduced)"
+  ],
+  "formulas": [
+    "$\\text{total rise} = n_{Cu}\\times2 = n_{N}\\times3 = \\text{total fall}$"
+  ],
+  "practiceQuestions": [
+    "For $Cu + H_2SO_4\\ \\text{(conc.)}$ giving $CuSO_4+SO_2$, find the change in S oxidation number.",
+    "If 3 mol Cu reacts, how many electrons are transferred in total?",
+    "At what fraction of reaction does Cu's ON reach +1?"
+  ],
+  "summary": "Tracking oxidation numbers along reaction progress shows equal electron rise and fall, which is exactly what redox balancing enforces."
+}

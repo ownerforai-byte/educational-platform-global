@@ -323,7 +323,13 @@ fun TopicScreen(
                     access = resolvedAccess,
                 ) {
                     when (tab.id) {
-                        "notes" -> DetailsTab(state = state, onNavigatePath = openWebPath)
+                        "notes" -> {
+                            val context = androidx.compose.ui.platform.LocalContext.current
+                            val bundledNote = remember(context, classSlug, subjectSlug, unitId, topicSlug) {
+                                com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(context, classSlug, subjectSlug, unitId, topicSlug)
+                            }
+                            DetailsTab(state = state, onNavigatePath = openWebPath, bundledNote = bundledNote)
+                        }
                         "mcq" -> McqTab(mcqs = state.mcqs)
                         "numericals" -> NumericalsTab(
                             exercises = state.exercises,
@@ -389,14 +395,16 @@ fun TopicScreen(
 private fun DetailsTab(
     state: TopicUiState,
     onNavigatePath: (String) -> Boolean,
+    bundledNote: com.ravikisan.platform.compose.ui.screens.notes.TopicNote? = null,
 ) {
     when {
         state.sections.isNotEmpty() -> Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
+            // NoteReader is itself a LazyColumn: wrapping it in verticalScroll
+            // measures it with infinite height and crashes. It scrolls alone.
             NoteReader(
                 title = state.noteTitle.ifBlank { state.topicTitle },
                 intro = state.noteIntro,
@@ -411,6 +419,22 @@ private fun DetailsTab(
             contentAlignment = Alignment.Center,
         ) {
             CircularProgressIndicator()
+        }
+
+        // The bundled corpus before the website: the web embed below is only a
+        // last resort, and a missing web page shows as "Page not found".
+        bundledNote != null -> Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+        ) {
+            NoteReader(
+                title = bundledNote.title,
+                intro = bundledNote.summary,
+                sections = bundledNote.sections.map { section ->
+                    NoteSection(heading = section.heading, paragraphs = section.items)
+                },
+            )
         }
 
         state.webPath.isNotBlank() -> EmbeddedWebsiteContent(

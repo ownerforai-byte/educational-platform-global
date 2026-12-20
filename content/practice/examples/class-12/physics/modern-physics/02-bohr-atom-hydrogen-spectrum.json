@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Bohr model: energy levels, radius and spectral wavelength",
+  "unitSlug": "modern-physics",
+  "topicSlug": "",
+  "topicTitle": "Atom — Bohr's model and hydrogen spectrum",
+  "relevance": 90,
+  "notes": [
+    "**Question:** For the hydrogen atom, (a) find the radius and energy of the n = 2 orbit, (b) find the wavelength of the photon emitted when the electron falls from n = 3 to n = 2, (c) identify the spectral series and (d) find the ionisation energy of the hydrogen atom.",
+    "**Given →** $r_1=0.53\\ \\text{\\AA}$, $E_1=-13.6$ eV.",
+    "**Formula →** $r_n=r_1n^{2}$; $E_n=-\\dfrac{13.6}{n^{2}}$ eV; $\\Delta E=E_{n_2}-E_{n_1}$; $\\lambda=\\dfrac{1242}{\\Delta E(\\text{eV})}$ nm.",
+    "**Working (a) →** $r_2=0.53\\times4=2.12\\ \\text{\\AA}$; $E_2=-\\dfrac{13.6}{4}=-3.4$ eV.\n**Working (b) →** $E_3=-13.6/9=-1.51$ eV; $\\Delta E=-1.51-(-3.4)=1.89$ eV; $\\lambda=\\dfrac{1242}{1.89}=657$ nm.",
+    "**Working (c) →** the transition ends at n = 2 → the **Balmer** series (visible); this line is Hα (red).\n**Working (d) →** ionisation requires lifting the electron from n = 1 to n = ∞: $E=13.6$ eV $=2.18\\times10^{-18}$ J.",
+    "**Answer →** (a) $r_2=\\mathbf{2.12\\ \\text{\\AA}}$, $E_2=\\mathbf{-3.4\\ \\text{eV}}$; (b) $\\lambda=\\mathbf{657\\ \\text{nm}}$ (red); (c) **Balmer series**; (d) ionisation energy $\\mathbf{13.6\\ \\text{eV}}$."
+  ],
+  "type": "example",
+  "order": 2
+}

@@ -5,8 +5,9 @@ import {
   countReferralsForUser,
   formatReferralCode,
   listReferralsForUser,
-  referralCodeFromEmail,
+  referralCodeWithDevice,
 } from "../../db/repositories/referral.repository.js";
+import { bindReferralDevice, getRequestDeviceIds } from "../../utils/deviceSignup";
 import { REFERRAL_REWARD_SPARKS } from "../../services/referral.service.js";
 import { PUBLIC_SITE_URL } from "../../config/env.js";
 
@@ -17,10 +18,9 @@ import { PUBLIC_SITE_URL } from "../../config/env.js";
  * website's /referrals page reads (`/api/user/referrals`), in the mobile-v1
  * envelope so the native client makes one call.
  *
- * ACCESS: /referrals is minLevel "plus" on the website, but the CODE itself is
- * harmless and every account has one — requireAuth keeps it available to any
- * signed-in account so a member can still invite friends. Per-user data →
- * private, no-store.
+ * ACCESS: open to every signed-in tier (Member, Plus, Pro, Owner) —
+ * requireAuth keeps the account's own code private and no-store while letting
+ * any signed-in student invite friends.
  *
  * ADDITIVE: no existing route shape changes.
  */
@@ -29,13 +29,17 @@ const router = Router();
 router.get("/", requireAuth, async (req: Request, res: Response) => {
   const user = (req as AuthedRequest).user;
   try {
-    const code = referralCodeFromEmail(user.email);
+    const device = getRequestDeviceIds(req, res);
+    const code = referralCodeWithDevice(user.email, device.primary);
     if (!code) {
       res.status(400).json({
         ok: false,
         error: { code: "NO_EMAIL", message: "This account has no email address to derive a referral code from." },
       });
       return;
+    }
+    if (device.all.length > 0) {
+      await Promise.all(device.all.map((id) => bindReferralDevice(id, user.id)));
     }
 
     const [{ count, error: countError }, { rows, error: listError }] = await Promise.all([
@@ -56,13 +60,13 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       ok: true as const,
       data: {
         title: "Referrals",
-        description: "Invite a friend to Verner. When they join with your code, you both get sparks.",
+        description: "Refer a friend and get 100 sparks each for Veer AI and tier content.",
         enabled: true,
         code,
         codeDisplay: formatReferralCode(code),
         inviteLink: `${PUBLIC_SITE_URL}/signup?ref=${code}`,
         rewardPerReferral: REFERRAL_REWARD_SPARKS,
-        rewardDescription: `You and your friend each get ${REFERRAL_REWARD_SPARKS} sparks when they sign up with your code.`,
+        rewardDescription: `You and your friend each get ${REFERRAL_REWARD_SPARKS} sparks for Veer AI and tier content when they sign up with your code.`,
         totalReferrals: count,
         totalEarned: count * REFERRAL_REWARD_SPARKS,
         referrals: rows.map((row) => ({

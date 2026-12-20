@@ -1,0 +1,77 @@
+{
+  "title": "General Principles and Process of Isolation of Organic Compounds & Organic Reactions",
+  "confusion": [
+    "❌ 'Order of reaction and molecularity are the same thing.' ✅ Molecularity counts species colliding in one elementary step and is always a whole number; reaction order is experimental and may be zero or fractional.",
+    "❌ 'A catalyst changes the value of ΔH or shifts the equilibrium.' ✅ A catalyst only lowers activation energy along a new path; ΔH and the equilibrium position stay unchanged.",
+    "❌ 'Isomers are just compounds with different formulas.' ✅ Isomers share the SAME molecular formula but differ in structure (structural isomerism) or spatial arrangement (stereoisomerism).",
+    "❌ 'A molecule with a chiral carbon is always optically active.' ✅ A meso compound has stereocentres but an internal plane of symmetry, so it is optically inactive; also racemic mixtures show no rotation."
+  ],
+  "notes": [
+    "**Electronic effects:** the **inductive effect (I)** is the permanent displacement of σ-electrons along a chain — electron-withdrawing groups (−NO₂, −CN, −F, −Cl, −COOH) are −I and electron-releasing groups (alkyl) are +I; it shortens quickly with distance. The **resonance (mesomeric) effect (R/M)** is the delocalisation of π-electrons or lone pairs through conjugation, denoted −R (−NO₂, −CN, −CHO) or +R (−OH, −NH₂, −OR), and operates only in conjugated systems.",
+    "**Hyperconjugation (no-bond resonance):** delocalisation of σ(C–H) electrons of an α-alkyl group into an adjacent empty orbital or unsaturated system; it stabilises carbocations, so stability follows 3° > 2° > 1° > CH₃⁺, and explains the Saytzeff (more substituted alkene) rule.",
+    "**Electromeric effect (E):** a temporary complete transfer of a π-pair to one atom in the presence of an attacking reagent, shown by the curved arrow; it disappears when the reagent leaves.",
+    "**Acidity comparisons:** acidity increases with stabilisation of the conjugate base. $\\text{Cl}_3\\text{CCOOH} > \\text{Cl}_2\\text{CHCOOH} > \\text{ClCH}_2\\text{COOH} > \\text{CH}_3\\text{COOH}$ (−I of Cl); $\\text{ClCH}_2\\text{COOH} > \\text{FCH}_2\\text{COOH}$ is FALSE — F is more electronegative, so FCH₂COOH is slightly stronger (pKa 2.59 vs 2.86); phenol > alcohol because the phenoxide is resonance-stabilised.",
+    "**Basicity of amines:** in the gas phase basicity is 3° > 2° > 1° > NH₃ (more +I and hyperconjugation stabilise the cation); in water it is 2° > 1° ≈ 3° > NH₃ because solvation of the ammonium ion and steric hindrance oppose the inductive gain. Aniline is much weaker than ammonia because the lone pair is delocalised into the ring.",
+    "**Isomerism:** structural isomers differ in chain, position, functional group or metamerism; stereoisomers have the same connectivity but differ spatially — geometrical (cis/trans, from restricted rotation about C=C) and optical (non-superimposable mirror images). A chiral carbon bears four different groups; the configuration is labelled **R/S** by the CIP rules (priority by atomic number, lowest priority away, 1→2→3 clockwise = R).",
+    "**Reaction intermediates:** carbocations (sp², planar, electrophilic), carbanions and free radicals. Stability: carbocation 3° > 2° > 1° (hyperconjugation + inductive); free radical same order; carbanion reversed, 1° > 2° > 3°, because alkyl groups destabilise negative charge.",
+    "**Reaction type:** substitution, addition, elimination and rearrangement; homolytic fission gives radicals, heterolytic fission gives ions."
+  ],
+  "tables": [
+    {
+      "caption": "Order of stability of key reaction intermediates",
+      "headers": [
+        "Intermediate",
+        "Stability order",
+        "Main stabilising factor"
+      ],
+      "rows": [
+        [
+          "Carbocation C⁺",
+          "3° > 2° > 1° > CH₃⁺",
+          "Hyperconjugation and +I of alkyl groups"
+        ],
+        [
+          "Free radical •",
+          "3° > 2° > 1° > CH₃•",
+          "Hyperconjugation"
+        ],
+        [
+          "Carbanion ⁻",
+          "CH₃⁻ > 1° > 2° > 3°",
+          "Alkyl groups destabilise negative charge (−I)"
+        ],
+        [
+          "Benzylic/allylic cation",
+          "More stable than comparable alkyl cation",
+          "Resonance delocalisation into π-system"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Rank acidity of organic compounds",
+      "steps": [
+        "Draw the conjugate base formed after losing H⁺.",
+        "Check whether the negative charge can delocalise by resonance.",
+        "Count −I groups (more electronegative/stronger −I groups ⇒ stronger acid) or +I groups (weaker acid).",
+        "Compare stability of conjugate bases: the more stable base, the stronger the acid."
+      ]
+    },
+    {
+      "label": "Assign R/S configuration (CIP rules)",
+      "steps": [
+        "Rank the four groups at the stereocentre by atomic number (highest first).",
+        "Tie-break outward atom by atom at the first point of difference.",
+        "Orient the lowest-priority group away from the viewer.",
+        "Trace 1 → 2 → 3: clockwise = R, anticlockwise = S."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Carbocation stability by hyperconjugation",
+      "searchQuery": "carbocation stability hyperconjugation tertiary secondary primary diagram"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Three Dimensional Geometry (XII) — Worked Examples",
+  "unitSlug": "three-dimensional-geometry",
+  "topicSlug": "three-dimensional-geometry-worked-examples",
+  "topicTitle": "Worked examples: line/plane equations, angles and distances",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (direction cosines of a segment).** $A(1, -2, 3)$, $B(4, 2, -1)$: $\\vec{AB} = (3, 4, -4)$, length $\\sqrt{9+16+16} = \\sqrt{41}$; direction cosines $\\frac{1}{\\sqrt{41}}(3, 4, -4)$; check $\\frac{9+16+16}{41} = 1$ ✓.",
+    "**Example 2 (line from two points).** Same points: $\\frac{x-1}{3} = \\frac{y+2}{4} = \\frac{z-3}{-4}$.",
+    "**Example 3 (plane from intercepts).** Intercepts 2, −3, 4: $\\frac x2 - \\frac y3 + \\frac z4 = 1$, i.e. $6x - 4y + 3z = 12$; normal $(6, -4, 3)$.",
+    "**Example 4 (parallel & perpendicular planes).** Plane $2x - y + 3z = 5$: a parallel plane through $(1, 1, 1)$ shares the normal: $2(x-1) - (y-1) + 3(z-1) = 0$. A perpendicular plane through the same point needs any normal $\\vec n'$ with $\\vec n\\cdot\\vec n' = 0$; choosing $(1, 2, 0)$ (since $2 - 2 + 0 = 0$): $1(x-1) + 2(y-1) = 0$.",
+    "**Example 5 (angle line-plane).** Line $\\frac{x-1}{2} = \\frac{y}{-1} = \\frac{z}{2}$, plane $x + 2y - 2z = 3$: $\\sin\\theta = \\frac{|2 - 2 - 4|}{3 \\cdot 3} = \\frac49 \\Rightarrow \\theta \\approx 26.4°$.",
+    "**Example 6 (point-plane distance with unknown).** Distance of $(1, -1, 2)$ from $2x - 3y + 6z = k$ equals 5: $\\frac{|2 + 3 + 12 - k|}{7} = 5 \\Rightarrow |17 - k| = 35 \\Rightarrow k = -18$ or $52$ (two planes, one on each side: the absolute value really does allow two answers).",
+    "**Example 7 (intersection point).** Line $(2 + t, 1 - t, 3t)$ with plane $x + y + z = 6$: $2 + t + 1 - t + 3t = 6 \\Rightarrow 3 + 3t = 6 \\Rightarrow t = 1$: point $(3, 0, 3)$.",
+    "**Example 8 (checking membership in a plane).** Test whether the line $\\frac{x-1}{1} = \\frac{y-2}{1} = \\frac{z-3}{-2}$ lies in the plane $x + y - z = 0$. A line lies in a plane iff its direction is perpendicular to the normal AND one point of it satisfies the plane. Direction·normal $= 1 + 1 + 2 = 4 \\ne 0$: the line is not even parallel, so it cannot lie in the plane; it crosses it. Intersection: $(1+t) + (2+t) - (3 - 2t) = 4t = 0 \\Rightarrow t = 0$: point $(1, 2, 3)$.",
+    "**Example 9 (skew distance sanity).** Lines that intersect have shortest distance 0: the triple product numerator vanishes because $\\vec a_2 - \\vec a_1$ lies in the span of the directions. Parallel lines: cross product zero, formula breaks; use point-plane distance instead."
+  ],
+  "type": "example",
+  "order": 1
+}

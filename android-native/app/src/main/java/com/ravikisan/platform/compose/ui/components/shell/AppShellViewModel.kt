@@ -8,6 +8,7 @@ import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -81,6 +82,7 @@ class AppShellViewModel @Inject constructor(
             // network failure or timeout keeps the cached identity and tier
             // instead of flashing "Guest" until the next successful refresh.
             if (check is AuthRepository.Result.Failure && (check.status == 401 || check.status == 403)) {
+                ChatStudyWidgetStore.syncForUser(null)
                 _state.value = _state.value.copy(user = null, access = StudyAccessLevel.GUEST)
             }
             lastProfileSyncAtMs = System.currentTimeMillis()
@@ -92,6 +94,7 @@ class AppShellViewModel @Inject constructor(
     /** Re-read session + badges; called on every top-level destination change. */
     fun refresh() {
         val user = session.getUser()
+        ChatStudyWidgetStore.syncForUser(user)
         val access = studyAccessLevelFor(user)
         _state.value = _state.value.copy(
             user = user,
@@ -110,6 +113,7 @@ class AppShellViewModel @Inject constructor(
                 val res = runCatching { auth.refreshMe() }.getOrNull()
                 if (res is AuthRepository.Result.Success) {
                     val fresh = res.user ?: session.getUser()
+                    ChatStudyWidgetStore.syncForUser(fresh)
                     val freshAccess = studyAccessLevelFor(fresh)
                     _state.value = _state.value.copy(
                         user = fresh,
@@ -140,6 +144,7 @@ class AppShellViewModel @Inject constructor(
 
     private fun initialState(): AppShellUiState {
         val user = session.getUser()
+        ChatStudyWidgetStore.syncForUser(user)
         val access = studyAccessLevelFor(user)
         return AppShellUiState(
             user = user,

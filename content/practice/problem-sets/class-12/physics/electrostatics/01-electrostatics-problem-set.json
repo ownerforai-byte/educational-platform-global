@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Electrostatics (Class 12, NEB numericals)",
+  "unitSlug": "electrostatics",
+  "notes": [
+    "**Q1.** Two point charges 4 µC and −6 µC are 20 cm apart in air. Find the force.\n**Answer:** $F=9\\times10^{9}\\times\\dfrac{24\\times10^{-12}}{0.04}=\\mathbf{5.4\\ \\text{N}}$ (attractive).",
+    "**Q2.** Find the electric field at 40 cm from a 8 µC point charge.\n**Answer:** $E=\\dfrac{9\\times10^{9}\\times8\\times10^{-6}}{0.16}=\\mathbf{4.5\\times10^{5}\\ \\text{N C}^{-1}}$.",
+    "**Q3.** Find the potential at 30 cm from a −2 µC charge.\n**Answer:** $V=\\dfrac{9\\times10^{9}\\times(-2\\times10^{-6})}{0.3}=\\mathbf{-6\\times10^{4}\\ \\text{V}}$.",
+    "**Q4.** Find the work done in bringing a 5 µC charge from infinity to a point at 20 cm from a 10 µC charge.\n**Answer:** $W=qV=q\\dfrac{kQ}{r}=5\\times10^{-6}\\times\\dfrac{9\\times10^{9}\\times10^{-5}}{0.2}=\\mathbf{2.25\\ \\text{J}}$.",
+    "**Q5.** A parallel plate capacitor has A = 100 cm² and d = 1 mm. Find C in air and with a dielectric K = 5.\n**Answer:** $C=\\dfrac{8.85\\times10^{-12}\\times0.01}{0.001}=\\mathbf{8.85\\times10^{-11}\\ \\text{F}}$; with dielectric $\\mathbf{4.43\\times10^{-10}\\ \\text{F}}$.",
+    "**Q6.** Find the equivalent capacitance of 6 µF, 3 µF in parallel, in series with 9 µF.\n**Answer:** parallel = 9 µF; series with 9 µF → 4.5 µF → $\\mathbf{4.5\\ \\mu\\text{F}}$.",
+    "**Q7.** Find the energy stored in a 4 µF capacitor charged to 500 V.\n**Answer:** $U=\\tfrac12(4\\times10^{-6})(500)^{2}=\\mathbf{0.5\\ \\text{J}}$.",
+    "**Q8.** A 5 µF capacitor charged to 200 V is connected to an uncharged 15 µF capacitor. Find the common pd and the energy lost.\n**Answer:** $q=1000\\ \\mu\\text{C}$ over 20 µF → $V=\\mathbf{50\\ \\text{V}}$; $U_i=0.1$ J, $U_f=0.025$ J; lost $\\mathbf{0.075\\ \\text{J}}$.",
+    "**Q9.** A 2 µF capacitor charged to 100 V has a dielectric (K = 3) inserted while isolated. Find the new charge, pd and energy.\n**Answer:** q = 200 µC unchanged; $C'=6\\ \\mu\\text{F}$; $V'=\\mathbf{33.3\\ \\text{V}}$; $U'=\\mathbf{3.3\\times10^{-3}\\ \\text{J}}$ (was 0.01 J).",
+    "**Q10.** Find the electric field inside a charged conducting sphere of radius 10 cm carrying 2 µC, at r = 5 cm and r = 20 cm.\n**Answer:** inside (r = 5 cm) $\\mathbf{0}$; outside $E=\\dfrac{9\\times10^{9}\\times2\\times10^{-6}}{0.04}=\\mathbf{4.5\\times10^{5}\\ \\text{N C}^{-1}}$."
+  ],
+  "confusion": [
+    "❌ 'Using the same formula for series and parallel capacitors.' ✅ Series reciprocals, parallel direct.",
+    "❌ 'Energy is conserved when capacitors share charge.' ✅ Charge is conserved; some energy is always lost as heat.",
+    "❌ 'Field inside a conductor is high near the centre.' ✅ It is zero throughout the interior."
+  ],
+  "keyPoints": [
+    "k = 9 × 10⁹ N m² C⁻²; ε₀ = 8.85 × 10⁻¹² F m⁻¹.",
+    "C = ε₀A/d ×K; U = ½CV².",
+    "Isolated capacitor + dielectric: q fixed, V and U fall."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$C=\\dfrac{\\varepsilon_0A}{d}$",
+    "$U=\\tfrac12CV^{2}$",
+    "$\\dfrac1C=\\sum\\dfrac1{C_i}$"
+  ],
+  "practiceQuestions": [
+    "Find the force between two 2 µC charges separated by 30 cm in water (ε_r = 80).",
+    "A 3 µF and a 6 µF capacitor in series across 90 V — find the charge on each.",
+    "Explain why a dielectric increases capacitance."
+  ],
+  "examNotes": [
+    "Convert µC, µF and cm to SI before substituting.",
+    "State clearly whether the capacitor is isolated or connected when a dielectric is inserted."
+  ],
+  "summary": "Ten NEB-style numericals on Coulomb's law, electric field, potential, capacitance, energy and dielectrics."
+}

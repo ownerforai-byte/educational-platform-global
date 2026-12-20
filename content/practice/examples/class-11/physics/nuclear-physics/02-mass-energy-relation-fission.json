@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — mass–energy relation: energy released in fission",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "einstein-s-mass-energy-relation",
+  "topicTitle": "Einstein's mass-energy relation",
+  "relevance": 90,
+  "notes": [
+    "**Question:** In the fission of one nucleus of $^{235}\\text{U}$, the total mass decreases by $0.215\\ \\text{u}$. (a) Find the energy released per fission in MeV and J. (b) Find the energy released by the fission of $1.0\\ \\text{g}$ of $^{235}\\text{U}$. Take $1\\ \\text{u}=1.66\\times10^{-27}$ kg, $N_A=6.02\\times10^{23}$ mol⁻¹.",
+    "**Given →** $\\Delta m=0.215$ u per fission, $m=1.0$ g, molar mass 235 g mol⁻¹.",
+    "**Formula →** $E=\\Delta m c^{2}$; per fission $E=\\Delta m\\times931.5$ MeV; number of nuclei $N=\\dfrac{m}{M}N_A$.",
+    "**Working (a) →** $E=0.215\\times931.5=200.3\\ \\text{MeV}$; in joules $=200.3\\times10^{6}\\times1.6\\times10^{-19}=3.2\\times10^{-11}\\ \\text{J}$.\n**Working (b) →** $N=\\dfrac{1.0}{235}\\times6.02\\times10^{23}=2.56\\times10^{21}$ nuclei; total energy $=2.56\\times10^{21}\\times3.2\\times10^{-11}=8.2\\times10^{10}\\ \\text{J}$.",
+    "**Answer →** (a) $\\mathbf{200\\ \\text{MeV}=3.2\\times10^{-11}\\ \\text{J}}$ per fission; (b) $\\mathbf{8.2\\times10^{10}\\ \\text{J}}$ from 1 g of uranium — comparable to burning about 2.5 tonnes of coal.",
+    "**Note →** the missing mass is only $\\approx0.09\\%$ of the uranium mass, but $c^{2}=9\\times10^{16}$ J kg⁻¹ magnifies it enormously."
+  ],
+  "type": "example",
+  "order": 2
+}

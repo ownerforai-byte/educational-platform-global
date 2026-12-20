@@ -1,0 +1,115 @@
+{
+  "title": "Organisms and Environment",
+"confusion": [ "❌ 'Population growth is always exponential.' ✅ Exponential (J-shaped) growth occurs with unlimited resources; in nature the logistic (S-shaped) curve with carrying capacity K is common.",
+    "❌ 'K and r are the same.' ✅ K is carrying capacity (logistic); r is the intrinsic rate of increase (exponential).",
+    "❌ 'Decomposers are consumers.' ✅ Decomposers (saprotrophs) break down dead matter; consumers eat living matter.",
+    "❌ 'Succession ends exactly at a climax forever.' ✅ The climax is stable relative to the climate but disturbance can reset it.",
+    "❌ 'Energy is recycled in an ecosystem.' ✅ Matter cycles; energy flows and is lost as heat."
+  ],
+"notes": [ "**Adaptation of organisms to the environment:** organisms show structural, physiological and behavioural adaptations to temperature (tolerance range, dormancy, hibernation/aestivation, migration), water (hydrophytes, xerophytes), light, salinity and altitude. Ecologists organise these responses with tolerance limits (optimal, stress and lethal zones) and the niche concept.",
+"**Population ecology:** a population = individuals of one species in one place. **Population density** depends on **natality (birth)**, **mortality (death)**, **immigration** and **emigration**: change = (B − D) + (I − E). **Age pyramids**: expanding (young base wide), stable, declining. **Growth models**: **exponential** $dN/dt = rN$, i.e. $N_t = N_0 e^{rt}$ (unlimited resources, J-curve); **logistic** $dN/dt = rN(1 - N/K)$, i.e. $N_t = \\dfrac{K}{1 + \\left(\\dfrac{K-N_0}{N_0}\\right)e^{-rt}}$ (S-curve with carrying capacity K). **Regulation**: density-dependent (competition, predation, disease) and density-independent (drought, fire) factors. **Interactions**: mutualism, commensalism, parasitism, predation, competition. ",
+"**Ecosystem structure and function:** components (abiotic, producers, consumers, decomposers), energy flow, productivity (GPP, NPP = GPP − R), decomposition (fragmentation → leaching → catabolism → humification → mineralisation). **Litter** and detritus food chains matter in nutrient recycling. ",
+"**Ecological succession:** the sequence of communities changing over time: primary (on bare rock) or secondary (after clearing/fire); stages pioneer → seral communities → climax; examples hydrosere, xerosere, and the post-glacial forest succession. Climax is stable, with some disturbance-driven variation. ",
+"**Nutrient cycling:** gaseous (C, N, O) and sedimentary (P, S) cycles. **Carbon**: photosynthesis ↔ respiration/combustion; reservoir: fossil fuels and oceans. **Nitrogen**: fixation (Rhizobium, Azotobacter, cyanobacteria, lightning) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas). **Phosphorus**: rock phosphate weathering → soil/water → organisms → litter/guano returns to sediment (no gas phase, slow). ",
+"**Ecological pyramids and energy flow:** unidirectional flow, 10% law (Lindeman); pyramid of numbers (can invert), biomass (? in aquatic), energy (always upright). Energy flow diagram: sun → producers → consumers → decomposers, with heat lost everywhere. "
+  ],
+"keyPoints": [ "Population change = (B − D) + (I − E).",
+    "Exponential: dN/dt = rN (J). Logistic: dN/dt = rN(1 − N/K) (S).",
+    "Density-dependent vs density-independent regulation.",
+    "NPP = GPP − R; decomposition has five stages.",
+    "Succession: primary/secondary → climax.",
+    "C and N are gaseous cycles; P is a sedimentary cycle.",
+    "Energy flows one way, matter cycles; 10% law."
+  ],
+"importantStatements": [ "The logistic curve approaches K asymptotically.",
+    "In the nitrogen cycle, nitrification converts NH₃ to NO₃⁻.",
+    "Phosphorus has no atmospheric phase.",
+    "The energy pyramid is never inverted.",
+    "Human population growth in Nepal has slowed, but the absolute number keeps growing."
+  ],
+"examples": [ "Nepal's rhino population grew after protection (from under 100 in the 1960s to 700+ recently), showing population growth under protection.",
+    "Yeast in a culture follows a logistic curve when sugar runs out.",
+    "A hydrosere: pond → marsh → meadow → forest.",
+    "Phosphorus in a lake: from rock erosion → algae → fish → sediment."
+  ],
+"universalFacts": [ "Earth's human population passed 8 billion in 2022.",
+    "K is set by the limiting resources and conditions of the habitat."
+  ],
+"formulas": [ "Population change: $\\Delta N = (B - D) + (I - E)$",
+    "Exponential: $N_t = N_0 e^{rt}$",
+    "Logistic: $N_t = \\dfrac{K}{1 + \\left(\\dfrac{K-N_0}{N_0}\\right)e^{-rt}}$",
+    "Doubling time $t_d = \\dfrac{\\ln 2}{r} \\approx \\dfrac{0.693}{r}$",
+    "$NPP = GPP - R$",
+    "10% law: energy at level $n \\approx 0.1 \\times$ level $n-1$"
+  ],
+"practice": [ "For a growth question: write the model first (J or S), then substitute.",
+    "For a cycle question: draw arrows with the organisms named.",
+    "For succession: name the ecosystem (hydro/xero), then the stages."
+  ],
+"practiceQuestions": [ "Explain the adaptations of organisms to temperature and water.",
+    "Define population and explain the exponential and logistic growth models with graphs.",
+    "Explain the age pyramids with human examples.",
+    "How are populations regulated in nature?",
+    "Explain the structure and function of an ecosystem.",
+    "Describe the stages of decomposition.",
+    "Differentiate primary and secondary succession with an example.",
+    "Describe the nitrogen cycle with a diagram.",
+    "Why is the phosphorus cycle slow?",
+    "Draw the energy-flow diagram and explain the 10% law."
+  ],
+"examNotes": [ "NEB: logistic growth derivation/graph (4–8), nitrogen cycle (4), succession (4), energy flow (4), population details (4).",
+    "For the logistic curve, mark K, the inflection point (K/2) and the lag/rapid/plateau phases."
+  ],
+"examShortTricks": [ "J = exponential (no limit), S = logistic (K).",
+    "r = rate, K = capacity.",
+    "Nitrification = Nitrosomonas + Nitrobacter.",
+    "P cycle: no gas phase.",
+    "Energy pyramid upright; number pyramid can invert."
+  ],
+"specialNotes": [ "r-strategists (many offspring, little care, e.g. insects) vs K-strategists (few offspring, care, e.g. elephants, humans).",
+    "Doubling time = 0.693/r."
+  ],
+"importantNotes": [ "Do not call the logistic curve 'exponential with a limit' without showing dN/dt = rN(1 − N/K).",
+    "Matter cycles, energy does not.",
+    "Immigration and emigration matter in regional, not just global, populations."
+  ],
+"importantConcepts": [ "Adaptation",
+    "Population growth",
+    "Carrying capacity",
+    "Population regulation",
+    "Ecosystem function",
+    "Productivity",
+    "Succession",
+    "Nutrient cycles",
+    "Energy flow"
+  ],
+"importantTasks": [ "Draw the J and S curves on one graph with K marked.",
+    "Draw the nitrogen and phosphorus cycles.",
+    "Draw the energy-flow diagram with the 10% law.",
+    "Solve one logistic numerical."
+  ],
+"mcs": [ { "question": "The logistic growth equation is",
+"options": ["$dN/dt = rN$", "$dN/dt = rN(1 - N/K)$", "$dN/dt = K N$", "$dN/dt = rK$"], "answer": "B"
+    },
+    {
+      "question": "K in population ecology means",
+"options": ["Growth rate", "Carrying capacity", "Death rate", "Birth rate"], "answer": "B"
+    },
+    {
+      "question": "The phosphorus cycle has no",
+"options": ["Sediment", "Gaseous phase", "Organisms", "Weathering"], "answer": "B"
+    },
+    {
+      "question": "Nitrification is carried out by",
+"options": ["Rhizobium", "Nitrosomonas and Nitrobacter", "Pseudomonas", "Azotobacter"], "answer": "B"
+    },
+    {
+      "question": "Succession starting on a bare rock is",
+"options": ["Secondary", "Primary", "Climax", "Sere only"], "answer": "B"
+    },
+    {
+      "question": "Net primary productivity equals",
+"options": ["GPP + R", "GPP − R", "R − GPP", "GPP × R"], "answer": "B"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Aldehydes, Ketones and Carboxylic Acids (NEB numericals)",
+  "unitSlug": "aldehydes-ketones-carboxylic-acids",
+  "notes": [
+    "**Q1.** Calculate the molar mass of ethanoic acid (CH₃COOH). (C = 12, H = 1, O = 16)\n**Answer:** $M = 2(12) + 4(1) + 2(16) = 24 + 4 + 32 = \\mathbf{60\\ \\text{g mol}^{-1}}$.",
+    "**Q2.** Find the percentage by mass of carbon in propanal (CH₃CH₂CHO, Mᵣ = 58).\n**Answer:** $\\%\\text{C} = \\dfrac{3 \\times 12}{58} \\times 100 = \\dfrac{36}{58} \\times 100 = \\mathbf{62.1\\%}$.",
+    "**Q3.** 4.4 g of ethanal (CH₃CHO, Mᵣ = 44) is completely oxidised to ethanoic acid. Find the mass of acid formed.\n**Answer:** $\\text{CH}_3\\text{CHO} + [\\text{O}] \\rightarrow \\text{CH}_3\\text{COOH}$ is 1 : 1; $n = 4.4/44 = 0.1$ mol → $m = 0.1 \\times 60 = \\mathbf{6.0\\ \\text{g}}$.",
+    "**Q4.** Which aldehyde gives a positive iodoform test — CH₃CHO or C₆H₅CHO? Write the equation for the positive one.\n**Answer:** Only **CH₃CHO** contains the CH₃–CO– group. $\\text{CH}_3\\text{CHO} + 3\\text{I}_2 + 4\\text{NaOH} \\rightarrow \\text{CHI}_3\\downarrow + \\text{HCOONa} + 3\\text{NaI} + 3\\text{H}_2\\text{O}$. Benzaldehyde has no CH₃CO– group and no α-H → negative (it undergoes Cannizzaro instead).",
+    "**Q5.** Arrange in increasing acidic strength: CH₃COOH, HCOOH, ClCH₂COOH, CCl₃COOH.\n**Answer:** $\\mathbf{\\text{CH}_3\\text{COOH} < \\text{HCOOH} < \\text{ClCH}_2\\text{COOH} < \\text{CCl}_3\\text{COOH}}$ — the –I effect of one Cl is weaker than three Cl, and HCOOH (no alkyl +I group) is stronger than CH₃COOH but weaker than the chloro acids only at one Cl; at three Cl the –I effect dominates, so CCl₃COOH is strongest of the four.",
+    "**Q6.** In the Cannizzaro reaction 21.2 g of benzaldehyde (C₆H₅CHO, Mᵣ = 106) is treated with conc. NaOH. Find the mass of benzyl alcohol (Mᵣ = 108) formed.\n**Answer:** $n(\\text{C}_6\\text{H}_5\\text{CHO}) = 21.2/106 = 0.2$ mol; 2 mol aldehyde → 1 mol alcohol, so $n(\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}) = 0.1$ mol → $m = 0.1 \\times 108 = \\mathbf{10.8\\ \\text{g}}$ (the other 0.1 mol becomes sodium benzoate).",
+    "**Q7.** A carbonyl compound contains 40.0% C, 6.7% H and 53.3% O with Mᵣ = 60. Find its molecular formula and identify it if it reduces Fehling's solution.\n**Answer:** Moles ratio C : H : O = 40/12 : 6.7/1 : 53.3/16 = 3.33 : 6.7 : 3.33 = 1 : 2 : 1 → empirical CH₂O (30); $n = 60/30 = 2$ → **C₂H₄O₂**. A Fehling-positive C₂H₄O₂ carbonyl compound is the aldehyde-alcohol glycolaldehyde HOCH₂CHO; ethanoic acid CH₃COOH has the same formula but is Fehling-negative.",
+    "**Q8.** Kolbe electrolysis of 16.4 g of sodium acetate (CH₃COONa, Mᵣ = 82) — find the volume of ethane liberated at STP (22.4 L mol⁻¹).\n**Answer:** $2\\text{CH}_3\\text{COONa} \\rightarrow \\text{C}_2\\text{H}_6$; $n = 16.4/82 = 0.2$ mol → $n(\\text{C}_2\\text{H}_6) = 0.1$ mol → $V = 0.1 \\times 22.4 = \\mathbf{2.24\\ \\text{L}}$.",
+    "**Q9.** 5.8 g of an aldehyde contains 0.1 mol of molecules. Identify the aldehyde. (C = 12, H = 1, O = 16)\n**Answer:** $M = 5.8/0.1 = 58$ g mol⁻¹. For a saturated alkanal CₙH₂ₙO: $14n + 16 = 58 \\Rightarrow n = 3$ → **propanal, CH₃CH₂CHO** (Mᵣ = 58). It gives a positive Tollens' test and, being an aliphatic aldehyde, a positive Fehling's test.",
+    "**Q10.** How much triiodomethane (CHI₃, Mᵣ = 394) is formed when 0.05 mol of acetone (CH₃COCH₃) reacts with excess I₂/NaOH?\n**Answer:** Acetone contains one CH₃CO– group, so $n(\\text{CHI}_3) = 0.05$ mol → $m = 0.05 \\times 394 = \\mathbf{19.7\\ \\text{g}}$."
+  ],
+  "confusion": [
+    "❌ 'Any carbonyl compound gives Tollens' test.' ✅ Only aldehydes give the silver mirror; ketones do not react with Tollens' or Fehling's reagent.",
+    "❌ 'HCHO is the least reactive aldehyde.' ✅ HCHO is the MOST reactive toward nucleophilic addition — no steric hindrance and no +I alkyl groups.",
+    "❌ 'Cannizzaro reaction occurs with all aldehydes.' ✅ Only with aldehydes lacking α-hydrogen (HCHO, C₆H₅CHO); aldehydes with α-H undergo aldol condensation instead."
+  ],
+  "keyPoints": [
+    "Convert masses to moles first, then use the mole ratio of the balanced equation.",
+    "Reactivity toward nucleophilic addition: HCHO > CH₃CHO > higher aldehydes > ketones (steric + electronic).",
+    "Acidity rises with electron-withdrawing groups (–I effect) and falls with alkyl groups (+I effect).",
+    "Molar masses to remember: CH₃CHO = 44, CH₃COOH = 60, C₆H₅CHO = 106, C₆H₅CH₂OH = 108, CHI₃ = 394."
+  ],
+  "formulas": [
+    "$\\%\\text{ by mass} = \\dfrac{n \\times A_r}{M_r} \\times 100$",
+    "$n = \\dfrac{\\text{mass}}{\\text{molar mass}}$",
+    "$2\\text{C}_6\\text{H}_5\\text{CHO} + \\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{C}_6\\text{H}_5\\text{COONa}$"
+  ],
+  "practiceQuestions": [
+    "Calculate the percentage by mass of oxygen in ethanoic acid (Mᵣ = 60).",
+    "0.1 mol of ethanal is oxidised completely to ethanoic acid — find the mass of acid formed.",
+    "Why does benzaldehyde undergo the Cannizzaro reaction while propanal does not?"
+  ],
+  "examNotes": [
+    "State the balanced equation before doing any mole-ratio calculation.",
+    "Use C = 12, H = 1, O = 16, Na = 23, Cl = 35.5 and round only at the final step."
+  ],
+  "summary": "Ten NEB-style numericals covering molar mass, percentage composition, oxidation stoichiometry, Tollens/iodoform identification, acidity ordering and Cannizzaro/Kolbe calculations."
+}

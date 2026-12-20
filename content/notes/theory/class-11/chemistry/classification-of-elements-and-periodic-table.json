@@ -1,0 +1,58 @@
+{
+  "title": "Classification of Elements and Periodic Table",
+  "confusion": [
+    "❌ 'Mendeleev's table was arranged by atomic number.' ✅ 'Mendeleev used atomic mass; only Moseley's modern periodic table is arranged by atomic number (1913).'",
+    "❌ 'Atomic radius always decreases down a group.' ✅ 'Radius increases down a group (new shells added) and decreases across a period (greater nuclear pull, same shell).'",
+    "❌ 'Isotopes differ in chemical properties.' ✅ 'Isotopes have identical electron configurations, so chemistry is nearly the same; only masses and nuclear behaviour differ.'",
+    "❌ 'Ionization energy decreases across a period.' ✅ 'Ionization energy generally increases across a period because nuclear charge rises while shielding stays nearly constant.'"
+  ],
+  "notes": [
+    "**Development of periodic tables:** Dobereiner's triads → Newlands' law of octaves → Mendeleev's periodic table (by atomic mass, 1869) → Moseley's modern table (by atomic number, 1913). Modern statement: properties are periodic functions of atomic numbers.",
+    "**Structure of the periodic table:** 18 groups and 7 periods; s-, p-, d- and f-blocks by the subshell being filled. Group 1 alkali metals, Group 2 alkaline earth metals, Group 17 halogens, Group 18 noble gases; metals on the left, non-metals on the upper right, metalloids (B, Si, Ge, As, Sb, Te) along the staircase.",
+    "**Periodic trends — atomic radius:** Decreases left→right across a period (increasing effective nuclear charge pulls the same shell inward) and increases down a group (added shells). Cations are smaller than parent atoms; anions larger.",
+    "**Ionization energy:** Energy to remove the most loosely bound electron. Increases across a period, decreases down a group; noble gases have the highest IE in each period, alkali metals the lowest. Successive ion energies jump sharply after all valence electrons are removed.",
+    "**Electron affinity and electronegativity:** Electron affinity (energy released adding an electron) is most negative for halogens (Cl > F anomalously). Electronegativity (Pauling scale, tendency to attract shared electrons) increases left→right and decreases down a group; F = 4.0 is the highest, Cs/Fr the lowest. $\\Delta EN$ predicts bond type: large → ionic, small → covalent.",
+    "**Periodicity and valency:** Moving across a period, valency rises 1→4 then falls 4→1; groups have equal valence electrons (Group 1: 1, Group 17: 7), which explains similar chemical behaviour. Oxides change from basic (Na₂O) across to acidic ($SO_3$) with amphoteric ($Al_2O_3$, $ZnO$) in between.",
+    "**Similarities in groups:** Alkali metals ($ns^1$) form $M^+$ ions and react vigorously: $2Na+2H_2O\\rightarrow2NaOH+H_2\\uparrow$; halogens ($ns^2np^5$) form $X^-$ ions with reactivity $F_2>Cl_2>Br_2>I_2$ as oxidising agents.",
+    "**Significance:** The table lets us predict formulae (e.g. $NaCl$, $MgO$), reactivity, metallic character and the behaviour of undiscovered elements — the single most useful tool in chemistry."
+  ],
+  "tables": [
+    {
+      "caption": "Directional trends of key periodic properties",
+      "headers": ["Property", "Across a period (→)", "Down a group (↓)"],
+      "rows": [
+        ["Atomic radius", "Decreases", "Increases"],
+        ["Ionization energy", "Increases", "Decreases"],
+        ["Electronegativity", "Increases", "Decreases"],
+        ["Metallic character", "Decreases", "Increases"],
+        ["Electron affinity", "Generally increases", "Decreases"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "How to predict an element's position from its electronic configuration",
+      "steps": [
+        "Write the electronic configuration (e.g. Na: 2, 8, 1).",
+        "Number of shells = period (Na has 3 shells → period 3).",
+        "Valence electrons decide group for main-group elements (1 valence electron → group 1).",
+        "Last-filled subshell decides block (s, p, d or f)."
+      ]
+    },
+    {
+      "label": "How to compare two elements for a given property",
+      "steps": [
+        "Locate both elements (period and group).",
+        "For radius/IE/EN, apply the two trends: ↑ across period, ↓ down group.",
+        "If one trend dominates (both differ), state the dominant direction.",
+        "Verify with known examples (e.g. Na > Mg in radius; F > Cl in EN)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Long-form periodic table showing groups, periods and s/p/d/f blocks with metallic-nonmetal staircase",
+      "searchQuery": "long form periodic table groups periods"
+    }
+  ]
+}

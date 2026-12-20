@@ -1,0 +1,135 @@
+{
+  "title": "Two bell curves, same mean, different SD — what standard deviation measures",
+  "unitSlug": "statistics-and-probability",
+  "topicSlug": "measure-of-dispersion",
+  "topicTitle": "Measure of dispersion: standard deviation, variance, coefficient of variation",
+  "relevance": 88,
+  "notes": [
+    "Both curves are centred at the same mean, but the wider, flatter one has the larger **standard deviation**: more observations sit far from the mean.",
+    "Because each curve's total area is 1 (a relative-frequency density), spreading wider forces the height down: large spread and tall peak cannot coexist.",
+    "The standard deviation is roughly the 'typical distance' of an observation from the mean: about 68% of a normal-like distribution lies within one SD of the mean, about 95% within two.",
+    "Variance is the average squared distance; squaring weights far observations heavily, which is why outliers move variance much more than they move the mean deviation.",
+    "The coefficient of variation rescales SD by the mean, letting you compare the two curves fairly if their means differed: same mean here, so larger σ also means larger C.V."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Two normal-like frequency curves with equal mean",
+    "xLabel": "x",
+    "yLabel": "relative frequency",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "two symmetric bell curves centred at the same mean: the narrow tall one (small σ) inside/above the wide flat one (large σ), equal areas",
+      "x0": 50,
+      "y0": 0.08
+    },
+    "peak": {
+      "x": 50,
+      "y": 0.08,
+      "label": "common mean = 50"
+    }
+  },
+  "confusion": [
+    "A larger SD does not shift the mean; the peaks coincide here on purpose.",
+    "The taller curve is NOT 'more data' — same total area, just concentrated."
+  ],
+  "keyPoints": [
+    "Same centre, different spread.",
+    "σ large ⇒ wider and flatter.",
+    "Area always 1."
+  ],
+  "importantStatements": [
+    "For a normal distribution, mean ± σ captures about 68% of the data; ×2 about 95%; ×3 about 99.7%."
+  ],
+  "examples": [
+    "Exam scores of two sections both average 60; section A σ = 6, section B σ = 15: B's marks are far more scattered."
+  ],
+  "universalFacts": [
+    "σ = 0 iff every value equals the mean."
+  ],
+  "formulas": [
+    "$\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar x)^2}{n}}$",
+    "$CV = \\frac{\\sigma}{\\bar x}\\cdot 100\\%$"
+  ],
+  "practice": [
+    "Sketch two curves with means 40 and 70 but the same σ.",
+    "Compute SD of 48, 49, 50, 51, 52 and compare with the sketch."
+  ],
+  "practiceQuestions": [
+    "Why must a wider curve be lower?",
+    "What does it mean when a data set has σ = 0?",
+    "Which changes when all values are doubled: mean, σ, C.V.?"
+  ],
+  "examNotes": [
+    "Report σ with its unit; C.V. is unitless percent.",
+    "State whether you compare absolute variability (σ) or relative (C.V.)."
+  ],
+  "examShortTricks": [
+    "Doubling all values: σ doubles, C.V. unchanged.",
+    "Adding a constant: σ unchanged."
+  ],
+  "specialNotes": [
+    "The sketch is schematic; percentages quoted for ±σ apply to normal-shaped data only."
+  ],
+  "importantNotes": [
+    "Do not read exact heights off the picture: the numbers come from the formulas."
+  ],
+  "importantConcepts": [
+    "Standard deviation",
+    "Variance",
+    "Coefficient of variation",
+    "Normal shape"
+  ],
+  "importantTasks": [
+    "Compute mean first, then deviations, then square, then average, then root.",
+    "Compare sets by C.V., not σ alone, when means differ."
+  ],
+  "mcs": [
+    {
+      "question": "For the same total area, a larger SD gives a curve that is",
+      "options": ["Taller and narrower", "Shorter and wider", "Shifted right", "Identical"],
+      "answer": "B"
+    },
+    {
+      "question": "If every observation is increased by 5, the SD",
+      "options": ["Increases by 5", "Multiplies by 5", "Stays the same", "Drops to 0"],
+      "answer": "C"
+    },
+    {
+      "question": "Variance has units",
+      "options": ["Same as data", "Square of data units", "Percent", "Unitless"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "For the same total area, a larger SD gives a curve that is",
+      "options": ["Taller and narrower", "Shorter and wider", "Shifted right", "Identical"],
+      "answer": "B"
+    },
+    {
+      "question": "If every observation is increased by 5, the SD",
+      "options": ["Increases by 5", "Multiplies by 5", "Stays the same", "Drops to 0"],
+      "answer": "C"
+    },
+    {
+      "question": "Variance has units",
+      "options": ["Same as data", "Square of data units", "Percent", "Unitless"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Data: 10, 20, 30, 40, 50. Compute σ and C.V.",
+      "steps": [
+        "Mean 30.",
+        "Deviations: −20, −10, 0, 10, 20; squares: 400, 100, 0, 100, 400 → sum 1000.",
+        "$\\sigma^2 = \\frac{1000}{5} = 200$, $\\sigma = \\sqrt{200} \\approx 14.14$.",
+        "$CV = \\frac{14.14}{30}\\times100 \\approx 47.1\\%$."
+      ],
+      "answer": "$\\sigma \\approx 14.14$, $CV \\approx 47.1\\%$."
+    }
+  ],
+  "summary": "Standard deviation measures typical distance from the mean: same centre with larger σ spreads area outward; variance is its square and the coefficient of variation compares spread relative to the mean."
+}

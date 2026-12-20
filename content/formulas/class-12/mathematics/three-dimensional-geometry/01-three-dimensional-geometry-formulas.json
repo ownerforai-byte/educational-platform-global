@@ -1,0 +1,21 @@
+{
+  "title": "Three Dimensional Geometry (XII) — Formula Sheet",
+  "unitSlug": "three-dimensional-geometry",
+  "topicSlug": "three-dimensional-geometry-formula-sheet",
+  "topicTitle": "Direction cosines/ratios, line and plane equations, angles, distances",
+  "relevance": 100,
+  "notes": [
+    "**Distance & midpoint:** $PQ = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2}$; midpoint averages coordinates.",
+    "**Direction cosines/ratios:** $l = \\frac{a}{\\sqrt{a^2+b^2+c^2}}$ etc.; $l^2+m^2+n^2 = 1$; ratios proportional to $(x_2-x_1, y_2-y_1, z_2-z_1)$.",
+    "**Line:** through $(x_1,y_1,z_1)$ direction $(a,b,c)$: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c} = t$; vector form $\\vec r = \\vec a + t\\vec d$; through two points: $\\frac{x-x_1}{x_2-x_1} = \\frac{y-y_1}{y_2-y_1} = \\frac{z-z_1}{z_2-z_1}$.",
+    "**Plane:** point-normal $a(x-x_1)+b(y-y_1)+c(z-z_1) = 0$; general $ax+by+cz+d = 0$ with normal $(a,b,c)$; normal form $lx+my+nz = p$; intercept $\\frac xa+\\frac yb+\\frac zc = 1$; through 3 points: expand the 4×4 determinant or solve for $(a,b,c,d)$.",
+    "**Angle line-line:** $\\cos\\theta = \\frac{|\\vec d_1\\cdot\\vec d_2|}{|\\vec d_1||\\vec d_2|}$.",
+    "**Angle plane-plane:** $\\cos\\theta = \\frac{|\\vec n_1\\cdot\\vec n_2|}{|\\vec n_1||\\vec n_2|}$.",
+    "**Angle line-plane:** $\\sin\\theta = \\frac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}$.",
+    "**Distance point-plane:** $\\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}$; parallel planes: $\\frac{|d_1-d_2|}{\\sqrt{a^2+b^2+c^2}}$ (same coefficients!).",
+    "**Distance point-line** (point $P$, line through $A$ direction $\\vec d$): $\\frac{|\\vec{AP}\\times\\vec d|}{|\\vec d|}$.",
+    "**Skew-line shortest distance:** $\\frac{|(\\vec a_2-\\vec a_1)\\cdot(\\vec d_1\\times\\vec d_2)|}{|\\vec d_1\\times\\vec d_2|}$; zero when the lines intersect or are parallel.",
+    "**Foot of perpendicular** from $P$ to plane: intersect the line through $P$ along $\\vec n$ with the plane; distance = $|PF|$ (also equal to the point-plane formula).",
+    "**Two planes' intersection** is a line: solve the 2×3 system, or $\\vec d = \\vec n_1\\times\\vec n_2$ with one point satisfying both."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "title": "Introductory Microbiology",
+  "confusion": [
+    "❌ 'Bacteria are plants.' ✅ Bacteria are prokaryotes (Monera), not plants; many are heterotrophic, some photo/chemosynthetic.",
+    "❌ 'Viruses are bacteria.' ✅ Viruses are acellular (no cytoplasm, no ribosomes, no metabolism) and cannot reproduce outside a host cell.",
+    "❌ 'All bacteria are pathogens.' ✅ Most are harmless or useful: decomposers, nitrogen fixers (Rhizobium), fermenters (Lactobacillus), antibiotic producers.",
+    "❌ 'Cyanobacteria are algae.' ✅ Cyanobacteria are prokaryotes ('blue-green algae' is a legacy name); true algae are eukaryotic.",
+    "❌ 'Antibiotics kill viruses.' ✅ Antibiotics target bacterial structures; viruses need antivirals or vaccines."
+  ],
+  "notes": [
+    "**Microbiology** is the study of microorganisms: bacteria, archaea, cyanobacteria, fungi, protists and viruses. Robert Hooke saw the first cell; Antonie van Leeuwenhoek first saw bacteria ('animalcules'); Louis Pasteur disproved spontaneous generation and developed pasteurisation; Robert Koch established germ theory and postulates; Alexander Fleming discovered penicillin (1928).",
+    "**Monera** contains prokaryotes: no true nucleus, no membrane-bound organelles, circular DNA in the nucleoid, 70S ribosomes, usually a peptidoglycan wall (bacteria) and reproduction mainly by binary fission (asexual, fast: *E. coli* can divide every ~20 min in ideal conditions).",
+    "**Structure of the bacterial cell:** capsule (some), cell wall (peptidoglycan; Gram-positive thick, Gram-negative thin with an outer membrane), plasma membrane, cytoplasm with plasmids and ribosomes, nucleoid, flagella (motility), pili (attachment/conjugation), and in some, endospores (resistant to heat and drought, formed by *Bacillus*/*Clostridium*).",
+    "**Shapes:** coccus (round), bacillus (rod), spirillum (spiral), vibrio (comma), plus arrangements (diplo-, strepto-, staphylo-).",
+    "**Modes of nutrition:** autotrophic (photoautotrophic and chemoautotrophic, e.g. nitrifying bacteria) and heterotrophic (saprophytic decomposers, parasitic pathogens, symbiotic *Rhizobium*).",
+    "**Bacterial growth curve** (in a batch culture): **lag** phase (adjustment), **log/exponential** phase (fastest division), **stationary** phase (nutrients limited, growth = death), **decline/death** phase. Generations are counted by $N = N_0 2^n$, where n is the number of divisions.",
+    "**Cyanobacteria (blue-green algae)**: photosynthetic prokaryotes with chlorophyll a and phycocyanin, some fix nitrogen in heterocysts (e.g. *Anabaena*, *Nostoc*, *Oscillatoria*); they caused the Great Oxidation Event; some form water blooms releasing toxins.",
+    "**Virus**: acellular obligate intracellular parasite, 20–300 nm (visible only by electron microscope). Structure: nucleic acid core (DNA or RNA, never both) + protein capsid (of capsomeres), some with an envelope (lipoprotein from the host). They have living (reproduction, heredity) and non-living (no metabolism, no cell) characters. Examples: TMV (RNA), influenza (RNA), HIV (RNA, enveloped), bacteriophage T4 (DNA).",
+    "**Bacteriophage**: 'bacteria-eater' virus that infects bacteria. Lytic cycle: adsorption → penetration → biosynthesis (using host machinery) → maturation → lysis. Lysogenic cycle: the viral DNA integrates as a prophage and is copied with the host chromosome until induced. T4 is lytic; λ-phage is temperate.",
+    "**Importance of viruses:** diseases (COVID-19, AIDS, influenza, polio, rabies, hepatitis), agricultural loss (TMV), but also use in vaccines, gene therapy (vectors) and phage therapy.",
+    "**Biotechnology in microbiology:** recombinant bacteria making insulin and other proteins; PCR; antibiotics from *Streptomyces*/*Penicillium*; vaccines; bioremediation of oil spills; biogas; DNA fingerprinting."
+  ],
+  "keyPoints": [
+    "Prokaryote = nucleoid + 70S ribosomes + no membrane-bound nucleus.",
+    "Binary fission → growth curve lag, log, stationary, decline.",
+    "Virus = nucleic acid + capsid; obligate parasite; DNA or RNA but not both.",
+    "Lytic vs lysogenic phage cycles differ in integration as a prophage.",
+    "Cyanobacteria photosynthesise and some fix nitrogen in heterocysts."
+  ],
+  "importantStatements": [
+    "Viruses are obligate intracellular parasites, so they are usually placed outside the five kingdoms or treated as acellular.",
+    "Bacteria reproduce asexually by binary fission and can exchange genes by conjugation.",
+    "The log phase is the one of rapid exponential growth; the stationary phase begins when the growth rate equals the death rate."
+  ],
+  "examples": [
+    "Rhizobium fixes N₂ in root nodules; Lactobacillus converts milk to curd.",
+    "HIV is an enveloped RNA virus; T4 bacteriophage is a DNA virus.",
+    "Penicillin from Penicillium; streptomycin from Streptomyces.",
+    "Spore-formers: Bacillus anthracis, Clostridium tetani."
+  ],
+  "universalFacts": [
+    "Bacterial ribosomes are 70S (50S + 30S); eukaryotic ribosomes are 80S.",
+    "Peptidoglycan (murein) is the bacterial wall polymer; fungi use chitin.",
+    "N = N₀ × 2ⁿ for binary fission."
+  ],
+  "formulas": [
+    "$N = N_0 \\times 2^{n}$ (bacterial growth after n divisions)",
+    "$n = \\dfrac{t}{g}$ (t = time, g = generation time)",
+    "Magnification = image size ÷ real size (for the electron microscope view)"
+  ],
+  "practice": [
+    "For a growth question: identify the phase, then use N = N₀ × 2ⁿ.",
+    "For a virus question: say 'acellular' first, then the structure.",
+    "For a cyanobacteria question: prokaryote + photosynthesis + (maybe) heterocyst."
+  ],
+  "practiceQuestions": [
+    "Draw a labelled diagram of a bacterial cell.",
+    "Explain the bacterial growth curve with a graph.",
+    "Describe the structure and importance of virus.",
+    "Describe the lytic and lysogenic cycles of a bacteriophage.",
+    "Differentiate bacteria and cyanobacteria.",
+    "E. coli has a generation time of 20 min. Starting from 100 cells, how many cells after 2 hours?"
+  ],
+  "examNotes": [
+    "NEB often asks: 'Describe the structure of virus with diagram' (4/8 marks) and 'bacterial growth curve' (4).",
+    "Label the phage (head, collar, sheath, tail fibres), the bacterial cell (capsule, wall, membrane, nucleoid, flagellum, pili)."
+  ],
+  "examShortTricks": [
+    "Generation time is short → log growth: 100 → 200 → 400 → 800 … (6 divisions in 2 h at 20 min each).",
+    "70S = prokaryote; 80S = eukaryote.",
+    "One nucleic acid only in a virus: DNA or RNA, never both.",
+    "Lysogenic = prophage integrated; lytic = bursts the host."
+  ],
+  "specialNotes": [
+    "Archaea are prokaryotes but not bacteria (different membrane lipids, no peptidoglycan); they often live in extreme habitats.",
+    "Endospores are survival structures, not reproductive ones.",
+    "Viroids (RNA only, plants) and prions (protein only, e.g. mad cow disease) are even simpler than viruses."
+  ],
+  "importantNotes": [
+    "Do not say bacteria have 'mitochondria' or 'a nucleus'.",
+    "In the growth curve, 'stationary' means growth rate = death rate, not zero metabolism.",
+    "Do not confuse the lytic cycle (host dies) with the lysogenic cycle (host survives with prophage)."
+  ],
+  "importantConcepts": [
+    "Prokaryotic cell",
+    "Binary fission",
+    "Growth curve",
+    "Virus structure",
+    "Bacteriophage cycle",
+    "Cyanobacteria"
+  ],
+  "importantTasks": [
+    "Draw and label a bacterial cell and a bacteriophage.",
+    "Plot the bacterial growth curve with phase labels.",
+    "Write one long answer on 'Importance of viruses' and one on 'Useful bacteria'."
+  ],
+  "mcs": [
+    {
+      "question": "Bacterial ribosomes are of the type",
+      "options": ["80S", "70S", "60S", "40S"],
+      "answer": "B"
+    },
+    {
+      "question": "The genetic material of HIV is",
+      "options": ["DNA", "RNA", "Both DNA and RNA", "Protein only"],
+      "answer": "B"
+    },
+    {
+      "question": "In the bacterial growth curve, the phase of fastest division is",
+      "options": ["Lag", "Log", "Stationary", "Decline"],
+      "answer": "B"
+    },
+    {
+      "question": "Nitrogen-fixing cyanobacteria have special cells called",
+      "options": ["Heterocysts", "Akinetes", "Basidia", "Flagella"],
+      "answer": "A"
+    },
+    {
+      "question": "A bacteriophage infects",
+      "options": ["Fungi", "Bacteria", "Only plants", "Only humans"],
+      "answer": "B"
+    }
+  ]
+}

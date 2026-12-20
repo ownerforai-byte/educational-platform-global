@@ -1,0 +1,43 @@
+{
+  "title": "Practice Set — Foundation and Fundamentals (NEB numericals)",
+  "unitSlug": "foundation-and-fundamentals",
+  "notes": [
+    "**Q1.** How many moles are present in 36 g of water? (H = 1, O = 16)\n**Answer:** Molar mass of $H_2O=18\\ g\\,mol^{-1}$, so $n=\\dfrac{36}{18}=2\\ mol$.",
+    "**Q2.** Calculate the number of molecules in 4.4 g of $CO_2$. (C = 12, O = 16)\n**Answer:** $n=\\dfrac{4.4}{44}=0.1\\ mol$, so molecules $=0.1\\times6.022\\times10^{23}=6.022\\times10^{22}$.",
+    "**Q3.** Find the empirical formula of a compound containing 40% C, 6.7% H and 53.3% O by mass.\n**Answer:** Moles: C $=\\dfrac{40}{12}=3.33$, H $=\\dfrac{6.7}{1}=6.7$, O $=\\dfrac{53.3}{16}=3.33$; ratio 1 : 2 : 1, so empirical formula $=CH_2O$.",
+    "**Q4.** A compound has empirical formula $CH_2O$ (mass 30) and molecular mass 180. Find its molecular formula.\n**Answer:** $n=\\dfrac{180}{30}=6$, so molecular formula $=C_6H_{12}O_6$.",
+    "**Q5.** Calculate the percentage of nitrogen in $(NH_4)_2SO_4$. (N = 14, H = 1, S = 32, O = 16)\n**Answer:** Molar mass $=2(14)+8(1)+32+64=132$; %N $=\\dfrac{28}{132}\\times100=21.2\\%$.",
+    "**Q6.** Balance: $Fe + H_2O \\rightarrow Fe_3O_4 + H_2$.\n**Answer:** $3Fe+4H_2O\\rightarrow Fe_3O_4+4H_2$.",
+    "**Q7.** How many grams are in $3.011\\times10^{23}$ atoms of sodium? (Na = 23)\n**Answer:** $n=\\dfrac{3.011\\times10^{23}}{6.022\\times10^{23}}=0.5\\ mol$, mass $=0.5\\times23=11.5\\ g$.",
+    "**Q8.** Distinguish between a molecular formula and an empirical formula with one example.\n**Answer:** Empirical formula gives the simplest atom ratio ($H_2O_2$ → HO); molecular formula gives actual atoms ($H_2O_2$).",
+    "**Q9.** Calculate the number of moles in 98 g of $H_2SO_4$ and the total number of its molecules.\n**Answer:** Molar mass = 98, so $n=1\\ mol$ and molecules $=6.022\\times10^{23}$.",
+    "**Q10.** Identify the type of reaction: $Zn + CuSO_4 \\rightarrow ZnSO_4 + Cu$.\n**Answer:** Single displacement (redox): Zn displaces Cu because Zn is more reactive."
+  ],
+  "confusion": [
+    "❌ 'The mole is a unit of mass.' ✅ 'The mole counts particles: 1 mol = $6.022\\times10^{23}$ entities; its mass depends on the substance (1 mol $O_2$ = 32 g).'",
+    "❌ 'Empirical and molecular formulae are always identical.' ✅ 'They coincide only when $n=1$; e.g. water is $H_2O$ both ways, but glucose is $CH_2O$ empirically and $C_6H_{12}O_6$ molecularly.'",
+    "❌ 'You balance equations by changing subscripts.' ✅ 'Only coefficients may change; changing subscripts changes the substance (e.g. $H_2O$ vs $H_2O_2$).'"
+  ],
+  "keyPoints": [
+    "1 mol = $6.022\\times10^{23}$ particles; mass in grams = molar mass.",
+    "Empirical formula: divide percentages by atomic masses, then by the smallest.",
+    "Molecular formula $=(\\text{empirical})_n$ with $n=$ molecular mass ÷ empirical formula mass.",
+    "Balanced equations give fixed mole ratios for all stoichiometric calculations."
+  ],
+  "formulas": [
+    "$n=\\dfrac{\\text{mass}}{\\text{molar mass}}$",
+    "$N=n\\times N_A$ where $N_A=6.022\\times10^{23}$",
+    "$\\%\\ \\text{element}=\\dfrac{n\\times \\text{atomic mass}}{\\text{molecular mass}}\\times100$",
+    "$\\text{Molecular formula}=(\\text{Empirical formula})_n,\\ n=\\dfrac{\\text{molecular mass}}{\\text{empirical formula mass}}$"
+  ],
+  "practiceQuestions": [
+    "Find the empirical formula of a compound with 52.2% C, 13% H and 34.8% O (C = 12, H = 1, O = 16).",
+    "How many moles are in 10 g of $CaCO_3$? (Ca = 40, C = 12, O = 16)",
+    "Calculate the mass of 0.25 mol of $H_2SO_4$."
+  ],
+  "examNotes": [
+    "NEB almost always asks one empirical/molecular formula numerical — practise the three-step mole division method.",
+    "Always write molar masses with the given atomic masses; rounding H = 1 not 1.008 changes percentage answers."
+  ],
+  "summary": "Master the mole concept, empirical/molecular formulae and percentage composition — the quantitative backbone of NEB Grade 11 chemistry."
+}

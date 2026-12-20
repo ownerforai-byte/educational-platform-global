@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — ideal gas equation and combined gas law",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "ideal-gas-equation",
+  "topicTitle": "Ideal gas equation",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A cylinder contains $0.30\\ \\text{kg}$ of nitrogen (M = 28 g mol⁻¹) at $27°$C and $2.0\\times10^{5}$ Pa. (a) Find its volume. (b) If the gas is heated to $127°$C in the same volume, find the new pressure.",
+    "**Given →** $m=0.30\\ \\text{kg}$ ($M=0.028\\ \\text{kg mol}^{-1}$), $T_1=300\\ \\text{K}$, $P_1=2.0\\times10^{5}\\ \\text{Pa}$, $T_2=400\\ \\text{K}$.",
+    "**Formula →** $n=\\dfrac{m}{M}$; $PV=nRT$; at constant volume $\\dfrac{P_1}{T_1}=\\dfrac{P_2}{T_2}$.",
+    "**Working (a) →** $n=\\dfrac{0.30}{0.028}=10.71\\ \\text{mol}$; $V=\\dfrac{nRT_1}{P_1}=\\dfrac{10.71\\times8.314\\times300}{2.0\\times10^{5}}=0.1336\\ \\text{m}^{3}$.\n**Working (b) →** $P_2=P_1\\dfrac{T_2}{T_1}=2.0\\times10^{5}\\times\\dfrac{400}{300}=2.67\\times10^{5}\\ \\text{Pa}$.",
+    "**Answer →** $V=\\mathbf{0.134\\ \\text{m}^{3}}$ (134 L); $P_2=\\mathbf{2.67\\times10^{5}\\ \\text{Pa}}$ (≈ 2.6 atm).",
+    "**Pitfall →** both temperatures must be in kelvin — 27 °C = 300 K and 127 °C = 400 K, not 27 and 127."
+  ],
+  "type": "example",
+  "order": 1
+}

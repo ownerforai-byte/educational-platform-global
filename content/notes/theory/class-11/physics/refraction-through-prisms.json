@@ -1,0 +1,137 @@
+{
+  "title": "Refraction through Prisms — Angle of Deviation, Minimum Deviation and the Prism Formula",
+  "confusion": [
+    "❌ 'The angle of deviation is always the same for a prism.' ✅ It depends on the angle of incidence; the **minimum** deviation is the special symmetric case.",
+    "❌ 'At minimum deviation the ray passes along the base.' ✅ It passes symmetrically, parallel to the base, with $i=i'$ and $r_1=r_2=A/2$.",
+    "❌ 'A prism with a larger refractive index has a larger minimum deviation.' ✅ It does — the higher the index, the more the bending; the prism formula $n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$ shows it.",
+    "❌ 'The prism formula holds for every angle of incidence.' ✅ It holds only at minimum deviation."
+  ],
+  "notes": [
+    "**Prism geometry:** a prism has two refracting faces meeting at the **angle of prism** A and a base. A ray entering one face bends towards the base at the first refraction ($i\\to r_1$) and again at the second ($r_2\\to e$), emerging deviated by $\\delta$.",
+    "**Relations:** at the two faces $r_1+r_2=A$ (from the geometry of the prism); the **angle of deviation** $\\delta=i+e-A$. Combining, $i+e=A+\\delta$.",
+    "**Minimum deviation condition:** when $i=e$ and $r_1=r_2$, the ray passes **symmetrically** (parallel to the base) and $\\delta$ is minimum. Then $r_1=r_2=\\dfrac{A}{2}$ and $i=\\dfrac{A+\\delta_m}{2}$, so the **prism formula** is $n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$ — the standard way to find n experimentally.",
+    "**Deviation curve:** as $i$ increases, $\\delta$ first decreases to a minimum $\\delta_m$ (at $i=e$) and then increases again; the $\\delta$–$i$ graph is roughly symmetric about the minimum. Only one value of i gives minimum deviation.",
+    "**Small-angle prism:** for a thin prism ($A$ small, a few degrees), $n=\\dfrac{\\delta+A}{A}$ gives $\\delta=(n-1)A$ — a simple and often-used approximation.",
+    "**Dispersion by a prism:** white light is split because n is slightly different for each colour (n_violet > n_red), so each colour has its own deviation; violet deviates most, red least. This leads to the spectrum and to the concept of dispersive power $\\omega=\\dfrac{n_v-n_r}{n_y-1}$.",
+    "**Graduated prisms and total reflecting prisms:** a totally reflecting (right-angled isosceles) prism turns a beam through 90° or 180° with no silvering, using TIR at the hypotenuse.",
+    "**Deviation for reflection and refraction:** the emergent ray is deviated towards the base; for a prism at minimum deviation the ray inside is parallel to the base."
+  ],
+  "tables": [
+    {
+      "caption": "Prism formulas",
+      "headers": [
+        "Situation",
+        "Relation",
+        "Note"
+      ],
+      "rows": [
+        [
+          "General",
+          "r₁ + r₂ = A, δ = i + e − A",
+          "two refractions"
+        ],
+        [
+          "At minimum deviation",
+          "i = e, r₁ = r₂ = A/2",
+          "ray parallel to base"
+        ],
+        [
+          "Prism formula",
+          "n = sin[(A+δ_m)/2] / sin(A/2)",
+          "only at minimum deviation"
+        ],
+        [
+          "Small-angle prism",
+          "δ = (n − 1)A",
+          "A small (thin prism)"
+        ]
+      ]
+    },
+    {
+      "caption": "Typical minimum deviations",
+      "headers": [
+        "Prism (A = 60°)",
+        "n",
+        "δ_m"
+      ],
+      "rows": [
+        [
+          "Crown glass",
+          "1.52",
+          "38.8°"
+        ],
+        [
+          "Flint glass",
+          "1.65",
+          "50.6°"
+        ],
+        [
+          "Diamond",
+          "2.42",
+          "~42° (larger A)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a prism numerical",
+      "steps": [
+        "Write A and the given angles; use r₁ = A − r₂ only when the second angle is known.",
+        "Apply Snell's law at the first face (sin i = n sin r₁) and at the second (n sin r₂ = sin e).",
+        "Find the deviation δ = i + e − A.",
+        "At minimum deviation, skip the two-face work: use n = sin((A+δ_m)/2)/sin(A/2)."
+      ]
+    },
+    {
+      "label": "Measure n with a spectrometer",
+      "steps": [
+        "Align the prism and find the angle A from the two faces.",
+        "Rotate the prism to minimum deviation — the image turns back at the stationary position.",
+        "Read the angle δ_m between the incident and emergent directions.",
+        "Compute n = sin((A+δ_m)/2)/sin(A/2) and record the colour used."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Refraction through a prism — r₁ + r₂ = A and δ = i + e − A",
+      "searchQuery": "refraction through prism ray diagram deviation class 11"
+    },
+    {
+      "caption": "Minimum deviation position — ray parallel to the base",
+      "searchQuery": "minimum deviation prism ray diagram symmetric path"
+    },
+    {
+      "caption": "Deviation against angle of incidence graph for a prism",
+      "searchQuery": "angle of deviation vs angle of incidence graph prism"
+    }
+  ],
+  "keyPoints": [
+    "r₁ + r₂ = A and δ = i + e − A.",
+    "At minimum deviation i = e and r₁ = r₂ = A/2.",
+    "Prism formula n = sin[(A+δ_m)/2]/sin(A/2).",
+    "Thin prism: δ = (n − 1)A.",
+    "Violet deviates most, red least (dispersion)."
+  ],
+  "formulas": [
+    "$r_1+r_2=A$",
+    "$\\delta=i+e-A$",
+    "$n=\\dfrac{\\sin\\left(\\dfrac{A+\\delta_m}{2}\\right)}{\\sin\\left(\\dfrac{A}{2}\\right)}$",
+    "$\\delta=(n-1)A$ (small-angle prism)",
+    "$n_1\\sin i=n\\sin r_1$, $n\\sin r_2=\\sin e$"
+  ],
+  "examples": [
+    "A 60° prism of n = 1.5: at minimum deviation $\\frac{A+\\delta_m}{2}=\\sin^{-1}(1.5\\sin30°)=\\sin^{-1}(0.75)=48.6°$, so $\\delta_m=2(48.6)-60=37.2°$.",
+    "Thin prism of A = 5° and n = 1.5: $\\delta=(1.5-1)\\times5=2.5°$.",
+    "If A = 60° and δ_m = 40°, then $n=\\dfrac{\\sin50°}{\\sin30°}=\\dfrac{0.766}{0.5}=1.532$.",
+    "At the first face with i = 50° and n = 1.5: $\\sin r_1=\\dfrac{\\sin50°}{1.5}=0.511\\Rightarrow r_1=30.7°$; then $r_2=60-30.7=29.3°$ and $\\sin e=1.5\\sin29.3°=0.734\\Rightarrow e=47.2°$; $\\delta=50+47.2-60=37.2°$."
+  ],
+  "mcqs": [
+    "At minimum deviation, the ray inside the prism is: (a) perpendicular to the base (b) parallel to the base (c) along the base (d) along the normal — Answer: (b).",
+    "For a prism r₁ + r₂ equals: (a) δ (b) A (c) i (d) 90° — Answer: (b).",
+    "The prism formula n = sin[(A+δ_m)/2]/sin(A/2) is valid: (a) always (b) at minimum deviation (c) at grazing incidence (d) for thin prisms only — Answer: (b).",
+    "For a thin prism the deviation is: (a) (n−1)A (b) nA (c) n/A (d) A/n — Answer: (a).",
+    "In dispersion by a prism, the colour deviated most is: (a) red (b) yellow (c) violet (d) green — Answer: (c)."
+  ]
+}

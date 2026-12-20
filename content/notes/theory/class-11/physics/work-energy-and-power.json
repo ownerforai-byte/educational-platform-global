@@ -1,0 +1,189 @@
+{
+  "title": "Work, Energy and Power — Work–Energy Theorem, Conservation and Collisions",
+  "confusion": [
+    "❌ 'A force always does work.' ✅ $W=Fd\\cos\\theta$ — the work is zero when the force is perpendicular to the displacement (a coolie pushing a load upward while walking horizontally does no work against gravity).",
+    "❌ 'Negative work means energy is destroyed.' ✅ Negative work means energy is transferred *out* of the body — friction converts it into heat.",
+    "❌ 'Kinetic energy doubles when momentum doubles.' ✅ $KE=\\dfrac{p^{2}}{2m}$, so doubling $p$ quadruples the kinetic energy.",
+    "❌ 'Potential energy belongs to a single object.' ✅ Potential energy is a property of the *system* — the Earth–ball pair, or the spring–block pair.",
+    "❌ 'Momentum is lost in an inelastic collision.' ✅ Momentum is conserved in **every** collision; it is the kinetic energy that is not.",
+    "❌ 'Energy is destroyed in an inelastic collision.' ✅ Total energy is conserved — the missing kinetic energy appears as heat, sound and permanent deformation.",
+    "❌ 'Conservative forces conserve momentum.' ✅ They conserve *mechanical energy*; momentum conservation is a separate law.",
+    "❌ 'Power and energy are the same quantity.' ✅ Power is the *rate* of doing work ($P=W/t$), measured in watts; energy is measured in joules."
+  ],
+  "notes": [
+    "**Work done by a constant force:** $W=\\vec F\\cdot\\vec d=Fd\\cos\\theta$ — a **scalar**, SI unit joule (J). It is positive when the force has a component along the displacement ($\\theta<90°$), zero when $\\theta=90°$, and negative when the force opposes the motion ($\\theta>90°$, e.g. friction or braking).",
+    "**Work done by a variable force:** the force is not constant, so we add the small elements $dW=F\\,dx$: the total work is the **area under the F–x graph**, $W=\\int_{x_1}^{x_2}F\\,dx$. For a spring obeying Hooke's law $F=kx$ the area is a triangle, giving $W=\\tfrac12kx^{2}$.",
+    "**Kinetic energy and the work–energy theorem:** $KE=\\tfrac12mv^{2}=\\dfrac{p^{2}}{2m}$; the net work done on a body equals its change of kinetic energy, $W_{\\rm net}=\\tfrac12mv^{2}-\\tfrac12mu^{2}$. Only the *net* force counts — friction enters with a negative sign.",
+    "**Potential energy:** gravitational $PE=mgh$ (near the Earth's surface); elastic $PE=\\tfrac12kx^{2}$ in a stretched spring. In general $PE$ is defined through the work done against a conservative force, $U=-\\int F\\,dr$, with its zero chosen arbitrarily.",
+    "**Conservation of mechanical energy:** when only conservative forces act, $KE+PE=\\text{constant}$, so $mgh_1+\\tfrac12mu_1^{2}=mgh_2+\\tfrac12mu_2^{2}$. For a body released from height $h$ this gives $v=\\sqrt{2gh}$, independent of the mass and of the path (ramp, straight drop or pendulum).",
+    "**Conservative versus non-conservative forces:** for a conservative force (gravity, spring, electrostatic) the work is *path-independent* and the round-trip work is zero; for a non-conservative force (friction, viscosity, air drag) the work depends on the path and is always negative around a closed loop, appearing as heat inside the body.",
+    "**Power:** $P=\\dfrac{W}{t}=\\vec F\\cdot\\vec v$ — the rate of transferring energy; SI unit watt (W = J s⁻¹). Useful multiples: $1\\ \\text{hp}=746\\ \\text{W}$ and $1\\ \\text{kWh}=3.6\\times10^{6}\\ \\text{J}$. Efficiency $\\eta=\\dfrac{\\text{useful output}}{\\text{total input}}\\times100\\%$.",
+    "**Impulse and momentum link:** impulse $\\vec J=\\vec F\\Delta t=\\Delta\\vec p$; for a constant force the work–energy theorem and Newton's second law are two readings of the same dynamics — $W_{\\rm net}=\\Delta KE$ follows from $F=ma$ plus $v^{2}=u^{2}+2as$.",
+    "**Collisions:** total momentum is conserved in every collision ($m_1u_1+m_2u_2=m_1v_1+m_2v_2$). In an **elastic** collision kinetic energy is also conserved and the coefficient of restitution $e=1$; in a **perfectly inelastic** collision the bodies stick together ($e=0$) and the kinetic energy lost is $\\Delta KE=\\dfrac{m_1m_2(u_1-u_2)^{2}}{2(m_1+m_2)}$; in a partly inelastic collision $0<e<1$.",
+    "**Coefficient of restitution and bounce height:** $e=\\dfrac{\\text{speed of separation}}{\\text{speed of approach}}=\\dfrac{v_2-v_1}{u_1-u_2}$; a ball dropped from height $h_0$ rebounds to $h_n=e^{2n}h_0$ after $n$ bounces, so $e=\\sqrt{h_1/h_0}$.",
+    "**Special elastic results in one dimension (target at rest):** $v_1=\\dfrac{m_1-m_2}{m_1+m_2}u_1$ and $v_2=\\dfrac{2m_1}{m_1+m_2}u_1$. Equal masses simply exchange velocities; a very light ball striking a heavy wall rebounds with nearly the same speed."
+  ],
+  "tables": [
+    {
+      "caption": "Work, energy and power in one place",
+      "headers": [
+        "Quantity",
+        "Formula",
+        "Unit"
+      ],
+      "rows": [
+        [
+          "Work by a constant force",
+          "W = F s cos θ",
+          "joule (J)"
+        ],
+        [
+          "Work by a variable force",
+          "W = ∫F dx (area under F–x graph)",
+          "joule (J)"
+        ],
+        [
+          "Kinetic energy",
+          "½ m v²  =  p²/2m",
+          "joule (J)"
+        ],
+        [
+          "Gravitational potential energy",
+          "m g h",
+          "joule (J)"
+        ],
+        [
+          "Elastic potential energy",
+          "½ k x²",
+          "joule (J)"
+        ],
+        [
+          "Power",
+          "P = W / t = F v",
+          "watt (W)"
+        ],
+        [
+          "Work–energy theorem",
+          "W_net = ΔKE",
+          "joule (J)"
+        ],
+        [
+          "Impulse",
+          "J = F Δt = Δp",
+          "N s"
+        ]
+      ]
+    },
+    {
+      "caption": "Types of collision",
+      "headers": [
+        "Type",
+        "Momentum",
+        "Kinetic energy",
+        "Coefficient of restitution e",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Elastic",
+          "conserved",
+          "conserved",
+          "e = 1",
+          "colliding steel balls, molecules of an ideal gas"
+        ],
+        [
+          "Partly inelastic",
+          "conserved",
+          "partly lost",
+          "0 < e < 1",
+          "a rubber ball bouncing to a lower height"
+        ],
+        [
+          "Perfectly inelastic",
+          "conserved",
+          "maximum loss",
+          "e = 0",
+          "a bullet embedding in a block; bodies that stick and move together"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve with the work-energy theorem instead of forces",
+      "steps": [
+        "Choose the two states you care about and find the kinetic energy of each.",
+        "List every force that does work between them: gravity, friction, applied force, normal.",
+        "Sum the work with correct signs; friction is negative and a perpendicular normal does none.",
+        "Equate net work to the change in kinetic energy and solve for the unknown."
+      ]
+    },
+    {
+      "label": "Decide whether mechanical energy is conserved",
+      "steps": [
+        "List the forces that do work during the motion.",
+        "If only conservative forces act, mechanical energy is conserved.",
+        "If friction or an applied push acts, use the work-energy theorem with those terms instead.",
+        "State the reasoning in the answer, not just the final number."
+      ]
+    },
+    {
+      "label": "Handle a collision numerical",
+      "steps": [
+        "Write momentum conservation with signs along the line of motion and solve for the unknown velocity.",
+        "Decide the type: elastic (also conserve KE or use e = 1) or perfectly inelastic (common final velocity).",
+        "For an elastic collision between two bodies use v₁ = (m₁−m₂)u₁/(m₁+m₂) and v₂ = 2m₁u₁/(m₁+m₂).",
+        "Compute the kinetic energy before and after to state the energy lost, and quote the unit with the answer."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Area under the force–displacement graph equals the work done",
+      "searchQuery": "force displacement graph area work done spring physics diagram"
+    },
+    {
+      "caption": "Energy conversion along a curved track — PE to KE with friction",
+      "searchQuery": "energy conservation curved track diagram physics class 11"
+    },
+    {
+      "caption": "Before and after an elastic and a perfectly inelastic collision",
+      "searchQuery": "elastic and perfectly inelastic collision diagram before after physics"
+    }
+  ],
+  "keyPoints": [
+    "Work is done only when the force has a component along the displacement.",
+    "Kinetic energy is always positive ($KE=p^{2}/2m$); potential energy is defined relative to a chosen zero.",
+    "Power measures how fast work is done, not how much.",
+    "Mechanical energy is conserved only when conservative forces act alone; friction always removes mechanical energy.",
+    "Momentum is conserved in every collision; kinetic energy only in elastic collisions.",
+    "The coefficient of restitution runs from e = 1 (elastic) to e = 0 (perfectly inelastic)."
+  ],
+  "formulas": [
+    "W = F s cos θ",
+    "W = ∫F dx (area under the F–x graph)",
+    "KE = ½mv², and in terms of momentum KE = p²/2m",
+    "PE (gravitational) = mgh;  elastic PE = ½kx²",
+    "Work–energy theorem: W_net = ½mv² − ½mu²",
+    "P = W/t = Fv;  1 kWh = 3.6 × 10⁶ J",
+    "Efficiency = useful output / total input × 100%",
+    "Elastic collision: v₁ = (m₁−m₂)u₁/(m₁+m₂),  v₂ = 2m₁u₁/(m₁+m₂)",
+    "Perfectly inelastic: v = (m₁u₁ + m₂u₂)/(m₁+m₂);  ΔKE = m₁m₂(u₁−u₂)²/[2(m₁+m₂)]",
+    "Coefficient of restitution e = (v₂−v₁)/(u₁−u₂) = √(h₁/h₀)"
+  ],
+  "examples": [
+    "A 2 kg body moving at 3 m/s has KE = 9 J.",
+    "Lifting 10 kg by 2 m does 196 J of work against gravity.",
+    "A 60 W bulb left on for 2 hours uses 0.12 kWh.",
+    "A 25 N force pulls a crate 8 m at 60° to the floor: $W=25\\times8\\times\\cos60°=100\\ \\text{J}$.",
+    "A 0.5 kg ball dropped from 5 m rebounds to 3.2 m: $e=\\sqrt{3.2/5}=0.8$ and $36\\%$ of the kinetic energy is lost.",
+    "A 10 g bullet at 400 m s⁻¹ embeds in a 2 kg block: $v=\\dfrac{0.01\\times400}{2.01}=1.99\\ \\text{m s}^{-1}$ and about 900 J becomes heat."
+  ],
+  "mcqs": [
+    "If momentum doubles, kinetic energy becomes: (a) double (b) same (c) four times (d) half — Answer: (c), because KE = p²/2m.",
+    "Work done by a force perpendicular to displacement is: (a) maximum (b) negative (c) zero (d) infinite — Answer: (c).",
+    "The unit of power in SI is: (a) joule (b) newton (c) watt (d) pascal — Answer: (c).",
+    "In a perfectly inelastic collision: (a) only momentum is conserved (b) only energy is conserved (c) momentum and total energy are conserved (d) neither is conserved — Answer: (c).",
+    "The work done by friction on a block sliding on a rough floor is: (a) positive (b) negative (c) zero (d) equal to the weight — Answer: (b)."
+  ]
+}

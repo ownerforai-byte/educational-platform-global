@@ -1,0 +1,171 @@
+{
+  "title": "Rate of Heat Flow — Conduction, Convection, Radiation and the Stefan–Boltzmann Law",
+  "confusion": [
+    "❌ 'Conduction needs bulk motion of the material.' ✅ Conduction transfers energy by molecular vibration (and free electrons) without bulk motion; *convection* is the bulk motion mechanism.",
+    "❌ 'A good conductor has a low thermal conductivity.' ✅ Conductivity k is large for metals (e.g. copper 401 W m⁻¹ K⁻¹) and small for insulators (wool 0.04).",
+    "❌ 'A black body absorbs only black light.' ✅ A black body absorbs radiation of **all** wavelengths completely (absorptivity = 1); it appears black because it reflects nothing.",
+    "❌ 'Stefan's law says the radiated power ∝ T.' ✅ Power ∝ T⁴ (the absolute temperature raised to the fourth power).",
+    "❌ 'Heat flow stops in steady state.' ✅ In steady state the temperature profile stops changing, but heat continues to flow at a constant rate."
+  ],
+  "notes": [
+    "**Conduction:** heat flows by molecular vibration and free electrons without bulk motion. **Fourier's law:** $\\dfrac{Q}{t}=kA\\dfrac{(\\theta_1-\\theta_2)}{L}$ where k is the **thermal conductivity** (W m⁻¹ K⁻¹). Steady state: the temperature falls linearly along a uniform rod, and for a composite slab the flux is the same in every layer, so $\\dfrac{\\Delta\\theta}{L/k}$ (thermal resistance) adds in series.",
+    "**Measuring k — Searle's method:** a metal bar has one end in steam and the other in a water jacket; when steady state is reached the copper calorimeter water's heating rate gives the heat flux $Q/t=mc\\,d\\theta/dt$, and $k=\\dfrac{(dQ/dt)L}{A(\\theta_1-\\theta_2)}$. The slab may be a previously calibrated \"good conductor\" and the unknown a \"poor conductor\" in series.",
+    "**Convection:** bulk transfer of heat by the motion of a heated fluid. **Natural convection:** warmer, less dense fluid rises (density-driven); **forced convection:** a pump or fan drives the fluid. Rate $\\propto A(\\Delta T)^{n}$ ($n\\approx\\dfrac54$ for free convection). Examples: sea breeze, land breeze, trade winds, monsoon, the cooling of a car engine by water.",
+    "**Radiation:** all bodies above 0 K emit electromagnetic energy — **no medium required**. The rate depends on area, temperature and nature of the surface (black vs shiny). **Ideal radiator (black body):** perfect absorber and emitter, emissivity $e=1$; a real surface has $e<1$ (shiny silver ≈0.02).",
+    "**Black-body radiation:** a black body absorbs and re-emits all wavelengths; its spectrum (intensity vs wavelength) has a peak whose wavelength shifts to shorter $\\lambda$ as T rises — **Wien's displacement law** $\\lambda_{\\max}T=b=2.898\\times10^{-3}\\ \\text{m K}$. Energy distribution: the total output grows rapidly as T⁴.",
+    "**Stefan–Boltzmann law:** the energy radiated per second per unit area by a black body is $\\dfrac{E}{At}=\\sigma T^{4}$ with $\\sigma=5.67\\times10^{-8}\\ \\text{W m}^{-2}\\text{K}^{-4}$. For a real surface of area A and emissivity e, $\\dfrac{Q}{t}=e\\sigma AT^{4}$. Net loss to surroundings at $T_0$: $\\dfrac{Q}{t}=e\\sigma A(T^{4}-T_0^{4})$.",
+    "**Uses and examples:** thermos flask (vacuum + silvered walls + insulated lid blocks all three modes), greenhouse effect, solar cooker, infrared lamps, the Sun's surface temperature from $\\lambda_{\\max}$."
+  ],
+  "tables": [
+    {
+      "caption": "Comparison of the three modes of heat transfer",
+      "headers": [
+        "Feature",
+        "Conduction",
+        "Convection",
+        "Radiation"
+      ],
+      "rows": [
+        [
+          "Mechanism",
+          "Molecular vibration / free electrons",
+          "Bulk motion of fluid",
+          "Electromagnetic waves"
+        ],
+        [
+          "Medium",
+          "Needs matter in contact",
+          "Needs a fluid",
+          "No medium needed"
+        ],
+        [
+          "Rate law",
+          "Q/t = kAΔθ/L",
+          "Q/t ∝ A(Δθ)^(5/4) (natural)",
+          "Q/t = eσA(T⁴ − T₀⁴)"
+        ],
+        [
+          "Steady state",
+          "linear temperature gradient",
+          "continuous circulation",
+          "independent of medium"
+        ],
+        [
+          "Best in",
+          "metals",
+          "liquids and gases",
+          "vacuum / space"
+        ]
+      ]
+    },
+    {
+      "caption": "Thermal conductivities (W m⁻¹ K⁻¹)",
+      "headers": [
+        "Material",
+        "k"
+      ],
+      "rows": [
+        [
+          "Silver",
+          "429"
+        ],
+        [
+          "Copper",
+          "401"
+        ],
+        [
+          "Steel",
+          "50"
+        ],
+        [
+          "Glass",
+          "0.8"
+        ],
+        [
+          "Water",
+          "0.6"
+        ],
+        [
+          "Wood",
+          "0.15"
+        ],
+        [
+          "Wool / fibreglass",
+          "0.04"
+        ],
+        [
+          "Air",
+          "0.026"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a conduction numerical",
+      "steps": [
+        "Identify the geometry: rod or slab of length L, area A, end temperatures θ₁ and θ₂.",
+        "Apply Fourier's law Q/t = kA(θ₁ − θ₂)/L.",
+        "For slabs in series use thermal resistance R = L/kA; the same heat flux passes through each layer.",
+        "Check the unit: W for a rate of heat flow."
+      ]
+    },
+    {
+      "label": "Solve a radiation (Stefan) numerical",
+      "steps": [
+        "Convert all temperatures to kelvin: T(K) = θ(°C) + 273.",
+        "Use q = eσAT⁴ for emission, or eσA(T⁴ − T₀⁴) for net loss.",
+        "Take σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴ and e ≤ 1.",
+        "For a sphere use A = 4πr²; for the Sun, solve for T from λ_max T = 2.898 × 10⁻³ m K."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Steady-state temperature profile along a composite rod (linear in each slab)",
+      "searchQuery": "thermal conductivity composite rod steady state temperature gradient diagram"
+    },
+    {
+      "caption": "Searle's method apparatus for thermal conductivity",
+      "searchQuery": "Searle's method thermal conductivity apparatus diagram class 11"
+    },
+    {
+      "caption": "Convection currents in a heated room and sea breeze circulation",
+      "searchQuery": "natural convection sea breeze diagram heat transfer"
+    },
+    {
+      "caption": "Black-body radiation curve with Wien displacement peaks",
+      "searchQuery": "black body radiation intensity wavelength graph Wien displacement law"
+    }
+  ],
+  "keyPoints": [
+    "Fourier's law: Q/t = kA(θ₁ − θ₂)/L; steady state gives a linear temperature gradient.",
+    "Conduction moves no mass; convection moves mass; radiation needs no medium.",
+    "Stefan–Boltzmann: emitted power ∝ T⁴; net loss ∝ (T⁴ − T₀⁴).",
+    "Wien's displacement law: λ_max T = 2.898 × 10⁻³ m K.",
+    "A black body has e = 1 and is the perfect absorber and emitter."
+  ],
+  "formulas": [
+    "$\\dfrac{Q}{t}=kA\\dfrac{\\theta_1-\\theta_2}{L}$ (Fourier's law)",
+    "Thermal resistance $R=\\dfrac{L}{kA}$; series: $R=R_1+R_2$",
+    "$\\dfrac{Q}{t}=e\\sigma AT^{4}$ (Stefan–Boltzmann)",
+    "$\\dfrac{Q}{t}=e\\sigma A(T^{4}-T_0^{4})$ (net radiation)",
+    "$\\lambda_{\\max}T=2.898\\times10^{-3}\\ \\text{m K}$ (Wien)",
+    "$\\sigma=5.67\\times10^{-8}\\ \\text{W m}^{-2}\\text{K}^{-4}$",
+    "$\\dfrac{d\\theta}{dt}=\\dfrac{k}{\\rho c}\\dfrac{d^{2}\\theta}{dx^{2}}$ (heat diffusion)"
+  ],
+  "examples": [
+    "A copper rod of area 5 cm², length 1 m, ends at 100 °C and 0 °C: $Q/t = 401\\times5\\times10^{-4}\\times100/1 = 20\\ \\text{W}$.",
+    "A 2 mm glass window of area 2 m² with ΔT = 10 K: $Q/t = 0.8\\times2\\times10/0.002 = 8000\\ \\text{W}$ — double glazing (air gap) cuts this dramatically.",
+    "The Sun's surface: $\\lambda_{\\max}=500\\ \\text{nm}\\Rightarrow T=\\dfrac{2.898\\times10^{-3}}{5\\times10^{-7}}=5800\\ \\text{K}$.",
+    "A black body at 300 K: $E/At=\\sigma T^{4}=5.67\\times10^{-8}\\times(300)^{4}=459\\ \\text{W m}^{-2}$.",
+    "Net loss of a 1000 K black surface of 0.5 m² in 300 K surroundings: $e\\sigma A(T^4-T_0^4)=1\\times5.67\\times10^{-8}\\times0.5\\times(10^{12}-8.1\\times10^{9})=2.81\\times10^{4}\\ \\text{W}$."
+  ],
+  "mcqs": [
+    "Heat transfer in a vacuum takes place by: (a) conduction (b) convection (c) radiation (d) all three — Answer: (c).",
+    "The SI unit of thermal conductivity is: (a) W m⁻¹ K⁻¹ (b) W m⁻² K⁻¹ (c) J kg⁻¹ K⁻¹ (d) W K⁻¹ — Answer: (a).",
+    "An ideal black body has emissivity: (a) 0 (b) 0.5 (c) 1 (d) infinite — Answer: (c).",
+    "According to Stefan's law the radiated power is proportional to: (a) T (b) T² (c) T⁴ (d) 1/T — Answer: (c).",
+    "Wien's displacement law states that: (a) λ_max ∝ T (b) λ_max T = constant (c) λ_max ∝ T² (d) λ_max T⁴ = constant — Answer: (b)."
+  ]
+}

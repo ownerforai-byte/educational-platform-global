@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — field and potential of two point charges",
+  "unitSlug": "electrostatics",
+  "topicSlug": "",
+  "topicTitle": "Electric potential and potential difference",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Two charges $q_1=+4\\ \\mu\\text{C}$ and $q_2=+4\\ \\mu\\text{C}$ are placed $0.20\\ \\text{m}$ apart in air. Find (a) the electric field at the midpoint, (b) the potential at the midpoint and (c) the work done to bring a $1\\ \\mu\\text{C}$ charge from infinity to that point.",
+    "**Given →** $q_1=q_2=4\\times10^{-6}$ C, $r=0.10$ m to the midpoint from each.",
+    "**Formula →** $E=\\dfrac{kq}{r^{2}}$ (vector); $V=\\dfrac{kq}{r}$ (scalar sum); $W=qV$.",
+    "**Working (a) →** each field has magnitude $E_1=9\\times10^{9}\\times\\dfrac{4\\times10^{-6}}{0.01}=3.6\\times10^{6}\\ \\text{N C}^{-1}$, but they are **equal and opposite** at the midpoint → $\\vec E=0$.\n**Working (b) →** $V=\\dfrac{9\\times10^{9}\\times4\\times10^{-6}}{0.10}\\times2=7.2\\times10^{5}\\ \\text{V}$.",
+    "**Working (c) →** $W=qV=1\\times10^{-6}\\times7.2\\times10^{5}=0.72\\ \\text{J}$.",
+    "**Answer →** (a) $E=\\mathbf{0}$; (b) $V=\\mathbf{7.2\\times10^{5}\\ \\text{V}}$; (c) $W=\\mathbf{0.72\\ \\text{J}}$. Note the important lesson: **E can be zero where V is not** — fields add as vectors, potentials as scalars."
+  ],
+  "type": "example",
+  "order": 1
+}

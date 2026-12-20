@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Combined gas law",
+  "unitSlug": "states-of-matter",
+  "topicSlug": "ideal-gas-combined-law",
+  "topicTitle": "Combined gas law application",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A gas occupies 2.0 dm³ at 27°C and 1.0 atm. What volume will it occupy at 127°C and 2.0 atm? Identify the law used.",
+    "**Given →** $P_1=1.0\\ atm$, $V_1=2.0\\ dm^3$, $T_1=27+273=300\\ K$; $P_2=2.0\\ atm$, $T_2=127+273=400\\ K$; find $V_2$.",
+    "**Formula →** Combined gas law: $\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}\\Rightarrow V_2=V_1\\times\\dfrac{P_1}{P_2}\\times\\dfrac{T_2}{T_1}$",
+    "**Working →** $V_2=2.0\\times\\dfrac{1.0}{2.0}\\times\\dfrac{400}{300}=2.0\\times0.5\\times1.333=1.33\\ dm^3$. Doubling the pressure halves the volume (Boyle effect); heating 300 K → 400 K expands it by 4/3 (Charles effect); combined factor $=\\dfrac{1}{2}\\times\\dfrac{4}{3}=\\dfrac{2}{3}$.",
+    "**Answer →** $V_2 \\approx \\mathbf{1.33\\ dm^3}$ (combined gas law, temperatures in kelvin)"
+  ],
+  "type": "example",
+  "order": 1
+}

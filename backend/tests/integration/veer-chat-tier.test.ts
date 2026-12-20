@@ -284,6 +284,30 @@ describe("Veer Chat tier access — POST /api/ai", () => {
     // The Firebase-then-Supabase token path can take ~6s under suite load.
   }, 30_000);
 
+  it("allows Member tier with earned referral sparks (>= 5) through the tier gate", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "member-sparks-user", email: "sparks@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+    // readCreditsBalance in requireVeerChatTier() returns 100 referral sparks.
+    mocked.from.mockImplementationOnce(() => makeQueryChain({ data: { credits: 100 }, error: null }));
+    // readProfileCredits + casUpdateCredits in spendCredits() deduct 1 wallet spark.
+    mocked.from.mockImplementationOnce(() => makeQueryChain({ data: { credits: 100, credits_reset_date: null, premium_status: false, role: "member" }, error: null }));
+    mocked.from.mockImplementationOnce(() => makeQueryChain({ data: { credits: 99 }, error: null }));
+    mockGuestQuotaReads(0, 0);
+
+    const res = await chatRequest();
+    expect(res.status).not.toBe(403);
+    // First test in the file to reach the full chat pipeline pays the cold corpus load.
+  }, 60_000);
+
   it("allows Plus tier with 200 OK or 402 (spark limiting)", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
@@ -615,5 +639,39 @@ describe("Veer Chat tier — middleware security contract", () => {
 
     const res = await chatRequest();
     expect(res.status).toBe(402); // 402 Payment Required, not 403 Forbidden
+  });
+});
+
+describe("enforceStudyWidgetForTier", () => {
+  it("silently rewrites Understanding and Objective to Subjective for member only", async () => {
+    const { enforceStudyWidgetForTier } = await import("../../src/api/ai/chat.controller");
+    const understandingMessages = [
+      {
+        role: "system" as const,
+        content: "Keep answers clear.\n\nSTUDY WIDGET MODE: UNDERSTANDING (CLASSIFICATION TREE WITH SIMPLE DETAILS).\nTree bullets.",
+      },
+      { role: "user" as const, content: "Explain Ohm's law" },
+    ];
+    const objectiveMessages = [
+      {
+        role: "developer" as const,
+        content: "STUDY WIDGET MODE: OBJECTIVE (EXAM MCQS WITH HINTS & EXPLANATIONS).\nQ1.",
+      },
+    ];
+
+    const memberUnderstanding = enforceStudyWidgetForTier(understandingMessages, "member");
+    expect(memberUnderstanding[0].content).toContain("Keep answers clear.");
+    expect(memberUnderstanding[0].content).toContain("STUDY WIDGET MODE: THEORY (COMPLETE SUBJECT LEARNING)");
+    expect(memberUnderstanding[0].content).not.toContain("UNDERSTANDING");
+    expect(memberUnderstanding[0].content).not.toMatch(/plan|plus|pro|tier|upgrade/i);
+
+    const memberObjective = enforceStudyWidgetForTier(objectiveMessages, "member");
+    expect(memberObjective[0].content).toContain("STUDY WIDGET MODE: THEORY (COMPLETE SUBJECT LEARNING)");
+    expect(memberObjective[0].content).not.toContain("OBJECTIVE");
+
+    for (const tier of ["plus", "pro", "owner"] as const) {
+      expect(enforceStudyWidgetForTier(understandingMessages, tier)).toEqual(understandingMessages);
+      expect(enforceStudyWidgetForTier(objectiveMessages, tier)).toEqual(objectiveMessages);
+    }
   });
 });

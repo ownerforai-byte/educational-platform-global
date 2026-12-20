@@ -1,0 +1,20 @@
+{
+  "title": "Differential Equations (XII) — Worked Examples",
+  "unitSlug": "differential-equations",
+  "topicSlug": "differential-equations-worked-examples",
+  "topicTitle": "Worked examples: formation, separable, homogeneous, linear and applications",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (formation).** Family $y = A e^{2x} + B e^{-x}$: two constants → second order. $y' = 2Ae^{2x} - Be^{-x}$, $y'' = 4Ae^{2x} + Be^{-x}$. Note $y'' - y' = 2Ae^{2x} + 2Be^{-x}$… cleaner: the characteristic roots 2 and −1 give $(D-2)(D+1)y = 0$: $y'' - y' - 2y = 0$. Verify by substituting: $y'' - y' - 2y = (4Ae^{2x} + Be^{-x}) - (2Ae^{2x} - Be^{-x}) - 2(Ae^{2x} + Be^{-x}) = e^{2x}(4-2-2)A + e^{-x}(1+1-2)B = 0$ ✓.",
+    "**Example 2 (separable with lost solution).** $\\frac{dy}{dx} = y^2 - 1$: $\\frac{dy}{y^2 - 1} = dx$ → $\\frac12\\ln\\left|\\frac{y-1}{y+1}\\right| = x + C$. Constant solutions $y = \\pm1$ were lost in the division: they must be listed separately.",
+    "**Example 3 (homogeneous).** $\\frac{dy}{dx} = \\frac{y^2 + x^2}{2xy}$: $y = vx$ → $v + xv' = \\frac{v^2 + 1}{2v}$ → $xv' = \\frac{1 - v^2}{2v}$ → $\\frac{2v\\,dv}{1 - v^2} = \\frac{dx}{x}$ → $-\\ln|1 - v^2| = \\ln|x| + C$ → $x(1 - v^2) = K$ → $x\\left(1 - \\frac{y^2}{x^2}\\right) = K$ → $x^2 - y^2 = Kx$.",
+    "**Example 4 (linear IF).** $\\frac{dy}{dx} - \\frac{2y}{x} = x^3$ ($x > 0$): $P = -\\frac2x$, $IF = e^{-2\\ln x} = x^{-2}$. Then $(y x^{-2})' = x \\Rightarrow yx^{-2} = \\frac{x^2}{2} + C \\Rightarrow y = \\frac{x^4}{2} + Cx^2$.",
+    "**Example 5 (initial value).** From Example 4 with $y(1) = 2$: $2 = \\frac12 + C \\Rightarrow C = \\frac32$: $y = \\frac{x^4}{2} + \\frac{3x^2}{2}$.",
+    "**Example 6 (linear with trig IF).** $\\frac{dy}{dx} + y\\tan x = \\sec x$: $\\int P\\,dx = -\\ln|\\cos x|$, $IF = \\sec x$. Then $(y\\sec x)' = \\sec^2 x \\Rightarrow y\\sec x = \\tan x + C \\Rightarrow y = \\sin x + C\\cos x$.",
+    "**Example 7 (growth with two data points).** Bacteria 100 → 400 in 3 hours: $400 = 100e^{3k} \\Rightarrow k = \\frac{\\ln 4}{3}$. After 6 hours: $N = 100 e^{6k} = 100\\cdot16 = 1600$ (doubling every 1.5 h).",
+    "**Example 8 (cooling).** $T_0 = 100$, room 25, after 10 min $T = 70$: $70 - 25 = 75e^{-10k} \\Rightarrow k = \\frac{\\ln(75/45)}{10}$. Find $T$ at 20 min: $T = 25 + 75e^{-20k} = 25 + 75\\left(\\frac{45}{75}\\right)^2 = 25 + 27 = 52°$.",
+    "**Example 9 (verify a solution).** Check $y = e^{x}(\\sin x)$ solves $y'' - 2y' + 2y = 0$: $y' = e^x(\\sin x + \\cos x)$, $y'' = e^x(2\\cos x)$; $y'' - 2y' + 2y = e^x[2\\cos x - 2\\sin x - 2\\cos x + 2\\sin x] = 0$ ✓."
+  ],
+  "type": "example",
+  "order": 1
+}

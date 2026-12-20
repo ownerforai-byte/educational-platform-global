@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Modern Physics (Class 12, NEB numericals)",
+  "unitSlug": "modern-physics",
+  "notes": [
+    "**Q1.** Light of wavelength 500 nm falls on a metal of work function 2.0 eV. Find the maximum kinetic energy of the photoelectrons.\n**Answer:** $E=1242/500=2.48$ eV; $KE_{\\max}=2.48-2.0=\\mathbf{0.48\\ \\text{eV}=7.7\\times10^{-20}\\ \\text{J}}$.",
+    "**Q2.** Find the threshold wavelength for a metal of work function 2.5 eV.\n**Answer:** $\\lambda_0=\\dfrac{1242}{2.5}=\\mathbf{497\\ \\text{nm}}$.",
+    "**Q3.** Find the stopping potential when light of 400 nm falls on a metal of φ = 1.9 eV.\n**Answer:** $E=1242/400=3.105$ eV; $V_0=\\dfrac{3.105-1.9}{1}=\\mathbf{1.2\\ \\text{V}}$.",
+    "**Q4.** Find the de Broglie wavelength of an electron accelerated through 200 V.\n**Answer:** $\\lambda=\\dfrac{12.27}{\\sqrt{200}}=\\mathbf{0.868\\ \\text{\\AA}}$.",
+    "**Q5.** Find the de Broglie wavelength of a cricket ball of 200 g moving at 30 m s⁻¹.\n**Answer:** $\\lambda=\\dfrac{6.63\\times10^{-34}}{0.2\\times30}=\\mathbf{1.1\\times10^{-34}\\ \\text{m}}$ — far too small to observe.",
+    "**Q6.** Find the energy of the electron in the n = 3 orbit of hydrogen and the radius of that orbit.\n**Answer:** $E_3=-13.6/9=\\mathbf{-1.51\\ \\text{eV}}$; $r_3=0.53\\times9=\\mathbf{4.77\\ \\text{\\AA}}$.",
+    "**Q7.** Find the wavelength of the photon emitted in the transition n = 2 → n = 1 of hydrogen.\n**Answer:** $\\Delta E=13.6(1-\\tfrac14)=10.2$ eV; $\\lambda=\\dfrac{1242}{10.2}=\\mathbf{122\\ \\text{nm}}$ (Lyman UV).",
+    "**Q8.** Find the binding energy of a nucleus with a mass defect of 0.03 u.\n**Answer:** $BE=0.03\\times931.5=\\mathbf{27.9\\ \\text{MeV}}$.",
+    "**Q9.** The half-life of a radioactive sample is 5 years. What fraction remains after 15 years?\n**Answer:** 3 half-lives → $\\left(\\dfrac12\\right)^{3}=\\mathbf{\\dfrac18=12.5\\%}$.",
+    "**Q10.** A transistor has I_B = 20 µA and β = 100. Find I_C and I_E.\n**Answer:** $I_C=\\beta I_B=2\\ \\text{mA}$; $I_E=I_B+I_C=\\mathbf{2.02\\ \\text{mA}}$."
+  ],
+  "confusion": [
+    "❌ 'Using 1242/λ with λ in metres.' ✅ λ must be in nm for the 1242 eV·nm shortcut.",
+    "❌ 'Using h = 6.63 × 10⁻³⁴ with eV units.' ✅ Convert eV to J or use E(eV) = 1242/λ(nm).",
+    "❌ 'Forgetting the sign of Bohr energies.' ✅ E_n = −13.6/n² eV — negative for bound states."
+  ],
+  "keyPoints": [
+    "E(eV) = 1242/λ(nm) is the fast photon relation.",
+    "λ = 12.27/√V Å for electrons.",
+    "β = I_C/I_B for a transistor."
+  ],
+  "formulas": [
+    "$E=\\dfrac{hc}{\\lambda}$",
+    "$eV_0=h\\nu-\\phi$",
+    "$\\lambda=\\dfrac{h}{mv}$",
+    "$E_n=-\\dfrac{13.6}{n^{2}}$ eV"
+  ],
+  "practiceQuestions": [
+    "Find the energy of a photon of 620 nm light in eV.",
+    "What is the de Broglie wavelength of an electron moving at 10⁶ m s⁻¹?",
+    "Draw the truth table of a NAND gate."
+  ],
+  "examNotes": [
+    "State Einstein's photoelectric equation before substituting.",
+    "Draw the energy-level diagram for spectral transition questions."
+  ],
+  "summary": "Ten NEB-style numericals on the photoelectric effect, de Broglie wavelength, Bohr's atom, nuclear binding energy and logic gates."
+}

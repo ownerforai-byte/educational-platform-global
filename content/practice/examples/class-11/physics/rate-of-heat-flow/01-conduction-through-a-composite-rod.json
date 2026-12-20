@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — steady-state heat flow through a composite rod",
+  "unitSlug": "rate-of-heat-flow",
+  "topicSlug": "conduction-thermal-conductivity-and-measurement",
+  "topicTitle": "Conduction: thermal conductivity and measurement",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Two cylindrical rods of equal cross-sectional area $4.0\\ \\text{cm}^{2}$ are joined end to end. Rod A (copper, $k_1=400\\ \\text{W m}^{-1}\\text{K}^{-1}$, $L_1=0.20\\ \\text{m}$) and rod B (steel, $k_2=50\\ \\text{W m}^{-1}\\text{K}^{-1}$, $L_2=0.40\\ \\text{m}$). The free ends are held at $100°$C and $0°$C. Find (a) the heat current and (b) the junction temperature.",
+    "**Given →** $A=4.0\\times10^{-4}\\ \\text{m}^{2}$; $L_1=0.20$ m, $k_1=400$; $L_2=0.40$ m, $k_2=50$; $\\theta_1=100°$C, $\\theta_2=0°$C.",
+    "**Formula →** thermal resistance $R=\\dfrac{L}{kA}$; series $R_{\\rm tot}=R_1+R_2$; heat current $\\dfrac{Q}{t}=\\dfrac{\\Delta\\theta}{R_{\\rm tot}}$; junction $\\theta_j=\\theta_1-\\left(\\dfrac{Q}{t}\\right)R_1$.",
+    "**Working →** $R_1=\\dfrac{0.20}{400\\times4.0\\times10^{-4}}=1.25\\ \\text{K W}^{-1}$; $R_2=\\dfrac{0.40}{50\\times4.0\\times10^{-4}}=20.0\\ \\text{K W}^{-1}$; $R_{\\rm tot}=21.25\\ \\text{K W}^{-1}$.\n$\\dfrac{Q}{t}=\\dfrac{100}{21.25}=4.71\\ \\text{W}$; $\\theta_j=100-4.71\\times1.25=94.1°$C.",
+    "**Answer →** heat current $\\mathbf{4.7\\ \\text{W}}$; junction temperature $\\mathbf{94°C}$ — almost the whole 100 K drop occurs across the poor conductor (steel), since $R_2\\gg R_1$.",
+    "**Check →** across steel: $4.71\\times20=94.2$ K ✓ equals $94.1-0$ within rounding."
+  ],
+  "type": "example",
+  "order": 1
+}

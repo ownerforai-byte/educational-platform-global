@@ -144,6 +144,7 @@ class VeerChatViewModel private constructor(
         }
         hasRefreshedUser = true
         lastUserId = newUserId
+        com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.syncForUser(currentUser)
         _user.value = currentUser
         scope.launch {
             _online.value = repo.status().online
@@ -349,6 +350,9 @@ class VeerChatViewModel private constructor(
             return
         }
 
+        sessionStore?.let { store ->
+            com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.syncForUser(store.getUser())
+        }
         val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
         _messages.value = _messages.value +
             ChatMessage(role = ChatRole.USER, text = trimmed) +

@@ -1,0 +1,80 @@
+{
+  "title": "Reactivity toward nucleophilic addition vs substitution at the carbonyl carbon",
+  "unitSlug": "aldehydes-ketones-carboxylic-acids",
+  "topicSlug": "reactivity-vs-carbonyl-substitution",
+  "topicTitle": "Reactivity vs carbonyl substitution",
+  "relevance": 88,
+  "notes": [
+    "Each extra alkyl group on the carbonyl carbon lowers reactivity toward nucleophilic addition: alkyl groups donate electrons (+I), reducing the δ+ charge, and they physically block the approaching nucleophile (steric effect).",
+    "**Read the graph:** relative reactivity falls from 100 for HCHO (no substituents) to about 20 for CH₃CHO (one CH₃), about 4 for C₆H₅CHO (resonance-donating ring) and about 1 for CH₃COCH₃ (two CH₃ groups) — a steeply decreasing curve.",
+    "Hydration equilibrium constants follow the same trend: K_hydration ≈ 2 × 10³ for HCHO but only ≈ 1.4 × 10⁻³ for CH₃COCH₃ — a factor of about 10⁶, which is why formalin exists mostly as its hydrate while acetone barely hydrates.",
+    "Carboxylic acids and their derivatives sit at the far right (no addition): the –OH/–Cl lone pairs donate into the C=O by resonance and the reaction pathway becomes nucleophilic acyl **substitution** instead."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Relative reactivity toward nucleophilic addition decreases as the carbonyl carbon gains substituents",
+    "xLabel": "Carbonyl compound (increasing substitution / electron donation)",
+    "yLabel": "Relative reactivity toward Nu⁻ addition (HCHO = 100)",
+    "xUnit": "—",
+    "yUnit": "% of HCHO",
+    "curve": {
+      "type": "steeply decreasing curve (steric + electronic deactivation as alkyl/aryl groups replace H on the carbonyl carbon)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 100,
+      "label": "HCHO (0 substituents) = 100 — most electrophilic, least hindered carbonyl carbon"
+    },
+    "points": [
+      {
+        "x": 1,
+        "y": 100
+      },
+      {
+        "x": 2,
+        "y": 20
+      },
+      {
+        "x": 3,
+        "y": 8
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 0.1
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Alkyl groups increase reactivity by donating electrons to the carbonyl.' ✅ Alkyl +I donation reduces the δ+ charge on carbon, so it DECREASES the attraction for nucleophiles.",
+    "❌ 'Benzaldehyde is more reactive than benzophenone because of the ring.' ✅ Both rings deactivate; benzophenone has two aryl groups (more resonance donation + more crowding), so PhCHO > PhCOPh > PhCOPh-type dialkyl ketones react least.",
+    "❌ 'Carboxylic acids lie on this reactivity curve.' ✅ Acids/derivatives react by nucleophilic acyl substitution, not simple addition — resonance donation from –OH/–Cl shuts down addition."
+  ],
+  "keyPoints": [
+    "Reactivity order: HCHO > CH₃CHO > higher RCHO > C₆H₅CHO > CH₃COCH₃ > dialkyl/diaryl ketones.",
+    "Two causes: steric hindrance (crowding) and electronic deactivation (+I and +R donation).",
+    "K_hydration quantifies the trend: ~10³ for HCHO vs ~10⁻³ for acetone."
+  ],
+  "importantStatements": [
+    "The carbonyl carbon's electrophilicity falls as H atoms are replaced by alkyl (+I) or aryl (+R) groups, so the rate of nucleophilic addition decreases: $\\text{HCHO} > \\text{CH}_3\\text{CHO} > \\text{CH}_3\\text{COCH}_3$."
+  ],
+  "formulas": [
+    "$\\text{Nu}^- + \\text{R}_2\\text{C}=\\text{O} \\rightarrow \\text{R}_2\\text{C}(\\text{Nu})\\text{O}^-$",
+    "$K_{hyd}=\\dfrac{[\\text{R}_2\\text{C(OH)}_2]}{[\\text{R}_2\\text{C}=\\text{O}]}$",
+    "$\\text{rate} \\propto \\delta+ \\text{ on carbonyl C}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, estimate how much less reactive propanone is compared with ethanal.",
+    "Explain why formaldehyde exists largely as methanediol in water while acetone does not.",
+    "Sketch where an ester would lie on this reactivity axis and justify your position."
+  ],
+  "summary": "Relative reactivity toward nucleophilic addition falls steeply — from HCHO to acetone by a factor of about 100 and to diaryl ketones by 10³ — because added substituents block attack and donate electron density to the carbonyl carbon."
+}

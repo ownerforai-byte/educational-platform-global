@@ -1,0 +1,83 @@
+{
+  "title": "Hydrocarbons",
+  "confusion": [
+    "❌ 'Addition of HBr to propene always gives 2-bromopropane.' ✅ With peroxides present, HBr adds anti-Markovnikov (1-bromopropane) by a free-radical chain; only HBr shows the peroxide effect, not HCl or HI.",
+    "❌ 'Alkynes are more acidic than alkenes because they are unsaturated.' ✅ Acidity comes from the sp-hybridised C–H: 50% s-character holds the electron pair closer to carbon, so $RC≡CH > H₂C=CH₂ > H₃C-CH₃$ in acidity.",
+    "❌ 'Benzene decolourises bromine water like alkenes.' ✅ Benzene resists addition because of its aromatic stabilisation; it undergoes electrophilic substitution only with a halogen carrier (FeBr₃) catalyst.",
+    "❌ 'Degree of unsaturation counts only double bonds.' ✅ Each ring also counts as one degree: benzene C₆H₆ has DoU = 4 (3 π-bonds + 1 ring)."
+  ],
+  "notes": [
+    "**Classification and general formulae:** alkanes $C_nH_{2n+2}$ (saturated, sp³), alkenes $C_nH_{2n}$ (one C=C, sp²), alkynes $C_nH_{2n-2}$ (one C≡C, sp). Alkanes undergo free-radical substitution; alkenes and alkynes undergo addition; benzene undergoes electrophilic substitution.",
+    "**Preparation of alkanes:** from alkyl halides by reduction (Zn/H⁺ or Na in dry ether — Wurtz reaction gives R–R), by hydrogenation of alkenes (Ni), and from sodium salts of carboxylic acids by decarboxylation (Kolbe electrolysis context); laboratory methane: $CH_3COONa + NaOH \\xrightarrow{CaO,\\ \\Delta} CH_4 + Na_2CO_3$.",
+    "**Markovnikov's rule:** in addition of HX to an unsymmetrical alkene, H adds to the carbon bearing more hydrogens, so the halogen ends up on the more substituted carbon — via the more stable carbocation. Example: $CH_3-CH=CH_2 + HBr \\rightarrow CH_3-CHBr-CH_3$ (2-bromopropane).",
+    "**Peroxide (anti-Markovnikov) effect:** in presence of peroxides, HBr adds by a free-radical mechanism through the more stable secondary radical, giving 1-bromopropane from propene. HCl and HI do not show this effect (bond-energy reasons).",
+    "**Alkyne reactions:** terminal alkynes are weakly acidic ($RC≡CH + NaNH_2 \\rightarrow RC≡CNa$); hydration (HgSO₄/H₂SO₄) of alkynes gives ketones via the enol (Markovnikov); acidic $KMnO_4$ or ozonolysis cleaves multiple bonds to carboxylic acids.",
+    "**Degree of unsaturation (DoU):** $DoU = \\dfrac{2C+2+N-H}{2}$ — each unit is one ring or one π-bond (a triple bond = 2). For C₄H₆: DoU = (8+2−6)/2 = 2, consistent with one triple bond or two double bonds or a ring + double bond.",
+    "**Aromatic character of benzene:** planar cyclic ring, each carbon sp², six π-electrons delocalised over all six carbons (Hückel 4n+2, n=1); all C–C bonds equal (139 pm); resonance (delocalisation) energy ≈ 150 kJ mol⁻¹ makes benzene unusually stable and substitution-favoured over addition.",
+    "**Combustion analysis:** burning a hydrocarbon gives CO₂ and H₂O; masses of CO₂ give carbon and H₂O give hydrogen: g C = m(CO₂)×12/44; g H = m(H₂O)×2/18. For 4.4 g CO₂ and 1.8 g H₂O the compound has 1.2 g C and 0.2 g H — 0.1 mol C : 0.2 mol H = 1:2, empirical formula CH₂.",
+    "**IUPAC naming steps:** choose the longest chain containing the maximum number of multiple bonds; give the lowest locant to the principal functional group/unsaturation; name substituents alphabetically with minimum locants, e.g. 3-ethyl-2-methylpent-2-ene."
+  ],
+  "tables": [
+    {
+      "caption": "Characteristic reactions of the three hydrocarbon families",
+      "headers": [
+        "Family",
+        "General formula",
+        "Hybridisation",
+        "Characteristic reaction"
+      ],
+      "rows": [
+        [
+          "Alkane",
+          "CₙH₂ₙ₊₂",
+          "sp³",
+          "Free-radical substitution (e.g. CH₄ + Cl₂ — hv → CH₃Cl + HCl)"
+        ],
+        [
+          "Alkene",
+          "CₙH₂ₙ",
+          "sp²",
+          "Electrophilic addition — Markovnikov (HBr) or anti-Markovnikov with peroxide"
+        ],
+        [
+          "Alkyne",
+          "CₙH₂ₙ₋₂",
+          "sp",
+          "Addition (H₂, X₂, HX) and acidic salt formation of terminal alkynes"
+        ],
+        [
+          "Arene (benzene)",
+          "CₙH₂ₙ₋₆ (monocyclic)",
+          "sp² aromatic",
+          "Electrophilic substitution (nitration, halogenation with catalyst)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Apply Markovnikov vs peroxide rule",
+      "steps": [
+        "Check the reagent: only HX (specifically HBr) shows the peroxide effect.",
+        "No peroxide: add H to the carbon with more H's (via the more stable carbocation).",
+        "With peroxide: add via the more stable free radical — halogen ends on the less substituted carbon.",
+        "Draw the product and check carbon valency (four bonds each)."
+      ]
+    },
+    {
+      "label": "Get the empirical formula from combustion data",
+      "steps": [
+        "moles C = mass of CO₂ ÷ 44; moles H₂O × 2 = moles H.",
+        "If oxygen is present, get its mass by difference from the sample mass.",
+        "Divide all mole values by the smallest.",
+        "Scale to the simplest whole-number ratio."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Delocalised π-system of benzene",
+      "searchQuery": "benzene resonance delocalised pi electron ring diagram"
+    }
+  ]
+}

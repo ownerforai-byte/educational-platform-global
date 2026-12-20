@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,11 +10,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -57,6 +62,10 @@ data class BankRow(
     val id: String,
     val title: String,
     val meta: String,
+    val classDir: String = "",
+    val subject: String = "",
+    val unit: String = "",
+    val count: Int = 0,
 )
 
 private data class BankPage(
@@ -95,7 +104,49 @@ class ManifestBankViewModel @Inject constructor(
         this.unit = unit
         val access = studyAccessLevelFor(session.getUser())
         _state.value = ManifestBankUiState(access = access, kind = kind, loading = hasStudyLevel(access, StudyAccessLevel.PLUS))
-        if (hasStudyLevel(access, StudyAccessLevel.PLUS)) load(reset = true)
+        if (hasStudyLevel(access, StudyAccessLevel.PLUS)) {
+            if (kind == BankKind.FORMULAS) loadAllFormulas() else load(reset = true)
+        }
+    }
+
+    private fun loadAllFormulas() {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(loading = true, loadingMore = false, error = null, detailTitle = null)
+            val collected = mutableListOf<BankRow>()
+            var cursor: String? = null
+            var pages = 0
+            var anyCached = false
+            while (pages < 12) {
+                pages += 1
+                when (val page = repository.formulas(classDir, subject, unit, cursor)) {
+                    is ManifestBankRepository.Result.Fresh -> {
+                        collected += page.value.items.map { it.toRow() }
+                        cursor = page.value.nextCursor
+                        if (cursor == null) break
+                    }
+                    is ManifestBankRepository.Result.Cached -> {
+                        anyCached = true
+                        collected += page.value.items.map { it.toRow() }
+                        cursor = page.value.nextCursor
+                        if (cursor == null) break
+                    }
+                    is ManifestBankRepository.Result.Unavailable -> {
+                        if (collected.isEmpty()) {
+                            _state.value = _state.value.copy(loading = false, error = page.message)
+                            return@launch
+                        }
+                        break
+                    }
+                }
+            }
+            _state.value = _state.value.copy(
+                loading = false,
+                loadingMore = false,
+                fromCache = anyCached,
+                rows = collected,
+                nextCursor = cursor,
+            )
+        }
     }
 
     fun load(reset: Boolean = false) {
@@ -178,13 +229,53 @@ private fun MobilePyqItemDto.toRow() = BankRow(
     id = id,
     title = title,
     meta = listOf(classDir, subject, unit, year?.toString()).filterNotNull().joinToString(" · ") + " · $questionCount questions",
+    classDir = classDir,
+    subject = subject,
+    unit = unit.orEmpty(),
+    count = questionCount,
 )
 
 private fun MobileFormulaItemDto.toRow() = BankRow(
     id = id,
     title = title,
-    meta = listOf(classDir, subject, unit).filterNotNull().joinToString(" · ") + " · $formulaCount formulas",
+    meta = listOf(formatClassLabel(classDir), formatSubjectLabel(subject)).filter { it.isNotBlank() }.joinToString(" · ") + " · $formulaCount formulas",
+    classDir = classDir,
+    subject = subject,
+    unit = unit.orEmpty(),
+    count = formulaCount,
 )
+
+private val FORMULA_CLASS_FILTERS = listOf(
+    "" to "All",
+    "class-11" to "Class 11",
+    "class-12" to "Class 12",
+)
+
+private val FORMULA_SUBJECT_FILTERS = listOf(
+    "" to "All",
+    "physics" to "Physics",
+    "chemistry" to "Chemistry",
+    "biology" to "Biology",
+    "mathematics" to "Mathematics",
+    "english" to "English",
+    "nepali" to "Nepali",
+)
+
+private fun formatClassLabel(classDir: String): String = when (classDir.lowercase()) {
+    "class-11" -> "Class 11"
+    "class-12" -> "Class 12"
+    else -> classDir.replace("-", " ").replaceFirstChar { it.uppercase() }
+}
+
+private fun formatSubjectLabel(subject: String): String = when (subject.lowercase()) {
+    "physics" -> "Physics"
+    "chemistry" -> "Chemistry"
+    "biology" -> "Biology"
+    "mathematics" -> "Mathematics"
+    "english" -> "English"
+    "nepali" -> "Nepali"
+    else -> subject.replace("-", " ").replaceFirstChar { it.uppercase() }
+}
 
 @Composable
 fun ManifestBankScreen(
@@ -199,8 +290,14 @@ fun ManifestBankScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var query by remember { mutableStateOf("") }
+    var selectedClass by remember(classDir) { mutableStateOf(classDir.orEmpty()) }
+    var selectedSubject by remember(subject) { mutableStateOf(subject.orEmpty()) }
     val title = if (kind == BankKind.PYQS) "Past Year Questions" else "Formula Sheets"
-    val subtitle = if (kind == BankKind.PYQS) "NEB question banks with worked source material." else "Formula sheets by class, subject and syllabus unit."
+    val subtitle = if (kind == BankKind.PYQS) {
+        "NEB question banks with worked source material."
+    } else {
+        "All subjects classified by class and official NEB syllabus unit."
+    }
     LaunchedEffect(kind, classDir, subject, unit) { viewModel.open(kind, classDir, subject, unit) }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -216,9 +313,122 @@ fun ManifestBankScreen(
             state.error != null -> ProgressErrorCard("Bank unavailable", state.error ?: "Unknown error") { viewModel.load(reset = true) }
             state.detailTitle != null -> {
                 if (state.fromCache) ProgressOfflineBanner()
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    items(state.lines) { line -> MathText(line, modifier = Modifier.fillMaxWidth()) }
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(state.lines) { line ->
+                        if (line.startsWith("### ")) {
+                            Text(
+                                text = line.removePrefix("### ").trim(),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                        } else {
+                            MathText(line, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
                     item { OutlinedButton(onClick = viewModel::closeDetail) { Text("Back to bank") } }
+                }
+            }
+            kind == BankKind.FORMULAS -> {
+                if (state.fromCache) ProgressOfflineBanner()
+                val filteredRows = state.rows.filter { row ->
+                    (selectedClass.isBlank() || row.classDir == selectedClass) &&
+                        (selectedSubject.isBlank() || row.subject.equals(selectedSubject, ignoreCase = true)) &&
+                        (
+                            query.isBlank() ||
+                                row.title.contains(query, true) ||
+                                row.meta.contains(query, true) ||
+                                row.subject.contains(query, true) ||
+                                row.unit.contains(query, true)
+                            )
+                }
+                val totalFormulas = filteredRows.sumOf { it.count }
+                val grouped = linkedMapOf<Pair<String, String>, MutableList<BankRow>>()
+                for (row in filteredRows) {
+                    val key = row.classDir to row.subject
+                    grouped.getOrPut(key) { mutableListOf() }.add(row)
+                }
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text("Search formulas, units, subjects…") },
+                    trailingIcon = { if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear") } },
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FORMULA_CLASS_FILTERS.forEach { (value, label) ->
+                        FilterChip(
+                            selected = selectedClass == value,
+                            onClick = { selectedClass = value },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FORMULA_SUBJECT_FILTERS.forEach { (value, label) ->
+                        FilterChip(
+                            selected = selectedSubject.equals(value, ignoreCase = true),
+                            onClick = { selectedSubject = value },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+                Text(
+                    "${filteredRows.size} units · $totalFormulas formulas",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    grouped.forEach { (groupKey, groupRows) ->
+                        item(key = "header:${groupKey.first}:${groupKey.second}") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    "${formatClassLabel(groupKey.first)} · ${formatSubjectLabel(groupKey.second)}",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Surface(
+                                    shape = RnShapes.full,
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                ) {
+                                    Text(
+                                        "${groupRows.size} units",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                    )
+                                }
+                            }
+                        }
+                        items(groupRows, key = { it.id }) { row ->
+                            Card(onClick = { viewModel.openRow(row) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(row.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    Text("${row.count} formulas", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                    }
+                    if (filteredRows.isEmpty()) item {
+                        Text(
+                            if (state.rows.isEmpty()) "No formula sheets are available yet." else "No units match this filter.",
+                            modifier = Modifier.padding(24.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
             else -> {

@@ -198,7 +198,7 @@ private fun AssistantCard(
             ) {
                 val effectiveWidget = message.studyWidget
                     ?: inferStudyWidgetFromText(message.text)
-                    ?: ChatStudyWidget.UNDERSTANDING
+                    ?: ChatStudyWidgetStore.current()
                 val useTree = effectiveWidget == ChatStudyWidget.UNDERSTANDING
                 val useObjectiveSpacing = effectiveWidget == ChatStudyWidget.OBJECTIVE
                 splitAiReplySegments(message.text).forEach { segment ->

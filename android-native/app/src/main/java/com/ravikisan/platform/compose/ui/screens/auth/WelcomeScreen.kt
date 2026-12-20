@@ -136,8 +136,8 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         step = "03",
         badge = "Built for learning",
         title = "Fix weak spots with peers",
-        subtitle = "Mistake Bank, streaks & study groups",
-        body = "Track weak topics, revise with flashcards, and stay consistent with daily streaks and chapter discussions.",
+        subtitle = "Mistake Bank, streaks & referral sparks",
+        body = "Track weak topics, stay consistent with streaks, and refer a friend to get 100 sparks each for Veer AI and tier content.",
         icon = Icons.Filled.Groups,
         palette = WelcomePagePalette(
             bg = Color(0xFF231736),
@@ -150,7 +150,7 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         highlights = listOf(
             WelcomeIntroHighlight(Icons.Filled.Replay, "Auto-saved weak spots & 5-minute sprints"),
             WelcomeIntroHighlight(Icons.Filled.CalendarMonth, "Exam countdowns & personal study goals"),
-            WelcomeIntroHighlight(Icons.Filled.LocalFireDepartment, "Chapter discussions, groups & daily streaks"),
+            WelcomeIntroHighlight(Icons.Filled.LocalFireDepartment, "Refer a friend & get 100 sparks for Veer AI and content"),
         ),
     ),
 )

@@ -1,0 +1,76 @@
+{
+  "title": "Length of the mercury column against temperature — thermometer calibration",
+  "unitSlug": "heat-and-temperature",
+  "topicSlug": "thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer",
+  "topicTitle": "Thermal equilibrium as a working principle of a mercury thermometer",
+  "relevance": 86,
+  "notes": [
+    "A mercury thermometer reads temperature through the **length of the mercury thread**. After the bulb reaches thermal equilibrium with the body, the column length X is the thermometric property.",
+    "**Read the graph:** at the ice point (0 °C) $X_0=6.0\\ \\text{cm}$; at the steam point (100 °C) $X_{100}=9.5\\ \\text{cm}$. The line is straight, so $X$ is a **linear** function of T: $X = 6.0 + 0.035\\,T$ (cm).",
+    "The calibration formula is the ratio of lengths: $T=100\\times\\dfrac{X-X_0}{X_{100}-X_0}$. For $X=8.0\\ \\text{cm}$, $T=100\\times\\dfrac{2.0}{3.5}=57°$C.",
+    "The **sensitivity** of the thermometer is the slope $k=\\dfrac{X_{100}-X_0}{100}=0.035\\ \\text{cm }°\\text{C}^{-1}$ — a wide bore or large bulb gives a bigger slope and reads more easily, but a narrower range."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Thermometric property X against temperature T (linear calibration)",
+    "xLabel": "Temperature T",
+    "yLabel": "Length of mercury column X",
+    "xUnit": "°C",
+    "yUnit": "cm",
+    "curve": {
+      "type": "straight line — X increases linearly with T (X = X₀ + kT)"
+    },
+    "peak": {
+      "x": 100,
+      "y": 9.5,
+      "label": "Steam point: X = 9.5 cm at 100 °C (X₀ = 6.0 cm at 0 °C)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 25,
+        "y": 6.875
+      },
+      {
+        "x": 50,
+        "y": 7.75
+      },
+      {
+        "x": 75,
+        "y": 8.625
+      },
+      {
+        "x": 100,
+        "y": 9.5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The thermometer reads the body's temperature immediately.' ✅ It must first reach thermal equilibrium (the bulb equilibrates in a few seconds to a minute).",
+    "❌ 'The scale can be drawn for any property.' ✅ The property must vary monotonically and reproducibly with temperature.",
+    "❌ 'The line must pass through the origin.' ✅ It passes through (0 °C, X₀) with X₀ ≠ 0 — the ice-point reading is not zero length."
+  ],
+  "keyPoints": [
+    "Calibration: T = 100 (X − X₀)/(X₁₀₀ − X₀).",
+    "A straight calibration graph means a linear thermometric property.",
+    "The slope of the graph is the sensitivity of the thermometer."
+  ],
+  "importantStatements": [
+    "A mercury thermometer uses the length of the mercury column as its thermometric property; after thermal equilibrium the temperature is $T=100\\frac{X-X_0}{X_{100}-X_0}$, and a linear graph shows X varies uniformly with T."
+  ],
+  "formulas": [
+    "$T=100\\times\\dfrac{X-X_0}{X_{100}-X_0}$",
+    "Sensitivity $k=\\dfrac{X_{100}-X_0}{100}$",
+    "$X=X_0+kT$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the temperature when the column is 7.0 cm long.",
+    "What is the sensitivity of this thermometer in mm °C⁻¹?",
+    "Explain the role of thermal equilibrium in this reading."
+  ],
+  "summary": "The length of the mercury column varies linearly with temperature; calibrating it between the ice and steam points converts any length into a temperature."
+}

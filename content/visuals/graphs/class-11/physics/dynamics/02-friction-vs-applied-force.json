@@ -1,0 +1,85 @@
+{
+  "title": "Friction against applied force — static to kinetic transition",
+  "unitSlug": "dynamics",
+  "topicSlug": "solid-friction-laws-of-solid-friction-and-their-verifications",
+  "topicTitle": "Solid friction: laws of solid friction and their verifications",
+  "relevance": 92,
+  "notes": [
+    "While the block is at rest, friction **adjusts itself** to equal the applied force: $f=P$. On the graph this is the straight line of slope 1 from the origin.",
+    "The largest value this self-adjusting friction can reach is the **limiting (static) friction** $f_{s(\\max)}=\\mu_sN$ — the peak of the graph. Beyond it the block slips.",
+    "Once sliding starts, friction **drops slightly** and then stays constant at the kinetic value $f_k=\\mu_kN$, with $\\mu_k<\\mu_s$ (typically $\\mu_k\\approx0.7$–$0.9\\,\\mu_s$). That is the flat plateau of the graph, independent of how hard you push.",
+    "**Read the graph (N = 40 N, μ_s = 0.20, μ_k = 0.15):** peak $f_s=\\mu_sN=8$ N at $P=8$ N; plateau $f_k=0.15\\times40=6$ N. The sudden drop from 8 N to 6 N is the \"slip\" signature."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Friction force vs applied force on a block",
+    "xLabel": "Applied force P",
+    "yLabel": "Friction force f",
+    "xUnit": "N",
+    "yUnit": "N",
+    "curve": {
+      "type": "linear rise to f_s(max), then sharp drop to constant kinetic friction"
+    },
+    "peak": {
+      "x": 8,
+      "y": 8,
+      "label": "Limiting friction f_s(max) = μ_sN = 8 N — motion just begins"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 8
+      },
+      {
+        "x": 8.5,
+        "y": 6
+      },
+      {
+        "x": 10,
+        "y": 6
+      },
+      {
+        "x": 14,
+        "y": 6
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Friction always equals μN.' ✅ Only at limiting/kinetic stage; at rest f = applied force ≤ μ_s N.",
+    "❌ 'Kinetic friction is larger than static friction.' ✅ μ_k < μ_s always; that is why the curve drops.",
+    "❌ 'Friction depends on the area of contact.' ✅ To a first approximation it depends only on the normal reaction and the surfaces."
+  ],
+  "keyPoints": [
+    "At rest: f = P (self-adjusting up to μ_sN).",
+    "Limiting friction: f_s(max) = μ_sN — the peak of the curve.",
+    "Kinetic friction: f_k = μ_kN, constant, with μ_k < μ_s."
+  ],
+  "importantStatements": [
+    "Static friction is self-adjusting and grows with the applied force until it reaches the limiting value $f_{s(\\max)}=\\mu_sN$; after slipping begins, kinetic friction is constant at $f_k=\\mu_kN$ with $\\mu_k<\\mu_s$."
+  ],
+  "formulas": [
+    "$f_{s(\\max)}=\\mu_sN$",
+    "$f_k=\\mu_kN$",
+    "At rest: $f=P$ (for $P\\le\\mu_sN$)",
+    "Angle of friction: $\\tan\\lambda=\\mu_s$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read μ_s and μ_k when N = 40 N.",
+    "What happens to the plateau if the block is placed on a rough sheet of the same material?",
+    "Why must the applied force exceed 8 N before the block moves?"
+  ],
+  "summary": "Friction rises with applied force up to the limiting value μ_sN, then drops to the constant kinetic value μ_kN — the signature of slipping."
+}

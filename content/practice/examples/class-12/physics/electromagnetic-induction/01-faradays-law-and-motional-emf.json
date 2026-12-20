@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Faraday's law and motional emf in a moving rod",
+  "unitSlug": "electromagnetic-induction",
+  "topicSlug": "",
+  "topicTitle": "Faraday's laws of electromagnetic induction",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A conducting rod $0.50\\ \\text{m}$ long slides to the right at $4.0\\ \\text{m s}^{-1}$ on two parallel rails in a uniform magnetic field of $0.30\\ \\text{T}$ directed into the page. The circuit resistance is $1.5\\ \\Omega$. Find (a) the motional emf, (b) the induced current and its direction, (c) the force needed to keep the rod moving and (d) the power dissipated.",
+    "**Given →** $l=0.50$ m, $v=4.0$ m s⁻¹, $B=0.30$ T, $R=1.5\\ \\Omega$.",
+    "**Formula →** $\\varepsilon=Blv$; $I=\\dfrac\\varepsilon R$; $F=BIL$; $P=I^{2}R$ (or $Fv$).",
+    "**Working (a) →** $\\varepsilon=0.30\\times0.50\\times4.0=0.60$ V.\n**Working (b) →** $I=\\dfrac{0.60}{1.5}=0.40$ A. By Lenz's law the induced current opposes the motion — by Flemming's right-hand rule the current flows so that the wire feels a force to the left (up the circuit).\n**Working (c) →** $F=BIL=0.30\\times0.40\\times0.50=0.060$ N.",
+    "**Working (d) →** $P=I^{2}R=(0.4)^{2}\\times1.5=0.24$ W; check $Fv=0.060\\times4.0=0.24$ W ✓ — the mechanical power supplied equals the electrical power dissipated, a direct check of Lenz's law and conservation of energy.",
+    "**Answer →** $\\varepsilon=\\mathbf{0.60\\ \\text{V}}$; $I=\\mathbf{0.40\\ \\text{A}}$ (opposing the motion); $F=\\mathbf{0.060\\ \\text{N}}$; $P=\\mathbf{0.24\\ \\text{W}}$."
+  ],
+  "type": "example",
+  "order": 1
+}

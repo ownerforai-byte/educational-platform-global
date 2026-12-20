@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Capacitor (NEB numericals)",
+  "unitSlug": "capacitor",
+  "notes": [
+    "**Q1.** Find the capacitance if 20 µC of charge gives a potential difference of 100 V.\n**Answer:** $C=\\dfrac qV=\\dfrac{20\\times10^{-6}}{100}=\\mathbf{2\\times10^{-7}\\ \\text{F}=0.2\\ \\mu\\text{F}}$.",
+    "**Q2.** A parallel plate capacitor has area 200 cm² and separation 2 mm. Find C in air.\n**Answer:** $C=\\dfrac{8.85\\times10^{-12}\\times0.02}{0.002}=\\mathbf{8.85\\times10^{-11}\\ \\text{F}=88.5\\ \\text{pF}}$.",
+    "**Q3.** Find the charge on a 5 µF capacitor across 200 V.\n**Answer:** $q=CV=5\\times10^{-6}\\times200=\\mathbf{1\\times10^{-3}\\ \\text{C}}$.",
+    "**Q4.** Find the equivalent capacitance of 3 µF and 6 µF in (a) series and (b) parallel.\n**Answer:** series $\\dfrac1C=\\dfrac13+\\dfrac16=\\dfrac12\\Rightarrow \\mathbf{2\\ \\mu\\text{F}}$; parallel $\\mathbf{9\\ \\mu\\text{F}}$.",
+    "**Q5.** Find the energy stored in a 10 µF capacitor charged to 400 V.\n**Answer:** $U=\\tfrac12CV^{2}=0.5\\times10^{-5}\\times1.6\\times10^{5}=\\mathbf{0.8\\ \\text{J}}$.",
+    "**Q6.** A capacitor stores 0.5 J at 100 V. Find its capacitance and charge.\n**Answer:** $C=\\dfrac{2U}{V^{2}}=\\dfrac{1}{10^{4}}=\\mathbf{100\\ \\mu\\text{F}}$; $q=CV=\\mathbf{0.01\\ \\text{C}}$.",
+    "**Q7.** A 10 µF capacitor charged to 100 V is connected across an uncharged 10 µF capacitor. Find the common voltage and energy lost.\n**Answer:** charge $=10^{-3}$ C shared over 20 µF → $V=\\mathbf{50\\ \\text{V}}$; initial energy $=0.05$ J, final $=2\\times\\tfrac12(10^{-5})(2500)=0.025$ J → lost $\\mathbf{0.025\\ \\text{J}}$.",
+    "**Q8.** A dielectric of constant 4 fills a 2 µF capacitor charged to 200 V while isolated. Find the new capacitance, pd and energy.\n**Answer:** $C'=8\\ \\mu\\text{F}$; $q=400\\ \\mu\\text{C}$ unchanged → $V'=\\mathbf{50\\ \\text{V}}$; $U'=\\mathbf{0.01\\ \\text{J}}$ (was 0.04 J).",
+    "**Q9.** Find the electric field between the plates of a 1 µF parallel plate capacitor (A = 0.01 m²) charged to 200 V.\n**Answer:** $q=2\\times10^{-4}$ C; $E=\\dfrac{q}{\\varepsilon_0A}=\\dfrac{2\\times10^{-4}}{8.85\\times10^{-12}\\times0.01}=\\mathbf{2.26\\times10^{9}\\ \\text{V m}^{-1}}$ (very high — in practice breakdown would occur).",
+    "**Q10.** Three capacitors 2 µF, 3 µF and 6 µF are in parallel across 60 V. Find the total charge and energy.\n**Answer:** $C=11\\ \\mu\\text{F}$; $q=660\\ \\mu\\text{C}$; $U=\\tfrac12CV^{2}=0.5\\times11\\times10^{-6}\\times3600=\\mathbf{0.02\\ \\text{J}}$."
+  ],
+  "confusion": [
+    "❌ 'Adding series capacitances directly.' ✅ Reciprocals must add.",
+    "❌ 'Using U = ½CV with V unchanged after a dielectric.' ✅ Update V or q after the dielectric is inserted.",
+    "❌ 'Forgetting that q stays constant for an isolated capacitor.' ✅ Only the geometry changes with the dielectric."
+  ],
+  "keyPoints": [
+    "C = ε₀A/d ×K; µF → F conversion.",
+    "Series reduces, parallel increases the equivalent capacitance.",
+    "Charge sharing conserves charge, not energy."
+  ],
+  "formulas": [
+    "$C=\\dfrac{\\varepsilon_0A}{d}$",
+    "$U=\\tfrac12CV^{2}$",
+    "$\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}$",
+    "$q=CV$"
+  ],
+  "practiceQuestions": [
+    "A 4 µF and a 12 µF capacitor in series — find the equivalent capacitance.",
+    "How much energy is stored in a 2 µF capacitor at 50 V?",
+    "Why does a dielectric increase the capacitance?"
+  ],
+  "examNotes": [
+    "State the series/parallel rule before computing.",
+    "Check whether the capacitor is isolated or connected before applying the dielectric effect."
+  ],
+  "summary": "Ten NEB-style numericals on capacitance, parallel plate capacitors, combinations, energy and dielectrics."
+}

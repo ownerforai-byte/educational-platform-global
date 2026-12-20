@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Alternating Current",
+  "unitSlug": "alternating-current",
+  "notes": [
+    "- **AC values:** $I=I_0\\sin\\omega t$; $I_{\\rm rms}=\\dfrac{I_0}{\\sqrt2}$; $V_{\\rm rms}=\\dfrac{V_0}{\\sqrt2}$; $\\omega=2\\pi f$.",
+    "- **Reactances:** $X_L=\\omega L=2\\pi fL$; $X_C=\\dfrac1{\\omega C}=\\dfrac1{2\\pi fC}$; $X_L\\propto f$, $X_C\\propto\\dfrac1f$.",
+    "- **Series LCR:** $Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$; $\\tan\\phi=\\dfrac{X_L-X_C}{R}$; $I_{\\rm rms}=\\dfrac{V_{\\rm rms}}{Z}$; $V=\\sqrt{V_R^{2}+(V_L-V_C)^{2}}$.",
+    "- **Resonance:** $\\omega_0=\\dfrac1{\\sqrt{LC}}$; $f_0=\\dfrac1{2\\pi\\sqrt{LC}}$; $Z_{\\min}=R$; $Q=\\dfrac{\\omega_0L}{R}=\\dfrac1R\\sqrt{\\dfrac LC}$.",
+    "- **Power:** $P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi=I_{\\rm rms}^{2}R$; $\\cos\\phi=\\dfrac RZ$; $P=0$ for a pure L or C.",
+    "- **LC oscillation:** $f_0=\\dfrac1{2\\pi\\sqrt{LC}}$; energy $\\tfrac12LI^{2}+\\dfrac{q^{2}}{2C}$ constant.",
+    "- **Transformer:** $\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}=\\dfrac{I_p}{I_s}$; $\\eta=\\dfrac{V_sI_s}{V_pI_p}\\times100\\%$.",
+    "- **Average of sin² over a cycle:** $\\tfrac12$ (the origin of the 1/√2 factor)."
+  ],
+  "formulas": [
+    "$I_{\\rm rms}=\\dfrac{I_0}{\\sqrt2}$",
+    "$Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$",
+    "$f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$",
+    "$P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi$",
+    "$\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}$"
+  ],
+  "keyPoints": [
+    "rms values are the DC equivalents for heating.",
+    "CIVIL: C — I leads V; L — V leads I.",
+    "At resonance Z = R and power factor = 1."
+  ],
+  "confusion": [
+    "❌ 'X_C increases with frequency.' ✅ X_C = 1/ωC decreases with f.",
+    "❌ 'A capacitor dissipates power.' ✅ A pure capacitor has zero average power; it only exchanges energy with the source.",
+    "❌ 'A transformer boosts power.' ✅ It boosts voltage at the expense of current; power is conserved (minus losses)."
+  ]
+}

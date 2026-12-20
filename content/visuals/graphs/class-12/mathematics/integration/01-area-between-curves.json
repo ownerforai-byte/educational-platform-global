@@ -1,0 +1,133 @@
+{
+  "title": "Area between y = x and y = x² on [0, 1]",
+  "unitSlug": "integration",
+  "topicSlug": "applications-area-under-curve-area-between-two-curves",
+  "topicTitle": "Applications: area under curve, area between two curves",
+  "relevance": 90,
+  "notes": [
+    "The line $y = x$ and the parabola $y = x^2$ meet at $x = 0$ and $x = 1$ (solve $x = x^2$).",
+    "On $(0, 1)$, $x > x^2$: the line is the upper curve, so the enclosed area is $\\int_0^1 (x - x^2)\\,dx = \\frac12 - \\frac13 = \\frac16$.",
+    "The definite integral of just $x^2$ over $[0,1]$ is $\\frac13$, and of $x$ is $\\frac12$: the between-area is the difference, visible as the sliver where the two regions differ.",
+    "If the order swapped mid-interval, the integral of (upper − lower) would need splitting; here the order is fixed on the whole interval.",
+    "Signed vs geometric: both curves are above the axis here, so all three integrals are positive areas."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Region between y = x and y = x², 0 ≤ x ≤ 1 (area 1/6)",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "line y = x and parabola y = x² crossing at (0,0) and (1,1); the region between them shaded (area 1/6)",
+      "x0": 0.5,
+      "y0": 0.25
+    },
+    "peak": {
+      "x": 0.5,
+      "y": 0.5,
+      "label": "line above parabola between the intersections"
+    }
+  },
+  "confusion": [
+    "The two curves also touch at the endpoints: intersections are the integration limits.",
+    "Integrating lower minus upper gives −1/6, a sign error, not a negative area."
+  ],
+  "keyPoints": [
+    "Intersections first.",
+    "Upper minus lower.",
+    "Area = |difference integral|."
+  ],
+  "importantStatements": [
+    "If $f \\ge g$ on $[a,b]$, the area between the curves is $\\int_a^b (f - g)\\,dx$."
+  ],
+  "examples": [
+    "Between $y = 4 - x^2$ and $y = x^2 - 2x$: intersections $x = -1, 2$, area 9 (computed in the worked examples)."
+  ],
+  "universalFacts": [
+    "Area between curves is additive over sub-intervals."
+  ],
+  "formulas": [
+    "$A = \\int_a^b (y_{upper} - y_{lower})\\,dx$"
+  ],
+  "practice": [
+    "Find the area between $y = x^2$ and $y = 2x$.",
+    "Sketch the region between $y = \\sin x$ and the x-axis on $[0, \\pi]$ and compute it."
+  ],
+  "practiceQuestions": [
+    "What if the curves cross inside the interval?",
+    "When would integrating with respect to y be easier?"
+  ],
+  "examNotes": [
+    "State the intersection points explicitly.",
+    "Draw the region before integrating."
+  ],
+  "examShortTricks": [
+    "Parabola vs line: area = |a|/6 (Δx)³ with Δx the root gap for quadratic-minus-linear differences.",
+    "Symmetric limits: check even/odd."
+  ],
+  "specialNotes": [
+    "The plot is schematic; the value 1/6 is exact from the formulas."
+  ],
+  "importantNotes": [
+    "Never trust the picture for which curve is above; verify by a test point."
+  ],
+  "importantConcepts": [
+    "Definite integral",
+    "Enclosed region",
+    "Intersection limits",
+    "Order of curves"
+  ],
+  "importantTasks": [
+    "Solve f = g for limits.",
+    "Test a point to decide upper/lower."
+  ],
+  "mcs": [
+    {
+      "question": "The intersection of y = x and y = x² in [0, 1] are at",
+      "options": ["x = 0 only", "x = 1 only", "x = 0 and x = 1", "x = 1/2"],
+      "answer": "C"
+    },
+    {
+      "question": "On (0, 1) the upper curve is",
+      "options": ["y = x", "y = x²", "They alternate", "Neither"],
+      "answer": "A"
+    },
+    {
+      "question": "The enclosed area equals",
+      "options": ["1/2", "1/3", "1/6", "1"],
+      "answer": "C"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The intersection of y = x and y = x² in [0, 1] are at",
+      "options": ["x = 0 only", "x = 1 only", "x = 0 and x = 1", "x = 1/2"],
+      "answer": "C"
+    },
+    {
+      "question": "On (0, 1) the upper curve is",
+      "options": ["y = x", "y = x²", "They alternate", "Neither"],
+      "answer": "A"
+    },
+    {
+      "question": "The enclosed area equals",
+      "options": ["1/2", "1/3", "1/6", "1"],
+      "answer": "C"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the area between $y = x^2$ and $y = 2x$.",
+      "steps": [
+        "Intersections: $x^2 = 2x \\Rightarrow x = 0, 2$.",
+        "On $(0,2)$: $2x > x^2$ (test $x=1$: $2 > 1$).",
+        "$A = \\int_0^2 (2x - x^2)dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = 4 - \\frac83 = \\frac43$.",
+        "Sanity: triangle-ish region of height up to 2 → few square units plausible."
+      ],
+      "answer": "$A = \\frac43$ square units."
+    }
+  ],
+  "summary": "Area between curves = integral of (upper − lower) between consecutive intersection points; the shaded sliver between y = x and y = x² has exact area 1/6."
+}

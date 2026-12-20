@@ -1,0 +1,30 @@
+{
+  "title": "Vector Algebra (XII) — Graded Problem Set",
+  "unitSlug": "vector-algebra",
+  "topicSlug": "cross-product-vector-product-and-its-applications",
+  "topicTitle": "Cross product (vector product) and its applications",
+  "relevance": 100,
+  "notes": [
+    "<h2>Group A — Short (1-2 marks)</h2>",
+    "<p><b>A1.</b> If $\\vec a = (1, 2, 3)$, $\\vec b = (2, -1, 1)$, find $\\vec a\\cdot\\vec b$.</p>",
+    "<p><b>Solution:</b> $2 - 2 + 3 = 3$.</p>",
+    "<p><b>A2.</b> Find $\\hat i\\times\\hat j$.</p>",
+    "<p><b>Solution:</b> $\\hat k$ (right-hand rule).</p>",
+    "<p><b>A3.</b> Find a unit vector perpendicular to both $(1, 1, 0)$ and $(0, 1, 1)$.</p>",
+    "<p><b>Solution:</b> cross $= (1, -1, 1)$, magnitude $\\sqrt3$: $\\frac{1}{\\sqrt3}(1, -1, 1)$.</p>",
+    "<h2>Group B — Medium (3-4 marks)</h2>",
+    "<p><b>B1.</b> Find the angle between $(1, 2, 2)$ and $(2, -1, 2)$.</p>",
+    "<p><b>Solution:</b> dot $= 2 - 2 + 4 = 4$; magnitudes 3 and 3: $\\cos\\theta = \\frac49 \\Rightarrow \\theta = \\cos^{-1}\\frac49 \\approx 63.6°$.</p>",
+    "<p><b>B2.</b> Find the area of the triangle with vertices $A(1, 1, 1)$, $B(2, 3, 4)$, $C(4, 1, 2)$.</p>",
+    "<p><b>Solution:</b> $\\vec{AB} = (1, 2, 3)$, $\\vec{AC} = (3, 0, 1)$; cross $= (2\\cdot1 - 3\\cdot0,\\ 3\\cdot3 - 1\\cdot1,\\ 1\\cdot0 - 2\\cdot3) = (2, 8, -6)$; magnitude $\\sqrt{4 + 64 + 36} = \\sqrt{104} = 2\\sqrt{26}$; area $= \\sqrt{26} \\approx 5.1$ square units.</p>",
+    "<p><b>B3.</b> Show $(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, 2)$ are coplanar.</p>",
+    "<p><b>Solution:</b> determinant $= 1(2 - 1) - 0 + 1(0 - 1) = 1 - 1 = 0$: coplanar. Indeed the third is the sum of the first two.</p>",
+    "<h2>Group C — Long / board level (5-6 marks)</h2>",
+    "<p><b>C1.</b> Find the volume of the parallelepiped whose edges are $(1, 2, 3)$, $(2, -1, 1)$, $(1, 1, 2)$.</p>",
+    "<p><b>Solution:</b> triple product $= \\begin{vmatrix}1 & 2 & 3\\\\2 & -1 & 1\\\\1 & 1 & 2\\end{vmatrix} = 1(-2 - 1) - 2(4 - 1) + 3(2 + 1) = -3 - 6 + 9 = 0$: the parallelepiped is flat (edges coplanar), volume 0. Check: $3(1,2,3)$-related? $(1,1,2) = ?$ find relation: $\\lambda(1,2,3) + \\mu(2,-1,1) = (1,1,2)$: $\\lambda + 2\\mu = 1$, $2\\lambda - \\mu = 1$, $3\\lambda + \\mu = 2$: from first two $\\lambda = \\frac35$, $\\mu = \\frac15$, third: $\\frac95 + \\frac15 = 2$ ✓.</p>",
+    "<p><b>C2.</b> A force $\\vec F = (2, -1, 3)$ N acts at the point $(1, 2, 1)$. Find the torque about the origin and about the point $(0, 1, 0)$.</p>",
+    "<p><b>Solution:</b> about origin: $\\vec r = (1, 2, 1)$, $\\vec\\tau = \\vec r\\times\\vec F = \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ 1 & 2 & 1\\\\ 2 & -1 & 3\\end{vmatrix} = (6 + 1,\\ 2 - 3,\\ -1 - 4) = (7, -1, -5)$ N·m. About $(0,1,0)$: $\\vec r' = (1, 1, 1)$, $\\vec\\tau' = \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ 1 & 1 & 1\\\\ 2 & -1 & 3\\end{vmatrix} = (3 + 1,\\ 2 - 3,\\ -1 - 2) = (4, -1, -3)$ N·m.</p>",
+    "<p><b>C3.</b> Prove $|\\vec a\\times\\vec b|^2 = |\\vec a|^2|\\vec b|^2 - (\\vec a\\cdot\\vec b)^2$ for $\\vec a = (1, 1, 2)$, $\\vec b = (2, 0, 1)$ numerically, then state why it holds in general.</p>",
+    "<p><b>Solution:</b> $\\vec a\\cdot\\vec b = 4$; $|\\vec a|^2 = 6$, $|\\vec b|^2 = 5$: RHS $= 30 - 16 = 14$. Cross $= (1\\cdot1 - 2\\cdot0,\\ 2\\cdot2 - 1\\cdot1,\\ 1\\cdot0 - 1\\cdot2) = (1, 3, -2)$, magnitude squared $1 + 9 + 4 = 14$ ✓. In general it is the Lagrange identity, following from $\\sin^2 + \\cos^2 = 1$ in the magnitude formulas.</p>"
+  ]
+}

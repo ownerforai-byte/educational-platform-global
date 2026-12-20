@@ -1,0 +1,32 @@
+{
+  "title": "Formula Sheet — Circular Motion",
+  "unitSlug": "circular-motion",
+  "notes": [
+    "- **Angular displacement/velocity/acceleration:** $\\theta$, $\\omega=\\dfrac{d\\theta}{dt}$, $\\alpha=\\dfrac{d\\omega}{dt}$; $1\\ \\text{rev}=2\\pi\\ \\text{rad}$.",
+    "- **Period and frequency:** $T=\\dfrac{2\\pi}{\\omega}$, $n=\\dfrac{1}{T}$, $\\omega=2\\pi n=\\dfrac{2\\pi N}{60}$ (N in rpm).",
+    "- **Linear–angular links:** $v=r\\omega$, $a_c=r\\omega^{2}=\\dfrac{v^{2}}{r}=4\\pi^{2}n^{2}r$.",
+    "- **Centripetal force:** $F_c=\\dfrac{mv^{2}}{r}=mr\\omega^{2}$.",
+    "- **Conical pendulum:** $\\tan\\theta=\\dfrac{v^{2}}{rg}$, $T_{\\rm string}=\\dfrac{mg}{\\cos\\theta}$, period $=2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}$.",
+    "- **Vertical circle:** $T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$; $v_{\\rm top(min)}=\\sqrt{gr}$, $v_{\\rm bottom(min)}=\\sqrt{5gr}$, $T_{\\rm bottom}=6mg$.",
+    "- **Banking:** $\\tan\\theta=\\dfrac{v^{2}}{rg}$; $v_{\\max}=\\sqrt{rg\\dfrac{\\mu+\\tan\\theta}{1-\\mu\\tan\\theta}}$.",
+    "- **Flat track:** $v_{\\max}=\\sqrt{\\mu rg}$."
+  ],
+  "formulas": [
+    "$\\omega=\\dfrac{d\\theta}{dt}=\\dfrac{2\\pi}{T}$",
+    "$v=r\\omega$",
+    "$a_c=\\dfrac{v^{2}}{r}=r\\omega^{2}$",
+    "$F_c=\\dfrac{mv^{2}}{r}=mr\\omega^{2}$",
+    "$\\tan\\theta=\\dfrac{v^{2}}{rg}$ (conical pendulum and banking)",
+    "$v_{\\rm top}=\\sqrt{gr}$, $v_{\\rm bottom}=\\sqrt{5gr}$"
+  ],
+  "keyPoints": [
+    "Centripetal acceleration points towards the centre; it is non-zero even at constant speed.",
+    "The banking angle and the minimum vertical-circle speeds are independent of the mass.",
+    "rpm must be converted to rad s⁻¹ before substitution."
+  ],
+  "confusion": [
+    "❌ 'Centrifugal force keeps the bob in a circle.' ✅ In the inertial frame the inward (centripetal) force does it; centrifugal is a pseudo-force from the rotating frame.",
+    "❌ 'Tension at the top of a vertical circle is mg.' ✅ It is mv²/r − mg, and zero at the minimum speed √(gr).",
+    "❌ 'Doubling the speed of a car only doubles the friction needed.' ✅ Friction ∝ v², so it quadruples."
+  ]
+}

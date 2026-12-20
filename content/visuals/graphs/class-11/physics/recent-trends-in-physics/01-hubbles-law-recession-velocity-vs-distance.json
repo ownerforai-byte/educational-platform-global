@@ -1,0 +1,72 @@
+{
+  "title": "Hubble's law — recession velocity against distance",
+  "unitSlug": "recent-trends-in-physics",
+  "topicSlug": "universe-big-bang-and-hubble-law-expansion-of-the-universe",
+  "topicTitle": "Universe: Big Bang and Hubble law — expansion of the Universe",
+  "relevance": 88,
+  "notes": [
+    "Hubble's law: the recession velocity of a galaxy is proportional to its distance, $v=H_0d$. The graph of v against d is a **straight line through the origin** with slope equal to the Hubble constant.",
+    "**Read the graph (H₀ = 70 km s⁻¹ Mpc⁻¹):** $d=20\\ \\text{Mpc}\\Rightarrow v=1400\\ \\text{km s}^{-1}$; $100\\ \\text{Mpc}\\Rightarrow 7000\\ \\text{km s}^{-1}$; $200\\ \\text{Mpc}\\Rightarrow 14\\,000\\ \\text{km s}^{-1}$ (about 4.7% of c).",
+    "**Meaning of the slope:** the universe expands uniformly — every galaxy sees the others receding at a rate proportional to their separation. The inverse of the slope gives the Hubble time ≈ 1.4 × 10¹⁰ years, an estimate of the age of the universe.",
+    "**Evidence from redshift:** the observed redshift of a galaxy's spectral lines gives its recessional velocity ($z\\approx v/c$), so measuring distance (by standard candles) and redshift fills in this graph — the observational cornerstone of the Big Bang model."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Galaxy recession velocity against distance (v = H₀d)",
+    "xLabel": "Distance d",
+    "yLabel": "Recession velocity v",
+    "xUnit": "Mpc",
+    "yUnit": "km s⁻¹",
+    "curve": {
+      "type": "straight line through the origin with slope H₀ ≈ 70 km s⁻¹ Mpc⁻¹"
+    },
+    "peak": {
+      "x": 100,
+      "y": 7000,
+      "label": "d = 100 Mpc → v = 7000 km s⁻¹; slope = H₀ = 70 km s⁻¹ Mpc⁻¹"
+    },
+    "points": [
+      {
+        "x": 20,
+        "y": 1400
+      },
+      {
+        "x": 50,
+        "y": 3500
+      },
+      {
+        "x": 100,
+        "y": 7000
+      },
+      {
+        "x": 200,
+        "y": 14000
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The line should have an intercept — the Milky Way's speed.' ✅ The origin is arbitrary: any observer sees the same linear law, with no preferred centre.",
+    "❌ 'The slope is the age of the universe.' ✅ The slope is H₀; the age ≈ 1/H₀ (the reciprocal).",
+    "❌ 'Hubble's law means galaxies move faster through space.' ✅ Space itself expands, carrying galaxies apart."
+  ],
+  "keyPoints": [
+    "v = H₀d: a straight line through the origin.",
+    "Slope = H₀ ≈ 70 km s⁻¹ Mpc⁻¹.",
+    "Age of the universe ≈ 1/H₀ ≈ 14 billion years."
+  ],
+  "importantStatements": [
+    "Hubble's law states that the recessional velocity of a galaxy is proportional to its distance, $v=H_0d$; plotting v against d gives a straight line of slope $H_0\\approx70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}$, and its reciprocal gives the Hubble time, about 14 billion years."
+  ],
+  "formulas": [
+    "$v=H_0d$",
+    "$t\\approx\\dfrac{1}{H_0}$",
+    "$z\\approx\\dfrac vc$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the recession velocity of a galaxy at 60 Mpc.",
+    "Find the slope and hence H₀ from the graph.",
+    "Why does every observer see the same linear relation?"
+  ],
+  "summary": "Hubble's law: galaxy recession velocity is proportional to distance, giving a straight line of slope H₀ whose reciprocal is the age of the universe."
+}

@@ -209,12 +209,14 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
         }
     }
 
-    LazyColumn(
+    // Plain Column, not LazyColumn: this composable is placed inside the
+    // Practical screen's own scrolling list, and a lazy list nested in a
+    // scrollable crashes ("infinity maximum height constraints").
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
+        run {
             Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -252,7 +254,7 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -270,7 +272,7 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
                 }
             }
         }
-        item {
+        run {
             OutlinedTextField(
                 value = query,
                 onValueChange = {
@@ -284,7 +286,7 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
             )
         }
         if (filtered.isEmpty()) {
-            item {
+            run {
                 Text(
                     "No viva questions match your search.",
                     Modifier.padding(vertical = 24.dp),
@@ -294,7 +296,7 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
             }
         } else if (flashcardMode) {
             val card = filtered[flashIndex % filtered.size]
-            item(key = "flashcard") {
+            run {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
@@ -375,7 +377,7 @@ internal fun PracticalVivaVoce(initialSubjectFilter: String) {
                 }
             }
         } else {
-            items(filtered, key = { it.id }) { card ->
+            filtered.forEach { card ->
                 Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

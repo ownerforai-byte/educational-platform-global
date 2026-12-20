@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — series LCR circuit: impedance, current, phase and power",
+  "unitSlug": "alternating-current",
+  "topicSlug": "",
+  "topicTitle": "LCR series circuit and power factor",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A series LCR circuit has $R=30\\ \\Omega$, $L=0.20\\ \\text{H}$ and $C=50\\ \\mu\\text{F}$, connected to a $200\\ \\text{V}$ (rms), $50\\ \\text{Hz}$ supply. Find (a) $X_L$ and $X_C$, (b) the impedance, (c) the rms current, (d) the phase angle, (e) the power factor and power, and (f) the resonant frequency.",
+    "**Given →** $R=30\\ \\Omega$, $L=0.20$ H, $C=50\\times10^{-6}$ F, $f=50$ Hz, $V_{\\rm rms}=200$ V.",
+    "**Formula →** $X_L=2\\pi fL$; $X_C=\\dfrac1{2\\pi fC}$; $Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$; $I=\\dfrac{V}{Z}$; $\\tan\\phi=\\dfrac{X_L-X_C}{R}$; $P=I^{2}R$; $f_0=\\dfrac1{2\\pi\\sqrt{LC}}$.",
+    "**Working (a) →** $X_L=2\\pi\\times50\\times0.20=62.8\\ \\Omega$; $X_C=\\dfrac{1}{2\\pi\\times50\\times50\\times10^{-6}}=\\dfrac{1}{1.571\\times10^{-2}}=63.7\\ \\Omega$.\n**Working (b) →** $Z=\\sqrt{30^{2}+(62.8-63.7)^{2}}=\\sqrt{900+0.81}\\approx30.0\\ \\Omega$ (nearly resistive!).\n**Working (c) →** $I=\\dfrac{200}{30.0}=6.67$ A.",
+    "**Working (d) →** $\\tan\\phi=\\dfrac{62.8-63.7}{30}=-0.030\\Rightarrow\\phi=-1.7°$ (capacitive, current slightly leads).\n**Working (e) →** $\\cos\\phi=0.9996$; $P=I^{2}R=(6.67)^{2}\\times30=1334$ W.\n**Working (f) →** $f_0=\\dfrac{1}{2\\pi\\sqrt{0.20\\times50\\times10^{-6}}}=\\dfrac{1}{2\\pi\\times3.16\\times10^{-3}}=50.3$ Hz.",
+    "**Answer →** (a) $X_L=\\mathbf{62.8\\ \\Omega}$, $X_C=\\mathbf{63.7\\ \\Omega}$; (b) $Z\\approx\\mathbf{30.0\\ \\Omega}$; (c) $I=\\mathbf{6.67\\ \\text{A}}$; (d) $\\phi=\\mathbf{-1.7°}$; (e) power factor $\\approx\\mathbf{1}$, $P=\\mathbf{1.33\\ \\text{kW}}$; (f) $f_0=\\mathbf{50.3\\ \\text{Hz}}$. The supply frequency (50 Hz) is almost exactly the resonant frequency, so the circuit is nearly at resonance and behaves as a pure resistor."
+  ],
+  "type": "example",
+  "order": 1
+}

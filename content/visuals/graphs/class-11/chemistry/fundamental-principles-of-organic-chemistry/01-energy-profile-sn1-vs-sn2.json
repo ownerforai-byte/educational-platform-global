@@ -1,0 +1,54 @@
+{
+  "title": "Energy profile comparison — SN1 (two-step) vs SN2 (one-step)",
+  "unitSlug": "fundamental-principles-of-organic-chemistry",
+  "topicSlug": "energy-profile-sn1-vs-sn2",
+  "topicTitle": "Reaction coordinate energy profiles",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is reaction coordinate (progress); y-axis is potential energy; reactants and products drawn at the same level for a fair comparison.",
+    "**Shape/slope:** SN1 shows two humps with a valley between (carbocation intermediate) and the FIRST hump higher (rate-determining ionisation); SN2 shows a single hump (concerted transition state) whose peak is higher than SN1's first peak for a primary substrate.",
+    "**Worked read:** For tertiary RX, the first SN1 barrier is small (stable 3° cation valley sits low), so SN1 wins; for primary RX the SN2 single barrier is lower than any route to an unstable 1° cation, so SN2 wins — the crossing of the two profiles explains the substrate preference.",
+    "**Why it matters:** Reading activation energies off profiles answers NEB questions on rate-determining steps: the tallest barrier on a profile is always the slow step."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Energy profiles: SN1 double-hump vs SN2 single-hump",
+    "xLabel": "Reaction coordinate",
+    "yLabel": "Potential energy",
+    "xUnit": "reaction progress",
+    "yUnit": "kJ/mol",
+    "curve": { "type": "double-hump profile with intermediate valley (SN1, first hump higher); SN2 drawn alongside as a single higher hump" },
+    "peak": { "x": 1, "y": 110, "label": "SN1 first (rate-determining) transition state at 110 kJ/mol" },
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 1, "y": 110 },
+      { "x": 2, "y": 60 },
+      { "x": 3, "y": 85 },
+      { "x": 4, "y": 0 }
+    ]
+  },
+  "confusion": [
+    "❌ 'The higher hump of SN1 is the second step.' ✅ 'The first hump (ionisation) is rate-determining — the nucleophile step is fast.'",
+    "❌ 'The valley between SN1 peaks is a transition state.' ✅ 'It is a genuine intermediate (carbocation) — a local minimum with a finite lifetime, unlike transition states at peaks.'",
+    "❌ 'SN2 has two barriers because bond breaking and forming are different events.' ✅ 'They occur simultaneously in one concerted step — a single transition state.'"
+  ],
+  "keyPoints": [
+    "Tallest barrier = rate-determining step.",
+    "SN1: 2 TS + 1 intermediate; SN2: 1 TS, no intermediate.",
+    "3° substrates favour the low-barrier SN1 path; 1° favour SN2."
+  ],
+  "importantStatements": [
+    "$\\text{Rate}_{SN1}=k[RX]$ matches the single slow ionisation step.",
+    "Intermediate sits in an energy valley; transition states sit at peaks."
+  ],
+  "formulas": [
+    "$E_a = E_{TS} - E_{reactants}$ (barrier height = activation energy)"
+  ],
+  "practiceQuestions": [
+    "From the profile, which SN1 step has the lower activation energy and what is it?",
+    "Sketch how the SN2 barrier changes with a stronger nucleophile (catalyst-free note: nucleophile strength lowers it).",
+    "Explain why an exothermic reaction profile has products below reactants."
+  ],
+  "summary": "Energy profiles make mechanisms visible: SN1's double hump with a cation valley and SN2's single hump encode rate laws and substrate preferences."
+}

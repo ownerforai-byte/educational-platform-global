@@ -1,0 +1,61 @@
+{
+  "title": "Equilibrium NH₃ yield against pressure at three temperatures — the Haber trade-off",
+  "unitSlug": "modern-chemical-manufactures",
+  "topicSlug": "haber-equilibrium",
+  "topicTitle": "Haber process equilibrium",
+  "relevance": 88,
+  "notes": [
+    "For $\\text{N}_2+3\\text{H}_2\\rightleftharpoons2\\text{NH}_3$ ($\\Delta H=-92\\ \\text{kJ mol}^{-1}$), the forward reaction decreases the number of gas moles (4 → 2), so **equilibrium yield of NH₃ rises with pressure** at every temperature.",
+    "The reaction is **exothermic**, so raising temperature shifts the equilibrium backward: at any given pressure, the yield curve for a higher temperature lies below that for a lower temperature.",
+    "**Reading the graph:** at 450 °C (the industrial temperature) the yield rises from ~15% at 100 atm to ~47% at 1000 atm; at the cooler 350 °C the yield is much higher (≈80% at 1000 atm) but the rate is uneconomically slow without more catalyst.",
+    "**The industrial point** is a compromise: 200 atm and 450 °C over an iron catalyst. Pressure is capped by equipment cost and safety, temperature raised for rate, and the ~15% single-pass yield is recovered by recycling unreacted N₂ and H₂ (≈98% overall)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Equilibrium % NH₃ against pressure — yield rises with P and falls as T rises",
+    "xLabel": "Pressure",
+    "yLabel": "Equilibrium yield of NH₃",
+    "xUnit": "atm",
+    "yUnit": "% NH₃",
+    "curve": {
+      "type": "rising curves (one per temperature): yield increases with pressure; curves for higher temperatures lie lower"
+    },
+    "peak": {
+      "x": 1000,
+      "y": 80,
+      "label": "At 1000 atm and 350 °C the equilibrium yield reaches ≈80%, but the rate is too slow — industry works at 200 atm / 450 °C"
+    },
+    "points": [
+      {"x": 100, "y": 15},
+      {"x": 200, "y": 27},
+      {"x": 400, "y": 45},
+      {"x": 600, "y": 58},
+      {"x": 800, "y": 70},
+      {"x": 1000, "y": 80}
+    ]
+  },
+  "confusion": [
+    "❌ 'High temperature is used to increase the Haber yield.' ✅ The reaction is exothermic, so high temperature *lowers* the equilibrium yield; 450 °C is chosen only for reaction rate.",
+    "❌ 'Yield rises with pressure only at low temperature.' ✅ Pressure raises yield at every temperature; the curves simply sit lower at higher temperatures.",
+    "❌ 'A 15% single-pass yield means the process wastes 85% of the gas.' ✅ Unreacted N₂ and H₂ are liquefied-off and recycled, so overall utilisation is about 98%."
+  ],
+  "keyPoints": [
+    "Yield ↑ with pressure (4 mol → 2 mol forward).",
+    "Yield ↓ with temperature (exothermic forward reaction).",
+    "Industrial compromise: 200 atm, 450 °C, Fe catalyst, recycling."
+  ],
+  "importantStatements": [
+    "For $\\text{N}_2+3\\text{H}_2\\rightleftharpoons2\\text{NH}_3$ with $\\Delta H=-92\\ \\text{kJ mol}^{-1}$, Le Chatelier's principle predicts higher equilibrium yield at high pressure and low temperature — industry balances this against rate at 200 atm and 450 °C."
+  ],
+  "formulas": [
+    "$\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons2\\text{NH}_3(g),\\quad\\Delta H=-92\\ \\text{kJ mol}^{-1}$",
+    "$K_c=\\dfrac{[\\text{NH}_3]^2}{[\\text{N}_2][\\text{H}_2]^3}$"
+  ],
+  "practiceQuestions": [
+    "From the 450 °C curve, estimate the yield at 300 atm.",
+    "Sketch the 550 °C curve and explain where it lies relative to the others.",
+    "Why does recycling bring overall conversion to ~98% despite a 15% single-pass yield?"
+  ],
+  "summary": "The ammonia equilibrium yield rises with pressure and falls with temperature; the Haber plant works at the 200 atm / 450 °C compromise and recycles unreacted gases."
+}

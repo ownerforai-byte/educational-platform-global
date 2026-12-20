@@ -1,0 +1,72 @@
+{
+  "title": "Lens formula graph — image distance against object distance",
+  "unitSlug": "ray-optics",
+  "topicSlug": "",
+  "topicTitle": "Thin lenses — lens maker's formula and power of lens",
+  "relevance": 86,
+  "notes": [
+    "Rearranging the lens formula gives $v=\\dfrac{uf}{u+f}$: for a convex lens of $f=20$ cm the graph of v against u is a **hyperbola**.",
+    "**Read the graph:** at $u=-40$ cm, $v=+40$ cm (object and image equal distances from the lens — the 2F case); at $u=-30$ cm, $v=+60$ cm (image beyond 2F); at $u=-100$ cm, $v=+25$ cm (near the focus).",
+    "**Asymptotes:** as $u\\to-f=-20$ cm the image goes to infinity (object at the focus); as $u\\to\\infty$ the image tends to $v=f=20$ cm. The two straight lines u = −20 cm and v = 20 cm are the asymptotes.",
+    "**Virtual image branch:** for an object inside the focus ($|u|<20$ cm) the value of v turns **negative**, meaning the image is virtual and on the same side as the object (the magnifier case)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "v against u for a convex lens of f = 20 cm (1/v − 1/u = 1/f)",
+    "xLabel": "Object distance u",
+    "yLabel": "Image distance v",
+    "xUnit": "cm",
+    "yUnit": "cm",
+    "curve": {
+      "type": "hyperbola with vertical asymptote at u = −f and horizontal asymptote at v = f"
+    },
+    "peak": {
+      "x": -20,
+      "y": 0,
+      "label": "u = −f = −20 cm → v → ∞ (image at infinity)"
+    },
+    "points": [
+      {
+        "x": -100,
+        "y": 25
+      },
+      {
+        "x": -40,
+        "y": 40
+      },
+      {
+        "x": -30,
+        "y": 60
+      },
+      {
+        "x": -25,
+        "y": 100
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The graph is a straight line.' ✅ It is a hyperbola with asymptotes.",
+    "❌ 'v is always positive.' ✅ Negative v occurs for a virtual image (object inside the focus).",
+    "❌ 'The vertical asymptote is at u = 0.' ✅ It is at u = −f (the object at the focus)."
+  ],
+  "keyPoints": [
+    "v = uf/(u + f): hyperbola for a convex lens.",
+    "Asymptotes at u = −f and v = f.",
+    "v > 0 real image; v < 0 virtual image."
+  ],
+  "importantStatements": [
+    "For a thin convex lens the image distance satisfies $v=\\frac{uf}{u+f}$; the v–u graph is a hyperbola with asymptotes at $u=-f$ (object at the focus) and $v=f$ (object at infinity), and v becomes negative (virtual image) for $|u|<f$."
+  ],
+  "formulas": [
+    "$\\dfrac1v-\\dfrac1u=\\dfrac1f$",
+    "$v=\\dfrac{uf}{u+f}$",
+    "$m=\\dfrac vu$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find v when u = −25 cm and check with the lens formula.",
+    "What does the asymptote u = −20 cm represent?",
+    "Sketch the same graph for a concave lens."
+  ],
+  "summary": "For a convex lens the image distance follows a hyperbola in u, with asymptotes at the focal point and ordered pairs (40, 40), (30, 60) etc. revealing the real and virtual regions."
+}

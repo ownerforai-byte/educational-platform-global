@@ -1,0 +1,76 @@
+{
+  "title": "Resonance curve of a series LCR circuit — current against frequency",
+  "unitSlug": "alternating-current",
+  "topicSlug": "",
+  "topicTitle": "LC oscillations and resonance",
+  "relevance": 90,
+  "notes": [
+    "In a series LCR circuit the current depends on frequency through the reactances: $Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$ with $X_L=2\\pi fL$ rising with f and $X_C=\\dfrac1{2\\pi fC}$ falling with f.",
+    "**At low f:** $X_C$ dominates → high impedance, small current. **At high f:** $X_L$ dominates → high impedance, small current. **At $f_0$:** $X_L=X_C$, they cancel, $Z=R$ (minimum) and the current peaks.",
+    "**Read the graph:** the peak occurs at $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}=159$ Hz where the current reaches its maximum 10 A; at 100 Hz and 220 Hz the current has fallen to 2–2.5 A.",
+    "**Sharpness and Q:** the peak is narrower for smaller R. The quality factor $Q=\\dfrac{\\omega_0L}{R}=\\dfrac{f_0}{\\Delta f}$ determines the sharpness — the basis of radio tuning where a circuit is set to resonate at the desired station frequency and reject others."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "I_rms against f for a series LCR circuit — sharp peak at f₀",
+    "xLabel": "Frequency f",
+    "yLabel": "Current I_rms",
+    "xUnit": "Hz",
+    "yUnit": "A",
+    "curve": {
+      "type": "sharp resonance peak at f₀ = 1/(2π√LC); sharper for smaller R"
+    },
+    "peak": {
+      "x": 159,
+      "y": 10,
+      "label": "f₀ = 159 Hz → Z = R (minimum), I maximum; width set by R"
+    },
+    "points": [
+      {
+        "x": 100,
+        "y": 2.5
+      },
+      {
+        "x": 140,
+        "y": 5.5
+      },
+      {
+        "x": 159,
+        "y": 10
+      },
+      {
+        "x": 180,
+        "y": 5
+      },
+      {
+        "x": 220,
+        "y": 2
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The current peak occurs where the impedance is maximum.' ✅ Resonance is where the impedance is a minimum (equal to R).",
+    "❌ 'The resonant frequency depends on R.' ✅ f₀ = 1/(2π√LC); R only sets the height and width of the peak.",
+    "❌ 'At resonance the current is zero.' ✅ It is maximum: I = V/R."
+  ],
+  "keyPoints": [
+    "Resonance at f₀ = 1/(2π√LC).",
+    "At resonance Z = R (minimum), current maximum, phase angle 0.",
+    "Smaller R gives a sharper, higher peak (higher Q)."
+  ],
+  "importantStatements": [
+    "A series LCR circuit resonates when $X_L=X_C$, i.e. at $f_0=\\frac{1}{2\\pi\\sqrt{LC}}$; there the impedance is a minimum and equal to R, the current is a maximum and the circuit behaves as a pure resistor with unit power factor."
+  ],
+  "formulas": [
+    "$f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$",
+    "$Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$",
+    "$Q=\\dfrac{\\omega_0L}{R}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the resonant frequency and the maximum current.",
+    "What happens to the peak if R is doubled?",
+    "Find the current at 100 Hz and explain the drop."
+  ],
+  "summary": "The current in a series LCR circuit peaks sharply at the resonant frequency f₀ = 1/(2π√LC), where the reactances cancel and the impedance falls to R."
+}

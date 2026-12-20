@@ -1,0 +1,19 @@
+{
+  "title": "Biology Formulas — Biotechnology: Principles and Processes (Class 12, Ch 5)",
+  "notes": [
+    "**PCR amplification**",
+    "- Copies after $n$ cycles: $N = N_0 \\times 2^{n}$",
+    "- Cycles for a target: $n = \\log_2(N/N_0)$",
+    "- Cycle steps: denaturation ≈ 94 °C, annealing ≈ 55 °C, extension ≈ 72 °C (Taq)",
+    "**Gel electrophoresis**",
+    "- DNA migrates toward the anode (positive electrode) because it is negatively charged (phosphate backbone)",
+    "- Smaller fragments travel farther (size separation by the gel sieve)",
+    "**Restriction digest**",
+    "- A 6-base-pair recognition site occurs on average once every $4^6 = 4096$ bp in random DNA",
+    "- A 4-base-pair site occurs once every $4^4 = 256$ bp",
+    "**Ligation and transformation**",
+    "- Transformation efficiency = number of transformants per µg of DNA",
+    "**Useful constants**",
+    "- EcoRI site: 5′-GAATTC-3′; Taq source: Thermus aquaticus; pBR322 markers: Amp^r, Tet^r"
+  ]
+}

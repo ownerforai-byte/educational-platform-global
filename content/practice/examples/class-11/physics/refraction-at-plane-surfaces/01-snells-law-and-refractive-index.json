@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Snell's law, refractive index and speed of light",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "topicSlug": "laws-of-refraction-refractive-index",
+  "topicTitle": "Laws of refraction: refractive index",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A ray of light in air strikes the surface of a transparent block at $50°$ and enters it at $30°$. Find (a) the refractive index of the block, (b) the speed of light in the block and (c) the wavelength of this light inside the block if its vacuum wavelength is $600\\ \\text{nm}$.",
+    "**Given →** $i=50°$, $r=30°$, $c=3.0\\times10^{8}\\ \\text{m s}^{-1}$, $\\lambda_0=600\\ \\text{nm}$.",
+    "**Formula →** $n=\\dfrac{\\sin i}{\\sin r}$; $v=\\dfrac{c}{n}$; $\\lambda=\\dfrac{\\lambda_0}{n}$.",
+    "**Working →** $n=\\dfrac{\\sin50°}{\\sin30°}=\\dfrac{0.766}{0.500}=1.532$; $v=\\dfrac{3.0\\times10^{8}}{1.532}=1.96\\times10^{8}\\ \\text{m s}^{-1}$; $\\lambda=\\dfrac{600}{1.532}=391.6\\ \\text{nm}$.",
+    "**Answer →** $n=\\mathbf{1.53}$; $v=\\mathbf{1.96\\times10^{8}\\ \\text{m s}^{-1}}$; $\\lambda_{\\rm block}=\\mathbf{392\\ \\text{nm}}$. Note the **frequency is unchanged** — it is the wavelength and the speed that fall."
+  ],
+  "type": "example",
+  "order": 1
+}

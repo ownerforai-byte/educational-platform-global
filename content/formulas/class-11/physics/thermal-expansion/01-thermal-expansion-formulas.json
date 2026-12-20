@@ -1,0 +1,32 @@
+{
+  "title": "Formula Sheet — Thermal Expansion",
+  "unitSlug": "thermal-expansion",
+  "notes": [
+    "- **Linear expansion:** $L=L_0(1+\\alpha\\Delta\\theta)$, $\\Delta L=L_0\\alpha\\Delta\\theta$, $\\alpha=\\dfrac{\\Delta L}{L_0\\Delta\\theta}$.",
+    "- **Superficial expansion:** $A=A_0(1+\\beta\\Delta\\theta)$, $\\beta=2\\alpha$.",
+    "- **Cubical expansion:** $V=V_0(1+\\gamma\\Delta\\theta)$, $\\gamma=3\\alpha$; $\\beta=\\tfrac23\\gamma$.",
+    "- **Real and apparent expansion of a liquid:** $\\gamma_r=\\gamma_a+\\gamma_{\\rm vessel}=\\gamma_a+3\\alpha$.",
+    "- **Dulong–Petit:** $\\gamma_r=\\dfrac{h_2-h_1}{h_1\\,\\Delta\\theta}$.",
+    "- **Density after expansion:** $\\rho_\\theta=\\dfrac{\\rho_0}{1+\\gamma\\Delta\\theta}$.",
+    "- **Thermal stress:** $\\sigma=Y\\alpha\\Delta\\theta$; force $F=YA\\alpha\\Delta\\theta$.",
+    "- **Pendulum clock error:** $\\dfrac{\\Delta T}{T}=\\tfrac12\\alpha\\Delta\\theta$ (per unit time).",
+    "- **Volume expansion of a liquid in a container:** $\\Delta V_{\\rm spill}=V_0(\\gamma_r-\\gamma_{\\rm vessel})\\Delta\\theta$."
+  ],
+  "formulas": [
+    "$\\Delta L=L_0\\alpha\\Delta\\theta$",
+    "$\\beta=2\\alpha$, $\\gamma=3\\alpha$",
+    "$\\gamma_r=\\gamma_a+\\gamma_{\\rm vessel}$",
+    "$\\gamma_r=\\dfrac{h_2-h_1}{h_1\\Delta\\theta}$",
+    "$\\sigma=Y\\alpha\\Delta\\theta$"
+  ],
+  "keyPoints": [
+    "Δθ in K equals Δθ in °C.",
+    "For a solid, γ = 3α and β = 2α (approximately).",
+    "Real expansion of a liquid always exceeds its apparent expansion."
+  ],
+  "confusion": [
+    "❌ 'Adding 273 to Δθ.' ✅ Δθ is an interval; it is the same in °C and K.",
+    "❌ 'Liquid expands less than the vessel because it is heavier.' ✅ Real expansion of liquids is much larger; the apparent rise is smaller because the vessel also expands.",
+    "❌ 'α depends on the length of the rod.' ✅ α is a material property; the extension ΔL depends on the length."
+  ]
+}

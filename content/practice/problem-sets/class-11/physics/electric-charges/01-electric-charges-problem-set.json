@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Electric Charges (NEB numericals)",
+  "unitSlug": "electric-charges",
+  "notes": [
+    "**Q1.** How many electrons make up a charge of −4.8 µC?\n**Answer:** $n=\\dfrac{4.8\\times10^{-6}}{1.6\\times10^{-19}}=\\mathbf{3\\times10^{13}}$ electrons.",
+    "**Q2.** Find the force between two charges of 2 µC and 3 µC placed 20 cm apart in air.\n**Answer:** $F=9\\times10^{9}\\times\\dfrac{2\\times10^{-6}\\times3\\times10^{-6}}{(0.2)^{2}}=\\mathbf{1.35\\ \\text{N}}$ (repulsive).",
+    "**Q3.** Two charges repel with a force of 4 N. If the distance between them is halved, find the new force.\n**Answer:** $F\\propto1/r^{2}$; factor 4 → $\\mathbf{16\\ \\text{N}}$.",
+    "**Q4.** Two charges of +2 µC and −3 µC are 30 cm apart. Find the force and its nature.\n**Answer:** $F=9\\times10^{9}\\times\\dfrac{6\\times10^{-12}}{0.09}=\\mathbf{0.6\\ \\text{N}}$ **attractive**.",
+    "**Q5.** The force between two charges in air is 8 N. Find the force when they are placed in a medium of dielectric constant 4.\n**Answer:** $F_m=\\dfrac{8}{4}=\\mathbf{2\\ \\text{N}}$.",
+    "**Q6.** Two equal charges of 1 µC each are placed 10 cm apart. Where must a third charge be placed to be in equilibrium?\n**Answer:** by symmetry at the midpoint, $\\mathbf{5\\ \\text{cm}}$ from each charge.",
+    "**Q7.** Charges of +4 µC and +1 µC are 12 cm apart. Find the point between them where a third charge is in equilibrium.\n**Answer:** $\\dfrac{4}{x^{2}}=\\dfrac{1}{(0.12-x)^{2}}\\Rightarrow\\dfrac{2}{x}=\\dfrac{1}{0.12-x}\\Rightarrow x=\\mathbf{0.08\\ \\text{m}}$ (8 cm from the 4 µC charge).",
+    "**Q8.** A charge of 5 µC is placed midway between two charges of +2 µC and −2 µC (separation 20 cm). Find the net force on it.\n**Answer:** each force $=9\\times10^{9}\\times\\dfrac{5\\times2\\times10^{-12}}{(0.1)^{2}}=9\\ \\text{N}$; the forces add in the same direction → $\\mathbf{18\\ \\text{N}}$.",
+    "**Q9.** Find the electric force between two electrons separated by 1 nm.\n**Answer:** $F=9\\times10^{9}\\times\\dfrac{(1.6\\times10^{-19})^{2}}{(10^{-9})^{2}}=\\mathbf{2.3\\times10^{-10}\\ \\text{N}}$ (repulsive).",
+    "**Q10.** Two point charges of +1 µC each are 1 m apart. Find the force on a third 1 µC charge placed at the midpoint.\n**Answer:** the two forces are equal and opposite → net force $\\mathbf{0}$."
+  ],
+  "confusion": [
+    "❌ 'Adding magnitudes of forces without resolving.' ✅ Use vector addition; for forces along a line, keep signs.",
+    "❌ 'Forgetting to square the distance in metres.' ✅ r must be in metres and squared.",
+    "❌ 'Dielectric constant multiplies the force.' ✅ It divides it."
+  ],
+  "keyPoints": [
+    "F = kq₁q₂/r² with k = 9 × 10⁹ N m² C⁻².",
+    "Opposite charges attract; like charges repel.",
+    "In a medium, F is reduced by ε_r."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$q=ne$",
+    "$F_m=\\dfrac{F}{\\varepsilon_r}$"
+  ],
+  "practiceQuestions": [
+    "How many electrons are removed from a body to give it +3.2 µC?",
+    "Find the force between two 5 µC charges 50 cm apart in water (ε_r = 80).",
+    "Explain why Coulomb's law does not apply to a charged metal sphere without care."
+  ],
+  "examNotes": [
+    "State whether the force is attractive or repulsive.",
+    "Convert all units to SI first: µC → C and cm → m."
+  ],
+  "summary": "Ten NEB-style numericals on quantisation, Coulomb's law, forces in a medium and superposition."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — superposition of the electric field of two point charges",
+  "unitSlug": "electric-field",
+  "topicSlug": "electric-field-due-to-point-charges-field-lines",
+  "topicTitle": "Electric field due to point charges; field lines",
+  "relevance": 90,
+  "notes": [
+    "**Question:** Two point charges $q_1=+4\\ \\mu\\text{C}$ and $q_2=-4\\ \\mu\\text{C}$ are placed $0.30\\ \\text{m}$ apart. Find the electric field at the midpoint of the line joining them.",
+    "**Given →** $q_1=4\\times10^{-6}$ C, $q_2=-4\\times10^{-6}$ C, $r=0.15$ m from each to the midpoint.",
+    "**Formula →** $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{|q|}{r^{2}}$; superposition $\\vec E=\\vec E_1+\\vec E_2$.",
+    "**Working →** $E_1=9\\times10^{9}\\times\\dfrac{4\\times10^{-6}}{(0.15)^{2}}=1.6\\times10^{6}\\ \\text{N C}^{-1}$ (away from $q_1$, i.e. towards $q_2$); $E_2=1.6\\times10^{6}\\ \\text{N C}^{-1}$ (towards $q_2$ — a negative charge attracts a positive test charge).",
+    "**Net →** both fields point towards $q_2$, so they add: $E=2\\times1.6\\times10^{6}=3.2\\times10^{6}\\ \\text{N C}^{-1}$ towards the negative charge.",
+    "**Answer →** $E=\\mathbf{3.2\\times10^{6}\\ \\text{N C}^{-1}}$ directed from the positive charge to the negative charge. If both charges were positive, the fields would be opposite and the net field would be zero at the midpoint."
+  ],
+  "type": "example",
+  "order": 1
+}

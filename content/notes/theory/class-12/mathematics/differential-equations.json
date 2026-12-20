@@ -1,0 +1,79 @@
+{
+  "title": "Differential Equations: Order, Degree, Formation & First-Order Methods",
+  "confusion": [
+    "❌ 'Order and degree are the same.' ✅ Order = highest derivative present; degree = power of the highest derivative AFTER the equation is made polynomial in derivatives. $\\left(\\frac{dy}{dx}\\right)^2 + y = 0$ has order 1, degree 2.",
+    "❌ 'Degree of $\\sqrt{y'} = y$ is 1/2.' ✅ Clear the radical first: $y' = y^2$ → degree 1. Degree is defined only for polynomial forms.",
+    "❌ 'Forming a differential equation is optional algebra.' ✅ Eliminating the arbitrary constants is the whole point: a family with 2 constants needs differentiating twice, then eliminating.",
+    "❌ '$\\frac{dy}{dx} = \\frac{y}{x}$ is separable as $dy/y = dx/x$ only after division.' ✅ Valid for $x, y \\ne 0$; lost solutions $x = 0$, $y = 0$ must be noted.",
+    "❌ 'A linear DE is any equation of degree 1.' ✅ Linear means linear in $y$ and $y'$: $\\frac{dy}{dx} + P(x)y = Q(x)$; $y\\frac{dy}{dx} = x$ is degree 1 but NOT linear.",
+    "❌ 'After integrating, C can be ignored.' ✅ The constant is determined by the initial condition, and is the whole reason one point pins one curve."
+  ],
+  "notes": [
+    "**Terminology:** an equation involving derivatives is a differential equation (DE). Order = order of the highest derivative. Degree = exponent of the highest-order derivative in the polynomial-cleared form. A general solution contains as many arbitrary constants as the order; a particular solution fixes them by initial conditions.",
+    "**Formation:** differentiate the given family as many times as it has arbitrary constants, then eliminate the constants between the equations. Example: $y = ax^2$ → $y' = 2ax = \\frac{2y}{x}$ → $xy' - 2y = 0$.",
+    "**Variable separable:** if $\\frac{dy}{dx} = f(x)g(y)$, write $\\frac{dy}{g(y)} = f(x)\\,dx$ and integrate both sides, then solve for $y$ if possible.",
+    "**Homogeneous DE:** if $\\frac{dy}{dx} = F\\left(\\frac yx\\right)$ (all terms same total degree), substitute $y = vx$, $\\frac{dy}{dx} = v + x\\frac{dv}{dx}$, reducing to separable in $v, x$.",
+    "**Linear first-order DE:** $\\frac{dy}{dx} + P(x)y = Q(x)$. Integrating factor $IF = e^{\\int P\\,dx}$; then $\\frac{d}{dx}(y \\cdot IF) = Q \\cdot IF$, so $y \\cdot IF = \\int Q \\cdot IF\\,dx + C$.",
+    "**Applications:** growth/decay $\\frac{dN}{dt} = kN$ gives $N = N_0 e^{kt}$ (k > 0 growth, k < 0 decay; half-life $t_{1/2} = \\frac{\\ln 2}{|k|}$); Newton's cooling $\\frac{dT}{dt} = -k(T - T_s)$ gives exponential approach to the surroundings; population with carrying capacity generalises the same idea.",
+    "**Verification habit:** substitute your solution back into the DE, and differentiate the family you formed from to confirm it matches."
+  ],
+  "tables": [
+    {
+      "caption": "First-order, first-degree types",
+      "headers": [
+        "Form",
+        "Method",
+        "Example"
+      ],
+      "rows": [
+        [
+          "dy/dx = f(x)g(y)",
+          "separate and integrate",
+          "dy/dx = xy"
+        ],
+        [
+          "F(y/x) homogeneous",
+          "y = vx",
+          "dy/dx = (x² + y²)/(xy)"
+        ],
+        [
+          "y' + P(x)y = Q(x)",
+          "IF = e^∫P",
+          "y' + y = e^x"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve y' + P y = Q",
+      "steps": [
+        "Write the DE in standard form (coefficient of y' equal to 1).",
+        "Identify P(x), Q(x).",
+        "Compute the integrating factor e^{∫P dx} (no need for a constant here).",
+        "Multiply through: (y · IF)' = Q · IF.",
+        "Integrate both sides and divide by IF.",
+        "Apply the initial condition if given."
+      ]
+    },
+    {
+      "label": "Form a DE from a family",
+      "steps": [
+        "Count the arbitrary constants (that is the order needed).",
+        "Differentiate that many times.",
+        "Eliminate the constants algebraically.",
+        "Simplify and check by substituting the original family."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Exponential growth vs decay curves from dN/dt = kN",
+      "searchQuery": "exponential growth decay curves differential equation diagram"
+    },
+    {
+      "caption": "Direction field of a first-order differential equation",
+      "searchQuery": "slope field direction field differential equation diagram"
+    }
+  ]
+}

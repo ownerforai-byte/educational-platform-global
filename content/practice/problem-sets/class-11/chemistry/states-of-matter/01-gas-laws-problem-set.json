@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — States of Matter and Gas Laws (NEB numericals)",
+  "unitSlug": "states-of-matter",
+  "notes": [
+    "**Q1.** Calculate the volume occupied by 2 mol of an ideal gas at STP.\n**Answer:** At STP, 1 mol = 22.4 L, so $V=2\\times22.4=44.8\\ L$.",
+    "**Q2.** A gas occupies 500 mL at 27°C. At what temperature (°C) will it occupy 750 mL at constant pressure?\n**Answer:** Charles' law: $\\dfrac{300}{500}=\\dfrac{T_2}{750}\\Rightarrow T_2=450\\ K=177^\\circ C$.",
+    "**Q3.** Find the pressure of a gas at 300 K if it exerts 200 kPa at 600 K (constant V).\n**Answer:** Gay-Lussac: $P_2=P_1\\dfrac{T_2}{T_1}=200\\times\\dfrac{300}{600}=100\\ kPa$.",
+    "**Q4.** Using Boyle's law: if 2 dm³ of gas at 100 kPa is compressed to 500 cm³ at constant T, find the new pressure.\n**Answer:** $P_2=\\dfrac{P_1V_1}{V_2}=\\dfrac{100\\times2}{0.5}=400\\ kPa$.",
+    "**Q5.** Calculate the mass of 448 mL of $O_2$ at STP.\n**Answer:** $n=\\dfrac{0.448}{22.4}=0.02\\ mol$; mass $=0.02\\times32=0.64\\ g$.",
+    "**Q6.** State the ideal gas equation and the meaning of each symbol.\n**Answer:** $PV=nRT$: P pressure (Pa), V volume (m³), n moles, R = 8.314 J K⁻¹ mol⁻¹, T absolute temperature (K).",
+    "**Q7.** What is the difference between gauge pressure and absolute pressure? Convert 150 kPa gauge to absolute (atm = 101.3 kPa).\n**Answer:** Absolute = gauge + atmospheric; $150+101.3=251.3\\ kPa\\approx2.48\\ atm$.",
+    "**Q8.** At what temperature will 1 mol of gas occupy 50 dm³ at 1 atm? (R = 0.0821 L atm K⁻¹ mol⁻¹)\n**Answer:** $T=\\dfrac{PV}{nR}=\\dfrac{1\\times50}{1\\times0.0821}\\approx609\\ K$.",
+    "**Q9.** Two gases, H₂ and CO₂, are at the same T. Which diffuses faster and by what law is it explained?\n**Answer:** H₂ (smaller M); Graham's law $r\\propto\\dfrac{1}{\\sqrt{M}}$ — ratio $\\sqrt{\\dfrac{44}{2}}\\approx4.7$ times faster.",
+    "**Q10.** Why do real gases deviate from ideal behaviour at high pressure?\n**Answer:** Molecular volume and intermolecular attractions become significant; van der Waals correction needed."
+  ],
+  "confusion": [
+    "❌ 'Temperature in gas laws can be used in °C.' ✅ 'Gas laws require absolute temperature in kelvin: $T(K)=t(^\\circ C)+273$.'",
+    "❌ 'Boyle's law relates P and T.' ✅ 'Boyle's law is P–V at constant T ($PV=$ constant); P–T at constant V is Gay-Lussac's law.'",
+    "❌ 'STP means 0°C and 1 bar always giving 22.7 L in every textbook.' ✅ 'NEB uses STP = 273 K and 1 atm, giving molar volume 22.4 L mol⁻¹.'"
+  ],
+  "keyPoints": [
+    "$PV=nRT$ combines Boyle, Charles and Gay-Lussac laws.",
+    "Molar volume at STP = 22.4 L (NEB convention).",
+    "Always convert °C → K and cm³/dm³ consistently before substituting.",
+    "Graham's law: rate ∝ 1/√M."
+  ],
+  "formulas": [
+    "$PV=nRT$",
+    "$P_1V_1=P_2V_2$ (Boyle); $\\dfrac{V_1}{T_1}=\\dfrac{V_2}{T_2}$ (Charles); $\\dfrac{P_1}{T_1}=\\dfrac{P_2}{T_2}$ (Gay-Lussac)",
+    "$r\\propto\\dfrac{1}{\\sqrt{M}}$ (Graham)"
+  ],
+  "practiceQuestions": [
+    "Find the volume of 8 g of H₂ at STP.",
+    "A gas at 27°C, 1 atm occupies 2 dm³; find its volume at 127°C, 2 atm.",
+    "Calculate the density of CO₂ at STP."
+  ],
+  "examNotes": [
+    "One ideal-gas/combined-law numerical appears in almost every NEB paper — master unit conversion (dm³, kPa, K).",
+    "Statement + derivation questions on Boyle's/Charles' law are common theory marks; learn the graph shapes too (isotherm hyperbola)."
+  ],
+  "summary": "All simple gas behaviour follows from PV = nRT, with STP molar volume 22.4 L as the fastest numerical shortcut."
+}

@@ -34,7 +34,7 @@ const SITE_ALTERNATE_NAMES = [
   "Ravikisan NEB",
 ];
 const SITE_DESCRIPTION =
-  "Syllabus-first learning for NEB +2 students in Nepal. Notes, mind maps, interactive labs, and PYQs aligned to the official curriculum.";
+  "Syllabus-first learning for NEB +2 students in Nepal. Notes, mind maps, interactive labs, PYQs, and Veer AI — plus refer a friend to get 100 sparks each for Veer AI and tier study content.";
 
 export const metadata: Metadata = {
   // metadataBase resolves every relative OG/canonical URL — without it, share

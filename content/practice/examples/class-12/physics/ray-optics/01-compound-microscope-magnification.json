@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — compound microscope magnification",
+  "unitSlug": "ray-optics",
+  "topicSlug": "",
+  "topicTitle": "Optical instruments — microscope and telescope",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A compound microscope has an objective of focal length $1.0\\ \\text{cm}$ and an eyepiece of focal length $2.5\\ \\text{cm}$. The object is placed $1.1\\ \\text{cm}$ from the objective. If the final image is formed at the near point ($D=25\\ \\text{cm}$), find (a) the image distance of the objective, (b) the magnification of the objective, (c) the magnification of the eyepiece and (d) the total magnification.",
+    "**Given →** $f_0=1.0$ cm, $u_0=-1.1$ cm, $f_e=2.5$ cm, $D=25$ cm.",
+    "**Formula →** $\\dfrac1{v_0}-\\dfrac1{u_0}=\\dfrac1{f_0}$; $m_0=\\dfrac{v_0}{u_0}$; $M_e=1+\\dfrac D{f_e}$; $M=m_0\\times M_e$.",
+    "**Working (a) →** $\\dfrac1{v_0}=\\dfrac1{1.0}+\\dfrac1{-1.1}=1-0.909=0.091\\Rightarrow v_0=11$ cm.\n**Working (b) →** $m_0=\\dfrac{11}{-1.1}=-10$.\n**Working (c) →** $M_e=1+\\dfrac{25}{2.5}=11$.",
+    "**Working (d) →** $M=-10\\times11=-110$ (the negative sign means the final image is inverted).",
+    "**Answer →** $v_0=\\mathbf{11\\ \\text{cm}}$; $m_0=\\mathbf{-10}$; $M_e=\\mathbf{11}$; total magnification $\\mathbf{110}$ (inverted, virtual final image at 25 cm). The magnifications **multiply**, they do not add."
+  ],
+  "type": "example",
+  "order": 1
+}

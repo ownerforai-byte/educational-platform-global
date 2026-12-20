@@ -8,8 +8,15 @@ import {
   formatReferralCode,
   listReferralsForUser,
   normalizeReferralCode,
-  referralCodeFromEmail,
+  parseReferralCode,
+  referralCodeWithDevice,
+  referralDeviceTag,
 } from "../../db/repositories/referral.repository.js";
+import {
+  bindReferralDevice,
+  getRequestDeviceIds,
+  isAnyDeviceLinkedToReferrer,
+} from "../../utils/deviceSignup";
 import { REFERRAL_REWARD_SPARKS } from "../../services/referral.service.js";
 import { PUBLIC_SITE_URL } from "../../config/env.js";
 
@@ -38,22 +45,36 @@ const router = Router();
  * a hash of an address, so it never reveals one either.
  */
 router.get("/preview", async (req: Request, res: Response) => {
-  const code = normalizeReferralCode(typeof req.query.code === "string" ? req.query.code : "");
+  const parsed = parseReferralCode(typeof req.query.code === "string" ? req.query.code : "");
+  const code = parsed.normalized;
   if (!code) {
     res.status(400).json({ valid: false, reason: "no_code" });
     return;
   }
 
   try {
-    const direct = await findProfileByReferralCode(code);
+    const direct = await findProfileByReferralCode(parsed.accountCode);
     let profile = direct.profile;
     if (!profile && direct.pending) {
-      profile = (await findProfileByDerivedEmailHash(code)).profile;
+      profile = (await findProfileByDerivedEmailHash(parsed.accountCode)).profile;
     }
 
-    res.setHeader("Cache-Control", "public, max-age=60");
+    res.setHeader("Cache-Control", "private, no-store");
     if (!profile) {
       res.json({ valid: false, reason: "not_found", code: formatReferralCode(code) });
+      return;
+    }
+
+    const device = getRequestDeviceIds(req);
+    const sameEmbeddedDevice =
+      Boolean(parsed.deviceTag) &&
+      device.all.some((id) => referralDeviceTag(id) === parsed.deviceTag);
+    const sameBoundDevice =
+      !sameEmbeddedDevice &&
+      device.all.length > 0 &&
+      (await isAnyDeviceLinkedToReferrer(device.all, profile.id));
+    if (sameEmbeddedDevice || sameBoundDevice) {
+      res.json({ valid: false, reason: "same_device", code: formatReferralCode(code) });
       return;
     }
 
@@ -71,10 +92,14 @@ router.get("/preview", async (req: Request, res: Response) => {
 router.get("/", requireAuth, async (req: Request, res: Response) => {
   const user = (req as AuthedRequest).user;
   try {
-    const code = referralCodeFromEmail(user.email);
+    const device = getRequestDeviceIds(req, res);
+    const code = referralCodeWithDevice(user.email, device.primary);
     if (!code) {
       res.status(400).json({ error: "This account has no email address to derive a referral code from." });
       return;
+    }
+    if (device.all.length > 0) {
+      await Promise.all(device.all.map((id) => bindReferralDevice(id, user.id)));
     }
 
     const [{ count, error: countError }, { rows, error: listError }] = await Promise.all([

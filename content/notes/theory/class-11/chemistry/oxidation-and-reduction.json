@@ -1,0 +1,59 @@
+{
+  "title": "Oxidation and Reduction",
+  "confusion": [
+    "❌ 'Oxidation means adding oxygen only.' ✅ 'Oxidation is loss of electrons (or increase in oxidation number); the classic redox example $Zn+CuSO_4\\rightarrow ZnSO_4+Cu$ contains no oxygen transfer to Zn at all in electron terms.'",
+    "❌ 'The oxidising agent gets oxidised.' ✅ 'The oxidising agent is reduced (gains electrons); e.g. in $CuO+H_2\\rightarrow Cu+H_2O$, CuO is the oxidising agent but Cu²⁺ is reduced to Cu.'",
+    "❌ 'Oxygen always has oxidation number −2 and H always +1.' ✅ 'Exceptions: O is −1 in peroxides ($H_2O_2$), −½ in $KO_2$, +2 in $OF_2$; H is −1 in metal hydrides like NaH.'",
+    "❌ 'An element has oxidation number +1 because it is an element.' ✅ 'A free element always has oxidation number 0 (e.g. $O_2$, $Fe$, $Cl_2$); ions equal their charge.'"
+  ],
+  "notes": [
+    "**Oxidation and reduction defined:** Classical view: oxidation = gain of O or loss of H; reduction = loss of O or gain of H. Electronic view: oxidation = loss of electrons, reduction = gain of electrons. Both always occur together — a redox reaction.",
+    "**Oxidising and reducing agents:** An oxidising agent (e.g. $O_2$, $KMnO_4$, $CuO$) gains electrons and is itself reduced; a reducing agent (e.g. $H_2$, $Zn$, $CO$) loses electrons and is itself oxidised.",
+    "**Rules for oxidation numbers:** Free element = 0; monatomic ion = charge; O = −2 (−1 peroxide, −½ superoxide); H = +1 (−1 in hydrides); group 1 = +1, group 2 = +2; F = −1 always; sum = 0 (molecule) or equals charge (ion). Example: in $K_2Cr_2O_7$, $2(+1)+2x+7(-2)=0\\Rightarrow x=+6$ for Cr.",
+    "**Oxidation number in compounds — worked logic:** In $H_2SO_4$: $2(+1)+x+4(-2)=0\\Rightarrow x=+6$. In $MnO_4^-$: $x+4(-2)=-1\\Rightarrow x=+7$.",
+    "**Balancing redox equations (ion-electron/half-reaction method):** Split into oxidation and reduction half-reactions, balance atoms then charge with electrons, equalise electrons and add. Acidic medium: balance O with $H_2O$ and H with $H^+$. Example: $MnO_4^-+5Fe^{2+}+8H^+\\rightarrow Mn^{2+}+5Fe^{3+}+4H_2O$.",
+    "**Oxidation number method of balancing:** Equal-rise-equal-fall rule: total increase in oxidation number must equal total decrease. Example: $Cu+HNO_3\\rightarrow Cu(NO_3)_2+NO_2+H_2O$ — Cu rises 0→+2 (loses 2e⁻), N falls +5→+4 (gains 1e⁻), so balance $3Cu$ with $2NO_2$... giving $Cu+4HNO_3\\rightarrow Cu(NO_3)_2+2NO_2+2H_2O$.",
+    "**Types of redox reactions:** Combination, decomposition, displacement and disproportionation ($Cl_2+2NaOH\\rightarrow NaCl+NaClO+H_2O$, where Cl goes 0 → −1 and +1 simultaneously).",
+    "**Everyday and industrial importance:** Corrosion/rusting ($4Fe+3O_2\\rightarrow2Fe_2O_3$), respiration and photosynthesis, batteries (dry cell: $Zn\\rightarrow Zn^{2+}+2e^-$), electroplating, metal extraction ($Fe_2O_3+3CO\\rightarrow2Fe+3CO_2$ in the blast furnace)."
+  ],
+  "tables": [
+    {
+      "caption": "Common oxidation numbers of selected elements",
+      "headers": ["Element/species", "Oxidation number", "Example"],
+      "rows": [
+        ["H in acids", "+1", "HCl"],
+        ["H in hydrides", "−1", "NaH"],
+        ["O in oxides", "−2", "H₂O"],
+        ["O in peroxides", "−1", "H₂O₂"],
+        ["Cr in dichromate", "+6", "K₂Cr₂O₇"],
+        ["Mn in permanganate", "+7", "KMnO₄"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Assigning oxidation numbers using the rules",
+      "steps": [
+        "Assign 0 to free elements and charge-value to monatomic ions.",
+        "Fix O = −2 (check for peroxide) and H = +1 (check for hydride).",
+        "Assign known group values (F = −1, Group 1 = +1, Group 2 = +2).",
+        "Solve for the unknown so the sum equals the overall charge."
+      ]
+    },
+    {
+      "label": "Balancing a redox equation by the ion-electron method",
+      "steps": [
+        "Write the two half-reactions (oxidation and reduction).",
+        "Balance atoms other than O and H.",
+        "Balance O with H₂O and H with H⁺ (acidic) or OH⁻ (basic).",
+        "Balance charge with electrons, equalise electron counts, and add the halves."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Electron transfer in the reaction of zinc with copper sulphate solution forming zinc sulphate and copper metal",
+      "searchQuery": "redox electron transfer zinc copper"
+    }
+  ]
+}

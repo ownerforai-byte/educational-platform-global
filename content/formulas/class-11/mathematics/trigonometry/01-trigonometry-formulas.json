@@ -1,0 +1,22 @@
+{
+  "title": "Trigonometry (XI) — Inverse Circular Functions & General Solutions: Formula Sheet",
+  "unitSlug": "trigonometry",
+  "topicSlug": "trigonometry-formula-sheet",
+  "topicTitle": "Inverse circular functions; trigonometric equations and general values",
+  "relevance": 100,
+  "notes": [
+    "**Principal value ranges:** $\\sin^{-1} x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$; $\\cos^{-1} x \\in [0, \\pi]$; $\\tan^{-1} x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$; $\\cot^{-1} x \\in (0, \\pi)$; $\\sec^{-1} x \\in [0,\\pi] \\setminus \\{\\pi/2\\}$; $\\csc^{-1} x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\setminus \\{0\\}$.",
+    "**Cancellation (only in range):** $\\sin(\\sin^{-1} x) = x$ for $|x| \\le 1$; $\\sin^{-1}(\\sin\\theta) = \\theta$ only for $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$. Outside the range convert first.",
+    "**Complement pairs:** $\\sin^{-1} x + \\cos^{-1} x = \\frac{\\pi}{2}$; $\\tan^{-1} x + \\cot^{-1} x = \\frac{\\pi}{2}$; $\\sec^{-1} x + \\csc^{-1} x = \\frac{\\pi}{2}$.",
+    "**Negative arguments:** $\\sin^{-1}(-x) = -\\sin^{-1} x$; $\\tan^{-1}(-x) = -\\tan^{-1} x$; $\\cos^{-1}(-x) = \\pi - \\cos^{-1} x$; $\\cot^{-1}(-x) = \\pi - \\cot^{-1} x$.",
+    "**Reciprocal conversions:** $\\sin^{-1} x = \\csc^{-1}\\frac{1}{x}$; $\\cos^{-1} x = \\sec^{-1}\\frac{1}{x}$; $\\tan^{-1} x = \\cot^{-1}\\frac{1}{x}$ ($x \\ne 0$).",
+    "**Addition formulas:** $\\tan^{-1} x + \\tan^{-1} y = \\tan^{-1}\\frac{x+y}{1-xy}$ when $xy < 1$; add $\\pi$ when $xy > 1$ and $x,y > 0$; subtract $\\pi$ when $xy > 1$ and $x,y < 0$.",
+    "**Double-angle inverse:** $2\\tan^{-1} x = \\tan^{-1}\\frac{2x}{1-x^2}$ for $|x| < 1$; $\\sin^{-1} x = \\tan^{-1}\\frac{x}{\\sqrt{1-x^2}}$.",
+    "**General solution of $\\sin\\theta = \\sin\\alpha$:** $\\theta = n\\pi + (-1)^n \\alpha$, $n \\in \\mathbb{Z}$.",
+    "**General solution of $\\cos\\theta = \\cos\\alpha$:** $\\theta = 2n\\pi \\pm \\alpha$, $n \\in \\mathbb{Z}$.",
+    "**General solution of $\\tan\\theta = \\tan\\alpha$:** $\\theta = n\\pi + \\alpha$, $n \\in \\mathbb{Z}$.",
+    "**Quadratic forms:** $a\\sin^2\\theta + b\\sin\\theta + c = 0$: factorise, solve each factor with the general-solution formula, then intersect with the required interval.",
+    "**Auxiliary angle:** $a\\sin\\theta + b\\cos\\theta = \\sqrt{a^2+b^2}\\,\\sin(\\theta + \\varphi)$ where $\\tan\\varphi = \\frac{b}{a}$; equation solvable iff $|c| \\le \\sqrt{a^2+b^2}$ in $a\\sin\\theta + b\\cos\\theta = c$.",
+    "**Period reminders:** $\\sin$, $\\cos$, $\\sec$, $\\csc$ have period $2\\pi$; $\\tan$, $\\cot$ have period $\\pi$. For $\\sin(k\\theta)$, divide the general solution by $k$."
+  ]
+}

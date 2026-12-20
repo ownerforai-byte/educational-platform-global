@@ -1,0 +1,76 @@
+{
+  "title": "Degree of unsaturation against hydrogen count — the C₆ skeleton ladder",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "degree-of-unsaturation-vs-hydrogen-count",
+  "topicTitle": "Degree of unsaturation",
+  "relevance": 88,
+  "notes": [
+    "For a fixed six-carbon skeleton, $DoU=\\dfrac{2C+2-H}{2}$ means every pair of removed hydrogens adds one degree of unsaturation (one ring or one π-bond).",
+    "**Read the graph:** C₆H₁₄ (hexane) has DoU = 0; C₆H₁₂ (hexene or cyclohexane) DoU = 1; C₆H₁₀ (hexadiene, hexyne or cyclohexene) DoU = 2; C₆H₆ (benzene) DoU = 4 — three π-bonds plus one ring.",
+    "The line falls with slope $-\\tfrac12$: each 2 H removed lowers DoU by exactly 1. That is why benzene's low hydrogen count immediately signals a highly unsaturated, likely aromatic molecule.",
+    "**Use:** given any molecular formula CₓHᵧ, compute DoU first, then propose structures — DoU 4 with a ring and three double bonds is the classic benzene fingerprint (for C₆H₆: (12+2−6)/2 = 4)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Degree of unsaturation against number of H atoms for C₆ hydrocarbons",
+    "xLabel": "Number of hydrogen atoms H",
+    "yLabel": "Degree of unsaturation",
+    "xUnit": "H atoms",
+    "yUnit": "DoU",
+    "curve": {
+      "type": "straight falling line, slope −1/2: DoU = (14 − H)/2 for C₆H_H"
+    },
+    "peak": {
+      "x": 6,
+      "y": 4,
+      "label": "C₆H₆ (benzene): DoU = 4 — 3 π-bonds + 1 ring; DoU = (2×6+2−6)/2"
+    },
+    "points": [
+      {
+        "x": 14,
+        "y": 0
+      },
+      {
+        "x": 12,
+        "y": 1
+      },
+      {
+        "x": 10,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'DoU counts only double bonds.' ✅ Each ring also counts: cyclohexene (C₆H₁₀) has DoU 2 = 1 ring + 1 π-bond.",
+    "❌ 'A triple bond counts as one degree.' ✅ A triple bond contributes 2 (two π-bonds); hexyne C₆H₁₀ matches DoU 2.",
+    "❌ 'Halogens are ignored in the formula.' ✅ Treat each halogen like a hydrogen (subtract X) and each nitrogen as adding one to the +1 term."
+  ],
+  "keyPoints": [
+    "DoU = (2C+2−H)/2; slope of the line is −½ per H atom.",
+    "Each pair of missing H = one ring or π-bond.",
+    "DoU 4 for C₆H₆ flags benzene (3 π + 1 ring)."
+  ],
+  "importantStatements": [
+    "The degree of unsaturation $DoU=\\dfrac{2C+2+N-H-X}{2}$ counts rings plus π-bonds; for a fixed carbon count each two removed hydrogens raise DoU by one."
+  ],
+  "formulas": [
+    "$DoU=\\dfrac{2C+2-H}{2}$",
+    "$DoU(\\text{benzene, }C_6H_6)=\\dfrac{14-6}{2}=4$",
+    "$\\text{triple bond}=2\\ \\text{units},\\ \\text{double bond}=1,\\ \\text{ring}=1$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the DoU of C₆H₈ and suggest one possible structure.",
+    "Calculate DoU for C₄H₅Cl (treat Cl as H) and state the minimum number of multiple bonds.",
+    "Why does benzene sit at DoU 4 rather than DoU 3?"
+  ],
+  "summary": "For a given carbon count, DoU rises by one for every two hydrogens removed, so the C₆H₁₄ → C₆H₆ ladder ends at benzene's fingerprint value of 4."
+}

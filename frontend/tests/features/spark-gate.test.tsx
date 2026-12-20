@@ -170,4 +170,27 @@ describe("SparkGate — inline mode (explicit rung)", () => {
     const { container } = render(<SparkGate minLevel="plus">{CONTENT}</SparkGate>);
     expect(container.firstChild).toBeNull();
   });
+
+  it("unlocks Plus and Pro content for a Member with earned referral sparks, never Owner", () => {
+    session.user = { email: "student@example.com", credits: 100 }; // member with referral reward
+    const { unmount } = render(<SparkGate minLevel="pro">{CONTENT}</SparkGate>);
+    expect(screen.getByTestId("section-content")).toBeInTheDocument();
+    unmount();
+
+    // Route mode: /pdfs is Pro, unlocks with 100 sparks.
+    pathname.value = "/pdfs";
+    const { unmount: unmountRoute } = render(<SparkGate>{CONTENT}</SparkGate>);
+    expect(screen.getByTestId("section-content")).toBeInTheDocument();
+    unmountRoute();
+
+    // Owner surfaces stay strictly owner-only even with 100 sparks.
+    const { unmount: unmountOwner } = render(<SparkGate minLevel="owner">{CONTENT}</SparkGate>);
+    expect(screen.queryByTestId("section-content")).toBeNull();
+    unmountOwner();
+
+    // Starter pool (<= 4 sparks) does NOT unlock Plus/Pro tiers.
+    session.user = { email: "student@example.com", credits: 4 };
+    render(<SparkGate minLevel="plus">{CONTENT}</SparkGate>);
+    expect(screen.queryByTestId("section-content")).toBeNull();
+  });
 });

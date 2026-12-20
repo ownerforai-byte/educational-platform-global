@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Elasticity",
+  "notes": [
+    "- **Hooke's law:** $F=k\\ell$ inside the elastic limit; $k$ (N m⁻¹) is the force constant of the specimen.",
+    "- **Stress** $=F/A$ (Pa) and **strain** $=\\ell/L$ (dimensionless). The stress–strain graph is a straight line up to the proportional limit.",
+    "- **Young's modulus** $Y=\\dfrac{FL}{A\\ell}$ — material property, unit Pa; steel $\\approx2\\times10^{11}$ Pa, rubber $\\approx10^{6}$ Pa.",
+    "- **Bulk modulus** $B=-\\dfrac{\\Delta p}{\\Delta V/V}$; **compressibility** $K=\\dfrac{1}{B}$; for gases $B$ depends on the process (isothermal/adiabatic).",
+    "- **Shear modulus** $\\eta=\\dfrac{F}{A\\theta}$; **Poisson's ratio** $\\sigma=-\\dfrac{\\text{lateral strain}}{\\text{longitudinal strain}}$, $0\\le\\sigma\\le0.5$.",
+    "- **Relations:** $Y=2\\eta(1+\\sigma)=3B(1-2\\sigma)$.",
+    "- **Elastic PE:** $W=\\tfrac12F\\ell=\\tfrac12k\\ell^{2}$; energy density $=\\tfrac12\\times\\text{stress}\\times\\text{strain}=\\dfrac{\\sigma^{2}}{2Y}$.",
+    "- **Steel vs rubber:** steel is *more elastic* because it stretches far less for the same stress (large Y).",
+    "- **Exam trap:** in $\\ell=\\dfrac{FL}{AY}$ use the **area of cross-section** $A=\\dfrac{\\pi d^{2}}{4}$ from the *diameter*, not the radius mix-up, and convert mm² → m² by $10^{-6}$.",
+    "- **Graph reading:** the area under the load–extension graph = energy stored; the slope = force constant k."
+  ]
+}

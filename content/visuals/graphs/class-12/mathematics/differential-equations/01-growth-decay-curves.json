@@ -1,0 +1,136 @@
+{
+  "title": "Growth and decay curves from dN/dt = kN",
+  "unitSlug": "differential-equations",
+  "topicSlug": "applications-growth-and-decay-population",
+  "topicTitle": "Applications: growth and decay, population dynamics",
+  "relevance": 88,
+  "notes": [
+    "The simplest population model says the rate of change is proportional to the current size: $\\frac{dN}{dt} = kN$. Solving gives $N = N_0 e^{kt}$.",
+    "With $k > 0$ the curve rises ever faster (exponential growth): doubling time $\\frac{\\ln 2}{k}$ is constant no matter where you start.",
+    "With $k < 0$ (radioactive decay, cooling with fixed surroundings) the curve falls: half-life $\\frac{\\ln 2}{|k|}$ is also constant.",
+    "Both curves start from the same $N_0$ at $t = 0$: the single parameter $k$ controls the whole shape, and two data points always pin down $N_0$ and $k$.",
+    "Real populations bend (carrying capacity), but the exponential model is the base case and the syllabus application: $N = N_0 e^{kt}$ + half-life questions.",
+    "$k$ has units 1/time: with $t$ in years, $k$ is per year."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "N = N₀ e^{kt} for k > 0 (growth) and k < 0 (decay)",
+    "xLabel": "t (time)",
+    "yLabel": "N (quantity)",
+    "xUnit": "time",
+    "yUnit": "amount",
+    "curve": {
+      "type": "two exponential curves from the common point (0, N₀): one rising (k > 0), one falling asymptotically toward 0 (k < 0)",
+      "x0": 0,
+      "y0": 1
+    },
+    "peak": {
+      "x": 0,
+      "y": 1,
+      "label": "common initial value N₀"
+    }
+  },
+  "confusion": [
+    "Half-life is a TIME: do not confuse with k (a rate).",
+    "Doubling time and half-life use the same formula with |k|: ln2/|k|."
+  ],
+  "keyPoints": [
+    "N = N₀ e^{kt}.",
+    "k > 0 growth, k < 0 decay.",
+    "One parameter k sets the shape."
+  ],
+  "importantStatements": [
+    "A quantity growing or decaying at a rate proportional to itself is exponential; that is exactly the solution family of the linear DE N' = kN."
+  ],
+  "examples": [
+    "Carbon-14 half-life ≈ 5730 y: k ≈ −0.000121 per year; dating uses N/N₀ measured."
+  ],
+  "universalFacts": [
+    "e^{kt} is the unique solution up to the constant of N' = kN."
+  ],
+  "formulas": [
+    "$N = N_0 e^{kt}$",
+    "$t_{1/2} = \\frac{\\ln 2}{|k|}$"
+  ],
+  "practice": [
+    "A culture triples in 4 h: find k and the time to 10×.",
+    "A sample loses 5% per year: find its half-life."
+  ],
+  "practiceQuestions": [
+    "What does k = 0 mean?",
+    "How do two data points determine k?",
+    "Why is exponential growth unrealistic forever?"
+  ],
+  "examNotes": [
+    "State the model, substitute both data points, solve for k.",
+    "Keep k exact (ln form) until the final numeric answer."
+  ],
+  "examShortTricks": [
+    "Percentage after n half-lives: (1/2)^n.",
+    "ln form avoids early rounding."
+  ],
+  "specialNotes": [
+    "The picture is schematic; numbers come from the data."
+  ],
+  "importantNotes": [
+    "Units of k must match units of t."
+  ],
+  "importantConcepts": [
+    "Exponential solution",
+    "Half-life",
+    "Doubling time",
+    "Initial condition"
+  ],
+  "importantTasks": [
+    "Use two data points to find k.",
+    "Convert 'remaining %' to a ratio first."
+  ],
+  "mcs": [
+    {
+      "question": "Solutions of N' = kN are",
+      "options": ["Polynomial", "Exponential", "Logarithmic", "Linear"],
+      "answer": "B"
+    },
+    {
+      "question": "If k = −ln2/10 per year, the half-life is",
+      "options": ["5 years", "10 years", "20 years", "ln2 years"],
+      "answer": "B"
+    },
+    {
+      "question": "After 3 half-lives the fraction left is",
+      "options": ["1/3", "1/6", "1/8", "1/9"],
+      "answer": "C"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Solutions of N' = kN are",
+      "options": ["Polynomial", "Exponential", "Logarithmic", "Linear"],
+      "answer": "B"
+    },
+    {
+      "question": "If k = −ln2/10 per year, the half-life is",
+      "options": ["5 years", "10 years", "20 years", "ln2 years"],
+      "answer": "B"
+    },
+    {
+      "question": "After 3 half-lives the fraction left is",
+      "options": ["1/3", "1/6", "1/8", "1/9"],
+      "answer": "C"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A radioactive sample decays to 25% in 30 years. Find its half-life.",
+      "steps": [
+        "$N/N_0 = \\frac14 = e^{-30k}$.",
+        "$\\frac14 = \\left(\\frac12\\right)^2$: exactly two half-lives in 30 years.",
+        "Half-life = 15 years.",
+        "Or directly: $t_{1/2} = 30\\cdot\\frac{\\ln 2}{\\ln 4} = 15$."
+      ],
+      "answer": "15 years."
+    }
+  ],
+  "summary": "dN/dt = kN solves to N = N₀e^{kt}: rising for k>0, falling for k<0, with constant doubling/half times ln2/|k|. Two data points determine the model."
+}

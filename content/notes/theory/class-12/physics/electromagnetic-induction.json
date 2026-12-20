@@ -1,0 +1,153 @@
+{
+  "title": "Electromagnetic Induction — Faraday's Laws, Lenz's Law, Self and Mutual Inductance",
+  "confusion": [
+    "❌ 'An emf is induced whenever a magnet is near a coil.' ✅ Only when the flux through the coil **changes** — a stationary magnet gives no emf.",
+    "❌ 'Lenz's law is an extra assumption.' ✅ It is a statement of conservation of energy: the induced current opposes the change that caused it.",
+    "❌ 'Inductance depends on the current through a coil.' ✅ L depends on geometry and the core material (N, A, l, μ); the flux linkage is LI.",
+    "❌ 'A transformer works on DC.' ✅ It needs changing flux — only AC (or a changing DC) is transformed; steady DC gives no output."
+  ],
+  "notes": [
+    "**Magnetic flux:** $\\Phi_B=\\vec B\\cdot\\vec A=BA\\cos\\theta$ (weber, Wb); flux linkage for N turns $=N\\Phi$. **Faraday's laws:** (i) whenever the magnetic flux through a circuit changes, an emf is induced; (ii) the magnitude of the induced emf is the rate of change of flux linkage: $|\\varepsilon|=N\\dfrac{d\\Phi}{dt}$.",
+    "**Lenz's law:** the direction of the induced emf/current is such that it opposes the change in flux producing it (the minus sign in $\\varepsilon=-\\dfrac{d\\Phi}{dt}$). Consequence of conservation of energy — the work done against the opposing effect is the source of the electrical energy.",
+    "**Motional emf:** a conductor of length l moving with speed v perpendicular to B develops $\\varepsilon=Blv$; for a rod rotating about one end $\\varepsilon=\\tfrac12B\\omega l^{2}$. The induced current produces a force $F=BIL$ that opposes the motion (again Lenz).",
+    "**Self-induction:** a changing current in a coil changes its own flux, inducing a back emf $\\varepsilon=-L\\dfrac{dI}{dt}$, where L is the **self-inductance** (henry, H): $N\\Phi=LI$. For a long solenoid $L=\\mu_0n^{2}Al=\\dfrac{\\mu_0N^{2}A}{l}$. Energy stored $U=\\tfrac12LI^{2}$.",
+    "**Mutual induction:** a changing current in one coil (primary) induces an emf in a neighbouring coil (secondary): $\\varepsilon_2=-M\\dfrac{dI_1}{dt}$; $M=\\mu_0n_1n_2Al$ for two coaxial solenoids; $M=k\\sqrt{L_1L_2}$ with $0\\le k\\le1$ (k = coupling coefficient). Mutual inductance of two coils is the basis of the transformer.",
+    "**LR circuits:** when a cell is switched on, $I=I_0(1-e^{-t/\\tau})$ with $\\tau=\\dfrac LR$; when switched off, $I=I_0e^{-t/\\tau}$. The inductor opposes the growth or decay of current; the time constant τ = L/R is the time to reach ~63% of the final current.",
+    "**Eddy currents and applications:** induced currents in bulk conductors (eddy currents) cause heating losses (reduced by lamination), but are used in induction furnaces, electromagnetic braking, metal detectors and induction cooktops."
+  ],
+  "tables": [
+    {
+      "caption": "Induction quantities",
+      "headers": [
+        "Quantity",
+        "Formula",
+        "Unit"
+      ],
+      "rows": [
+        [
+          "Magnetic flux",
+          "Φ = BA cos θ",
+          "weber (Wb)"
+        ],
+        [
+          "Induced emf",
+          "ε = −N dΦ/dt",
+          "volt (V)"
+        ],
+        [
+          "Motional emf",
+          "ε = Blv",
+          "volt (V)"
+        ],
+        [
+          "Self-inductance",
+          "L = NΦ/I; solenoid μ₀N²A/l",
+          "henry (H)"
+        ],
+        [
+          "Mutual inductance",
+          "M = N₂Φ₂/I₁ = μ₀n₁n₂Al",
+          "henry (H)"
+        ],
+        [
+          "Energy in an inductor",
+          "U = ½LI²",
+          "joule (J)"
+        ],
+        [
+          "LR time constant",
+          "τ = L/R",
+          "second (s)"
+        ]
+      ]
+    },
+    {
+      "caption": "Faraday, Lenz and the conservation of energy",
+      "headers": [
+        "Observation",
+        "Explanation"
+      ],
+      "rows": [
+        [
+          "Magnet pushed into a coil",
+          "flux increases → emf opposes the motion"
+        ],
+        [
+          "Magnet pulled out",
+          "flux decreases → emf reverses"
+        ],
+        [
+          "Magnet held still",
+          "flux constant → no emf"
+        ],
+        [
+          "Coil rotated in a field",
+          "flux varies sinusoidally → AC emf"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve an induced-emf numerical",
+      "steps": [
+        "Find the initial and final flux through the coil (Φ = BA cos θ) or the flux linkage NΦ.",
+        "Compute the rate of change of flux: ε = N ΔΦ/Δt.",
+        "For a moving rod use ε = Blv; for a rotating rod ε = ½Bωl².",
+        "Use Lenz's law to state the direction of the induced current."
+      ]
+    },
+    {
+      "label": "Work with inductance and an LR circuit",
+      "steps": [
+        "L for a solenoid: L = μ₀N²A/l (N turns, A area, l length).",
+        "Back emf = −L dI/dt; energy stored U = ½LI².",
+        "Time constant τ = L/R for both growth and decay.",
+        "Growth: I = I₀(1 − e^{−t/τ}); decay: I = I₀e^{−t/τ}."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Faraday's experiment — magnet and coil with galvanometer",
+      "searchQuery": "Faraday electromagnetic induction experiment coil magnet diagram"
+    },
+    {
+      "caption": "Lenz's law — induced current opposes the motion of the magnet",
+      "searchQuery": "Lenz law induced current magnet diagram class 12"
+    },
+    {
+      "caption": "Growth and decay of current in an LR circuit",
+      "searchQuery": "LR circuit current growth decay graph"
+    }
+  ],
+  "keyPoints": [
+    "Φ = BA cos θ; ε = −N dΦ/dt.",
+    "Motional emf ε = Blv; rotating rod ε = ½Bωl².",
+    "L = μ₀N²A/l; U = ½LI²; τ = L/R.",
+    "Lenz's law = conservation of energy.",
+    "Eddy currents: heating losses, but used in brakes and induction heating."
+  ],
+  "formulas": [
+    "$\\Phi=BA\\cos\\theta$ (Wb)",
+    "$\\varepsilon=-N\\dfrac{d\\Phi}{dt}$",
+    "$\\varepsilon=Blv$; $\\varepsilon=\\tfrac12B\\omega l^{2}$",
+    "$L=\\dfrac{N\\Phi}{I}=\\dfrac{\\mu_0N^{2}A}{l}$, $U=\\tfrac12LI^{2}$",
+    "$\\varepsilon_2=-M\\dfrac{dI_1}{dt}$, $M=k\\sqrt{L_1L_2}$",
+    "$I=I_0(1-e^{-t/\\tau})$, $I=I_0e^{-t/\\tau}$, $\\tau=\\dfrac LR$"
+  ],
+  "examples": [
+    "A coil of 100 turns with flux changing by 2 mWb in 0.1 s: $\\varepsilon=100\\times\\dfrac{2\\times10^{-3}}{0.1}=2$ V.",
+    "A rod 0.5 m long moves at 4 m s⁻¹ perpendicular to a 0.3 T field: $\\varepsilon=Blv=0.3\\times0.5\\times4=0.6$ V.",
+    "A solenoid with 1000 turns, A = 4 cm², l = 0.5 m: $L=4\\pi\\times10^{-7}\\times\\dfrac{10^{6}\\times4\\times10^{-4}}{0.5}=1.0\\times10^{-3}$ H = 1 mH.",
+    "Energy in a 2 H inductor carrying 3 A: $U=\\tfrac12\\times2\\times9=9$ J.",
+    "An LR circuit with L = 2 H and R = 10 Ω: τ = 0.2 s; the current reaches 63% of its final value in 0.2 s."
+  ],
+  "mcqs": [
+    "The SI unit of magnetic flux is: (a) tesla (b) weber (c) henry (d) farad — Answer: (b).",
+    "Lenz's law is a consequence of the conservation of: (a) charge (b) energy (c) momentum (d) mass — Answer: (b).",
+    "An emf is induced in a coil when: (a) a magnet rests near it (b) the flux through it changes (c) the coil is stationary in a steady field (d) the coil is uncharged — Answer: (b).",
+    "The SI unit of self-inductance is: (a) henry (b) weber (c) tesla (d) ohm — Answer: (a).",
+    "The energy stored in an inductor of inductance L carrying current I is: (a) LI (b) ½LI² (c) LI² (d) ½LI — Answer: (b)."
+  ]
+}

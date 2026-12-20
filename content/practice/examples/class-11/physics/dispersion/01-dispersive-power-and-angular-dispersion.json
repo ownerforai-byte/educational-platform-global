@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — dispersive power and angular dispersion of a prism",
+  "unitSlug": "dispersion",
+  "topicSlug": "pure-spectrum-and-dispersive-power",
+  "topicTitle": "Pure spectrum and dispersive power",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A thin prism of refracting angle $8°$ is made of glass with $n_v=1.528$, $n_y=1.520$ and $n_r=1.515$. Find (a) the dispersive power, (b) the angular dispersion and (c) the mean deviation.",
+    "**Given →** $A=8°$; $n_v=1.528$, $n_y=1.520$, $n_r=1.515$.",
+    "**Formula →** $\\omega=\\dfrac{n_v-n_r}{n_y-1}$; $\\delta_v-\\delta_r=(n_v-n_r)A$; $\\delta_y=(n_y-1)A$.",
+    "**Working (a) →** $\\omega=\\dfrac{1.528-1.515}{1.520-1}=\\dfrac{0.013}{0.520}=0.025$.\n**Working (b) →** $\\delta_v-\\delta_r=(0.013)\\times8=0.104°$.\n**Working (c) →** $\\delta_y=(0.520)\\times8=4.16°$.",
+    "**Answer →** $\\omega=\\mathbf{0.025}$ (dimensionless); angular dispersion $\\mathbf{0.104°}$; mean deviation $\\mathbf{4.16°}$.",
+    "**Check →** $\\omega=\\dfrac{\\delta_v-\\delta_r}{\\delta_y}=\\dfrac{0.104}{4.16}=0.025$ ✓ — the definition is the same whether written with indices or deviations."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Ray Optics",
+  "unitSlug": "ray-optics",
+  "notes": [
+    "- **Mirror:** $\\dfrac1v+\\dfrac1u=\\dfrac1f$; $f=\\dfrac R2$; $m=-\\dfrac vu=\\dfrac{h'}{h}$.",
+    "- **Refraction:** $\\dfrac{\\sin i}{\\sin r}=n$; $n=\\dfrac cv=\\dfrac{\\lambda_0}{\\lambda}$; $n_{12}=\\dfrac1{n_{21}}$; $d=t\\dfrac{\\sin(i-r)}{\\cos r}$.",
+    "- **TIR and critical angle:** $\\sin C=\\dfrac{n_{\\rm rarer}}{n_{\\rm denser}}=\\dfrac1n$; $n=\\dfrac{1}{\\sin C}$; $\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$.",
+    "- **Prism:** $r_1+r_2=A$; $\\delta=i+e-A$; $n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$; thin prism $\\delta=(n-1)A$.",
+    "- **Lens:** $\\dfrac1v-\\dfrac1u=\\dfrac1f$; $m=\\dfrac vu$; $\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$; $P=\\dfrac1{f(\\text{m})}$.",
+    "- **Combinations:** $P=P_1+P_2$ (contact); $P=P_1+P_2-dP_1P_2$ (separation d); $M=m_1m_2$.",
+    "- **Instruments:** magnifier $M=1+\\dfrac Df$; microscope $M=-\\dfrac{v_0}{u_0}\\left(1+\\dfrac{D}{f_e}\\right)$; telescope $M=\\dfrac{f_0}{f_e}$, $L=f_0+f_e$.",
+    "- **Dispersion:** $\\omega=\\dfrac{n_v-n_r}{n_y-1}$; achromatism $\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$."
+  ],
+  "formulas": [
+    "$\\dfrac1v+\\dfrac1u=\\dfrac1f$ (mirror)",
+    "$\\dfrac1v-\\dfrac1u=\\dfrac1f$ (lens)",
+    "$\\sin C=\\dfrac1n$",
+    "$n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$",
+    "$P=\\dfrac1{f(\\text{m})}$"
+  ],
+  "keyPoints": [
+    "Add powers for lenses in contact; multiply magnifications for stages.",
+    "TIR requires denser → rarer and i > C.",
+    "Telescope magnification = f₀/f_e."
+  ],
+  "confusion": [
+    "❌ 'The mirror and lens formulas are identical.' ✅ Mirror uses +1/u, lens uses −1/u.",
+    "❌ 'A microscope magnifies by m₀ + M_e.' ✅ It is a product.",
+    "❌ 'A larger eyepiece focal length gives a better telescope.' ✅ Magnification ∝ 1/f_e, so the eyepiece should have a short focal length."
+  ]
+}

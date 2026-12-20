@@ -1,0 +1,56 @@
+{
+  "title": "Atomic radius across period 3 vs atomic number",
+  "unitSlug": "classification-of-elements-and-periodic-table",
+  "topicSlug": "atomic-radius-vs-atomic-number",
+  "topicTitle": "Atomic radius vs atomic number",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is atomic number Z from 11 to 17 (Na → Cl, period 3); y-axis is atomic radius in picometres.",
+    "**Shape/slope:** The curve falls steadily from left to right: each added proton pulls the same third shell inward while shielding barely changes, so radius shrinks with increasing effective nuclear charge.",
+    "**Worked read:** Na (Z = 11) has radius ≈ 186 pm but Cl (Z = 17) only ≈ 99 pm — nearly a halving across just six elements; Mg (12) ≈ 160 pm sits between.",
+    "**Why it matters:** This decreasing trend explains why metallic character fades across a period and why cations form easily on the left (easy electron loss) while non-metals gain electrons on the right."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Atomic radius of period 3 elements vs atomic number",
+    "xLabel": "Atomic number (Z)",
+    "yLabel": "Atomic radius",
+    "xUnit": "Z",
+    "yUnit": "pm",
+    "curve": { "type": "steadily decreasing curve (radius ∝ 1/effective nuclear charge trend)" },
+    "peak": { "x": 11, "y": 186, "label": "Largest atom of period 3: Na, 186 pm (weakest nuclear pull)" },
+    "points": [
+      { "x": 11, "y": 186 },
+      { "x": 12, "y": 160 },
+      { "x": 13, "y": 143 },
+      { "x": 14, "y": 117 },
+      { "x": 15, "y": 110 },
+      { "x": 16, "y": 104 },
+      { "x": 17, "y": 99 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Radius increases across a period because more electrons are added.' ✅ 'Added electrons enter the same shell while protons increase, so the stronger nuclear pull shrinks the atom.'",
+    "❌ 'The decrease is uniform for every element.' ✅ 'It is steep at first (Na → Al) and flattens toward the right, but the direction never reverses across period 3.'",
+    "❌ 'Cl⁻ is smaller than Cl because Cl is small.' ✅ 'Cl⁻ is larger than Cl: extra electron–electron repulsion in the same shell expands the anion.'"
+  ],
+  "keyPoints": [
+    "Atomic radius decreases left → right across a period.",
+    "Cause: increasing effective nuclear charge with same-shell electrons.",
+    "Na (186 pm) is the largest atom of period 3; Cl ≈ 99 pm the smallest (excluding noble gas)."
+  ],
+  "importantStatements": [
+    "Across a period: nuclear charge ↑, shielding ≈ constant → radius ↓.",
+    "Down a group: new shells ↑ → radius ↑."
+  ],
+  "formulas": [
+    "$r \\propto \\dfrac{n^2}{Z_{\\text{eff}}}$ (rough dependence)"
+  ],
+  "practiceQuestions": [
+    "Predict whether the radius of K is larger or smaller than Na, with reason.",
+    "Why is Al³⁺ smaller than Mg²⁺ although both are isoelectronic?",
+    "Estimate the drop in radius from Na to Cl using the plotted points."
+  ],
+  "summary": "Atomic radius falls steadily across period 3 as rising nuclear charge squeezes the same electron shell, the backbone of all periodic-trend questions."
+}

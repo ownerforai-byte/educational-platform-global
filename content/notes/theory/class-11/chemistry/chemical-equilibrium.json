@@ -1,0 +1,58 @@
+{
+  "title": "Chemical Equilibrium",
+  "confusion": [
+    "❌ 'At equilibrium, the reaction stops.' ✅ 'Forward and backward reactions continue at equal rates (dynamic equilibrium); concentrations simply stop changing.'",
+    "❌ 'A catalyst increases the yield of equilibrium.' ✅ 'A catalyst speeds up reaching equilibrium equally in both directions; it changes neither K nor the yield.'",
+    "❌ 'Kc changes when you add more reactant.' ✅ 'Only temperature changes Kc; adding reactants shifts the position of equilibrium but the ratio at new equilibrium still equals Kc.'",
+    "❌ 'If Kc is very small the reaction does not occur at all.' ✅ 'Small Kc means equilibrium lies far to the left — reaction occurs but products stay scarce (e.g. $K_c=4.2\\times10^{-2}$ for some esterifications).'"
+  ],
+  "notes": [
+    "**Reversible reactions and dynamic equilibrium:** In a closed system, $N_2+3H_2\\rightleftharpoons2NH_3$ proceeds both ways; equilibrium is reached when forward rate = backward rate and macroscopic properties stay constant.",
+    "**Law of mass action and Kc:** For $aA+bB\\rightleftharpoons cC+dD$, $K_c=\\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$ at constant temperature (concentrations in mol/L at equilibrium). Pure solids/liquids are omitted.",
+    "**Kp for gases:** $K_p=\\dfrac{p_C^c\\,p_D^d}{p_A^a\\,p_B^b}$ with partial pressures; relation $K_p=K_c(RT)^{\\Delta n}$ where $\\Delta n$ = moles gaseous products − reactants. For $N_2+3H_2\\rightleftharpoons2NH_3$, $\\Delta n=-2$.",
+    "**Significance of K:** $K\\gg1$ → products dominate; $K\\ll1$ → reactants dominate; K has no units when properly defined and is fixed at a given temperature.",
+    "**Le Chatelier's principle — concentration:** Increasing reactant or removing product shifts equilibrium forward. In $Fe^{3+}+SCN^-\\rightleftharpoons[FeSCN]^{2+}$, adding $Fe^{3+}$ deepens the red colour (shifting right).",
+    "**Le Chatelier — pressure and temperature:** Increasing pressure favours the side with fewer gas moles ($N_2+3H_2$ side in ammonia synthesis, 4 → 2 mol); increasing temperature favours the endothermic direction. Haber process runs at high P, moderate T with Fe catalyst for a kinetic–equilibrium compromise.",
+    "**Calculating Kc from equilibrium concentrations:** For $H_2+I_2\\rightleftharpoons2HI$ with equilibrium concentrations 0.10, 0.10 and 0.80 mol/L: $K_c=\\dfrac{(0.80)^2}{(0.10)(0.10)}=64$.",
+    "**Acid–base equilibrium (ionic equilibrium preview):** Weak acids partially ionise, $CH_3COOH\\rightleftharpoons CH_3COO^-+H^+$ with $K_a=\\dfrac{[CH_3COO^-][H^+]}{[CH_3COOH]}$; water self-ionises with $K_w=[H^+][OH^-]=1.0\\times10^{-14}$ at 25°C."
+  ],
+  "tables": [
+    {
+      "caption": "Effect of change on the equilibrium N₂ + 3H₂ ⇌ 2NH₃ (ΔH = −92 kJ)",
+      "headers": ["Change applied", "Shift", "Reason (Le Chatelier)"],
+      "rows": [
+        ["Add N₂ or H₂", "Forward (right)", "Reactant increase consumed"],
+        ["Remove NH₃", "Forward (right)", "Product decrease replaced"],
+        ["Increase pressure", "Forward (right)", "Fewer gas moles on right (4→2)"],
+        ["Increase temperature", "Backward (left)", "Opposes heat; forward is exothermic"],
+        ["Add Fe catalyst", "No shift", "Speeds both directions equally"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Steps to calculate Kc from initial and equilibrium data",
+      "steps": [
+        "Write the balanced equation and the Kc expression.",
+        "Use an ICE table (Initial, Change, Equilibrium) with mole ratios.",
+        "Convert changes via stoichiometric coefficients.",
+        "Substitute equilibrium concentrations into Kc and simplify."
+      ]
+    },
+    {
+      "label": "Applying Le Chatelier's principle",
+      "steps": [
+        "Identify the stress: concentration, pressure/volume, or temperature.",
+        "State which side the system counteracts the stress toward.",
+        "Check gas moles for pressure or sign of ΔH for temperature.",
+        "Predict the new equilibrium position and observable change."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Concentration-time graph showing forward and backward rates becoming equal at equilibrium",
+      "searchQuery": "dynamic equilibrium concentration time graph"
+    }
+  ]
+}

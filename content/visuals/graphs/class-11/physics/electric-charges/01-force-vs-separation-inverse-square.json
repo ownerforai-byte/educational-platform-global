@@ -1,0 +1,71 @@
+{
+  "title": "Coulomb force against separation — inverse-square law",
+  "unitSlug": "electric-charges",
+  "topicSlug": "coulomb-s-law-force-between-two-point-charges",
+  "topicTitle": "Coulomb's law: force between two point charges",
+  "relevance": 88,
+  "notes": [
+    "Coulomb's law is an inverse-square law: $F=k\\dfrac{q_1q_2}{r^{2}}$. For the graph $k=9\\times10^{9}$ and $q_1=q_2=1\\ \\mu\\text{C}$, so $F=\\dfrac{9\\times10^{-3}}{r^{2}}$ newtons.",
+    "**Read the graph:** $r=0.5\\ \\text{m}\\Rightarrow F=0.036\\ \\text{N}$; $r=1\\ \\text{m}\\Rightarrow 9\\times10^{-3}\\ \\text{N}$; $r=2\\ \\text{m}\\Rightarrow 2.25\\times10^{-3}\\ \\text{N}$. Doubling the distance divides the force by 4.",
+    "**Log form:** plotting $\\log F$ against $\\log r$ gives a straight line of slope **−2** — the accepted experimental method to verify the inverse-square nature of the law.",
+    "**Limit:** the graph diverges as $r\\to0$; the law is only valid for **point** charges — for real extended bodies $r$ must be measured from their centres and no overlap allowed."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "F against r for two 1 µC charges (F = kq²/r²)",
+    "xLabel": "Separation r",
+    "yLabel": "Electrostatic force F",
+    "xUnit": "m",
+    "yUnit": "N",
+    "curve": {
+      "type": "inverse-square decay (F ∝ 1/r²)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 0.009,
+      "label": "r = 1 m → F = 9 × 10⁻³ N"
+    },
+    "points": [
+      {
+        "x": 0.5,
+        "y": 0.036
+      },
+      {
+        "x": 1,
+        "y": 0.009
+      },
+      {
+        "x": 2,
+        "y": 0.00225
+      },
+      {
+        "x": 3,
+        "y": 0.001
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Doubling r halves the force.' ✅ It reduces the force to a quarter (1/r²).",
+    "❌ 'F can be read from the graph at r = 0.' ✅ The curve diverges; point-charge Coulomb's law fails at zero separation.",
+    "❌ 'The slope of the F–r graph is constant.' ✅ The curve is steep near the origin and flat far away."
+  ],
+  "keyPoints": [
+    "F ∝ 1/r²: doubling r quarters the force.",
+    "log F against log r is a straight line of slope −2.",
+    "Valid for point charges at rest."
+  ],
+  "importantStatements": [
+    "Coulomb's law states that the force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of their separation, $F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r^{2}}$, acting along the line joining them."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$\\log F=\\log(kq_1q_2)-2\\log r$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read F at r = 1.5 m and check by formula.",
+    "At what r is the force one-ninth of its value at r = 1 m?",
+    "Sketch the log F against log r graph and find its slope."
+  ],
+  "summary": "The Coulomb force falls as the inverse square of the separation: doubling the distance quarters the force, which appears as a slope of −2 on a log–log plot."
+}

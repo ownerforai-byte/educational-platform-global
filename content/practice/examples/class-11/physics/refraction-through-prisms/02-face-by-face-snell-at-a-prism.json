@@ -1,0 +1,18 @@
+{
+  "title": "Worked example — refraction face by face through a 60° prism",
+  "unitSlug": "refraction-through-prisms",
+  "topicSlug": "minimum-deviation-condition",
+  "topicTitle": "Minimum deviation condition",
+  "relevance": 88,
+  "notes": [
+    "**Question:** A ray is incident at $50°$ on one face of a $60°$ glass prism of refractive index $1.5$. Find (a) the angle of refraction $r_1$ at the first face, (b) the angle $r_2$ at the second face, (c) the emergent angle $e$ and (d) the angle of deviation $\\delta$.",
+    "**Given →** $i=50°$, $A=60°$, $n=1.5$.",
+    "**Formula →** $\\sin i=n\\sin r_1$; $r_1+r_2=A$; $n\\sin r_2=\\sin e$; $\\delta=i+e-A$.",
+    "**Working (a) →** $\\sin r_1=\\dfrac{\\sin50°}{1.5}=\\dfrac{0.766}{1.5}=0.511\\Rightarrow r_1=30.7°$.\n**Working (b) →** $r_2=60-30.7=29.3°$.\n**Working (c) →** $\\sin e=1.5\\sin29.3°=1.5\\times0.489=0.734\\Rightarrow e=47.2°$.",
+    "**Working (d) →** $\\delta=50+47.2-60=37.2°$.",
+    "**Answer →** $r_1=\\mathbf{30.7°}$, $r_2=\\mathbf{29.3°}$, $e=\\mathbf{47.2°}$, $\\delta=\\mathbf{37.2°}$ — very close to the minimum deviation for this prism, because i (50°) is near the symmetric value (48.6°).",
+    "**Comment →** when $e$ is small (e.g. $r_2$ so large that $\\sin e>1$), no emergent ray exists — the second face then reflects by total internal reflection."
+  ],
+  "type": "example",
+  "order": 2
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Gravitation",
+  "notes": [
+    "- **Newton's law:** $F=\\dfrac{Gm_1m_2}{r^{2}}$, $G=6.674\\times10^{-11}\\ \\text{N m}^{2}\\text{kg}^{-2}$; attractive, along the line of centres, a central and conservative force.",
+    "- **Field strength:** $g=\\dfrac{GM}{r^{2}}$ (N kg⁻¹). At the surface $g=\\dfrac{GM}{R^{2}}$; use $GM=gR^{2}$ whenever the data give $g$ and $R$.",
+    "- **Potential and PE:** $V=-\\dfrac{GM}{r}$, $U=-\\dfrac{GMm}{r}$ (zero at infinity), relation $g=-\\dfrac{dV}{dr}$.",
+    "- **Variation of g:** altitude $g_h=g\\left(\\dfrac{R}{R+h}\\right)^{2}\\approx g\\left(1-\\dfrac{2h}{R}\\right)$; depth $g_d=g\\left(1-\\dfrac{d}{R}\\right)$; rotation $g_\\phi=g-\\omega^{2}R\\cos^{2}\\phi$.",
+    "- **Satellite:** $v=\\sqrt{\\dfrac{GM}{r}}$, $T=2\\pi\\sqrt{\\dfrac{r^{3}}{GM}}$; near the surface $v_0=\\sqrt{gR}\\approx7.9\\ \\text{km s}^{-1}$ and $T\\approx84.6$ min.",
+    "- **Escape velocity:** $v_e=\\sqrt{2gR}=\\sqrt{2}\\,v_0\\approx11.2\\ \\text{km s}^{-1}$, independent of the projectile mass.",
+    "- **Satellite energy:** $KE=\\dfrac{GMm}{2r}$, $U=-\\dfrac{GMm}{r}$, $E=-\\dfrac{GMm}{2r}$ (bound, negative).",
+    "- **Geostationary:** equatorial, west→east, $T=24$ h, $h\\approx3.6\\times10^{7}$ m, $r\\approx4.22\\times10^{7}$ m.",
+    "- **GPS:** ≥ 4 satellites for 3-D position plus clock correction; satellites at $h\\approx20200$ km, period 12 h.",
+    "- **Exam trap:** always use the orbital **radius** r = R + h in gravitational formulas; never substitute the height alone."
+  ]
+}

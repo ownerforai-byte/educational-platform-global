@@ -1,0 +1,22 @@
+{
+  "title": "Chemistry Formulas — Chemistry in Everyday Life (NEB Grade 12)",
+  "notes": [
+    "Definition of pH: $$pH = -\\log[H^+] \\quad \\text{and} \\quad pOH = -\\log[OH^-]$$ with $pH + pOH = 14$ at 25 °C.",
+    "- Hydrogen ion from pH: $[H^+] = 10^{-pH}$ mol L⁻¹; e.g., pH 3 → $[H^+] = 1\\times10^{-3}$ M.",
+    "Buffer (Henderson-Hasselbalch): $$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$$ — acidic buffer: weak acid + its salt (CH₃COOH + CH₃COONa); basic buffer: weak base + its salt (NH₃ + NH₄Cl).",
+    "Equal-concentration buffer: when $[\\text{salt}] = [\\text{acid}]$, $\\log(1) = 0$ so $pH = pK_a$ (e.g., acetic acid/acetate buffer, $pK_a = 4.75$ → pH 4.75).",
+    "Required buffer ratio: $$\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{(pH - pK_a)}$$ — e.g., pH 5.0 from pKa 4.75 gives ratio $10^{0.25} \\approx 1.78$.",
+    "- Buffer capacity: the amount of acid or base a buffer can absorb per litre with unit pH change; it is largest when [salt]/[acid] ≈ 1 (pH ≈ pKa) and when both concentrations are high.",
+    "Percentage ionization: $$\\%\\,\\text{ionization} = \\dfrac{[H^+]_{eq}\\text{ (or ionized amount)}}{\\text{initial concentration}} \\times 100\\%$$; for a weak acid $\\%\\alpha = \\sqrt{K_a/C}\\times100\\%$ approximately.",
+    "- Weak acid dissociation: $CH_3COOH \\rightleftharpoons CH_3COO^- + H^+$, $K_a = \\dfrac{[CH_3COO^-][H^+]}{[CH_3COOH]}$; added acetate suppresses ionization (common-ion effect) — the buffer principle.",
+    "Neutralization by antacid: $$Mg(OH)_2 + 2HCl \\rightarrow MgCl_2 + 2H_2O$$ and $$NaHCO_3 + HCl \\rightarrow NaCl + H_2O + CO_2\\uparrow$$.",
+    "- Aspirin (acetylsalicylic acid): $C_9H_8O_4$, Mᵣ = $9(12)+8(1)+4(16) = 180$ g mol⁻¹; analgesic + antipyretic.",
+    "Saponification (soap making): fat + 3NaOH → glycerol + 3 RCOONa; e.g., tristearin + 3NaOH → C₃H₅(OH)₃ + 3 C₁₇H₃₅COONa (Mᵣ of soap = 306).",
+    "- Soap in hard water (scum): $$2C_{17}H_{35}COONa + CaCl_2 \\rightarrow (C_{17}H_{35}COO)_2Ca\\downarrow + 2NaCl$$ — insoluble scum wastes soap.",
+    "- Micelle: hydrophobic tail (–C₁₇H₃₅) in grease, hydrophilic head (–COO⁻Na⁺) in water; emulsification lifts dirt on rinsing.",
+    "- Food preservative levels: salt 1–8%; sugar up to 65% (jam); benzoic acid/sodium benzoate 0.1–0.2% (acidic foods); vinegar 0.1–0.5%.",
+    "- Fertilizer nutrient content: urea CO(NH₂)₂ = 46% N; ammonium sulfate (NH₄)₂SO₄ = 21% N; %N = $\\dfrac{14 \\times (\\text{N atoms})}{M_r} \\times 100\\%$.",
+    "- Pesticide persistence: DDT and similar chlorinated hydrocarbons biomagnify — concentration increases at each trophic level.",
+    "- Blood buffer (physiological): $H_2CO_3 / HCO_3^-$ maintains blood pH ≈ 7.35–7.45; deviation causes acidosis or alkalosis."
+  ]
+}

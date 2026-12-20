@@ -1,0 +1,36 @@
+{
+  "title": "Three Dimensional Geometry (XII) — Overview Notes",
+  "unitSlug": "three-dimensional-geometry",
+  "topicSlug": "direction-cosines-and-direction-ratios-of-a-line",
+  "topicTitle": "Direction cosines and direction ratios of a line",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** every 3-D object is described by a POINT plus a DIRECTION (line) or a NORMAL (plane); all formulas are then one of: dot product for angle, normalized projection for distance.",
+    "**Direction cosines vs ratios:** ratios are the convenient arbitrary triple; cosines are its normalization satisfying $l^2+m^2+n^2=1$. Any problem stated in ratios can be normalized on demand.",
+    "**Line:** symmetric form $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$ is literally 'the displacement from the point is proportional to the direction'. Parametric form is the same statement with one parameter $t$.",
+    "**Plane:** $ax+by+cz+d=0$ has normal $(a,b,c)$: the plane is the set of points whose displacement from any of its points is perpendicular to the normal.",
+    "**Angles:** line-line and plane-plane are direct dot products (cos); line-plane is a sin because the angle with the normal is complementary.",
+    "**Distances:** all are 'length of the perpendicular' = projection onto a normal or area/base. Point-plane is the direct projection; point-line and skew-line use the cross product for the perpendicular direction.",
+    "**Where it connects:** the vector algebra chapter supplies dot/cross/triple products; this chapter applies them. Class 11 space coordinates (direction ratios of $\\vec{AB}$) are the starting point."
+  ],
+  "confusion": [
+    "For line-plane angle use sin, not cos.",
+    "Distance point-line needs the cross product, not just the line's denominator.",
+    "A plane needs a point AND a normal; the general equation bundles the normal in the coefficients and the point in the constant.",
+    "The absolute value in angle formulas is because two lines/planes have two supplementary angles; the acute one is conventionally reported."
+  ],
+  "practice": [
+    "Find the direction cosines of the line through $(1, −2, 3)$ and $(4, 2, −1)$.",
+    "Find the equation of the plane through $(1, 2, 3)$ with normal $(2, −1, 4)$; also its intercept form.",
+    "Find the angle between the planes $x + 2y − z = 3$ and $2x − y + z = 5$; between the line $\\frac{x}{1} = \\frac{y−1}{2} = \\frac{z}{3}$ and the plane $x + y = 1$.",
+    "Find the distance of $(2, 1, −1)$ from $2x − 3y + 6z + 5 = 0$.",
+    "Find the distance of $(1, 2, 2)$ from the line $\\frac{x−2}{3} = \\frac{y}{−1} = \\frac{z+1}{2}$.",
+    "Find the foot of the perpendicular from $(1, 1, 1)$ to $x + 2y + 2z = 9$.",
+    "Find the shortest distance between the lines $\\vec r = (1, 1, 0) + t(1, −1, 0)$ and $\\vec r = (0, 1, 1) + s(0, 1, 1)$."
+  ],
+  "universalFacts": [
+    "Two direction cosines fully determine a line's direction up to the third's sign (because of l² + m² + n² = 1).",
+    "A line is parallel to a plane iff its direction dot normal = 0.",
+    "The shortest distance between skew lines is along the common perpendicular (triple product formula)."
+  ]
+}

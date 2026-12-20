@@ -968,7 +968,7 @@ fun RnNavHost() {
             under("leaderboard", StudyAccessLevel.PLUS),
             under("schedule", StudyAccessLevel.PLUS),
             under("certificates", StudyAccessLevel.PLUS),
-            under("referrals", StudyAccessLevel.PLUS),
+            under("referrals", StudyAccessLevel.MEMBER),
             under("formulas", StudyAccessLevel.PLUS),
             under("mindmap", StudyAccessLevel.PLUS),
             under("resources", StudyAccessLevel.PLUS),

@@ -80,12 +80,44 @@ function getPageRequestId(): string {
   return pageRequestId;
 }
 
+const DEVICE_ID_STORAGE_KEY = "rn_device_id_v1";
+const DEVICE_ID_HEADER = "X-Rn-Device-Id";
+let cachedBrowserDeviceId: string | null = null;
+
+/**
+ * Stable per-browser device identifier (persisted in localStorage, NOT cleared
+ * on logout) sent as `X-Rn-Device-Id` so referral codes carry origin-device
+ * info and only pay out when redeemed from a different device.
+ */
+function getBrowserDeviceId(): string | null {
+  if (typeof window === "undefined") return null;
+  if (cachedBrowserDeviceId) return cachedBrowserDeviceId;
+  try {
+    const existing = localStorage.getItem(DEVICE_ID_STORAGE_KEY)?.trim();
+    if (existing && /^[a-zA-Z0-9._:-]{8,128}$/.test(existing)) {
+      cachedBrowserDeviceId = existing;
+      return existing;
+    }
+    const generated =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? `web-${crypto.randomUUID()}`
+        : `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    localStorage.setItem(DEVICE_ID_STORAGE_KEY, generated);
+    cachedBrowserDeviceId = generated;
+    return generated;
+  } catch {
+    return null;
+  }
+}
+
 function buildHeaders(init?: RequestInit): Record<string, string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "X-Request-Id": getPageRequestId(),
     ...(init?.headers as Record<string, string> | undefined),
   };
+  const deviceId = getBrowserDeviceId();
+  if (deviceId && !headers[DEVICE_ID_HEADER]) headers[DEVICE_ID_HEADER] = deviceId;
   const token = getStoredToken();
   if (token) headers["Authorization"] = `Bearer ${token}`;
   return headers;

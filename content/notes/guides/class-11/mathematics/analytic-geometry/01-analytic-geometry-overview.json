@@ -1,0 +1,33 @@
+{
+  "title": "Analytic Geometry (XI) — Overview Notes",
+  "unitSlug": "analytic-geometry",
+  "topicSlug": "straight-line",
+  "topicTitle": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+  "relevance": 100,
+  "notes": [
+    "**The chapter in one line:** analytic geometry turns geometric statements into equations, then reads geometry back out of the algebra. This unit works that translation for lines in the plane and points and directions in space.",
+    "**Distance from a point to a line** is the first application of the line's NORMAL vector: $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$. Removing the absolute value gives a signed distance that is positive on one side of the line and negative on the other — the key tool for bisectors.",
+    "**Bisectors** are the locus of points equidistant from two lines: setting the signed distances equal gives two perpendicular lines, one bisecting each pair of vertical angles. The acute/obtuse split is decided by the sign of $a_1a_2 + b_1b_2$ or by testing a point.",
+    "**Pair of straight lines** generalises a single line: a homogeneous quadratic factors into two lines through the origin, with slope sum/product read from the coefficients. The angle formula $\\tan\\theta = \\left|\\frac{2\\sqrt{h^2 - ab}}{a + b}\\right|$ is the discriminant $\\sqrt{b^2 - 4ac}$ of the quadratic in disguise.",
+    "**Space coordinates** extend the plane formulas by one term: distances gain $(z_2 - z_1)^2$, and a direction in space is pinned by direction ratios (any proportional triple) or by direction cosines (the normalized triple with $l^2 + m^2 + n^2 = 1$).",
+    "**Why it matters later:** the perpendicular-distance formula returns in Class 12 (plane in 3-D, distance of a point from a plane) and in calculus (normal lines, radii of curvature); the direction-cosines machinery becomes the backbone of vector algebra."
+  ],
+  "confusion": [
+    "Distance is never negative: keep the absolute value unless a signed side-information is genuinely wanted.",
+    "The bisector equation requires BOTH norms $\\sqrt{a_i^2 + b_i^2}$; forgetting one produces a wrong, non-perpendicular pair.",
+    "For the pair of lines, $b$ can be zero (vertical line present): handle by treating the equation as a quadratic in $x/y$ when needed.",
+    "Direction ratios are not unique (multiply by any non-zero scalar); direction cosines are unique up to sign."
+  ],
+  "practice": [
+    "Find the distance of $(3, -2)$ from $4x - 3y + 5 = 0$, and the foot of the perpendicular.",
+    "Find both bisectors of $3x + 4y - 5 = 0$ and $5x - 12y + 26 = 0$; identify the acute-angle bisector.",
+    "For $6x^2 - xy - y^2 = 0$: separate the lines, find the angle between them and verify perpendicularity of the bisectors.",
+    "Show the equation $x^2 + 4xy + 4y^2 - 2x - 4y = 0$ represents a pair of parallel lines, then find the distance between them.",
+    "Find the distance between $A(1,-2,3)$ and $B(4,2,0)$, and the direction cosines of $AB$."
+  ],
+  "universalFacts": [
+    "A point moves on a bisector exactly when its perpendicular distances to the two lines are equal.",
+    "The two angle bisectors of any two lines are always perpendicular to each other.",
+    "In space, the direction cosines satisfy $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$."
+  ]
+}

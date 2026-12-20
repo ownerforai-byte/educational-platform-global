@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — specific heat of a metal by the method of mixtures",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "measurement-of-specific-heat-capacity-of-solids-and-liquids",
+  "topicTitle": "Measurement of specific heat capacity of solids and liquids",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A $200\\ \\text{g}$ metal block is heated to $100°$C and dropped into a copper calorimeter of mass $80\\ \\text{g}$ (c = 380 J kg⁻¹ K⁻¹) containing $150\\ \\text{g}$ of water at $20°$C. The final temperature is $27°$C. Find the specific heat of the metal.",
+    "**Given →** $m_x=0.20\\ \\text{kg}$, $T_x=100°$C; $m_w=0.15\\ \\text{kg}$, $c_w=4200\\ \\text{J kg}^{-1}\\text{K}^{-1}$, $T_i=20°$C; $m_c=0.08\\ \\text{kg}$, $c_c=380\\ \\text{J kg}^{-1}\\text{K}^{-1}$; $T=27°$C.",
+    "**Formula →** heat lost by block = heat gained by water + calorimeter: $m_xc_x(100-27)=m_wc_w(27-20)+m_cc_c(27-20)$.",
+    "**Working →** water: $0.15\\times4200\\times7=4410\\ \\text{J}$; calorimeter: $0.08\\times380\\times7=212.8\\ \\text{J}$; total gained $=4622.8\\ \\text{J}$.\nBlock: $0.20\\times c_x\\times73=4622.8\\Rightarrow c_x=\\dfrac{4622.8}{14.6}=316.6\\ \\text{J kg}^{-1}\\text{K}^{-1}$.",
+    "**Answer →** $c_x=\\mathbf{3.2\\times10^{2}\\ \\text{J kg}^{-1}\\text{K}^{-1}}$ — a value typical of a metal such as copper (380) or brass (400) with experimental loss.",
+    "**Pitfall →** the calorimeter's own heat capacity must not be forgotten; it typically accounts for ~5% of the heat gained."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Integration (XII) — Formula Sheet",
+  "unitSlug": "integration",
+  "topicSlug": "integration-formula-sheet",
+  "topicTitle": "Standard integrals, methods (substitution, parts, partial fractions), definite integral properties, area",
+  "relevance": 100,
+  "notes": [
+    "**Power/log:** $\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$ ($n \\ne -1$); $\\int \\frac{dx}{x} = \\ln|x| + C$.",
+    "**Exp:** $\\int e^x dx = e^x + C$; $\\int a^x dx = \\frac{a^x}{\\ln a} + C$; $\\int e^{kx} dx = \\frac{e^{kx}}{k} + C$.",
+    "**Trig:** $\\int \\sin x\\,dx = -\\cos x + C$; $\\int \\cos x\\,dx = \\sin x + C$; $\\int \\sec^2 x\\,dx = \\tan x + C$; $\\int \\csc^2 x\\,dx = -\\cot x + C$; $\\int \\sec x\\tan x\\,dx = \\sec x + C$; $\\int \\tan x\\,dx = \\ln|\\sec x| + C$; $\\int \\cot x\\,dx = \\ln|\\sin x| + C$.",
+    "**Inverse-trig forms:** $\\int \\frac{dx}{1 + x^2} = \\tan^{-1}x + C$; $\\int \\frac{dx}{\\sqrt{1 - x^2}} = \\sin^{-1}x + C$; $\\int \\frac{dx}{x\\sqrt{x^2 - 1}} = \\sec^{-1}|x| + C$.",
+    "**Half-angle power reductions:** $\\int \\sin^2 x\\,dx = \\frac x2 - \\frac{\\sin 2x}{4} + C$; $\\int \\cos^2 x\\,dx = \\frac x2 + \\frac{\\sin 2x}{4} + C$.",
+    "**Substitution:** $\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$, $u = g(x)$; definite version $\\int_a^b = \\int_{g(a)}^{g(b)} f(u)\\,du$.",
+    "**By parts:** $\\int u\\,dv = uv - \\int v\\,du$.",
+    "**Partial fractions:** $\\frac{px+q}{(x-a)(x-b)} = \\frac{A}{x-a} + \\frac{B}{x-b}$; repeated factor $(x-a)^2$: $\\frac{A}{x-a} + \\frac{B}{(x-a)^2}$; irreducible quadratic: $\\frac{Ax+B}{x^2 + px + q}$.",
+    "**Definite properties:** $\\int_a^b = -\\int_b^a$; $\\int_a^c = \\int_a^b + \\int_b^c$; $\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$; $\\int_{-a}^{a} f = 2\\int_0^a f$ (even), $= 0$ (odd); $\\int_a^b f = \\int_a^b f(a+b-x)\\,dx$.",
+    "**FTC:** $\\int_a^b f(x)\\,dx = F(b) - F(a)$ with $F' = f$; also $\\frac{d}{dx}\\int_a^{x} f(t)\\,dt = f(x)$.",
+    "**Area under curve:** $A = \\int_a^b y\\,dx$ ($y \\ge 0$); between curves: $A = \\int_a^b (y_1 - y_2)\\,dx$ with $y_1 \\ge y_2$; with x as a function of y: $A = \\int_c^d x\\,dy$.",
+    "**Work/accumulation interpretation:** if a rate is $r(t)$, the total over $[a,b]$ is $\\int_a^b r\\,dt$."
+  ]
+}

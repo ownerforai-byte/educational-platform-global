@@ -1,0 +1,176 @@
+{
+  "title": "Heat and Temperature — Thermal Energy, Thermal Equilibrium and the Zeroth Law",
+  "confusion": [
+    "❌ 'Heat and temperature are the same thing.' ✅ Heat is energy in transit (joule); temperature is a measure of the *average* kinetic energy per molecule (kelvin).",
+    "❌ 'A cup of boiling water contains more heat than a bathtub of warm water.' ✅ Heat depends on mass as well as temperature — the bathtub may contain far more internal energy.",
+    "❌ 'Temperature measures the total kinetic energy of the molecules.' ✅ It measures the **average** translational kinetic energy per molecule, $\\bar E=\\tfrac32k_BT$.",
+    "❌ 'Heat flows from a hotter body because heat is a substance.' ✅ Heat flows because a temperature difference is a non-equilibrium (random energy transfer) condition; the driving quantity is the temperature difference $\\Delta T$.",
+    "❌ 'The Zeroth law is a consequence of the second law.' ✅ The Zeroth law is the independent basis that makes temperature — and temperature scales — well defined.",
+    "❌ 'Ice at 0 °C and water at 0 °C have the same energy.' ✅ Water contains $3.36\\times10^{5}\\ \\text{J kg}^{-1}$ MORE (latent heat of fusion) — phase change energy is not seen by a thermometer."
+  ],
+  "notes": [
+    "**Molecular picture:** matter consists of molecules in continuous random motion. **Thermal (internal) energy** is the total kinetic and potential energy of all its molecules. **Temperature** is a measure of the *average translational kinetic energy* per molecule, $\\bar E_k\\propto T$ (with $T$ in kelvin).",
+    "**Heat** $Q$ is energy that flows from one body to another *because of a temperature difference*; SI unit joule (J). A body contains internal energy, never \"heat\"; heat exists only during transfer. 1 cal = 4.18 J.",
+    "**Direction of heat flow:** always from the higher temperature to the lower temperature until temperatures equalise. The rate depends on the difference $\\Delta T$ and on the conductivity, area and thickness of the contact.",
+    "**Thermal equilibrium:** the state in which two bodies in contact have the same temperature and **no net heat flows** between them. The molecular picture: the rates of energy exchange in both directions become equal.",
+    "**Zeroth law of thermodynamics:** if body A is in thermal equilibrium with body C and body B is in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. Its consequence: there is a single property called **temperature** that has the same value for every pair of bodies in thermal equilibrium — these three laws form the basis of temperature measurement.",
+    "**Mercury thermometer — thermal equilibrium at work:** the bulb and the mercury column exchange heat with the body being measured until they reach the same temperature ($T_{\\text{thermometer}}=T_{\\text{body}}$). Only *after* thermal equilibrium is the length of the mercury column a reliable measure of the body's temperature. Hence a clinical thermometer is left in place for about one minute.",
+    "**Thermometric property:** a measurable property X that varies monotonically with temperature — mercury-column length, resistance, pressure of a fixed mass of gas, thermoelectric emf. Calibration: $T = T_0 + \\dfrac{X-X_0}{X_{100}-X_0}\\times 100°$ (linear interpolation between the ice point and the steam point).",
+    "**Temperature scales:** $T(\\text{K}) = t(°\\text{C}) + 273.15$; $T(°\\text{F}) = \\tfrac95 t(°\\text{C}) + 32$; the triple point of water is $273.16$ K $=0.01°$C."
+  ],
+  "tables": [
+    {
+      "caption": "Heat versus temperature",
+      "headers": [
+        "Feature",
+        "Heat",
+        "Temperature"
+      ],
+      "rows": [
+        [
+          "Nature",
+          "Energy in transit because of a temperature difference",
+          "Measure of average molecular kinetic energy"
+        ],
+        [
+          "Symbol and unit",
+          "Q, joule (J)",
+          "T, kelvin (K) (or °C)"
+        ],
+        [
+          "Depends on",
+          "Mass, specific heat and ΔT",
+          "Intensity of molecular motion only"
+        ],
+        [
+          "Zeroth law / equality",
+          "Not equalised",
+          "Equalised at thermal equilibrium"
+        ],
+        [
+          "Instrument",
+          "Calorimeter / joulemeter",
+          "Thermometer"
+        ]
+      ]
+    },
+    {
+      "caption": "Common thermometric properties",
+      "headers": [
+        "Thermometer",
+        "Thermometric property X",
+        "Usual range"
+      ],
+      "rows": [
+        [
+          "Mercury-in-glass",
+          "length of mercury column",
+          "−30 °C to 350 °C"
+        ],
+        [
+          "Clinical",
+          "length of mercury column (constriction)",
+          "35 °C to 42 °C"
+        ],
+        [
+          "Resistance",
+          "electrical resistance of a metal/platinum",
+          "−200 °C to 1200 °C"
+        ],
+        [
+          "Constant-volume gas",
+          "pressure of a fixed mass of gas",
+          "−270 °C to 1000 °C"
+        ],
+        [
+          "Thermocouple",
+          "emf between two junctions",
+          "−200 °C to 1800 °C"
+        ]
+      ]
+    },
+    {
+      "caption": "Temperature scale conversions",
+      "headers": [
+        "Conversion",
+        "Relation"
+      ],
+      "rows": [
+        [
+          "Celsius to Fahrenheit",
+          "F = (9/5)C + 32"
+        ],
+        [
+          "Celsius to Kelvin",
+          "K = C + 273.15"
+        ],
+        [
+          "Fahrenheit to Celsius",
+          "C = (5/9)(F − 32)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Decide the direction and outcome of heat exchange",
+      "steps": [
+        "Compare the temperatures — heat flows hot → cold only while T differs.",
+        "Write the heat lost = heat gained equation at the final common temperature.",
+        "Solve for the final temperature T.",
+        "Check that T lies between the two initial temperatures; if not, the data are inconsistent."
+      ]
+    },
+    {
+      "label": "Calibrate a thermometer from a thermometric property",
+      "steps": [
+        "Record X at the ice point (0 °C) and at the steam point (100 °C).",
+        "Measure X at the unknown temperature.",
+        "Apply T = 100 × (X − X₀)/(X₁₀₀ − X₀).",
+        "State the scale and the least count of the instrument."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Two bodies in contact — heat flows hot to cold until temperature is equal",
+      "searchQuery": "heat flow between two bodies thermal equilibrium diagram class 11"
+    },
+    {
+      "caption": "Zeroth law of thermodynamics — A, B and C in thermal equilibrium",
+      "searchQuery": "zeroth law of thermodynamics diagram thermal equilibrium"
+    },
+    {
+      "caption": "Mercury thermometer in thermal equilibrium with a body",
+      "searchQuery": "mercury thermometer thermal equilibrium working principle diagram"
+    }
+  ],
+  "keyPoints": [
+    "Heat is energy in transit; temperature measures the average molecular kinetic energy.",
+    "Direction of heat flow is always from higher to lower temperature.",
+    "Zeroth law makes temperature a well-defined property shared at equilibrium — the working basis of the mercury thermometer.",
+    "A thermometer reads the object's temperature only when both are in thermal equilibrium.",
+    "Two bodies in thermal equilibrium share the same temperature, not the same heat."
+  ],
+  "formulas": [
+    "$\\bar E_k=\\tfrac32k_BT$ (average translational KE per molecule)",
+    "$T(\\text{K})=t(°\\text{C})+273.15$",
+    "$T(°\\text{F})=\\tfrac95 t(°\\text{C})+32$",
+    "$T=100\\times\\dfrac{X-X_0}{X_{100}-X_0}$ (calibration)",
+    "$Q=mc\\Delta T$ (heat transferred without phase change)"
+  ],
+  "examples": [
+    "A 60 kg student at 37 °C has $\\bar E_k=\\tfrac32k_BT=\\tfrac32(1.38\\times10^{-23})(310)=6.4\\times10^{-21}\\ \\text{J}$ per molecule.",
+    "A pan of water at 80 °C (mass 2 kg) and a cup at 90 °C (mass 0.2 kg): the pan holds far more internal energy because Q ∝ mcΔT.",
+    "A thermometer reads X = 6.0 cm at the ice point and 9.5 cm at the steam point; at the unknown temperature X = 8.0 cm, so $T = 100\\times\\dfrac{8.0-6.0}{9.5-6.0}=57°$C.",
+    "Body temperature 37.0 °C = 310.15 K = 98.6 °F."
+  ],
+  "mcqs": [
+    "Heat flows spontaneously from: (a) a cold body to a hot body (b) a hot body to a cold body (c) only in solids (d) never — Answer: (b).",
+    "The Zeroth law of thermodynamics establishes the concept of: (a) entropy (b) temperature (c) work (d) internal energy — Answer: (b).",
+    "Temperature is directly proportional to: (a) the total kinetic energy (b) the average molecular kinetic energy (c) the mass (d) the volume — Answer: (b).",
+    "A clinical thermometer is held in the mouth for about a minute because: (a) mercury is heavy (b) heat transfer is slow (c) thermal equilibrium must be reached (d) it must be sterilised — Answer: (c).",
+    "The SI unit of heat is: (a) kelvin (b) watt (c) joule (d) newton — Answer: (c).",
+    "Two bodies are in thermal equilibrium when they have equal: (a) heat (b) mass (c) temperature (d) specific heat — Answer: (c)."
+  ]
+}

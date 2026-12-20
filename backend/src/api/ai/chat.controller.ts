@@ -3,11 +3,13 @@ import { serverError, ERROR_ID_HEADER } from "../../middleware/error-handler";
 import { createAIService, type AIChatMessage } from "../../ai/service";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { consumeUserSlot, rollbackUserSlot, readUserSlot } from "../../utils/guestQuota";
+import { refundCredits, spendCredits } from "../../services/credit.service.js";
 import {
   AI_SPARK_LIMITS,
   aiSparkIsMetered,
   aiSparkLimitFor,
   aiSparkTierFor,
+  type AiSparkTier,
 } from "../../utils/aiSpark";
 import { requireVeerChatTier } from "../../middleware/aiSparkGate";
 // (Owner policy 2026-10-13, tightened 2026-10-26: this route is signed-in
@@ -46,6 +48,41 @@ import { buildCitations, formatCitations, type AnswerCitation } from "../../ai/c
 import { openSseChannel, streamAnswerToStudent, type SseChannel, type StreamState } from "./stream.controller";
 
 const router = Router();
+
+const SUBJECTIVE_WIDGET_INSTRUCTION = `STUDY WIDGET MODE: THEORY (COMPLETE SUBJECT LEARNING).
+Teach this topic thoroughly like a structured NEB textbook chapter:
+1. ## Core Concept & Definition — precise academic definition and physical/chemical/biological meaning.
+2. ## Principle & Derivation / Mechanism — complete step-by-step reasoning, laws, or reaction/biological mechanism.
+3. ## Mathematical Formulation & Units — display $$LaTeX$$ equations with SI units and variable meanings.
+4. ## Worked Example — one complete NEB exam-style solved example showing Given -> Formula -> Calculation -> Final Answer.
+5. ## Exam Focus & Summary — key takeaways and common mistakes to avoid.`;
+
+/**
+ * Silently keep Member-tier chats (including accounts using earned referral
+ * sparks) in Subjective mode without surfacing plan/tier errors. Understanding
+ * and Objective instructions are rewritten to Subjective for `member`.
+ */
+export function enforceStudyWidgetForTier(
+  messages: AIChatMessage[],
+  tier: AiSparkTier,
+): AIChatMessage[] {
+  if (tier !== "member") return messages;
+  const restrictedMarker = /STUDY WIDGET MODE:\s*(?:UNDERSTANDING|OBJECTIVE)/i;
+  const widgetStart = /STUDY WIDGET MODE:[\s\S]*$/i;
+  return messages.map((msg) => {
+    if (
+      (msg.role !== "system" && msg.role !== "developer") ||
+      typeof msg.content !== "string" ||
+      !restrictedMarker.test(msg.content)
+    ) {
+      return msg;
+    }
+    return {
+      ...msg,
+      content: msg.content.replace(widgetStart, SUBJECTIVE_WIDGET_INSTRUCTION),
+    };
+  });
+}
 
 // Lazy init: create service on first request so dotenv has already loaded
 // env vars (AGNES_API_KEY, etc.).
@@ -176,23 +213,45 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     let sparkRemaining: number | null = null;
     if (aiSparkIsMetered(tier)) {
       const limit = AI_SPARK_LIMITS[tier];
-      const slot = await consumeUserSlot(user.id, limit);
-      if (slot.status === "limited") {
-        res.status(402).json({
-          error: "Daily AI sparks used",
-          remaining: 0,
-          limit,
-          message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC. Plus gets 25/day and Pro gets 50/day.`,
-        });
-        return;
+      let usedWalletSpark = false;
+      if (limit > 0) {
+        const slot = await consumeUserSlot(user.id, limit);
+        if (slot.status === "unavailable") {
+          res.status(503).json({
+            error: "Veer is temporarily unavailable. Please try again in a moment.",
+          });
+          return;
+        }
+        if (slot.status === "limited") {
+          const left = await spendCredits(user.id, 1, "Veer AI chat spark");
+          if (left === null) {
+            res.status(402).json({
+              error: "Daily AI sparks used",
+              remaining: 0,
+              limit,
+              message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Veer AI and content.`,
+            });
+            return;
+          }
+          usedWalletSpark = true;
+          sparkRemaining = left;
+        } else {
+          sparkRemaining = slot.remaining;
+        }
+      } else {
+        const left = await spendCredits(user.id, 1, "Veer AI chat spark");
+        if (left === null) {
+          res.status(402).json({
+            error: "No AI sparks available",
+            remaining: 0,
+            limit,
+            message: "Refer a friend to get 100 sparks for Veer AI and content, or upgrade to Plus.",
+          });
+          return;
+        }
+        usedWalletSpark = true;
+        sparkRemaining = left;
       }
-      if (slot.status === "unavailable") {
-        res.status(503).json({
-          error: "Veer is temporarily unavailable. Please try again in a moment.",
-        });
-        return;
-      }
-      sparkRemaining = slot.remaining;
       // The student was never answered → give the spark back (best-effort).
       // A streamed request only "delivered" if any character actually
       // reached the browser; a plain request delivered on a <400 status.
@@ -206,7 +265,13 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         const delivered = stream
           ? streamState.streamedAny
           : res.writableEnded && res.statusCode < 400;
-        if (!delivered) rollbackUserSlot(user.id).catch(() => {});
+        if (!delivered) {
+          if (usedWalletSpark) {
+            refundCredits(user.id, 1, "Refund: Veer AI chat did not complete").catch(() => {});
+          } else {
+            rollbackUserSlot(user.id).catch(() => {});
+          }
+        }
       };
       res.on("finish", settleSpark);
       res.on("close", settleSpark);
@@ -296,6 +361,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           answerTierRules(tier),
         ].join("\n\n");
     if (consoleId) console.info(`[AI] console=${consoleId} authed`);
+    messages = enforceStudyWidgetForTier(messages, tier);
     messages = withProfessorContext(messages, professorContext) as AIChatMessage[];
 
     // Academic answers are rebuilt in a second pass; only that pass is visible.

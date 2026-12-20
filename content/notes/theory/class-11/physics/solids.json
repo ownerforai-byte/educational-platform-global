@@ -1,0 +1,150 @@
+{
+  "title": "Solids — Energy Bands, Metals, Insulators and Semiconductors",
+  "confusion": [
+    "❌ 'A semiconductor is a good conductor.' ✅ Its conductivity lies between a conductor and an insulator, and rises sharply with temperature.",
+    "❌ 'Doping makes a semiconductor charged.' ✅ Doping keeps the crystal electrically neutral; it only provides free charge carriers.",
+    "❌ 'The forbidden energy gap of an insulator is small.' ✅ It is large (> 3 eV) for insulators, about 1.1 eV for silicon and 0.7 eV for germanium, and absent/overlapping for metals.",
+    "❌ 'In an n-type semiconductor the holes are the majority carriers.' ✅ Electrons are the majority carriers in n-type; holes in p-type. Both types are electrically neutral overall."
+  ],
+  "notes": [
+    "**Energy bands:** in a solid the discrete atomic energy levels broaden into bands because of the Pauli exclusion principle. The **valence band** (filled) and the **conduction band** (empty or partly filled) are separated by the **forbidden energy gap** $E_g$.",
+    "**Band theory classification:** **metals (conductors):** the conduction band is partly filled or overlaps the valence band ($E_g\\approx0$), so electrons move freely; resistivity increases with temperature. **Insulators:** large forbidden gap ($E_g>3\\ \\text{eV}$, e.g. diamond 5.5 eV) — practically no electron can reach the conduction band at room temperature. **Semiconductors:** small gap ($E_g\\approx1\\ \\text{eV}$: Si 1.1 eV, Ge 0.72 eV) — a few electrons cross thermally and the conductivity increases with temperature.",
+    "**Intrinsic semiconductors** (pure Si, Ge): conductivity is due to equal numbers of thermally generated electrons and holes ($n_e=n_h=n_i$); conductivity rises steeply with temperature and is low at 0 K (behaves as an insulator).",
+    "**Extrinsic semiconductors:** made by **doping** — adding a controlled trace of an impurity. **n-type:** a pentavalent donor (P, As, Sb) contributes an extra electron — electrons are the majority carriers, holes the minority; the donor level lies just below the conduction band. **p-type:** a trivalent acceptor (B, Al, In, Ga) creates a hole — holes are the majority carriers; the acceptor level lies just above the valence band.",
+    "**p-n junction and applications:** joining p- and n-type material creates a depletion layer and a built-in barrier potential (≈0.7 V for Si, 0.3 V for Ge); it conducts easily in forward bias (low resistance) and blocks in reverse bias — the **diode** — used for rectification, and in transistors for amplification, LEDs for light emission and solar cells for energy conversion.",
+    "**Temperature effect:** for metals $R$ increases with $T$ (more lattice vibrations scatter electrons); for semiconductors $R$ decreases rapidly with $T$ (more carriers are freed) — the reason a thermistor is made from semiconductor."
+  ],
+  "tables": [
+    {
+      "caption": "Band gaps and classification",
+      "headers": [
+        "Class",
+        "Band gap E_g",
+        "Conductivity",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Conductor",
+          "≈ 0 (overlapping bands)",
+          "very high, falls with T",
+          "Cu, Ag, Al"
+        ],
+        [
+          "Semiconductor",
+          "≈ 1 eV",
+          "moderate, rises with T",
+          "Si (1.1 eV), Ge (0.72 eV)"
+        ],
+        [
+          "Insulator",
+          "> 3 eV",
+          "negligible",
+          "diamond (5.5 eV), glass"
+        ]
+      ]
+    },
+    {
+      "caption": "Intrinsic and extrinsic semiconductors",
+      "headers": [
+        "Feature",
+        "Intrinsic",
+        "n-type",
+        "p-type"
+      ],
+      "rows": [
+        [
+          "Dopant",
+          "none",
+          "pentavalent (P, As)",
+          "trivalent (B, Al)"
+        ],
+        [
+          "Majority carrier",
+          "electrons = holes",
+          "electrons",
+          "holes"
+        ],
+        [
+          "Minority carrier",
+          "—",
+          "holes",
+          "electrons"
+        ],
+        [
+          "Neutrality",
+          "neutral",
+          "neutral",
+          "neutral"
+        ],
+        [
+          "Fermi level",
+          "mid-gap",
+          "near conduction band",
+          "near valence band"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Classify a solid from its band gap",
+      "steps": [
+        "Compare E_g with the thermal energy at room temperature (~0.026 eV).",
+        "E_g ≈ 0 → metal; E_g < ~2 eV → semiconductor; E_g > 3 eV → insulator.",
+        "Check how conductivity changes with temperature: rises → semiconductor; falls → metal.",
+        "Recall the example: Si 1.1 eV, Ge 0.72 eV, diamond 5.5 eV."
+      ]
+    },
+    {
+      "label": "Decide whether doping gives p-type or n-type",
+      "steps": [
+        "Count the valence electrons of the host (Si = 4).",
+        "Pentavalent dopant → one extra electron → n-type.",
+        "Trivalent dopant → one missing electron → hole → p-type.",
+        "Remember the crystal remains electrically neutral; majority carriers are the *mobile* charge."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Energy band diagrams of conductor, semiconductor and insulator",
+      "searchQuery": "energy band diagram conductor semiconductor insulator class 11 physics"
+    },
+    {
+      "caption": "p-n junction with depletion layer and barrier potential",
+      "searchQuery": "p-n junction diode depletion layer diagram"
+    },
+    {
+      "caption": "Doping of silicon with phosphorus (n-type) and boron (p-type)",
+      "searchQuery": "n type p type doping silicon diagram"
+    }
+  ],
+  "keyPoints": [
+    "Band theory explains conductors, semiconductors and insulators through the forbidden gap.",
+    "Metals: overlapping bands, resistance rises with temperature.",
+    "Semiconductors: E_g ≈ 1 eV, resistance falls with temperature.",
+    "n-type = pentavalent dopant (electron majority); p-type = trivalent dopant (hole majority).",
+    "p-n junction → diode (forward conducts, reverse blocks)."
+  ],
+  "formulas": [
+    "$\\sigma=\\dfrac{1}{\\rho}$ (conductivity)",
+    "$E_g(\\text{Si})\\approx1.1\\ \\text{eV}$, $E_g(\\text{Ge})\\approx0.72\\ \\text{eV}$",
+    "$n_i\\propto e^{-\\frac{E_g}{2k_BT}}$ (carrier concentration)",
+    "Barrier potential: Si ≈ 0.7 V, Ge ≈ 0.3 V"
+  ],
+  "examples": [
+    "Conductivity of a metal falls when heated because lattice vibrations scatter the free electrons — positive temperature coefficient of resistance.",
+    "Silicon (E_g = 1.1 eV) at 300 K: thermal energy k_BT = 0.026 eV is much smaller, so only a tiny fraction of electrons cross — conductivity is moderate.",
+    "Doping 1 Si atom in 10⁶ with phosphorus gives ~10¹⁶ extra electrons per cm³ — the conductivity rises many-fold while the crystal stays neutral.",
+    "A p-n junction diode conducts when the p-side is at a higher potential than the n-side (forward bias), with a knee at ≈ 0.7 V for silicon.",
+    "Diamond's 5.5 eV gap makes it an excellent insulator even though it is made of carbon — the same element as graphite, which is a conductor."
+  ],
+  "mcqs": [
+    "The forbidden energy gap of a semiconductor is of the order of: (a) 0.01 eV (b) 1 eV (c) 5 eV (d) 100 eV — Answer: (b).",
+    "In an n-type semiconductor the majority carriers are: (a) holes (b) electrons (c) protons (d) neutrons — Answer: (b).",
+    "In a p-type semiconductor the dopant is: (a) pentavalent (b) trivalent (c) monovalent (d) hexagonal — Answer: (b).",
+    "The resistance of a semiconductor with rising temperature: (a) increases (b) decreases (c) stays constant (d) becomes infinite — Answer: (b).",
+    "In a metal the conduction band is: (a) empty (b) completely filled (c) partly filled or overlapping the valence band (d) separated by a large gap — Answer: (c)."
+  ]
+}

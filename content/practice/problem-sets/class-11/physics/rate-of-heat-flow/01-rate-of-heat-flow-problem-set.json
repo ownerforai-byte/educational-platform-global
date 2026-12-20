@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Rate of Heat Flow (NEB numericals)",
+  "unitSlug": "rate-of-heat-flow",
+  "notes": [
+    "**Q1.** Find the heat conducted per second through a copper rod of area $2\\ \\text{cm}^{2}$, length $50\\ \\text{cm}$, ends at $100°$C and $0°$C (k = 401 W m⁻¹ K⁻¹).\n**Answer:** $Q/t=\\dfrac{401\\times2\\times10^{-4}\\times100}{0.5}=\\mathbf{16.0\\ \\text{W}}$.",
+    "**Q2.** A wall of area $20\\ \\text{m}^{2}$ and thickness $0.25\\ \\text{m}$ has conductivity $0.8\\ \\text{W m}^{-1}\\text{K}^{-1}$. If inside is $25°$C and outside $5°$C, find the heat loss per hour.\n**Answer:** $Q/t=\\dfrac{0.8\\times20\\times20}{0.25}=1280\\ \\text{W}$; $Q=1280\\times3600=\\mathbf{4.61\\times10^{6}\\ \\text{J h}^{-1}}$.",
+    "**Q3.** Two slabs of the same area are in series: (L = 0.1 m, k = 200) and (L = 0.2 m, k = 0.5). If the outer faces are 100 °C and 0 °C, find the interface temperature.\n**Answer:** $R_1=0.1/200=5\\times10^{-4}$; $R_2=0.2/0.5=0.4$ (per unit area). The drop across slab 2 is ~99.9% → interface $\\approx\\mathbf{100°C}$ minus a tiny drop: $T_i=100-\\dfrac{5\\times10^{-4}}{0.4}(100)\\approx\\mathbf{99.9°C}$ (the insulating slab holds nearly the whole drop).",
+    "**Q4.** A black body of area $0.1\\ \\text{m}^{2}$ at $500\\ \\text{K}$ radiates. Find the power emitted.\n**Answer:** $P=\\sigma AT^{4}=5.67\\times10^{-8}\\times0.1\\times(500)^{4}=\\mathbf{354\\ \\text{W}}$.",
+    "**Q5.** Find the net power lost by a black body of area $0.2\\ \\text{m}^{2}$ at $600\\ \\text{K}$ in surroundings at $300\\ \\text{K}$.\n**Answer:** $P=\\sigma A(600^{4}-300^{4})=5.67\\times10^{-8}\\times0.2\\times(1.296\\times10^{11}-8.1\\times10^{9})=\\mathbf{1.38\\times10^{3}\\ \\text{W}}$.",
+    "**Q6.** The peak wavelength of the Sun's radiation is $500\\ \\text{nm}$. Find the Sun's surface temperature.\n**Answer:** $T=\\dfrac{2.898\\times10^{-3}}{5\\times10^{-7}}=\\mathbf{5796\\ \\text{K}}$.",
+    "**Q7.** A body at 400 K radiates 100 W. What will it radiate at 800 K?\n**Answer:** $P\\propto T^{4}$; $P'=100\\times2^{4}=\\mathbf{1600\\ \\text{W}}$.",
+    "**Q8.** A steel bar ($k=50$ W m⁻¹ K⁻¹) of area $10\\ \\text{cm}^{2}$ and length $1\\ \\text{m}$ conducts heat between 200 °C and 50 °C. Find the heat current and the temperature gradient.\n**Answer:** $Q/t=\\dfrac{50\\times10^{-3}\\times150}{1}=\\mathbf{7.5\\ \\text{W}}$; gradient $=150/1=\\mathbf{150\\ \\text{K m}^{-1}}$.",
+    "**Q9.** In Searle's method, a copper calorimeter of mass $0.1\\ \\text{kg}$ (c = 380 J kg⁻¹ K⁻¹) containing $0.2\\ \\text{kg}$ water warms at $0.01\\ \\text{K s}^{-1}$. Find the heat current.\n**Answer:** $Q/t=(0.1\\times380+0.2\\times4200)\\times0.01=(38+840)\\times0.01=\\mathbf{8.78\\ \\text{W}}$.",
+    "**Q10.** The temperature difference between the ends of a rod is doubled while the length is halved. By what factor does the heat current change?\n**Answer:** $Q/t\\propto\\Delta\\theta/L$; factor $=(2)/(0.5)=\\mathbf{4}$.",
+    "**Q11.** Find the wavelength of maximum emission of a body at $3000\\ \\text{K}$.\n**Answer:** $\\lambda_{\\max}=\\dfrac{2.898\\times10^{-3}}{3000}=\\mathbf{9.66\\times10^{-7}\\ \\text{m}}$ (966 nm — near infrared).",
+    "**Q12.** A body of emissivity $e=0.5$ at $400\\ \\text{K}$ with area $1\\ \\text{m}^{2}$ radiates in a $300\\ \\text{K}$ room. Find the net power radiated.\n**Answer:** $P=0.5\\times5.67\\times10^{-8}\\times1\\times(400^{4}-300^{4})=0.5\\times5.67\\times10^{-8}\\times1.75\\times10^{10}=\\mathbf{496\\ \\text{W}}$."
+  ],
+  "confusion": [
+    "❌ 'Using °C in Stefan's law.' ✅ Convert to kelvin first.",
+    "❌ 'The insulating slab has the smaller temperature drop.' ✅ The slab with the **smaller k** has the larger thermal resistance and the bigger drop.",
+    "❌ 'Heat current changes along a series composite rod.' ✅ In steady state the same heat current passes through every slab."
+  ],
+  "keyPoints": [
+    "R = L/(kA) adds in series — like electrical resistance.",
+    "Stefan's law is a ratio law: P ∝ T⁴.",
+    "Wien's law gives temperature from the peak wavelength."
+  ],
+  "formulas": [
+    "$\\dfrac{Q}{t}=kA\\dfrac{\\Delta\\theta}{L}$",
+    "$\\dfrac{Q}{t}=e\\sigma A(T^{4}-T_0^{4})$",
+    "$\\lambda_{\\max}T=b$",
+    "$R=\\dfrac{L}{kA}$"
+  ],
+  "practiceQuestions": [
+    "Why does double glazing reduce heat loss more than one thick pane?",
+    "Find the temperature of a body that radiates 16 times the power of the same body at 300 K.",
+    "A rod is insulated on its sides. Describe the temperature profile in steady state."
+  ],
+  "examNotes": [
+    "Always state Fourier's law or Stefan's law in symbols before substituting.",
+    "For net radiation use (T⁴ − T₀⁴), never (T − T₀)⁴."
+  ],
+  "summary": "Twelve NEB-style numericals on Fourier's law, composite rods, thermal conductivity, convection and Stefan–Boltzmann radiation."
+}

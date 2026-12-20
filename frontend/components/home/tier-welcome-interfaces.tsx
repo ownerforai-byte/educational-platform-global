@@ -33,7 +33,7 @@ const TIER_HEADLINE: Record<UserTier, string> = {
 
 const TIER_BLURB: Record<UserTier, string> = {
   member:
-    "Post on Community, read bot answers, and track progress. Private Veer Study, Nepali, and Grammar chats open on Plus.",
+    "Post on Community, read bot answers, and track progress. Private Veer Study, Nepali, and Grammar chats open on Plus. Refer a friend and get 100 sparks for Veer AI and content.",
   plus:
     "Search, the Student Desk, Class 11 notes, formula sheets, practice sets, the notice board, labs, and Veer studio are open, along with Class 12 and past papers.",
   pro:

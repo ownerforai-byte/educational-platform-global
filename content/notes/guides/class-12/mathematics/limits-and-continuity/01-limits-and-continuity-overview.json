@@ -1,0 +1,34 @@
+{
+  "title": "Limits and Continuity (XII) — Overview Notes",
+  "unitSlug": "limits-and-continuity",
+  "topicSlug": "concept-of-limit",
+  "topicTitle": "Concept of limit — geometric and physical interpretation",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** limits make 'approaching' precise; continuity makes 'no break' precise; differentiability makes 'smooth' precise. Each is a strictly stronger condition than the previous one.",
+    "**Limit intuition:** $\\lim_{x\\to a} f(x) = L$ ignores $f(a)$ entirely: only nearby values matter. This is why a function with a hole still has a limit at the hole, and why continuity is an extra hypothesis.",
+    "**Computation toolkit:** direct substitution first; then factoring, rationalisation, common denominators and the standard limits $\\frac{\\sin x}{x} \\to 1$, $\\frac{e^x - 1}{x} \\to 1$, $\\frac{\\ln(1+x)}{x} \\to 1$, $(1+x)^{1/x} \\to e$.",
+    "**Seven indeterminate forms:** $\\frac00$, $\\frac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\infty-\\infty$, $1^\\infty$, $0^0$, $\\infty^0$. Each signals 'more work needed', not 'no answer'. The exponential ones all reduce to computing a limit of a logarithm.",
+    "**Continuity:** three conditions at a point (defined, limit exists, equal). Its failure modes (removable, jump, infinite, oscillatory) match the four visual ways a graph can break.",
+    "**Differentiability:** the limit of difference quotients. It implies continuity, never the reverse. Piecewise joins are the standard exam testing ground: continuity first, then matching one-sided derivatives.",
+    "**Where it leads:** all of differentiation and integration is limit machinery; L'Hôpital's rule (a later shortcut) is just the derivative applied to indeterminate forms."
+  ],
+  "confusion": [
+    "Limit at a point does not need the function to be defined there; continuity does.",
+    "$\\lim_{x\\to\\infty}$ questions are about behaviour far away, with different rules (divide by the dominant power) than finite-point limits.",
+    "For the $1^\\infty$ form always compute $\\ln$ of the expression first; guessing $e$ without the exponent limit is a classic mistake."
+  ],
+  "practice": [
+    "Evaluate $\\lim_{x\\to3}\\frac{x^2 - 9}{x - 3}$ and $\\lim_{x\\to0}\\frac{\\sqrt{x+4} - 2}{x}$.",
+    "Evaluate $\\lim_{x\\to\\infty}\\frac{2x^3 - 5x}{4x^3 + x^2}$ and $\\lim_{x\\to\\infty}(\\sqrt{x^2+x} - x)$.",
+    "Compute $\\lim_{x\\to0}(1 + 3x)^{1/x}$.",
+    "Find $k$ so that $f(x) = \\begin{cases}\\frac{1-\\cos kx}{x^2} & x \\ne 0 \\\\ 2 & x = 0\\end{cases}$ is continuous at 0. (Hint: $\\frac{1-\\cos kx}{x^2} \\to \\frac{k^2}{2}$.)",
+    "For $f(x) = \\begin{cases} x^2 & x \\le 1 \\\\ mx + c & x > 1\\end{cases}$, choose $m, c$ for continuity and differentiability at 1.",
+    "Classify the discontinuity of $f(x) = \\frac{x^2 - 1}{x - 1}$ at $x = 1$ and redo with $g(x) = \\frac{1}{x}$ at $x = 0$."
+  ],
+  "universalFacts": [
+    "Differentiable ⇒ continuous ⇒ limit exists; each arrow is one-way.",
+    "Polynomials, rationals away from zero denominators, sin, cos, exp and log (on their domains) are continuous.",
+    "The sandwich theorem converts inequalities into limits: $0 \\le \\frac{1 - \\cos x}{x^2} \\le \\frac12$ gives the standard limit."
+  ]
+}

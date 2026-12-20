@@ -1,0 +1,33 @@
+{
+  "title": "Formula Sheet — Elasticity",
+  "unitSlug": "elasticity",
+  "notes": [
+    "- **Hooke's law:** $F=k\\ell$; from a load–extension graph, $k=$ slope.",
+    "- **Stress and strain:** $\\sigma=\\dfrac{F}{A}$ (Pa), $\\epsilon=\\dfrac{\\ell}{L}$, shear strain $=\\theta$.",
+    "- **Young's modulus:** $Y=\\dfrac{FL}{A\\ell}=\\dfrac{\\text{stress}}{\\text{strain}}$; extension $\\ell=\\dfrac{FL}{AY}$.",
+    "- **Bulk modulus:** $B=-\\dfrac{\\Delta p}{\\Delta V/V}$; compressibility $K=\\dfrac1B$.",
+    "- **Shear modulus (rigidity):** $\\eta=\\dfrac{F}{A\\theta}$.",
+    "- **Poisson's ratio:** $\\sigma=-\\dfrac{\\Delta d/d}{\\ell/L}$; $0<\\sigma<0.5$.",
+    "- **Interrelations:** $Y=2\\eta(1+\\sigma)=3B(1-2\\sigma)$; $\\sigma=\\dfrac{3B-2\\eta}{2(3B+\\eta)}$.",
+    "- **Elastic PE:** $W=\\tfrac12F\\ell=\\tfrac12k\\ell^{2}$; energy per unit volume $u=\\tfrac12\\sigma\\epsilon=\\dfrac{\\sigma^{2}}{2Y}$.",
+    "- **Breaking stress** $=F_{\\max}/A$; a wire breaks when its stress reaches the breaking stress of the material."
+  ],
+  "formulas": [
+    "$F=k\\ell$",
+    "$Y=\\dfrac{FL}{A\\ell}$",
+    "$B=-\\dfrac{\\Delta p}{\\Delta V/V}$",
+    "$\\eta=\\dfrac{F}{A\\theta}$",
+    "$\\sigma=-\\dfrac{\\Delta d/d}{\\ell/L}$",
+    "$W=\\tfrac12k\\ell^{2}=\\tfrac12F\\ell$"
+  ],
+  "keyPoints": [
+    "Moduli are properties of the material; force constants are properties of the specimen.",
+    "Y > η > B for most solids; Poisson's ratio lies between 0 and 0.5.",
+    "Elastic potential energy = ½ force × extension."
+  ],
+  "confusion": [
+    "❌ 'Stress has the unit newton.' ✅ Stress is N m⁻² (pascal).",
+    "❌ 'Rubber is more elastic than steel.' ✅ Steel has a much larger Young's modulus, so it is more elastic.",
+    "❌ 'Elastic PE = Fℓ.' ✅ It is ½Fℓ — the work is done against a linearly increasing force."
+  ]
+}

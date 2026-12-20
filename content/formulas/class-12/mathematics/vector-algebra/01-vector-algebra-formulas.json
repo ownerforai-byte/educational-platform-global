@@ -1,0 +1,21 @@
+{
+  "title": "Vector Algebra (XII) — Formula Sheet",
+  "unitSlug": "vector-algebra",
+  "topicSlug": "vector-algebra-formula-sheet",
+  "topicTitle": "Vector algebra: products, triple products and applications",
+  "relevance": 100,
+  "notes": [
+    "**Components & magnitude:** $\\vec a = a_1\\hat i + a_2\\hat j + a_3\\hat k$; $|\\vec a| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$; $\\hat a = \\frac{\\vec a}{|\\vec a|}$.",
+    "**Addition:** componentwise; triangle law $\\vec a + \\vec b$, parallelogram law; $\\vec{AB} = \\vec b - \\vec a$ for position vectors.",
+    "**Dot product:** $\\vec a\\cdot\\vec b = a_1b_1 + a_2b_2 + a_3b_3 = |\\vec a||\\vec b|\\cos\\theta$; $\\vec a\\cdot\\vec a = |\\vec a|^2$; $\\vec a \\perp \\vec b \\iff \\vec a\\cdot\\vec b = 0$.",
+    "**Angle:** $\\cos\\theta = \\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$.",
+    "**Projection:** scalar projection of $\\vec a$ on $\\vec b$ = $\\frac{\\vec a\\cdot\\vec b}{|\\vec b|}$; vector projection = $\\frac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\vec b$.",
+    "**Cross product:** $\\vec a\\times\\vec b = \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ a_1 & a_2 & a_3\\\\ b_1 & b_2 & b_3\\end{vmatrix}$; $|\\vec a\\times\\vec b| = |\\vec a||\\vec b|\\sin\\theta$; $\\vec a\\times\\vec b = -\\vec b\\times\\vec a$; $\\vec a\\parallel\\vec b \\iff \\vec a\\times\\vec b = \\vec 0$.",
+    "**Area:** parallelogram $|\\vec a\\times\\vec b|$; triangle $\\frac12|\\vec a\\times\\vec b|$; with vertices $A,B,C$: $\\frac12|\\vec{AB}\\times\\vec{AC}|$.",
+    "**Scalar triple product:** $[\\vec a\\ \\vec b\\ \\vec c] = \\vec a\\cdot(\\vec b\\times\\vec c) = \\begin{vmatrix}a_1 & a_2 & a_3\\\\ b_1 & b_2 & b_3\\\\ c_1 & c_2 & c_3\\end{vmatrix}$ = volume of parallelepiped; coplanar $\\iff$ zero; cyclic invariance.",
+    "**Vector triple product:** $\\vec a\\times(\\vec b\\times\\vec c) = (\\vec a\\cdot\\vec c)\\vec b - (\\vec a\\cdot\\vec b)\\vec c$ (BAC-CAB).",
+    "**Applications:** work $W = \\vec F\\cdot\\vec d$; torque $\\vec\\tau = \\vec r\\times\\vec F$; angular momentum $\\vec L = \\vec r\\times\\vec p$; tetrahedron volume $\\frac16|[\\vec a\\ \\vec b\\ \\vec c]|$.",
+    "**Lagrange identity:** $|\\vec a\\times\\vec b|^2 + (\\vec a\\cdot\\vec b)^2 = |\\vec a|^2|\\vec b|^2$.",
+    "**Unit normal to a plane through $\\vec a, \\vec b$:** $\\hat n = \\pm\\frac{\\vec a\\times\\vec b}{|\\vec a\\times\\vec b|}$."
+  ]
+}

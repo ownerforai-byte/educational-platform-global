@@ -1,0 +1,79 @@
+{
+  "title": "Probability: Conditional Probability, Bayes' Theorem, Random Variables & Distributions",
+  "confusion": [
+    "❌ 'Independent means mutually exclusive.' ✅ Independent: $P(A\\cap B) = P(A)P(B)$ (can happen together); mutually exclusive: $P(A\\cap B) = 0$ (cannot happen together). For non-zero probabilities they are opposites, not synonyms.",
+    "❌ 'Bayes theorem is just a formula to memorise.' ✅ It reverses conditioning: from $P(B|A)$ to $P(A|B)$, updating a prior with evidence. Write the tree of cases first.",
+    "❌ 'A random variable is a variable that is random.' ✅ Formally it is a FUNCTION assigning a number to each outcome (sum of two dice, number of heads): randomness lives in the outcome, the variable is a mapping.",
+    "❌ 'The mean of a distribution is the most probable value.' ✅ Expectation is the probability-weighted average; it may not even be an attainable value (mean of a die is 3.5).",
+    "❌ 'Variance can be negative.' ✅ $\\sigma^2 = E(X^2) - [E(X)]^2 \\ge 0$; a negative result means an arithmetic error.",
+    "❌ 'Binomial and Poisson are interchangeable.' ✅ Binomial: fixed $n$ trials, count of successes. Poisson: count of rare events per interval/time with rate $\\lambda$. Poisson is the small-$p$, large-$n$ limit of binomial with $\\lambda = np$.",
+    "❌ 'P(X = k) can exceed 1 for some k.' ✅ No: every probability in a distribution is in [0,1] and $\\sum_k P(X = k) = 1$; that sum is the check."
+  ],
+  "notes": [
+    "**Conditional probability:** $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ ($P(B) > 0$): the sample space shrinks to $B$.",
+    "**Multiplication theorem:** $P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)$; for independent events $P(A \\cap B) = P(A)P(B)$.",
+    "**Independence:** $A, B$ independent $\\iff P(A|B) = P(A) \\iff P(A \\cap B) = P(A)P(B)$; for three events all pairwise AND the triple product condition are needed.",
+    "**Total probability:** for a partition $B_1, \\dots, B_n$: $P(A) = \\sum_i P(B_i)P(A|B_i)$: the 'average over cases' law behind every Bayes problem.",
+    "**Bayes' theorem:** $P(B_j|A) = \\frac{P(B_j)P(A|B_j)}{\\sum_i P(B_i)P(A|B_i)}$: posterior ∝ prior × likelihood. Classic: two bags / disease test / machine defects.",
+    "**Random variable (RV):** $X$ maps outcomes to reals; a discrete RV has a probability distribution $P(X = x_i) = p_i$ with $\\sum p_i = 1$.",
+    "**Mean and variance of an RV:** $E(X) = \\sum x_i p_i$; $E(X^2) = \\sum x_i^2 p_i$; $\\operatorname{Var}(X) = E(X^2) - [E(X)]^2$; $\\sigma = \\sqrt{\\operatorname{Var}}$. For $Y = aX + b$: $E(Y) = aE(X) + b$, $\\operatorname{Var}(Y) = a^2\\operatorname{Var}(X)$.",
+    "**Binomial distribution:** $X \\sim B(n, p)$ counts successes in $n$ independent trials: $P(X = r) = \\binom{n}{r}p^r q^{n-r}$ ($q = 1 - p$); $E = np$, $\\operatorname{Var} = npq$, $\\sigma = \\sqrt{npq}$.",
+    "**Poisson distribution:** $X \\sim P(\\lambda)$ counts rare events: $P(X = r) = \\frac{e^{-\\lambda}\\lambda^r}{r!}$; $E = \\operatorname{Var} = \\lambda$, $\\sigma = \\sqrt\\lambda$. Appearance: typos per page, calls per minute, radioactive decays; limit of binomial when $n \\to \\infty$, $p \\to 0$, $np = \\lambda$."
+  ],
+  "tables": [
+    {
+      "caption": "Distributions compared",
+      "headers": [
+        "Model",
+        "PMF",
+        "Mean",
+        "Variance",
+        "Typical use"
+      ],
+      "rows": [
+        [
+          "Binomial B(n, p)",
+          "C(n,r) p^r q^(n−r)",
+          "np",
+          "npq",
+          "fixed trials, success count"
+        ],
+        [
+          "Poisson P(λ)",
+          "e^(−λ) λ^r / r!",
+          "λ",
+          "λ",
+          "rare events per interval"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Bayes update in three lines",
+      "steps": [
+        "Name the cases B1, B2 (e.g., bags, machines, diseased/healthy) with priors.",
+        "Write the evidence likelihoods P(A|Bi).",
+        "Posterior P(B1|A) = prior × likelihood / total (compute the total by total-probability)."
+      ]
+    },
+    {
+      "label": "Fit binomial vs Poisson",
+      "steps": [
+        "Count trials n and success probability p for a fixed trial scheme: binomial.",
+        "Count events in an interval with only a rate λ known: Poisson.",
+        "If n big and p tiny with np moderate, use Poisson with λ = np (justified by the limit)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Probability tree for Bayes theorem with two cases and one evidence node",
+      "searchQuery": "probability tree diagram Bayes theorem two bags"
+    },
+    {
+      "caption": "Binomial and Poisson bar charts for the same mean",
+      "searchQuery": "binomial vs Poisson distribution bar chart comparison"
+    }
+  ]
+}

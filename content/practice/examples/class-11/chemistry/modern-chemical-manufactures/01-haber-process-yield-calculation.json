@@ -1,0 +1,18 @@
+{
+  "title": "Worked example — Haber process ammonia yield",
+  "unitSlug": "modern-chemical-manufactures",
+  "topicSlug": "haber-process",
+  "topicTitle": "Haber process",
+  "relevance": 92,
+  "notes": [
+    "**Question:** In the Haber process, 5.6 m³ of N₂ at STP is mixed with excess H₂ and passed over a reduced-iron catalyst at 450 °C and 200 atm. If the conversion of N₂ is 80%, find (a) the mass of NH₃ produced, (b) the volume of H₂ required at STP, and (c) explain why 450 °C is used although the reaction is exothermic. (N = 14, H = 1.)",
+    "**Given →** $V(\\text{N}_2)=5.6\\ \\text{m}^3=5600\\ \\text{L}$ at STP; conversion of N₂ = 80%; $\\text{N}_2+3\\text{H}_2\\rightleftharpoons2\\text{NH}_3$.",
+    "**Formula →** $n=V/22.4$ (L at STP); mole ratio N₂ : H₂ : NH₃ = 1 : 3 : 2; percentage yield = actual/theoretical × 100.",
+    "**Working (a) →** $n(\\text{N}_2)=\\dfrac{5600}{22.4}=250\\ \\text{mol}$; reacted $=0.8\\times250=200\\ \\text{mol}$; NH₃ formed $=2\\times200=400\\ \\text{mol}$; mass $=400\\times17=6800\\ \\text{g}=\\mathbf{6.8\\ \\text{kg}}$.",
+    "**Working (b) →** H₂ needed for the reacted N₂ $=3\\times200=600\\ \\text{mol}$ → $600\\times22.4=13440\\ \\text{L}=\\mathbf{13.44\\ \\text{m}^3}$ at STP.",
+    "**Working (c) →** The forward reaction is exothermic ($\\Delta H=-92\\ \\text{kJ mol}^{-1}$), so low temperature would give a higher equilibrium yield — but it is far too slow. At 450 °C the iron catalyst gives a fast enough rate, and although the equilibrium yield per pass falls (~15%), the unreacted N₂/H₂ are recycled, giving about 98% overall utilisation.",
+    "**Answer →** NH₃ produced $=\\mathbf{6.8\\ \\text{kg}}$; H₂ required $=\\mathbf{13.44\\ \\text{m}^3}$ at STP; 450 °C is a **rate–yield compromise** — high pressure (200 atm) shifts the $4\\rightarrow2$ mole equilibrium toward NH₃, while the moderate temperature keeps the rate practical with recycling of unreacted gas."
+  ],
+  "type": "example",
+  "order": 1
+}

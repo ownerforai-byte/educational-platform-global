@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — mass defect, binding energy and binding energy per nucleon",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "mass-defect-packing-fraction-binding-energy-per-nucleon",
+  "topicTitle": "Mass defect, packing fraction, binding energy per nucleon",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A nucleus of $^{16}_{8}\\text{O}$ has mass $15.994915$ u. Given $m_p=1.007276$ u, $m_n=1.008665$ u and $1\\ \\text{u}=931.5\\ \\text{MeV}/c^{2}$. Find (a) the mass defect, (b) the packing fraction, (c) the binding energy and (d) the binding energy per nucleon.",
+    "**Given →** $Z=8$, $A=16$, $N=8$; $M=15.994915$ u.",
+    "**Formula →** $\\Delta m=Zm_p+Nm_n-M$; packing fraction $=\\Delta m/A$; $BE=\\Delta m c^{2}$ (×931.5 MeV/u); $BE/A$.",
+    "**Working (a) →** $8(1.007276)=8.058208$; $8(1.008665)=8.069320$; sum $=16.127528$ u; $\\Delta m=16.127528-15.994915=0.132613$ u.\n**Working (b) →** packing fraction $=\\dfrac{0.132613}{16}=8.29\\times10^{-3}$.",
+    "**Working (c) →** $BE=0.132613\\times931.5=123.5\\ \\text{MeV}$.\n**Working (d) →** $BE/A=\\dfrac{123.5}{16}=7.72\\ \\text{MeV per nucleon}$.",
+    "**Answer →** $\\Delta m=\\mathbf{0.1326\\ \\text{u}}$; packing fraction $\\mathbf{8.29\\times10^{-3}}$; $BE=\\mathbf{123.5\\ \\text{MeV}}$; $BE/A=\\mathbf{7.72\\ \\text{MeV}}$. This is close to the 8.8 MeV peak, so oxygen-16 is a well-bound, stable nucleus."
+  ],
+  "type": "example",
+  "order": 1
+}

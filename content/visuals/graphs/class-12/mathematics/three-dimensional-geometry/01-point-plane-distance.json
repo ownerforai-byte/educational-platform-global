@@ -1,0 +1,128 @@
+{
+  "title": "Distance from a point to a plane — perpendicular along the normal",
+  "unitSlug": "three-dimensional-geometry",
+  "topicSlug": "distance-of-a-point-from-a-plane-and-line",
+  "topicTitle": "Distance of a point from a plane and line",
+  "relevance": 90,
+  "notes": [
+    "The shortest path from $P$ to the plane is along the plane's normal $\\vec n$: the distance is the projection of any $P$-to-plane vector onto the unit normal.",
+    "For $ax + by + cz + d = 0$ and $P(x_1, y_1, z_1)$: $d(P, \\text{plane}) = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2 + b^2 + c^2}}$ (the 3-D continuation of the 2-D line formula).",
+    "The foot of the perpendicular is $P - \\frac{(ax_1+by_1+cz_1+d)}{a^2+b^2+c^2}(a,b,c)$: slide $P$ along the normal until it lands on the plane.",
+    "The signed numerator is positive on the normal's side of the plane and negative behind it: the same side-information idea used for 2-D angle bisectors.",
+    "Distance from a point to a LINE uses the perpendicular to the line, not the normal: $\\frac{|\\vec{AP}\\times\\vec d|}{|\\vec d|}$ (parallelogram area over base)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Plane 2x − y + 2z = 3 with normal n = (2, −1, 2)",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "a plane drawn as a tilted sheet with its normal vector n = (2, −1, 2) and a point P off the plane; the perpendicular from P to the plane along n is the distance d = |2x₁ − y₁ + 2z₁ − 3|/3",
+      "x0": 0,
+      "y0": 0
+    }
+  },
+  "confusion": [
+    "Use the plane's normal for the distance to a PLANE, but the cross product for the distance to a LINE.",
+    "Parallel planes: make the coefficients identical before subtracting the constants."
+  ],
+  "keyPoints": [
+    "Denominator = |n|.",
+    "Numerator = |plane expression at P|.",
+    "Foot = P moved along n."
+  ],
+  "importantStatements": [
+    "The perpendicular distance is the minimum distance from the point to any point on the plane."
+  ],
+  "examples": [
+    "$P(1, 1, 1)$ to $2x - y + 2z = 3$: $\\frac{|2 - 1 + 2 - 3|}{3} = 0$: the point lies ON the plane."
+  ],
+  "universalFacts": [
+    "Distance between parallel planes with the same normal equals the difference in signed distances from the origin."
+  ],
+  "formulas": [
+    "$d = \\dfrac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2+b^2+c^2}}$",
+    "$d(P, \\text{line}) = \\dfrac{|\\vec{AP}\\times\\vec d|}{|\\vec d|}$"
+  ],
+  "practice": [
+    "Compute the distance of $(3, 0, -1)$ from $x + 2y + 2z = 5$ and find the foot.",
+    "Find the distance between $2x - y + 2z = 3$ and $2x - y + 2z = 9$."
+  ],
+  "practiceQuestions": [
+    "Why does the normal give the shortest path?",
+    "What does distance zero mean geometrically?",
+    "How is the point-line formula related to parallelogram area?"
+  ],
+  "examNotes": [
+    "Write coefficients exactly as in the general form, including signs.",
+    "Square before summing under the root."
+  ],
+  "examShortTricks": [
+    "Origin-plane distance is just |d|/|n|.",
+    "Parallel planes: divide to equal coefficients first."
+  ],
+  "specialNotes": [
+    "The drawing is schematic; all numbers come from the formula."
+  ],
+  "importantNotes": [
+    "The numerator is a signed expression; take the absolute value at the end."
+  ],
+  "importantConcepts": [
+    "Normal projection",
+    "Signed distance",
+    "Foot of perpendicular"
+  ],
+  "importantTasks": [
+    "Normalise the normal once and reuse it.",
+    "Substitute P into the plane expression carefully."
+  ],
+  "mcs": [
+    {
+      "question": "The denominator in the point-plane distance is",
+      "options": ["a + b + c", "√(a² + b² + c²)", "a² + b² + c²", "|d|"],
+      "answer": "B"
+    },
+    {
+      "question": "If the distance is 0, the point",
+      "options": ["Is the origin", "Lies on the plane", "Is at unit distance", "Is below the plane"],
+      "answer": "B"
+    },
+    {
+      "question": "For parallel planes 2x − y + 2z = 3 and 2x − y + 2z = 9, the distance is",
+      "options": ["6", "2", "3", "1"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The denominator in the point-plane distance is",
+      "options": ["a + b + c", "√(a² + b² + c²)", "a² + b² + c²", "|d|"],
+      "answer": "B"
+    },
+    {
+      "question": "If the distance is 0, the point",
+      "options": ["Is the origin", "Lies on the plane", "Is at unit distance", "Is below the plane"],
+      "answer": "B"
+    },
+    {
+      "question": "For parallel planes 2x − y + 2z = 3 and 2x − y + 2z = 9, the distance is",
+      "options": ["6", "2", "3", "1"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the distance between $2x - y + 2z = 3$ and $2x - y + 2z = 9$.",
+      "steps": [
+        "Same coefficients: normal $(2, -1, 2)$, $|n| = 3$.",
+        "$d = \\frac{|3 - 9|}{3} = \\frac63 = 2$.",
+        "Check with origin distances: $\\frac{3}{3} = 1$ and $\\frac{9}{3} = 3$; difference $2$ ✓."
+      ],
+      "answer": "2 units."
+    }
+  ],
+  "summary": "Point-plane distance is the projection onto the unit normal, $\\frac{|ax_1+by_1+cz_1+d|}{|\\vec n|}$; parallel-plane distance is the same formula after matching coefficients."
+}

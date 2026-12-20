@@ -1,0 +1,30 @@
+{
+  "title": "Formula Sheet — Dispersion",
+  "unitSlug": "dispersion",
+  "notes": [
+    "- **Cauchy's dispersion relation:** $n=a+\\dfrac{b}{\\lambda^{2}}$.",
+    "- **Angular dispersion:** $\\delta_v-\\delta_r$; for a thin prism $=(n_v-n_r)A$.",
+    "- **Dispersive power:** $\\omega=\\dfrac{n_v-n_r}{n_y-1}=\\dfrac{\\delta_v-\\delta_r}{\\delta_y}$.",
+    "- **Mean deviation of a thin prism:** $\\delta=(n-1)A$; $A=\\delta_y+\\delta_r$ relation not needed.",
+    "- **Chromatic aberration of a lens:** $\\Delta f=f_r-f_v\\approx\\omega f$ (longitudinal); lateral aberration for off-axis colours.",
+    "- **Achromatic combination:** $\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$; $\\dfrac1F=\\dfrac1{f_1}+\\dfrac1{f_2}$.",
+    "- **Focal length of achromatic combination:** $F=\\dfrac{f_1f_2}{f_1+f_2}$; for an achromatic doublet $\\dfrac{\\omega_1}{\\omega_2}=-\\dfrac{f_1}{f_2}$.",
+    "- **Prism formula at minimum deviation:** $n=\\dfrac{\\sin\\left(\\dfrac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$ (used colour by colour)."
+  ],
+  "formulas": [
+    "$\\omega=\\dfrac{n_v-n_r}{n_y-1}$",
+    "$\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$",
+    "$n=a+\\dfrac{b}{\\lambda^{2}}$",
+    "$\\delta=(n-1)A$"
+  ],
+  "keyPoints": [
+    "Violate deviates most, red least.",
+    "Dispersive power is dimensionless and material-dependent.",
+    "Achromatic doublet: crown convex + flint concave."
+  ],
+  "confusion": [
+    "❌ 'Achromatism removes the spectrum of a prism.' ✅ Achromatism is about lenses forming one image in one colour; prisms themselves are used to *produce* dispersion.",
+    "❌ 'ω depends on the prism angle.' ✅ It depends only on the material (and the pair of colours).",
+    "❌ 'A small aperture removes chromatic aberration.' ✅ A stop only reduces spherical aberration."
+  ]
+}

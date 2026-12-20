@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — AM modulation index, sidebands and bandwidth",
+  "unitSlug": "communication-systems",
+  "topicSlug": "",
+  "topicTitle": "Modulation — amplitude modulation and frequency modulation",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A carrier wave of amplitude $12\\ \\text{V}$ and frequency $500\\ \\text{kHz}$ is amplitude-modulated by a sinusoidal signal of amplitude $4.5\\ \\text{V}$ and frequency $3.0\\ \\text{kHz}$. Find (a) the modulation index, (b) the maximum and minimum amplitudes of the AM wave, (c) the sideband frequencies and (d) the bandwidth.",
+    "**Given →** $A_c=12$ V, $f_c=500$ kHz, $A_m=4.5$ V, $f_m=3.0$ kHz.",
+    "**Formula →** $\\mu=\\dfrac{A_m}{A_c}$; $A_{\\max}=A_c(1+\\mu)$; $A_{\\min}=A_c(1-\\mu)$; sidebands $f_c\\pm f_m$; $\\text{BW}=2f_m$.",
+    "**Working (a) →** $\\mu=\\dfrac{4.5}{12}=0.375$ (≤ 1 ✓, no over-modulation).\n**Working (b) →** $A_{\\max}=12(1+0.375)=16.5$ V; $A_{\\min}=12(1-0.375)=7.5$ V.\n**Working (c) →** upper sideband $f_c+f_m=503$ kHz; lower sideband $f_c-f_m=497$ kHz.",
+    "**Working (d) →** $\\text{BW}=2f_m=2\\times3.0=6.0$ kHz (equivalently 503 − 497 kHz).",
+    "**Answer →** (a) $\\mu=\\mathbf{0.375}$; (b) $A_{\\max}=\\mathbf{16.5\\ \\text{V}}$, $A_{\\min}=\\mathbf{7.5\\ \\text{V}}$; (c) sidebands $\\mathbf{503\\ \\text{kHz}}$ and $\\mathbf{497\\ \\text{kHz}}$; (d) bandwidth $\\mathbf{6.0\\ \\text{kHz}}$."
+  ],
+  "type": "example",
+  "order": 1
+}

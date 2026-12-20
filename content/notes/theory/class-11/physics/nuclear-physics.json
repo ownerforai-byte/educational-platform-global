@@ -1,0 +1,156 @@
+{
+  "title": "Nuclear Physics — Nucleus, Mass Defect, Binding Energy, Fission and Fusion",
+  "confusion": [
+    "❌ 'The mass of a nucleus equals the sum of its nucleon masses.' ✅ It is slightly less: the missing mass (mass defect) is the binding energy, Δm = Zm_p + (A−Z)m_n − M.",
+    "❌ 'Binding energy is energy stored in the nucleus.' ✅ It is the energy required to *separate* the nucleus into free nucleons; a more tightly bound nucleus has a larger BE per nucleon and is more stable.",
+    "❌ 'Nuclear density depends on the mass number.' ✅ It is nearly the same for all nuclei (~2.3 × 10¹⁷ kg m⁻³) because R ∝ A^{1/3}.",
+    "❌ 'Fission releases energy because mass is destroyed.' ✅ Mass-energy is conserved: the slight mass defect appears as energy, ΔE = Δm c².",
+    "❌ 'Nuclear fusion happens in ordinary conditions.' ✅ It requires extremely high temperature and pressure (millions of kelvin) to overcome the Coulomb repulsion — it occurs in stellar cores."
+  ],
+  "notes": [
+    "**The nucleus:** Rutherford's α-scattering experiment (1911) showed that positive charge and almost all the mass are concentrated in a tiny central nucleus (radius $R\\approx1.2\\times10^{-15}A^{1/3}$ m), surrounded by electrons. **Atomic number Z** = number of protons (nuclear charge +Ze); **mass number A** = protons + neutrons; number of neutrons $N=A-Z$.",
+    "**Nuclear density** $\\rho=\\dfrac{M}{\\tfrac43\\pi R^{3}}\\approx2.3\\times10^{17}\\ \\text{kg m}^{-3}$ — independent of A (since R ∝ A^{1/3}); nuclear density is about $10^{14}$ times the density of ordinary matter.",
+    "**Isotopes:** nuclides of the same element with the same Z but different A (and N): ¹H, ²H (D), ³H (T); ²³⁵U and ²³⁸U. Isotopes have identical chemical properties but different nuclear properties.",
+    "**Einstein's mass-energy relation:** $E=mc^{2}$ — a mass change Δm appears as energy $\\Delta E=\\Delta m c^{2}$ (1 u = 931.5 MeV, $c^{2}=9\\times10^{16}$ J kg⁻¹).",
+    "**Mass defect and binding energy:** for a nucleus with Z protons and N neutrons, $\\Delta m=\\left[Zm_p+Nm_n\\right]-M_{\\rm nucleus}$; $BE=\\Delta m c^{2}$. **BE per nucleon** $=BE/A$ measures stability and peaks at about **8.8 MeV per nucleon near Fe-56** — the most stable nuclei. **Packing fraction** $=\\dfrac{\\Delta m}{A}$ (the mass defect per nucleon).",
+    "**Creation and annihilation of particles:** pair production — a high-energy photon ($\\ge1.02$ MeV) creates an electron–positron pair ($\\gamma\\to e^{-}+e^{+}$), conserving charge, momentum and energy; **annihilation** — a particle and its antiparticle (e⁻ + e⁺) disappear into two γ-ray photons ($2\\times0.511$ MeV).",
+    "**Nuclear fission:** a heavy nucleus (²³⁵U + slow neutron) splits into two medium-mass fragments with ~200 MeV released, plus 2–3 neutrons that can sustain a chain reaction. Mass defect Δm ≈ 0.2 u. Controlled (reactor) vs uncontrolled (bomb).",
+    "**Nuclear fusion:** light nuclei combine at very high temperature to form a heavier nucleus (²H + ³H → ⁴He + n + 17.6 MeV). It powers the Sun and stars and is \"cleaner\" fuel than fission but harder to confine (needs ~10⁸ K)."
+  ],
+  "tables": [
+    {
+      "caption": "Particles in the atom",
+      "headers": [
+        "Particle",
+        "Symbol",
+        "Charge",
+        "Mass (u)"
+      ],
+      "rows": [
+        [
+          "Proton",
+          "¹₁H nucleus",
+          "+e",
+          "1.00728"
+        ],
+        [
+          "Neutron",
+          "¹₀n",
+          "0",
+          "1.00867"
+        ],
+        [
+          "Electron",
+          "e⁻",
+          "−e",
+          "0.00055"
+        ],
+        [
+          "α-particle",
+          "⁴₂He",
+          "+2e",
+          "4.00151"
+        ],
+        [
+          "Positron",
+          "e⁺",
+          "+e",
+          "0.00055"
+        ]
+      ]
+    },
+    {
+      "caption": "Energy equivalents",
+      "headers": [
+        "Relation",
+        "Value"
+      ],
+      "rows": [
+        [
+          "1 atomic mass unit u",
+          "931.5 MeV/c² = 1.66 × 10⁻²⁷ kg"
+        ],
+        [
+          "1 eV",
+          "1.6 × 10⁻¹⁹ J"
+        ],
+        [
+          "1 MeV",
+          "1.6 × 10⁻¹³ J"
+        ],
+        [
+          "c²",
+          "9 × 10¹⁶ J kg⁻¹"
+        ],
+        [
+          "Peak binding energy per nucleon",
+          "≈ 8.8 MeV (Fe-56)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Compute the binding energy of a nucleus",
+      "steps": [
+        "Write Z, N = A − Z from the nuclide notation.",
+        "Δm = [Z m_p + N m_n] − M_nucleus (in u or kg).",
+        "BE = Δm c²; if Δm is in u, multiply by 931.5 MeV u⁻¹.",
+        "BE per nucleon = BE/A — compare it with the 8.8 MeV peak to judge stability."
+      ]
+    },
+    {
+      "label": "Balance a nuclear reaction",
+      "steps": [
+        "Check conservation of mass number A and atomic number Z on both sides.",
+        "Identify the missing particle (α = ⁴₂He, β⁻ = ⁰₋₁e, β⁺ = ⁰₊₁e, γ = ⁰₀γ, neutron ¹₀n).",
+        "Compute the mass defect Δm between the initial and final nucleon masses.",
+        "Convert to energy with ΔE = Δm c² (or × 931.5 MeV u⁻¹)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Binding energy per nucleon against mass number — peak near iron",
+      "searchQuery": "binding energy per nucleon vs mass number curve physics"
+    },
+    {
+      "caption": "Nuclear fission chain reaction of uranium-235",
+      "searchQuery": "nuclear fission chain reaction diagram U-235"
+    },
+    {
+      "caption": "Nuclear fusion of deuterium and tritium forming helium",
+      "searchQuery": "nuclear fusion deuterium tritium helium diagram"
+    }
+  ],
+  "keyPoints": [
+    "R ≈ 1.2 × 10⁻¹⁵ A^{1/3} m; nuclear density is independent of A.",
+    "Δm = [Zm_p + Nm_n] − M; BE = Δm c²; 1 u = 931.5 MeV.",
+    "BE per nucleon peaks at ≈ 8.8 MeV near Fe-56 — fusion (below) and fission (above) both move towards this peak and release energy.",
+    "Pair production needs ≥ 1.02 MeV; annihilation gives two 0.511 MeV photons.",
+    "Fission of ²³⁵U releases ~200 MeV; fusion of D–T releases 17.6 MeV."
+  ],
+  "formulas": [
+    "$R=R_0A^{1/3}$, $R_0=1.2\\times10^{-15}\\ \\text{m}$",
+    "$\\rho_{\\rm nucleus}=\\dfrac{M}{\\tfrac43\\pi R^{3}}\\approx2.3\\times10^{17}\\ \\text{kg m}^{-3}$",
+    "$E=mc^{2}$; $\\Delta E=\\Delta m c^{2}$",
+    "$\\Delta m=\\left[Zm_p+Nm_n\\right]-M$",
+    "$BE=\\Delta m c^{2}$; $BE/A$ per nucleon",
+    "$1\\ \\text{u}=931.5\\ \\text{MeV}/c^{2}$",
+    "Packing fraction $=\\dfrac{\\Delta m}{A}$"
+  ],
+  "examples": [
+    "Nucleus of ⁴₂He: Δm = 2(1.00728) + 2(1.00867) − 4.00151 = 0.03039 u; BE = 0.03039 × 931.5 = 28.3 MeV; per nucleon = 7.07 MeV.",
+    "1 g of matter: $E=mc^{2}=10^{-3}\\times9\\times10^{16}=9\\times10^{13}$ J — the energy of ~9 × 10⁶ m³ of water falling 1 km.",
+    "Fission Δm ≈ 0.2 u per fission → 0.2 × 931.5 ≈ 186 MeV.",
+    "Density of a nucleus: ρ = 2.3 × 10¹⁷ kg m⁻³ — a teaspoon would weigh ~10¹⁰ kg.",
+    "Pair production threshold energy: $2m_ec^{2}=2\\times0.511=1.02$ MeV."
+  ],
+  "mcqs": [
+    "The mass defect of a nucleus is a measure of: (a) its charge (b) its binding energy (c) its volume (d) its spin — Answer: (b).",
+    "1 atomic mass unit is equivalent to: (a) 1 eV (b) 931.5 MeV (c) 1.6 × 10⁻¹³ J (d) 1 J — Answer: (b).",
+    "The binding energy per nucleon is maximum for nuclei with mass number around: (a) 4 (b) 56 (c) 140 (d) 235 — Answer: (b).",
+    "Nuclear density is: (a) proportional to A (b) proportional to A² (c) independent of A (d) proportional to 1/A — Answer: (c).",
+    "In nuclear fusion: (a) a heavy nucleus splits (b) light nuclei combine (c) a photon creates an electron pair (d) a nucleus emits an α particle — Answer: (b)."
+  ]
+}

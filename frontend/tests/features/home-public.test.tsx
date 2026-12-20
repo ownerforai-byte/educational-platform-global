@@ -46,7 +46,7 @@ describe("public welcome home", () => {
     render(<HomePublic />);
     expect(screen.getByTestId("public-home")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Welcome to/i }),
+      screen.getByRole("heading", { name: /Welcome to Verner/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /^create account$/i })[0].getAttribute("href")).toBe("/signup");
     expect(screen.getAllByRole("link", { name: /^sign in$/i })[0].getAttribute("href")).toBe("/login");

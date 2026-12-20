@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Capacitor",
+  "notes": [
+    "- **Capacitance:** $C=q/V$ (farad); depends only on geometry and medium.",
+    "- **Parallel plate:** $C=\\dfrac{\\varepsilon_0A}{d}$ in air; multiply by K (dielectric constant) with a dielectric filling the gap.",
+    "- **Series:** $\\dfrac1C=\\sum\\dfrac1{C_i}$ — same charge, pd divides; **parallel:** $C=\\sum C_i$ — same pd, charges add.",
+    "- **Energy:** $U=\\tfrac12CV^{2}=\\tfrac12qV=\\dfrac{q^{2}}{2C}$; energy density $u=\\tfrac12\\varepsilon_0E^{2}$.",
+    "- **Dielectric:** field inside becomes $E/K$; polarisation creates opposing bound charges; $C\\to KC$.",
+    "- **Isolated capacitor + dielectric:** q fixed → V/K, U/K (energy is released as the dielectric is pulled in).",
+    "- **On a battery + dielectric:** V fixed → q becomes Kq, U becomes KU (the battery supplies extra energy).",
+    "- **Field and pd:** $E=\\dfrac{\\sigma}{\\varepsilon_0}=\\dfrac{q}{\\varepsilon_0A}$ and $V=Ed$ between parallel plates.",
+    "- **Exam trap:** series equivalent is **smaller** than the smallest capacitor; parallel equivalent is **larger** than the largest. Also convert µF to $10^{-6}$ F before substituting.",
+    "- **Common data:** $\\varepsilon_0=8.85\\times10^{-12}$ F m⁻¹."
+  ]
+}

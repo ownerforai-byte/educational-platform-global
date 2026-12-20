@@ -1,0 +1,75 @@
+{
+  "title": "Electric field against distance for point, line and sheet charges",
+  "unitSlug": "electric-field",
+  "topicSlug": "application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor",
+  "topicTitle": "Application of Gauss law: field of a charge sphere, line charge, charged plane conductor",
+  "relevance": 88,
+  "notes": [
+    "Three Gaussian results plotted on the same axes show the **distance dependence**: a point charge (or a sphere outside its surface) gives $E\\propto1/r^{2}$; an infinite line charge gives $E\\propto1/r$; an infinite charged sheet gives a **constant** field $E=\\sigma/2\\varepsilon_0$.",
+    "**Read the graph:** the point-charge curve is steepest and falls fastest; the line-charge curve is gentler; the sheet is a **horizontal line** at $\\sigma/2\\varepsilon_0$ — independent of distance.",
+    "**Why the differences:** Gauss's law makes E scale with the *enclosed charge per unit area of the Gaussian surface*: for a sphere the area grows as $r^{2}$, for a cylinder as $r$ (per unit length), and for a plane it does not grow at all.",
+    "**Inside a conducting sphere** the curve drops abruptly to **zero** — no field inside a conductor; at the surface the point-charge extrapolation $kQ/R^{2}$ matches the outside curve."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "E against r for three distributions — 1/r², 1/r and constant",
+    "xLabel": "Distance r",
+    "yLabel": "Electric field E",
+    "xUnit": "m",
+    "yUnit": "N C⁻¹",
+    "curve": {
+      "type": "three curves: point charge ∝ 1/r², line charge ∝ 1/r, infinite sheet = constant"
+    },
+    "peak": {
+      "x": 0.1,
+      "y": 0,
+      "label": "At small r the point-charge curve diverges fastest; the sheet stays flat"
+    },
+    "points": [
+      {
+        "x": 0.1,
+        "point": 900000,
+        "line": 180000,
+        "sheet": 50000
+      },
+      {
+        "x": 0.2,
+        "point": 225000,
+        "line": 90000,
+        "sheet": 50000
+      },
+      {
+        "x": 0.4,
+        "point": 56000,
+        "line": 45000,
+        "sheet": 50000
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'All fields fall as 1/r².' ✅ Only the point/spherical case; line charge ∝ 1/r and an infinite sheet is constant.",
+    "❌ 'The sheet field decreases far away from the sheet.' ✅ For an *infinite* sheet it is uniform; a real finite sheet looks like a point charge far away.",
+    "❌ 'E is discontinuous at r = R for a charged sphere.' ✅ E is continuous: kQ/R² at the surface, 0 just inside (the surface charge sheet itself is the step)."
+  ],
+  "keyPoints": [
+    "Point charge: E ∝ 1/r².",
+    "Line charge: E ∝ 1/r.",
+    "Infinite sheet: E = σ/2ε₀, uniform.",
+    "Inside a conductor: E = 0."
+  ],
+  "importantStatements": [
+    "Gauss's law applied to symmetric distributions gives $E\\propto1/r^{2}$ for a point charge or charged sphere, $E\\propto1/r$ for an infinite line charge, and a constant $E=\\sigma/2\\varepsilon_0$ for an infinite plane sheet."
+  ],
+  "formulas": [
+    "$E=\\dfrac{kq}{r^{2}}$ (point)",
+    "$E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$ (line)",
+    "$E=\\dfrac{\\sigma}{2\\varepsilon_0}$ (sheet)"
+  ],
+  "practiceQuestions": [
+    "From the graph, at what distance does the point-charge field equal the sheet field?",
+    "Why is the sheet field a horizontal line?",
+    "Sketch the E–r graph for a charged conducting sphere of radius R."
+  ],
+  "summary": "The distance dependence of E depends on the geometry: 1/r² for a point charge, 1/r for a line charge, and constant for an infinite sheet — all from Gauss's law."
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Conductivity against temperature for a metal and a semiconductor",
+  "unitSlug": "solids",
+  "topicSlug": "difference-between-metals-insulators-and-semiconductors-using-band-theory",
+  "topicTitle": "Difference between metals, insulators and semiconductors using band theory",
+  "relevance": 88,
+  "notes": [
+    "For a **metal** the conductivity decreases slowly as temperature rises: lattice vibrations scatter the free electrons more strongly ($\\sigma\\approx$ const at high T, ρ ∝ T).",
+    "For a **semiconductor** the conductivity increases **exponentially** with temperature, because more electrons are thermally excited across the gap ($n_i\\propto e^{-E_g/2k_BT}$).",
+    "**Read the graph:** at 100 K the semiconductor is essentially an insulator ($\\sigma\\sim10^{-12}$ S m⁻¹), while the metal is highly conducting; by 400 K the semiconductor's conductivity has risen over 12 orders of magnitude, though it is still far below that of a metal.",
+    "**Practical use:** this opposite behaviour is what makes semiconductors useful as thermistors (resistance falls sharply with T) and diodes (conductivity controlled by doping and bias), while metals are used where resistance must stay stable."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "σ against T — metal falls, semiconductor rises",
+    "xLabel": "Temperature T",
+    "yLabel": "Conductivity σ",
+    "xUnit": "K",
+    "yUnit": "S m⁻¹",
+    "curve": {
+      "type": "two opposing trends: metal decreases slowly, semiconductor increases exponentially"
+    },
+    "peak": {
+      "x": 300,
+      "y": 0,
+      "label": "At low T the semiconductor is an insulator; its σ overtakes the metal trend only at high T"
+    },
+    "points": [
+      {
+        "x": 100,
+        "metal": 60000000,
+        "semi": 1e-12
+      },
+      {
+        "x": 200,
+        "metal": 45000000,
+        "semi": 0.0001
+      },
+      {
+        "x": 300,
+        "metal": 35000000,
+        "semi": 0.1
+      },
+      {
+        "x": 400,
+        "metal": 28000000,
+        "semi": 5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Both fall with temperature.' ✅ Metals fall, semiconductors rise.",
+    "❌ 'A semiconductor becomes a better conductor than a metal at 400 K.' ✅ It is still far below metallic conductivity.",
+    "❌ 'Semiconductors conduct at 0 K.' ✅ At 0 K they behave as perfect insulators."
+  ],
+  "keyPoints": [
+    "Metals: σ falls as T rises (positive temperature coefficient of R).",
+    "Semiconductors: σ rises exponentially with T (negative coefficient).",
+    "At 0 K a semiconductor is an insulator."
+  ],
+  "importantStatements": [
+    "In a metal the conductivity falls slowly with rising temperature because of increased lattice scattering, whereas in a semiconductor it rises exponentially because more electrons are thermally excited across the forbidden gap, $n_i\\propto e^{-E_g/2k_BT}$."
+  ],
+  "formulas": [
+    "$\\sigma=\\dfrac1\\rho$",
+    "$n_i\\propto e^{-E_g/2k_BT}$",
+    "$R_t=R_0(1+\\alpha\\Delta T)$ (metal, α > 0)"
+  ],
+  "practiceQuestions": [
+    "From the graph, describe how the semiconductor conductivity changes between 200 K and 400 K.",
+    "Why does the metal conductivity fall only slightly while the semiconductor changes by orders of magnitude?",
+    "Which material would you choose for a thermistor and why?"
+  ],
+  "summary": "Metal conductivity falls gently with temperature while semiconductor conductivity rises exponentially — the opposite temperature dependence that stems from band theory."
+}

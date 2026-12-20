@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — basicity order of NH₃, methylamines and aniline (pKb comparison)",
+  "unitSlug": "amines",
+  "topicSlug": "basicity-order-ammonia-alkylamines",
+  "topicTitle": "Basicity order of ammonia, alkyl amines and aniline",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Arrange NH₃, CH₃NH₂, (CH₃)₂NH, (CH₃)₃N and C₆H₅NH₂ in increasing order of basic strength in aqueous solution. Their pKb values at 25 °C are: CH₃NH₂ = 3.38, (CH₃)₂NH = 3.27, (CH₃)₃N = 4.20, NH₃ = 4.75, C₆H₅NH₂ = 9.38. Explain each position using inductive and solvation effects, and state how the order would change in the gas phase.",
+    "**Given →** Basicity equilibrium $\\text{B} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{BH}^+ + \\text{OH}^-$ with $K_b = \\dfrac{[\\text{BH}^+][\\text{OH}^-]}{[\\text{B}]}$; lower pKb → larger Kb → stronger base.",
+    "**Formula →** Two competing factors: (1) **+I inductive effect** — alkyl groups push electron density onto N, making the lone pair more available (favors 3° > 2° > 1° > NH₃); (2) **solvation of the conjugate acid BH⁺** — the more N–H bonds, the more hydrogen bonds to water, the more stable BH⁺ (favors NH₃ > 1° > 2° > 3°). The observed aqueous order is the net result.",
+    "**Working →** Sort by pKb (lowest = strongest): (CH₃)₂NH 3.27 < CH₃NH₂ 3.38 < (CH₃)₃N 4.20 < NH₃ 4.75 < C₆H₅NH₂ 9.38. So basic strength decreases in the order (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂. Reasoning per amine: (CH₃)₂NH — two +I CH₃ groups still leave two N–H bonds for solvation, so its cation (CH₃)₂NH₂⁺ is well stabilised: strongest base in water. CH₃NH₂ — one +I group, three N–H bonds: strong solvation slightly outweighs the smaller +I gain. (CH₃)₃N — three +I groups raise electron density, but the cation has only one N–H bond and is poorly solvated (and sterically crowded), dropping it below CH₃NH₂. NH₃ — no +I groups at all. C₆H₅NH₂ — weakest by far: the N lone pair is delocalised into the benzene ring by resonance, so it is far less available for protonation; protonation also destroys that delocalisation. **Gas phase (no water, no solvation):** only the +I effect operates, so the order becomes (CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃ — 3° amine wins when solvation is absent.",
+    "**Answer →** Increasing basicity in water: $\\mathbf{\\text{C}_6\\text{H}_5\\text{NH}_2 < \\text{NH}_3 < (\\text{CH}_3)_3\\text{N} < \\text{CH}_3\\text{NH}_2 < (\\text{CH}_3)_2\\text{NH}}$; in the gas phase: $\\mathbf{\\text{NH}_3 < \\text{CH}_3\\text{NH}_2 < (\\text{CH}_3)_2\\text{NH} < (\\text{CH}_3)_3\\text{N}}$."
+  ],
+  "type": "example",
+  "order": 1
+}

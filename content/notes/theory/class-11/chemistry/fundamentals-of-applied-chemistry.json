@@ -1,0 +1,58 @@
+{
+  "title": "Fundamentals of Applied Chemistry",
+  "confusion": [
+    "❌ 'Hard water is unsafe to drink.' ✅ Hardness (Ca²⁺/Mg²⁺ salts) is not a health hazard; it is a nuisance that wastes soap and forms boiler scale.",
+    "❌ 'Temporary hardness can be removed by adding Na₂CO₃.' ✅ Temporary (carbonate) hardness is removed by boiling; it is *permanent* hardness that requires washing soda (Na₂CO₃), zeolite or ion exchange.",
+    "❌ 'Fertilizer grade NPK gives the percentage of N, P and K atoms.' ✅ The numbers give %N, %P₂O₅ and %K₂O — for example urea is about 46% N, the highest-nitrogen solid fertiliser commonly used."
+  ],
+  "notes": [
+    "**Hardness of water:** caused by dissolved Ca²⁺ and Mg²⁺ salts. *Temporary hardness* (Ca/Mg hydrogen carbonates) is removed by boiling; *permanent hardness* (Ca/Mg sulfates and chlorides) is removed by washing soda, zeolite (permutit) process or ion exchange.",
+    "**Hardness calculation:** hardness is reported as parts per million (mg/L) of CaCO₃ equivalent, because CaCO₃ (M = 100) is the reference salt: hardness (mg/L as CaCO₃) = (mass of CaCO₃-equivalent)/volume in litres.",
+    "**Soaps vs detergents:** soap is the sodium/potassium salt of a long-chain fatty acid (e.g. sodium stearate, C₁₇H₃₅COONa); in hard water it forms an insoluble scum. Detergents are ammonium or sulphonate salts whose Ca/Mg salts are soluble, so they clean even in hard water.",
+    "**Cement:** Portland cement is made by heating limestone (CaCO₃) with clay (silicates of Al and Si) in a rotary kiln to about 1400 °C, producing clinker minerals such as tricalcium silicate $3\\text{CaO}\\cdot\\text{SiO}_2$ and dicalcium silicate $2\\text{CaO}\\cdot\\text{SiO}_2$; gypsum is added to control setting time.",
+    "**Glass:** ordinary (soda-lime) glass is a mixture of Na₂SiO₃ and CaSiO₃ made by fusing sand (SiO₂), soda ash (Na₂CO₃) and limestone (CaCO₃) near 1500 °C; borosilicate (Pyrex) glass contains B₂O₃ and resists thermal shock.",
+    "**Fertilizers:** plants need N (leaf growth), P (roots, flowers) and K (overall vigour). Urea (NH₂)₂CO supplies ~46% N; ammonium sulphate ~21% N and S; rock phosphate supplies P₂O₅; muriate of potash (KCl) supplies K₂O. Over-use causes water pollution (eutrophication).",
+    "**Bleaching powder:** CaOCl₂, made by passing Cl₂ over dry slaked lime: $\\text{Ca(OH)}_2+\\text{Cl}_2\\rightarrow\\text{CaOCl}_2+\\text{H}_2\\text{O}$. It releases Cl₂ with acids and is used to bleach cotton/paper and disinfect water.",
+    "**Explosives and propellants:** TNT (trinitrotoluene) and nitroglycerine are nitrate esters/nitro compounds that decompose rapidly to large volumes of hot gas (N₂, CO₂, CO, H₂); gunpowder is a mixture of KNO₃, charcoal and sulphur."
+  ],
+  "tables": [
+    {
+      "caption": "Fertilizer grades and common fertilizers",
+      "headers": ["Fertilizer", "Formula", "Nutrient supplied", "Approx. %"],
+      "rows": [
+        ["Urea", "CO(NH₂)₂", "N", "46"],
+        ["Ammonium sulphate", "(NH₄)₂SO₄", "N", "21"],
+        ["Ammonium nitrate", "NH₄NO₃", "N", "33–34"],
+        ["Muriate of potash", "KCl", "K₂O", "60"],
+        ["Triple superphosphate", "Ca(H₂PO₄)₂", "P₂O₅", "46"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Remove permanent hardness of water by the zeolite process",
+      "steps": [
+        "Pass the hard water down a bed of sodium zeolite (Na₂Z).",
+        "Ca²⁺ and Mg²⁺ exchange with Na⁺: $\\text{Na}_2\\text{Z}+\\text{Ca}^{2+}\\rightarrow\\text{CaZ}+2\\text{Na}^{+}$.",
+        "Continue until the zeolite is exhausted (breakthrough of hardness).",
+        "Regenerate with brine (10% NaCl solution): $\\text{CaZ}+2\\text{NaCl}\\rightarrow\\text{Na}_2\\text{Z}+\\text{CaCl}_2$.",
+        "Repeat the cycle — soft water now contains Na salts, not Ca/Mg salts."
+      ]
+    },
+    {
+      "label": "Manufacture of Portland cement",
+      "steps": [
+        "Grind and mix limestone (CaCO₃) with clay in about a 3:1 ratio.",
+        "Heat in a rotary kiln to ~1400 °C; CO₂ is driven off and clinker minerals form.",
+        "Cool the clinker and mix with 2–3% gypsum.",
+        "Grind to a fine powder — this is Portland cement."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Water treatment plant flow: screening → sedimentation → filtration → chlorination",
+      "searchQuery": "water treatment plant flow diagram sedimentation filtration chlorination"
+    }
+  ]
+}

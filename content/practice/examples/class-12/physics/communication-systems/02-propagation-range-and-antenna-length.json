@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — antenna length and line-of-sight propagation range",
+  "unitSlug": "communication-systems",
+  "topicSlug": "",
+  "topicTitle": "Bandwidth and propagation of electromagnetic waves",
+  "relevance": 88,
+  "notes": [
+    "**Question:** (a) Find the minimum length of an antenna to radiate a signal of $50\\ \\text{MHz}$ efficiently. (b) A TV transmitting tower is $120\\ \\text{m}$ high. Find the maximum line-of-sight distance to a receiver at ground level. Take $R=6.4\\times10^{6}$ m. (c) What is the corresponding maximum range if the receiver antenna is $20\\ \\text{m}$ high?",
+    "**Given →** $f=50\\times10^{6}$ Hz, $h_t=120$ m, $h_r=20$ m.",
+    "**Formula →** $\\lambda=\\dfrac cf$; $l\\ge\\dfrac\\lambda4$; $d=\\sqrt{2Rh}$; two antennas $d=\\sqrt{2Rh_t}+\\sqrt{2Rh_r}$.",
+    "**Working (a) →** $\\lambda=\\dfrac{3\\times10^{8}}{5\\times10^{7}}=6.0$ m; $l_{\\min}=\\dfrac{6.0}{4}=1.5$ m.\n**Working (b) →** $d=\\sqrt{2\\times6.4\\times10^{6}\\times120}=\\sqrt{1.536\\times10^{9}}=3.92\\times10^{4}$ m = 39.2 km.\n**Working (c) →** $d_r=\\sqrt{2\\times6.4\\times10^{6}\\times20}=1.60\\times10^{4}$ m = 16.0 km; total $d=39.2+16.0=55.2$ km.",
+    "**Answer →** (a) $l\\ge\\mathbf{1.5\\ \\text{m}}$; (b) $d=\\mathbf{39.2\\ \\text{km}}$; (c) with a 20 m receiving antenna the range rises to $\\mathbf{55.2\\ \\text{km}}$.",
+    "**Comment →** the range grows only as √h, so doubling the tower height extends the range by only √2 — this is why TV networks use tall towers, repeaters and satellites for wide coverage."
+  ],
+  "type": "example",
+  "order": 2
+}

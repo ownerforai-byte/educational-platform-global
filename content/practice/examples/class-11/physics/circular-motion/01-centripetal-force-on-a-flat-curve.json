@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — friction as the centripetal force on a flat curve",
+  "unitSlug": "circular-motion",
+  "topicSlug": "centripetal-acceleration-and-centripetal-force",
+  "topicTitle": "Centripetal acceleration and centripetal force",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A car of mass $1000\\ \\text{kg}$ takes a flat circular turn of radius $80\\ \\text{m}$ at $20\\ \\text{m s}^{-1}$. Find (a) the centripetal acceleration, (b) the friction force required and (c) the least coefficient of friction. Take $g=10\\ \\text{m s}^{-2}$.",
+    "**Given →** $m=1000\\ \\text{kg}$, $r=80\\ \\text{m}$, $v=20\\ \\text{m s}^{-1}$, $g=10\\ \\text{m s}^{-2}$.",
+    "**Formula →** $a_c=\\dfrac{v^{2}}{r}$; $F_c=\\dfrac{mv^{2}}{r}$; on a flat road friction supplies $F_c$, so $\\mu_{\\min}=\\dfrac{v^{2}}{rg}$.",
+    "**Working →** $a_c=\\dfrac{400}{80}=5\\ \\text{m s}^{-2}$; $F_c=1000\\times5=5000\\ \\text{N}$; $\\mu_{\\min}=\\dfrac{400}{80\\times10}=0.5$.",
+    "**Answer →** $a_c=\\mathbf{5\\ \\text{m s}^{-2}}$ towards the centre; friction $=\\mathbf{5000\\ \\text{N}}$ (half the weight); $\\mu_{\\min}=\\mathbf{0.5}$ — so a wet road with $\\mu=0.25$ cannot hold the car at this speed.",
+    "**Check →** doubling the speed would need $\\mu=2$, which no ordinary tyre gives — this is why curves must be banked for high-speed traffic."
+  ],
+  "type": "example",
+  "order": 1
+}

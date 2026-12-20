@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Electric Field",
+  "unitSlug": "electric-field",
+  "notes": [
+    "- **Definition:** $\\vec E=\\dfrac{\\vec F}{q_0}$; force on a charge $F=qE$.",
+    "- **Point charge:** $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^{2}}=\\dfrac{kq}{r^{2}}$.",
+    "- **Uniform field between plates:** $E=\\dfrac{V}{d}$; energy change $W=qEd$.",
+    "- **Flux:** $\\Phi_E=EA\\cos\\theta$; for a closed surface $\\Phi_E=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$ (Gauss's law).",
+    "- **Line charge:** $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}=\\dfrac{2k\\lambda}{r}$.",
+    "- **Plane sheet:** $E=\\dfrac{\\sigma}{2\\varepsilon_0}$; conducting plate $E=\\dfrac{\\sigma}{\\varepsilon_0}$.",
+    "- **Sphere of charge Q, radius R:** $E=\\dfrac{kQ}{r^{2}}$ for $r\\ge R$; $E=0$ for $r<R$ (inside a conductor).",
+    "- **Superposition:** $\\vec E=\\sum \\vec E_i$; components $E_x=\\sum E_i\\cos\\theta_i$ etc.",
+    "- **Torque on a dipole:** $\\tau=pE\\sin\\theta$."
+  ],
+  "formulas": [
+    "$E=\\dfrac{F}{q}$",
+    "$E=\\dfrac{kq}{r^{2}}$",
+    "$\\Phi=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$",
+    "$E=\\dfrac{\\sigma}{2\\varepsilon_0}$, $E=\\dfrac{V}{d}$"
+  ],
+  "keyPoints": [
+    "E is a vector: add fields as vectors.",
+    "Field inside a conductor is zero; all charge lies on the surface.",
+    "Gauss's law links flux to the enclosed charge."
+  ],
+  "confusion": [
+    "❌ 'E = kq/r² is the field of any charged body.' ✅ It is for a point charge or outside a spherically symmetric distribution.",
+    "❌ 'Flux through a closed surface depends on where the charge sits.' ✅ It depends only on the enclosed charge.",
+    "❌ 'The field of a sheet depends on distance.' ✅ An infinite sheet gives a uniform field σ/2ε₀."
+  ]
+}

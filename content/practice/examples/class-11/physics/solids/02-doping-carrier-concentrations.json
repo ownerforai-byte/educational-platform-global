@@ -1,0 +1,17 @@
+{
+  "title": "Worked example-style analysis — doping and carrier concentration",
+  "unitSlug": "solids",
+  "topicSlug": "intrinsic-and-extrinsic-semiconductors",
+  "topicTitle": "Intrinsic and extrinsic semiconductors",
+  "relevance": 88,
+  "notes": [
+    "**Question:** Pure silicon at 300 K has an intrinsic carrier concentration $n_i=1.5\\times10^{16}\\ \\text{m}^{-3}$. A sample is doped with phosphorus at $2.0\\times10^{21}\\ \\text{m}^{-3}$. (a) Is it n-type or p-type? (b) Find the electron and hole concentrations. (c) Explain why the crystal remains neutral.",
+    "**Given →** $n_i=1.5\\times10^{16}$ m⁻³, $N_D=2.0\\times10^{21}$ m⁻³ (phosphorus is pentavalent).",
+    "**Formula →** mass action law $n_en_h=n_i^{2}$; charge neutrality $n_e\\approx N_D$ (for $N_D\\gg n_i$).",
+    "**Working (a) →** each phosphorus atom donates one free electron, so electrons are the majority → **n-type**.",
+    "**Working (b) →** $n_e\\approx N_D=2.0\\times10^{21}\\ \\text{m}^{-3}$; $n_h=\\dfrac{n_i^{2}}{n_e}=\\dfrac{(1.5\\times10^{16})^{2}}{2.0\\times10^{21}}=\\dfrac{2.25\\times10^{32}}{2.0\\times10^{21}}=1.13\\times10^{11}\\ \\text{m}^{-3}$.",
+    "**Answer →** (a) **n-type**; (b) $n_e\\approx\\mathbf{2.0\\times10^{21}\\ \\text{m}^{-3}}$ (majority), $n_h\\approx\\mathbf{1.1\\times10^{11}\\ \\text{m}^{-3}}$ (minority); (c) each phosphorus atom donates a neutral electron while the fixed ion left behind has +e, so the crystal as a whole remains electrically neutral."
+  ],
+  "type": "example",
+  "order": 2
+}

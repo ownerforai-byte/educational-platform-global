@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Refraction at Plane Surfaces",
+  "notes": [
+    "- **Refraction:** bending due to a change of speed ($v=c/n$); frequency is unchanged, $\\lambda$ changes as $\\lambda_0/n$.",
+    "- **Snell's law:** $\\dfrac{\\sin i}{\\sin r}=n_{21}=\\dfrac{n_2}{n_1}$; light bends **towards** the normal entering a denser medium.",
+    "- **Absolute index:** $n=\\dfrac{c}{v}$ (dimensionless, ≥ 1); air ≈ 1, water 4/3, glass 3/2, diamond 2.42.",
+    "- **Relative index:** $n_{12}=\\dfrac{1}{n_{21}}$; $n_{21}=\\dfrac{n_2}{n_1}=\\dfrac{v_1}{v_2}$.",
+    "- **Lateral shift:** $d=t\\dfrac{\\sin(i-r)}{\\cos r}\\approx t i\\left(1-\\dfrac1n\\right)$ for small angles; the emergent ray is parallel to the incident ray.",
+    "- **Apparent depth:** $\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$; the normal shift is $t\\left(1-\\dfrac1n\\right)$.",
+    "- **Critical angle:** $\\sin C=\\dfrac{1}{n}$ only when the medium is denser than the surroundings; $n=\\dfrac{1}{\\sin C}$.",
+    "- **Total internal reflection conditions:** denser → rarer AND $i>C$; used in optical fibres, totally reflecting prisms and diamond sparkle.",
+    "- **Exam trap:** always measure angles from the **normal**, not the surface; and when light goes from denser to rarer, n in Snell's law is used as $n_1\\sin i=n_2\\sin r$ with the *larger* n on the incident side.",
+    "- **Shortcut:** for a denser-to-rarer passage, $\\sin r=n\\sin i$; if the right side exceeds 1, then $i>C$ and TIR occurs."
+  ]
+}

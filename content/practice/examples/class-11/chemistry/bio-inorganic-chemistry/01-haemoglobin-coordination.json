@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Haemoglobin oxygen coordination",
+  "unitSlug": "bio-inorganic-chemistry",
+  "topicSlug": "haemoglobin-coordination",
+  "topicTitle": "O₂ binding at haemoglobin's Fe²⁺ centre",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Haemoglobin contains 0.335% Fe by mass. Calculate the minimum number of iron atoms (and hence $O_2$ molecules carried per second at full saturation) in 5.0 g of haemoglobin, and explain the type of bonding of $O_2$ to Fe. (Fe = 56)",
+    "**Given →** Fe content = 0.335% by mass; mass of Hb = 5.0 g; 4 Fe sites per Hb molecule; each Fe binds one $O_2$.",
+    "**Formula →** $n=\\dfrac{\\text{mass}\\times\\%/100}{M}$ for the iron; then use the 4 Fe : 4 $O_2$ per haemoglobin stoichiometry and molar volume 22.4 L at STP.",
+    "**Working →** Mass of Fe $=5.0\\times\\dfrac{0.335}{100}=0.01675\\ g$; $n(Fe)=\\dfrac{0.01675}{56}=2.99\\times10^{-4}\\ mol$ Fe atoms. Since each Hb carries 4 Fe each binding one $O_2$: $n(O_2)=2.99\\times10^{-4}\\ mol$ → volume at STP $=2.99\\times10^{-4}\\times22.4\\times10^3=6.7\\ mL$. Bonding: $O_2$ attaches to Fe²⁺ by coordinate (dative) covalent bonding — the Fe lone-pair-free d-orbitals accept an electron pair from $O_2$; the bond is reversible, allowing release at tissues.",
+    "**Answer →** $n(Fe)=n(O_2)=\\mathbf{2.99\\times10^{-4}\\ mol}$ (≈6.7 mL $O_2$ at STP); $O_2$ binds **reversibly via coordination to Fe²⁺**"
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Aromatic Hydrocarbons",
+  "confusion": [
+    "❌ 'Benzene has alternating single and double bonds that rapidly interconvert.' ✅ 'Benzene has one delocalised π system (resonance hybrid); all six C–C bonds are identical at 139 pm — the two Kekulé structures are bookkeeping, not real isomers.'",
+    "❌ 'Benzene readily adds bromine like alkenes.' ✅ 'Benzene prefers electrophilic substitution ($C_6H_6+Br_2\\xrightarrow{FeBr_3}C_6H_5Br+HBr$); addition would destroy aromatic stability (150 kJ/mol resonance energy).'",
+    "❌ 'All substituents direct incoming groups to the same position.' ✅ 'Activating groups (−OH, −NH₂, −CH₃, halogens excepted aside) are o/p-directing; deactivating −NO₂, −COOH, −SO₃H are m-directing.'",
+    "❌ 'Toluene is less reactive than benzene because it is bigger.' ✅ 'Toluene is MORE reactive — the +I/hyperconjugative methyl group activates the ring and directs o/p.'"
+  ],
+  "notes": [
+    "**Aromaticity criteria (Hückel's rule):** Cyclic, planar, fully conjugated with $(4n+2)$ π electrons (n = 0, 1, 2...). Benzene: 6 π (n=1) — aromatic; cyclobutadiene: 4 π — antiaromatic/unstable; pyridine, naphthalene (10 π) also aromatic.",
+    "**Structure of benzene:** Planar hexagon, sp² carbons, 120° angles; delocalised π cloud above/below ring; evidence: all C–C 139 pm (X-ray), only one o-disubstituted isomer, resonance (hydrogenation) energy ≈150 kJ/mol, no addition chemistry.",
+    "**Electrophilic substitution mechanism:** (1) Electrophile generated (e.g. $NO_2^+$ from $HNO_3+H_2SO_4$; $Br^+$ from $Br_2/FeBr_3$); (2) π attack forms resonance-stabilised arenium (carbocation) intermediate; (3) loss of $H^+$ restores aromaticity — net substitution: $C_6H_6+HNO_3\\xrightarrow{conc.\\ H_2SO_4,\\ 60^\\circ C}C_6H_5NO_2+H_2O$.",
+    "**Key substitution reactions:** Nitration ($HNO_3/H_2SO_4$), sulfonation ($C_6H_6+H_2SO_4\\rightarrow C_6H_5SO_3H+H_2O$, reversible), halogenation ($X_2/$Lewis acid), Friedel–Crafts alkylation ($RCl/AlCl_3$) and acylation ($RCOCl/AlCl_3$ gives ketone).",
+    "**Directing effects:** o/p-directors (activating: −OH, −NH₂, −OR, −R alkyl; deactivating but o/p: halogens — −I dominates rate, resonance controls orientation); m-directors (deactivating: −NO₂, −CN, −SO₃H, −CHO, −COOH — positive/R withdrawing destabilises o/p arenium ions most).",
+    "**Important aromatics and uses:** Benzene (raw material, carcinogenic — handle carefully), toluene (solvent, TNT precursor), naphthalene (mothballs), anthracene/phenanthrene (coal tar), benzoic acid ($C_6H_5COOH$, preservative), phenol from cumene process ($C_6H_5OH$, antiseptic — note: phenol is more acidic than alcohols, reacts with NaOH).",
+    "**Distinguishing aromaticity in reactions:** Sulphonation is reversible (dilute H₂SO₄/steam desulphonates); Vilsmeier and side-chain oxidation: $C_6H_5CH_3\\xrightarrow{KMnO_4}C_6H_5COOH$ (side chain oxidised, ring kept).",
+    "**PAH and environmental note:** Polycyclic aromatic hydrocarbons (benzo[a]pyrene) are carcinogenic combustion products — smoke, char-grilled food; NEB links this to health-conscious chemistry."
+  ],
+  "tables": [
+    {
+      "caption": "Directing power of common substituents on benzene",
+      "headers": ["Substituent", "Effect on ring", "Directs incoming group to"],
+      "rows": [
+        ["−OH, −NH₂, −OR", "Strongly activating", "ortho/para"],
+        ["−CH₃ (alkyl)", "Weakly activating", "ortho/para"],
+        ["−Cl, −Br (halogens)", "Deactivating", "ortho/para (anomaly)"],
+        ["−NO₂, −CN, −SO₃H", "Deactivating", "meta"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Electrophilic aromatic substitution: nitration of benzene",
+      "steps": [
+        "Generate electrophile: $HNO_3+H_2SO_4\\rightarrow NO_2^++HSO_4^-+H_2O$.",
+        "Benzene π electrons attack $NO_2^+$ forming the arenium ion (resonance-stabilised).",
+        "$HSO_4^-$ removes $H^+$ from the sp³ carbon, restoring aromaticity.",
+        "Product: nitrobenzene $C_6H_5NO_2$ + water; keep T ≈ 50–60°C to avoid dinitration."
+      ]
+    },
+    {
+      "label": "Predicting the product of disubstituted nitration",
+      "steps": [
+        "Identify the existing substituent on the ring.",
+        "Classify it: o/p-director or m-director.",
+        "Draw the arenium intermediates for o, m, p attack; pick the most stabilised.",
+        "Name the major product (e.g. toluene → o- and p-nitrotoluene; nitrobenzene → m-dinitrobenzene)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Arenium ion resonance structures showing stabilization after electrophile attack on benzene",
+      "searchQuery": "arenium ion resonance electrophilic aromatic"
+    }
+  ]
+}

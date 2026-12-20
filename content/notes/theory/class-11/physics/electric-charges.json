@@ -1,0 +1,150 @@
+{
+  "title": "Electric Charges — Quantisation, Induction and Coulomb's Law",
+  "confusion": [
+    "❌ 'Charge on a body can be any fraction of e.' ✅ Charge is quantised: $q=ne$ with n an integer — the electron's charge $1.6\\times10^{-19}$ C is the smallest free charge.",
+    "❌ 'Coulomb's law gives the force for any distance in a medium.' ✅ It holds only for point charges at rest (electrostatic) and uses the permittivity of the medium: $F=\\dfrac{1}{4\\pi\\varepsilon}\\dfrac{q_1q_2}{r^{2}}$, $\\varepsilon=\\varepsilon_0\\varepsilon_r$.",
+    "❌ 'Charging by induction leaves the inducing body charged.' ✅ The inducing charge is unchanged; the induced body gets the opposite charge on the near side and the same on the far side — and the two are separated to keep the net.",
+    "❌ 'A body with a net charge must be a conductor.' ✅ Insulators can be charged by friction (rubber/glass) — the charge stays localised.",
+    "❌ 'Electric force between two charges is the same on each charge only in magnitude, direction is same.' ✅ Newton's third law: the forces are equal in magnitude and opposite in direction — along the line joining them."
+  ],
+  "notes": [
+    "**Electric charge** is the intrinsic property of matter that causes electric force; two kinds — positive and negative; like charges repel, unlike attract. SI unit **coulomb (C)**; the elementary charge $e=1.6\\times10^{-19}\\ \\text{C}$.",
+    "**Quantisation of charge:** every observable charge is an integral multiple of e: $q=ne$, $n=1,2,3,\\ldots$ The number of electrons in 1 C is $\\dfrac{1}{1.6\\times10^{-19}}=6.25\\times10^{18}$.",
+    "**Conservation of charge:** the algebraic sum of charges in an isolated system remains constant; charges are never created or destroyed, only transferred.",
+    "**Charging by induction (step by step):** bring a charged rod near an uncharged conductor → the near face acquires the opposite charge and the far face the same charge; **earth** the far face (or the conductor) so the like charge escapes to earth; remove the earth connection and then remove the rod → the conductor is left with a charge opposite to the rod. **Charging by friction**: transfer of electrons between two insulators (silk/glass, wool/rubber). **Charging by conduction (contact)**: the body acquires the same sign as the charging body.",
+    "**Coulomb's law:** the force between two point charges at rest is $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^{2}}$ in vacuum, directed along the line joining them; $k=\\dfrac{1}{4\\pi\\varepsilon_0}=9\\times10^{9}\\ \\text{N m}^{2}\\text{C}^{-2}$, $\\varepsilon_0=8.85\\times10^{-12}\\ \\text{C}^{2}\\text{N}^{-1}\\text{m}^{-2}$. In a medium: $F_{\\rm med}=\\dfrac{F_{\\rm vac}}{\\varepsilon_r}$ where $\\varepsilon_r$ is the relative permittivity (dielectric constant, ≥ 1).",
+    "**Force between multiple charges (superposition principle):** the net force on one charge is the **vector sum** of the forces due to every other charge, each computed as if the others were absent: $\\vec F_1=\\sum_i \\vec F_{1i}$.",
+    "**Equilibrium of charges:** for two charges, the third charge must lie on the line between them; its sign and position must satisfy $k\\dfrac{q_1q}{x^{2}}=k\\dfrac{q_2q}{(d-x)^{2}}$ — for like charges it is between them, for unlike charges outside.",
+    "**Comparison with gravitation:** Coulomb force $\\propto1/r^{2}$ too, but it can be attractive or repulsive and is enormously stronger ($\\sim10^{36}\\times$); it acts only between charges, whereas gravitation acts between all masses."
+  ],
+  "tables": [
+    {
+      "caption": "Methods of charging a body",
+      "headers": [
+        "Method",
+        "Mechanism",
+        "Resulting charge"
+      ],
+      "rows": [
+        [
+          "Friction",
+          "electron transfer between insulators",
+          "opposite signs on the two bodies"
+        ],
+        [
+          "Conduction",
+          "direct contact with a charged body",
+          "same sign as the charging body"
+        ],
+        [
+          "Induction",
+          "redistribution then earthing",
+          "opposite sign to the inducing charge"
+        ],
+        [
+          "Quantisation",
+          "always q = ne",
+          "integral multiple of e"
+        ]
+      ]
+    },
+    {
+      "caption": "Constants and units",
+      "headers": [
+        "Quantity",
+        "Symbol",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Elementary charge",
+          "e",
+          "1.602 × 10⁻¹⁹ C"
+        ],
+        [
+          "Coulomb constant",
+          "k = 1/4πε₀",
+          "9 × 10⁹ N m² C⁻²"
+        ],
+        [
+          "Permittivity of free space",
+          "ε₀",
+          "8.854 × 10⁻¹² C² N⁻¹ m⁻²"
+        ],
+        [
+          "Charge of 1 electron",
+          "−e",
+          "−1.602 × 10⁻¹⁹ C"
+        ],
+        [
+          "Charges per coulomb",
+          "1/e",
+          "6.25 × 10¹⁸ electrons"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a Coulomb's law numerical",
+      "steps": [
+        "Convert all charges to coulombs and distances to metres.",
+        "Write F = k q₁q₂/r² with k = 9 × 10⁹ N m² C⁻² (vacuum).",
+        "For a medium, divide by the dielectric constant ε_r.",
+        "Use vector addition (components) if more than one force acts on a charge."
+      ]
+    },
+    {
+      "label": "Handle a three-charge equilibrium problem",
+      "steps": [
+        "Place the two given charges on a line and let the third charge q lie at x from q₁.",
+        "Equate the magnitudes of the two Coulomb forces so that q is in equilibrium.",
+        "Solve for x; for like charges the position is between them, for unlike it is outside.",
+        "Check the sign of q — the equilibrium position is independent of its magnitude."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Charging by induction — steps with earthing",
+      "searchQuery": "charging by induction diagram earthed conductor physics"
+    },
+    {
+      "caption": "Coulomb's law — two point charges separated by r on the line of centres",
+      "searchQuery": "Coulomb's law point charges diagram class 11"
+    },
+    {
+      "caption": "Superposition of forces from several charges on one charge",
+      "searchQuery": "superposition principle electric charges vector forces diagram"
+    }
+  ],
+  "keyPoints": [
+    "Charge is quantised (q = ne) and conserved.",
+    "Coulomb's law: F = kq₁q₂/r², k = 9 × 10⁹ N m² C⁻².",
+    "In a medium F is reduced by the dielectric constant ε_r.",
+    "Superposition: net force = vector sum of individual forces.",
+    "Induction produces the opposite charge without touching."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^{2}}$",
+    "$k=\\dfrac{1}{4\\pi\\varepsilon_0}=9\\times10^{9}\\ \\text{N m}^{2}\\text{C}^{-2}$",
+    "$F_{\\rm med}=\\dfrac{F_{\\rm vac}}{\\varepsilon_r}$",
+    "$q=ne$, $n=\\dfrac{q}{e}$",
+    "$\\vec F_{\\rm net}=\\sum\\vec F_i$ (superposition)",
+    "$\\varepsilon_r=\\dfrac{\\varepsilon}{\\varepsilon_0}$, $F=\\dfrac{1}{4\\pi\\varepsilon_0\\varepsilon_r}\\dfrac{q_1q_2}{r^{2}}$"
+  ],
+  "examples": [
+    "Force between two 1 µC charges 1 m apart: $F=9\\times10^{9}\\times\\dfrac{10^{-6}\\times10^{-6}}{1}=9\\times10^{-3}\\ \\text{N}$.",
+    "How many electrons in 1 C? $n=\\dfrac{1}{1.6\\times10^{-19}}=6.25\\times10^{18}$.",
+    "In water (ε_r = 80) the force between two charges is $\\dfrac{1}{80}$ of its vacuum value.",
+    "A charge of 2 µC and 3 µC, 0.3 m apart: $F=9\\times10^{9}\\times\\dfrac{6\\times10^{-12}}{0.09}=0.6\\ \\text{N}$ (repulsive).",
+    "Three charges in a line: superposition — compute each pairwise force and add as vectors with signs."
+  ],
+  "mcqs": [
+    "The SI unit of electric charge is: (a) ampere (b) coulomb (c) volt (d) farad — Answer: (b).",
+    "If the distance between two charges is doubled, the force becomes: (a) 2× (b) 4× (c) 1/4× (d) 1/2× — Answer: (c).",
+    "When a body is charged by induction, its charge is: (a) the same as the inducing charge (b) opposite to the inducing charge (c) zero (d) always positive — Answer: (b).",
+    "The number of electrons present in 1 C of charge is: (a) 1.6 × 10¹⁹ (b) 6.25 × 10¹⁸ (c) 9 × 10⁹ (d) 6.02 × 10²³ — Answer: (b).",
+    "Coulomb's law is valid for: (a) charges in motion (b) point charges at rest (c) large spheres only (d) any charged body — Answer: (b)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Integration (XII) — Overview Notes",
+  "unitSlug": "integration",
+  "topicSlug": "integration-as-inverse-of-differentiation",
+  "topicTitle": "Integration as inverse of differentiation",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** integration is differentiation run backwards (indefinite integral), and also accumulates area (definite integral) — the Fundamental Theorem is the bridge $\\int_a^b f = F(b) - F(a)$.",
+    "**Why it matters:** every rate multiplied by time becomes a distance, every marginal cost becomes total cost, every curve bounds an area: integration is the 'total' operator matching the derivative's 'rate' operator.",
+    "**Three main techniques:** substitution (chain rule reversed), by parts (product rule reversed), partial fractions (algebra splits rational functions). Recognise the technique from the FORM of the integrand before hunting for a trick.",
+    "**Definite integrals add geometry:** even/odd symmetry saves work; the $\\int_0^a f(x) = \\int_0^a f(a-x)$ identity turns hard trig limits into easy ones.",
+    "**Area applications:** under a curve, between curves, and (in later study) volumes, all from $\\int (upper - lower)$.",
+    "**Checks:** differentiate your answer back (indefinite), or compare the definite result with a rectangle estimate from a sketch. Both catch most errors.",
+    "**Where it leads:** differential equations integrate directly; probability densities integrate to probabilities in Class 12 probability."
+  ],
+  "confusion": [
+    "Always include C for indefinite integrals; drop it (legitimately) for definite ones because it cancels in F(b) − F(a).",
+    "When substituting in definite integrals you may keep x-limits and substitute back, or convert to u-limits; mixing the two is the classic error.",
+    "Area between curves: take the absolute value or split at intersections when the upper/lower order swaps."
+  ],
+  "practice": [
+    "Evaluate: $\\int x\\sqrt{x^2 + 1}\\,dx$, $\\int \\ln x\\,dx$, $\\int \\frac{2x + 3}{x^2 + 3x + 2}\\,dx$.",
+    "Evaluate $\\int_0^{\\pi/2} \\sin^2 x\\,dx$ by the double-angle identity, then by the symmetry trick.",
+    "Evaluate $\\int_{-2}^{2} x^5\\,dx$ instantly (odd), then check by integration.",
+    "Evaluate $\\int_0^1 \\frac{dx}{1 + x^2}$ and relate to $\\tan^{-1}$.",
+    "Find the area enclosed by $y = x^2$ and $y = 2 - x^2$.",
+    "Evaluate $\\int x e^{-x}\\,dx$ by parts; then $\\int_0^\\infty$-flavoured check as $t \\to \\infty$ is not needed here, but verify by differentiating.",
+    "Evaluate $\\int \\sin 3x \\cos x\\,dx$ using product-to-sum."
+  ],
+  "universalFacts": [
+    "Differentiation and integration are inverse up to a constant: $\\frac{d}{dx}\\int f\\,dx = f$.",
+    "For odd $f$, $\\int_{-a}^{a} f = 0$: symmetry beats computation.",
+    "Every continuous function has an antiderivative (though not always an elementary one, e.g. $e^{-x^2}$)."
+  ]
+}

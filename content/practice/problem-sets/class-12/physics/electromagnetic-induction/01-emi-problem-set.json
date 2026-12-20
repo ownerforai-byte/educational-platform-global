@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Electromagnetic Induction (Class 12, NEB numericals)",
+  "unitSlug": "electromagnetic-induction",
+  "notes": [
+    "**Q1.** A coil of area 0.02 m² lies in a field of 0.5 T perpendicular to its plane. Find the flux.\n**Answer:** $\\Phi=BA=0.5\\times0.02=\\mathbf{0.01\\ \\text{Wb}}$.",
+    "**Q2.** The flux through a 200-turn coil changes by 5 mWb in 0.1 s. Find the induced emf.\n**Answer:** $\\varepsilon=N\\dfrac{\\Delta\\Phi}{\\Delta t}=200\\times\\dfrac{5\\times10^{-3}}{0.1}=\\mathbf{10\\ \\text{V}}$.",
+    "**Q3.** A 0.4 m rod moves at 5 m s⁻¹ perpendicular to a 0.6 T field. Find the motional emf.\n**Answer:** $\\varepsilon=Blv=0.6\\times0.4\\times5=\\mathbf{1.2\\ \\text{V}}$.",
+    "**Q4.** Find the induced current in a 2 Ω circuit containing the rod in Q3.\n**Answer:** $I=\\dfrac\\varepsilon R=\\dfrac{1.2}{2}=\\mathbf{0.6\\ \\text{A}}$.",
+    "**Q5.** A solenoid of 500 turns, area 4 cm², length 0.4 m. Find its self-inductance.\n**Answer:** $L=\\dfrac{4\\pi\\times10^{-7}\\times500^{2}\\times4\\times10^{-4}}{0.4}=\\mathbf{3.14\\times10^{-4}\\ \\text{H}}$.",
+    "**Q6.** Find the energy stored in a 0.5 H inductor carrying 4 A.\n**Answer:** $U=\\tfrac12LI^{2}=\\tfrac12\\times0.5\\times16=\\mathbf{4\\ \\text{J}}$.",
+    "**Q7.** The current through a 2 H inductor changes from 1 A to 5 A in 0.1 s. Find the back emf.\n**Answer:** $\\varepsilon=L\\dfrac{\\Delta I}{\\Delta t}=2\\times\\dfrac{4}{0.1}=\\mathbf{80\\ \\text{V}}$.",
+    "**Q8.** Two coils of inductance 4 H and 9 H have a coupling coefficient k = 0.5. Find their mutual inductance.\n**Answer:** $M=k\\sqrt{L_1L_2}=0.5\\times\\sqrt{36}=\\mathbf{3\\ \\text{H}}$.",
+    "**Q9.** An LR circuit has L = 4 H and R = 20 Ω. Find the time constant and the time to reach half the final current.\n**Answer:** $\\tau=\\dfrac LR=\\mathbf{0.2\\ \\text{s}}$; $I=I_0(1-e^{-t/\\tau})=0.5I_0\\Rightarrow t=\\tau\\ln2=\\mathbf{0.14\\ \\text{s}}$.",
+    "**Q10.** A coil of 100 turns and resistance 10 Ω has its flux changed by 0.02 Wb. Find the charge that flows.\n**Answer:** $q=\\dfrac{N\\Delta\\Phi}{R}=\\dfrac{100\\times0.02}{10}=\\mathbf{0.2\\ \\text{C}}$."
+  ],
+  "confusion": [
+    "❌ 'Writing ε = N ΔΦ instead of N ΔΦ/Δt.' ✅ The emf depends on the *rate* of change of flux.",
+    "❌ 'Forgetting that L ∝ N², not N.' ✅ L doubles with N² → four times for double N.",
+    "❌ 'Assuming the induced current is independent of the circuit's resistance.' ✅ I = ε/R sets the magnitude; the direction is set by Lenz."
+  ],
+  "keyPoints": [
+    "Φ = BA cos θ; ε = −N dΦ/dt.",
+    "L = μ₀N²A/l; U = ½LI².",
+    "τ = L/R describes the growth and decay of current."
+  ],
+  "formulas": [
+    "$\\varepsilon=-N\\dfrac{d\\Phi}{dt}$",
+    "$\\varepsilon=Blv$",
+    "$L=\\dfrac{\\mu_0N^{2}A}{l}$",
+    "$U=\\tfrac12LI^{2}$"
+  ],
+  "practiceQuestions": [
+    "A rod 1 m long rotates at 10 rad s⁻¹ in a 0.5 T field — find the emf between its ends.",
+    "Why does a transformer need alternating current?",
+    "The current in an inductor is doubled — by what factor does the stored energy change?"
+  ],
+  "examNotes": [
+    "State Faraday's and Lenz's laws clearly before numerical work.",
+    "Indicate the direction of the induced current using Lenz's law."
+  ],
+  "summary": "Ten NEB-style numericals on magnetic flux, Faraday's law, motional emf, self and mutual inductance and LR circuits."
+}

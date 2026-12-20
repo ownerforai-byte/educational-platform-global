@@ -1,0 +1,21 @@
+{
+  "title": "Statistics and Probability (XI) — Worked Examples",
+  "unitSlug": "statistics-and-probability",
+  "topicSlug": "statistics-and-probability-worked-examples",
+  "topicTitle": "Worked examples on dispersion, skewness and probability laws",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (SD, raw data).** 2, 4, 4, 4, 5, 5, 7, 9: $\\bar x = \\frac{40}{8} = 5$. Squared deviations: 9, 1, 1, 1, 0, 0, 4, 16 → sum 32. $\\sigma^2 = 4$, $\\sigma = 2$.",
+    "**Example 2 (shortcut formula check).** Same data via $\\frac{\\sum x^2}{n} - \\bar x^2$: $\\sum x^2 = 4 + 16 + 16 + 16 + 25 + 25 + 49 + 81 = 232$, so $\\frac{232}{8} - 25 = 29 - 25 = 4$ ✓ same variance.",
+    "**Example 3 (C.V. comparison).** Stock A: mean 120, SD 18 → CV = 15%. Stock B: mean 80, SD 14 → CV = 17.5%. A is relatively more stable even though its absolute SD is larger.",
+    "**Example 4 (effect of scaling).** All marks are increased by 10: mean +10, SD unchanged. Then scaled to 50%: SD halves. In symbols $\\sigma_{kx+c} = |k|\\sigma_x$.",
+    "**Example 5 (skewness).** For a distribution, mean 55, median 50, SD 10: mode $= 3(50) - 2(55) = 40$; $S_k = \\frac{55-40}{10} = 1.5 > 0$: positively skewed, tail to the right, mean pulled toward it.",
+    "**Example 6 (addition law).** In a class of 40: 22 like maths (M), 18 like physics (P), 10 like both. $P(M \\cup P) = \\frac{22 + 18 - 10}{40} = \\frac{30}{40} = 0.75$. Neither: $1 - 0.75 = 0.25$.",
+    "**Example 7 (independence test).** $P(A) = 0.5$, $P(B) = 0.4$, $P(A \\cap B) = 0.25$. $P(A)P(B) = 0.2 \\ne 0.25$: NOT independent (positively associated). Still $P(A \\cup B) = 0.5 + 0.4 - 0.25 = 0.65$.",
+    "**Example 8 (with vs without replacement).** 3 red, 2 blue. Two draws: with replacement $P(RR) = \\left(\\frac35\\right)^2 = 0.36$; without $P(RR) = \\frac35\\cdot\\frac24 = 0.3$. The second draw's probability CHANGED: dependence.",
+    "**Example 9 (complement counting).** Three coins tossed: $P(\\text{at least one head}) = 1 - P(TTT) = 1 - \\frac18 = \\frac78$.",
+    "**Example 10 (empirical vs classical).** A biased coin landed heads 260 times in 500 tosses: empirical $P(H) \\approx 0.52$; the classical guess $0.5$ is not contradicted strongly at this sample size but the empirical estimate is the honest one for THIS coin."
+  ],
+  "type": "example",
+  "order": 1
+}

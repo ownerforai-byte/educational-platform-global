@@ -1,0 +1,17 @@
+{
+  "title": "Worked examples — significant figures, precision and error",
+  "unitSlug": "physical-quantities",
+  "topicSlug": "precision-and-significant-figures",
+  "topicTitle": "Precision and significant figures",
+  "relevance": 92,
+  "notes": [
+    "**Rules used below:** (i) all non-zero digits are significant; (ii) zeros *between* non-zero digits are significant; (iii) leading zeros are never significant; (iv) trailing zeros after a decimal point are significant; (v) in addition/subtraction keep the **least number of decimal places**; in multiplication/division keep the **least number of significant figures**.",
+    "**Q1. The length of a wire is measured five times: $12.31$, $12.29$, $12.33$, $12.30$, $12.32$ cm. Find the mean length and the percentage error.**\n**Given →** $n=5$, $x_i$ as listed.\n**Formula →** $\\bar{x}=\\dfrac{1}{n}\\sum x_i$, $\\Delta x_i=\\lvert x_i-\\bar{x}\\rvert$, $\\Delta\\bar{x}=\\dfrac{1}{n}\\sum\\Delta x_i$, $\\%{\\rm error}=\\dfrac{\\Delta\\bar{x}}{\\bar{x}}\\times100\\%$.\n**Working →** $\\bar{x}=\\dfrac{61.55}{5}=12.31\\ \\text{cm}$; deviations $=0.00,\\,0.02,\\,0.02,\\,0.01,\\,0.01$ cm, so $\\sum\\Delta x_i=0.06$ and $\\Delta\\bar{x}=0.06/5=0.012\\ \\text{cm}\\approx0.01\\ \\text{cm}$.\n**Answer →** $l=(12.31\\pm0.01)\\ \\text{cm}$; percentage error $=\\dfrac{0.01}{12.31}\\times100\\% \\approx \\mathbf{0.08\\%}$.",
+    "**Q2. The mass and volume of a body are $m=(4.50\\pm0.02)$ kg and $V=(1.80\\pm0.01)$ m³. Find the density with its percentage error.**\n**Given →** $m=4.50$ kg, $\\Delta m=0.02$ kg, $V=1.80$ m³, $\\Delta V=0.01$ m³.\n**Formula →** $\\rho=\\dfrac{m}{V}$; for a quotient the percentage errors **add**: $\\dfrac{\\Delta\\rho}{\\rho}\\times100=\\dfrac{\\Delta m}{m}\\times100+\\dfrac{\\Delta V}{V}\\times100$.\n**Working →** $\\rho=\\dfrac{4.50}{1.80}=2.50\\ \\text{kg m}^{-3}$; $\\%\\text{ error}=\\dfrac{0.02}{4.50}\\times100+\\dfrac{0.01}{1.80}\\times100=0.44\\%+0.56\\%=1.0\\%$.\n**Answer →** $\\rho=\\mathbf{2.50\\ \\text{kg m}^{-3}}$ with $\\pm1.0\\%$ error, i.e. $\\rho=(2.50\\pm0.03)\\ \\text{kg m}^{-3}$.",
+    "**Q3. Evaluate with correct significant figures: (a) $3.142+2.7$ $\\quad$ (b) $7.6\\times2.34$.**\n(a) Addition — keep the least decimal places (one): $3.142+2.7=5.842 \\rightarrow \\mathbf{5.8}$.\n(b) Multiplication — keep the least significant figures (two, from $7.6$): $7.6\\times2.34=17.784 \\rightarrow \\mathbf{18}$ (two s.f.).",
+    "**Q4. Write $0.0045678$ m to three significant figures, and state the number of significant figures in $2.0\\times10^{3}$ m.**\n$0.0045678 = 4.5678\\times10^{-3} \\rightarrow \\mathbf{4.57\\times10^{-3}\\ \\text{m}}$ (leading zeros are not significant).\n$2.0\\times10^{3}$ m has **two** significant figures — the trailing zero after the decimal point *is* significant, which is exactly why scientific notation is used.",
+    "**Pitfall:** $500$ m is ambiguous (1, 2 or 3 s.f.); write $5.00\\times10^{2}$ m when three figures are meant. Precision depends on the *least count* of the instrument; accuracy depends on closeness to the true value."
+  ],
+  "type": "example",
+  "order": 1
+}

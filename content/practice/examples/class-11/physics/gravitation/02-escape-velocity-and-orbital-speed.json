@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — escape velocity and orbital speed of a satellite",
+  "unitSlug": "gravitation",
+  "topicSlug": "escape-velocity",
+  "topicTitle": "Escape velocity",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A satellite orbits Earth at a height of $1600\\ \\text{km}$. Take $R=6400\\ \\text{km}$, $g=9.8\\ \\text{m s}^{-2}$. Find (a) the orbital speed, (b) the period, (c) the escape velocity from the Earth's surface and (d) the additional energy needed to escape from that orbit for a $200\\ \\text{kg}$ satellite.",
+    "**Given →** $r=R+h=8.0\\times10^{6}\\ \\text{m}$, $m=200\\ \\text{kg}$.",
+    "**Formula →** $v=\\sqrt{\\dfrac{gR^{2}}{r}}$, $T=\\dfrac{2\\pi r}{v}$, $v_e=\\sqrt{2gR}$, $E=-\\dfrac{GMm}{2r}$.",
+    "**Working →** $v=\\sqrt{\\dfrac{9.8\\times(6.4\\times10^{6})^{2}}{8.0\\times10^{6}}}=\\sqrt{5.02\\times10^{7}}=7.08\\times10^{3}\\ \\text{m s}^{-1}$; $T=\\dfrac{2\\pi\\times8.0\\times10^{6}}{7.08\\times10^{3}}=7098\\ \\text{s}=1.97\\ \\text{h}$; $v_e=\\sqrt{2\\times9.8\\times6.4\\times10^{6}}=1.12\\times10^{4}\\ \\text{m s}^{-1}$.",
+    "**Working (d) →** total energy in orbit $E=-KE=-\\tfrac12mv^{2}=-\\tfrac12(200)(7.08\\times10^{3})^{2}=-5.01\\times10^{9}\\ \\text{J}$; to escape, $E_{\\rm final}=0$, so the energy needed is $\\mathbf{5.01\\times10^{9}\\ \\text{J}}$.",
+    "**Answer →** $v=\\mathbf{7.08\\ \\text{km s}^{-1}}$; $T=\\mathbf{1.97\\ \\text{h}}$; $v_e=\\mathbf{11.2\\ \\text{km s}^{-1}}$; escape energy $=\\mathbf{5.0\\times10^{9}\\ \\text{J}}$. Note $v_e=\\sqrt2\\,v_0$ with $v_0$ the surface orbital speed."
+  ],
+  "type": "example",
+  "order": 2
+}

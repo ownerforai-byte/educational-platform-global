@@ -1,0 +1,137 @@
+{
+  "title": "Binomial B(10, ½) vs Poisson λ = 5 — shapes of discrete distributions",
+  "unitSlug": "probability",
+  "topicSlug": "binomial-distribution-definition-mean-variance",
+  "topicTitle": "Binomial distribution — definition, mean, variance",
+  "relevance": 88,
+  "notes": [
+    "Binomial $B(10, \\tfrac12)$ bars: heights $\\binom{10}{r}2^{-10}$ at $r = 0..10$, symmetric about $r = 5$ (mean $np = 5$, variance $npq = 2.5$).",
+    "Poisson $\\lambda = 5$ bars: heights $\\frac{e^{-5}5^r}{r!}$, also centred at 5 (mean = variance = 5) but extending further right (long tail) and asymmetric.",
+    "Same centre, different spread: the Poisson is wider because its variance is twice the binomial's here: variance is a shape parameter, not just a summary.",
+    "For large $n$ and small $p$ with $np = \\lambda$, binomial bars converge to Poisson bars: the approximation's visual content.",
+    "The exact-sum check for the binomial: $\\sum_r \\binom{10}{r}2^{-10} = 2^{10} \\cdot 2^{-10} = 1$: all bars together form a probability of 1.",
+    "$r$ beyond 10 has zero binomial probability (fixed $n$ trials) while Poisson assigns small but non-zero mass to every $r$: the models differ in the tails."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Discrete bar profiles: B(10, ½) and Poisson(5)",
+    "xLabel": "r (number of successes / events)",
+    "yLabel": "P(X = r)",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "two discrete bar profiles centred at r = 5: the binomial symmetric with support 0..10, the Poisson skewed-right with a longer tail",
+      "x0": 5,
+      "y0": 0.2461
+    },
+    "peak": {
+      "x": 5,
+      "y": 0.2461,
+      "label": "P(X = 5): binomial 0.2461, Poisson 0.1755"
+    }
+  },
+  "confusion": [
+    "Equal means do not mean equal distributions.",
+    "The Poisson's variance equals its mean; the binomial's is smaller than its mean (npq < np)."
+  ],
+  "keyPoints": [
+    "Binomial: bounded support, symmetric at p = ½.",
+    "Poisson: unbounded support, skewed.",
+    "Same λ = np links them in the limit."
+  ],
+  "importantStatements": [
+    "For $X \\sim B(n,p)$: $E(X) = np$, $\\operatorname{Var}(X) = npq$; for $X \\sim P(\\lambda)$: $E = \\operatorname{Var} = \\lambda$."
+  ],
+  "examples": [
+    "Twenty coin tosses (B(20, ½)) vs typos at rate 10 per big page (P(10)): same centre, very different tails."
+  ],
+  "universalFacts": [
+    "Both distributions sum to 1 over their supports (binomial theorem; exponential series)."
+  ],
+  "formulas": [
+    "$\\binom{n}{r}p^r q^{n-r}$",
+    "$\\frac{e^{-\\lambda}\\lambda^r}{r!}$"
+  ],
+  "practice": [
+    "Compute P(X = 0) and P(X = 10) for both models and compare.",
+    "Find r maximising each distribution (the mode) and explain the difference near the centre."
+  ],
+  "practiceQuestions": [
+    "Why is the binomial exactly zero beyond r = 10?",
+    "How does the ratio recurrence explain the shapes?",
+    "What happens to the Poisson shape as λ grows?"
+  ],
+  "examNotes": [
+    "State n, p (or λ) before computing.",
+    "Use complements for 'at least'.",
+    "Verify the distribution sums to 1 when asked to construct one."
+  ],
+  "examShortTricks": [
+    "Binomial mode ≈ ⌊(n+1)p⌋.",
+    "Poisson mode ≈ ⌊λ⌋.",
+    "B(n,p) ≈ P(np) when n ≥ 20-ish and p small."
+  ],
+  "specialNotes": [
+    "The heights are exact combinatorial values; the drawing is schematic."
+  ],
+  "importantNotes": [
+    "Match λ to the time interval of the question."
+  ],
+  "importantConcepts": [
+    "Probability mass function",
+    "Mean and variance of a distribution",
+    "Binomial limit to Poisson"
+  ],
+  "importantTasks": [
+    "Identify the model from the context (fixed trials vs rare events).",
+    "Compute with the recurrence for efficiency."
+  ],
+  "mcs": [
+    {
+      "question": "For B(10, 1/2), the mean is",
+      "options": ["2.5", "5", "0.5", "10"],
+      "answer": "B"
+    },
+    {
+      "question": "For Poisson λ = 5, the variance is",
+      "options": ["√5", "5", "2.5", "25"],
+      "answer": "B"
+    },
+    {
+      "question": "P(X = 11) for B(10, 1/2) equals",
+      "options": ["Small positive", "0", "1/2", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "For B(10, 1/2), the mean is",
+      "options": ["2.5", "5", "0.5", "10"],
+      "answer": "B"
+    },
+    {
+      "question": "For Poisson λ = 5, the variance is",
+      "options": ["√5", "5", "2.5", "25"],
+      "answer": "B"
+    },
+    {
+      "question": "P(X = 11) for B(10, 1/2) equals",
+      "options": ["Small positive", "0", "1/2", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "For $X \\sim B(10, 0.5)$ and $Y \\sim P(5)$, compare $P(X = 0)$ and $P(Y = 0)$.",
+      "steps": [
+        "$P(X = 0) = 2^{-10} \\approx 0.00098$.",
+        "$P(Y = 0) = e^{-5} \\approx 0.0067$.",
+        "Poisson puts six times more mass at zero here: the small-$p$ approximation degrades at $p = 0.5$.",
+        "Both then rise to their common centre, but with different peak heights (0.2461 vs 0.1755): the Poisson must spread the same total over an infinite support."
+      ],
+      "answer": "$0.00098$ vs $0.0067$: Poisson heavier at 0, lower at the peak."
+    }
+  ],
+  "summary": "B(n,p) and P(λ) share the centre np = λ but differ in spread (npq < λ since q<1) and support; the Poisson is the rare-event limit and visibly heavier in the tails."
+}

@@ -2,7 +2,7 @@
  * Referral reward rules.
  *
  * One reward, paid to BOTH sides, exactly once per new account:
- *   referrer +500 content sparks, new account +500 content sparks.
+ *   referrer +100 content sparks, new account +100 content sparks.
  *
  * The ledger row is claimed BEFORE either balance moves. A retried signup, a
  * double-tapped form, or a refresh of the confirmation screen all hit the same
@@ -20,14 +20,18 @@ import {
   findProfileByReferralCode,
   normalizeReferralCode,
   normalizeReferralEmail,
+  parseReferralCode,
   referralCodeFromEmail,
+  referralCodeWithDevice,
+  referralDeviceTag,
   releaseReferralClaim,
 } from "../db/repositories/referral.repository.js";
+import { isAnyDeviceLinkedToReferrer } from "../utils/deviceSignup";
 import { refundCredits, spendCredits } from "../services/credit.service.js";
 import { updateProfileFields } from "../db/repositories/user.repository.js";
 
 /** Sparks granted to each side of a claimed referral. */
-export const REFERRAL_REWARD_SPARKS = 500;
+export const REFERRAL_REWARD_SPARKS = 100;
 
 export type ReferralOutcome =
   /** Applied and both balances credited. */
@@ -36,6 +40,8 @@ export type ReferralOutcome =
   | { status: "already_claimed"; referrerUserId: string | null }
   /** Code resolves to the same account being credited. */
   | { status: "self_referral" }
+  /** Code was created on the same device attempting to redeem it. */
+  | { status: "same_device" }
   /** Code was syntactically fine but matches no account. */
   | { status: "not_found" }
   /** No usable code was supplied. */
@@ -50,6 +56,8 @@ export interface ApplyReferralInput {
   email: string | null;
   /** Raw code or invite link from the signup form. */
   code: string;
+  /** Device identifiers reported by the redeeming request (header + cookie). */
+  deviceIds?: string[];
 }
 
 /**
@@ -80,11 +88,12 @@ async function resolveReferrer(
  * way.
  */
 export async function applyReferral(input: ApplyReferralInput): Promise<ReferralOutcome> {
-  const code = normalizeReferralCode(input.code);
+  const parsed = parseReferralCode(input.code);
+  const code = parsed.normalized;
   if (!code) return { status: "no_code" };
 
   try {
-    const resolved = await resolveReferrer(code);
+    const resolved = await resolveReferrer(parsed.accountCode);
     if (resolved.failure) return resolved.failure;
     if (!resolved.profile) return { status: "not_found" };
 
@@ -94,7 +103,25 @@ export async function applyReferral(input: ApplyReferralInput): Promise<Referral
     // A different account row can still be the same mailbox (a duplicate email
     // identity). Refuse crediting the same person through a second row.
     const ownCode = input.email ? referralCodeFromEmail(normalizeReferralEmail(input.email)) : "";
-    if (ownCode && ownCode === code) return { status: "self_referral" };
+    if (ownCode && ownCode === parsed.accountCode) return { status: "self_referral" };
+
+    // Cross-device rule: a referral code only pays out when redeemed from a
+    // different device than the one that created/viewed the code.
+    const candidateDeviceIds = [
+      ...new Set((input.deviceIds ?? []).map((id) => id.trim()).filter(Boolean)),
+    ];
+    if (
+      parsed.deviceTag &&
+      candidateDeviceIds.some((id) => referralDeviceTag(id) === parsed.deviceTag)
+    ) {
+      return { status: "same_device" };
+    }
+    if (
+      candidateDeviceIds.length > 0 &&
+      (await isAnyDeviceLinkedToReferrer(candidateDeviceIds, referrerUserId))
+    ) {
+      return { status: "same_device" };
+    }
 
     const claim = await claimReferral({
       referrerUserId,
@@ -149,4 +176,11 @@ export async function applyReferral(input: ApplyReferralInput): Promise<Referral
   }
 }
 
-export { normalizeReferralCode, referralCodeFromEmail, normalizeReferralEmail };
+export {
+  normalizeReferralCode,
+  parseReferralCode,
+  referralCodeFromEmail,
+  referralCodeWithDevice,
+  referralDeviceTag,
+  normalizeReferralEmail,
+};

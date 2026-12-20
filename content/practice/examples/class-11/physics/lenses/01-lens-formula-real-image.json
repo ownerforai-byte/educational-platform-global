@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — lens formula: real, inverted image by a convex lens",
+  "unitSlug": "lenses",
+  "topicSlug": "spherical-lenses-angular-magnification",
+  "topicTitle": "Spherical lenses, angular magnification",
+  "relevance": 92,
+  "notes": [
+    "**Question:** An object $5.0\\ \\text{cm}$ tall is placed $15\\ \\text{cm}$ from a convex lens of focal length $10\\ \\text{cm}$. Find the position, size and nature of the image, and the angular magnification if used as a magnifier with the eye at the lens (D = 25 cm).",
+    "**Given →** $u=-15\\ \\text{cm}$, $f=+10\\ \\text{cm}$, $h=5.0\\ \\text{cm}$, $D=25\\ \\text{cm}$.",
+    "**Formula →** $\\dfrac1v-\\dfrac1u=\\dfrac1f$; $m=\\dfrac vu$; $M=1+\\dfrac Df$.",
+    "**Working →** $\\dfrac1v=\\dfrac1f+\\dfrac1u=\\dfrac{1}{10}+\\dfrac{1}{-15}=\\dfrac{3-2}{30}=\\dfrac{1}{30}\\Rightarrow v=+30\\ \\text{cm}$.\n$m=\\dfrac{30}{-15}=-2$; $h'=-10\\ \\text{cm}$; $M=1+\\dfrac{25}{10}=3.5$.",
+    "**Answer →** the image is $\\mathbf{30\\ \\text{cm}}$ beyond the lens (real, inverted, $10\\ \\text{cm}$ tall, twice the object). The object lies between F and 2F, so the image is beyond 2F — consistent with the rules. As a magnifier (object inside F) the angular magnification would be 3.5×."
+  ],
+  "type": "example",
+  "order": 1
+}

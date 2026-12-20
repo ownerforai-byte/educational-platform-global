@@ -1,0 +1,23 @@
+{
+  "title": "Differentiation (XII) — Formula Sheet",
+  "unitSlug": "differentiation",
+  "topicSlug": "differentiation-formula-sheet",
+  "topicTitle": "Derivatives table, rules, implicit/parametric/logarithmic, higher order, applications",
+  "relevance": 100,
+  "notes": [
+    "**Definition:** $f'(x) = \\lim_{h\\to0}\\frac{f(x+h) - f(x)}{h}$.",
+    "**Powers:** $(x^n)' = n x^{n-1}$ (any real $n$); $(\\sqrt x)' = \\frac{1}{2\\sqrt x}$; $\\left(\\frac1x\\right)' = -\\frac{1}{x^2}$.",
+    "**Trig:** $(\\sin x)' = \\cos x$; $(\\cos x)' = -\\sin x$; $(\\tan x)' = \\sec^2 x$; $(\\cot x)' = -\\csc^2 x$; $(\\sec x)' = \\sec x\\tan x$; $(\\csc x)' = -\\csc x\\cot x$.",
+    "**Inverse trig:** $(\\sin^{-1}x)' = \\frac{1}{\\sqrt{1-x^2}}$; $(\\cos^{-1}x)' = -\\frac{1}{\\sqrt{1-x^2}}$; $(\\tan^{-1}x)' = \\frac{1}{1+x^2}$; $(\\cot^{-1}x)' = -\\frac{1}{1+x^2}$; $(\\sec^{-1}x)' = \\frac{1}{|x|\\sqrt{x^2-1}}$.",
+    "**Exp/log:** $(e^x)' = e^x$; $(a^x)' = a^x\\ln a$; $(\\ln x)' = \\frac1x$; $(\\log_a x)' = \\frac{1}{x\\ln a}$.",
+    "**Rules:** $(cu)' = cu'$; $(u \\pm v)' = u' \\pm v'$; $(uv)' = u'v + uv'$; $\\left(\\frac uv\\right)' = \\frac{u'v - uv'}{v^2}$; $\\frac{d}{dx}f(g(x)) = f'(g(x))\\,g'(x)$.",
+    "**Inverse function:** $(f^{-1})'(y) = \\frac{1}{f'(x)}$ where $y = f(x)$ (if $f' \\ne 0$).",
+    "**Implicit:** differentiate $F(x,y) = 0$ term-wise, $\\frac{d}{dx}y = y'$, then solve for $y'$: $y' = -\\frac{F_x}{F_y}$.",
+    "**Parametric:** $\\frac{dy}{dx} = \\frac{\\dot y}{\\dot x}$; $\\frac{d^2y}{dx^2} = \\frac{\\dot x\\, \\ddot y - \\ddot x\\, \\dot y}{\\dot x^3}$ where dots are $t$-derivatives.",
+    "**Logarithmic:** $y = f(x)$: $\\frac{y'}{y} = \\frac{d}{dx}\\ln f(x)$, so $y' = y \\cdot (\\ln f)'$; for $y = u^v$: $y' = u^v\\left(v' \\ln u + \\frac{v u'}{u}\\right)$.",
+    "**Leibniz (nth derivative of product):** $(uv)^{(n)} = \\sum_{r=0}^{n}\\binom{n}{r} u^{(n-r)} v^{(r)}$.",
+    "**Tangent/normal at $x = a$:** tangent $y - f(a) = f'(a)(x-a)$; normal $y - f(a) = -\\frac{1}{f'(a)}(x-a)$.",
+    "**Monotonicity/extrema:** $f' > 0$ increasing, $f' < 0$ decreasing; critical: $f' = 0$; max if $f'$ + → − (or $f'' < 0$), min if − → + (or $f'' > 0$).",
+    "**Approximation:** $f(x + \\Delta x) \\approx f(x) + f'(x)\\Delta x$; relative error in $y = x^n$ is about $n \\frac{\\Delta x}{x}$."
+  ]
+}

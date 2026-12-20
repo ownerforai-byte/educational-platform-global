@@ -1,0 +1,36 @@
+{
+  "title": "Class 12 Chemistry — Aldehydes, Ketones and Carboxylic Acids Study Guide",
+  "unitSlug": "aldehydes-ketones-carboxylic-acids",
+  "topicSlug": "aldehydes-ketones-carboxylic-acids-study-guide",
+  "topicTitle": "Aldehydes, Ketones and Carboxylic Acids",
+  "relevance": 100,
+  "notes": [
+    "Aldehydes (–CHO), ketones (>C=O) and carboxylic acids (–COOH) form the oxygen-containing core of the NEB Grade 12 organic syllabus. They share the carbonyl group, but differ in what is attached to it: one alkyl/H for aldehydes, two alkyl/aryl groups for ketones, and –OH for acids. IUPAC naming follows the priority –COOH > –CHO > >C=O, with suffixes -oic acid, -al and -one.",
+    "Preparation of aldehydes: oxidation of primary alcohols (CH₃CH₂OH + [O] → CH₃CHO + H₂O), Rosenmund reduction of acid chlorides (CH₃COCl + H₂ over Pd/BaSO₄ poisoned with S → CH₃CHO + HCl), and reductive ozonolysis of alkenes (O₃ then Zn/H₂O). Ketones come from oxidation of secondary alcohols or from carboxylic acids/ketonic decarboxylation. Remember the oxidation ladder: alkane → alcohol → aldehyde/ketone → carboxylic acid.",
+    "The characteristic reaction is nucleophilic addition. The C=O bond is polar; the nucleophile attacks the δ+ carbon, the π electrons move to oxygen, and the carbon becomes sp³. HCN gives cyanohydrins, NaHSO₃ gives bisulfite addition products, and Grignard reagents give alcohols after hydrolysis. Reduction with LiAlH₄ or H₂/Ni gives alcohols; strong oxidation converts aldehydes to acids.",
+    "Reactivity toward nucleophilic addition decreases in the order HCHO > CH₃CHO > other aldehydes > ketones. Two reasons: steric hindrance from bulky groups and the +I electron-donating effect of alkyl groups that reduces the δ+ charge on the carbonyl carbon. Aromatic aldehydes/ketones are even less reactive because the ring donates electron density by resonance.",
+    "Tests: 2,4-dinitrophenylhydrazine gives orange-yellow precipitates with both aldehydes and ketones (carbonyl test). Tollens' reagent (ammoniacal silver nitrate) and Fehling's solution are reduced only by aldehydes — silver mirror and red Cu₂O respectively. The iodoform test (I₂/NaOH) is positive for compounds containing CH₃CO– or CH₃CH(OH)– (including CH₃CHO and ethanol).",
+    "Carboxylic acids are weak acids because the carboxylate ion is resonance-stabilised: the negative charge is delocalised equally over two oxygen atoms. Acidity increases with electron-withdrawing substituents: HCOOH > CH₃COOH > ClCH₂COOH > Cl₂CHCOOH > CCl₃COOH. The NaHCO₃ test (brisk CO₂ effervescence) distinguishes acids from phenols and neutral carbonyls.",
+    "Derivatives — acid chlorides, anhydrides, esters and amides — undergo nucleophilic acyl substitution. Reactivity order: acid chloride > anhydride > ester > amide. Esterification with alcohols (conc. H₂SO₄) and hydrolysis are reverses of each other; acid chlorides react violently with water to give the acid plus HCl.",
+    "Named reactions to memorise: Cannizzaro (aldehydes with no α-H disproportionate in conc. NaOH to alcohol + salt), aldol condensation (aldehydes with α-H give β-hydroxy aldehydes), Claisen condensation (esters give β-keto esters), HVZ (α-halogenation of carboxylic acids with Br₂/red P), and Kolbe's electrolysis (sodium carboxylate → alkane).",
+    "Exam checks: write balanced equations, mark the mechanism arrows (nucleophile → δ+ carbon), state steric vs electronic reasons separately when asked for the reactivity order, and never confuse Tollens' (aldehyde-only) with 2,4-DNP (all carbonyls)."
+  ],
+  "formulas": [
+    "$\\text{RCHO} + 2[\\text{Ag(NH}_3)_2]^+ + 2\\text{OH}^- \\rightarrow \\text{RCOO}^- + 2\\text{Ag}\\downarrow + 4\\text{NH}_3 + \\text{H}_2\\text{O}$ (Tollens)",
+    "$2\\text{C}_6\\text{H}_5\\text{CHO} + \\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{C}_6\\text{H}_5\\text{COONa}$ (Cannizzaro)",
+    "$2\\text{CH}_3\\text{CHO} \\xrightarrow{\\text{dil. NaOH}} \\text{CH}_3\\text{CH(OH)CH}_2\\text{CHO}$ (aldol)"
+  ],
+  "keyPoints": [
+    "Carbonyl chemistry = nucleophilic addition (sp² → sp³); reactivity falls with more substitution.",
+    "Tollens' and Fehling's identify aldehydes; 2,4-DNP identifies any carbonyl; iodoform identifies CH₃CO–.",
+    "Carboxylic acid strength comes from carboxylate resonance and is tuned by substituents.",
+    "Know Cannizzaro, aldol, Claisen, HVZ and Kolbe with balanced equations."
+  ],
+  "practiceQuestions": [
+    "Why do ketones resist nucleophilic addition more than aldehydes? Give steric and electronic reasons.",
+    "Write the Cannizzaro reaction of benzaldehyde with concentrated NaOH.",
+    "Arrange in increasing acidic strength: CH₃COOH, ClCH₂COOH, CCl₃COOH, HCOOH.",
+    "Describe how you would distinguish propanal from propanone using two tests."
+  ],
+  "summary": "Master the carbonyl group: name and prepare aldehydes, ketones and acids, apply nucleophilic addition, use Tollens/Fehling/2,4-DNP/iodoform tests, and learn the named reactions with resonance-based acidity."
+}

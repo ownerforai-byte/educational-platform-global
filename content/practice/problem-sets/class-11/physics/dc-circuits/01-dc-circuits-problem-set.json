@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — DC Circuits (NEB numericals)",
+  "unitSlug": "dc-circuits",
+  "notes": [
+    "**Q1.** A charge of 60 C flows through a wire in 2 minutes. Find the current.\n**Answer:** $I=\\dfrac qt=\\dfrac{60}{120}=\\mathbf{0.5\\ \\text{A}}$.",
+    "**Q2.** A copper wire of length 2 m and area 0.5 mm² has resistivity 1.7 × 10⁻⁸ Ω m. Find its resistance.\n**Answer:** $R=\\rho\\dfrac LA=\\dfrac{1.7\\times10^{-8}\\times2}{0.5\\times10^{-6}}=\\mathbf{0.068\\ \\Omega}$.",
+    "**Q3.** Two resistors 4 Ω and 12 Ω. Find the equivalent in series and in parallel.\n**Answer:** series $\\mathbf{16\\ \\Omega}$; parallel $\\dfrac{48}{16}=\\mathbf{3\\ \\Omega}$.",
+    "**Q4.** Three resistors 2 Ω, 3 Ω and 6 Ω are in parallel. Find the equivalent.\n**Answer:** $\\dfrac1R=\\dfrac12+\\dfrac13+\\dfrac16=1\\Rightarrow R=\\mathbf{1\\ \\Omega}$.",
+    "**Q5.** A cell of emf 2.2 V and internal resistance 0.5 Ω is connected to a 2 Ω resistor. Find the current and terminal pd.\n**Answer:** $I=\\dfrac{2.2}{2.5}=\\mathbf{0.88\\ \\text{A}}$; $V=E-Ir=2.2-0.44=\\mathbf{1.76\\ \\text{V}}$.",
+    "**Q6.** Find the power dissipated in a 5 Ω resistor carrying 2 A.\n**Answer:** $P=I^{2}R=4\\times5=\\mathbf{20\\ \\text{W}}$.",
+    "**Q7.** A 220 V, 1000 W heater runs for 2 hours. Find the energy consumed in kWh and the current.\n**Answer:** $E=Pt=1\\ \\text{kW}\\times2\\ \\text{h}=\\mathbf{2\\ \\text{kWh}=7.2\\times10^{6}\\ \\text{J}}$; $I=\\dfrac{1000}{220}=\\mathbf{4.55\\ \\text{A}}$.",
+    "**Q8.** A wire's length is doubled and its diameter halved. By what factor does the resistance change?\n**Answer:** $R\\propto\\dfrac{L}{A}$; length ×2 and area ÷4 → $R'=8R$ → factor $\\mathbf{8}$.",
+    "**Q9.** A 2 Ω and a 3 Ω resistor in series are connected across 10 V. Find the p.d. across each.\n**Answer:** $I=\\dfrac{10}{5}=2$ A; $V_2=4$ V; $V_3=\\mathbf{6\\ \\text{V}}$.",
+    "**Q10.** In a metre bridge the balance point is at 40 cm from the left with a 6 Ω standard in the left gap. Find the unknown resistance.\n**Answer:** $\\dfrac{R}{S}=\\dfrac{40}{60}\\Rightarrow R=\\dfrac{40}{60}\\times6=\\mathbf{4\\ \\Omega}$."
+  ],
+  "confusion": [
+    "❌ 'Using R = ρL/A with A in mm².' ✅ Convert mm² to m² (×10⁻⁶).",
+    "❌ 'Treating the internal resistance as part of the external circuit.' ✅ Total resistance is R + r; only the external part dissipates useful power.",
+    "❌ 'Forgetting to convert minutes to seconds.' ✅ I = q/t needs t in seconds."
+  ],
+  "keyPoints": [
+    "Series adds, parallel reciprocals add.",
+    "V = E − Ir when a current flows.",
+    "P = I²R, and kWh = 3.6 × 10⁶ J."
+  ],
+  "formulas": [
+    "$I=\\dfrac qt$",
+    "$R=\\rho\\dfrac LA$",
+    "$E=V+Ir$",
+    "$P=I^{2}R$"
+  ],
+  "practiceQuestions": [
+    "Find the equivalent resistance of 6 Ω and 3 Ω in parallel with a 2 Ω in series.",
+    "A battery of 12 V and 1 Ω internal resistance drives 5 Ω — find the terminal pd.",
+    "Why is a voltmeter connected in parallel with very high resistance?"
+  ],
+  "examNotes": [
+    "Draw the circuit and mark currents before applying Kirchhoff's laws.",
+    "State whether resistances are in series or parallel in words."
+  ],
+  "summary": "Ten NEB-style numericals on current, resistance, combinations, emf, internal resistance and power."
+}

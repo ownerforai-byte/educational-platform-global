@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Reflection at Curved Mirror (NEB numericals)",
+  "unitSlug": "reflection-at-curved-mirror",
+  "notes": [
+    "**Q1.** A concave mirror has a radius of curvature of $40\\ \\text{cm}$. Find its focal length.\n**Answer:** $f=\\dfrac{R}{2}=\\mathbf{20\\ \\text{cm}}$ (f = −20 cm with sign).",
+    "**Q2.** An object is placed $30\\ \\text{cm}$ in front of a concave mirror of $f=15\\ \\text{cm}$. Find the image position.\n**Answer:** $\\dfrac1v=\\dfrac{1}{-15}-\\dfrac{1}{-30}=\\dfrac{-2+1}{30}=-\\dfrac{1}{30}\\Rightarrow v=\\mathbf{-30\\ \\text{cm}}$ (real, 30 cm in front).",
+    "**Q3.** From Q2, find the magnification and image height for a 4 cm object.\n**Answer:** $m=-\\dfrac vu=-\\dfrac{-30}{-30}=-1$ (inverted, same size); $h'=\\mathbf{-4\\ \\text{cm}}$.",
+    "**Q4.** An object $10\\ \\text{cm}$ from a concave mirror of $f=15\\ \\text{cm}$ — find the image.\n**Answer:** $\\dfrac1v=\\dfrac{1}{-15}+\\dfrac{1}{10}=\\dfrac{1}{30}\\Rightarrow v=\\mathbf{+30\\ \\text{cm}}$ (virtual, 30 cm behind); $m=+3$ (erect, magnified).",
+    "**Q5.** A convex mirror of $f=+15\\ \\text{cm}$ has an object at $20\\ \\text{cm}$. Find v and m.\n**Answer:** $\\dfrac1v=\\dfrac{1}{15}+\\dfrac{1}{20}=\\dfrac{7}{60}\\Rightarrow v=\\mathbf{+8.57\\ \\text{cm}}$ (virtual behind); $m=+\\dfrac{8.57}{20}=\\mathbf{0.43}$ (erect, diminished).",
+    "**Q6.** At what distance from a concave mirror of $f=10\\ \\text{cm}$ must an object be placed to get a real image of the same size?\n**Answer:** Same size real image at C: $u=R=2f=\\mathbf{20\\ \\text{cm}}$.",
+    "**Q7.** A concave mirror forms a real image three times the size of the object, the object being $20\\ \\text{cm}$ from the mirror. Find f.\n**Answer:** $m=-3=-\\dfrac vu\\Rightarrow v=-60\\ \\text{cm}$; $\\dfrac1f=\\dfrac1{-60}+\\dfrac1{-20}=\\dfrac{-4}{60}\\Rightarrow f=\\mathbf{-15\\ \\text{cm}}$.",
+    "**Q8.** The image formed by a convex mirror is one-third the size of the object of $f=20\\ \\text{cm}$. Find the object distance.\n**Answer:** $m=\\dfrac13=\\dfrac{f}{u+f}\\Rightarrow 3f=u+f\\Rightarrow u=2f=\\mathbf{40\\ \\text{cm}}$.",
+    "**Q9.** A concave mirror of $f=16\\ \\text{cm}$ produces a magnification of +2. Find the object distance.\n**Answer:** $m=+\\dfrac{|f|}{|f|-|u|}=2$ for a virtual image: $\\dfrac{2}{1}=\\dfrac{16}{16-u}\\Rightarrow u=\\mathbf{8\\ \\text{cm}}$ (inside f, as expected).",
+    "**Q10.** A mirror is rotated by $15°$. By what angle does the reflected ray turn?\n**Answer:** $\\mathbf{30°}$ = 2θ."
+  ],
+  "confusion": [
+    "❌ 'Forgetting the sign of f.' ✅ Concave f = −R/2, convex f = +R/2.",
+    "❌ 'Reporting a negative v as an error.' ✅ Negative v is a real image in front of the mirror — the normal case for a concave mirror.",
+    "❌ 'Magnification larger than 1 must be real.' ✅ Virtual images with |u| < f are also magnified."
+  ],
+  "keyPoints": [
+    "Write the sign convention before substituting.",
+    "m < 0 → inverted; m > 0 → erect.",
+    "Convex mirror: image always between P and F, virtual and diminished."
+  ],
+  "formulas": [
+    "$\\dfrac1f=\\dfrac1v+\\dfrac1u$",
+    "$m=-\\dfrac vu$",
+    "$f=\\dfrac{R}{2}$"
+  ],
+  "practiceQuestions": [
+    "An object at 25 cm from a concave mirror (f = 15 cm) — find v and m.",
+    "Why is a convex mirror used as a rear-view mirror?",
+    "A concave mirror forms an erect three times magnified image of an object 12 cm from it. Find its focal length."
+  ],
+  "examNotes": [
+    "Draw the ray direction arrow and mark P, F, C on the principal axis.",
+    "State the meaning of the sign of v and m in words for the reasoning mark."
+  ],
+  "summary": "Ten NEB-style numericals on the mirror formula, magnification, concave and convex mirrors and image position."
+}

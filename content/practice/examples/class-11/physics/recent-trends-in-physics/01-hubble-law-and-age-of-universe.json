@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Hubble's law, redshift and the age of the universe",
+  "unitSlug": "recent-trends-in-physics",
+  "topicSlug": "universe-big-bang-and-hubble-law-expansion-of-the-universe",
+  "topicTitle": "Universe: Big Bang and Hubble law — expansion of the Universe",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A galaxy is observed at a distance of $100\\ \\text{Mpc}$ with a recession speed of $7000\\ \\text{km s}^{-1}$. (a) Find the Hubble constant. (b) Find the redshift. (c) Estimate the age of the universe. Take $1\\ \\text{Mpc}=3.086\\times10^{22}$ m and $c=3.0\\times10^{8}\\ \\text{m s}^{-1}$.",
+    "**Given →** $d=100$ Mpc, $v=7000\\ \\text{km s}^{-1}=7.0\\times10^{6}\\ \\text{m s}^{-1}$.",
+    "**Formula →** $H_0=\\dfrac vd$; $z\\approx\\dfrac vc$; $t\\approx\\dfrac1{H_0}$.",
+    "**Working (a) →** $H_0=\\dfrac{7000}{100}=70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}=70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}$. In SI: $H_0=\\dfrac{7.0\\times10^{6}}{100\\times3.086\\times10^{22}}=2.27\\times10^{-18}\\ \\text{s}^{-1}$.\n**Working (b) →** $z=\\dfrac{7.0\\times10^{6}}{3.0\\times10^{8}}=2.3\\times10^{-2}$ (2.3%).",
+    "**Working (c) →** $t=\\dfrac{1}{H_0}=\\dfrac{1}{2.27\\times10^{-18}}=4.4\\times10^{17}\\ \\text{s}=4.4\\times10^{17}/(3.156\\times10^{7})=\\mathbf{1.4\\times10^{10}\\ \\text{years}}$.",
+    "**Answer →** $H_0=\\mathbf{70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}}$; redshift $z=\\mathbf{0.023}$; estimated age $\\mathbf{14\\ \\text{billion years}}$ — remarkably close to the precise value of 13.8 billion years from CMB measurements."
+  ],
+  "type": "example",
+  "order": 1
+}

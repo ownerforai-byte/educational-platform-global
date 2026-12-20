@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — critical angle, total internal reflection and lateral shift",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "topicSlug": "total-internal-reflection",
+  "topicTitle": "Total internal reflection",
+  "relevance": 90,
+  "notes": [
+    "**Question:** (a) Find the critical angle for a glass-air surface with $n=1.55$. (b) A ray inside the glass hits the glass-air boundary at $50°$ — sketch what happens. (c) A parallel glass slab 8 cm thick (n = 1.55) has a ray entering at 40°: find the lateral shift.",
+    "**Given →** $n=1.55$, $i=50°$ (glass→air), $t=0.08\\ \\text{m}$, entry $i_1=40°$.",
+    "**Formula →** $\\sin C=\\dfrac1n$; $d=t\\dfrac{\\sin(i-r)}{\\cos r}$.",
+    "**Working (a) →** $\\sin C=\\dfrac{1}{1.55}=0.645\\Rightarrow C=40.2°$.\n**Working (b) →** since $50°>40.2°$, **total internal reflection** occurs: the ray reflects at $50°$ with no refracted ray in air.\n**Working (c) →** inside the slab $\\sin r=\\dfrac{\\sin40°}{1.55}=0.415\\Rightarrow r=24.5°$; then $d=0.08\\times\\dfrac{\\sin(40-24.5°)}{\\cos24.5°}=0.08\\times\\dfrac{0.267}{0.910}=0.0235\\ \\text{m}$.",
+    "**Answer →** (a) $C=\\mathbf{40.2°}$; (b) TIR at $50°$; (c) lateral shift $\\mathbf{2.35\\ \\text{cm}}$, with the emergent ray parallel to the incident ray.",
+    "**Comment →** TIR is the basis of optical fibres and totally reflecting prisms in periscopes."
+  ],
+  "type": "example",
+  "order": 2
+}

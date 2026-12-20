@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Work, Energy and Power",
+  "notes": [
+    "- **Work** done by a constant force: $W=\\vec F\\cdot\\vec d=Fd\\cos\\theta$ — a **scalar**, SI unit joule (J). Zero when $\\theta=90°$ (a coolie carrying a load horizontally does no work against gravity).",
+    "- **Variable force:** $W=\\int F\\,dx$ = **area under the F–x graph**. A spring obeys $F=kx$, so $W=\\tfrac12kx^{2}$.",
+    "- **Kinetic energy:** $KE=\\tfrac12mv^{2}=\\dfrac{p^{2}}{2m}$. **Potential energy (gravitational near the surface):** $PE=mgh$.",
+    "- **Work–energy theorem:** $W_{\\rm net}=\\Delta KE=\\tfrac12mv^{2}-\\tfrac12mu^{2}$ — stated with the *net* force only.",
+    "- **Power** $P=\\dfrac{W}{t}=\\vec F\\cdot\\vec v$; SI unit watt (W), $1\\ \\text{hp}=746\\ \\text{W}$.",
+    "- **Conservation of mechanical energy:** $KE+PE=\\text{constant}$ when only conservative forces act; $mgh=\\tfrac12mv^{2}$ gives $v=\\sqrt{2gh}$ for a body sliding/falling freely.",
+    "- **Conservative force:** work is path-independent and the round-trip work is zero (gravity, spring). **Non-conservative:** friction — work depends on path and $W_{\\rm round\\ trip}<0$.",
+    "- **Collisions:** momentum $p$ is conserved in every collision. Elastic: $KE$ also conserved and $e=1$. Inelastic: $KE$ lost, $e<1$. Perfectly inelastic: bodies stick, common velocity $v=\\dfrac{m_1u_1+m_2u_2}{m_1+m_2}$ and $KE_{\\rm loss}=\\dfrac{m_1m_2}{2(m_1+m_2)}(u_1-u_2)^{2}$.",
+    "- **Coefficient of restitution:** $e=\\dfrac{\\text{speed of separation}}{\\text{speed of approach}}=1$ (elastic), $0$ (perfectly inelastic), $0<e<1$ (partly inelastic).",
+    "- **Exam trap:** work done is zero when $\\cos\\theta=0$ and *negative* when the force opposes motion (friction, braking). Energy has the same unit (J) as work — not the same thing."
+  ]
+}

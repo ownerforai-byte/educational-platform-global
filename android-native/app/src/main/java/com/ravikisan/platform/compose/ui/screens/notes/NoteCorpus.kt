@@ -194,6 +194,29 @@ private val noteJson = Json { ignoreUnknownKeys = true }
 private val shardCache = HashMap<String, NoteShard>()
 
 /**
+ * One topic note from the bundled corpus, or null. The corpus is the offline
+ * source of truth, so a topic that has a bundled note never needs the website.
+ */
+fun bundledTopicNote(
+    context: Context,
+    classSlug: String,
+    subjectSlug: String,
+    unitId: String,
+    topicSlug: String,
+): TopicNote? {
+    val index = loadNoteIndex(context)
+    val classDir = classSlug.removeSuffix("-notes")
+    val subject = index.classes.firstOrNull { it.slug == classDir }
+        ?.subjects?.firstOrNull { it.slug == subjectSlug } ?: return null
+    val unit = subject.units.firstOrNull { it.slug == unitId }
+        ?: subject.units.firstOrNull { u -> u.slug.startsWith(unitId) || unitId.startsWith(u.slug) }
+        ?: return null
+    if (unit.topics.none { it.slug == topicSlug }) return null
+    val shard = loadNoteShard(context, subject.shard)
+    return shard.notes.firstOrNull { it.topicSlug == topicSlug || it.id.endsWith("/$topicSlug") }
+}
+
+/**
  * Reads the class → subject index. Returns an empty index on any failure so a
  * corrupt asset degrades to "no notes" instead of crashing the library screen.
  */

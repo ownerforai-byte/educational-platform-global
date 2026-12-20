@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Hydrocarbons (NEB numericals)",
+  "unitSlug": "hydrocarbons",
+  "notes": [
+    "**Q1.** Calculate the volume of $CO_2$ at STP from complete combustion of 8 g of methane. (C = 12, H = 1)\n**Answer:** $CH_4+2O_2\\rightarrow CO_2+2H_2O$; $n=\\dfrac{8}{16}=0.5$ mol → $V(CO_2)=0.5\\times22.4=11.2\\ L$.",
+    "**Q2.** Find the degree of unsaturation of $C_6H_6$ and $C_6H_{10}$.\n**Answer:** $C_6H_6$: $\\dfrac{2(6)+2-6}{2}=4$ (ring + 3 double bonds); $C_6H_{10}$: 2.",
+    "**Q3.** How many litres of $O_2$ (STP) are needed to burn 2.6 g of ethyne completely?\n**Answer:** $2C_2H_2+5O_2\\rightarrow4CO_2+2H_2O$; $n(C_2H_2)=\\dfrac{2.6}{26}=0.1$ → $n(O_2)=0.25$ → $V=5.6\\ L$.",
+    "**Q4.** Which hydrocarbon decolourises bromine water but gives no precipitate with ammoniacal $AgNO_3$?\n**Answer:** An alkene (terminal alkyne would give the acetylide precipitate).",
+    "**Q5.** Write the equation for preparation of ethyne from calcium carbide.\n**Answer:** $CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2$.",
+    "**Q6.** Name the product: propene + HBr (no peroxide).\n**Answer:** 2-bromopropane (Markovnikov: H adds to the CH₂ end).",
+    "**Q7.** How many structural isomers does $C_5H_{12}$ have? Name them.\n**Answer:** Three: n-pentane, 2-methylbutane (isopentane), 2,2-dimethylpropane (neopentane).",
+    "**Q8.** Why does benzene not decolourise bromine water while ethene does?\n**Answer:** Benzene's delocalised π system resists addition; it undergoes substitution only with a catalyst.",
+    "**Q9.** Calculate the mass of $CaC_2$ needed to make 5.6 L of $C_2H_2$ at STP. (Ca = 40, C = 12)\n**Answer:** $n(C_2H_2)=0.25$ mol → $n(CaC_2)=0.25$ mol → mass $=0.25\\times64=16\\ g$.",
+    "**Q10.** What type of reaction converts ethene to polythene? Write the equation.\n**Answer:** Addition polymerisation: $nCH_2=CH_2\\rightarrow(-CH_2-CH_2-)_n$."
+  ],
+  "confusion": [
+    "❌ 'Alkanes decolourise bromine water in sunlight.' ✅ 'Under UV they substitute slowly (releasing HCl fumes); the instant decolourisation test belongs to alkenes/alkynes (addition).'",
+    "❌ 'DoU counts only π bonds.' ✅ 'Rings count too — benzene's DoU of 4 = 3 π bonds + 1 ring.'",
+    "❌ 'Ethyne is prepared by dehydration of ethanol in the lab.' ✅ 'NEB lab prep is hydrolysis of calcium carbide: $CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2$.'"
+  ],
+  "keyPoints": [
+    "DoU $=\\dfrac{2C+2-H}{2}$ (hydrocarbons); rings and π both count.",
+    "Combustion numericals: 1 C → 1 CO₂; mole ratios from balanced equations.",
+    "Tests: bromine water (unsaturation), ammoniacal AgNO₃ (terminal alkyne), sooty flame (high C%).",
+    "Markovnikov governs HX/H₂O addition to unsymmetrical alkenes."
+  ],
+  "formulas": [
+    "$DoU=\\dfrac{2C+2+N-H-X}{2}$",
+    "$CH_4+2O_2\\rightarrow CO_2+2H_2O$",
+    "$2C_2H_2+5O_2\\rightarrow4CO_2+2H_2O$"
+  ],
+  "practiceQuestions": [
+    "Find the DoU of cyclohexene C₆H₁₀ and state its ring/double-bond breakdown.",
+    "Calculate the O₂ volume (STP) for complete combustion of 4.4 g of propane.",
+    "Distinguish ethene, ethyne and benzene using two chemical tests."
+  ],
+  "examNotes": [
+    "One combustion/DoU numerical is standard in NEB — balance first, then mole ratio, then 22.4 L.",
+    "Distinguishing-test questions expect reagent + observation + inference in three parts."
+  ],
+  "summary": "Hydrocarbon chemistry hinges on unsaturation: reactivity tests, addition rules and DoU calculations turn formulas into predictions."
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Linear Programming (XII) — Overview Notes",
+  "unitSlug": "linear-programming",
+  "topicSlug": "graphical-method-for-solving-lpp-with-two-variables",
+  "topicTitle": "Graphical method for solving LPP with two variables",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** optimise a linear objective over a polygon defined by linear inequalities; the answer always sits at a corner, so the graphical method is: draw the region, list the corners, evaluate.",
+    "**Formulation** is half the marks in board exams: define variables precisely ('let x = number of tables, y = number of chairs'), then each sentence of the problem becomes an inequality, and the goal becomes the objective.",
+    "**Shading discipline:** test the origin in each inequality; the feasible region is the intersection of all chosen half-planes plus $x \\ge 0$, $y \\ge 0$ when quantities cannot be negative.",
+    "**Vertices are pairwise intersections:** each corner comes from two boundary lines; solving the pair exactly (not estimating from the sketch) is where marks are lost.",
+    "**Corner theorem:** for linear $Z$, some vertex attains max (and some vertex attains min if bounded); if two adjacent vertices tie, the whole edge between them is optimal too.",
+    "**Special cases:** infeasible (empty region), unbounded (no max for a maximisation in some direction), multiple optima (objective parallel to an edge).",
+    "**Where it connects:** linear inequalities from algebra, determinants for solving the 2×2 intersection systems, and the coordinate-graph skills from analytic geometry. In higher study it becomes the simplex method."
+  ],
+  "confusion": [
+    "Integrality is NOT part of a linear programme: the optimum can be fractional (e.g. 3.5 workers). Mention it if the problem context demands integers, but the LPP itself allows real values.",
+    "A common slip: reversing the inequality when dividing by a negative number is only for algebra; when plotting, just test the point.",
+    "Minimisation word problems often have ≥ constraints; do not silently convert them to ≤."
+  ],
+  "practice": [
+    "Maximise $Z = 3x + 2y$ subject to $x + y \\le 4$, $x \\le 3$, $y \\le 3$, $x, y \\ge 0$ (vertices and value).",
+    "Minimise $Z = 2x + 3y$ subject to $x + y \\ge 5$, $x + 2y \\ge 8$, $x, y \\ge 0$.",
+    "A factory makes two products using 2 machines: formulate and solve a max-profit LPP from a table of hours per unit and capacities.",
+    "Detect the multiple-optima case: maximise $Z = 2x + 4y$ on $x + 2y \\le 8$, $x + y \\le 5$, $x, y \\ge 0$ and list all optimal points.",
+    "Show a pair of contradictory constraints has no feasible region."
+  ],
+  "universalFacts": [
+    "The feasible region of a 2-variable LPP is a convex polygon (possibly unbounded).",
+    "A linear objective on a convex polygon reaches its extremes on the boundary, indeed at vertices.",
+    "Number of vertices is at most the number of boundary lines choose 2."
+  ]
+}

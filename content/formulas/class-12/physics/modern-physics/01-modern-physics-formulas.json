@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Modern Physics",
+  "unitSlug": "modern-physics",
+  "notes": [
+    "- **Photoelectric:** $h\\nu=\\phi+\\tfrac12mv^{2}_{\\max}$; $\\phi=h\\nu_0$; $eV_0=h\\nu-\\phi$; $E(\\text{eV})=\\dfrac{1242}{\\lambda(\\text{nm})}$.",
+    "- **de Broglie:** $\\lambda=\\dfrac hp=\\dfrac{h}{mv}$; for an accelerated charge $\\lambda=\\dfrac{h}{\\sqrt{2mqV}}$.",
+    "- **Bohr atom:** $mvr=\\dfrac{nh}{2\\pi}$; $r_n=0.53n^{2}$ Å; $E_n=-\\dfrac{13.6}{n^{2}}$ eV; $h\\nu=E_{n_2}-E_{n_1}$.",
+    "- **Spectrum:** $\\dfrac1\\lambda=R\\left(\\dfrac1{n_1^{2}}-\\dfrac1{n_2^{2}}\\right)$ (R = 1.097 × 10⁷ m⁻¹); ionisation energy of H = 13.6 eV.",
+    "- **Nucleus:** $BE=\\Delta m c^{2}$; $1\\ \\text{u}=931.5$ MeV; $R=R_0A^{1/3}$; $N=N_0e^{-\\lambda t}$; $T_{1/2}=\\dfrac{0.693}{\\lambda}$.",
+    "- **Semiconductors:** $\\sigma=\\dfrac1\\rho$; $n_en_h=n_i^{2}$; barrier Si 0.7 V, Ge 0.3 V.",
+    "- **Transistor:** $\\beta=\\dfrac{I_C}{I_B}$, $\\alpha=\\dfrac{I_C}{I_E}$, $I_E=I_B+I_C$; voltage gain $A_V=\\beta\\dfrac{R_C}{R_{\\rm in}}$.",
+    "- **Logic gates:** AND $Y=A\\cdot B$; OR $Y=A+B$; NOT $Y=\\bar A$; NAND $Y=\\overline{A\\cdot B}$; NOR $Y=\\overline{A+B}$; De Morgan: $\\overline{A\\cdot B}=\\bar A+\\bar B$."
+  ],
+  "formulas": [
+    "$h\\nu=\\phi+\\tfrac12mv^{2}_{\\max}$",
+    "$\\lambda=\\dfrac h{mv}$",
+    "$E_n=-\\dfrac{13.6}{n^{2}}\\ \\text{eV}$",
+    "$BE=\\Delta m c^{2}$",
+    "$\\beta=\\dfrac{I_C}{I_B}$"
+  ],
+  "keyPoints": [
+    "Photon energy E = hν; threshold ν₀ = φ/h.",
+    "Bohr levels E_n = −13.6/n² eV; Balmer transitions give visible light.",
+    "Universal gates: NAND and NOR."
+  ],
+  "confusion": [
+    "❌ 'Greater intensity means faster electrons.' ✅ Intensity increases the number of electrons; frequency sets their maximum energy.",
+    "❌ 'Bohr's model explains the helium atom.' ✅ It applies only to one-electron (hydrogen-like) systems.",
+    "❌ 'A transistor is a current-controlled voltage source.' ✅ It is a current-controlled current device; the base current controls the collector current."
+  ]
+}

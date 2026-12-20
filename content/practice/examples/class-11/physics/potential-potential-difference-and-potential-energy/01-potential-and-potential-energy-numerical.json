@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — potential, potential difference and energy of a charge system",
+  "unitSlug": "potential-potential-difference-and-potential-energy",
+  "topicSlug": "potential-difference-potential-due-to-a-point-charge-potential-energy-electron-volt",
+  "topicTitle": "Potential difference, potential due to a point charge, potential energy, electron volt",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Two charges $q_1=+2.0\\ \\mu\\text{C}$ and $q_2=-3.0\\ \\mu\\text{C}$ are $0.40\\ \\text{m}$ apart. (a) Find the potential at the midpoint. (b) Find the potential energy of the pair. (c) How much work is needed to separate them to infinity? (d) Express the work in eV.",
+    "**Given →** $q_1=2.0\\times10^{-6}$ C, $q_2=-3.0\\times10^{-6}$ C, $r=0.40$ m, midpoint distance 0.20 m.",
+    "**Formula →** $V=\\dfrac{kq}{r}$; $U=\\dfrac{kq_1q_2}{r}$; $W=U_\\infty-U_r=0-U_r$.",
+    "**Working (a) →** $V=\\dfrac{9\\times10^{9}}{0.20}\\left[(2.0-3.0)\\times10^{-6}\\right]=4.5\\times10^{10}\\times(-1.0\\times10^{-6})=-4.5\\times10^{4}\\ \\text{V}$.\n**Working (b) →** $U=\\dfrac{9\\times10^{9}\\times2.0\\times10^{-6}\\times(-3.0\\times10^{-6})}{0.40}=-0.135\\ \\text{J}$.",
+    "**Working (c) →** $W=0-U=+0.135\\ \\text{J}$.\n**Working (d) →** $0.135/(1.6\\times10^{-19})=8.4\\times10^{17}$ eV.",
+    "**Answer →** (a) $V=\\mathbf{-4.5\\times10^{4}\\ \\text{V}}$; (b) $U=\\mathbf{-0.135\\ \\text{J}}$ (negative — the pair is bound); (c) work to separate $\\mathbf{+0.135\\ \\text{J}}$; (d) $\\mathbf{8.4\\times10^{17}\\ \\text{eV}}$."
+  ],
+  "type": "example",
+  "order": 1
+}

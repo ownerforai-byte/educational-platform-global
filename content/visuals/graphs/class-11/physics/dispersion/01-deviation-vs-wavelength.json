@@ -1,0 +1,86 @@
+{
+  "title": "Deviation of a prism against wavelength (dispersion curve)",
+  "unitSlug": "dispersion",
+  "topicSlug": "pure-spectrum-and-dispersive-power",
+  "topicTitle": "Pure spectrum and dispersive power",
+  "relevance": 88,
+  "notes": [
+    "Refractive index falls as wavelength increases (Cauchy: $n=a+\\dfrac{b}{\\lambda^{2}}$), so the deviation of a prism also falls from violet to red: the graph of δ against λ slopes downward and is **steeper at short wavelengths**.",
+    "**Read the graph:** $\\delta=55.0°$ at 400 nm (violet) and $51.4°$ at 700 nm (red) — an angular spread of $3.6°$ for this prism.",
+    "**That spread is the angular dispersion**; dividing by the mean deviation gives the dispersive power $\\omega=\\dfrac{3.6}{52}=0.069$ for this wide-angle prism.",
+    "**Colour ordering:** violet at the top of the deviation axis and red lowest — matching the familiar spectrum order (VIBGYOR) with violet bent most."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Deviation against wavelength for a glass prism",
+    "xLabel": "Wavelength λ",
+    "yLabel": "Deviation δ",
+    "xUnit": "nm",
+    "yUnit": "°",
+    "curve": {
+      "type": "decreasing curve, steeper at short wavelengths (n ≈ a + b/λ²)"
+    },
+    "peak": {
+      "x": 400,
+      "y": 55,
+      "label": "violet (400 nm) → δ = 55°; red (700 nm) → δ ≈ 51.5°"
+    },
+    "points": [
+      {
+        "x": 400,
+        "y": 55,
+        "colour": "violet"
+      },
+      {
+        "x": 450,
+        "y": 53.6,
+        "colour": "blue"
+      },
+      {
+        "x": 500,
+        "y": 52.7,
+        "colour": "green"
+      },
+      {
+        "x": 580,
+        "y": 52,
+        "colour": "yellow"
+      },
+      {
+        "x": 650,
+        "y": 51.6,
+        "colour": "orange"
+      },
+      {
+        "x": 700,
+        "y": 51.4,
+        "colour": "red"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Red is deviated most.' ✅ Violet has the largest n and the largest deviation.",
+    "❌ 'The curve is a straight line.' ✅ It is curved: the b/λ² term makes the slope steeper at short λ.",
+    "❌ 'The graph depends on the prism angle.' ✅ The shape is the same; only the vertical scale changes with A."
+  ],
+  "keyPoints": [
+    "n decreases with wavelength (n ∝ a + b/λ²).",
+    "δ_violet > δ_red; the spread is the angular dispersion.",
+    "The curve is steep at the violet end and flat at the red end."
+  ],
+  "importantStatements": [
+    "Because the refractive index of glass decreases with wavelength as $n=a+b/\\lambda^{2}$, the deviation of a prism is greatest for violet and least for red; the difference $\\delta_v-\\delta_r$ is the angular dispersion and $\\frac{\\delta_v-\\delta_r}{\\delta_y}$ is the dispersive power."
+  ],
+  "formulas": [
+    "$n=a+\\dfrac{b}{\\lambda^{2}}$",
+    "$\\omega=\\dfrac{\\delta_v-\\delta_r}{\\delta_y}$",
+    "$\\delta_v-\\delta_r=(n_v-n_r)A$ (thin prism)"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the angular dispersion of this prism.",
+    "Why does the curve flatten towards the red end?",
+    "Sketch the same graph for a flint glass prism of the same angle."
+  ],
+  "summary": "Deviation falls with wavelength: violet is bent most and red least, and the dispersion curve is steeper at the violet end (n ≈ a + b/λ²)."
+}

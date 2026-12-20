@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Chemical Equilibrium (NEB numericals)",
+  "unitSlug": "chemical-equilibrium",
+  "notes": [
+    "**Q1.** For $H_2+I_2\\rightleftharpoons2HI$, equilibrium concentrations are $[H_2]=0.1$, $[I_2]=0.1$, $[HI]=0.8$ M. Find Kc.\n**Answer:** $K_c=\\dfrac{(0.8)^2}{(0.1)(0.1)}=64$.",
+    "**Q2.** Write the Kc expression for $N_2+3H_2\\rightleftharpoons2NH_3$.\n**Answer:** $K_c=\\dfrac{[NH_3]^2}{[N_2][H_2]^3}$.",
+    "**Q3.** For that reaction, $\\Delta n$ = ? and relate Kp to Kc.\n**Answer:** $\\Delta n=2-4=-2$; $K_p=K_c(RT)^{-2}$.",
+    "**Q4.** If Kc = 10 for a reaction, predict the position of equilibrium.\n**Answer:** Products dominate ($K\\gg1$) — equilibrium lies to the right.",
+    "**Q5.** State the effect of a catalyst on Kc and on the yield.\n**Answer:** None — catalyst only shortens the time to reach equilibrium.",
+    "**Q6.** Predict the shift when pressure is increased for $N_2(g)+3H_2(g)\\rightleftharpoons2NH_3(g)$.\n**Answer:** Forward — fewer gas moles (4 → 2) on the product side.",
+    "**Q7.** For the exothermic reaction $2SO_2+O_2\\rightleftharpoons2SO_3$ ($\\Delta H<0$), what does raising temperature do to Kc?\n**Answer:** Kc decreases — heating favours the endothermic (backward) direction.",
+    "**Q8.** Calculate $K_w$ at 25°C if $[H^+]=1.0\\times10^{-7}$ M.\n**Answer:** $[OH^-]=1.0\\times10^{-7}$, so $K_w=1.0\\times10^{-14}$.",
+    "**Q9.** In $PCl_5\\rightleftharpoons PCl_3+Cl_2$, if 1 mol PCl₅ in 2 L vessel gives 0.5 mol each at equilibrium... find Kc.\n**Answer:** Equilibrium: $[PCl_5]=0.25$, $[PCl_3]=[Cl_2]=0.25$ M; $K_c=\\dfrac{0.25\\times0.25}{0.25}=0.25$.",
+    "**Q10.** Why are pure solids omitted from Kc expressions?\n**Answer:** Their concentration (density/molar mass) is constant and folded into the constant."
+  ],
+  "confusion": [
+    "❌ 'Kc changes when concentrations change.' ✅ 'Only temperature alters Kc; concentration or pressure changes shift equilibrium but restore the same Kc.'",
+    "❌ 'Equilibrium means equal concentrations of reactants and products.' ✅ 'It means equal forward and backward rates; concentrations are constant but generally unequal.'",
+    "❌ 'Higher pressure always favours products.' ✅ 'It favours the side with fewer moles of gas — for $N_2+O_2\\rightleftharpoons2NO$ (equal moles) pressure causes no shift.'"
+  ],
+  "keyPoints": [
+    "$K_c=\\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$ at equilibrium, temperature-fixed.",
+    "$K_p=K_c(RT)^{\\Delta n}$.",
+    "Le Chatelier: system counteracts any applied stress.",
+    "Catalyst changes rate, never K or yield."
+  ],
+  "formulas": [
+    "$K_c=\\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$",
+    "$K_p=K_c(RT)^{\\Delta n}$",
+    "$K_w=[H^+][OH^-]=1.0\\times10^{-14}$ at 25°C"
+  ],
+  "practiceQuestions": [
+    "For $A+B\\rightleftharpoons C$ with equilibrium concentrations 0.2, 0.2, 0.4 M, find Kc.",
+    "Explain using Le Chatelier why ammonia is removed continuously in the Haber process.",
+    "If $K_c=4.2$ at some T for $H_2+I_2\\rightleftharpoons2HI$ starting with 1 M each, find the equilibrium [HI]."
+  ],
+  "examNotes": [
+    "Kc numericals with ICE-style data are the highest-weight equilibrium question — practise powers of coefficients carefully.",
+    "Le Chatelier prediction tables (concentration/pressure/temperature) appear as both short and long questions."
+  ],
+  "summary": "Equilibrium is quantified by Kc (and Kp), and its position responds predictably to concentration, pressure and temperature stresses per Le Chatelier."
+}

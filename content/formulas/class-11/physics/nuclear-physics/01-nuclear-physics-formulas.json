@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Nuclear Physics",
+  "unitSlug": "nuclear-physics",
+  "notes": [
+    "- **Nucleus:** $R=R_0A^{1/3}$, $R_0=1.2\\times10^{-15}$ m; $\\rho=\\dfrac{M}{\\frac43\\pi R^{3}}$; $A=Z+N$.",
+    "- **Mass-energy:** $E=mc^{2}$; $\\Delta E=\\Delta m c^{2}$; $1\\ \\text{u}=931.5\\ \\text{MeV}=1.66\\times10^{-27}$ kg.",
+    "- **Mass defect:** $\\Delta m=Zm_p+(A-Z)m_n-M$; **binding energy** $BE=\\Delta m c^{2}$; $BE/A$ per nucleon.",
+    "- **Packing fraction:** $\\dfrac{\\Delta m}{A}$ (mass defect per nucleon).",
+    "- **Radioactive decay (if asked):** $N=N_0e^{-\\lambda t}$; $T_{1/2}=\\dfrac{0.693}{\\lambda}$; $E=(\\Delta m)c^{2}$ per decay.",
+    "- **Pair production:** $\\gamma\\to e^{-}+e^{+}$, threshold $2m_ec^{2}=1.02$ MeV.",
+    "- **Fission energy:** $\\Delta E\\approx200$ MeV per ²³⁵U fission; **fusion** D + T → ⁴He + n + 17.6 MeV.",
+    "- **Number of nuclei:** $N=\\dfrac{m}{M_{\\rm molar}}\\times N_A$; $N_A=6.022\\times10^{23}$ mol⁻¹."
+  ],
+  "formulas": [
+    "$R=R_0A^{1/3}$",
+    "$E=mc^{2}$, $\\Delta E=\\Delta m c^{2}$",
+    "$BE=\\Delta m c^{2}$",
+    "$1\\ \\text{u}=931.5\\ \\text{MeV}$",
+    "$\\rho\\approx2.3\\times10^{17}\\ \\text{kg m}^{-3}$"
+  ],
+  "keyPoints": [
+    "Binding energy per nucleon measures nuclear stability.",
+    "1 u = 931.5 MeV; use it for quick conversions.",
+    "Fusion releases energy for light nuclei; fission for heavy ones."
+  ],
+  "confusion": [
+    "❌ 'Mass is destroyed in nuclear reactions.' ✅ Mass-energy is conserved; a small mass appears as energy (Δm c²).",
+    "❌ 'BE/A increases with A.' ✅ It rises to a peak at Fe-56 (~8.8 MeV) and then falls.",
+    "❌ 'Nuclear density grows with A.' ✅ R ∝ A^{1/3} keeps the density constant."
+  ]
+}

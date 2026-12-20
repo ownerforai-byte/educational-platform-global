@@ -1,0 +1,35 @@
+{
+  "title": "Class 12 Chemistry — Hydrocarbons Study Guide",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "hydrocarbons-study-guide",
+  "topicTitle": "Hydrocarbons",
+  "relevance": 100,
+  "notes": [
+    "Hydrocarbons contain only carbon and hydrogen and are classified as alkanes (CₙH₂ₙ₊₂), alkenes (CₙH₂ₙ), alkynes (CₙH₂ₙ₋₂) and arenes. The shift from sp³ to sp² to sp hybridisation controls geometry (109.5°, 120°, 180°), bond length and acidity, and explains why each family prefers a different reaction type: substitution for alkanes, addition for unsaturated chains, and electrophilic substitution for benzene.",
+    "Nomenclature follows IUPAC: pick the longest chain that contains the maximum number of multiple bonds, number it so the first double/triple bond gets the lowest locant, then cite substituents alphabetically. A compound like CH₃-CH(CH₃)-C(CH₃)=CH-CH₃ is named 2,3-dimethylpent-2-ene after checking locant sets.",
+    "Preparations worth memorising: methane from sodium acetate + soda lime ($CH_3COONa+NaOH\\xrightarrow{CaO,\\Delta}CH_4+Na_2CO_3$); ethene by dehydration of ethanol (conc. H₂SO₄, 170 °C); alkynes from calcium carbide + water ($CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2$) or from vicinal dihalides by double dehydrohalogenation (alc. KOH).",
+    "Markovnikov's rule follows carbocation stability: in HX addition the proton lands so that the more stable (more substituted) cation forms. Propene + HBr gives 2-bromopropane. With peroxides, HBr instead adds through the more stable radical, giving 1-bromopropane — the anti-Markovnikov or Kharasch effect, seen only with HBr.",
+    "Alkyne chemistry: terminal alkynes lose their acidic sp C–H to strong bases forming acetylides ($HC≡CH+2[Ni]$ or $2Na$ → sodium acetylide routes to longer chains); hydration with dilute H₂SO₄/HgSO₄ gives acetaldehyde from ethyne and ketones from higher alkynes (Markovnikov, via enol tautomerism); ozonolysis (O₃ then Zn/H₂O) cleaves C=C or C≡C into carbonyl/carboxyl fragments — a classic structure-determination tool.",
+    "Degree of unsaturation, $DoU=\\dfrac{2C+2-H}{2}$ (add N, subtract halogens as H), counts rings plus π-bonds. C₆H₆ → DoU 4 (benzene ring); C₄H₆ → 2. Combustion analysis: g C = m(CO₂)·(12/44), g H = m(H₂O)·(2/18); for 4.4 g CO₂ + 1.8 g H₂O, C:H mole ratio = 0.1:0.2 = 1:2 → empirical formula CH₂.",
+    "Benzene's aromatic character: planar sp² ring with six delocalised π-electrons satisfying Hückel's 4n+2 rule; equal C–C bond lengths of 139 pm and resonance energy ≈ 150 kJ mol⁻¹. Addition would destroy aromaticity, so benzene reacts by electrophilic substitution — nitration (conc. HNO₃/H₂SO₄ → nitrobenzene), halogenation (Br₂/FeBr₃), Friedel–Crafts alkylation and acylation.",
+    "Exam checks: state the rule (Markovnikov/peroxide) before drawing products; keep the peroxide effect only for HBr; count DoU before proposing structures from molecular formulae; and balance every equation — for example $C_2H_4+3O_2\\rightarrow2CO_2+2H_2O$ and $2C_6H_6+15O_2\\rightarrow12CO_2+6H_2O$."
+  ],
+  "formulas": [
+    "$DoU=\\dfrac{2C+2+N-H-X}{2}$",
+    "$C_nH_{2n+2}$ (alkane), $C_nH_{2n}$ (alkene), $C_nH_{2n-2}$ (alkyne)",
+    "$CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2$"
+  ],
+  "keyPoints": [
+    "Markovnikov = carbocation route; peroxide effect (HBr only) = radical, anti-Markovnikov.",
+    "Acidity of C–H: sp (alkyne) > sp² (alkene) > sp³ (alkane).",
+    "Benzene substitutes rather than adds because addition destroys 150 kJ mol⁻¹ of aromatic stabilisation.",
+    "DoU counts rings and π-bonds; combustion data fixes the empirical formula."
+  ],
+  "practiceQuestions": [
+    "Propene reacts with HBr (a) without peroxide and (b) with peroxide. Give both products and mechanisms.",
+    "Calculate the degree of unsaturation of C₇H₈ and suggest what it could contain.",
+    "A hydrocarbon gives 8.8 g CO₂ and 3.6 g H₂O on complete combustion. Find its empirical formula (C=12, H=1, O=16).",
+    "Why does benzene not decolourise bromine water, but ethene does?"
+  ],
+  "summary": "Hydrocarbons are organised by hybridisation: alkanes substitute, alkenes/alkynes add by carbocation or radical rules, and benzene preserves its aromatic ring through substitution."
+}

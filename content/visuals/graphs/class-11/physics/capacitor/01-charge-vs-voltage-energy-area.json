@@ -1,0 +1,72 @@
+{
+  "title": "Charge against voltage — the area gives the energy stored",
+  "unitSlug": "capacitor",
+  "topicSlug": "energy-of-charged-capacitor",
+  "topicTitle": "Energy of charged capacitor",
+  "relevance": 88,
+  "notes": [
+    "For a capacitor $q=CV$, so the graph of charge against potential difference is a **straight line through the origin** with slope equal to the capacitance.",
+    "**Read the graph (C = 2 µF):** at $V=50$ V, $q=100\\ \\mu\\text{C}$; at 100 V, $q=200\\ \\mu\\text{C}$. Slope $=\\dfrac{200\\ \\mu\\text{C}}{100\\ \\text{V}}=2\\ \\mu\\text{F}$ ✓.",
+    "**Area under the graph** is the energy stored: $U=\\int q\\,dV=\\tfrac12qV=\\tfrac12(200\\times10^{-6})(100)=0.01\\ \\text{J}$ — a triangle, hence the factor ½.",
+    "**Why the ½:** while charging, the voltage rises from 0 to V, so the *average* voltage is V/2; the battery supplies qV but only half is stored, the other half appearing as heat in the wires."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "q against V for a capacitor — slope = C, area = ½qV",
+    "xLabel": "Potential difference V",
+    "yLabel": "Charge q",
+    "xUnit": "V",
+    "yUnit": "µC",
+    "curve": {
+      "type": "straight line through the origin (q = CV, slope C)"
+    },
+    "peak": {
+      "x": 100,
+      "y": 200,
+      "label": "V = 100 V → q = 200 µC for C = 2 µF; area = ½qV = 0.01 J"
+    },
+    "points": [
+      {
+        "x": 25,
+        "y": 50
+      },
+      {
+        "x": 50,
+        "y": 100
+      },
+      {
+        "x": 75,
+        "y": 150
+      },
+      {
+        "x": 100,
+        "y": 200
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Energy = area of the rectangle qV.' ✅ It is the triangle ½qV, because V grows from zero during charging.",
+    "❌ 'The slope is 1/C.' ✅ Slope = C (q/V).",
+    "❌ 'A curved q–V graph means a non-linear capacitor.' ✅ Ideal capacitors are linear; the curve would indicate a voltage-dependent dielectric."
+  ],
+  "keyPoints": [
+    "q–V graph: straight line of slope C.",
+    "Area under the graph = ½qV = energy stored.",
+    "The battery supplies qV; half is stored, half is lost as heat."
+  ],
+  "importantStatements": [
+    "For a capacitor the charge is proportional to the potential difference, $q=CV$; the area under the q–V graph is the energy stored, $U=\\frac12qV=\\frac12CV^{2}=\\frac{q^{2}}{2C}$."
+  ],
+  "formulas": [
+    "$q=CV$",
+    "$U=\\tfrac12qV=\\tfrac12CV^{2}$",
+    "$\\text{area}=\\tfrac12\\times\\text{base}\\times\\text{height}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the capacitance and the energy stored at 75 V.",
+    "Why is the energy the area of a triangle and not a rectangle?",
+    "Sketch the q–V graph after a dielectric K = 3 is inserted (isolated capacitor)."
+  ],
+  "summary": "Charge grows linearly with voltage; the area of the resulting triangle is the stored energy ½qV = ½CV²."
+}

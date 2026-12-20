@@ -1,0 +1,19 @@
+{
+  "title": "Limits and Continuity (XII) — Worked Examples",
+  "unitSlug": "limits-and-continuity",
+  "topicSlug": "limits-and-continuity-worked-examples",
+  "topicTitle": "Worked examples on standard limits, indeterminate forms, continuity and differentiability",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (0/0 with trig).** $\\lim_{x\\to0}\\frac{1 - \\cos 4x}{x^2}$: use $1 - \\cos\\theta = 2\\sin^2\\frac{\\theta}{2}$: $\\frac{2\\sin^2 2x}{x^2} = 2\\left(\\frac{\\sin 2x}{x}\\right)^2 = 2 \\cdot 4 = 8$ (also $\\frac{k^2}{2} = 8$ for $k = 4$).",
+    "**Example 2 (∞/∞ with irrationals).** $\\lim_{x\\to\\infty}\\frac{\\sqrt{4x^2+1}}{x+3}$: divide by $x$: $\\frac{\\sqrt{4 + 1/x^2}}{1 + 3/x} \\to 2$.",
+    "**Example 3 (0·∞).** $\\lim_{x\\to0^+} x\\ln x$: rewrite $\\frac{\\ln x}{1/x}$ as $\\infty/\\infty$-form, isolate the dominant behaviour: with $t = 1/x \\to \\infty$, $-\\frac{\\ln t}{t} \\to 0$ (log grows slower than any power). Answer 0.",
+    "**Example 4 (1^∞ via logs).** $\\lim_{x\\to0}\\left(\\frac{1 + x}{1 - x}\\right)^{1/x}$: base $\\to 1$, exponent $\\to \\infty$. $\\ln L = \\lim\\frac{\\ln(1+x) - \\ln(1-x)}{x} = 1 - (-1) = 2$, so $L = e^2$.",
+    "**Example 5 (0^0).** $\\lim_{x\\to0^+} x^x$: $\\ln L = \\lim x\\ln x = 0$ (Example 3), so $L = e^0 = 1$.",
+    "**Example 6 (continuity parameter, product form).** $f(x) = \\frac{x^2 - 4}{x - 2}$ has a removable hole: $f(2)$ undefined but limit 4. Define $f(2) = 4$ and it becomes continuous: classification as removable.",
+    "**Example 7 (differentiability demands both conditions).** $f(x) = \\begin{cases} x \\sin\\frac1x & x \\ne 0 \\\\ 0 & x = 0\\end{cases}$: continuous at 0 ($|f| \\le |x|$), but $f'(0) = \\lim\\frac{h\\sin(1/h)}{h} = \\lim\\sin\\frac1h$ does not exist (oscillates): continuous but NOT differentiable.",
+    "**Example 8 (matching m and c).** For differentiability at 2 of $\\begin{cases} x^2 & x \\le 2 \\\\ mx + c & x > 2\\end{cases}$: continuity $4 = 2m + c$; derivative $4 = m$; so $m = 4$, $c = -4$."
+  ],
+  "type": "example",
+  "order": 1
+}

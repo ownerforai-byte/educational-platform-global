@@ -1,0 +1,76 @@
+{
+  "title": "ln[A] against time — the straight line that proves first order",
+  "unitSlug": "chemical-kinetics",
+  "topicSlug": "ln-concentration-vs-time",
+  "topicTitle": "First order integrated rate law graph",
+  "relevance": 88,
+  "notes": [
+    "For a first order reaction $\\ln[A]=\\ln[A]_0-kt$, so a plot of $\\ln[A]$ against time is a **straight line with slope $-k$** and intercept $\\ln[A]_0$.",
+    "**Read the graph (k = 0.0693 min⁻¹, [A]₀ = 1.0 M so ln[A]₀ = 0):** after 10 min, $\\ln[A]=-0.693$; after 20 min, $\\ln[A]=-1.386$. Slope $=\\dfrac{-1.386-0}{20-0}=-0.0693=-k$ ✓.",
+    "**Each equal time interval drops ln[A] by the same amount:** the concentration itself halves every 10 min (1.0 → 0.5 → 0.25 → 0.125 M), i.e. one half-life per 10 min.",
+    "**Contrast:** for a zero order reaction the $[A]$–$t$ plot (not ln[A]–$t$) is straight; for second order the $1/[A]$–$t$ plot is straight. Which plot is linear identifies the order."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "ln[A] against t for a first order reaction — slope = −k",
+    "xLabel": "Time t",
+    "yLabel": "ln[A]",
+    "xUnit": "min",
+    "yUnit": "ln(mol L⁻¹)",
+    "curve": {
+      "type": "straight line falling from (0, 0) with slope −k = −0.0693 min⁻¹"
+    },
+    "peak": {
+      "x": 20,
+      "y": -1.386,
+      "label": "t = 20 min → ln[A] = −1.386, i.e. [A] = 0.25 M (two half-lives); slope = −k = −0.0693 min⁻¹"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": -0.347
+      },
+      {
+        "x": 10,
+        "y": -0.693
+      },
+      {
+        "x": 15,
+        "y": -1.04
+      },
+      {
+        "x": 20,
+        "y": -1.386
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'A first order reaction gives a curved [A]–t graph but the ln plot is also curved.' ✅ ln[A]–$t$ is exactly straight; curvature means the order is not one.",
+    "❌ 'The slope equals k.' ✅ Slope equals −k (ln[A] decreases with time); take the magnitude for k.",
+    "❌ 'Halving the concentration halves the rate constant.' ✅ k depends only on temperature (and catalyst), never on concentration."
+  ],
+  "keyPoints": [
+    "Straight ln[A]–t graph ⇒ first order; slope = −k.",
+    "Intercept is ln[A]₀.",
+    "Equal time steps cause equal drops in ln[A] (constant half-life)."
+  ],
+  "importantStatements": [
+    "For a first order reaction $\\ln[A]=\\ln[A]_0-kt$; the plot of $\\ln[A]$ vs $t$ is a straight line of slope $-k$ and intercept $\\ln[A]_0$, and the half-life $t_{1/2}=\\frac{0.693}{k}$ is independent of the initial concentration."
+  ],
+  "formulas": [
+    "$\\ln[A]=\\ln[A]_0-kt$",
+    "$k=\\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]}$",
+    "$t_{1/2}=\\dfrac{0.693}{k}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find k and confirm the half-life read off the line.",
+    "If [A]₀ = 2.0 M, what is the intercept of the same straight line?",
+    "Sketch how the graph would change if the temperature (and hence k) were doubled."
+  ],
+  "summary": "ln[A] falls linearly with time for a first order reaction; the slope gives −k and the constant spacing confirms a concentration-independent half-life."
+}

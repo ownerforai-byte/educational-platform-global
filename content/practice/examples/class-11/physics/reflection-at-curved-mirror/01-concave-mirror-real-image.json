@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — concave mirror: real, inverted image and its magnification",
+  "unitSlug": "reflection-at-curved-mirror",
+  "topicSlug": "mirror-formula",
+  "topicTitle": "Mirror formula",
+  "relevance": 92,
+  "notes": [
+    "**Question:** An object $4.0\\ \\text{cm}$ tall stands $18\\ \\text{cm}$ in front of a concave mirror of focal length $12\\ \\text{cm}$. Find the position, nature, magnification and size of the image.",
+    "**Given →** $f=-12\\ \\text{cm}$ (concave), $u=-18\\ \\text{cm}$, $h=+4.0\\ \\text{cm}$.",
+    "**Formula →** $\\dfrac1v+\\dfrac1u=\\dfrac1f$; $m=-\\dfrac vu=\\dfrac{h'}{h}$.",
+    "**Working →** $\\dfrac1v=\\dfrac1f-\\dfrac1u=\\dfrac{1}{-12}-\\dfrac{1}{-18}=\\dfrac{-3+2}{36}=-\\dfrac{1}{36}\\Rightarrow v=-36\\ \\text{cm}$.\n$m=-\\dfrac{-36}{-18}=-2$; $h'=mh=-2\\times4.0=-8.0\\ \\text{cm}$.",
+    "**Answer →** image at $\\mathbf{36\\ \\text{cm}}$ in front of the mirror; **real, inverted, magnified twice**, $8.0\\ \\text{cm}$ tall.",
+    "**Check →** the object lies between C (24 cm) and F (12 cm)… here u = 18 cm lies between C and F, so the image should be beyond C and magnified — exactly what $v=-36$ cm gives."
+  ],
+  "type": "example",
+  "order": 1
+}

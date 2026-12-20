@@ -1,0 +1,46 @@
+{
+  "title": "Antibody response to an antigen (primary vs secondary)",
+  "unitSlug": "human-health-and-diseases",
+  "topicSlug": "antigens-and-antibodies-immune-response",
+  "topicTitle": "Antigens and antibodies, immune response",
+  "relevance": 90,
+  "notes": [
+    "After the first exposure to an antigen, antibody titre rises slowly and then falls (IgM first, then IgG): the **primary response**. After a second exposure the rise is faster, higher and lasts longer: the **secondary response**, because memory B and T cells are already present. The graph plots log antibody titre against time after each injection.",
+    "Typical figures: the peak of the primary response comes after days to a couple of weeks with a modest titre; the secondary peak comes within a few days and can be 10–100× higher. This is exactly the principle of vaccination (give a harmless antigen or a booster so the body is already primed) and of antivenom (passive, immediate but short-lived).",
+    "On the graph, mark the first injection, the lag phase, the primary peak, the second injection and the much higher secondary peak, with the dashed line showing what would happen without a booster (decline)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Antibody titre: primary vs secondary response",
+    "xLabel": "Time after exposure",
+    "yLabel": "Antibody titre (log)",
+    "xUnit": "days",
+    "yUnit": "arbitrary units",
+    "curve": {
+      "type": "double-peak",
+      "x0": 14,
+      "y0": 20
+    },
+    "peak": {
+      "x": 21,
+      "y": 400,
+      "label": "Secondary peak (memory cells)"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Primary response: slow, low, short",
+    "Secondary response: fast, high, long",
+    "Memory cells are the reason",
+    "IgM appears before IgG in the primary response"
+  ],
+  "formulas": [
+    "Titre = reciprocal of the highest dilution that still shows activity"
+  ],
+  "confusion": [
+    "The secondary response is not caused by more antigen; it is caused by memory cells",
+    "Passive immunity (antiserum) skips both responses and is short-lived"
+  ],
+  "summary": "First antigen exposure gives a slow low primary antibody response; a booster gives a fast high secondary response thanks to memory cells."
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Critical angle against refractive index",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "topicSlug": "total-internal-reflection",
+  "topicTitle": "Total internal reflection",
+  "relevance": 86,
+  "notes": [
+    "The critical angle obeys $\\sin C=\\dfrac1n$, so as n increases, C decreases. The graph of C against n is a decreasing curve; at $n=1$ (no denser medium) $C=90°$ — no refraction at all.",
+    "**Read the graph:** water (1.33) → $48.8°$; ordinary glass (1.5) → $41.8°$; diamond (2.42) → $24.4°$.",
+    "**Consequence:** the high index of diamond gives such a small critical angle that most light entering it suffers TIR several times before escaping — the origin of its \"fire\" and sparkle.",
+    "**Optical fibres:** core glass with higher n than the cladding (n slightly lower) gives C ≈ 80° for the pair, so rays travelling near the axis are totally internally reflected for kilometres."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "C = sin⁻¹(1/n) — critical angle falls as n rises",
+    "xLabel": "Refractive index n",
+    "yLabel": "Critical angle C",
+    "xUnit": "dimensionless",
+    "yUnit": "°",
+    "curve": {
+      "type": "decreasing inverse-sine curve — C = sin⁻¹(1/n)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 90,
+      "label": "n = 1 → C = 90°; n = 2 → C = 30°; n = 2.42 (diamond) → C = 24.4°"
+    },
+    "points": [
+      {
+        "x": 1,
+        "y": 90
+      },
+      {
+        "x": 1.33,
+        "y": 48.8
+      },
+      {
+        "x": 1.5,
+        "y": 41.8
+      },
+      {
+        "x": 2,
+        "y": 30
+      },
+      {
+        "x": 2.42,
+        "y": 24.4
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'C increases with n.' ✅ It decreases: sin C = 1/n.",
+    "❌ 'C exists for n < 1.' ✅ n of any material relative to vacuum is ≥ 1; for rarer → denser there is no critical angle.",
+    "❌ 'A larger critical angle means stronger TIR.' ✅ A smaller C means TIR happens more easily (for more incidence angles)."
+  ],
+  "keyPoints": [
+    "sin C = 1/n; C falls as n rises.",
+    "Water 48.8°, glass 41.8°, diamond 24.4°.",
+    "A small critical angle (large n) means TIR occurs over a wide range of angles."
+  ],
+  "importantStatements": [
+    "For total internal reflection from a medium of refractive index n into a rarer medium, the critical angle is $\\sin C = 1/n$; the higher the refractive index, the smaller the critical angle and the easier is total internal reflection."
+  ],
+  "formulas": [
+    "$\\sin C=\\dfrac1n$",
+    "$n=\\dfrac{1}{\\sin C}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the critical angle for n = 1.7.",
+    "Why does diamond sparkle more than glass?",
+    "Sketch the graph if C is plotted against 1/n."
+  ],
+  "summary": "The critical angle decreases as the refractive index increases: sin C = 1/n."
+}

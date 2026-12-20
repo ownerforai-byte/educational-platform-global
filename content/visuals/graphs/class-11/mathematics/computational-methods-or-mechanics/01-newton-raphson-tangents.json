@@ -1,0 +1,149 @@
+{
+  "title": "Newton-Raphson iteration — following tangents to a root",
+  "unitSlug": "computational-methods-or-mechanics",
+  "topicSlug": "numerical-computation",
+  "topicTitle": "Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+  "relevance": 90,
+  "notes": [
+    "Start at $x_0$; draw the tangent at $(x_0, f(x_0))$; where it meets the x-axis is $x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)}$. Repeat: each tangent intersection jumps closer to the root $\\alpha$.",
+    "For $f(x) = x^3 - x - 1$ from $x_0 = 1.5$: $x_1 \\approx 1.3478$, $x_2 \\approx 1.3252$, $x_3 \\approx 1.3247$ ≈ the root. The number of correct decimals roughly doubles each step (quadratic convergence).",
+    "If $f'(x_n)$ is close to 0 the tangent is nearly horizontal and the next point flies far away: the picture shows why Newton can diverge while bisection cannot.",
+    "Bisection on the same picture: keep halving the bracket where the sign changes; slower but guaranteed."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Tangents from x₀ = 1.5 converging to the root of x³ − x − 1",
+    "xLabel": "x",
+    "yLabel": "f(x) = x³ − x − 1",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "cubic curve crossing the x-axis near x ≈ 1.3247; tangent at x₀ = 1.5 meets the axis at x₁ ≈ 1.3478; tangent at x₁ meets at x₂ ≈ 1.3252",
+      "x0": 1.5,
+      "y0": 0.875
+    }
+  },
+  "confusion": [
+    "The tangent is drawn at the CURRENT point, not through the root.",
+    "Convergence is local: a bad $x_0$ can jump across the root or diverge."
+  ],
+  "keyPoints": [
+    "$x_{n+1} = x_n - f/f'$.",
+    "Quadratic convergence near the root.",
+    "Fails when $f' \\approx 0$."
+  ],
+  "importantStatements": [
+    "Newton-Raphson is the tangent-line approximation: solve $f(x_n) + f'(x_n)(x - x_n) = 0$ for $x$."
+  ],
+  "examples": [
+    "$\\sqrt{a}$: $f = x^2 - a$ gives $x_{n+1} = \\frac12\\left(x_n + \\frac{a}{x_n}\\right)$."
+  ],
+  "universalFacts": [
+    "For simple roots the error satisfies $e_{n+1} \\approx \\frac{f''(\\alpha)}{2f'(\\alpha)}e_n^2$."
+  ],
+  "formulas": [
+    "$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+    "Bisection: $|x_n - \\alpha| \\le \\dfrac{b - a}{2^n}$"
+  ],
+  "practice": [
+    "Run one iteration of $\\sqrt5$ from $x_0 = 2$.",
+    "Explain from the picture why a near-horizontal tangent is dangerous."
+  ],
+  "practiceQuestions": [
+    "Why does Newton need $f' \\ne 0$?",
+    "Why is bisection slower but safer?",
+    "What happens if the root is a double root?"
+  ],
+  "examNotes": [
+    "Show the iteration formula, the substitution and the updated value for each step.",
+    "State the error bound for bisection when asked."
+  ],
+  "examShortTricks": [
+    "Use $x_{n+1} = \\frac12\\left(x_n + \\frac{a}{x_n}\\right)$ for square roots.",
+    "Stop when consecutive values agree to the required decimals."
+  ],
+  "specialNotes": [
+    "Two iterations are usually enough for a board-level numerical answer."
+  ],
+  "importantNotes": [
+    "The sketch is schematic; the iterates quoted come from the formula."
+  ],
+  "importantConcepts": [
+    "Iteration",
+    "Tangent line",
+    "Bracket and sign change",
+    "Convergence order"
+  ],
+  "importantTasks": [
+    "Verify the bracket has a sign change.",
+    "Keep enough decimals during iteration, round only at the end."
+  ],
+  "mcs": [
+    {
+      "question": "Newton-Raphson formula is",
+      "options": [
+        "$x_{n+1} = x_n + \\frac{f}{f'}$",
+        "$x_{n+1} = x_n - \\frac{f}{f'}$",
+        "$x_{n+1} = x_n - \\frac{f'}{f}$",
+        "$x_{n+1} = \\frac{x_n}{f}$"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Bisection needs",
+      "options": [
+        "A good initial guess only",
+        "A sign change on the bracket",
+        "The derivative",
+        "An even number of intervals"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "For a simple root, Newton's convergence is",
+      "options": ["Linear", "Quadratic", "Constant", "Divergent"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Newton-Raphson formula is",
+      "options": [
+        "$x_{n+1} = x_n + \\frac{f}{f'}$",
+        "$x_{n+1} = x_n - \\frac{f}{f'}$",
+        "$x_{n+1} = x_n - \\frac{f'}{f}$",
+        "$x_{n+1} = \\frac{x_n}{f}$"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Bisection needs",
+      "options": [
+        "A good initial guess only",
+        "A sign change on the bracket",
+        "The derivative",
+        "An even number of intervals"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "For a simple root, Newton's convergence is",
+      "options": ["Linear", "Quadratic", "Constant", "Divergent"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Apply Newton-Raphson to $x^2 - 5 = 0$ from $x_0 = 2$ for two steps.",
+      "steps": [
+        "$x_{n+1} = x_n - \\frac{x_n^2 - 5}{2x_n} = \\frac12\\left(x_n + \\frac{5}{x_n}\\right)$.",
+        "$x_1 = \\frac12(2 + 2.5) = 2.25$.",
+        "$x_2 = \\frac12(2.25 + 2.2222) = 2.2361$.",
+        "$\\sqrt5 = 2.23607$: two steps already give 4 correct decimals."
+      ],
+      "answer": "$x_2 \\approx 2.2361 \\approx \\sqrt5$."
+    }
+  ],
+  "summary": "Newton-Raphson replaces the curve by its tangent at the current point and jumps to the tangent's x-intercept, converging quadratically near a simple root but failing where the tangent is nearly flat."
+}

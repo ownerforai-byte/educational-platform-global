@@ -83,11 +83,11 @@ export function ReferralsView() {
           <Gift className="h-6 w-6" /> Referrals
         </h1>
         <p className="text-sm text-muted-foreground">
-          Invite a friend. When they sign up with your code, you both get{" "}
+          Refer a friend and get{" "}
           <span className="font-semibold text-foreground">
-            {data ? data.rewardPerReferral : 500} sparks
-          </span>
-          .
+            {data ? data.rewardPerReferral : 100} sparks
+          </span>{" "}
+          each for Veer AI and tier content.
         </p>
       </header>
 

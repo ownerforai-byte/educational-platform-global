@@ -1,0 +1,71 @@
+{
+  "title": "Magnetic field against distance from a straight current-carrying wire",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "topicSlug": "",
+  "topicTitle": "Biot-Savart law and its applications (straight wire, circular loop, solenoid)",
+  "relevance": 88,
+  "notes": [
+    "For a long straight wire, Ampere's law gives $B=\\dfrac{\\mu_0I}{2\\pi r}$: the field is directly proportional to the current and inversely proportional to the distance — a **1/r** curve, not 1/r².",
+    "**Read the graph (I = 10 A):** $r=5$ cm → $4\\times10^{-5}$ T; $10$ cm → $2\\times10^{-5}$ T; $20$ cm → $1\\times10^{-5}$ T; $40$ cm → $0.5\\times10^{-5}$ T. **Doubling r halves B.**",
+    "**Compare with Earth's field** ($4\\times10^{-5}$ T): at 5 cm from a 10 A wire the field already exceeds the Earth's horizontal component — that is why a compass needle deflects beside a current-carrying wire (Oersted's experiment).",
+    "**Shape:** the field lines are concentric circles around the wire (right-hand grip rule), and the magnitude falls off algebraically — never becoming sharply zero as the 1/r² law would."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "B = μ₀I/(2πr) — field falls as 1/r",
+    "xLabel": "Distance r from the wire",
+    "yLabel": "Magnetic field B",
+    "xUnit": "cm",
+    "yUnit": "T",
+    "curve": {
+      "type": "inverse curve (B ∝ 1/r)"
+    },
+    "peak": {
+      "x": 10,
+      "y": 0.00002,
+      "label": "r = 10 cm → B = 2 × 10⁻⁵ T for I = 10 A"
+    },
+    "points": [
+      {
+        "x": 5,
+        "y": 0.00004
+      },
+      {
+        "x": 10,
+        "y": 0.00002
+      },
+      {
+        "x": 20,
+        "y": 0.00001
+      },
+      {
+        "x": 40,
+        "y": 0.000005
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The field falls as 1/r².' ✅ For an infinite straight wire B ∝ 1/r.",
+    "❌ 'B is along the wire.' ✅ B is perpendicular to the wire, circulating around it.",
+    "❌ 'B is independent of the current.' ✅ B ∝ I."
+  ],
+  "keyPoints": [
+    "B = μ₀I/(2πr): B ∝ I and B ∝ 1/r.",
+    "Doubling the distance halves the field.",
+    "Field lines are concentric circles around the wire."
+  ],
+  "importantStatements": [
+    "The magnetic field near an infinitely long straight current-carrying wire is $B=\\frac{\\mu_0I}{2\\pi r}$ directed along the concentric circles around the wire: it is proportional to the current and inversely proportional to the distance."
+  ],
+  "formulas": [
+    "$B=\\dfrac{\\mu_0I}{2\\pi r}$",
+    "$\\mu_0=4\\pi\\times10^{-7}\\ \\text{T m A}^{-1}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find B at 25 cm for I = 10 A.",
+    "At what distance is B = 1 × 10⁻⁵ T?",
+    "What happens to B if the current is doubled and the distance halved?"
+  ],
+  "summary": "The field of a straight wire is B = μ₀I/2πr — proportional to the current and falling as 1/r with distance."
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Temperature against time for two bodies reaching thermal equilibrium",
+  "unitSlug": "heat-and-temperature",
+  "topicSlug": "meaning-of-thermal-equilibrium-and-zeroth-law-of-thermodynamics",
+  "topicTitle": "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+  "relevance": 90,
+  "notes": [
+    "When a hot body and a cold body are placed in thermal contact, heat flows from the hotter to the colder one. The hot body cools and the cold body warms, and the **gap between them shrinks**.",
+    "**Read the graph:** the hot body starts at $80°$C and the cold one at $20°$C; after about 8 minutes both settle at $50°$C and stay there. That flattening is **thermal equilibrium** — net heat flow becomes zero.",
+    "The approach is exponential — fast at first (large $\\Delta T$) and then slower, because the rate of heat transfer is proportional to the temperature difference (Newton's law of cooling).",
+    "**Zeroth law link:** if a thermometer C is in equilibrium with the bath (same $50°$C) then the thermometer reads the bath's temperature and any two such bodies are in equilibrium with each other."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Hot and cold bodies approaching a common equilibrium temperature",
+    "xLabel": "Time",
+    "yLabel": "Temperature",
+    "xUnit": "s",
+    "yUnit": "°C",
+    "curve": {
+      "type": "two exponential curves converging to the same horizontal asymptote"
+    },
+    "peak": {
+      "x": 0,
+      "y": 80,
+      "label": "Hot body starts at 80 °C; cold body at 20 °C"
+    },
+    "points": [
+      {
+        "x": 0,
+        "hot": 80,
+        "cold": 20
+      },
+      {
+        "x": 2,
+        "hot": 66,
+        "cold": 34
+      },
+      {
+        "x": 4,
+        "hot": 57,
+        "cold": 43
+      },
+      {
+        "x": 6,
+        "hot": 52,
+        "cold": 48
+      },
+      {
+        "x": 8,
+        "hot": 50,
+        "cold": 50
+      },
+      {
+        "x": 10,
+        "hot": 50,
+        "cold": 50
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The bodies stop exchanging energy at equilibrium.' ✅ Molecular exchange continues in both directions at equal rates — there is no *net* flow.",
+    "❌ 'The final temperature is always the average.' ✅ It depends on the masses and specific heats: ∑mcT is conserved, not the mean temperature.",
+    "❌ 'Equilibrium means equal heat.' ✅ It means equal temperature."
+  ],
+  "keyPoints": [
+    "Heat flows hot → cold and stops when temperatures equalise.",
+    "The approach to equilibrium is exponential (faster at large ΔT).",
+    "At equilibrium there is no net heat flow — yet molecular exchange continues."
+  ],
+  "importantStatements": [
+    "Two bodies in thermal contact exchange heat until their temperatures become equal; the final temperature lies between the initial values and is fixed by $m_1c_1(T_1-T_{\\rm f})=m_2c_2(T_{\\rm f}-T_2)$."
+  ],
+  "formulas": [
+    "Heat lost $=\\ m_1c_1(T_1-T_{\\rm f})$",
+    "Heat gained $=\\ m_2c_2(T_{\\rm f}-T_2)$",
+    "$m_1c_1(T_1-T_{\\rm f})=m_2c_2(T_{\\rm f}-T_2)$"
+  ],
+  "practiceQuestions": [
+    "Read the equilibrium temperature from the graph and verify it with the heat equation for 1 kg of water at 80 °C and 1 kg at 20 °C.",
+    "Why does the cold curve rise steeply at first and then flatten?",
+    "Sketch the graph if the hot body has 10 times the mass of the cold one."
+  ],
+  "summary": "Hot and cold bodies in contact approach a common temperature exponentially; when the curves meet and flatten, thermal equilibrium has been reached."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — transformer turns ratio, current and efficiency",
+  "unitSlug": "alternating-current",
+  "topicSlug": "",
+  "topicTitle": "Transformer — principle, types, and losses",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A step-down transformer connected to a $240\\ \\text{V}$ mains supplies $60\\ \\text{V}$ to a device drawing $4.0\\ \\text{A}$. The primary has $1200$ turns. Find (a) the number of secondary turns, (b) the primary current assuming 100% efficiency, (c) the output power, and (d) the efficiency if the actual primary current is $1.05\\ \\text{A}$.",
+    "**Given →** $V_p=240$ V, $V_s=60$ V, $I_s=4.0$ A, $N_p=1200$, actual $I_p=1.05$ A.",
+    "**Formula →** $\\dfrac{N_s}{N_p}=\\dfrac{V_s}{V_p}$; ideal $I_p=\\dfrac{V_sI_s}{V_p}$; $\\eta=\\dfrac{V_sI_s}{V_pI_p}\\times100\\%$.",
+    "**Working (a) →** $N_s=1200\\times\\dfrac{60}{240}=300$ turns.\n**Working (b) →** $I_p=\\dfrac{60\\times4.0}{240}=1.00$ A.\n**Working (c) →** $P_{\\rm out}=V_sI_s=60\\times4.0=240$ W.\n**Working (d) →** $P_{\\rm in}=240\\times1.05=252$ W; $\\eta=\\dfrac{240}{252}\\times100\\%=95.2\\%$.",
+    "**Answer →** (a) $N_s=\\mathbf{300}$ turns (step-down, ratio 4:1); (b) $I_p=\\mathbf{1.00\\ \\text{A}}$ (ideal); (c) $P_{\\rm out}=\\mathbf{240\\ \\text{W}}$; (d) efficiency $\\mathbf{95.2\\%}$, so about 12 W is lost to copper heating, eddy currents and hysteresis in the core.",
+    "**Comment →** the transformer steps the voltage **down** by 4 and the current **up** by 4 — power is conserved, not amplified."
+  ],
+  "type": "example",
+  "order": 2
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Formula Sheet — Magnetism and Magnetic Effect of Current",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "notes": [
+    "- **Lorentz force:** $\\vec F=q(\\vec v\\times\\vec B)$, $F=qvB\\sin\\theta$; on a wire $F=BIL\\sin\\theta$.",
+    "- **Circular motion:** $r=\\dfrac{mv}{qB}=\\dfrac{\\sqrt{2mK}}{qB}$; $T=\\dfrac{2\\pi m}{qB}$; cyclotron frequency $\\nu=\\dfrac{qB}{2\\pi m}$.",
+    "- **Biot–Savart:** $dB=\\dfrac{\\mu_0}{4\\pi}\\dfrac{Idl\\sin\\theta}{r^{2}}$; straight wire $B=\\dfrac{\\mu_0I}{2\\pi r}$; loop centre $B=\\dfrac{\\mu_0NI}{2R}$; on the axis of a loop $B=\\dfrac{\\mu_0NIR^{2}}{2(R^{2}+x^{2})^{3/2}}$.",
+    "- **Solenoid and toroid:** $B=\\mu_0nI$ inside a long solenoid; $B=\\dfrac{\\mu_0NI}{2\\pi r}$ inside a toroid.",
+    "- **Ampere's law:** $\\oint\\vec B\\cdot d\\vec l=\\mu_0I_{\\rm enc}$; $\\mu_0=4\\pi\\times10^{-7}$ T m A⁻¹.",
+    "- **Parallel wires:** $\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$; same direction attracts, opposite repels.",
+    "- **Galvanometer:** $\\phi=\\dfrac{NAB}{k}I$; current sensitivity $\\dfrac{NAB}{k}$; voltage sensitivity $\\dfrac{NAB}{kG}$.",
+    "- **Shunt and multiplier:** $S=\\dfrac{I_gG}{I-I_g}$; $R=\\dfrac{V}{I_g}-G$.",
+    "- **Earth's field:** $\\tan\\delta=\\dfrac{B_V}{B_H}$, $\\sin\\delta=\\dfrac{B_V}{B}$."
+  ],
+  "formulas": [
+    "$F=qvB\\sin\\theta$",
+    "$r=\\dfrac{mv}{qB}$, $T=\\dfrac{2\\pi m}{qB}$",
+    "$B=\\dfrac{\\mu_0I}{2\\pi r}$",
+    "$B=\\mu_0nI$",
+    "$S=\\dfrac{I_gG}{I-I_g}$"
+  ],
+  "keyPoints": [
+    "Magnetic force does no work — kinetic energy is constant.",
+    "μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+    "A shunt turns a galvanometer into an ammeter; a series resistance into a voltmeter."
+  ],
+  "confusion": [
+    "❌ 'Magnetic force can accelerate a charge in speed.' ✅ It is always perpendicular to v — no work, no change of speed.",
+    "❌ 'The cyclotron period depends on the speed.' ✅ T = 2πm/(qB) is independent of the speed and radius.",
+    "❌ 'The field of a solenoid varies with position across the cross-section.' ✅ It is uniform inside a long solenoid."
+  ]
+}

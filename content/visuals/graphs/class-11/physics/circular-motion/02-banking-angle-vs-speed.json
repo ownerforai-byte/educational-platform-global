@@ -1,0 +1,79 @@
+{
+  "title": "Banking angle against speed of a vehicle",
+  "unitSlug": "circular-motion",
+  "topicSlug": "applications-of-banking",
+  "topicTitle": "Applications of banking",
+  "relevance": 86,
+  "notes": [
+    "The designed (frictionless) banking angle satisfies $\\tan\\theta=\\dfrac{v^{2}}{rg}$; since $\\theta$ is small, $\\theta\\approx\\dfrac{v^{2}}{rg}$ in radians. Here $r=200\\ \\text{m}$ and $g=9.8\\ \\text{m s}^{-2}$.",
+    "**Read the graph:** at $10\\ \\text{m s}^{-1}$ the required bank is only $2.9°$; at $20\\ \\text{m s}^{-1}$ it is $11.5°$; at $30\\ \\text{m s}^{-1}$ it is $24.7°$. The curve rises as $v^{2}$.",
+    "**Practical range:** real highways use $5°$–$15°$, which is why sharp bends carry low speed limits and wide-radius bends are used for highway interchanges.",
+    "**Mass independence:** no vehicle mass appears in the equation — a loaded truck and a scooter need the same banking angle at the same speed."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "tan θ = v²/(rg) — banking angle vs speed for r = 200 m",
+    "xLabel": "Speed v",
+    "yLabel": "Banking angle θ",
+    "xUnit": "m s⁻¹",
+    "yUnit": "°",
+    "curve": {
+      "type": "parabolic rise (θ ≈ v²/rg for small angles)"
+    },
+    "peak": {
+      "x": 30,
+      "y": 24.7,
+      "label": "v = 30 m s⁻¹ → θ = tan⁻¹(900/1960) = 24.7°"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 10,
+        "y": 2.9
+      },
+      {
+        "x": 15,
+        "y": 6.6
+      },
+      {
+        "x": 20,
+        "y": 11.5
+      },
+      {
+        "x": 25,
+        "y": 17.7
+      },
+      {
+        "x": 30,
+        "y": 24.7
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'A double speed needs a double banking angle.' ✅ θ ≈ v²/rg → four times the angle (for small angles).",
+    "❌ 'Banking increases the weight.' ✅ Banking tilts the normal reaction so its horizontal part provides centripetal force.",
+    "❌ 'Banking works for any speed.' ✅ Only the designed speed is frictionless; faster or slower needs friction."
+  ],
+  "keyPoints": [
+    "tan θ = v²/(rg): banking angle ∝ v² at constant r.",
+    "The designed speed is v = √(rg tan θ).",
+    "Independent of the mass of the vehicle."
+  ],
+  "importantStatements": [
+    "A road banked at angle $\\theta$ lets the normal reaction supply the centripetal force without friction at the designed speed $v=\\sqrt{rg\\tan\\theta}$."
+  ],
+  "formulas": [
+    "$\\tan\\theta=\\dfrac{v^{2}}{rg}$",
+    "$v=\\sqrt{rg\\tan\\theta}$"
+  ],
+  "practiceQuestions": [
+    "From the graph read the banking angle needed for 25 m s⁻¹.",
+    "What happens if the car takes the curve at 10 m s⁻¹ on a 24.7° bank?",
+    "A road has r = 100 m and θ = 10°. Find the designed speed."
+  ],
+  "summary": "The banking angle grows as the square of the speed: tan θ = v²/(rg), independent of the vehicle's mass."
+}

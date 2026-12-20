@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — parallel plate capacitor, charge and stored energy",
+  "unitSlug": "capacitor",
+  "topicSlug": "parallel-plate-capacitor",
+  "topicTitle": "Parallel plate capacitor",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A parallel plate capacitor has plates of area $50\\ \\text{cm}^{2}$ separated by $1.0\\ \\text{mm}$ of air. It is connected to a $200\\ \\text{V}$ battery. Find (a) its capacitance, (b) the charge on each plate, (c) the electric field between the plates and (d) the energy stored. ($\\varepsilon_0=8.85\\times10^{-12}$ F m⁻¹.)",
+    "**Given →** $A=50\\times10^{-4}\\ \\text{m}^{2}$, $d=1.0\\times10^{-3}$ m, $V=200$ V.",
+    "**Formula →** $C=\\dfrac{\\varepsilon_0A}{d}$; $q=CV$; $E=\\dfrac Vd$; $U=\\tfrac12CV^{2}$.",
+    "**Working (a) →** $C=\\dfrac{8.85\\times10^{-12}\\times5.0\\times10^{-3}}{1.0\\times10^{-3}}=4.43\\times10^{-11}\\ \\text{F}$.\n**Working (b) →** $q=4.43\\times10^{-11}\\times200=8.85\\times10^{-9}\\ \\text{C}$.\n**Working (c) →** $E=\\dfrac{200}{1.0\\times10^{-3}}=2.0\\times10^{5}\\ \\text{V m}^{-1}$.",
+    "**Working (d) →** $U=\\tfrac12\\times4.43\\times10^{-11}\\times(200)^{2}=8.85\\times10^{-7}\\ \\text{J}$.",
+    "**Answer →** $C=\\mathbf{44.3\\ \\text{pF}}$; $q=\\mathbf{8.85\\ \\text{nC}}$ on each plate ($\\pm$); $E=\\mathbf{2.0\\times10^{5}\\ \\text{V m}^{-1}}$; $U=\\mathbf{8.9\\times10^{-7}\\ \\text{J}}$. Note $U=\\tfrac12qV$ is half the work done by the battery, the other half being dissipated as heat during charging."
+  ],
+  "type": "example",
+  "order": 1
+}

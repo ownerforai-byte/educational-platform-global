@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Thermal Expansion (NEB numericals)",
+  "unitSlug": "thermal-expansion",
+  "notes": [
+    "**Q1.** A steel rail is $20\\ \\text{m}$ long at $20°$C. Find its length at $50°$C ($\\alpha=1.2\\times10^{-5}$ K⁻¹).\n**Answer:** $\\Delta L=20\\times1.2\\times10^{-5}\\times30=7.2\\times10^{-3}\\ \\text{m}$; $L=\\mathbf{20.0072\\ \\text{m}}$.",
+    "**Q2.** A brass rod measures $1.000\\ \\text{m}$ at $0°$C and becomes $1.002\\ \\text{m}$ at $100°$C. Find α.\n**Answer:** $\\alpha=\\dfrac{0.002}{1.000\\times100}=\\mathbf{2.0\\times10^{-5}\\ \\text{K}^{-1}}$.",
+    "**Q3.** A metal cube of side $10\\ \\text{cm}$ is heated through $80°$C; α = 2×10⁻⁵ K⁻¹. Find the increase in volume.\n**Answer:** $\\gamma=6\\times10^{-5}$ K⁻¹; $V_0=10^{-3}\\ \\text{m}^{3}$; $\\Delta V=10^{-3}\\times6\\times10^{-5}\\times80=\\mathbf{4.8\\times10^{-6}\\ \\text{m}^{3}}$.",
+    "**Q4.** A copper plate of area $500\\ \\text{cm}^{2}$ is heated through $50$ K (α = 1.7×10⁻⁵ K⁻¹). Find the area increase.\n**Answer:** $\\beta=3.4\\times10^{-5}$ K⁻¹; $\\Delta A=500\\times3.4\\times10^{-5}\\times50=\\mathbf{0.85\\ \\text{cm}^{2}}$.",
+    "**Q5.** The apparent expansion coefficient of a liquid in a glass vessel (α_glass = 0.9×10⁻⁵ K⁻¹) is 1.2×10⁻⁴ K⁻¹. Find the real coefficient.\n**Answer:** $\\gamma_r=\\gamma_a+3\\alpha=1.2\\times10^{-4}+2.7\\times10^{-5}=\\mathbf{1.47\\times10^{-4}\\ \\text{K}^{-1}}$.",
+    "**Q6.** A $1\\ \\text{L}$ glass vessel full of mercury at $20°$C is heated to $120°$C. Find the volume of mercury that spills (γ_Hg = 1.8×10⁻⁴, γ_glass = 2.7×10⁻⁵ K⁻¹).\n**Answer:** $\\Delta V=1000\\times(1.8\\times10^{-4}-2.7\\times10^{-5})\\times100=\\mathbf{15.3\\ \\text{cm}^{3}}$.",
+    "**Q7.** A steel wire of $Y=2\\times10^{11}$ Pa, $\\alpha=1.2\\times10^{-5}$ K⁻¹ is clamped at both ends and heated $40$ K. Find the thermal stress.\n**Answer:** $\\sigma=Y\\alpha\\Delta\\theta=2\\times10^{11}\\times1.2\\times10^{-5}\\times40=\\mathbf{9.6\\times10^{7}\\ \\text{Pa}}$.",
+    "**Q8.** A pendulum clock keeps correct time at $20°$C and is made of steel (α = 1.2×10⁻⁵ K⁻¹). How many seconds does it lose per day at $40°$C?\n**Answer:** $\\dfrac{\\Delta T}{T}=\\tfrac12\\alpha\\Delta\\theta=6\\times10^{-6}$; loss per day $=6\\times10^{-6}\\times86400=\\mathbf{0.52\\ \\text{s day}^{-1}}$.",
+    "**Q9.** The density of a liquid is $1000\\ \\text{kg m}^{-3}$ at $20°$C with γ = 2.1×10⁻⁴ K⁻¹. Find its density at $80°$C.\n**Answer:** $\\rho'=\\dfrac{1000}{1+2.1\\times10^{-4}\\times60}=\\mathbf{987.6\\ \\text{kg m}^{-3}}$.",
+    "**Q10.** By the Dulong–Petit method, the cold column is $20.0\\ \\text{cm}$ and the heated column $21.4\\ \\text{cm}$ at $80°$C. Find $\\gamma_r$.\n**Answer:** $\\gamma_r=\\dfrac{21.4-20.0}{20.0\\times80}=\\mathbf{8.75\\times10^{-4}\\ \\text{K}^{-1}}$.",
+    "**Q11.** A glass bulb has an inner volume of $100\\ \\text{cm}^{3}$ at $15°$C (α_glass = 9×10⁻⁶ K⁻¹). Find its volume at $85°$C.\n**Answer:** $\\gamma=2.7\\times10^{-5}$; $V=100(1+2.7\\times10^{-5}\\times70)=\\mathbf{100.19\\ \\text{cm}^{3}}$.",
+    "**Q12.** A hole of diameter $2.000\\ \\text{cm}$ is made in an aluminium plate (α = 2.3×10⁻⁵ K⁻¹). Find its diameter at $100°$C above the initial temperature.\n**Answer:** $d=2.000(1+2.3\\times10^{-5}\\times100)=\\mathbf{2.0046\\ \\text{cm}}$ — the hole *expands*."
+  ],
+  "confusion": [
+    "❌ 'The hole contracts on heating.' ✅ The hole expands by the same α as the metal.",
+    "❌ 'Round αΔθ using °C for the interval.' ✅ Δθ is identical in °C and K.",
+    "❌ 'The apparent expansion is the real one.' ✅ Real = apparent + 3α of the container."
+  ],
+  "keyPoints": [
+    "Convert cm, mm to m only when using SI; ratios in the same unit are fine.",
+    "γ = 3α for solids; for a liquid use γ_liq − γ_vessel to find the spill.",
+    "Thermal stress only arises when expansion is fully prevented."
+  ],
+  "formulas": [
+    "$\\Delta L=L_0\\alpha\\Delta\\theta$",
+    "$\\Delta V=V_0\\gamma\\Delta\\theta$",
+    "$\\gamma_r=\\gamma_a+3\\alpha$",
+    "$\\sigma=Y\\alpha\\Delta\\theta$"
+  ],
+  "practiceQuestions": [
+    "A brass wire is 1 m long; how much longer is it at 80 °C if α = 1.9×10⁻⁵ K⁻¹?",
+    "Why does a bimetallic strip bend on heating?",
+    "Find the temperature rise for a 5 L oil to expand by 100 mL (γ = 7×10⁻⁴ K⁻¹)."
+  ],
+  "examNotes": [
+    "State whether the vessel expansion is included before applying γ.",
+    "Thermal stress questions need Y, α and Δθ — list them first."
+  ],
+  "summary": "Twelve NEB-style numericals on linear, superficial and cubical expansion, liquid expansion and thermal stress."
+}

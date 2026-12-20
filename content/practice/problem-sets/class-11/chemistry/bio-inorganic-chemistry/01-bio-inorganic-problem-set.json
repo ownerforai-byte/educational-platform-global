@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Bio-inorganic Chemistry (NEB numericals)",
+  "unitSlug": "bio-inorganic-chemistry",
+  "notes": [
+    "**Q1.** Water contains 320 ppm $CaCO_3$. Express this hardness in mg/L.\n**Answer:** 1 ppm = 1 mg/L, so hardness = 320 mg $CaCO_3$ per litre.",
+    "**Q2.** Which hardness is removed by boiling and write its equation.\n**Answer:** Temporary (bicarbonate) hardness: $Ca(HCO_3)_2\\xrightarrow{\\Delta}CaCO_3\\downarrow+H_2O+CO_2\\uparrow$.",
+    "**Q3.** Name the chemical used to soften permanent hardness by precipitation.\n**Answer:** Washing soda, $Na_2CO_3$: $CaSO_4+Na_2CO_3\\rightarrow CaCO_3\\downarrow+Na_2SO_4$.",
+    "**Q4.** How many $O_2$ molecules can one haemoglobin molecule carry, and through which atom?\n**Answer:** 4 $O_2$, coordinated to the four Fe²⁺ centres of its haem groups.",
+    "**Q5.** Why is CO dangerous for blood?\n**Answer:** CO binds Fe²⁺ of haemoglobin ~200× more strongly than $O_2$, blocking oxygen transport.",
+    "**Q6.** Which metal ion sits at the centre of chlorophyll? What if a plant lacks it?\n**Answer:** $Mg^{2+}$; deficiency causes chlorosis (yellowing leaves).",
+    "**Q7.** Calculate the mass of $CaCO_3$ precipitated when 16.2 g of $Ca(HCO_3)_2$ decomposes. (Ca = 40, H = 1, C = 12, O = 16)\n**Answer:** M($Ca(HCO_3)_2$) = 162 → 0.1 mol → 0.1 mol $CaCO_3$ = 10 g.",
+    "**Q8.** Why does hard water not lather with soap?\n**Answer:** $Ca^{2+}/Mg^{2+}$ precipitate soap as scum: $2C_{17}H_{35}COO^-+Ca^{2+}\\rightarrow(C_{17}H_{35}COO)_2Ca\\downarrow$.",
+    "**Q9.** Vitamin B₁₂ contains which trace element and what is its deficiency disease?\n**Answer:** Cobalt (Co); pernicious anaemia.",
+    "**Q10.** Give the role of Zn in biology with one enzyme example.\n**Answer:** Cofactor of >300 enzymes; e.g. carbonic anhydrase catalyses $CO_2+H_2O\\rightleftharpoons H_2CO_3$ in blood."
+  ],
+  "confusion": [
+    "❌ 'Boiling removes all hardness.' ✅ 'Boiling only removes temporary bicarbonate hardness; permanent (sulphate/chloride) hardness needs soda, zeolite or distillation.'",
+    "❌ 'Haemoglobin stores oxygen permanently.' ✅ 'Binding is reversible coordination at Fe²⁺ — that reversibility is what allows O₂ delivery to tissues.'",
+    "❌ 'Trace elements are chemically irrelevant to bulk biology.' ✅ 'Fe, Co, Zn, I, Mg act at ppm levels as enzyme/hormone centres — absence causes specific deficiency diseases.'"
+  ],
+  "keyPoints": [
+    "Temporary hardness = bicarbonates (boil it); permanent = sulphates/chlorides (soda/zeolite).",
+    "Hardness measured as ppm $CaCO_3$ (= mg/L).",
+    "Hb carries 4 O₂ at Fe²⁺; CO blocks it ~200× stronger.",
+    "Trace elements: Fe, Co, Zn, I, Mg, Cu with named roles."
+  ],
+  "formulas": [
+    "$Ca(HCO_3)_2\\xrightarrow{\\Delta}CaCO_3\\downarrow+H_2O+CO_2\\uparrow$",
+    "$Hb+4O_2\\rightleftharpoons Hb(O_2)_4$",
+    "Hardness (ppm) $=\\dfrac{mg\\ CaCO_3}{L\\ of\\ water}$"
+  ],
+  "practiceQuestions": [
+    "Find the hardness in ppm if 250 mg CaCO₃ is present in 0.5 L of water.",
+    "Explain how the ion-exchange (permutit) process softens permanent hardness.",
+    "State the role of iodine and the deficiency symptom."
+  ],
+  "examNotes": [
+    "Hardness calculation + removal method pairing is a guaranteed NEB question — memorise both equations.",
+    "Trace-element one-liners (element → role → deficiency) fetch quick marks in short questions."
+  ],
+  "summary": "Bio-inorganic chemistry links water hardness chemistry, trace-element physiology and haemoglobin coordination to everyday health."
+}

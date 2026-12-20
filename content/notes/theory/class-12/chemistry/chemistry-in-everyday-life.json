@@ -1,0 +1,64 @@
+{
+  "title": "Chemistry in Everyday Life",
+  "confusion": [
+    "❌ 'Antacids kill the bacteria causing ulcers.' ✅ Antacids (e.g., Mg(OH)₂, NaHCO₃, Al(OH)₃) only neutralise excess stomach HCl to raise pH; they do not kill bacteria or cure infection.",
+    "❌ 'Soap works well in hard water.' ✅ In hard water Ca²⁺/Mg²⁺ ions precipitate soap as insoluble scum ($2C_{17}H_{35}COO^- + Ca^{2+} \\rightarrow (C_{17}H_{35}COO)_2Ca\\downarrow$); only detergents with Ca/Mg-soluble sulfonate/sulfate heads clean in hard water.",
+    "❌ 'Preservatives are added to improve the taste of food.' ✅ Preservatives such as sodium benzoate, table salt and sugar are added to inhibit microbes and slow oxidation so food keeps longer — they extend shelf life, not flavour.",
+    "❌ 'All psychotropic drugs are illegal.' ✅ Psychotropics are medicines that affect mood, perception and behaviour; some (tranquillizers, antidepressants) are legally prescribed while others (alcohol, heroin) are abused and restricted."
+  ],
+  "notes": [
+    "**Drugs — classification:** drugs are chemicals that affect physiology and psychology. On the basis of effect: **analgesics** relieve pain without losing consciousness (narcotic: morphine, codeine; non-narcotic: aspirin), **analgesics + antipyretics** reduce pain and fever (paracetamol), **narcotics/anesthetics** cause sleep or unconsciousness (morphine, heroin). On the basis of composition: opium derivatives, semi-synthetic (heroin from morphine) and synthetic (pethidine).",
+    "**Common medicines:** **antacids** (Mg(OH)₂, NaHCO₃, Al(OH)₃) neutralise excess HCl: $Mg(OH)_2 + 2HCl \\rightarrow MgCl_2 + 2H_2O$. **Antihistamines** (terfenadine, diphenhydramine) block histamine and relieve allergy: they prevent histamine-induced swelling and itching. **Tranquillisers** (meprobamate, chlordiazepoxide) calm the mind; **antidepressants** (iproniazid, imipramine) treat depression. Aspirin (acetylsalicylic acid, $C_9H_8O_4$) is a widely used analgesic-antipyretic.",
+    "**Soaps:** soaps are sodium/potassium salts of long-chain fatty acids, e.g., sodium stearate $C_{17}H_{35}COONa$ (Mᵣ = 306), made by **saponification**: fat/oil + NaOH → glycerol + soap. The soap molecule has a hydrophobic hydrocarbon tail and a hydrophilic ionic head; dirt is lifted when droplets form **micelles** — tails buried in oil/grease, heads facing water.",
+    "**Detergents and hard water:** detergents are ammonium or sulfonate salts (e.g., sodium dodecylbenzene sulfonate) whose Ca²⁺/Mg²⁺ salts are soluble, so they lather even in **hard water** (water containing Ca²⁺/Mg²⁺ bicarbonates, sulfates or chlorides). Soap in hard water forms insoluble scum and wastes soap; biodegradability distinguishes soaps (readily biodegradable) from many older detergents (non-biodegradable, cause foaming in rivers).",
+    "**Cleansing action — micelle mechanism:** above the critical micelle concentration, soap ions cluster so that ~10–100 molecules bury their hydrocarbon tails in an oil droplet with the –COO⁻ heads outside. Agitation breaks the grease into these droplets (emulsification) which stay suspended in water by electrostatic repulsion and are rinsed away.",
+    "**Food preservatives:** common preservatives and their typical levels — table salt (1–8%), sugar (up to 65% in jams), sodium benzoate/benzoic acid (0.1–0.2% in beverages, acidic medium), vinegar (0.1–0.5%), sulphurous acid/sulphites, ethyl alcohol. They work by killing microbes or dehydrating them (osmotic effect of salt/sugar) and by lowering pH.",
+    "**Chemicals in agriculture:** **fertilizers** supply plant nutrients — N (urea 46% N, ammonium sulfate 21% N), P (superphosphate, DAP), K (potash, MOP). Overuse causes water pollution by eutrophication. **Pesticides** — insecticides (DDT, aldrin), fungicides, herbicides (2,4-D) — protect crops but persistent ones biomagnify in food chains; rational pesticide use minimises residue.",
+    "**Psychotropic drugs:** drugs that affect the mind and behaviour. **Mild** (alcohol — a recreational depressant), **moderate** (tranquillisers such as meprobamate reduce anxiety; antidepressants raise mood), **severe** (haloperidol for schizophrenia; heroin and other opiates — highly addictive narcotics). Abuse causes dependency, health damage and social harm; NEB emphasises prevention.",
+    "**Explosives and matchsticks (applied chemistry):** dynamite = nitroglycerin absorbed in kieselguhr; detonation is sudden decomposition giving large volumes of hot gas. Matchsticks contain KClO₃ + red phosphorus on the striking surface; friction converts red P to white P which ignites KClO₃."
+  ],
+  "tables": [
+    {
+      "caption": "Everyday chemicals, their chemistry and uses",
+      "headers": ["Chemical class", "Example", "Active chemistry", "Everyday use"],
+      "rows": [
+        ["Analgesic", "Aspirin (C₉H₈O₄)", "Inhibits pain/fever mediators", "Relieves headache, pain, fever"],
+        ["Antacid", "Mg(OH)₂", "$Mg(OH)_2 + 2HCl \\rightarrow MgCl_2 + 2H_2O$", "Neutralises excess stomach acid"],
+        ["Antihistamine", "Terfenadine", "Blocks histamine receptors", "Relieves allergy, itching, cold"],
+        ["Soap", "C₁₇H₃₅COONa", "Micelle emulsification of grease", "Cleansing in soft water"],
+        ["Detergent", "Na-sulfonate of long chain", "Ca/Mg salts soluble — no scum", "Washing in hard water"],
+        ["Preservative", "Sodium benzoate (0.1–0.2%)", "Inhibits microbes in acidic food", "Preserves juices, pickles"],
+        ["Fertilizer", "Urea (46% N)", "Supplies plant nitrogen", "Boosts crop growth"],
+        ["Psychotropic", "Meprobamate", "Calms the CNS", "Prescribed tranquilliser"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "How soap cleans a greasy cloth",
+      "steps": [
+        "Soap dissolves in water; above the critical micelle concentration the ions aggregate.",
+        "Hydrophobic hydrocarbon tails bury themselves in the grease/oil droplet.",
+        "Hydrophilic –COO⁻ heads remain in contact with water on the droplet surface.",
+        "Agitation breaks the grease into small micelle-enclosed droplets (emulsification).",
+        "Electrostatic repulsion of the heads keeps droplets suspended; rinsing carries them away."
+      ]
+    },
+    {
+      "label": "Decide between soap and detergent for a given water sample",
+      "steps": [
+        "Test the water: lathers freely = soft water; lathers poorly with curdy scum = hard water.",
+        "In soft water, soap cleans well and is biodegradable — prefer soap.",
+        "In hard water (Ca²⁺/Mg²⁺ present), soap forms insoluble scum and is wasted.",
+        "Choose a detergent: its calcium and magnesium salts are soluble, so it lathers and cleans.",
+        "Check biodegradability — modern linear sulfonates degrade, avoiding river foaming."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Micelle in water: hydrocarbon tails pointing inward toward grease, ionic –COO⁻ heads outward toward water.",
+      "searchQuery": "soap micelle structure hydrophobic tail hydrophilic head diagram"
+    }
+  ]
+}

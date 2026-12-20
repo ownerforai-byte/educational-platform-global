@@ -1,0 +1,156 @@
+{
+  "title": "DC Circuits — Current, Ohm's Law, Resistivity, Combinations, emf and Power",
+  "confusion": [
+    "❌ 'Drift velocity is the speed of the signal in a wire.' ✅ Drift velocity is only ~10⁻⁴ m s⁻¹; the electric field propagate at nearly the speed of light.",
+    "❌ 'Current is used up in a bulb.' ✅ Current is the same on both sides of a bulb; energy (not charge) is transferred.",
+    "❌ 'Resistance always increases with temperature.' ✅ For metals ρ rises with T; for semiconductors and electrolytes ρ falls with T (negative temperature coefficient).",
+    "❌ 'Terminal voltage equals emf always.' ✅ V = E − Ir; the terminal p.d. is less than the emf when current flows, and greater when the cell is being charged.",
+    "❌ 'Ammeters go in parallel, voltmeters in series.' ✅ The opposite: an ammeter in series (low resistance), a voltmeter in parallel (high resistance)."
+  ],
+  "notes": [
+    "**Electric current** $I=\\dfrac{q}{t}$ (ampere, A): the rate of flow of charge; conventional current is the direction of positive charge flow (opposite to electron flow). **Drift velocity:** $I=nAev_d$, so $v_d=\\dfrac{I}{nAe}$ — typically $10^{-4}$ m s⁻¹, though the lamp lights instantly because the field reaches all parts of the wire at ~c.",
+    "**Ohm's law:** at constant temperature $V\\propto I$, i.e. $V=IR$; **resistance** $R=\\dfrac VI$ (ohm, Ω). **Ohmic conductors** have a straight V–I graph through the origin (metals); **non-ohmic** devices (diodes, thermistors, filament lamps) give curved graphs.",
+    "**Resistivity and conductivity:** $R=\\rho\\dfrac LA$, so $\\rho=\\dfrac{RA}{L}$ (Ω m) — a material property; conductivity $\\sigma=\\dfrac1\\rho$. Temperature dependence: $R_t=R_0(1+\\alpha\\Delta t)$ for metals ($\\alpha>0$, ≈ 0.004 K⁻¹ for copper); for semiconductors $\\alpha<0$ (resistance falls as T rises because more carriers are freed).",
+    "**Combinations:** **series** $R=R_1+R_2+\\ldots$ — same current, p.d. divides (the largest resistor takes the most voltage); **parallel** $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}+\\ldots$ — same p.d., current divides (the smallest resistor carries the most current).",
+    "**Potential divider:** two resistors in series across a supply V: $V_1=\\dfrac{R_1}{R_1+R_2}V$ — the basis of volume controls and sensor circuits.",
+    "**emf and internal resistance:** a cell of emf E and internal resistance r gives terminal p.d. $V=E-Ir$; the current in a circuit $I=\\dfrac{E}{R+r}$; the maximum current is the short-circuit current $I_{\\max}=\\dfrac Er$. The cell delivers maximum power to the load when $R=r$ (maximum power transfer theorem). Cells in series: emfs add, internal resistances add; identical cells in parallel: emf stays E, internal resistance becomes r/n.",
+    "**Work and power:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$ (watt); $W=VIt$ (joule). **Joule heating** $H=I^{2}Rt$; the energy is dissipated as heat in a resistor, which is why transmission lines use high voltage and low current (P_loss = I²R).",
+    "**Kirchhoff's laws (for networks):** junction rule $\\sum I=0$ (conservation of charge) and loop rule $\\sum\\Delta V=0$ (conservation of energy). A Wheatstone bridge is balanced when $\\dfrac{P}{Q}=\\dfrac{R}{S}$ — the basis of the metre bridge and the potentiometer."
+  ],
+  "tables": [
+    {
+      "caption": "Series and parallel resistors",
+      "headers": [
+        "Feature",
+        "Series",
+        "Parallel"
+      ],
+      "rows": [
+        [
+          "Equivalent R",
+          "R = R₁ + R₂ + …",
+          "1/R = 1/R₁ + 1/R₂ + …"
+        ],
+        [
+          "Current",
+          "same in each",
+          "divides; I = I₁ + I₂"
+        ],
+        [
+          "Potential difference",
+          "divides; V = V₁ + V₂",
+          "same across each"
+        ],
+        [
+          "Result",
+          "larger than the largest",
+          "smaller than the smallest"
+        ],
+        [
+          "Failure of one",
+          "whole circuit breaks",
+          "others still work"
+        ]
+      ]
+    },
+    {
+      "caption": "Typical constants",
+      "headers": [
+        "Quantity",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Charge of an electron",
+          "1.6 × 10⁻¹⁹ C"
+        ],
+        [
+          "Resistivity of copper",
+          "1.7 × 10⁻⁸ Ω m"
+        ],
+        [
+          "Resistivity of nichrome",
+          "1.1 × 10⁻⁶ Ω m"
+        ],
+        [
+          "Temperature coefficient of copper",
+          "0.0039 K⁻¹"
+        ],
+        [
+          "Typical emf of a dry cell",
+          "1.5 V"
+        ],
+        [
+          "Number density of electrons in copper",
+          "8.5 × 10²⁸ m⁻³"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a circuit numerical",
+      "steps": [
+        "Reduce series and parallel networks to a single equivalent resistance.",
+        "Total current I = E/(R_total + r), including the internal resistance.",
+        "Work back through the network: the same current in series branches, the same p.d. across parallel branches.",
+        "Check power: the total power delivered by the source equals the sum of the power dissipated."
+      ]
+    },
+    {
+      "label": "Use the maximum power / potential divider rules",
+      "steps": [
+        "For maximum power to a load set R_load = r (internal resistance).",
+        "For a divider compute V₁ = (R₁/(R₁ + R₂))V.",
+        "For cells: series → E_tot = nE, r_tot = nr; parallel (identical) → E_tot = E, r_tot = r/n.",
+        "Check that terminal voltage V = E − Ir is less than E when current flows."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Drift velocity of electrons in a conductor carrying current",
+      "searchQuery": "drift velocity electrons conductor current diagram class 11"
+    },
+    {
+      "caption": "Resistors in series and parallel circuits",
+      "searchQuery": "resistors in series and parallel diagram class 11 physics"
+    },
+    {
+      "caption": "Wheatstone bridge and metre bridge circuit",
+      "searchQuery": "Wheatstone bridge circuit diagram class 12 physics"
+    }
+  ],
+  "keyPoints": [
+    "I = q/t; I = nAev_d (drift velocity ≈ 10⁻⁴ m s⁻¹).",
+    "V = IR; R = ρL/A; ρ is a material property.",
+    "Series adds resistances; parallel adds conductances.",
+    "V = E − Ir; I = E/(R + r).",
+    "P = VI = I²R = V²/R; H = I²Rt.",
+    "Kirchhoff: junction rule (charge) and loop rule (energy)."
+  ],
+  "formulas": [
+    "$I=\\dfrac qt=nAev_d$",
+    "$V=IR$, $R=\\rho\\dfrac LA$, $\\sigma=\\dfrac1\\rho$",
+    "$R_t=R_0(1+\\alpha\\Delta t)$",
+    "$R=R_1+R_2$ (series), $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}$ (parallel)",
+    "$E=V+Ir$, $I=\\dfrac{E}{R+r}$",
+    "$P=VI=I^{2}R=\\dfrac{V^{2}}{R}$, $H=I^{2}Rt$",
+    "$V_1=\\dfrac{R_1}{R_1+R_2}V$ (potential divider)",
+    "Wheatstone: $\\dfrac PQ=\\dfrac RS$"
+  ],
+  "examples": [
+    "A current of 2 A flows for 5 s: $q=It=10$ C, i.e. $6.25\\times10^{19}$ electrons.",
+    "A copper wire (A = 1 mm², n = 8.5×10²⁸) carries 2 A: $v_d=\\dfrac{2}{8.5\\times10^{28}\\times10^{-6}\\times1.6\\times10^{-19}}=1.47\\times10^{-4}\\ \\text{m s}^{-1}$.",
+    "A 10 Ω and 20 Ω resistor in parallel: $R=\\dfrac{200}{30}=6.67$ Ω; in series 30 Ω.",
+    "A cell of emf 2 V and internal resistance 0.5 Ω drives a 1.5 Ω resistor: $I=\\dfrac{2}{2}=1$ A; $V=E-Ir=2-0.5=1.5$ V.",
+    "A 100 W bulb at 220 V: $R=\\dfrac{V^{2}}{P}=\\dfrac{48400}{100}=484$ Ω; $I=\\dfrac{100}{220}=0.45$ A."
+  ],
+  "mcqs": [
+    "The SI unit of resistivity is: (a) Ω (b) Ω m (c) Ω m⁻¹ (d) V m⁻¹ — Answer: (b).",
+    "When two 10 Ω resistors are connected in parallel the equivalent is: (a) 20 Ω (b) 10 Ω (c) 5 Ω (d) 0.2 Ω — Answer: (c).",
+    "The terminal voltage of a cell is: (a) always equal to emf (b) E − Ir when discharging (c) E + Ir when discharging (d) zero — Answer: (b).",
+    "An ammeter is connected: (a) in parallel (b) in series (c) in series with a high resistance (d) across the cell — Answer: (b).",
+    "The power dissipated in a resistor is: (a) VI (b) I²R (c) V²/R (d) all of these — Answer: (d)."
+  ]
+}

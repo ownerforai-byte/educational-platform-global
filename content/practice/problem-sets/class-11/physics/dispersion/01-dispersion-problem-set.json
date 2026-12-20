@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Dispersion (NEB numericals)",
+  "unitSlug": "dispersion",
+  "notes": [
+    "**Q1.** Find the dispersive power of glass with n_v = 1.527, n_r = 1.514 and n_y = 1.517.\n**Answer:** $\\omega=\\dfrac{1.527-1.514}{1.517-1}=\\dfrac{0.013}{0.517}=\\mathbf{0.025}$.",
+    "**Q2.** A thin prism of 10° has n_v = 1.62 and n_r = 1.60. Find the angular dispersion and dispersive power (n_y = 1.61).\n**Answer:** angular dispersion $=(n_v-n_r)A=0.02\\times10=\\mathbf{0.2°}$; $\\omega=\\dfrac{0.02}{0.61}=\\mathbf{0.0328}$.",
+    "**Q3.** A prism gives δ_v = 55° and δ_r = 52° with mean deviation 53.5°. Find ω.\n**Answer:** $\\omega=\\dfrac{3}{53.5}=\\mathbf{0.056}$.",
+    "**Q4.** The dispersive powers of crown and flint glass are 0.017 and 0.034. Find the focal length of a flint lens to make a crown lens of f = 20 cm achromatic.\n**Answer:** $\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0\\Rightarrow f_2=-\\dfrac{0.034\\times20}{0.017}=\\mathbf{-40\\ \\text{cm}}$.",
+    "**Q5.** Find the focal length of the achromatic combination in Q4.\n**Answer:** $\\dfrac1F=\\dfrac{1}{20}+\\dfrac1{-40}=\\dfrac{1}{40}\\Rightarrow F=\\mathbf{+40\\ \\text{cm}}$.",
+    "**Q6.** A lens of f = 25 cm and ω = 0.02 has longitudinal chromatic aberration. Estimate Δf.\n**Answer:** $\\Delta f=\\omega f=0.02\\times25=\\mathbf{0.5\\ \\text{cm}}$.",
+    "**Q7.** The wavelengths of red and violet light are 700 nm and 400 nm. Find the ratio λ_r²/λ_v².\n**Answer:** $(700/400)^{2}=\\mathbf{3.06}$ — violet is dispersed much more (Cauchy: n − a ∝ 1/λ²).",
+    "**Q8.** Find the angular dispersion of a 5° thin prism with n_v − n_r = 0.02.\n**Answer:** $\\Delta\\delta=0.02\\times5=\\mathbf{0.1°}$.",
+    "**Q9.** A crown glass prism (A = 60°, n_y = 1.517, ω = 0.025) is at minimum deviation for yellow. Find ω and the angular dispersion.\n**Answer:** for thin-prism approximation the angular dispersion ≈ $\\omega\\,\\delta_y$; $\\delta_y\\approx53.2°$ → $\\Delta\\delta\\approx1.33°$.",
+    "**Q10.** A telescope objective (f = 100 cm, ω = 0.02) is to be achromatised with a flint concave of ω = 0.04. Find its focal length and the combination's focal length.\n**Answer:** $f_2=-\\dfrac{0.04}{0.02}\\times100=\\mathbf{-200\\ \\text{cm}}$; $\\dfrac1F=\\dfrac1{100}-\\dfrac1{200}\\Rightarrow F=\\mathbf{+200\\ \\text{cm}}$."
+  ],
+  "confusion": [
+    "❌ 'Dispersive power = n_v − n_r.' ✅ ω = (n_v − n_r)/(n_y − 1) — divide by the bending term.",
+    "❌ 'The flint lens must be convex.' ✅ It is made concave so the two curvatures partially cancel the dispersion but leave net converging power.",
+    "❌ 'ω has units of angle.' ✅ ω is dimensionless (a ratio of angles)."
+  ],
+  "keyPoints": [
+    "ω = (n_v − n_r)/(n_y − 1).",
+    "Achromatism requires ω₁/f₁ + ω₂/f₂ = 0 with opposite lens types.",
+    "The combination must still retain a positive convergent power."
+  ],
+  "formulas": [
+    "$\\omega=\\dfrac{n_v-n_r}{n_y-1}$",
+    "$\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$",
+    "$\\Delta\\delta=(n_v-n_r)A$",
+    "$\\Delta f=\\omega f$"
+  ],
+  "practiceQuestions": [
+    "Why does a prism split white light but a plane glass slab does not produce a pure spectrum?",
+    "Find the dispersive power if n_v = 1.53, n_r = 1.51, n_y = 1.52.",
+    "Explain why an achromatic combination needs two different glasses."
+  ],
+  "examNotes": [
+    "State the definition of dispersive power and its formula before substituting.",
+    "In achromatism questions, keep the signs of focal lengths explicit."
+  ],
+  "summary": "Ten NEB-style numericals on dispersive power, angular dispersion, achromatic combinations and aberrations."
+}

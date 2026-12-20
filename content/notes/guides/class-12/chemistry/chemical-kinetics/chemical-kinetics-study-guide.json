@@ -1,0 +1,34 @@
+{
+  "title": "Class 12 Chemistry — Chemical Kinetics Study Guide",
+  "unitSlug": "chemical-kinetics",
+  "topicSlug": "chemical-kinetics-study-guide",
+  "topicTitle": "Chemical Kinetics",
+  "relevance": 100,
+  "notes": [
+    "Chemical kinetics studies the rate of reactions, the factors affecting it and the reaction mechanism. The average rate is the change in concentration per unit time, $\\text{rate} = -\\dfrac{\\Delta[A]}{\\Delta t}$ for a reactant and $+\\dfrac{\\Delta[P]}{\\Delta t}$ for a product; the instantaneous rate is the slope of the concentration–time curve at a given instant.",
+    "The rate law expresses the rate as $\\text{rate} = k[A]^m[B]^n$, where the exponents $m$ and $n$ are the orders with respect to each reactant and $m+n$ is the overall order. Order is determined experimentally (never from the balanced equation), can be zero or fractional, while molecularity is the number of species colliding in an elementary step and is always a positive integer.",
+    "Integrated rate laws connect concentration with time. Zero order: $[A]=[A]_0-kt$ (plot of $[A]$ vs $t$ is a straight line of slope $-k$). First order: $\\ln[A]=\\ln[A]_0-kt$, i.e. $k=\\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]}$ (plot of $\\ln[A]$ vs $t$ is a straight line of slope $-k$). Second order: $\\dfrac1{[A]}=\\dfrac1{[A]_0}+kt$ (plot of $1/[A]$ vs $t$ is a straight line of slope $+k$).",
+    "Half-life is the time for the concentration to fall to half its initial value. For a first order reaction $t_{1/2}=\\dfrac{0.693}{k}$ — independent of the initial concentration, which is the signature used to identify first order kinetics. For zero order $t_{1/2}=\\dfrac{[A]_0}{2k}$ and for second order $t_{1/2}=\\dfrac{1}{k[A]_0}$; in both of these the half-life depends on $[A]_0$.",
+    "The Arrhenius equation, $k=Ae^{-E_a/RT}$, relates the rate constant to temperature and activation energy $E_a$ (the minimum extra energy that reacting molecules must possess). Its logarithmic form $\\ln k = \\ln A - \\dfrac{E_a}{RT}$ gives a straight line of slope $-E_a/R$ when $\\ln k$ is plotted against $1/T$. Comparing two temperatures: $\\ln\\dfrac{k_2}{k_1}=\\dfrac{E_a}{R}\\left(\\dfrac1{T_1}-\\dfrac1{T_2}\\right)$.",
+    "A catalyst provides an alternative path of lower activation energy; it increases the rate of both forward and backward reactions equally, is regenerated unchanged, and does not alter $\\Delta H$ or the position of equilibrium. Rate constants of different orders have different units: mol L⁻¹ s⁻¹ (zero), s⁻¹ (first) and L mol⁻¹ s⁻¹ (second).",
+    "Exam checks: identify order from experimental data by seeing how rate changes when concentration changes (doubling $[A]$ doubles rate → first order; quadruples → second order); for first order use half-life multiples (75% complete = 2 half-lives); keep temperature in kelvin in every Arrhenius calculation; round only at the end."
+  ],
+  "formulas": [
+    "$\\text{rate}=k[A]^m[B]^n$",
+    "$\\ln[A]=\\ln[A]_0-kt$ and $t_{1/2}=\\dfrac{0.693}{k}$ (first order)",
+    "$k=Ae^{-E_a/RT}$ (Arrhenius equation)"
+  ],
+  "keyPoints": [
+    "Order is experimental and may be fractional or zero; molecularity is theoretical and always an integer.",
+    "A straight line of $\\ln[A]$ vs $t$ (slope $-k$) proves first order kinetics.",
+    "First order half-life, 0.693/k, does not depend on initial concentration.",
+    "A catalyst lowers activation energy but never changes ΔH or equilibrium position."
+  ],
+  "practiceQuestions": [
+    "A first order reaction has k = 0.0693 min⁻¹. Find its half-life and the time for 75% completion.",
+    "Write the integrated rate law and half-life expression for a zero order reaction.",
+    "The rate constant doubles when temperature rises from 300 K to 310 K. Find the activation energy (R = 8.314 J K⁻¹ mol⁻¹).",
+    "Distinguish between order and molecularity with one example each."
+  ],
+  "summary": "Kinetics links experimental rate laws, integrated rate equations, half-lives and the Arrhenius activation-energy relation."
+}

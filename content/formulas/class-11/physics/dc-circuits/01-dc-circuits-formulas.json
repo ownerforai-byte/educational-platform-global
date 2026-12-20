@@ -1,0 +1,33 @@
+{
+  "title": "Formula Sheet — DC Circuits",
+  "unitSlug": "dc-circuits",
+  "notes": [
+    "- **Current:** $I=\\dfrac qt$; $I=nAev_d$; $v_d=\\dfrac{I}{nAe}$.",
+    "- **Ohm's law and resistance:** $V=IR$; $R=\\rho\\dfrac LA$; $\\sigma=\\dfrac1\\rho$; $R_t=R_0(1+\\alpha\\Delta t)$.",
+    "- **Combinations:** series $R=\\sum R_i$; parallel $\\dfrac1R=\\sum\\dfrac1{R_i}$; for two resistors $R=\\dfrac{R_1R_2}{R_1+R_2}$.",
+    "- **Current and voltage division:** $I_1=\\dfrac{R_2}{R_1+R_2}I$; $V_1=\\dfrac{R_1}{R_1+R_2}V$.",
+    "- **emf and internal resistance:** $E=V+Ir$; $I=\\dfrac{E}{R+r}$; $I_{\\max}=\\dfrac Er$; $V=E-Ir$.",
+    "- **Cells:** series $E_{\\rm tot}=nE$, $r_{\\rm tot}=nr$; identical in parallel $E_{\\rm tot}=E$, $r_{\\rm tot}=r/n$.",
+    "- **Power and heat:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$; $H=I^{2}Rt$; energy $W=VIt$.",
+    "- **Kirchhoff's laws:** $\\sum I_{\\rm junction}=0$; $\\sum\\Delta V_{\\rm loop}=0$.",
+    "- **Wheatstone bridge:** balanced when $\\dfrac PQ=\\dfrac RS$; metre bridge $\\dfrac RS=\\dfrac l{100-l}$.",
+    "- **Maximum power:** $P_{\\max}=\\dfrac{E^{2}}{4r}$ when $R=r$."
+  ],
+  "formulas": [
+    "$I=\\dfrac qt=nAev_d$",
+    "$V=IR$, $R=\\rho\\dfrac LA$",
+    "$E=V+Ir$, $I=\\dfrac{E}{R+r}$",
+    "$P=VI=I^{2}R$",
+    "$H=I^{2}Rt$"
+  ],
+  "keyPoints": [
+    "Terminal p.d. V = E − Ir is less than the emf while discharging.",
+    "Series: current same; parallel: voltage same.",
+    "High voltage transmission lowers I²R losses."
+  ],
+  "confusion": [
+    "❌ 'Current decreases as it passes through a resistor.' ✅ Current is conserved; the voltage drops.",
+    "❌ 'The internal resistance is negligible in every cell question.' ✅ E − Ir matters whenever a current flows; it is why a starter motor dims the headlights.",
+    "❌ 'Metals and semiconductors have the same temperature dependence of resistance.' ✅ Metals: R rises with T; semiconductors: R falls."
+  ]
+}

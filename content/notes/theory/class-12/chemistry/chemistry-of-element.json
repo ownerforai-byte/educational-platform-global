@@ -1,0 +1,63 @@
+{
+  "title": "Chemistry of Element",
+  "confusion": [
+    "❌ 'Zinc and scandium are not transition elements because they have fixed oxidation states.' ✅ They are d-block elements by configuration, but Zn ($3d^{10}4s^2$) and Sc ($3d^1 4s^2$, only $Sc^{3+}$) lack partially filled d subshells in their common ions, so they show none of the typical transition behaviour (colour, variable states, catalysis).",
+    "❌ 'Lanthanoid contraction means the lanthanoids get smaller because electrons are added to the outer shell.' ✅ Radii shrink from La to Lu because each added 4f electron shields the growing nuclear charge very poorly, so the effective nuclear pull on the outer shells increases steadily.",
+    "❌ 'Colour of transition metal ions comes from the metal atom itself.' ✅ Colour comes from d–d transitions: in a ligand field the d orbitals split, and absorption of visible light promotes an electron between the split levels; ions with $d^0$ or $d^{10}$ (Sc³⁺, Zn²⁺) are colourless.",
+    "❌ 'Metals are always reduced by carbon in extraction.' ✅ Only medium-reactivity metals (Fe, Zn, Cu) suit carbon reduction; the most reactive metals (Na, K, Ca, Al) need electrolysis, and very unreactive metals (Au, Ag) occur free or are refined electrolytically."
+  ],
+  "notes": [
+    "**Block families:** Elements are grouped as s-block (Groups 1–2, reactive metals forming $M^{+}$ and $M^{2+}$), p-block (Groups 13–18, metals/metalloids/non-metals), d-block (Groups 3–12, transition elements) and f-block (lanthanoids and actinoids). The capstone chapter applies periodic trends to these families: atomic size, ionisation enthalpy and electronegativity explain why s-block metals are strongly reducing while p-block non-metals are oxidising.",
+    "**Transition element definition:** A transition element has an incompletely filled $(n-1)d$ subshell in the atom or in a common oxidation state. The whole 3d series runs Sc ($[Ar]3d^1 4s^2$, Z=21) to Zn ($[Ar]3d^{10}4s^2$, Z=30); Zn is d-block but not typically transition because $Zn^{2+}$ is $d^{10}$.",
+    "**Variable oxidation states:** Because the $(n-1)d$ and $ns$ energies are close, d electrons can also be lost. Maximum oxidation state rises across the 3d series with group number — Sc +3, Ti +4, V +5, Cr +6, Mn +7 — then falls as pairing sets in: Fe (+2/+3), Co (+2/+3), Ni (+2), Cu (+1/+2), Zn (+2 only). Successive oxidation states differ by one electron.",
+    "**Colour and magnetism:** Split d orbitals in a ligand field absorb visible light via d–d transitions, so partially filled ions are coloured (Cu²⁺ blue, Fe³⁺ yellow-brown, MnO₄⁻ intense purple from charge transfer). Unpaired electrons give paramagnetism, with magnetic moment $\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$ where n is the number of unpaired electrons.",
+    "**Catalysis and complex formation:** Transition metals and their compounds act as heterogeneous catalysts (Fe in the Haber process, V₂O₅ in the contact process, Ni in hydrogenation) and homogeneous catalysts; their small, highly charged ions with vacant d orbitals accept lone pairs to form complexes such as $[Cu(NH_3)_4]^{2+}$ and $[Fe(CN)_6]^{3-}$.",
+    "**Interstitial compounds and alloys:** Small atoms (H, C, N) occupy holes in the d-block lattice, producing hard, high-melting interstitial compounds such as steel components and $TiC$; alloys like steel and brass show how metallic properties tune with composition.",
+    "**Lanthanoids and actinoids:** The 4f lanthanoids (Ce–Lu) show lanthanoid contraction, decreasing basicity of hydroxides, and similar chemistry requiring ion-exchange separation; mischmetal serves in lighter flints. Actinoids (Th–Am onward) show more variable oxidation states (+3 to +7 for U, Np, Pu), and all actinoids are radioactive; U and Pu fuel nuclear reactors.",
+    "**Applied and environmental chemistry:** Extraction follows the reactivity series — electrolysis for Na, K, Ca, Al; carbon/CO reduction for Fe, Zn, Cu ($Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2$); self-reduction for sulphide ores. Element cycles matter environmentally: the nitrogen cycle (fixation, nitrification, denitrification), ozone chemistry ($O_3$ formation/depletion by Cl radicals) and hard water (Ca²⁺/Mg²⁺ salts) all link element chemistry to daily life."
+  ],
+  "tables": [
+    {
+      "caption": "Maximum oxidation states across the 3d series (Sc → Zn)",
+      "headers": ["Element", "Z", "Configuration", "Common oxidation states", "Max O.S. = group no.?"],
+      "rows": [
+        ["Sc", "21", "$3d^1 4s^2$", "+3", "Yes (Group 3)"],
+        ["Ti", "22", "$3d^2 4s^2$", "+2, +3, +4", "Yes (Group 4)"],
+        ["V", "23", "$3d^3 4s^2$", "+2 to +5", "Yes (Group 5)"],
+        ["Cr", "24", "$3d^5 4s^1$", "+2, +3, +6", "Yes (Group 6)"],
+        ["Mn", "25", "$3d^5 4s^2$", "+2 to +7", "Yes (Group 7)"],
+        ["Fe", "26", "$3d^6 4s^2$", "+2, +3", "No (max +6 rare)"],
+        ["Co", "27", "$3d^7 4s^2$", "+2, +3", "No"],
+        ["Ni", "28", "$3d^8 4s^2$", "+2, +3", "No"],
+        ["Cu", "29", "$3d^{10}4s^1$", "+1, +2", "No"],
+        ["Zn", "30", "$3d^{10}4s^2$", "+2 only", "No"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Metallurgical route from ore to metal",
+      "steps": [
+        "Concentration of ore (gravity, froth flotation, magnetic separation)",
+        "Conversion to oxide (calcination for carbonates, roasting for sulphides)",
+        "Reduction — choose by reactivity: electrolysis for K–Al, carbon/CO for Fe–Cu, self-reduction for sulphides, thermite for Cr/Mn",
+        "Refining (liquation, distillation, zone melting, or electrolytic refining for Cu and Au)"
+      ]
+    },
+    {
+      "label": "Why transition elements show colour and catalysis",
+      "steps": [
+        "Ligands approach the metal ion and split the degenerate d orbitals",
+        "Visible light promotes an electron between split levels (d–d transition)",
+        "The transmitted/complementary colour is what we see (d⁰ and d¹⁰ ions stay colourless)",
+        "Vacant d orbitals and variable oxidation states let the metal bind substrates and cycle states — the basis of catalysis"
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Periodic table with s, p, d and f blocks highlighted for the chemistry-of-element families",
+      "searchQuery": "periodic table blocks s block p block d block f block diagram chemistry"
+    }
+  ]
+}

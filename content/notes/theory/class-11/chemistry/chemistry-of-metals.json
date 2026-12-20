@@ -1,0 +1,57 @@
+{
+  "title": "Chemistry of Metals",
+  "confusion": [
+    "❌ 'All metals react with dilute acids to release hydrogen.' ✅ 'Only metals above hydrogen in the electrochemical series do; Cu, Ag, Au do not react with dilute HCl.'",
+    "❌ 'Aluminium is highly reactive so it cannot be used for utensils.' ✅ 'Al is reactive but forms a tight $Al_2O_3$ layer that passivates the surface, protecting it from corrosion.'",
+    "❌ 'Roasting and calcination are the same.' ✅ 'Calcination heats ore in limited air (carbonates → oxides, e.g. $ZnCO_3\\rightarrow ZnO+CO_2$); roasting heats in excess air (sulphides → oxides, e.g. $2ZnS+3O_2\\rightarrow2ZnO+2SO_2$).'",
+    "❌ 'Gold is extracted by smelting with coke.' ✅ 'Unreactive metals like Au/Ag occur free or are extracted by leaching with NaCN (MacArthur–Forrest cyanide process).'"
+  ],
+  "notes": [
+    "**Occurrence and general properties:** Metals are lustrous, malleable, ductile, good conductors (sea of delocalised electrons) and mostly solid (Hg is liquid). They lose electrons easily → reducing agents; oxides are basic ($Na_2O+H_2O\\rightarrow2NaOH$).",
+    "**Electrochemical (reactivity) series:** K > Na > Ca > Mg > Al > Zn > Fe > Ni > Sn > Pb > (H) > Cu > Hg > Ag > Au. Higher metals displace lower ones from salt solutions: $Zn+CuSO_4\\rightarrow ZnSO_4+Cu$; metals above H liberate $H_2$ from dilute acids: $Mg+2HCl\\rightarrow MgCl_2+H_2\\uparrow$.",
+    "**Corrosion and its control:** Rusting: $4Fe+3O_2+2xH_2O\\rightarrow2Fe_2O_3\\cdot xH_2O$ (electrochemical, needs O₂ + moisture). Prevention: galvanisation (Zn coating — sacrificial protection), painting, alloying (stainless steel = Fe + Cr + Ni), and cathodic protection.",
+    "**Extraction principles:** Reactivity decides the method — very reactive metals (K, Na, Ca, Al) need electrolytic reduction of molten ores/ chlorides (Downs cell for Na, Hall–Héroult for Al); moderately reactive (Zn, Fe) use carbon reduction/roasting; unreactive (Hg, Ag) decompose their oxides on heating; noble metals occur free.",
+    "**Metallurgical steps:** Concentration (ore dressing: froth flotation, magnetic separation) → conversion to oxide (calcination/roasting) → reduction → refining (distillation, electrolytic refining, zone refining, Mond process for Ni: $Ni+4CO\\rightarrow Ni(CO)_4\\rightarrow Ni+4CO$).",
+    "**Alloys and special alloys:** Alloys harden metals by disrupting layers. Brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn, low melting), stainless steel (Fe+Cr+Ni), duralumin (Al+Cu+Mg+Mn), amalgam (contains Hg).",
+    "**Important NEB metals:** Sodium (soft, stored in kerosene, $2Na+2H_2O\\rightarrow2NaOH+H_2\\uparrow$); magnesium (thermite ignition, light alloys); aluminium (bauxite $Al_2O_3$, cryolite lowers melting point in electrolysis); iron (blast furnace: $Fe_2O_3+3CO\\rightarrow2Fe+3CO_2$; pig iron 3–4% C, steel refined); copper (sulphide ore, self-reduction, electrorefining at 99.99%).",
+    "**Amphoteric metals and passivity:** Al and Zn dissolve in both acids and bases ($Zn+2NaOH\\rightarrow Na_2ZnO_2+H_2\\uparrow$ — sodium zincate), showing amphoteric oxide/hydroxide behaviour central to NEB questions."
+  ],
+  "tables": [
+    {
+      "caption": "Metal reactivity vs method of extraction",
+      "headers": ["Reactivity", "Example metals", "Extraction method"],
+      "rows": [
+        ["Very high (K–Al)", "Na, Mg, Al", "Electrolytic reduction of molten salts/oxides"],
+        ["Moderate (Zn–Pb)", "Zn, Fe, Cu", "Reduction with coke/CO after roasting"],
+        ["Low (Hg–Ag)", "Hg", "Thermal decomposition of oxide"],
+        ["Very low (Au–Pt)", "Au, Pt", "Found free; leaching (cyanide process)"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Steps in extraction of a metal from its sulphide ore (e.g. zinc)",
+      "steps": [
+        "Concentrate the ore by froth flotation.",
+        "Roast in excess air: $2ZnS+3O_2\\rightarrow2ZnO+2SO_2$.",
+        "Reduce the oxide with coke: $ZnO+C\\rightarrow Zn+CO$.",
+        "Refine the crude metal (electrolytic refining for high purity)."
+      ]
+    },
+    {
+      "label": "Blast furnace steps for iron extraction",
+      "steps": [
+        "Charge haematite ($Fe_2O_3$), coke and limestone at the top.",
+        "Coke burns: $C+O_2\\rightarrow CO_2$; then $CO_2+C\\rightarrow2CO$ (reducing gas).",
+        "Reduction zones: $Fe_2O_3\\rightarrow Fe_3O_4\\rightarrow FeO\\rightarrow Fe$ via CO.",
+        "Limestone fluxes silica: $CaCO_3\\rightarrow CaO+CO_2$; $CaO+SiO_2\\rightarrow CaSiO_3$ (slag floats off)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Blast furnace diagram showing charge, reducing gas zones and slag layer for iron extraction",
+      "searchQuery": "blast furnace iron extraction diagram"
+    }
+  ]
+}

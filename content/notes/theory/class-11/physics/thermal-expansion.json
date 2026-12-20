@@ -1,0 +1,159 @@
+{
+  "title": "Thermal Expansion — Linear, Superficial and Cubical Expansion of Solids and Liquids",
+  "confusion": [
+    "❌ 'A hole in a metal plate gets smaller when the plate is heated.' ✅ Every dimension expands, so the hole **enlarges** in the same proportion α.",
+    "❌ 'Water contracts on heating at all temperatures.' ✅ Water contracts from 0 °C to 4 °C and expands above 4 °C — the anomalous expansion with maximum density at 4 °C.",
+    "❌ 'The apparent expansion of a liquid equals its real (absolute) expansion.' ✅ Real = apparent + expansion of the vessel; γ_liq = γ_app + γ_vessel.",
+    "❌ 'γ = 3α is exact for every solid.' ✅ It is a good approximation for isotropic solids; for anisotropic crystals α differs along axes."
+  ],
+  "notes": [
+    "**Linear expansion:** a rod of length $L_0$ at $0°$C becomes $L=L_0(1+\\alpha\\Delta\\theta)$ at temperature rise $\\Delta\\theta$; $\\alpha=\\dfrac{\\Delta L}{L_0\\Delta\\theta}$ (K⁻¹) is the **coefficient of linear expansion** — a material property. Measured with a **dilatometer** or by a travelling microscope / optical lever.",
+    "**Superficial (area) expansion:** $A=A_0(1+\\beta\\Delta\\theta)$, $\\beta=\\dfrac{\\Delta A}{A_0\\Delta\\theta}$ with $\\beta\\approx2\\alpha$. **Cubical (volume) expansion:** $V=V_0(1+\\gamma\\Delta\\theta)$, $\\gamma=\\dfrac{\\Delta V}{V_0\\Delta\\theta}\\approx3\\alpha$.",
+    "**Derivation of γ = 3α:** $V=L^{3}=L_0^{3}(1+\\alpha\\Delta\\theta)^{3}\\approx L_0^{3}(1+3\\alpha\\Delta\\theta)$ on dropping terms in $\\alpha^{2}$ (since $\\alpha\\sim10^{-5}$). Hence $\\gamma=3\\alpha$ and $\\beta=2\\alpha$.",
+    "**Liquids:** a liquid has no fixed shape, so only **volume** expansion is defined. Because the container also expands, two coefficients are used: **apparent expansion** $\\gamma_a$ (measured relative to the vessel, $\\gamma_a=\\dfrac{\\Delta V_{\\rm app}}{V_0\\Delta\\theta}$) and **real (absolute) expansion** $\\gamma_r=\\gamma_a+\\gamma_{\\rm vessel}$ where $\\gamma_{\\rm vessel}=3\\alpha$ for a metal vessel.",
+    "**Dulong and Petit method:** measures the real expansion of a liquid by comparing the expansions of two columns in a U-tube (one limb in a heated jacket, the other at room temperature). The difference of the two liquid column heights gives $\\gamma_r$ directly, without needing the vessel expansion: $\\gamma_r=\\left[\\dfrac{h_2-h_1}{h_1\\Delta\\theta}\\right]\\dfrac{1}{1-\\Delta\\theta\\cdot\\ldots}$, practically $\\gamma_r = \\dfrac{h_2-h_1}{h_1\\Delta\\theta}$ where $h_1$ is the cold column and $h_2$ the hot column above the common level.",
+    "**Anomalous expansion of water:** water contracts from 0 °C to 4 °C (γ negative) and expands beyond 4 °C; density is maximum at 4 °C. This explains why lakes freeze from the top and aquatic life survives.",
+    "**Practical consequences:** gaps in railway tracks and bridges, composite bimetallic strips in thermostats, sagging overhead power lines, and the need for compensation pendulums in clocks.",
+    "**Thermal stress:** when expansion is prevented, $\\text{stress}=Y\\alpha\\Delta\\theta$ and the force $F=YA\\alpha\\Delta\\theta$ — e.g. a steel rail clamped at both ends develops $\\sim2.4\\times10^{8}$ Pa for a 50 K rise."
+  ],
+  "tables": [
+    {
+      "caption": "Cubic relations between expansion coefficients",
+      "headers": [
+        "Expansion",
+        "Coefficient",
+        "Relation to α",
+        "Formula"
+      ],
+      "rows": [
+        [
+          "Linear",
+          "α",
+          "α",
+          "L = L₀(1 + αΔθ)"
+        ],
+        [
+          "Superficial",
+          "β",
+          "β = 2α",
+          "A = A₀(1 + 2αΔθ)"
+        ],
+        [
+          "Cubical",
+          "γ",
+          "γ = 3α",
+          "V = V₀(1 + 3αΔθ)"
+        ],
+        [
+          "Liquid (real)",
+          "γ_r",
+          "γ_r = γ_a + 3α_vessel",
+          "ΔV = V₀γ_r Δθ"
+        ]
+      ]
+    },
+    {
+      "caption": "Typical coefficients (K⁻¹)",
+      "headers": [
+        "Material",
+        "α (per K)"
+      ],
+      "rows": [
+        [
+          "Steel",
+          "1.2 × 10⁻⁵"
+        ],
+        [
+          "Copper",
+          "1.7 × 10⁻⁵"
+        ],
+        [
+          "Aluminium",
+          "2.3 × 10⁻⁵"
+        ],
+        [
+          "Glass",
+          "0.9 × 10⁻⁵"
+        ],
+        [
+          "Mercury (volume, γ)",
+          "1.8 × 10⁻⁴"
+        ],
+        [
+          "Water (volume at 20 °C, γ)",
+          "2.1 × 10⁻⁴"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a thermal-expansion numerical",
+      "steps": [
+        "Write down α (or γ), L₀ (or V₀) and Δθ = final − initial temperature.",
+        "Decide the geometry: length → α, area → 2α, volume → 3α.",
+        "Apply L = L₀(1 + αΔθ) or ΔL = L₀αΔθ.",
+        "If expansion is prevented, add the thermal stress σ = YαΔθ."
+      ]
+    },
+    {
+      "label": "Find the real expansion of a liquid",
+      "steps": [
+        "Use the vessel material's α to get γ_vessel = 3α.",
+        "Read γ_a from the observed apparent rise of the liquid level.",
+        "Add: γ_r = γ_a + γ_vessel.",
+        "For the Dulong–Petit method, use the two column heights h₁, h₂ and γ_r = (h₂ − h₁)/(h₁Δθ)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Expansion of a rod heated by Δθ — original and new length",
+      "searchQuery": "linear expansion of a rod thermal expansion diagram class 11"
+    },
+    {
+      "caption": "Dulong and Petit's apparatus for real expansion of a liquid",
+      "searchQuery": "Dulong and Petit method real expansion of liquid apparatus diagram"
+    },
+    {
+      "caption": "Anomalous expansion of water — density against temperature",
+      "searchQuery": "anomalous expansion of water density temperature graph"
+    },
+    {
+      "caption": "Thermal expansion of a bimetallic strip",
+      "searchQuery": "bimetallic strip thermal expansion diagram physics"
+    }
+  ],
+  "keyPoints": [
+    "α, β, γ are related by β ≈ 2α and γ ≈ 3α.",
+    "Real expansion of a liquid = apparent expansion + expansion of the vessel.",
+    "A hole in a plate expands as if it were made of the plate material (same α).",
+    "Water has maximum density at 4 °C (anomalous expansion).",
+    "Prevented expansion produces thermal stress YαΔθ.",
+    "Different materials expand by different amounts for the same temperature rise — that is how a bimetallic strip bends and switches a thermostat."
+  ],
+  "formulas": [
+    "$L=L_0(1+\\alpha\\Delta\\theta)$, $\\Delta L=L_0\\alpha\\Delta\\theta$",
+    "$A=A_0(1+\\beta\\Delta\\theta)$, $\\beta\\approx2\\alpha$",
+    "$V=V_0(1+\\gamma\\Delta\\theta)$, $\\gamma\\approx3\\alpha$",
+    "$\\gamma_r=\\gamma_a+\\gamma_{\\rm vessel}$, $\\gamma_{\\rm vessel}=3\\alpha$",
+    "Dulong–Petit: $\\gamma_r=\\dfrac{h_2-h_1}{h_1\\Delta\\theta}$",
+    "Thermal stress $=Y\\alpha\\Delta\\theta$",
+    "$\\rho'=\\dfrac{\\rho}{1+\\gamma\\Delta\\theta}$ (density decreases on heating)"
+  ],
+  "examples": [
+    "A steel rail 20 m long expands by $20\\times1.2\\times10^{-5}\\times30=7.2\\ \\text{mm}$ when heated through 30 K.",
+    "A 1 litre copper vessel (γ = 5.1×10⁻⁵ K⁻¹) heated 100 K gains $1\\times5.1\\times10^{-5}\\times100=5.1\\ \\text{mL}$ of volume.",
+    "Mercury in a glass thermometer: γ_Hg = 1.8×10⁻⁴ K⁻¹, γ_glass = 2.7×10⁻⁵ K⁻¹ → apparent γ_a = 1.53×10⁻⁴ K⁻¹ — the liquid thread rises because real expansion of mercury exceeds glass expansion.",
+    "A clamped steel rail (Y = 2×10¹¹ Pa, α = 1.2×10⁻⁵ K⁻¹) heated 40 K develops σ = 2×10¹¹ × 1.2×10⁻⁵ × 40 = 9.6×10⁷ Pa.",
+    "Density: water at 80 °C with γ = 2.1×10⁻⁴ K⁻¹: ρ' = 1000/(1 + 2.1×10⁻⁴ × 60) = 987.6 kg m⁻³."
+  ],
+  "mcqs": [
+    "The coefficient of superficial expansion of a solid is: (a) α (b) 2α (c) 3α (d) 6α — Answer: (b).",
+    "The real expansion of a liquid equals: (a) apparent − vessel (b) apparent + vessel (c) apparent × 3 (d) apparent — Answer: (b).",
+    "Water has maximum density at: (a) 0 °C (b) 4 °C (c) 100 °C (d) −4 °C — Answer: (b).",
+    "When a metal plate with a hole is heated, the hole: (a) shrinks (b) enlarges (c) stays the same (d) depends on the metal — Answer: (b).",
+    "Thermal stress in a clamped rod is: (a) YαΔθ (b) Yα/Δθ (c) Yα²Δθ (d) αΔθ/Y — Answer: (a).",
+    "For the same temperature rise, the volume expansion coefficient is about: (a) equal to α (b) twice α (c) three times α (d) half α — Answer: (c)."
+  ]
+}

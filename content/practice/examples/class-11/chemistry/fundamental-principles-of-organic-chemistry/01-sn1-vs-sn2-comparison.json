@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — SN1 vs SN2 comparison",
+  "unitSlug": "fundamental-principles-of-organic-chemistry",
+  "topicSlug": "sn1-vs-sn2-comparison",
+  "topicTitle": "SN1 vs SN2 nucleophilic substitution",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Compare the hydrolysis of 2-bromo-2-methylpropane (3°) and 1-bromobutane (1°) with aqueous OH⁻: state the mechanism each follows, the rate laws, and the product outcome.",
+    "**Given →** Substrate A: $(CH_3)_3CBr$ (tertiary); substrate B: $CH_3CH_2CH_2CH_2Br$ (primary); nucleophile: $OH^-$ (aq).",
+    "**Formula →** $S_N1$: rate $=k[RX]$, carbocation intermediate; $S_N2$: rate $=k[RX][Nu]$, concerted backside attack.",
+    "**Working →** A forms a stable 3° carbocation ($(CH_3)_3C^+$, stabilised by hyperconjugation of 9 α-H), so it ionises slowly then captures $OH^-$: SN1, racemisation if chiral, possible only in polar protic solvent. B cannot form a stable 1° cation and its backside is unhindered, so $OH^-$ attacks as Br⁻ leaves: SN2 with inversion. Practical prediction: 3° RX + weak nucleophile/polar protic → SN1; 1° RX + strong nucleophile → SN2.",
+    "**Answer →** A: **SN1** (rate $=k[RX]$, via $(CH_3)_3C^+$); B: **SN2** (rate $=k[RX][OH^-]$, inversion); both give the corresponding alcohol + $Br^-$"
+  ],
+  "type": "example",
+  "order": 1
+}

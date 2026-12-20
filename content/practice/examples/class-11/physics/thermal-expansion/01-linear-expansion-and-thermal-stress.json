@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — linear expansion and thermal stress in a clamped rod",
+  "unitSlug": "thermal-expansion",
+  "topicSlug": "linear-expansion-and-its-measurement",
+  "topicTitle": "Linear expansion and its measurement",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A steel rod of length $2.00\\ \\text{m}$ at $20°$C is heated to $120°$C. Take $\\alpha=1.2\\times10^{-5}\\ \\text{K}^{-1}$ and $Y=2.0\\times10^{11}\\ \\text{Pa}$. Find (a) the change in length, (b) the new length and (c) the thermal stress developed if both ends are rigidly clamped.",
+    "**Given →** $L_0=2.00\\ \\text{m}$, $\\Delta\\theta=120-20=100$ K, $\\alpha=1.2\\times10^{-5}$ K⁻¹, $Y=2.0\\times10^{11}$ Pa.",
+    "**Formula →** $\\Delta L=L_0\\alpha\\Delta\\theta$; $L=L_0(1+\\alpha\\Delta\\theta)$; $\\sigma=Y\\alpha\\Delta\\theta$.",
+    "**Working (a) →** $\\Delta L=2.00\\times1.2\\times10^{-5}\\times100=2.4\\times10^{-3}\\ \\text{m}=2.4\\ \\text{mm}$.\n**Working (b) →** $L=2.00+0.0024=2.0024\\ \\text{m}$.\n**Working (c) →** $\\sigma=2.0\\times10^{11}\\times1.2\\times10^{-5}\\times100=4.8\\times10^{8}\\ \\text{Pa}$.",
+    "**Answer →** extension $\\mathbf{2.4\\ \\text{mm}}$; new length $\\mathbf{2.0024\\ \\text{m}}$; clamped stress $\\mathbf{4.8\\times10^{8}\\ \\text{Pa}}$ — larger than the yield stress of mild steel, so the rod would buckle or crack, which is exactly why expansion gaps are left in bridges.",
+    "**Pitfall check →** $\\Delta\\theta$ is an *interval*, so 100 °C rise = 100 K rise. Do not add 273."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Practice Set — Aromatic Hydrocarbons (NEB numericals)",
+  "unitSlug": "aromatic-hydrocarbons",
+  "notes": [
+    "**Q1.** Balance the nitration of benzene and find the mass of nitrobenzene obtained from 15.6 g of benzene if the yield is 80%. (M: C₆H₆ = 78, C₆H₅NO₂ = 123.)\n**Answer:** $\\text{C}_6\\text{H}_6+\\text{HNO}_3\\xrightarrow{\\text{H}_2\\text{SO}_4}\\text{C}_6\\text{H}_5\\text{NO}_2+\\text{H}_2\\text{O}$; $n(\\text{C}_6\\text{H}_6)=15.6/78=0.2$ mol → theoretical $=0.2\\times123=24.6$ g → actual $=0.8\\times24.6=\\mathbf{19.68\\ \\text{g}}$.",
+    "**Q2.** How many moles of benzene are needed to produce 15.8 g of benzenesulfonic acid (M = 158) by sulfonation with fuming sulphuric acid?\n**Answer:** $\\text{C}_6\\text{H}_6+\\text{H}_2\\text{SO}_4\\rightarrow\\text{C}_6\\text{H}_5\\text{SO}_3\\text{H}+\\text{H}_2\\text{O}$; $n=15.8/158=0.1$ mol acid → 1:1 ratio → $\\mathbf{0.1\\ \\text{mol}}$ benzene (7.8 g).",
+    "**Q3.** Nitration of chlorobenzene gives mainly which products, and why?\n**Answer:** Mainly **ortho- and para-nitrochlorobenzene**. Cl is a deactivating group but, because of lone-pair donation by resonance, it is an **ortho/para director**.",
+    "**Q4.** Find the mass of toluene produced when 7.8 g of benzene undergoes Friedel–Crafts alkylation with excess CH₃Cl/AlCl₃. (M: C₆H₅CH₃ = 92.)\n**Answer:** $\\text{C}_6\\text{H}_6+\\text{CH}_3\\text{Cl}\\xrightarrow{\\text{AlCl}_3}\\text{C}_6\\text{H}_5\\text{CH}_3+\\text{HCl}$; $n=7.8/78=0.1$ mol → $0.1\\times92=\\mathbf{9.2\\ \\text{g}}$.",
+    "**Q5.** Heat of hydrogenation of cyclohexene is −120 kJ mol⁻¹ and that of benzene is −208 kJ mol⁻¹. Estimate the resonance energy of benzene.\n**Answer:** Hypothetical cyclohexatriene $=3\\times(-120)=-360$ kJ mol⁻¹; resonance energy $=360-208=\\mathbf{152\\ \\text{kJ mol}^{-1}}$ (≈150 kJ/mol).",
+    "**Q6.** Why does nitration of nitrobenzene need conditions harsher than those for benzene?\n**Answer:** The $-\\text{NO}_2$ group is strongly **deactivating** (−I and −M effects withdraw electron density), so the ring is less reactive toward $\\text{NO}_2^{+}$; a higher temperature (≈95–100 °C vs 50–60 °C) and fuming acid are needed, and the product is mainly **meta**-dinitrobenzene.",
+    "**Q7.** Calculate the mass of bromobenzene (M = 157) formed from 15.7 g of benzene with FeBr₃ catalyst.\n**Answer:** $\\text{C}_6\\text{H}_6+\\text{Br}_2\\xrightarrow{\\text{FeBr}_3}\\text{C}_6\\text{H}_5\\text{Br}+\\text{HBr}$; $n=15.7/78=0.2013$ mol → mass $=0.2013\\times157=\\mathbf{31.6\\ \\text{g}}$.",
+    "**Q8.** Classify each substituent as ortho/para-directing or meta-directing: $-\\text{NH}_2$, $-\\text{NO}_2$, $-\\text{CH}_3$, $-\\text{COOH}$.\n**Answer:** o/p-directing (activating): $-\\text{NH}_2$, $-\\text{CH}_3$; meta-directing (deactivating): $-\\text{NO}_2$, $-\\text{COOH}$.",
+    "**Q9.** Find the mass of acetophenone (M = 120) from 39 g of benzene by Friedel–Crafts acylation with CH₃COCl/AlCl₃.\n**Answer:** $\\text{C}_6\\text{H}_6+\\text{CH}_3\\text{COCl}\\xrightarrow{\\text{AlCl}_3}\\text{C}_6\\text{H}_5\\text{COCH}_3+\\text{HCl}$; $n=39/78=0.5$ mol → $0.5\\times120=\\mathbf{60\\ \\text{g}}$.",
+    "**Q10.** Why does Friedel–Crafts alkylation fail with nitrobenzene as the substrate?\n**Answer:** The strongly deactivating $-\\text{NO}_2$ ring is too electron-poor to attack the acylium/alkyl carbocation; nitrobenzene (and other strongly deactivated rings) does not undergo Friedel–Crafts reactions — it is even used as an inert solvent for them."
+  ],
+  "confusion": [
+    "❌ 'All deactivating groups are meta directors.' ✅ Halogens deactivate the ring but are ortho/para directors because lone-pair resonance donation stabilises the o/p arenium ion.",
+    "❌ 'Benzene undergoes addition like alkenes.' ✅ Benzene undergoes substitution to preserve its aromatic (resonance-stabilised) sextet; addition would destroy ~150 kJ/mol of resonance energy.",
+    "❌ 'Friedel–Crafts works on any aromatic ring.' ✅ It fails on strongly deactivated rings (nitrobenzene) and on aniline/nitroaniline-type substrates where the Lewis acid complexes with the lone pair."
+  ],
+  "keyPoints": [
+    "EAS steps: electrophile generation → arenium (σ) complex → loss of H⁺ restores aromaticity.",
+    "Activating groups ($-\\text{NH}_2$, $-\\text{OH}$, $-\\text{CH}_3$) and halogens direct o/p; $-\\text{NO}_2$, $-\\text{COOH}$, $-\\text{SO}_3\\text{H}$ direct meta.",
+    "Resonance energy of benzene ≈ 150 kJ/mol from heat-of-hydrogenation data.",
+    "Order of reactivity toward EAS: phenol > toluene > benzene > nitrobenzene."
+  ],
+  "formulas": [
+    "$\\text{C}_6\\text{H}_6+\\text{HNO}_3\\xrightarrow{\\text{H}_2\\text{SO}_4}\\text{C}_6\\text{H}_5\\text{NO}_2+\\text{H}_2\\text{O}$",
+    "$\\text{C}_6\\text{H}_6+\\text{Br}_2\\xrightarrow{\\text{FeBr}_3}\\text{C}_6\\text{H}_5\\text{Br}+\\text{HBr}$",
+    "$\\text{C}_6\\text{H}_6+\\text{H}_2\\text{SO}_4\\rightarrow\\text{C}_6\\text{H}_5\\text{SO}_3\\text{H}+\\text{H}_2\\text{O}$",
+    "$\\text{RE}=3\\Delta H_{\\text{cyclohexene}}-\\Delta H_{\\text{benzene}}$"
+  ],
+  "practiceQuestions": [
+    "Predict the major mononitration product of benzoic acid and justify with resonance structures.",
+    "Calculate the mass of nitrobenzene from 31.2 g of benzene at 90% yield (M = 123).",
+    "Why is sulfonation reversible while nitration is not?"
+  ],
+  "examNotes": [
+    "Always write the balanced EAS equation with catalyst and electrophile ($\\text{NO}_2^{+}$, $\\text{R}^{+}$, $\\text{RCO}^{+}$, $\\text{Br}^{+}$ equivalent).",
+    "State directing effect and activation/deactivation before predicting products — NEB asks for reasoning, not just the product."
+  ],
+  "summary": "Ten NEB-style problems on nitration, sulfonation, halogenation, Friedel–Crafts reactions, directing effects and the resonance energy of benzene."
+}

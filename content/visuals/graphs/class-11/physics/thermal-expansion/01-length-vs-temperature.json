@@ -1,0 +1,76 @@
+{
+  "title": "Length of a rod against temperature — slope gives α",
+  "unitSlug": "thermal-expansion",
+  "topicSlug": "linear-expansion-and-its-measurement",
+  "topicTitle": "Linear expansion and its measurement",
+  "relevance": 90,
+  "notes": [
+    "Thermal expansion is linear over normal temperature ranges: $L=L_0(1+\\alpha\\theta)$, so the graph of length against temperature is a **straight line** with slope $L_0\\alpha$ and intercept $L_0$.",
+    "**Read the graph:** at $0°$C, $L_0=1.000\\ \\text{m}$; at $100°$C, $L=1.002\\ \\text{m}$. Slope $=\\dfrac{1.002-1.000}{100}=2.0\\times10^{-5}\\ \\text{m }°\\text{C}^{-1}$, and $\\alpha=\\dfrac{\\text{slope}}{L_0}=2.0\\times10^{-5}\\ \\text{K}^{-1}$.",
+    "The line is **very close to horizontal** on ordinary axes — that is why α for metals is only $10^{-5}$ K⁻¹ and why the expansion needs careful measurement (a dilatometer or an optical lever).",
+    "The same straight line appears for **area** ($A$ vs $\\theta$, slope $A_0\\beta$) and **volume** ($V$ vs $\\theta$, slope $V_0\\gamma$), with $\\beta\\approx2\\alpha$ and $\\gamma\\approx3\\alpha$."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "L against θ for a metal rod — straight line of slope L₀α",
+    "xLabel": "Temperature θ",
+    "yLabel": "Length L",
+    "xUnit": "°C",
+    "yUnit": "m",
+    "curve": {
+      "type": "straight line (L = L₀(1 + αθ)), small positive slope"
+    },
+    "peak": {
+      "x": 100,
+      "y": 1.002,
+      "label": "θ = 100 °C → L = 1.002 m (α = 2 × 10⁻⁵ K⁻¹)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 25,
+        "y": 1.0005
+      },
+      {
+        "x": 50,
+        "y": 1.001
+      },
+      {
+        "x": 75,
+        "y": 1.0015
+      },
+      {
+        "x": 100,
+        "y": 1.002
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The slope of the L–θ graph is α.' ✅ Slope = L₀α; divide by L₀ to get α.",
+    "❌ 'The line passes through the origin.' ✅ It passes through (0 °C, L₀); L₀ is not zero.",
+    "❌ 'A steeper line always means a larger α.' ✅ Only for equal L₀ — a longer rod gives a steeper line for the same α."
+  ],
+  "keyPoints": [
+    "L against θ is a straight line: slope = L₀α, intercept = L₀.",
+    "α is the fractional extension per kelvin.",
+    "The same linear form holds for area and volume expansion."
+  ],
+  "importantStatements": [
+    "For a solid, the length varies linearly with temperature, $L=L_0(1+\\alpha\\theta)$; the slope of the L–θ graph is $L_0\\alpha$, so $\\alpha=\\text{slope}/L_0$."
+  ],
+  "formulas": [
+    "$L= L_0(1+\\alpha\\theta)$",
+    "$\\text{slope}=L_0\\alpha$",
+    "$\\alpha=\\dfrac{\\Delta L}{L_0\\Delta\\theta}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the length at 60 °C.",
+    "The same rod made twice as long — what happens to the slope?",
+    "Sketch the V–θ graph for the metal and mark its slope."
+  ],
+  "summary": "Length increases linearly with temperature; the graph's slope is L₀α and its intercept is the length at 0 °C."
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Kinetic energy against speed",
+  "unitSlug": "work-energy-and-power",
+  "topicSlug": "work-energy-theorem-kinetic-and-potential-energy",
+  "topicTitle": "Work-energy theorem; kinetic and potential energy",
+  "relevance": 86,
+  "notes": [
+    "Kinetic energy $KE=\\tfrac12mv^{2}$ is **quadratic in speed**, so its graph against $v$ is a parabola opening upwards, not a straight line.",
+    "**Read the graph (m = 2 kg):** $v=2\\ \\text{m s}^{-1}\\Rightarrow4\\ \\text{J}$; $v=4\\Rightarrow16\\ \\text{J}$; $v=10\\Rightarrow100\\ \\text{J}$. Doubling the speed **quadruples** the kinetic energy.",
+    "Equivalently $KE=\\dfrac{p^{2}}{2m}$ — the graph of KE against momentum is also a parabola. The area under a **KE–v** graph is not a physical quantity; the physical area is under the F–x graph.",
+    "**Braking link:** since $KE\\propto v^{2}$, the stopping distance on braked wheels $d=\\dfrac{v^{2}}{2\\mu g}$ also rises as $v^{2}$ — doubling the speed quadruples the stopping distance."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "KE = ½mv² for m = 2 kg — a parabola in v",
+    "xLabel": "Speed v",
+    "yLabel": "Kinetic energy KE",
+    "xUnit": "m s⁻¹",
+    "yUnit": "J",
+    "curve": {
+      "type": "parabola (KE ∝ v²)"
+    },
+    "peak": {
+      "x": 10,
+      "y": 100,
+      "label": "v = 10 m s⁻¹ → KE = ½ × 2 × 10² = 100 J"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 16
+      },
+      {
+        "x": 6,
+        "y": 36
+      },
+      {
+        "x": 8,
+        "y": 64
+      },
+      {
+        "x": 10,
+        "y": 100
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'KE against v is a straight line.' ✅ It is a parabola: KE ∝ v².",
+    "❌ 'Doubling v doubles KE.' ✅ Doubling v multiplies KE by four.",
+    "❌ 'The area under KE–v is the work.' ✅ Work is the area under the F–x graph; use W = ΔKE directly."
+  ],
+  "keyPoints": [
+    "KE ∝ v² → the graph is a parabola through the origin.",
+    "Slope of the tangent at v is mv (the momentum).",
+    "Stopping distance ∝ v² for the same retarding force."
+  ],
+  "importantStatements": [
+    "$KE=\\tfrac12mv^{2}$ is proportional to the square of the speed, so the KE–v graph is a parabola; doubling the speed of a body quadruples its kinetic energy and its braking distance."
+  ],
+  "formulas": [
+    "$KE=\\tfrac12mv^{2}$",
+    "$KE=\\dfrac{p^{2}}{2m}$",
+    "$d=\\dfrac{v^{2}}{2\\mu g}$"
+  ],
+  "practiceQuestions": [
+    "Read from the graph the KE at 6 m s⁻¹ and check by formula.",
+    "At what speed does the KE become 4 times that at 3 m s⁻¹?",
+    "Sketch the same graph for m = 4 kg on the same axes."
+  ],
+  "summary": "Kinetic energy grows as the square of speed — the KE–v graph is a parabola through the origin."
+}

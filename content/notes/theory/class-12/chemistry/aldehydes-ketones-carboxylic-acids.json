@@ -1,0 +1,97 @@
+{
+  "title": "Aldehydes, Ketones and Carboxylic Acids",
+  "confusion": [
+    "❌ 'Aldehydes and ketones undergo substitution like alkanes.' ✅ The carbonyl carbon is electron-deficient (δ+), so aldehydes and ketones undergo **nucleophilic addition**; substitution at the carbonyl carbon only becomes typical of carboxylic acids and their derivatives.",
+    "❌ 'Ketones are more reactive than aldehydes because they have two electron-releasing alkyl groups.' ✅ Two alkyl groups make the ketone carbonyl carbon *less* positive (+I effect) and crowd the approach of the nucleophile, so reactivity toward nucleophilic addition is HCHO > CH₃CHO > CH₃COCH₃ > (CH₃)₃C–CO–C(CH₃)₃.",
+    "❌ 'Carboxylic acids are strongly acidic because the –OH bond is polar.' ✅ Acidity comes from **resonance stabilisation of the carboxylate ion**: the negative charge is delocalised equally over both oxygens, and electron-withdrawing groups (–NO₂, –Cl, –F) further increase Ka.",
+    "❌ 'Tollens' test distinguishes all carbonyl compounds.' ✅ Tollens' (silver mirror) and Fehling's tests are given only by **aldehydes** (and α-hydroxy ketones); ketones do not respond. 2,4-DNP, in contrast, is given by *both* aldehydes and ketones and only tests for the carbonyl group."
+  ],
+  "notes": [
+    "**Nomenclature and functional groups:** aldehydes contain –CHO (suffix -al, e.g. methanal HCHO, ethanal CH₃CHO, benzaldehyde C₆H₅CHO); ketones contain –CO– (suffix -one, e.g. propanone CH₃COCH₃, acetophenone C₆H₅COCH₃); carboxylic acids contain –COOH (suffix -oic acid, e.g. ethanoic acid CH₃COOH). IUPAC priority order: –COOH > –CHO > >C=O.",
+    "**Preparation of aldehydes:** (i) oxidation of a primary alcohol — $\\text{CH}_3\\text{CH}_2\\text{OH} \\xrightarrow{[O]} \\text{CH}_3\\text{CHO} + \\text{H}_2\\text{O}$; (ii) **Rosenmund reduction** — ethonoyl chloride reduced by H₂ over Pd/BaSO₄ poisoned with S: $\\text{CH}_3\\text{COCl} + \\text{H}_2 \\xrightarrow{\\text{Pd/BaSO}_4} \\text{CH}_3\\text{CHO} + \\text{HCl}$; (iii) **ozonolysis** of alkenes followed by Zn/H₂O gives aldehydes (and/or ketones) — reductive cleavage of C=C.",
+    "**Oxidation levels:** carbon oxidation level rises in the order alkane → alcohol → aldehyde/ketone → carboxylic acid. A primary alcohol oxidises to an aldehyde (PCC or Cu, 573 K) and further to the acid (KMnO₄/H⁺ or K₂Cr₂O₇/H⁺); a secondary alcohol gives a ketone; a tertiary alcohol resists oxidation.",
+    "**Nucleophilic addition mechanism:** the nucleophile attacks the δ+ carbonyl carbon, the π bond breaks and the carbon changes from sp² to sp³ (trigonal planar → tetrahedral). Example: HCN addition gives a cyanohydrin — $\\text{CH}_3\\text{CHO} + \\text{HCN} \\rightarrow \\text{CH}_3\\text{CH(OH)CN}$. Other nucleophiles: NaHSO₃ (bisulfite adduct), RMgX (alcohols after hydrolysis), H₂O (hydrates).",
+    "**Reactivity order:** HCHO > CH₃CHO > other aldehydes > ketones, caused by (a) **steric effect** — more/larger groups block nucleophilic attack, and (b) **electronic effect** — alkyl groups donate electron density (+I), reducing the δ+ on carbonyl carbon. Aromatic carbonyls (benzaldehyde, acetophenone) are less reactive than aliphatic ones due to resonance with the ring.",
+    "**Qualitative tests:** 2,4-dinitrophenylhydrazine (Brady's reagent) gives orange-yellow precipitates with both aldehydes and ketones; **Tollens' test** — aldehydes reduce $[\\text{Ag(NH}_3)_2]^+$ to a silver mirror; **Fehling's test** — aliphatic aldehydes give a red precipitate of Cu₂O; **iodoform test** — CH₃CO– group or CH₃CH(OH)– gives yellow CHI₃ with I₂/NaOH.",
+    "**Acidity of carboxylic acids:** $\\text{RCOOH} \\rightleftharpoons \\text{RCOO}^- + \\text{H}^+$; the carboxylate is resonance-stabilised (two equivalent C–O bonds of order 1.5). Order: HCOOH > CH₃COOH > ClCH₂COOH > Cl₂CHCOOH > CCl₃COOH; benzoic acid > acetic acid. Electron-withdrawing groups increase acidity, +I alkyl groups decrease it.",
+    "**Derivatives of carboxylic acids and their reactivity:** acid chloride > anhydride > ester > amide in reactivity toward nucleophilic acyl substitution. Kolbe's electrolysis of a sodium carboxylate solution gives an alkane: $2\\text{CH}_3\\text{COONa} + 2\\text{H}_2\\text{O} \\xrightarrow{\\text{electrolysis}} \\text{C}_2\\text{H}_6 + 2\\text{CO}_2 + \\text{H}_2 + 2\\text{NaOH}$; esterification (Fischer–Speier): $\\text{RCOOH} + \\text{R'}\\text{OH} \\xrightarrow{\\text{H}_2\\text{SO}_4} \\text{RCOOR'} + \\text{H}_2\\text{O}$.",
+    "**Named reactions:** **Cannizzaro** — aldehydes without α-H (HCHO, C₆H₅CHO) with conc. NaOH disproportionate: $2\\text{C}_6\\text{H}_5\\text{CHO} + \\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{C}_6\\text{H}_5\\text{COONa}$; **aldol** — two molecules with α-H in dilute base give β-hydroxy aldehyde ($2\\text{CH}_3\\text{CHO} \\rightarrow \\text{CH}_3\\text{CH(OH)CH}_2\\text{CHO}$); **Claisen condensation** — esters with α-H give β-keto esters; **HVZ reaction** — carboxylic acids with α-H are halogenated by Br₂/P (Hell–Volhard–Zelinsky); **Hofmann/plant-based** conversions and reduction: LiAlH₄ reduces –COOH and –CHO to –CH₂OH."
+  ],
+  "tables": [
+    {
+      "caption": "Distinguishing tests for aldehydes, ketones and carboxylic acids",
+      "headers": [
+        "Test",
+        "Aldehydes",
+        "Ketones",
+        "Carboxylic acids"
+      ],
+      "rows": [
+        [
+          "2,4-DNP (Brady's reagent)",
+          "Orange-yellow ppt",
+          "Orange-yellow ppt",
+          "No reaction"
+        ],
+        [
+          "Tollens' test (ammoniacal AgNO₃)",
+          "Silver mirror",
+          "No reaction",
+          "No mirror"
+        ],
+        [
+          "Fehling's solution",
+          "Red ppt of Cu₂O (aliphatic)",
+          "No reaction",
+          "No reaction (blue solution)"
+        ],
+        [
+          "Iodoform test (I₂/NaOH)",
+          "Yellow CHI₃ only if CH₃CHO present",
+          "Yellow CHI₃ if CH₃CO– group present",
+          "No reaction (except CH₃COOH-related exceptions not in NEB syllabus)"
+        ],
+        [
+          "NaHCO₃ test",
+          "No effervescence",
+          "No effervescence",
+          "Brisk CO₂ effervescence"
+        ],
+        [
+          "Tollens vs oxidation with KMnO₄",
+          "Oxidised to acid",
+          "Resistant to mild oxidation",
+          "Already at highest oxidation level"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Nucleophilic addition of HCN to an aldehyde",
+      "steps": [
+        "Identify the δ+ carbonyl carbon caused by the polar C=O bond.",
+        "CN⁻ attacks the carbonyl carbon from either face.",
+        "The C=O π electrons shift onto oxygen giving a tetrahedral alkoxide intermediate.",
+        "The alkoxide picks up H⁺ from HCN to form the cyanohydrin.",
+        "Carbonyl carbon has changed sp² → sp³ (planar → tetrahedral)."
+      ]
+    },
+    {
+      "label": "Distinguish an aldehyde from a ketone in the lab",
+      "steps": [
+        "Add 2,4-DNP reagent: an orange-yellow precipitate confirms a carbonyl group (aldehyde or ketone).",
+        "Run Tollens' test on a fresh sample: a silver mirror confirms an aldehyde.",
+        "Confirm with Fehling's test: a red Cu₂O precipitate for an aliphatic aldehyde.",
+        "If both earlier tests are negative but 2,4-DNP was positive, the compound is a ketone.",
+        "If CH₃CO– is suspected, add the iodoform test: yellow CHI₃ precipitate is positive."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Nucleophilic addition to the carbonyl group (sp² → sp³)",
+      "searchQuery": "nucleophilic addition mechanism carbonyl aldehyde ketone diagram"
+    }
+  ]
+}

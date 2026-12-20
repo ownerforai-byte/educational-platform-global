@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Quantity of Heat",
+  "unitSlug": "quantity-of-heat",
+  "notes": [
+    "- **Sensible heat:** $Q=mc\\Delta\\theta$; heat capacity $C=mc$; $c=\\dfrac{Q}{m\\Delta\\theta}$.",
+    "- **Latent heat:** $Q=mL$; specific latent heat $L=\\dfrac{Q}{m}$ (J kg⁻¹).",
+    "- **Mixtures:** $\\sum m_{\\rm hot}c_{\\rm hot}(T_{\\rm hot}-T)=\\sum m_{\\rm cold}c_{\\rm cold}(T-T_{\\rm cold})$.",
+    "- **Calorimeter correction:** add $C_{\\rm cal}\\Delta T$ to the heat gained.",
+    "- **Electric heating:** $Q=Pt=VIt$ (J); $c=\\dfrac{Pt}{m\\Delta\\theta}$; $L=\\dfrac{Pt}{m}$.",
+    "- **Newton's law of cooling:** $\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$; $\\theta=\\theta_0+(\\theta_i-\\theta_0)e^{-kt}$; $\\ln(\\theta-\\theta_0)=\\ln(\\theta_i-\\theta_0)-kt$.",
+    "- **Approximate cooling relation:** $\\dfrac{\\theta_1-\\theta_2}{t}=\\dfrac{\\theta_3-\\theta_4}{t'}$ when the mean excess temperatures are equal.",
+    "- **Triple point:** $Q$ for the triple point of water $=273.16$ K at 611 Pa."
+  ],
+  "formulas": [
+    "$Q=mc\\Delta\\theta$",
+    "$Q=mL$",
+    "$L=\\dfrac{Pt}{m}$",
+    "$\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$",
+    "$\\ln(\\theta-\\theta_0)=-kt+\\text{const}$"
+  ],
+  "keyPoints": [
+    "Temperature stays constant during melting or boiling.",
+    "Latent heat is the energy to change phase, not temperature.",
+    "Newton's law of cooling is exponential in time, with the room temperature as the asymptote."
+  ],
+  "confusion": [
+    "❌ 'Boiling water is 100 °C so it has no more heat than melting ice.' ✅ Steam at 100 °C carries the extra 2.26 × 10⁶ J kg⁻¹ of latent heat — which is why steam burns are severe.",
+    "❌ 'Newton's law of cooling holds for any temperature difference.' ✅ It is valid only for small excess temperatures (natural convection and radiation regime).",
+    "❌ 'Δθ and ΔT differ.' ✅ An interval of 1 °C equals 1 K."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Probability (XII) — Formula Sheet",
+  "unitSlug": "probability",
+  "topicSlug": "probability-formula-sheet",
+  "topicTitle": "Conditional probability, independence, Bayes, random variables, binomial and Poisson",
+  "relevance": 100,
+  "notes": [
+    "**Conditional:** $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$, $P(B) > 0$.",
+    "**Multiplication:** $P(A \\cap B) = P(A)P(B|A)$; independent ⇒ $P(A)P(B)$.",
+    "**Independence tests:** $P(A \\cap B) = P(A)P(B) \\iff P(A|B) = P(A) \\iff P(B|A) = P(B)$.",
+    "**Addition:** $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+    "**Complement:** $P(\\text{at least one}) = 1 - P(\\text{none})$.",
+    "**Total probability:** $P(A) = \\sum_i P(B_i)P(A|B_i)$ for a partition $\\{B_i\\}$.",
+    "**Bayes:** $P(B_j|A) = \\frac{P(B_j)P(A|B_j)}{\\sum_i P(B_i)P(A|B_i)}$.",
+    "**Random variable:** distribution $p_i = P(X = x_i)$, $\\sum p_i = 1$.",
+    "**Expectation:** $E(X) = \\sum x_i p_i$; **variance:** $\\operatorname{Var}(X) = \\sum (x_i - \\mu)^2 p_i = E(X^2) - \\mu^2$; $\\sigma = \\sqrt{\\operatorname{Var}}$.",
+    "**Linear transforms:** $E(aX + b) = aE(X) + b$; $\\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X)$.",
+    "**Binomial B(n,p):** $P(X = r) = \\binom{n}{r}p^r q^{n-r}$; $E = np$; $\\operatorname{Var} = npq$; $\\sigma = \\sqrt{npq}$.",
+    "**Poisson P(λ):** $P(X = r) = \\frac{e^{-\\lambda}\\lambda^r}{r!}$; $E = \\operatorname{Var} = \\lambda$; $\\sigma = \\sqrt{\\lambda}$; $\\lambda = np$ when approximating binomial.",
+    "**Binomial recurrence:** $\\frac{P(X = r+1)}{P(X = r)} = \\frac{n - r}{r + 1}\\cdot\\frac{p}{q}$; **Poisson recurrence:** $\\frac{P(X = r+1)}{P(X = r)} = \\frac{\\lambda}{r + 1}$."
+  ]
+}

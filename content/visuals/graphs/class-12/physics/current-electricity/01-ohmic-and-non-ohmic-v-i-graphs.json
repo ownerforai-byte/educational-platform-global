@@ -1,0 +1,68 @@
+{
+  "title": "Current–voltage graphs — ohmic and non-ohmic conductors",
+  "unitSlug": "current-electricity",
+  "topicSlug": "",
+  "topicTitle": "Current-voltage relations; ohmic and non-ohmic resistance",
+  "relevance": 88,
+  "notes": [
+    "**Ohmic conductor (metal wire):** I is proportional to V, so the I–V graph is a **straight line through the origin** with slope $1/R$. The resistance is the same at every voltage.",
+    "**Filament lamp (non-ohmic):** as V rises the filament heats up, its resistance increases and the I–V curve bends to the right — the slope (conductance) falls.",
+    "**Diode (non-ohmic, asymmetric):** almost no current in reverse bias; in forward bias the current is negligible until the knee (~0.7 V for Si) and then rises steeply.",
+    "**Graph reading rule:** resistance $R=\\dfrac{V}{I}$ is NOT the reciprocal of the slope unless the I–V graph is linear — for a curve, take the **V/I ratio** at the operating point (the chord from the origin), not the tangent."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "I against V for a metallic conductor, a diode and a filament lamp",
+    "xLabel": "Potential difference V",
+    "yLabel": "Current I",
+    "xUnit": "V",
+    "yUnit": "A",
+    "curve": {
+      "type": "three traces: straight line through origin (ohmic), exponential (diode), S-shaped (filament lamp)"
+    },
+    "peak": {
+      "x": 5,
+      "y": 0.5,
+      "label": "Metallic conductor: straight line, slope = 1/R (2 Ω here)"
+    },
+    "points": [
+      {
+        "x": 1,
+        "y": 0.1
+      },
+      {
+        "x": 2,
+        "y": 0.2
+      },
+      {
+        "x": 5,
+        "y": 0.5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Every conductor obeys Ohm's law.' ✅ Diodes, thermistors and filament lamps are non-ohmic.",
+    "❌ 'For a curved I–V graph, R = 1/(slope of tangent).' ✅ Use the ratio V/I at the point of interest.",
+    "❌ 'A filament lamp's resistance is constant.' ✅ It rises as the filament gets hot."
+  ],
+  "keyPoints": [
+    "Ohmic: I–V straight line through the origin.",
+    "Filament lamp: slope falls with V (R rises with temperature).",
+    "Diode: conduction only in forward bias beyond the knee voltage."
+  ],
+  "importantStatements": [
+    "A conductor obeys Ohm's law when its I–V graph is a straight line through the origin; a filament lamp and a diode are non-ohmic because heating or the junction barrier makes the resistance change with voltage."
+  ],
+  "formulas": [
+    "$V=IR$",
+    "$R=\\dfrac VI$",
+    "slope of I–V $=\\dfrac1R$"
+  ],
+  "practiceQuestions": [
+    "From the straight-line graph, find the resistance.",
+    "Why does the filament-lamp curve bend towards the V axis?",
+    "Sketch the I–V graph of a diode in both biases."
+  ],
+  "summary": "An ohmic conductor gives a straight I–V line through the origin; a filament lamp and a diode give curved lines because their resistance changes with voltage."
+}

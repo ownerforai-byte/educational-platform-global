@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Oxidation and Reduction (NEB numericals)",
+  "unitSlug": "oxidation-and-reduction",
+  "notes": [
+    "**Q1.** Find the oxidation number of Cr in $K_2Cr_2O_7$.\n**Answer:** $2(+1)+2x+7(-2)=0\\Rightarrow x=+6$.",
+    "**Q2.** Find the oxidation number of Mn in $KMnO_4$.\n**Answer:** $(+1)+x+4(-2)=0\\Rightarrow x=+7$.",
+    "**Q3.** Identify oxidising and reducing agents: $Fe_2O_3+3CO\\rightarrow2Fe+3CO_2$.\n**Answer:** $Fe_2O_3$ is the oxidising agent (Fe: +3 → 0); CO is the reducing agent (C: +2 → +4).",
+    "**Q4.** Which is oxidised: $Cl_2+2NaOH\\rightarrow NaCl+NaClO+H_2O$?\n**Answer:** $Cl_2$ is disproportionated: half oxidised (0 → +1 in NaClO) and half reduced (0 → −1 in NaCl).",
+    "**Q5.** Assign oxidation numbers of S in $H_2SO_4$ and of N in $HNO_3$.\n**Answer:** S = +6; N = +5.",
+    "**Q6.** Balance by oxidation number method: $Cu + HNO_3\\ \\text{(conc.)} \\rightarrow Cu(NO_3)_2 + NO_2 + H_2O$.\n**Answer:** $Cu+4HNO_3\\rightarrow Cu(NO_3)_2+2NO_2+2H_2O$ (Cu loses 2e⁻; each N gains 1e⁻).",
+    "**Q7.** Find the oxidation number of O in $H_2O_2$ and in $OF_2$.\n**Answer:** −1 in $H_2O_2$ (peroxide); +2 in $OF_2$ (F is more electronegative).",
+    "**Q8.** In $3Cl_2+6KOH\\rightarrow5KCl+KClO_3+3H_2O$, how many Cl atoms are oxidised?\n**Answer:** Of 6 Cl atoms, 1 goes 0 → +5 (in $KClO_3$); 5 are reduced to −1.",
+    "**Q9.** Identify the species oxidised in the dry cell reaction $Zn + MnO_2 \\rightarrow Zn^{2+} + Mn_2O_3$ type chemistry: which loses electrons?\n**Answer:** Zn (0 → +2) loses electrons and is the reducing agent.",
+    "**Q10.** Give the oxidation number of the central atom in $SO_3^{2-}$.\n**Answer:** $x+3(-2)=-2\\Rightarrow x=+4$."
+  ],
+  "confusion": [
+    "❌ 'The substance oxidised is the oxidising agent.' ✅ 'It is the reducing agent — the oxidised species donates electrons to the oxidising agent.'",
+    "❌ 'Oxidation number and valency are the same.' ✅ 'Oxidation number is assigned with sign and ionic assumption; valency is combining capacity — e.g. O has valency 2 but oxidation number −2 in water.'",
+    "❌ 'In disproportionation, only oxidation occurs.' ✅ 'One element is simultaneously oxidised and reduced (Cl₂ → Cl⁻ + ClO⁻).'"
+  ],
+  "keyPoints": [
+    "Oxidation = loss of electrons (ON increases); reduction = gain (ON decreases).",
+    "Sum of oxidation numbers = overall charge.",
+    "Equal-rise-equal-fall balances redox equations.",
+    "Peroxide O = −1; hydride H = −1; F always −1."
+  ],
+  "formulas": [
+    "$\\sum \\text{oxidation numbers} = \\text{charge of species}$",
+    "Total increase in ON = total decrease in ON (balancing rule)"
+  ],
+  "practiceQuestions": [
+    "Find the oxidation number of S in Na₂S₂O₃ (thiosulphate, average).",
+    "Balance: $Cr_2O_7^{2-} + Fe^{2+} + H^+ \\rightarrow Cr^{3+} + Fe^{3+} + H_2O$ (acidic medium).",
+    "Identify the oxidising agent in: $CuO + H_2 \\rightarrow Cu + H_2O$."
+  ],
+  "examNotes": [
+    "At least one oxidation-number calculation (dichromate/permanganate/sulphate) is guaranteed in every NEB paper.",
+    "Balancing by equal-rise-equal-fall is a frequent long question — practise HNO₃ and H₂SO₄ reductions."
+  ],
+  "summary": "Redox bookkeeping uses oxidation numbers, and every redox equation must satisfy equal electron loss and gain."
+}

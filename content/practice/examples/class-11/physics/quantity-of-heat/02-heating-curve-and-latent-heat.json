@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — heating curve: heat to melt ice and raise it to boiling",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "specific-latent-heat-of-fusion-and-vaporization",
+  "topicTitle": "Specific latent heat of fusion and vaporization",
+  "relevance": 90,
+  "notes": [
+    "**Question:** How much heat is needed to convert $0.50\\ \\text{kg}$ of ice at $0°$C into water at $40°$C? Take $L_f=3.34\\times10^{5}\\ \\text{J kg}^{-1}$, $c_w=4200\\ \\text{J kg}^{-1}\\text{K}^{-1}$.",
+    "**Given →** $m=0.50\\ \\text{kg}$, $\\Delta\\theta=40$ K.",
+    "**Formula →** two stages: melt ($Q_1=mL_f$) then warm the water ($Q_2=mc_w\\Delta\\theta$).",
+    "**Working →** $Q_1=0.50\\times3.34\\times10^{5}=1.67\\times10^{5}\\ \\text{J}$; $Q_2=0.50\\times4200\\times40=8.40\\times10^{4}\\ \\text{J}$; total $=2.51\\times10^{5}\\ \\text{J}$.",
+    "**Answer →** $Q=\\mathbf{2.51\\times10^{5}\\ \\text{J}}$. Note the melting step alone (167 kJ) is twice the warming step (84 kJ) — phase change dominates the energy budget.",
+    "**Extension →** if a 1500 W heater does the job, $t=\\dfrac{2.51\\times10^{5}}{1500}=167\\ \\text{s}\\approx2.8$ min."
+  ],
+  "type": "example",
+  "order": 2
+}

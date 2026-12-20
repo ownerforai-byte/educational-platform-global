@@ -1,0 +1,45 @@
+{
+  "title": "Ecological pyramids (numbers, biomass, energy)",
+  "unitSlug": "ecology",
+  "topicSlug": "food-chain-food-web-trophic-level-ecological-pyramids-productivity",
+  "topicTitle": "Food chain, food web, trophic level, ecological pyramids, productivity",
+  "relevance": 95,
+  "notes": [
+    "An ecological pyramid is a graph of the amount of a quantity at each trophic level. Three kinds are drawn: **pyramid of numbers** (individuals per level), **pyramid of biomass** (mass of living matter per level) and **pyramid of energy** (energy flowing per level per unit time).",
+    "The **energy pyramid is always upright** because energy is lost as heat at every transfer (the 10% law), so a higher level can never hold more energy than the one below. The **numbers pyramid** can be inverted (one banyan tree supporting thousands of insects) and the **biomass pyramid** can be inverted in aquatic ecosystems where a small standing crop of fast-turning-over phytoplankton supports a larger biomass of zooplankton and fish.",
+    "The graph below shows the energy pyramid: T1 producer at the base holds the largest bar, and each level above is roughly a tenth of the one below.",
+    "In an exam, always label the trophic levels, name the type of pyramid and say whether inversion is possible."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Energy pyramid (upright)",
+    "xLabel": "Trophic level",
+    "yLabel": "Energy",
+    "xUnit": "level",
+    "yUnit": "kJ",
+    "curve": {
+      "type": "pyramid-upright",
+      "x0": 1,
+      "y0": 10000
+    },
+    "dashedCurve": false
+  },
+  "keyPoints": [
+    "Energy pyramid: always upright.",
+    "Number pyramid: can be inverted.",
+    "Biomass pyramid: inverted only in some aquatic systems.",
+    "Reason: 10% law + heat loss.",
+    "Trophic levels T1 (producers) at the base."
+  ],
+  "formulas": [
+    "Energy at level $n \\approx (0.1)^{n-1} \\times$ energy at T1",
+    "$\\text{Assimilation} = \\text{Ingestion} - \\text{Egestion}$"
+  ],
+  "confusion": [
+    "Inverted is possible only for numbers or biomass, never for energy.",
+    "The pyramid's width is not the number of species, it is the quantity of the level.",
+    "A food chain and a pyramid are different drawings of the same ecosystem."
+  ],
+  "summary": "Ecological pyramids plot numbers, biomass or energy per trophic level; only the energy pyramid is always upright."
+}

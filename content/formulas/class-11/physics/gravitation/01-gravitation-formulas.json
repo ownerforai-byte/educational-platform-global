@@ -1,0 +1,33 @@
+{
+  "title": "Formula Sheet — Gravitation",
+  "unitSlug": "gravitation",
+  "notes": [
+    "- **Law of gravitation:** $F=\\dfrac{Gm_1m_2}{r^{2}}$; acceleration due to gravity $g=\\dfrac{GM}{r^{2}}$.",
+    "- **Useful identity:** $GM=gR^{2}$ (M mass, R radius of the planet).",
+    "- **Potential:** $V=-\\dfrac{GM}{r}$; **potential energy of a pair:** $U=-\\dfrac{GMm}{r}$; relation $g=-\\dfrac{dV}{dr}$.",
+    "- **Variation:** altitude $g_h=g\\left(\\dfrac{R}{R+h}\\right)^{2}$; depth $g_d=g\\left(1-\\dfrac{d}{R}\\right)$; latitude $g_\\phi=g-\\omega^{2}R\\cos^{2}\\phi$.",
+    "- **Orbital velocity:** $v=\\sqrt{\\dfrac{GM}{r}}=\\sqrt{\\dfrac{gR^{2}}{r}}$; near the surface $v_0=\\sqrt{gR}$.",
+    "- **Period:** $T=2\\pi\\sqrt{\\dfrac{r^{3}}{GM}}$; $T^{2}\\propto r^{3}$ (Kepler's third law).",
+    "- **Escape velocity:** $v_e=\\sqrt{\\dfrac{2GM}{R}}=\\sqrt{2gR}=\\sqrt2\\,v_0$.",
+    "- **Satellite energy:** $KE=\\dfrac{GMm}{2r}$, $U=-\\dfrac{GMm}{r}$, $E=-\\dfrac{GMm}{2r}$.",
+    "- **Geostationary orbit:** $r=\\left(\\dfrac{GMT^{2}}{4\\pi^{2}}\\right)^{1/3}$ with $T=86400$ s."
+  ],
+  "formulas": [
+    "$F=\\dfrac{Gm_1m_2}{r^{2}}$",
+    "$g=\\dfrac{GM}{R^{2}}$, $GM=gR^{2}$",
+    "$U=-\\dfrac{GMm}{r}$, $V=-\\dfrac{GM}{r}$",
+    "$v_{\\rm orb}=\\sqrt{GM/r}$, $T=2\\pi\\sqrt{r^{3}/GM}$",
+    "$v_e=\\sqrt{2gR}$",
+    "$E=-\\dfrac{GMm}{2r}$"
+  ],
+  "keyPoints": [
+    "Gravity is always attractive and central; the shell theorem lets us treat a sphere as a point at its centre.",
+    "Escape velocity is √2 times the orbital velocity of a low orbit.",
+    "The total energy of a bound satellite is negative."
+  ],
+  "confusion": [
+    "❌ 'g is a universal constant.' ✅ G is universal; g depends on the planet, altitude and depth.",
+    "❌ 'Escape velocity depends on the direction of projection.' ✅ It depends only on the mass and radius of the planet.",
+    "❌ 'A satellite orbits because there is no gravity above the atmosphere.' ✅ Gravity is what keeps it in orbit — it is in free fall."
+  ]
+}

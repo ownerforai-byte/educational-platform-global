@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Potential, Potential Difference and Potential Energy (NEB numericals)",
+  "unitSlug": "potential-potential-difference-and-potential-energy",
+  "notes": [
+    "**Q1.** Find the potential at 20 cm from a 4 µC charge.\n**Answer:** $V=\\dfrac{9\\times10^{9}\\times4\\times10^{-6}}{0.2}=\\mathbf{1.8\\times10^{5}\\ \\text{V}}$.",
+    "**Q2.** Find the work done in moving a 2 µC charge through a p.d. of 50 V.\n**Answer:** $W=qV=2\\times10^{-6}\\times50=\\mathbf{1\\times10^{-4}\\ \\text{J}}$.",
+    "**Q3.** Two points are 3 cm apart in a uniform field of 400 V m⁻¹. Find the p.d. between them.\n**Answer:** $V=Ed=400\\times0.03=\\mathbf{12\\ \\text{V}}$.",
+    "**Q4.** Find the potential energy of two 2 µC charges separated by 10 cm.\n**Answer:** $U=\\dfrac{9\\times10^{9}\\times4\\times10^{-12}}{0.1}=\\mathbf{0.36\\ \\text{J}}$ (positive → repulsive).",
+    "**Q5.** Convert 50 eV to joules.\n**Answer:** $50\\times1.6\\times10^{-19}=\\mathbf{8\\times10^{-18}\\ \\text{J}}$.",
+    "**Q6.** An electron is accelerated through 200 V. Find the energy gained in eV and J.\n**Answer:** $\\mathbf{200\\ \\text{eV}}$ $=\\mathbf{3.2\\times10^{-17}\\ \\text{J}}$.",
+    "**Q7.** Find the potential at the midpoint of two charges of +3 µC and −3 µC, 40 cm apart.\n**Answer:** $V=\\dfrac{k(+3\\mu)}{0.2}+\\dfrac{k(-3\\mu)}{0.2}=\\mathbf{0}$.",
+    "**Q8.** The potential at a point 0.5 m from a charge is 9000 V. Find the charge.\n**Answer:** $q=\\dfrac{Vr}{k}=\\dfrac{9000\\times0.5}{9\\times10^{9}}=\\mathbf{5\\times10^{-7}\\ \\text{C}=0.5\\ \\mu\\text{C}}$.",
+    "**Q9.** In a uniform field, the potential falls from 100 V to 20 V over 4 cm. Find the field strength.\n**Answer:** $E=\\dfrac{\\Delta V}{d}=\\dfrac{80}{0.04}=\\mathbf{2000\\ \\text{V m}^{-1}}$.",
+    "**Q10.** Find the potential energy of the three charges: q₁ = 1 µC, q₂ = 2 µC and q₃ = −1 µC at corners of an equilateral triangle of side 10 cm.\n**Answer:** $U=k\\left[\\dfrac{q_1q_2}{r}+\\dfrac{q_2q_3}{r}+\\dfrac{q_3q_1}{r}\\right]=\\dfrac{9\\times10^{9}\\times(2-2-1)\\times10^{-12}}{0.1}=\\mathbf{-0.09\\ \\text{J}}$."
+  ],
+  "confusion": [
+    "❌ 'Potential is a vector.' ✅ It is scalar; add algebraically.",
+    "❌ 'Multiplying by 1.6 × 10⁻¹⁹ to get eV.' ✅ Divide by 1.6 × 10⁻¹⁹ J/eV to convert J into eV.",
+    "❌ 'E = dV/dr with a positive sign.' ✅ E = −dV/dr; the field points downhill in potential."
+  ],
+  "keyPoints": [
+    "V = kq/r and U = qV.",
+    "1 eV = 1.6 × 10⁻¹⁹ J.",
+    "E = V/d in a uniform field; E = −dV/dr in general."
+  ],
+  "formulas": [
+    "$V=\\dfrac{kq}{r}$",
+    "$U=\\dfrac{kq_1q_2}{r}$",
+    "$V=Ed$",
+    "$1\\ \\text{eV}=1.6\\times10^{-19}\\ \\text{J}$"
+  ],
+  "practiceQuestions": [
+    "Find the potential 30 cm from a −5 µC charge.",
+    "How much work is done in moving an electron across a 12 V battery?",
+    "Why is no work done on an equipotential surface?"
+  ],
+  "examNotes": [
+    "Keep the sign of the charge in V = kq/r.",
+    "For potential energy of a system, add the pairwise terms."
+  ],
+  "summary": "Ten NEB-style numericals on electric potential, potential difference, potential energy, electron volt and the potential gradient."
+}

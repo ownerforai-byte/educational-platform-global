@@ -1,0 +1,170 @@
+{
+  "title": "Quantity of Heat — Specific Heat, Latent Heat, Newton's Law of Cooling and the Triple Point",
+  "confusion": [
+    "❌ 'During melting the temperature rises.' ✅ At the melting point the temperature stays constant; the heat supplied becomes latent heat of fusion.",
+    "❌ 'Specific heat capacity depends on the mass.' ✅ c is a material property (J kg⁻¹ K⁻¹); the heat needed is Q = mcΔT, which depends on mass.",
+    "❌ 'Newton's law of cooling says the rate of cooling is constant.' ✅ The rate is proportional to the **excess** temperature above the surroundings:∝ (θ − θ₀).",
+    "❌ 'Latent heat of vapourisation is the same for all liquids.' ✅ It is a property of the substance — 2.26 × 10⁶ J kg⁻¹ for water at 100 °C, but very different for other liquids."
+  ],
+  "notes": [
+    "**Specific heat capacity** $c=\\dfrac{Q}{m\\Delta\\theta}$ (J kg⁻¹ K⁻¹) is the heat needed to raise a unit mass by 1 K. For water $c=4200\\ \\text{J kg}^{-1}\\text{K}^{-1}$ — unusually high, which is why water is used as a coolant. **Heat capacity** $C=mc$ (J K⁻¹).",
+    "**Calorimetry (method of mixtures):** in an insulated calorimeter, heat lost by the hot body = heat gained by the cold body + calorimeter: $m_1c_1(T_1-T)=m_2c_2(T-T_2)+C_{\\rm cal}(T-T_2)$. Used to measure $c$ of a solid by dropping it into water, and of a liquid by heating it directly.",
+    "**Change of phase — latent heat:** $Q=mL$ where L is the specific latent heat (J kg⁻¹). During a phase change the temperature is constant because the energy increases the intermolecular separation (potential energy), not the molecular kinetic energy. **Fusion** $L_f=3.34\\times10^{5}\\ \\text{J kg}^{-1}$ and **vapourisation** $L_v=2.26\\times10^{6}\\ \\text{J kg}^{-1}$ for water.",
+    "**Measurement of latent heat:** $L_f$ by the method of mixtures (ice dropped into warm water, calorimeter correction included); $L_v$ by passing steam into cold water, or electrically with $L=\\dfrac{Pt}{m}$.",
+    "**Newton's law of cooling:** the rate of loss of heat to the surroundings is proportional to the excess temperature: $\\dfrac{dQ}{dt}\\propto(\\theta-\\theta_0)$. For a body of heat capacity $C$ this gives $\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$, whose solution is exponential $\\theta-\\theta_0=(\\theta_i-\\theta_0)e^{-kt}$. Verified in the laboratory by plotting $\\ln(\\theta-\\theta_0)$ against $t$ — a straight line of slope −k.",
+    "**Triple point:** the unique temperature and pressure at which all three phases (solid, liquid, vapour) coexist in equilibrium. For water $T_{\\rm tp}=273.16\\ \\text{K}$ ($0.01°\\text{C}$) at a pressure of $611\\ \\text{Pa}$ — the fixed point of the thermodynamic (Kelvin) scale.",
+    "**Normal melting and boiling points** are measured at $1$ atm ($1.013\\times10^{5}$ Pa); the triple point differs because it is at a much lower pressure."
+  ],
+  "tables": [
+    {
+      "caption": "Thermal data for water",
+      "headers": [
+        "Quantity",
+        "Symbol",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Specific heat capacity (liquid)",
+          "c",
+          "4200 J kg⁻¹ K⁻¹"
+        ],
+        [
+          "Specific heat of ice",
+          "c_ice",
+          "2100 J kg⁻¹ K⁻¹"
+        ],
+        [
+          "Specific latent heat of fusion",
+          "L_f",
+          "3.34 × 10⁵ J kg⁻¹"
+        ],
+        [
+          "Specific latent heat of vapourisation",
+          "L_v",
+          "2.26 × 10⁶ J kg⁻¹"
+        ],
+        [
+          "Melting point (1 atm)",
+          "T_m",
+          "273.15 K"
+        ],
+        [
+          "Boiling point (1 atm)",
+          "T_b",
+          "373.15 K"
+        ],
+        [
+          "Triple point",
+          "T_tp",
+          "273.16 K at 611 Pa"
+        ]
+      ]
+    },
+    {
+      "caption": "Phase-change stages of the heating curve",
+      "headers": [
+        "Stage",
+        "Process",
+        "Temperature behaviour",
+        "Heat"
+      ],
+      "rows": [
+        [
+          "AB",
+          "Ice warms from −20 °C to 0 °C",
+          "rises",
+          "Q = m c_ice ΔT"
+        ],
+        [
+          "BC",
+          "Ice melts at 0 °C",
+          "constant",
+          "Q = m L_f"
+        ],
+        [
+          "CD",
+          "Water warms 0 °C to 100 °C",
+          "rises",
+          "Q = m c_w ΔT"
+        ],
+        [
+          "DE",
+          "Water boils at 100 °C",
+          "constant",
+          "Q = m L_v"
+        ],
+        [
+          "EF",
+          "Steam superheats",
+          "rises",
+          "Q = m c_steam ΔT"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any calorimetry numerical",
+      "steps": [
+        "Identify the hot body (heat lost) and the cold bodies (heat gained).",
+        "Write Q = mcΔT for each; add the calorimeter term C_cal ΔT if given.",
+        "Equate heat lost = heat gained and solve for the unknown.",
+        "Check the final temperature lies between the two initial temperatures."
+      ]
+    },
+    {
+      "label": "Solve a heating-curve (latent heat) numerical",
+      "steps": [
+        "Split the journey into stages: warm solid → melt → warm liquid → boil → warm vapour.",
+        "Use Q = mcΔT for the rising parts and Q = mL for the flat parts.",
+        "Add the stage energies to get the total heat.",
+        "For 'time taken', divide the total heat by the heater power (J s⁻¹)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Heating curve of water showing the two plateaus at 0 °C and 100 °C",
+      "searchQuery": "heating curve of water latent heat graph class 11 physics"
+    },
+    {
+      "caption": "Calorimeter used to measure specific heat by the method of mixtures",
+      "searchQuery": "calorimeter method of mixtures specific heat apparatus diagram"
+    },
+    {
+      "caption": "Newton's law of cooling curve — exponential fall to room temperature",
+      "searchQuery": "Newton's law of cooling exponential decay graph class 11"
+    }
+  ],
+  "keyPoints": [
+    "Q = mcΔT for a temperature change; Q = mL for a phase change.",
+    "Temperature is constant during melting or boiling.",
+    "Newton's law of cooling: rate ∝ excess temperature (θ − θ₀).",
+    "Triple point of water: 273.16 K at 611 Pa — the fundamental fixed point.",
+    "Water's high specific heat makes it a good coolant and a climate moderator."
+  ],
+  "formulas": [
+    "$Q=mc\\Delta\\theta$",
+    "$c=\\dfrac{Q}{m\\Delta\\theta}$, heat capacity $C=mc$",
+    "$Q=mL$ (latent heat)",
+    "Method of mixtures: $m_1c_1(T_1-T)=m_2c_2(T-T_2)+C_{\\rm cal}(T-T_2)$",
+    "Newton's law of cooling: $\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$, $\\theta-\\theta_0=(\\theta_i-\\theta_0)e^{-kt}$",
+    "$\\ln(\\theta-\\theta_0)=-kt+\\text{const}$",
+    "Triple point of water: $273.16\\ \\text{K}$ at $611\\ \\text{Pa}$"
+  ],
+  "examples": [
+    "Heat to raise 2 kg of water from 25 °C to 75 °C: $Q=2\\times4200\\times50=4.2\\times10^{5}\\ \\text{J}$.",
+    "Heat to melt 0.5 kg of ice at 0 °C: $Q=0.5\\times3.34\\times10^{5}=1.67\\times10^{5}\\ \\text{J}$ — no temperature change.",
+    "Total heat to convert 1 kg of ice at −10 °C to steam at 100 °C: $m c_{\\rm ice}\\Delta T$ (21 kJ) + $mL_f$ (334 kJ) + $m c_w\\Delta T$ (420 kJ) + $mL_v$ (2260 kJ) $=3.04\\times10^{6}\\ \\text{J}$.",
+    "A 2 kW kettle heats 1.5 kg of water from 20 °C to 100 °C: $Q=1.5\\times4200\\times80=5.04\\times10^{5}\\ \\text{J}$; $t=Q/P=252\\ \\text{s}\\approx4.2$ min.",
+    "Newton's law of cooling: from 80 °C to 60 °C in 10 min with room at 20 °C: rate ∝ (70−20)=50; for the next interval the mean excess is (60+Δ−20)... average rate is proportional to the mean excess."
+  ],
+  "mcqs": [
+    "The specific latent heat of fusion of ice is: (a) 2100 J kg⁻¹ (b) 3.34 × 10⁵ J kg⁻¹ (c) 2.26 × 10⁶ J kg⁻¹ (d) 4200 J kg⁻¹ — Answer: (b).",
+    "During melting the temperature of the substance: (a) rises (b) falls (c) stays constant (d) doubles — Answer: (c).",
+    "Newton's law of cooling states that the rate of loss of heat is proportional to: (a) the temperature (b) the excess temperature above the surroundings (c) the mass (d) the time — Answer: (b).",
+    "The triple point of water occurs at: (a) 273.15 K and 1 atm (b) 273.16 K and 611 Pa (c) 373 K and 1 atm (d) 0 K — Answer: (b).",
+    "The SI unit of specific heat capacity is: (a) J K⁻¹ (b) J kg⁻¹ K⁻¹ (c) J kg⁻¹ (d) W m⁻¹ K⁻¹ — Answer: (b)."
+  ]
+}

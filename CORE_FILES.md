@@ -46,7 +46,7 @@ Canonical homes after the restructure. Many `@/lib/*` and `@/components/*` paths
 | Labs / AI / practice / auth UI | `frontend/features/<domain>/` | `frontend/lib/lab-*.ts(x)`, `frontend/components/lab/*`, … |
 | Operator configuration | `frontend/lib/owner.ts` + `backend/src/middleware/auth.ts` | — (configured operator accounts) |
 | Scoped check / gates | `scripts/ci/scoped-check.mjs` | `npm run check` |
-| Classify / corpus build | `scripts/build/*` | `npm run classify`, `content:corpus` |
+| Classify / corpus build | `scripts/build/*` | `npm run classify`, `content:corpus`, `content:supplemental` |
 | Content tooling | `content-tools/{generators,enhancers,validators,migrators,fixers}/` | root shim `build-syllabus-notes.js` |
 | Docs | `docs/architecture/`, `docs/guides/`, `docs/adr/`, `docs/runbooks/` | — |
 | Shared package (workspace) | `packages/shared` (`@rn/shared`) | — |

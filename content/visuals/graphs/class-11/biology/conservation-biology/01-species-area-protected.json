@@ -1,0 +1,42 @@
+{
+  "title": "Species–area relationship for protected areas",
+  "unitSlug": "conservation-biology",
+  "topicSlug": "national-parks-wildlife-reserves-conservation-areas-biodiversity-hotspots-wetland-and-ramsar-sit",
+  "topicTitle": "National parks, wildlife reserves, conservation areas, biodiversity hotspots, wetland and Ramsar sites",
+  "relevance": 88,
+  "notes": [
+    "The number of species protected inside an area rises with the area's size, following the power law S = cA^z, so doubling the protected area adds species but at a diminishing rate. This is why one large park preserves more species than several tiny fragments of the same total area, and why corridors between fragments matter.",
+    "For protected-area planning, z is often taken near 0.25 (a value from the island literature), so an area ten times bigger holds roughly 10^0.25 ≈ 1.8 times the species, not ten times. Fragmentation also adds edge effects (more edge per unit area, drier microclimate, human pressure), which is why Nepal's network uses buffer zones and corridors (e.g. Chitwan–Parsa, Terai Arc Landscape) to connect parks.",
+    "The graph plots a saturating curve on linear axes and a straight line on log–log axes. For NEB: state the law, sketch it, and say that bigger + connected habitat conserves more biodiversity."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Species richness vs protected area size",
+    "xLabel": "Protected area",
+    "yLabel": "Species protected",
+    "xUnit": "km²",
+    "yUnit": "species",
+    "curve": {
+      "type": "power-law-saturation",
+      "x0": 1,
+      "y0": 50
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Species increase with area, with diminishing returns.",
+    "S = cA^z, z ≈ 0.25 typical.",
+    "Fragmentation adds edge effects; corridors help.",
+    "One big park usually beats several small fragments."
+  ],
+  "formulas": [
+    "$S = cA^{z}$",
+    "$\\dfrac{S_2}{S_1} = \\left(\\dfrac{A_2}{A_1}\\right)^{z}$"
+  ],
+  "confusion": [
+    "The curve saturates: it is not linear.",
+    "Area matters but habitat quality and connectivity matter too."
+  ],
+  "summary": "Protected species richness follows S = cA^z with area, so larger, connected protected areas conserve disproportionately more biodiversity."
+}

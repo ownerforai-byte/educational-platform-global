@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Lenses (NEB numericals)",
+  "unitSlug": "lenses",
+  "notes": [
+    "**Q1.** An object is 40 cm from a convex lens of f = 20 cm. Find the image position and magnification.\n**Answer:** $\\dfrac1v=\\dfrac1{20}+\\dfrac1{-40}=\\dfrac{1}{40}\\Rightarrow v=\\mathbf{40\\ \\text{cm}}$; $m=\\dfrac{40}{-40}=\\mathbf{-1}$ (real, inverted, same size).",
+    "**Q2.** An object 15 cm from a convex lens of f = 10 cm. Find v and m.\n**Answer:** $\\dfrac1v=\\dfrac1{10}-\\dfrac1{15}=\\dfrac{1}{30}\\Rightarrow v=\\mathbf{30\\ \\text{cm}}$; $m=\\mathbf{-2}$ (magnified, real, inverted).",
+    "**Q3.** A convex lens gives a virtual image of magnification 3 of an object 10 cm from it. Find f.\n**Answer:** $v=3u=-30\\ \\text{cm}$ (virtual, same side); $\\dfrac1f=\\dfrac{1}{-30}-\\dfrac{1}{-10}=\\dfrac{2}{30}\\Rightarrow f=\\mathbf{15\\ \\text{cm}}$.",
+    "**Q4.** A concave lens of f = −15 cm has an object at 30 cm. Find v and m.\n**Answer:** $\\dfrac1v=\\dfrac{1}{-15}+\\dfrac{1}{30}=-\\dfrac{1}{30}\\Rightarrow v=\\mathbf{-10\\ \\text{cm}}$ (virtual); $m=\\mathbf{+\\dfrac13}$.",
+    "**Q5.** Find the focal length and power of an equiconvex glass lens (n = 1.5) with R = 25 cm for each surface.\n**Answer:** $\\dfrac1f=0.5\\times\\dfrac{2}{0.25}=4\\Rightarrow f=\\mathbf{25\\ \\text{cm}}$; $P=\\dfrac{1}{0.25}=\\mathbf{+4\\ \\text{D}}$.",
+    "**Q6.** Find the power of a lens whose focal length is 40 cm and state its nature (convex or concave) if the image of a real object is always diminished and erect.\n**Answer:** $|P|=\\dfrac{1}{0.4}=\\mathbf{2.5\\ \\text{D}}$; the image is always virtual and diminished → **concave**, so P = −2.5 D.",
+    "**Q7.** Two lenses of +6 D and −2 D are placed in contact. Find the power and focal length of the combination.\n**Answer:** $P=4\\ \\text{D}$; $F=\\dfrac{1}{4}=\\mathbf{0.25\\ \\text{m}=25\\ \\text{cm}}$ (converging).",
+    "**Q8.** A lens maker quotes a convex lens of f = 20 cm in air (n_lens = 1.5). Find the radius of curvature if the lens is equiconvex.\n**Answer:** $\\dfrac1{0.2}=\\dfrac{2(1.5-1)}{R}\\Rightarrow R=0.2\\ \\text{m}=\\mathbf{20\\ \\text{cm}}$.",
+    "**Q9.** Find the focal length of the same lens when placed in water (n_w = 1.33).\n**Answer:** $n_{rel}=\\dfrac{1.5}{1.33}=1.128$; $\\dfrac1f=(0.128)\\times\\dfrac{2}{0.2}=1.28\\Rightarrow f=\\mathbf{78\\ \\text{cm}}$.",
+    "**Q10.** A simple magnifier of f = 5 cm is used with the final image at the near point (D = 25 cm). Find its angular magnification.\n**Answer:** $M=1+\\dfrac{D}{f}=1+\\dfrac{25}{5}=\\mathbf{6}$."
+  ],
+  "confusion": [
+    "❌ 'Using the mirror formula for lenses.' ✅ The lens formula has a minus sign: 1/v − 1/u = 1/f.",
+    "❌ 'Reporting v with the wrong sign convention.' ✅ Real image (convex lens, real object) has v positive, opposite side.",
+    "❌ 'Power units of cm⁻¹.' ✅ Dioptre = m⁻¹."
+  ],
+  "keyPoints": [
+    "A real image by a convex lens is on the opposite side (v positive).",
+    "P = 1/f(m); combination in contact P = P₁ + P₂.",
+    "In water the convex lens becomes weaker (f increases)."
+  ],
+  "formulas": [
+    "$\\dfrac1f=\\dfrac1v-\\dfrac1u$",
+    "$m=\\dfrac vu$",
+    "$P=\\dfrac1f\\ \\text{(D)}$",
+    "$\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$"
+  ],
+  "practiceQuestions": [
+    "An object 20 cm from a convex lens (f = 20 cm) — where is the image?",
+    "Find the power of an equiconvex lens (n = 1.5) with R = 10 cm.",
+    "Why does a lens become weaker in water?"
+  ],
+  "examNotes": [
+    "Write the lens formula and state the sign convention you use.",
+    "Convert all distances to metres before computing the power."
+  ],
+  "summary": "Ten NEB-style numericals on the lens formula, lens maker's formula, power, magnification and lens combinations."
+}

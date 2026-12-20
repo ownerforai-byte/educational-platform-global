@@ -1,0 +1,29 @@
+{
+  "title": "Formula Sheet — Solids",
+  "unitSlug": "solids",
+  "notes": [
+    "- **Conductivity and resistivity:** $\\sigma=\\dfrac1\\rho$; for a semiconductor $n_i\\propto e^{-\\frac{E_g}{2k_BT}}$.",
+    "- **Band gap values:** Si 1.1 eV; Ge 0.72 eV; diamond 5.5 eV; conductors ≈ 0.",
+    "- **Number of carriers:** extrinsic doping ~ $10^{15}$–$10^{20}$ cm⁻³ versus intrinsic $n_i\\approx1.5\\times10^{10}$ cm⁻³ in Si at 300 K.",
+    "- **Resistance of a semiconductor:** $R=\\rho L/A$; $\\rho$ falls exponentially with temperature.",
+    "- **Barrier potential:** Si ≈ 0.7 V, Ge ≈ 0.3 V across the depletion layer.",
+    "- **Mass action law:** $n_en_h=n_i^{2}$ (both intrinsic and extrinsic).",
+    "- **Metals:** $R_t=R_0(1+\\alpha\\Delta T)$ with $\\alpha>0$; semiconductors $\\alpha<0$."
+  ],
+  "formulas": [
+    "$\\sigma=\\dfrac1\\rho$",
+    "$n_i\\propto e^{-E_g/2k_BT}$",
+    "$n_en_h=n_i^{2}$",
+    "$V_{\\rm barrier}\\approx0.7\\ \\text{V}$ (Si)"
+  ],
+  "keyPoints": [
+    "Band gap decides conductor / semiconductor / insulator.",
+    "n-type: electrons majority; p-type: holes majority.",
+    "Semiconductor resistance decreases with temperature."
+  ],
+  "confusion": [
+    "❌ 'n-type crystals are negatively charged.' ✅ They are neutral; only the mobile majority carriers are electrons.",
+    "❌ 'Semiconductors conduct better when cold.' ✅ They conduct better when hot.",
+    "❌ 'Insulators have no gap.' ✅ They have the largest gaps."
+  ]
+}

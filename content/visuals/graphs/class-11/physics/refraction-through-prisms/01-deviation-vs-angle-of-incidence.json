@@ -1,0 +1,76 @@
+{
+  "title": "Angle of deviation against angle of incidence for a prism",
+  "unitSlug": "refraction-through-prisms",
+  "topicSlug": "minimum-deviation-condition",
+  "topicTitle": "Minimum deviation condition",
+  "relevance": 90,
+  "notes": [
+    "As the angle of incidence increases, the deviation of a prism first **decreases** to a minimum and then **increases** again — a characteristic U-shaped curve.",
+    "**Read the graph (A = 60°, n = 1.5):** the minimum $\\delta_m=37.2°$ occurs at $i=48.6°$, where $e$ is also $48.6°$ (the symmetric path, ray parallel to the base).",
+    "**Why symmetric:** the prism formula $n=\\dfrac{\\sin\\frac{A+\\delta}{2}}{\\sin\\frac A2}$ is obtained when $i=e$; since light is reversible, the two branches of the curve correspond to the same path traversed in opposite directions.",
+    "**Ends of the curve:** the left branch ends where the emergent ray grazes the second face ($e=90°$); the right branch begins where the ray grazes the first face ($i=90°$). Beyond these limits no emergent ray exists."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "δ against i for a 60° prism (n = 1.5) — U-shaped curve",
+    "xLabel": "Angle of incidence i",
+    "yLabel": "Angle of deviation δ",
+    "xUnit": "°",
+    "yUnit": "°",
+    "curve": {
+      "type": "U-shaped curve with a single minimum at i = e (minimum deviation)"
+    },
+    "peak": {
+      "x": 48.6,
+      "y": 37.2,
+      "label": "Minimum deviation δ_m = 37.2° at i = e = 48.6°"
+    },
+    "points": [
+      {
+        "x": 30,
+        "y": 46.5
+      },
+      {
+        "x": 40,
+        "y": 38.5
+      },
+      {
+        "x": 48.6,
+        "y": 37.2
+      },
+      {
+        "x": 60,
+        "y": 40.2
+      },
+      {
+        "x": 70,
+        "y": 47
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The minimum is where i = 60° (equal to A).' ✅ It is where i = e, which depends on n and A.",
+    "❌ 'The curve is symmetric about the minimum for all prisms.' ✅ It is nearly symmetric, and exactly reversible: the two branches are the path and its reverse.",
+    "❌ 'Any prism gives a minimum deviation.' ✅ Yes, but the value depends on A and n; for very small A the curve is nearly flat (δ ≈ (n−1)A)."
+  ],
+  "keyPoints": [
+    "δ against i is U-shaped with a single minimum.",
+    "At the minimum i = e and the ray is parallel to the base.",
+    "The minimum gives the prism formula for n."
+  ],
+  "importantStatements": [
+    "For a prism the deviation is least when the light passes symmetrically, $i=e$ and $r_1=r_2=A/2$; then $n=\\frac{\\sin[(A+\\delta_m)/2]}{\\sin(A/2)}$ and the deviation–incidence graph shows a single minimum at that point."
+  ],
+  "formulas": [
+    "$\\delta=i+e-A$",
+    "$n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$",
+    "$\\delta_m=2i-A$ at minimum"
+  ],
+  "practiceQuestions": [
+    "From the graph, read δ at i = 30° and at i = 60°.",
+    "Explain why the curve rises again after the minimum.",
+    "Sketch the same curve for n = 1.65."
+  ],
+  "summary": "The deviation of a prism is least for the symmetric path: the δ–i graph falls to a single minimum at i = e and rises again on either side."
+}

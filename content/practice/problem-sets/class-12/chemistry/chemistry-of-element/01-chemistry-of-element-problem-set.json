@@ -1,0 +1,43 @@
+{
+  "title": "Practice Set — Chemistry of Element (NEB numericals)",
+  "unitSlug": "chemistry-of-element",
+  "notes": [
+    "**Qn.** Write the electronic configurations of Sc, Cr, Cu and Zn and state which are transition elements.\n**Answer:** Sc $[Ar]3d^1 4s^2$, Cr $[Ar]3d^5 4s^1$ (half-filled stability), Cu $[Ar]3d^{10}4s^1$ (full d stability), Zn $[Ar]3d^{10}4s^2$. Sc, Cr and Cu are transition elements; Zn is d-block but not transition because Zn²⁺ is $d^{10}$ with no incompletely filled d subshell.",
+    "**Qn.** Calculate the magnetic moment of Fe³⁺ ($3d^5$) and of Ni²⁺ ($3d^8$).\n**Answer:** Fe³⁺ has 5 unpaired electrons: $\\mu = \\sqrt{5(5+2)} = \\sqrt{35} \\approx 5.92$ BM. Ni²⁺ has 2 unpaired electrons: $\\mu = \\sqrt{2(2+2)} = \\sqrt{8} \\approx 2.83$ BM. Both are paramagnetic.",
+    "**Qn.** Which element of the 3d series shows the maximum oxidation state equal to its group number with the highest value, and why?\n**Answer:** Manganese (Group 7) reaches +7 in $KMnO_4$. Across Sc→Mn the maximum state rises with group number because both $4s$ and all $3d$ electrons are energetically accessible; after Mn the d subshell is full-ish and pairing makes further removal too costly.",
+    "**Qn.** Balance and identify the reaction: $Fe_2O_3 + CO \\rightarrow Fe + CO_2$.\n**Answer:** $Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2$. Iron is reduced (Fe³⁺ → Fe, gain of 3 e⁻ per Fe) while carbon in CO is oxidised (+2 → +4). This is the blast-furnace reduction step.",
+    "**Qn.** Balance the thermite reduction of chromium(III) oxide and name the type of reaction.\n**Answer:** $Cr_2O_3 + 2Al \\rightarrow Al_2O_3 + 2Cr$. A single-displacement (aluminothermic) redox reaction; Al is the reducing agent because $\\Delta G_f(Al_2O_3)$ is far more negative than that of $Cr_2O_3$.",
+    "**Qn.** Explain why $KMnO_4$ is intensely purple although Mn⁷⁺ is $d^0$.\n**Answer:** With $d^0$ there is no d–d transition; the colour comes from a ligand-to-metal charge-transfer transition (O → Mn), which is fully allowed and hence very intense.",
+    "**Qn.** Why are Sc³⁺ and Zn²⁺ colourless while Cu²⁺ is blue?\n**Answer:** Sc³⁺ is $d^0$ and Zn²⁺ is $d^{10}$ — no possible d–d transition, so no visible light is absorbed. Cu²⁺ is $d^9$: one unpaired d electron allows d–d transitions in a ligand field, absorbing orange-red light and transmitting blue.",
+    "**Qn.** A metal oxide $M_2O_3$ (160 g) is reduced completely by excess CO to give 112 g of metal. Identify M.\n**Answer:** Moles of $M_2O_3$ = mass conserved via metal: metal molar mass contribution — 160 g contains 112 g metal, so oxygen = 48 g = 3 mol O, i.e. 1 mol $M_2O_3$. Molar mass of M = 112/2 = 56 g/mol → M is Fe ($Fe_2O_3$).",
+    "**Qn.** State the order of reducing power of Na, Fe and Cu and justify by their use of extraction methods.\n**Answer:** Na > Fe > Cu. Na is the strongest reducer, so it is won only by electrolysis of molten NaCl; Fe is intermediate and reduced by CO in the blast furnace; Cu is weakly held and reduced by carbon or self-reduction of its sulphide ore.",
+    "**Qn.** Give the product when $[Cu(H_2O)_6]^{2+}$ reacts with excess ammonia, and name the ligand change.\n**Answer:** Pale blue $[Cu(H_2O)_6]^{2+}$ converts to deep blue $[Cu(NH_3)_4(H_2O)_2]^{2+}$ — four water ligands are replaced by ammonia, a stronger-field ligand, intensifying the colour."
+  ],
+  "confusion": [
+    "❌ 'All d-block elements are transition elements.' ✅ Zn (and strictly Sc by ion behaviour) are d-block but fail the incompletely-filled-d test in their common oxidation states.",
+    "❌ 'Higher oxidation states are more stable for every transition metal.' ✅ Stability shifts: Mn⁷⁺ is strongly oxidising, and for later elements the +2 state dominates (Fe²⁺/Fe³⁺ borderline, Ni²⁺, Cu²⁺, Zn²⁺).",
+    "❌ 'Colour always proves an unpaired d electron.' ✅ Intense colours can come from charge transfer (MnO₄⁻, CrO₄²⁻) even with $d^0$ metals."
+  ],
+  "keyPoints": [
+    "Magnetic moment: $\\mu = \\sqrt{n(n+2)}$ BM with n unpaired d electrons.",
+    "Max oxidation state = group number up to Mn (+7), then declines across Fe–Zn.",
+    "Extraction choice follows the reactivity series: electrolysis (K–Al), CO/carbon (Fe–Cu), self-reduction (sulphides).",
+    "Colour needs d–d transitions or charge transfer; d⁰/d¹⁰ ions are colourless."
+  ],
+  "formulas": [
+    "$\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$",
+    "$Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2$",
+    "$Cr_2O_3 + 2Al \\rightarrow Al_2O_3 + 2Cr$",
+    "$Cu^{2+} + 4NH_3 \\rightarrow [Cu(NH_3)_4]^{2+}$"
+  ],
+  "practiceQuestions": [
+    "Calculate $\\mu$ for $Mn^{2+}$ ($3d^5$) and $Co^{2+}$ ($3d^7$), high-spin.",
+    "Write equations for roasting of ZnS and reduction of the resulting oxide with carbon.",
+    "Explain with ionic configurations why V²⁺ is a reducing agent while Zn²⁺ is not."
+  ],
+  "examNotes": [
+    "NEB pairs one configuration question with one 'explain the property with reference to electronic configuration' every year — practise linking $d^n$ counts to colour/magnetism in one paragraph.",
+    "Numericals in this unit are small: magnetic moments, oxide-reduction stoichiometry and oxidation-state counts; show the $\\mu$ formula substitution to secure full marks."
+  ],
+  "summary": "Ten worked numericals on 3d-series configurations, magnetic moments, oxidation states, colour and ore reduction for the NEB Grade 12 chemistry-of-element capstone."
+}

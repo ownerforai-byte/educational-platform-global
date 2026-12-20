@@ -1,0 +1,14 @@
+{
+  "title": "Quick Revision — Circular Motion",
+  "notes": [
+    "- **Angular kinematics:** $\\theta$ rad; $\\omega=\\dot\\theta$; $\\alpha=\\dot\\omega$; $T=2\\pi/\\omega$; $n=1/T$; $\\omega=2\\pi n$.",
+    "- **Links:** $s=r\\theta$, $v=r\\omega$, $a_t=r\\alpha$. One radian = angle subtended by an arc equal to the radius ($1\\ \\text{rad}=57.3°$).",
+    "- **Centripetal acceleration:** $a_c=\\dfrac{v^{2}}{r}=r\\omega^{2}=4\\pi^{2}n^{2}r$ towards the centre. **Centripetal force** $F_c=\\dfrac{mv^{2}}{r}$ is the *net inward* force.",
+    "- **Conical pendulum:** $\\tan\\theta=\\dfrac{v^{2}}{rg}$; tension $=\\dfrac{mg}{\\cos\\theta}$; period $T=2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}$ — the horizontal circle of radius $L\\sin\\theta$.",
+    "- **Vertical circle:** $T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$. Minimum at the top: $v_t=\\sqrt{gr}$, $T=0$. Energy gives $v_b=\\sqrt{5gr}$ at the bottom where $T=6mg$.",
+    "- **Banking:** $\\tan\\theta=\\dfrac{v^{2}}{rg}$; $v=\\sqrt{rg\\tan\\theta}$ is the designed speed; the mass of the vehicle cancels.",
+    "- **Friction on a flat track:** $v_{\\max}=\\sqrt{\\mu rg}$. A footpath \"slipping on a wet turn\" is exactly $v>\\sqrt{\\mu rg}$.",
+    "- **Remember:** centripetal force is a *role*, not a new force. Always identify the real force providing it: tension, friction, gravity, or a normal-reaction component.",
+    "- **Units:** work in rad s⁻¹ for ω, m for r, and convert rpm → rad s⁻¹ by $\\omega=\\dfrac{2\\pi N}{60}$."
+  ]
+}

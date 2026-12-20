@@ -1,0 +1,139 @@
+{
+  "title": "Linear combination as a parallelogram — non-collinear vs collinear vectors",
+  "unitSlug": "vectors",
+  "topicSlug": "linear-combination-of-vectors",
+  "topicTitle": "Linear combination of vectors, linearly dependent and independent vectors",
+  "relevance": 90,
+  "notes": [
+    "Two non-collinear vectors $\\vec a, \\vec b$ from the origin span a whole plane: every point of that plane is a unique combination $\\lambda\\vec a + \\mu\\vec b$, drawn as the diagonal of the parallelogram with sides $\\lambda\\vec a$ and $\\mu\\vec b$.",
+    "When the vectors are collinear ($\\vec b = k\\vec a$) the parallelogram collapses into a single line: only $\\lambda\\vec a$-type combinations are reachable, so the pair is dependent and spans only one dimension.",
+    "Uniqueness is the geometric content of independence: two different coefficient pairs cannot reach the same point when $\\vec a, \\vec b$ are non-collinear (solving the 2×2 system has a non-zero determinant).",
+    "In space, three non-coplanar vectors play the same role: combinations fill all of 3-D uniquely, and any fourth vector is then automatically dependent."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Combination λa + μb as parallelogram diagonal",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "two non-collinear basis vectors a, b from the origin, the parallelogram on λa and μb, and its diagonal λa + μb; a second sketch shows collinear a, b' where the parallelogram collapses to a line",
+      "x0": 0,
+      "y0": 0
+    }
+  },
+  "confusion": [
+    "The diagonal is the SUM, not the difference: $\\vec a - \\vec b$ is the other diagonal.",
+    "Dependence of a pair means one is a multiple of the other, not that they are equal.",
+    "In 3-D, three coplanar vectors still leave one dimension unreachable."
+  ],
+  "keyPoints": [
+    "Non-collinear pair ⇒ unique representation in the plane.",
+    "Collinear pair ⇒ one-dimensional span.",
+    "Parallelogram law visualises addition and scalar multiples together."
+  ],
+  "importantStatements": [
+    "If $\\{\\vec a, \\vec b\\}$ is independent in a plane, then every vector $\\vec v$ of the plane has a unique representation $\\vec v = \\lambda\\vec a + \\mu\\vec b$."
+  ],
+  "examples": [
+    "$\\vec a = (1, 0)$, $\\vec b = (1, 1)$: $(3, 2) = 1\\vec a + 2\\vec b$; solving gives $\\lambda + \\mu = 3$, $\\mu = 2$, unique."
+  ],
+  "universalFacts": [
+    "The area of the parallelogram equals the determinant of the two component columns; zero area ⇔ dependence."
+  ],
+  "formulas": [
+    "$\\vec v = \\lambda\\vec a + \\mu\\vec b$; unique iff $\\det[\\vec a\\ \\vec b] \\ne 0$"
+  ],
+  "practice": [
+    "Draw $\\vec a = (2, 1)$, $\\vec b = (-1, 2)$ and mark $2\\vec a - \\vec b$.",
+    "Explain from the picture why three vectors in a plane must be dependent."
+  ],
+  "practiceQuestions": [
+    "Where does the second diagonal appear in vector algebra?",
+    "What happens to the parallelogram when μ = 0?",
+    "Why does non-zero area guarantee uniqueness?"
+  ],
+  "examNotes": [
+    "For combination problems always state the uniqueness condition (non-zero determinant).",
+    "Check the answer by substituting back into both components."
+  ],
+  "examShortTricks": [
+    "Dependence of a pair: test the ratio $a_1 b_2 - a_2 b_1 = 0$.",
+    "Zero determinant = zero parallelogram area."
+  ],
+  "specialNotes": [
+    "The sketch is schematic; areas and coordinates shown in text come from the components."
+  ],
+  "importantNotes": [
+    "Independence is a property of a SET, and it is destroyed by adding a vector that is already a combination."
+  ],
+  "importantConcepts": [
+    "Span",
+    "Basis",
+    "Uniqueness",
+    "Parallelogram law"
+  ],
+  "importantTasks": [
+    "Solve the 2×2 system and verify in both coordinates.",
+    "Distinguish sum diagonal from difference diagonal."
+  ],
+  "mcs": [
+    {
+      "question": "Two vectors are linearly dependent iff they are",
+      "options": ["Equal", "Collinear", "Coplanar", "Perpendicular"],
+      "answer": "B"
+    },
+    {
+      "question": "In a plane, three vectors are always",
+      "options": ["Independent", "Collinear", "Dependent", "Non-coplanar"],
+      "answer": "C"
+    },
+    {
+      "question": "The combination λa + μb is represented by",
+      "options": [
+        "The side of the parallelogram",
+        "The diagonal through the common initial point",
+        "The other diagonal",
+        "The area"
+      ],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Two vectors are linearly dependent iff they are",
+      "options": ["Equal", "Collinear", "Coplanar", "Perpendicular"],
+      "answer": "B"
+    },
+    {
+      "question": "In a plane, three vectors are always",
+      "options": ["Independent", "Collinear", "Dependent", "Non-coplanar"],
+      "answer": "C"
+    },
+    {
+      "question": "The combination λa + μb is represented by",
+      "options": [
+        "The side of the parallelogram",
+        "The diagonal through the common initial point",
+        "The other diagonal",
+        "The area"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "For $\\vec a = (1, 2)$, $\\vec b = (2, -1)$, find $\\lambda, \\mu$ with $\\lambda\\vec a + \\mu\\vec b = (5, 0)$.",
+      "steps": [
+        "Components: $\\lambda + 2\\mu = 5$, $2\\lambda - \\mu = 0$.",
+        "From the second, $\\mu = 2\\lambda$; substitute: $\\lambda + 4\\lambda = 5 \\Rightarrow \\lambda = 1$, $\\mu = 2$.",
+        "Check: $(1, 2) + 2(2, -1) = (5, 0)$ ✓.",
+        "The determinant $-1 - 4 = -5 \\ne 0$ guaranteed uniqueness."
+      ],
+      "answer": "$\\lambda = 1$, $\\mu = 2$."
+    }
+  ],
+  "summary": "Combinations of a non-collinear pair fill the plane uniquely (parallelogram diagonals); collinear or coplanar sets lose dimensions, which is exactly linear dependence."
+}

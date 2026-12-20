@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — block on a rough incline (work–energy theorem)",
+  "unitSlug": "work-energy-and-power",
+  "topicSlug": "work-energy-theorem-kinetic-and-potential-energy",
+  "topicTitle": "Work-energy theorem; kinetic and potential energy",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A $5\\ \\text{kg}$ block slides from rest down a rough incline of height $3\\ \\text{m}$ and reaches the foot at $6\\ \\text{m s}^{-1}$. Take $g=10\\ \\text{m s}^{-2}$. Find the work done against friction.",
+    "**Given →** $m=5\\ \\text{kg}$, $h=3\\ \\text{m}$, $u=0$, $v=6\\ \\text{m s}^{-1}$, $g=10\\ \\text{m s}^{-2}$.",
+    "**Formula →** $W_{\\rm gravity}+W_{\\rm friction}=\\Delta KE$, with $W_{\\rm gravity}=mgh$.",
+    "**Working →** $mgh=5\\times10\\times3=150\\ \\text{J}$; $\\Delta KE=\\tfrac12mv^{2}-0=\\tfrac12\\times5\\times36=90\\ \\text{J}$; so $W_{\\rm friction}=90-150=-60\\ \\text{J}$.",
+    "**Answer →** $60\\ \\text{J}$ is done **against** friction, i.e. $60\\ \\text{J}$ of the initial gravitational potential energy is converted to heat.",
+    "**Check →** the block leaves with $90\\ \\text{J}$ of KE out of $150\\ \\text{J}$ available $=60\\%$ efficiency of the ramp, so $40\\%$ (60 J) is lost."
+  ],
+  "type": "example",
+  "order": 1
+}

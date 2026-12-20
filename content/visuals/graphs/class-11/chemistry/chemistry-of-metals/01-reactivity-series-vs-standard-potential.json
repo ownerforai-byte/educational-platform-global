@@ -1,0 +1,57 @@
+{
+  "title": "Reactivity series vs standard electrode potential",
+  "unitSlug": "chemistry-of-metals",
+  "topicSlug": "reactivity-series-vs-standard-potential",
+  "topicTitle": "Reactivity vs standard reduction potential",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis lists metals in reactivity order (K at left to Au at right); y-axis is the standard reduction potential $E^\\circ$ in volts (negative up = stronger reducing agent).",
+    "**Shape/slope:** The curve falls steadily (more negative $E^\\circ$) as reactivity increases: K ($-2.93$ V) most negative, Cu (+0.34 V) positive, Au (+1.50 V) most positive — the two orderings are exact mirror images.",
+    "**Worked read:** Zn sits between Al and Fe with $E^\\circ=-0.76$ V, more negative than H ($0.00$ V), which is exactly why Zn displaces $H^+$ from acids and $Cu^{2+}$ from solution but Cu does the reverse.",
+    "**Why it matters:** The sign of $E^\\circ$ relative to the standard hydrogen electrode predicts displacement, hydrogen evolution and which metal needs electrolytic extraction — one graph answers all three NEB question types."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Standard reduction potential vs reactivity order",
+    "xLabel": "Metal (increasing reactivity →)",
+    "yLabel": "Standard reduction potential $E^\\circ$",
+    "xUnit": "metal",
+    "yUnit": "V",
+    "curve": { "type": "decreasing curve (E° more negative as reactivity rises)" },
+    "peak": { "x": 1, "y": -2.93, "label": "K is most reactive with the most negative E° (−2.93 V)" },
+    "points": [
+      { "x": 1, "y": -2.93 },
+      { "x": 2, "y": -2.71 },
+      { "x": 3, "y": -2.36 },
+      { "x": 4, "y": -1.66 },
+      { "x": 5, "y": -0.76 },
+      { "x": 6, "y": -0.44 },
+      { "x": 7, "y": 0.0 },
+      { "x": 8, "y": 0.34 }
+    ]
+  },
+  "confusion": [
+    "❌ 'More reactive metals have more positive reduction potentials.' ✅ 'It is the opposite: greater reactivity = more negative $E^\\circ$ (stronger tendency to be oxidised).'",
+    "❌ 'Metals with negative E° cannot react with acids.' ✅ 'Any metal with $E^\\circ<0$ (above H) liberates $H_2$ from dilute acids: $Zn+2HCl\\rightarrow ZnCl_2+H_2$.'",
+    "❌ 'The hydrogen line is arbitrary and useless.' ✅ 'SHE at 0.00 V is the reference that splits metals into acid-reacting (negative) and non-reacting (positive) groups.'"
+  ],
+  "keyPoints": [
+    "Reactivity ↑ as $E^\\circ$ becomes more negative.",
+    "Metals above H (E° < 0) release H₂ from dilute acids.",
+    "K = −2.93 V (strongest reducer plotted); Cu = +0.34 V."
+  ],
+  "importantStatements": [
+    "A metal can displace from solution any metal below it in the series.",
+    "Very negative $E^\\circ$ (K, Na, Al) → extraction by electrolysis required."
+  ],
+  "formulas": [
+    "$E^\\circ_{cell}=E^\\circ_{cathode}-E^\\circ_{anode}>0\\Rightarrow$ spontaneous displacement"
+  ],
+  "practiceQuestions": [
+    "Using E° values (Mg −2.36, Fe −0.44, Cu +0.34), predict whether $Fe^{2+}$ + Cu reacts.",
+    "Why must Na be obtained by electrolysis of molten NaCl?",
+    "Which point on the graph corresponds to lead (E° = −0.13 V) relative to hydrogen?"
+  ],
+  "summary": "Standard electrode potential is the quantitative face of the reactivity series: the more negative E°, the more reactive the metal."
+}

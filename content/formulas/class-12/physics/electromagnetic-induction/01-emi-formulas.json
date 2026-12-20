@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Electromagnetic Induction",
+  "unitSlug": "electromagnetic-induction",
+  "notes": [
+    "- **Flux and flux linkage:** $\\Phi=BA\\cos\\theta$ (Wb); $N\\Phi=LI$.",
+    "- **Faraday's law:** $\\varepsilon=-N\\dfrac{d\\Phi}{dt}$; for a rotating coil $\\varepsilon=NBA\\omega\\sin\\omega t$.",
+    "- **Motional emf:** $\\varepsilon=Blv$; $\\varepsilon=\\tfrac12B\\omega l^{2}$ (rod rotating); current $I=\\dfrac{Blv}{R}$.",
+    "- **Self-inductance:** $L=\\dfrac{N\\Phi}{I}$; solenoid $L=\\dfrac{\\mu_0N^{2}A}{l}$; back emf $\\varepsilon=-L\\dfrac{dI}{dt}$.",
+    "- **Energy:** $U=\\tfrac12LI^{2}$; energy density $u=\\dfrac{B^{2}}{2\\mu_0}$.",
+    "- **Mutual inductance:** $M=\\dfrac{N_2\\Phi_2}{I_1}$; $M=\\mu_0n_1n_2Al$; $M=k\\sqrt{L_1L_2}$.",
+    "- **LR circuit:** $I=I_0(1-e^{-t/\\tau})$, $I_0=\\dfrac ER$, $\\tau=\\dfrac LR$; decay $I=I_0e^{-t/\\tau}$.",
+    "- **Charge induced:** $q=\\dfrac{\\Delta\\Phi\\cdot N}{R}$ (total charge flow depends only on the flux change)."
+  ],
+  "formulas": [
+    "$\\varepsilon=-N\\dfrac{d\\Phi}{dt}$",
+    "$\\varepsilon=Blv$",
+    "$L=\\dfrac{\\mu_0N^{2}A}{l}$",
+    "$U=\\tfrac12LI^{2}$",
+    "$\\tau=\\dfrac LR$"
+  ],
+  "keyPoints": [
+    "Induced emf needs a changing flux, not just a field.",
+    "Lenz's law is conservation of energy.",
+    "L depends only on geometry and core material."
+  ],
+  "confusion": [
+    "❌ 'Induced emf is proportional to the flux.' ✅ It is proportional to the *rate of change* of flux.",
+    "❌ 'Self-inductance depends on current.' ✅ It depends on N, A, l and μ only.",
+    "❌ 'The transformer works with steady DC.' ✅ It needs a changing flux; DC gives no secondary output."
+  ]
+}

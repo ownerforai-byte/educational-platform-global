@@ -1,0 +1,79 @@
+{
+  "title": "Acceleration against applied force for a fixed mass",
+  "unitSlug": "dynamics",
+  "topicSlug": "application-of-newton-s-laws",
+  "topicTitle": "Application of Newton's laws",
+  "relevance": 90,
+  "notes": [
+    "Newton's second law gives $\\vec F_{\\rm net}=m\\vec a$. For a body of **fixed mass** $m$, the graph of acceleration against net force is a straight line through the origin whose slope is $1/m$.",
+    "**Read the graph (m = 2 kg):** the slope $=2/4=1/2\\ \\text{m s}^{-2}\\text{N}^{-1}$, so $m = 1/\\text{slope} = 2$ kg. A force of 10 N gives $a=5\\ \\text{m s}^{-2}$.",
+    "A **steeper** line means a smaller mass (same force, more acceleration); the same line holds for any direction provided the force is the *net* external force.",
+    "The line must pass through the origin — with no net force there is no acceleration. A line with an intercept on the force axis would indicate a constant friction that has been included only on one side."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "a against F for a constant mass (Newton's second law)",
+    "xLabel": "Applied net force F",
+    "yLabel": "Acceleration a",
+    "xUnit": "N",
+    "yUnit": "m s⁻²",
+    "curve": {
+      "type": "straight line through the origin (slope = 1/m)"
+    },
+    "peak": {
+      "x": 10,
+      "y": 5,
+      "label": "F = 10 N → a = 5 m s⁻² for m = 2 kg"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 4
+      },
+      {
+        "x": 10,
+        "y": 5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'a–F slope is the mass.' ✅ Slope = 1/m; mass = 1/slope.",
+    "❌ 'The graph is linear for any force.' ✅ It holds only while m is constant; relativistic effects break it at speeds near c.",
+    "❌ 'A body can have acceleration with no force.' ✅ No net external force → zero acceleration (Newton's first law)."
+  ],
+  "keyPoints": [
+    "a ∝ F when m is constant (Newton's second law).",
+    "Slope of the a–F graph = 1/m.",
+    "Line passes through the origin for zero friction."
+  ],
+  "importantStatements": [
+    "$\\vec F_{\\rm net}=m\\vec a$: at constant mass the acceleration–force graph is a straight line through the origin of slope $1/m$; a steeper line corresponds to a lighter body."
+  ],
+  "formulas": [
+    "$F_{\\rm net}=ma$",
+    "slope of a–F graph $=\\dfrac{a}{F}=\\dfrac{1}{m}$"
+  ],
+  "practiceQuestions": [
+    "A 4 kg mass is plotted on the same axes. What is the slope now?",
+    "Find the force needed for $a=3\\ \\text{m s}^{-2}$ on this 2 kg body.",
+    "Sketch the corresponding a vs 1/m graph."
+  ],
+  "summary": "At constant mass, acceleration is directly proportional to net force — a straight line through the origin of slope 1/m."
+}

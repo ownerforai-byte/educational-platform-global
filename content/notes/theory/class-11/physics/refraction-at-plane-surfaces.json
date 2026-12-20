@@ -1,0 +1,155 @@
+{
+  "title": "Refraction at Plane Surfaces — Laws, Refractive Index, Lateral Shift and Total Internal Reflection",
+  "confusion": [
+    "❌ 'Light bends towards the normal when it goes from glass to air.' ✅ Going from denser to rarer it bends **away** from the normal.",
+    "❌ 'Refractive index has units.' ✅ It is a ratio of speeds: $n=c/v$, dimensionless and always ≥ 1.",
+    "❌ 'Total internal reflection can happen at any angle.' ✅ Only when light travels from denser to rarer medium AND the angle of incidence exceeds the critical angle ($\\sin C=1/n$).",
+    "❌ 'A fish appears deeper than it is.' ✅ It appears **shallower**: real depth / apparent depth = n (water 1.33 → about 3/4 of the real depth)."
+  ],
+  "notes": [
+    "**Refraction** is the change in direction of light when it passes obliquely from one transparent medium to another, caused by a change in its **speed** ($v=c/n$). Frequency is unchanged; wavelength changes: $\\lambda_n=\\lambda_0/n$.",
+    "**Laws of refraction:** (i) the incident ray, refracted ray and the normal lie in the same plane; (ii) **Snell's law** $\\dfrac{\\sin i}{\\sin r}=\\text{constant}=n_{21}$ — the refractive index of medium 2 with respect to medium 1.",
+    "**Absolute refractive index** $n=\\dfrac{c}{v}=\\dfrac{\\sin i\\ (\\text{in air})}{\\sin r\\ (\\text{in medium})}$; $n_{\\rm air}\\approx1$, water 1.33, glass 1.5–1.7, diamond 2.42. **Relative index** $n_{21}=\\dfrac{n_2}{n_1}=\\dfrac{v_1}{v_2}=\\dfrac{\\lambda_1}{\\lambda_2}$.",
+    "**Relation between refractive indices:** $n_{12}=\\dfrac{1}{n_{21}}$; $n_{3}$ relative to 1 $=\\dfrac{n_2}{n_1}\\cdot\\dfrac{n_3}{n_2}$; in general $n_{ab}=\\dfrac{n_b}{n_a}$ and $_{a}n_{g}=\\dfrac{\\sin C}{1}$. Also $n_{w}n_{gw}=n_g$.",
+    "**Lateral shift (slab of thickness t):** a ray crossing a parallel-sided glass slab emerges **parallel** to the incident ray but displaced: $d=t\\dfrac{\\sin(i-r)}{\\cos r}$. For small angles $d\\approx t\\,i\\left(1-\\dfrac1n\\right)$ — so the shift grows with thickness and incidence angle. The emergent ray is parallel, so there is no net deviation, only a shift.",
+    "**Real and apparent depth:** an object in a denser medium viewed from the rarer one appears shallower: $\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$; normal shift $=t\\left(1-\\dfrac1n\\right)$. Viewed from the denser medium an object in air appears farther away.",
+    "**Total internal reflection (TIR):** when light goes from denser to rarer medium, the refracted ray bends away from the normal; at the **critical angle** $C$, $r=90°$, so $\\sin C=\\dfrac{1}{n}$ (for a denser medium of index n in air). For $i>C$ the light is completely reflected back into the denser medium — no light crosses.",
+    "**Conditions and uses of TIR:** from denser to rarer medium and $i>C$. Examples: optical fibres (light guided by repeated TIR), totally reflecting prisms in periscopes and binoculars, the sparkle of diamond (C = 24.4°), mirage and the shimmering of hot air.",
+    "**Deviation at a plane surface:** a ray entering a parallel slab has zero net deviation; for a single refraction $\\delta=i-r$ (entering denser medium) and $\\delta=r-i$ (leaving it), always bending towards the denser medium."
+  ],
+  "tables": [
+    {
+      "caption": "Refractive indices and critical angles (with air)",
+      "headers": [
+        "Medium",
+        "n",
+        "Critical angle C = sin⁻¹(1/n)"
+      ],
+      "rows": [
+        [
+          "Water",
+          "1.33",
+          "48.8°"
+        ],
+        [
+          "Crown glass",
+          "1.52",
+          "41.1°"
+        ],
+        [
+          "Diamond",
+          "2.42",
+          "24.4°"
+        ],
+        [
+          "Flint glass",
+          "1.65",
+          "37.3°"
+        ],
+        [
+          "Air",
+          "1.0003",
+          "—"
+        ]
+      ]
+    },
+    {
+      "caption": "Plane-surface phenomena",
+      "headers": [
+        "Phenomenon",
+        "Formula",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "Snell's law",
+          "sin i / sin r = n",
+          "bending on refraction"
+        ],
+        [
+          "Lateral shift",
+          "d = t sin(i − r)/cos r",
+          "parallel displacement by a slab"
+        ],
+        [
+          "Apparent depth",
+          "real/ apparent = n",
+          "object appears shallower"
+        ],
+        [
+          "Critical angle",
+          "sin C = 1/n",
+          "onset of total internal reflection"
+        ],
+        [
+          "Speed in medium",
+          "v = c/n",
+          "light slower in denser medium"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any refraction numerical",
+      "steps": [
+        "Identify the two media and the direction of travel (rarer → denser bends towards the normal).",
+        "Apply Snell's law sin i / sin r = n₂/n₁ with angles measured from the normal.",
+        "For a slab compute the lateral shift d = t sin(i − r)/cos r.",
+        "Check the answer lies within the expected range (r < i for denser entry, C = sin⁻¹(1/n))."
+      ]
+    },
+    {
+      "label": "Decide whether total internal reflection occurs",
+      "steps": [
+        "Check the direction: denser → rarer only.",
+        "Compute sin C = 1/n for that pair of media.",
+        "Compare the given angle of incidence i with C.",
+        "If i > C, all light reflects: report the reflected angle equal to i."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Refraction at a plane surface — Snell's law with the normal",
+      "searchQuery": "refraction at plane surface Snell's law diagram physics"
+    },
+    {
+      "caption": "Lateral shift of a ray through a parallel glass slab",
+      "searchQuery": "lateral shift glass slab diagram class 11"
+    },
+    {
+      "caption": "Total internal reflection and the critical angle",
+      "searchQuery": "total internal reflection critical angle diagram physics"
+    }
+  ],
+  "keyPoints": [
+    "Snell's law: sin i/sin r = n and n = c/v.",
+    "A parallel-sided slab shifts but does not deviate the ray.",
+    "Real depth/apparent depth = n (object looks shallower).",
+    "sin C = 1/n — only for denser → rarer.",
+    "Optical fibres and totally reflecting prisms work by TIR."
+  ],
+  "formulas": [
+    "$\\dfrac{\\sin i}{\\sin r}=n_{21}=\\dfrac{n_2}{n_1}$",
+    "$n=\\dfrac{c}{v}=\\dfrac{\\lambda_0}{\\lambda_n}$",
+    "$n_{12}=\\dfrac{1}{n_{21}}$",
+    "$d=t\\dfrac{\\sin(i-r)}{\\cos r}$ (lateral shift)",
+    "$\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$",
+    "$\\sin C=\\dfrac{1}{n}$"
+  ],
+  "examples": [
+    "Light from air strikes water at 45°: $\\sin r=\\dfrac{\\sin45°}{1.33}=0.531\\Rightarrow r=32.1°$ (bends towards the normal).",
+    "Speed of light in glass (n = 1.5): $v=\\dfrac{3\\times10^{8}}{1.5}=2\\times10^{8}\\ \\text{m s}^{-1}$; wavelength in glass $\\lambda=600/1.5=400$ nm.",
+    "A slab of glass 5 cm thick with i = 45° (n = 1.5): $r=28.1°$; $d=0.05\\times\\dfrac{\\sin16.9°}{\\cos28.1°}=0.05\\times\\dfrac{0.29}{0.88}=0.0165\\ \\text{m}=1.65\\ \\text{cm}$.",
+    "A coin 8 cm below water looks 6 cm deep ($n=1.33$: apparent depth $=8/1.33=6.0$ cm).",
+    "Critical angle of glass n = 1.5: $C=\\sin^{-1}(1/1.5)=41.8°$; for diamond (n = 2.42) $C=24.4°$."
+  ],
+  "mcqs": [
+    "The refractive index of a medium is the ratio of: (a) speed of light in vacuum to that in the medium (b) wavelength to frequency (c) angle to distance (d) mass to volume — Answer: (a).",
+    "Total internal reflection occurs when light travels from: (a) rarer to denser medium at any angle (b) denser to rarer medium beyond the critical angle (c) rarer to denser at 90° (d) any medium — Answer: (b).",
+    "The critical angle for a medium of refractive index 2 is: (a) 30° (b) 45° (c) 60° (d) 90° — Answer: (a).",
+    "A ray passing through a parallel-sided glass slab emerges: (a) deviated by 90° (b) parallel to the incident ray but shifted (c) along the normal (d) along the incident ray — Answer: (b).",
+    "A fish in water appears: (a) deeper than it is (b) shallower than it is (c) at the same depth (d) larger — Answer: (b)."
+  ]
+}

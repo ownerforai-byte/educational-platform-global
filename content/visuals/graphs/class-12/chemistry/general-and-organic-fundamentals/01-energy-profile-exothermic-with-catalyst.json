@@ -1,0 +1,84 @@
+{
+  "title": "Energy profile of an exothermic reaction — uncatalysed vs catalysed path",
+  "unitSlug": "general-and-organic-fundamentals",
+  "topicSlug": "energy-profile-exothermic-with-catalyst",
+  "topicTitle": "Energy profile and catalysis",
+  "relevance": 88,
+  "notes": [
+    "The reaction-progress (energy profile) diagram plots potential energy against the reaction coordinate. The vertical gap from reactants up to the peak is the **activation energy** $E_a$ of the forward reaction.",
+    "**Read the graph:** reactants at 40 kJ, transition-state peak at 100 kJ (uncatalysed), products at 10 kJ. Forward $E_a = 100-40 = 60$ kJ; backward $E_a = 100-10 = 90$ kJ; $\\Delta H = 10-40 = -30$ kJ (exothermic).",
+    "**With a catalyst** the peak falls (e.g. to 70 kJ) because the catalyst opens a new path of lower activation energy; the reactant and product levels — and hence $\\Delta H$ — stay exactly the same.",
+    "Both forward and backward activation energies drop by the same amount (30 kJ here), so a catalyst speeds up both directions equally and only makes equilibrium arrive sooner."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Energy profile of an exothermic reaction with and without a catalyst",
+    "xLabel": "Reaction coordinate",
+    "yLabel": "Potential energy",
+    "xUnit": "—",
+    "yUnit": "kJ",
+    "curve": {
+      "type": "rise from reactants (40) to a peak (100 uncatalysed / 70 catalysed), then fall to products (10)"
+    },
+    "peak": {
+      "x": 100,
+      "y": 100,
+      "label": "Uncatalysed transition state at 100 kJ; forward Ea = 60 kJ; ΔH = −30 kJ (exothermic)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 40
+      },
+      {
+        "x": 20,
+        "y": 55
+      },
+      {
+        "x": 40,
+        "y": 75
+      },
+      {
+        "x": 50,
+        "y": 100
+      },
+      {
+        "x": 60,
+        "y": 75
+      },
+      {
+        "x": 80,
+        "y": 55
+      },
+      {
+        "x": 100,
+        "y": 10
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'A catalyst lowers ΔH of the reaction.' ✅ Only the activation-energy hill shrinks; reactant and product energies are untouched.",
+    "❌ 'A catalyst changes the yield at equilibrium.' ✅ It speeds up forward and backward rates equally; the equilibrium composition is unchanged.",
+    "❌ 'For an exothermic reaction the backward Ea is smaller.' ✅ Backward Ea = forward Ea + |ΔH|, so for exothermic reactions the backward barrier is larger."
+  ],
+  "keyPoints": [
+    "Peak height above reactants = forward activation energy.",
+    "ΔH = products − reactants, independent of the path or catalyst.",
+    "Catalyst lowers both forward and backward Ea by the same amount."
+  ],
+  "importantStatements": [
+    "A catalyst provides an alternative path of lower activation energy, so $E_{a,\\text{catalysed}}<E_{a,\\text{uncatalysed}}$, while $\\Delta H$ and the equilibrium position remain unchanged."
+  ],
+  "formulas": [
+    "$E_a(\\text{forward})=E_{\\text{peak}}-E_{\\text{reactants}}$",
+    "$\\Delta H=E_{\\text{products}}-E_{\\text{reactants}}$",
+    "$E_a(\\text{backward})=E_a(\\text{forward})-\\Delta H$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the activation energy of the backward reaction.",
+    "Sketch the same profile if the catalyst's peak is 55 kJ instead of 70 kJ.",
+    "Why does the catalysed curve still end at the same product energy?"
+  ],
+  "summary": "The energy profile shows activation energy as the hill from reactants to the peak; a catalyst lowers the hill without changing ΔH."
+}

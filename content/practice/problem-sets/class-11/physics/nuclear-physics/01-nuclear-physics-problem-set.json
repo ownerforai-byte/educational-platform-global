@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Nuclear Physics (NEB numericals)",
+  "unitSlug": "nuclear-physics",
+  "notes": [
+    "**Q1.** Find the binding energy of ⁴₂He (m_p = 1.00728 u, m_n = 1.00867 u, M = 4.00151 u).\n**Answer:** $\\Delta m=2(1.00728)+2(1.00867)-4.00151=0.03039$ u; $BE=0.03039\\times931.5=\\mathbf{28.3\\ \\text{MeV}}$; per nucleon $=\\mathbf{7.07\\ \\text{MeV}}$.",
+    "**Q2.** Find the mass defect of ¹²₆C (m_p = 1.00728, m_n = 1.00867, M = 12.00000 u).\n**Answer:** $\\Delta m=6(1.00728)+6(1.00867)-12=0.09570$ u; $BE=0.09570\\times931.5=\\mathbf{89.2\\ \\text{MeV}}$; per nucleon $\\mathbf{7.43\\ \\text{MeV}}$.",
+    "**Q3.** Convert 1 g of mass into energy.\n**Answer:** $E=mc^{2}=10^{-3}\\times9\\times10^{16}=\\mathbf{9\\times10^{13}\\ \\text{J}}$.",
+    "**Q4.** Find the energy released when 2 u of mass is converted in a fission reaction.\n**Answer:** $\\Delta E=2\\times931.5=\\mathbf{1863\\ \\text{MeV}=2.98\\times10^{-10}\\ \\text{J}}$.",
+    "**Q5.** Find the radius of a nucleus with A = 27 (R₀ = 1.2 × 10⁻¹⁵ m).\n**Answer:** $R=1.2\\times10^{-15}\\times27^{1/3}=1.2\\times10^{-15}\\times3=\\mathbf{3.6\\times10^{-15}\\ \\text{m}}$.",
+    "**Q6.** Calculate the nuclear density for A = 64, M = 64 u.\n**Answer:** $R=1.2\\times10^{-15}\\times4=4.8\\times10^{-15}$ m; $M=64\\times1.66\\times10^{-27}=1.06\\times10^{-25}$ kg; $\\rho=\\dfrac{M}{\\frac43\\pi R^{3}}=\\dfrac{1.06\\times10^{-25}}{\\frac43\\pi(1.107\\times10^{-43})}=\\mathbf{2.3\\times10^{17}\\ \\text{kg m}^{-3}}$.",
+    "**Q7.** Find the energy released in the fusion reaction ²H + ³H → ⁴He + n, given the mass defect is 0.0189 u.\n**Answer:** $\\Delta E=0.0189\\times931.5=\\mathbf{17.6\\ \\text{MeV}}$.",
+    "**Q8.** What is the minimum energy of a photon for pair production?\n**Answer:** $2m_ec^{2}=2\\times0.511=\\mathbf{1.022\\ \\text{MeV}=\\ 1.64\\times10^{-13}\\ \\text{J}}$.",
+    "**Q9.** How many nuclei are present in 235 g of uranium-235?\n**Answer:** $N=\\dfrac{235}{235}\\times6.022\\times10^{23}=\\mathbf{6.02\\times10^{23}}$ nuclei.",
+    "**Q10.** Find the packing fraction of ⁴₂He (Δm = 0.03039 u).\n**Answer:** $\\dfrac{\\Delta m}{A}=\\dfrac{0.03039}{4}=\\mathbf{0.0076}$; also BE/A = 0.0076 × 931.5 = 7.07 MeV."
+  ],
+  "confusion": [
+    "❌ 'Confusing u with kg in ΔE = Δm c².' ✅ Use 931.5 MeV per u, or convert u → kg (× 1.66 × 10⁻²⁷) first.",
+    "❌ 'Adding neutron and proton masses for the mass of the nucleus.' ✅ Subtract the actual nuclear mass to find the defect.",
+    "❌ 'Forgetting to divide by A for BE per nucleon.' ✅ Always divide to compare stability."
+  ],
+  "keyPoints": [
+    "1 u = 931.5 MeV gives fast binding-energy answers.",
+    "Δm is small (≈0.1%) of the total mass.",
+    "BE per nucleon peaks near Fe-56 at 8.8 MeV."
+  ],
+  "formulas": [
+    "$\\Delta m=[Zm_p+Nm_n]-M$",
+    "$BE=\\Delta m\\times931.5\\ \\text{MeV}$",
+    "$R=R_0A^{1/3}$",
+    "$\\Delta E=\\Delta m c^{2}$"
+  ],
+  "practiceQuestions": [
+    "Find the BE per nucleon of a nucleus with Δm = 0.1 u and A = 20.",
+    "Explain why fusion releases energy while a heavy nucleus undergoes fission.",
+    "How much energy is released by the annihilation of an electron and a positron?"
+  ],
+  "examNotes": [
+    "Write the nuclear reaction with A and Z balanced before computing energies.",
+    "State whether BE is total or per nucleon."
+  ],
+  "summary": "Ten NEB-style numericals on mass defect, binding energy, mass-energy conversion, fission and fusion energy."
+}

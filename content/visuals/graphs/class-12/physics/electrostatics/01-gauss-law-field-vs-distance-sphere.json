@@ -1,0 +1,76 @@
+{
+  "title": "Electric field inside and outside a charged conducting sphere",
+  "unitSlug": "electrostatics",
+  "topicSlug": "",
+  "topicTitle": "Electric field and electric field intensity due to point charges, line charges, and charged sheets",
+  "relevance": 90,
+  "notes": [
+    "**Inside the conductor (r < R):** the enclosed charge is zero (all charge lies on the surface), so by Gauss's law $E=0$ — a flat floor on the graph.",
+    "**At the surface (r = R):** $E=\\dfrac{kQ}{R^{2}}=\\dfrac{\\sigma}{\\varepsilon_0}$ — the **maximum** value, where the curve jumps from zero to its peak.",
+    "**Outside (r > R):** the sphere behaves as a point charge at its centre: $E=\\dfrac{kQ}{r^{2}}$, falling as $1/r^{2}$ — at $r=2R$ the field is a quarter of the surface value, at $3R$ one-ninth.",
+    "**Graph rule:** the field is **discontinuous** at the surface — a jump of $\\sigma/\\varepsilon_0$ — because of the surface charge layer. For a *non-conducting* uniformly charged sphere the interior curve rises linearly from zero instead of staying flat."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "E against r for a charged conducting sphere of radius R",
+    "xLabel": "Distance r from the centre",
+    "yLabel": "Electric field E",
+    "xUnit": "R (radius)",
+    "yUnit": "N C⁻¹",
+    "curve": {
+      "type": "zero inside (r < R), peak at the surface, then inverse-square fall (∝ 1/r²)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 1,
+      "label": "r = R → E_max = kQ/R² = σ/ε₀ at the surface"
+    },
+    "points": [
+      {
+        "x": 0.5,
+        "y": 0
+      },
+      {
+        "x": 0.9,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 0.25
+      },
+      {
+        "x": 3,
+        "y": 0.111
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'E is maximum at the centre.' ✅ E = 0 inside; the maximum is at the surface.",
+    "❌ 'E falls as 1/r² inside too.' ✅ Inside a conductor it is zero; inside a uniform non-conducting sphere it rises ∝ r.",
+    "❌ 'The graph is continuous at r = R.' ✅ There is a jump of σ/ε₀ at the surface."
+  ],
+  "keyPoints": [
+    "Inside a conductor: E = 0.",
+    "At the surface: E = σ/ε₀ (maximum).",
+    "Outside: E = kQ/r² (inverse square)."
+  ],
+  "importantStatements": [
+    "For a charged conducting sphere, Gauss's law gives $E=0$ for $r<R$, $E=\\frac{kQ}{R^{2}}=\\frac{\\sigma}{\\varepsilon_0}$ at the surface, and $E=\\frac{kQ}{r^{2}}$ for $r>R$ — the field is discontinuous at the surface."
+  ],
+  "formulas": [
+    "$E=\\dfrac{kQ}{r^{2}}$ (r ≥ R)",
+    "$E=\\dfrac{\\sigma}{\\varepsilon_0}$ at the surface",
+    "$E=0$ (r < R)"
+  ],
+  "practiceQuestions": [
+    "From the graph, at what r is E one-ninth of its surface value?",
+    "Why is E zero inside a conductor?",
+    "Sketch the same graph for a uniformly charged non-conducting sphere."
+  ],
+  "summary": "The field of a charged conducting sphere is zero inside, maximum at the surface (σ/ε₀) and falls as 1/r² outside."
+}

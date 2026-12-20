@@ -49,7 +49,7 @@ class ReferralsViewModel @Inject constructor(
  *
  * Shows the code derived server-side from the account's email (so every account
  * has one), a shareable invite link, and the friends already credited. Applying
- * the code at signup or sign-in credits BOTH sides 500 sparks, once per account.
+ * the code at signup or sign-in credits BOTH sides 100 sparks, once per account.
  */
 @Composable
 fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
@@ -63,7 +63,7 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
             type = "text/plain"
             putExtra(
                 Intent.EXTRA_TEXT,
-                "Join Verner with my code $code — we both get 500 sparks. $link",
+                "Join Verner with my code $code — we both get 100 sparks. $link",
             )
         }
         context.startActivity(Intent.createChooser(intent, "Share your invite"))
@@ -78,7 +78,7 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
             Wave2PageHeader(
                 Icons.Filled.Gift,
                 "Referrals",
-                "Invite a friend and you both earn sparks.",
+                "Refer a friend and get 100 sparks each for Veer AI and tier content.",
             )
             Spacer(Modifier.height(8.dp))
         }

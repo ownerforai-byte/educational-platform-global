@@ -1,0 +1,20 @@
+{
+  "title": "Limits and Continuity (XII) — Formula Sheet",
+  "unitSlug": "limits-and-continuity",
+  "topicSlug": "limits-and-continuity-formula-sheet",
+  "topicTitle": "Standard limits, indeterminate forms, continuity and differentiability criteria",
+  "relevance": 100,
+  "notes": [
+    "**Limits at a point:** $\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f = \\lim_{x\\to a^+} f = L$.",
+    "**Limit laws:** $\\lim (f \\pm g) = \\lim f \\pm \\lim g$; $\\lim (fg) = \\lim f \\cdot \\lim g$; $\\lim \\frac{f}{g} = \\frac{\\lim f}{\\lim g}$ when $\\lim g \\ne 0$; $\\lim [f]^n = [\\lim f]^n$.",
+    "**Trig standard limits:** $\\lim_{x\\to0}\\frac{\\sin x}{x} = 1$ (radians); $\\lim_{x\\to0}\\frac{\\tan x}{x} = 1$; $\\lim_{x\\to0}\\frac{1 - \\cos x}{x} = 0$; $\\lim_{x\\to0}\\frac{1 - \\cos x}{x^2} = \\frac12$; $\\lim_{x\\to0}\\frac{\\sin ax}{bx} = \\frac{a}{b}$.",
+    "**Exponential/log standard limits:** $\\lim_{x\\to0}\\frac{e^x - 1}{x} = 1$; $\\lim_{x\\to0}\\frac{a^x - 1}{x} = \\ln a$; $\\lim_{x\\to0}\\frac{\\ln(1+x)}{x} = 1$; $\\lim_{x\\to0}\\frac{\\log_a(1+x)}{x} = \\frac{1}{\\ln a}$.",
+    "**The number e:** $e = \\lim_{x\\to0}(1+x)^{1/x} = \\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x$; general $\\lim_{x\\to0}(1+kx)^{m/x} = e^{km}$; for $1^\\infty$ forms with base $\\to1$, exponent $\\to\\infty$: $\\lim f^g = e^{\\lim g(f-1)}$.",
+    "**At infinity:** rational $\\frac{p(x)}{q(x)}$: $\\deg p < \\deg q \\Rightarrow 0$; equal degrees $\\Rightarrow$ ratio of leading coefficients; $\\deg p > \\deg q \\Rightarrow \\pm\\infty$. Also $\\lim_{x\\to\\infty}\\frac{a}{x^n} = 0$.",
+    "**Sandwich (squeeze):** $g \\le f \\le h$ near $a$ and $\\lim g = \\lim h = L \\Rightarrow \\lim f = L$.",
+    "**Continuity at a:** $\\lim_{x\\to a} f(x) = f(a)$ (with $f(a)$ defined and the limit existing).",
+    "**Differentiability at a:** $f'(a) = \\lim_{h\\to0}\\frac{f(a+h) - f(a)}{h}$ exists (finite); equivalent left/right derivative check $f'_-(a) = f'_+(a)$.",
+    "**Relation:** differentiable at $a \\Rightarrow$ continuous at $a \\Rightarrow$ limit exists at $a$; no reverse arrow holds.",
+    "**Continuity of composites:** $g$ continuous at $L$ and $f$ continuous at $a$ with $\\lim_{x\\to a} f = L$ ⇒ $g \\circ f$ continuous at $a$."
+  ]
+}

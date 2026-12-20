@@ -437,8 +437,8 @@ export const SECTIONS: PlatformSection[] = [
   {
     id: "referrals",
     title: "Referrals",
-    description: "Referral and reward tracking is coming soon. Opens at Plus.",
-    minTier: "plus",
+    description: "Invite friends with your referral code and earn 100 sparks each. Opens to every signed-in tier.",
+    minTier: "member",
     icon: Gift,
     href: "/referrals",
   },

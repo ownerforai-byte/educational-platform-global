@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Gauss's law for a line charge and a charged sheet",
+  "unitSlug": "electric-field",
+  "topicSlug": "application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor",
+  "topicTitle": "Application of Gauss law: field of a charge sphere, line charge, charged plane conductor",
+  "relevance": 90,
+  "notes": [
+    "**Question:** (a) Using Gauss's law, find the electric field at $20\\ \\text{cm}$ from an infinite line charge of linear density $3.0\\times10^{-6}\\ \\text{C m}^{-1}$. (b) Find the field due to an infinite sheet of surface density $8.0\\times10^{-6}\\ \\text{C m}^{-2}$.",
+    "**Given →** $\\lambda=3.0\\times10^{-6}$ C m⁻¹, $r=0.20$ m; $\\sigma=8.0\\times10^{-6}$ C m⁻².",
+    "**Formula →** line: Gaussian cylinder → $E\\cdot2\\pi rL=\\dfrac{\\lambda L}{\\varepsilon_0}\\Rightarrow E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$. Sheet: Gaussian pill-box → $E=\\dfrac{\\sigma}{2\\varepsilon_0}$.",
+    "**Working (a) →** $E=\\dfrac{3.0\\times10^{-6}}{2\\pi\\times8.85\\times10^{-12}\\times0.20}=\\dfrac{3.0\\times10^{-6}}{1.112\\times10^{-11}}=2.70\\times10^{5}\\ \\text{N C}^{-1}$.\n**Working (b) →** $E=\\dfrac{8.0\\times10^{-6}}{2\\times8.85\\times10^{-12}}=4.52\\times10^{5}\\ \\text{N C}^{-1}$.",
+    "**Answer →** (a) $E=\\mathbf{2.7\\times10^{5}\\ \\text{N C}^{-1}}$ directed radially away from the line, falling as $1/r$; (b) $E=\\mathbf{4.5\\times10^{5}\\ \\text{N C}^{-1}}$ uniform (independent of distance) on each side, directed away from a positive sheet.",
+    "**Key contrast →** the line charge field falls as $1/r$, while the infinite sheet gives a uniform field; for a *conducting plate* carrying the same σ on its outer surface, $E=\\sigma/\\varepsilon_0$ — twice as much — because charge lies on both faces."
+  ],
+  "type": "example",
+  "order": 2
+}

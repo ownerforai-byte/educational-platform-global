@@ -137,10 +137,29 @@ export function tierWelcomePathFor(
   return TIER_WELCOME_PATHS[accessLevelFor(user)];
 }
 
+/**
+ * Minimum wallet spark balance that unlocks AI tools and non-owner tier
+ * content. Strictly above the 4-spark daily starter pool so normal starter
+ * balances stay Member-gated while referral rewards (100 sparks) work right
+ * away on Veer AI and Plus/Pro study content.
+ */
+export const SPARK_ACCESS_MIN_BALANCE = 5;
+
+/** True when the account holds earned wallet sparks above the daily starter pool. */
+export function hasEarnedSparks(
+  user: AiSparkUserLike | null | undefined,
+): boolean {
+  return Boolean(
+    user && typeof user.credits === "number" && user.credits >= SPARK_ACCESS_MIN_BALANCE,
+  );
+}
+
 /** Whether this viewer reaches at least `min` (guest = 0, owner = 4). */
 export function hasLevel(
   user: AiSparkUserLike | null | undefined,
   min: AccessLevel,
 ): boolean {
-  return ACCESS_RANK[accessLevelFor(user)] >= ACCESS_RANK[min];
+  if (ACCESS_RANK[accessLevelFor(user)] >= ACCESS_RANK[min]) return true;
+  if (min !== "owner" && hasEarnedSparks(user)) return true;
+  return false;
 }

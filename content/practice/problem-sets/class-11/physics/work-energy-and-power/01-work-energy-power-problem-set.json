@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Work, Energy and Power (NEB numericals)",
+  "unitSlug": "work-energy-and-power",
+  "notes": [
+    "**Q1.** A constant force of $25\\ \\text{N}$ pulls a block $8\\ \\text{m}$ along a floor at $60°$ to the horizontal. Find the work done.\n**Answer:** $W=Fd\\cos60°=25\\times8\\times0.5=\\mathbf{100\\ \\text{J}}$.",
+    "**Q2.** A force varying as $F=(3x+2)\\ \\text{N}$ acts from $x=0$ to $x=4\\ \\text{m}$. Find the work done.\n**Answer:** $W=\\int_0^4(3x+2)\\,dx=\\left[\\tfrac32x^{2}+2x\\right]_0^4=24+8=\\mathbf{32\\ \\text{J}}$. (Area under the F–x graph.)",
+    "**Q3.** A spring of constant $k=800\\ \\text{N m}^{-1}$ is stretched by $5\\ \\text{cm}$. Find the work done and the energy stored.\n**Answer:** $W=\\tfrac12kx^{2}=\\tfrac12\\times800\\times(0.05)^{2}=\\mathbf{1.0\\ \\text{J}}$.",
+    "**Q4.** A $2\\ \\text{kg}$ body moving at $5\\ \\text{m s}^{-1}$ is brought to rest in $4\\ \\text{m}$ by a constant force. Find that force.\n**Answer:** $W_{\\rm net}=\\Delta KE=0-\\tfrac12(2)(25)=-25\\ \\text{J}$; $F=W/d=-25/4=\\mathbf{6.25\\ \\text{N}}$ opposing motion.",
+    "**Q5.** A pump lifts $200\\ \\text{kg}$ of water through $15\\ \\text{m}$ in $60\\ \\text{s}$. Find the power.\n**Answer:** $W=mgh=200\\times9.8\\times15=29400\\ \\text{J}$; $P=W/t=29400/60=\\mathbf{490\\ \\text{W}}$.",
+    "**Q6.** An engine of $60\\%$ efficiency delivers $9\\ \\text{kW}$ of useful power. Find the power supplied by the fuel.\n**Answer:** $P_{\\rm in}=P_{\\rm out}/\\eta=9000/0.60=\\mathbf{15000\\ \\text{W}=15\\ \\text{kW}}$.",
+    "**Q7.** A body of mass $2\\ \\text{kg}$ moving at $6\\ \\text{m s}^{-1}$ collides head-on and elastically with a stationary $4\\ \\text{kg}$ body. Find their velocities after the collision.\n**Answer:** $v_1=\\dfrac{2-4}{6}(6)=-2\\ \\text{m s}^{-1}$ (rebounds), $v_2=\\dfrac{2\\times2}{6}(6)=4\\ \\text{m s}^{-1}$ in the original direction.",
+    "**Q8.** A $10\\ \\text{g}$ bullet moving at $400\\ \\text{m s}^{-1}$ embeds in a $2\\ \\text{kg}$ block resting on a smooth surface. Find the common velocity and the loss of KE.\n**Answer:** $v=\\dfrac{0.01\\times400}{2.01}=1.99\\ \\text{m s}^{-1}$; $\\Delta KE=\\dfrac{m_1m_2(u_1-u_2)^{2}}{2(m_1+m_2)}=\\dfrac{0.01\\times2\\times400^{2}}{2\\times2.01}\\approx\\mathbf{796\\ \\text{J}}$ (converted to heat/sound).",
+    "**Q9.** A ball is dropped from $5\\ \\text{m}$ and rebounds to $3.2\\ \\text{m}$. Find the coefficient of restitution.\n**Answer:** $e=\\sqrt{h_2/h_1}=\\sqrt{3.2/5}=\\sqrt{0.64}=\\mathbf{0.8}$. Fraction of KE lost $=1-e^{2}=36\\%$.",
+    "**Q10.** A bob of mass $0.5\\ \\text{kg}$ is released from the horizontal position on a string of length $1\\ \\text{m}$. Find its speed at the lowest point.\n**Answer:** $mgh=\\tfrac12mv^{2}\\Rightarrow v=\\sqrt{2gL}=\\sqrt{2\\times9.8\\times1}=\\mathbf{4.43\\ \\text{m s}^{-1}}$.",
+    "**Q11.** A car of $1000\\ \\text{kg}$ moving at $20\\ \\text{m s}^{-1}$ is stopped by brakes in $50\\ \\text{m}$. Find the retarding force.\n**Answer:** $F=\\dfrac{\\tfrac12mv^{2}}{d}=\\dfrac{0.5\\times1000\\times400}{50}=\\mathbf{4000\\ \\text{N}}$.",
+    "**Q12.** A $500\\ \\text{W}$ motor raises a load at a steady $2\\ \\text{m s}^{-1}$. Find the maximum mass.\n**Answer:** $P=Fv=mgv\\Rightarrow m=\\dfrac{P}{gv}=\\dfrac{500}{9.8\\times2}=\\mathbf{25.5\\ \\text{kg}}$."
+  ],
+  "confusion": [
+    "❌ 'Displacement upgrades work regardless of direction.' ✅ Only the component along the force counts: W = Fd cos θ.",
+    "❌ 'Doubling speed doubles KE.' ✅ KE ∝ v², so doubling v quadruples KE.",
+    "❌ 'Momentum is lost in an inelastic collision.' ✅ Momentum is always conserved; KE is not."
+  ],
+  "keyPoints": [
+    "Answer every numerical with unit and, where relevant, sign (negative for friction/braking).",
+    "Convert km/h to m/s (× 5/18) before substituting.",
+    "In collisions, write momentum conservation first, then energy conservation if elastic."
+  ],
+  "formulas": [
+    "$W=Fd\\cos\\theta$",
+    "$P=W/t=Fv$",
+    "$W_{\\rm net}=\\Delta KE$",
+    "$\\Delta KE_{\\rm inelastic}=\\dfrac{m_1m_2}{2(m_1+m_2)}(u_1-u_2)^{2}$"
+  ],
+  "practiceQuestions": [
+    "A $3\\ \\text{kg}$ body slides down a frictionless incline of height $4\\ \\text{m}$. Find its speed at the foot.",
+    "Water falls at $50\\ \\text{kg s}^{-1}$ from a $20\\ \\text{m}$ dam. Find the power available.",
+    "Two bodies of equal mass collide elastically head-on; the first stops. Show that the second takes all the velocity."
+  ],
+  "examNotes": [
+    "State the work–energy theorem in words before using it — it earns the reasoning mark.",
+    "For falling bodies use v² = 2gh directly; for ramps, use the vertical height, not the slant length."
+  ],
+  "summary": "Twelve NEB-style numericals on work done by constant and variable forces, the work–energy theorem, power, efficiency and collisions, each with a full solution."
+}

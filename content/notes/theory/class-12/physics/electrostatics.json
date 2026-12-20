@@ -1,0 +1,145 @@
+{
+  "title": "Electrostatics — Coulomb's Law, Field, Potential, Capacitance and Dielectrics",
+  "confusion": [
+    "❌ 'The electric field inside a charged conductor is large.' ✅ It is zero in electrostatic equilibrium; all excess charge resides on the outer surface.",
+    "❌ 'A dielectric reduces the capacitance.' ✅ It increases it by the factor K = ε_r; the field inside falls to E/K.",
+    "❌ 'Electric potential is a vector.' ✅ It is a scalar (volt); only the field E is a vector.",
+    "❌ 'Capacitors in series add directly.' ✅ Reciprocals add — the equivalent is smaller than the smallest capacitor.",
+    "❌ 'The energy of a charged capacitor is qV.' ✅ It is ½qV = ½CV² = q²/2C, because the voltage rises from zero during charging."
+  ],
+  "notes": [
+    "**Coulomb's law:** $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^{2}}=k\\dfrac{q_1q_2}{r^{2}}$, $k=9\\times10^{9}\\ \\text{N m}^{2}\\text{C}^{-2}$, $\\varepsilon_0=8.85\\times10^{-12}$ C²N⁻¹m⁻². In a medium $F\\to F/\\varepsilon_r$. Forces obey superposition and act along the line joining the charges.",
+    "**Electric field:** $\\vec E=\\vec F/q_0$ (N C⁻¹ = V m⁻¹); of a point charge $E=\\dfrac{kq}{r^{2}}$; field lines start on + charges, end on −, never cross and are perpendicular to conductors.",
+    "**Gauss's law:** $\\oint\\vec E\\cdot d\\vec A=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$; results: line charge $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$; infinite sheet $E=\\dfrac{\\sigma}{2\\varepsilon_0}$; charged conducting plate $E=\\dfrac{\\sigma}{\\varepsilon_0}$; inside a conductor $E=0$.",
+    "**Electric potential:** $V=\\dfrac{kq}{r}$ (scalar, volt); p.d. $V_A-V_B=W_{AB}/q_0$; potential energy $U=qV$ and for a pair $U=\\dfrac{kq_1q_2}{r}$; equipotential surfaces are perpendicular to the field; $\\vec E=-\\dfrac{dV}{dr}$; $1\\ \\text{eV}=1.6\\times10^{-19}$ J.",
+    "**Capacitance:** $C=\\dfrac qV$ (farad); parallel plate $C=\\dfrac{\\varepsilon_0A}{d}$ (air) or $C=\\dfrac{K\\varepsilon_0A}{d}$ with a dielectric; **series** $\\dfrac1C=\\sum\\dfrac1{C_i}$ (same charge); **parallel** $C=\\sum C_i$ (same pd).",
+    "**Dielectrics:** the molecules polarise in the field, producing bound surface charges that partly cancel the applied field, reducing the internal field to $E_0/K$ and raising C to KC. If the capacitor is isolated (q constant) V falls to V/K and energy to U/K; if connected to a battery (V constant) q rises to Kq and energy to KU.",
+    "**Energy stored:** $U=\\tfrac12qV=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$; energy density $u=\\tfrac12\\varepsilon_0KE^{2}$. The battery supplies qV but only half is stored — the other half is dissipated in charging.",
+    "**Charging mechanisms and applications:** induction, conduction and friction; applications of electrostatics — electrostatic precipitators, spray painting, photocopiers, capacitors in flash units and defibrillators."
+  ],
+  "tables": [
+    {
+      "caption": "Standard results of electrostatics",
+      "headers": [
+        "Quantity",
+        "Formula",
+        "Unit"
+      ],
+      "rows": [
+        [
+          "Coulomb force",
+          "F = kq₁q₂/r²",
+          "N"
+        ],
+        [
+          "Field of point charge",
+          "E = kq/r²",
+          "N C⁻¹"
+        ],
+        [
+          "Potential of point charge",
+          "V = kq/r",
+          "V"
+        ],
+        [
+          "Parallel plate capacitance",
+          "C = ε₀A/d (×K)",
+          "F"
+        ],
+        [
+          "Energy stored",
+          "U = ½CV²",
+          "J"
+        ]
+      ]
+    },
+    {
+      "caption": "Capacitors in combination",
+      "headers": [
+        "Feature",
+        "Series",
+        "Parallel"
+      ],
+      "rows": [
+        [
+          "Equivalent C",
+          "1/C = Σ1/Cᵢ",
+          "C = ΣCᵢ"
+        ],
+        [
+          "Charge",
+          "same",
+          "divides"
+        ],
+        [
+          "Potential difference",
+          "divides",
+          "same"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve an electrostatics numerical",
+      "steps": [
+        "Identify the quantity asked: force, field, potential, energy or capacitance.",
+        "Use k = 9 × 10⁹ N m² C⁻² for force/field/potential in air; divide by ε_r in a medium.",
+        "Add fields as vectors but potentials algebraically.",
+        "For capacitors reduce series and parallel groups before using q = CV and U = ½CV²."
+      ]
+    },
+    {
+      "label": "Handle the dielectric case",
+      "steps": [
+        "Decide whether q or V is constant (isolated or battery-connected).",
+        "C → KC in both cases.",
+        "Isolated: q fixed → V = q/C falls to V/K, U = q²/2C falls to U/K.",
+        "Battery: V fixed → q = CV becomes Kq, U = ½CV² becomes KU."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Field lines of a dipole and of a uniform field between plates",
+      "searchQuery": "electric dipole field lines uniform field plates diagram"
+    },
+    {
+      "caption": "Parallel plate capacitor with dielectric — polarisation charges",
+      "searchQuery": "parallel plate capacitor dielectric polarisation diagram class 12"
+    },
+    {
+      "caption": "Equipotential surfaces around a point charge and a dipole",
+      "searchQuery": "equipotential surfaces point charge dipole diagram"
+    }
+  ],
+  "keyPoints": [
+    "F = kq₁q₂/r²; E = kq/r²; V = kq/r.",
+    "Gauss's law: flux = q_enc/ε₀; E = 0 inside a conductor.",
+    "C = ε₀A/d; U = ½CV²; dielectrics multiply C by K.",
+    "Series reduces C, parallel increases C.",
+    "Field and potential: E = −dV/dr."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$E=\\dfrac{kq}{r^{2}}$, $V=\\dfrac{kq}{r}$",
+    "$\\oint\\vec E\\cdot d\\vec A=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$",
+    "$C=\\dfrac{K\\varepsilon_0A}{d}$, $U=\\tfrac12CV^{2}$",
+    "$\\dfrac1C=\\sum\\dfrac1{C_i}$ (series), $C=\\sum C_i$ (parallel)",
+    "$E=-\\dfrac{dV}{dr}$"
+  ],
+  "examples": [
+    "Force between 1 µC and 2 µC at 10 cm: $F=9\\times10^{9}\\times2\\times10^{-12}/0.01=1.8\\ \\text{N}$.",
+    "Field at 10 cm from 5 µC: $E=9\\times10^{9}\\times5\\times10^{-6}/0.01=4.5\\times10^{6}\\ \\text{N C}^{-1}$.",
+    "Potential at 0.5 m from 1 µC: $V=9\\times10^{9}\\times10^{-6}/0.5=1.8\\times10^{4}$ V.",
+    "A 3 µF capacitor at 100 V stores $U=\\tfrac12(3\\times10^{-6})(10^{4})=0.015$ J and holds 300 µC.",
+    "Parallel plate: A = 0.02 m², d = 0.5 mm, K = 3 → $C=3\\times8.85\\times10^{-12}\\times0.02/5\\times10^{-4}=1.06\\times10^{-9}$ F."
+  ],
+  "mcqs": [
+    "The electric field inside a charged conductor in equilibrium is: (a) σ/ε₀ (b) zero (c) uniform (d) infinite — Answer: (b).",
+    "The unit of capacitance is: (a) volt (b) farad (c) coulomb (d) ohm — Answer: (b).",
+    "When a dielectric of constant K is placed in a capacitor, its capacitance becomes: (a) C/K (b) KC (c) C (d) K²C — Answer: (b).",
+    "Two 5 µF capacitors in series give: (a) 10 µF (b) 2.5 µF (c) 5 µF (d) 0.4 µF — Answer: (b).",
+    "Electric potential due to a point charge varies with distance as: (a) 1/r (b) 1/r² (c) r (d) r² — Answer: (a)."
+  ]
+}

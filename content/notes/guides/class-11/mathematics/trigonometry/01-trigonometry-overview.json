@@ -1,0 +1,35 @@
+{
+  "title": "Trigonometry (XI) — Overview Notes: Inverse Circular Functions & Trigonometric Equations",
+  "unitSlug": "trigonometry",
+  "topicSlug": "inverse-circular-functions",
+  "topicTitle": "Inverse circular functions; trigonometric equations and general values",
+  "relevance": 100,
+  "notes": [
+    "**Why inverse functions:** $\\sin x$ repeats every $2\\pi$, so it has no inverse as it stands. Restrict the domain to a one-to-one piece and the inverse exists: $\\sin^{-1}$ is defined for $x \\in [-1, 1]$ with values in $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ (the principal value branch).",
+    "**The three principal ranges to memorise:** $\\sin^{-1}, \\tan^{-1}, \\csc^{-1}, \\cot^{-1}$-style odd branches centred on 0: $\\sin^{-1} x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, $\\cos^{-1} x \\in [0, \\pi]$, $\\tan^{-1} x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$. Every NEB answer must respect them.",
+    "**Notation warning:** $\\sin^{-1} x$ means $\\arcsin x$, the ANGLE whose sine is $x$ — never $\\frac{1}{\\sin x}$. Write $(\\sin x)^{-1}$ or $\\csc x$ for the reciprocal.",
+    "**Complementary identities:** $\\sin^{-1} x + \\cos^{-1} x = \\frac{\\pi}{2}$; $\\tan^{-1} x + \\cot^{-1} x = \\frac{\\pi}{2}$; $\\sec^{-1} x + \\csc^{-1} x = \\frac{\\pi}{2}$ for $|x| \\ge 1$ where the function is defined.",
+    "**Negative arguments:** $\\sin^{-1}(-x) = -\\sin^{-1} x$, $\\tan^{-1}(-x) = -\\tan^{-1} x$, but $\\cos^{-1}(-x) = \\pi - \\cos^{-1} x$ (cos is not odd on its principal branch).",
+    "**Trigonometric equations are periodic:** once you find one solution, add the period. If $\\sin\\theta = \\sin\\alpha$ then $\\theta = n\\pi + (-1)^n\\alpha$, $n \\in \\mathbb{Z}$; if $\\cos\\theta = \\cos\\alpha$ then $\\theta = 2n\\pi \\pm \\alpha$; if $\\tan\\theta = \\tan\\alpha$ then $\\theta = n\\pi + \\alpha$.",
+    "**General strategy:** reduce to a single trigonometric ratio (factorise quadratics in $\\sin\\theta$ etc.), find the reference angle from the principal value, then write the general solution from the period formula and restrict to the requested interval.",
+    "**Sketch connection:** inverse trig graphs are the trig graphs reflected in $y = x$ after the domain restriction; identifying the branch visually prevents the classic extra-solution errors."
+  ],
+  "confusion": [
+    "$\\sin^{-1}\\left(\\sin \\frac{5\\pi}{6}\\right) \\ne \\frac{5\\pi}{6}$: the output must be in $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, and indeed $\\sin\\frac{5\\pi}{6} = \\frac12 \\Rightarrow \\sin^{-1}\\frac12 = \\frac{\\pi}{6}$.",
+    "$\\cos^{-1}(-x) = \\pi - \\cos^{-1} x$: forgetting the $\\pi - $ is the most common inverse-trig error.",
+    "Do not cancel $\\sin$: $\\sin\\theta = k$ has infinitely many solutions, not just the calculator angle.",
+    "Solving $2\\sin^2\\theta - \\sin\\theta - 1 = 0$ gives $\\sin\\theta = 1$ or $-\\tfrac12$: BOTH branches must be followed, not just the positive one."
+  ],
+  "practice": [
+    "Evaluate without a calculator: $\\tan^{-1} 1 + \\cos^{-1}\\left(-\\frac12\\right) + \\sin^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)$.",
+    "Prove $\\tan^{-1} x + \\tan^{-1} y$ cases by using the tangent addition formula and adjusting by $\\pi$ when $xy > 1$.",
+    "Solve $2\\cos^2\\theta + \\sin\\theta - 2 = 0$ for $0 \\le \\theta \\le 2\\pi$.",
+    "Solve $\\tan 2x = \\sqrt3$ and write the general value, then list solutions in $[0, \\pi)$.",
+    "Show $2\\tan^{-1}\\left(\\frac13\\right) + \\tan^{-1}\\left(\\frac17\\right) = \\frac{\\pi}{4}$."
+  ],
+  "universalFacts": [
+    "Inverse trigonometric functions are multi-valued before restriction; the capital-letter forms ($\\text{Sin}^{-1}$ etc.) denote the principal value in some textbooks.",
+    "The graphs of $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$ are reflections of the restricted sine, cosine and tangent graphs about $y = x$.",
+    "General solutions encode the periodicity: every trig equation has a family, not a single answer."
+  ]
+}

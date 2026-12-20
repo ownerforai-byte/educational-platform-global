@@ -1,0 +1,56 @@
+{
+  "title": "Electronegativity vs period (period 2, Li → F)",
+  "unitSlug": "chemical-bonding-and-shapes-of-molecules",
+  "topicSlug": "electronegativity-vs-period",
+  "topicTitle": "Electronegativity across a period",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is the element in period 2 (Li to F); y-axis is Pauling electronegativity.",
+    "**Shape/slope:** The curve rises steadily left to right: nuclear charge increases while electrons enter the same shell, so the attraction for shared electrons strengthens.",
+    "**Worked read:** Li = 1.0 and F = 4.0; the jump $\\Delta EN$ between Li and F is 3.0, which is why LiF is strongly ionic while $F_2$ (ΔEN = 0) is purely non-polar covalent.",
+    "**Why it matters:** The same rise explains why metallic character falls and why bond polarity of hydrides (LiH ionic-like → $CH_4$ nearly non-polar) changes across the period."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Pauling electronegativity of period 2 elements",
+    "xLabel": "Period 2 element",
+    "yLabel": "Electronegativity (Pauling)",
+    "xUnit": "element",
+    "yUnit": "Pauling units",
+    "curve": { "type": "monotonically increasing curve (EN rises with nuclear charge, same shell)" },
+    "peak": { "x": 9, "y": 4.0, "label": "F is the most electronegative element (4.0)" },
+    "points": [
+      { "x": 3, "y": 1.0 },
+      { "x": 4, "y": 1.5 },
+      { "x": 5, "y": 2.0 },
+      { "x": 6, "y": 2.5 },
+      { "x": 7, "y": 3.0 },
+      { "x": 8, "y": 3.5 },
+      { "x": 9, "y": 4.0 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Electronegativity decreases across a period like atomic radius.' ✅ 'It increases: rising nuclear charge with the same shell strengthens attraction for bonding electrons.'",
+    "❌ 'Fluorine loses electrons most easily in a bond.' ✅ 'Fluorine attracts shared electrons most strongly (4.0); it never shows positive oxidation states.'",
+    "❌ 'ΔEN between two bonded atoms is irrelevant for polarity.' ✅ 'ΔEN sets polarity: 0 → non-polar, moderate → polar covalent, large (>1.7) → ionic.'"
+  ],
+  "keyPoints": [
+    "EN increases across a period and decreases down a group.",
+    "F = 4.0 is the highest Pauling value.",
+    "ΔEN predicts bond character (ionic vs covalent)."
+  ],
+  "importantStatements": [
+    "$\\Delta EN = EN_A - EN_B$",
+    "Largest ΔEN in period 2: Li–F (3.0) → most ionic bond."
+  ],
+  "formulas": [
+    "$\\Delta EN>1.7:\\ \\text{ionic};\\ 0.5<\\Delta EN<1.7:\\ \\text{polar covalent};\\ \\Delta EN<0.5:\\ \\text{non-polar}$"
+  ],
+  "practiceQuestions": [
+    "Predict which is more ionic: NaF or NaCl, using EN values.",
+    "Why does EN decrease from F to I down group 17?",
+    "Rank C, N, O in increasing electronegativity."
+  ],
+  "summary": "Electronegativity climbs from Li (1.0) to F (4.0) across period 2, and the electronegativity difference decides whether a bond is ionic or covalent."
+}

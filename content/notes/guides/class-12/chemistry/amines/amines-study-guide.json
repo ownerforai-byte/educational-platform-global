@@ -1,0 +1,35 @@
+{
+  "title": "Class 12 Chemistry — Amines Study Guide",
+  "unitSlug": "amines",
+  "topicSlug": "amines-study-guide",
+  "topicTitle": "Amines",
+  "relevance": 100,
+  "notes": [
+    "Amines are organic derivatives of ammonia in which one, two or three hydrogens are replaced by alkyl or aryl groups, giving primary (RNH₂), secondary (R₂NH) and tertiary (R₃N) amines. Note that this classification counts the number of carbon groups on NITROGEN, unlike alcohols which classify by the carbon bearing –OH.",
+    "Nomenclature: common names list the alkyl groups followed by 'amine' (ethylamine, dimethylamine); IUPAC names use the -amine suffix (methanamine, N-methylethanamine). Aromatic amines are named as aniline derivatives — e.g. 2,4,6-tribromoaniline, 4-nitroaniline, p-toluidine.",
+    "Preparation routes to memorise: (i) alkyl halide + excess NH₃ (Hofmann's method, gives mixtures); (ii) Gabriel phthalimide synthesis (pure 1° aliphatic amines only); (iii) reduction of nitro compounds — C₆H₅NO₂ + 6[H] (Sn/HCl) → C₆H₅NH₂ + 2H₂O, the standard aniline route; (iv) Hofmann bromamide degradation, RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O, which shortens the carbon chain by one.",
+    "Basicity of amines arises from the lone pair on nitrogen: RNH₂ + H₂O ⇌ RNH₃⁺ + OH⁻, with Kb = [RNH₃⁺][OH⁻]/[RNH₂]. In aqueous solution the NEB order is (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂ — inductive (+I) effect favours more alkyl groups, but solvation of the conjugate acid (which needs N–H hydrogen bonds to water) favours fewer. Aniline is weakest because its lone pair is delocalised into the ring.",
+    "Tests: carbylamine test — only 1° amines give a foul-smelling isocyanide with CHCl₃ + alcoholic KOH; Hinsberg test with benzenesulphonyl chloride separates 1° (product soluble in alkali), 2° (insoluble) and 3° (no reaction); azo dye test — aromatic 1° amines diazotize with NaNO₂/HCl at 278 K and couple with phenol to give an orange-yellow azo dye.",
+    "Reactions of aniline: the –NH₂ group strongly activates the ring, so bromine water instantly gives a white precipitate of 2,4,6-tribromoaniline. To obtain mono-substituted products, acetylate first (CH₃COCl → acetanilide), substitute, then hydrolyse back to the amine.",
+    "Diazotization: C₆H₅NH₂ + NaNO₂ + 2HCl (0–5 °C) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O. The diazonium salt is stable only below 278 K and is the hub of aromatic synthesis (Sandmeyer reactions, coupling to azo dyes). Aliphatic diazonium salts are unstable, releasing N₂.",
+    "Exam strategy: always justify basicity with BOTH effects (inductive and solvation) for methylamines, and with resonance for aniline; balance the Hofmann and diazotization equations carefully; remember molar masses (aniline C₆H₅NH₂ = 93, methylamine CH₃NH₂ = 31) for numericals."
+  ],
+  "formulas": [
+    "$\\text{C}_6\\text{H}_5\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Sn/HCl}} \\text{C}_6\\text{H}_5\\text{NH}_2 + 2\\text{H}_2\\text{O}$",
+    "$\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$ (Hofmann bromamide)",
+    "$\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{278\\ \\text{K}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$"
+  ],
+  "keyPoints": [
+    "Aqueous basicity: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂ — inductive + solvation balance.",
+    "Carbylamine test is unique to 1° amines; Hinsberg's reagent sorts all three classes.",
+    "Aniline + bromine water → white ppt of 2,4,6-tribromoaniline (ring activation).",
+    "Diazotization must stay below 278 K; coupling with phenol gives the azo dye."
+  ],
+  "practiceQuestions": [
+    "Explain why dimethylamine is a stronger base than trimethylamine in water.",
+    "Write the Hofmann bromamide reaction of propanamide.",
+    "How would you distinguish ethylamine, diethylamine and triethylamine using Hinsberg's reagent?",
+    "Why must the diazonium salt solution be kept below 278 K?"
+  ],
+  "summary": "Classify and name amines, learn the four preparation routes, justify the aqueous basicity order with inductive and solvation effects, and master the carbylamine, Hinsberg, bromination and azo dye reactions of aniline."
+}

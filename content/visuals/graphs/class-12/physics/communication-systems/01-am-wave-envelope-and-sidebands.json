@@ -1,0 +1,69 @@
+{
+  "title": "Amplitude-modulated wave — envelope and sideband spectrum",
+  "unitSlug": "communication-systems",
+  "topicSlug": "",
+  "topicTitle": "Modulation — amplitude modulation and frequency modulation",
+  "relevance": 88,
+  "notes": [
+    "An amplitude-modulated wave is $e=A_c\\left(1+\\mu\\sin\\omega_mt\\right)\\sin\\omega_ct$: its **envelope** varies between $A_c(1+\\mu)$ and $A_c(1-\\mu)$ at the modulating frequency, while the carrier frequency stays unchanged.",
+    "**Spectrum:** Fourier analysis shows three discrete components — the **carrier** at $f_c$ (amplitude $A_c$) and two **sidebands** at $f_c\\pm f_m$, each of amplitude $\\dfrac{\\mu A_c}{2}$. The information resides entirely in the sidebands.",
+    "**Read the graph (A_c = 12 V, μ = 0.375, f_m = 3 kHz):** carrier at 500 kHz with 12 V; sidebands at 497 and 503 kHz with 2.25 V each; the total bandwidth is 6 kHz.",
+    "**Envelope distortion:** if μ > 1 (over-modulation) the envelope crosses zero and the recovered audio is distorted — hence the requirement μ ≤ 1."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "AM envelope (top) and frequency spectrum (bottom): carrier + two sidebands",
+    "xLabel": "Frequency offset from carrier",
+    "yLabel": "Amplitude",
+    "xUnit": "kHz",
+    "yUnit": "V",
+    "curve": {
+      "type": "spectrum: tall carrier at f_c with two symmetric sidebands at f_c ± f_m; envelope peaks at A_c(1+μ) and A_c(1−μ)"
+    },
+    "peak": {
+      "x": 0,
+      "y": 12,
+      "label": "Carrier at f_c = 500 kHz, amplitude A_c = 12 V; sidebands at ±3 kHz with amplitude μA_c/2 = 2.25 V"
+    },
+    "points": [
+      {
+        "x": -3,
+        "y": 2.25
+      },
+      {
+        "x": 0,
+        "y": 12
+      },
+      {
+        "x": 3,
+        "y": 2.25
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The carrier amplitude changes the carrier frequency.' ✅ The amplitude varies but the frequency stays at f_c.",
+    "❌ 'Only one sideband exists.' ✅ There are two: upper (f_c + f_m) and lower (f_c − f_m).",
+    "❌ 'The carrier carries the information.' ✅ The sidebands do; the carrier transmits no information and can even be suppressed (SSB)."
+  ],
+  "keyPoints": [
+    "AM spectrum = carrier + two sidebands at f_c ± f_m.",
+    "Sideband amplitude = μA_c/2; bandwidth = 2f_m.",
+    "μ ≤ 1 to avoid distortion (over-modulation)."
+  ],
+  "importantStatements": [
+    "An amplitude-modulated wave consists of the carrier at $f_c$ together with two sidebands at $f_c\\pm f_m$; its modulation index is $\\mu=A_m/A_c\\le1$ and the bandwidth occupied is $2f_m$."
+  ],
+  "formulas": [
+    "$e=A_c(1+\\mu\\sin\\omega_mt)\\sin\\omega_ct$",
+    "$\\mu=\\dfrac{A_m}{A_c}$",
+    "$\\text{BW}=2f_m$",
+    "Sideband amplitude $=\\dfrac{\\mu A_c}{2}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the carrier and sideband frequencies and the bandwidth.",
+    "What is the modulation index for these data?",
+    "Sketch the envelope for μ = 1 and comment."
+  ],
+  "summary": "An AM wave has a carrier plus two sidebands at f_c ± f_m; the envelope varies with the modulation index μ ≤ 1 and the bandwidth is 2f_m."
+}

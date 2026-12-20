@@ -1,0 +1,146 @@
+{
+  "title": "Why trig equations have infinitely many solutions — $\\sin\\theta = \\tfrac12$ on the sine curve",
+  "unitSlug": "trigonometry",
+  "topicSlug": "trigonometric-equations-and-general-values",
+  "topicTitle": "Trigonometric equations and general values",
+  "relevance": 95,
+  "notes": [
+    "The curve $y = \\sin\\theta$ is periodic with period $2\\pi$, so a horizontal line $y = k$ ($-1 \\le k \\le 1$) cuts it **infinitely often**. Every intersection is a solution of $\\sin\\theta = k$; one period contains exactly two of them.",
+    "For $k = \\tfrac12$ the first period $[0, 2\\pi]$ gives $\\theta = \\frac{\\pi}{6}$ (rising branch) and $\\theta = \\frac{5\\pi}{6}$ (falling branch). Adding $2n\\pi$ to each reproduces every intersection: $\\theta = 2n\\pi + \\frac{\\pi}{6}$ or $\\theta = 2n\\pi + \\frac{5\\pi}{6}$.",
+    "That pair is exactly the compact formula $\\theta = n\\pi + (-1)^n \\frac{\\pi}{6}$: even $n$ selects $\\frac{\\pi}{6}$-type solutions, odd $n$ selects $\\frac{5\\pi}{6}$-type ones.",
+    "For $|k| > 1$ the line misses the wave entirely (no solution); for $k = \\pm 1$ it touches at the peaks (one solution per period).",
+    "The same picture explains interval questions: count how many intersections fall inside the asked interval instead of trusting the formula alone."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "y = sin θ with y = 1/2",
+    "xLabel": "θ",
+    "yLabel": "sin θ",
+    "xUnit": "rad",
+    "yUnit": "",
+    "curve": {
+      "type": "sine wave (period 2π, amplitude 1) with horizontal line y = 1/2; intersections at θ = π/6 + 2nπ and θ = 5π/6 + 2nπ",
+      "x0": 1.5708,
+      "y0": 1
+    },
+    "peak": {
+      "x": 1.5708,
+      "y": 1,
+      "label": "peak (π/2, 1)"
+    }
+  },
+  "confusion": [
+    "A calculator returns only the principal value $\\frac{\\pi}{6}$; the second intersection $\\frac{5\\pi}{6}$ comes from symmetry across the peak.",
+    "$n$ ranges over all integers — restricting to $n \\ge 0$ silently loses half the solutions."
+  ],
+  "keyPoints": [
+    "Two solutions per period for $|k| < 1$.",
+    "$\\theta = n\\pi + (-1)^n\\alpha$ for $\\sin\\theta = \\sin\\alpha$.",
+    "No solution when $|k| > 1$."
+  ],
+  "importantStatements": [
+    "The graph of $y = \\sin\\theta$ on $[0, 2\\pi]$ rises on $(0, \\pi/2)$, falls on $(\\pi/2, 3\\pi/2)$ and rises on $(3\\pi/2, 2\\pi)$; a horizontal line therefore meets each monotone piece at most once."
+  ],
+  "examples": [
+    "Solve $\\sin\\theta = \\tfrac12$ in $[0, 4\\pi]$: $\\frac{\\pi}{6}, \\frac{5\\pi}{6}, \\frac{13\\pi}{6}, \\frac{17\\pi}{6}$ (four intersections over two periods)."
+  ],
+  "universalFacts": [
+    "Period of $\\sin\\theta$ is $2\\pi$; period of $\\sin(k\\theta)$ is $\\frac{2\\pi}{k}$."
+  ],
+  "formulas": [
+    "$\\sin\\theta = \\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha$",
+    "$\\cos\\theta = \\cos\\alpha \\Rightarrow \\theta = 2n\\pi \\pm \\alpha$",
+    "$\\tan\\theta = \\tan\\alpha \\Rightarrow \\theta = n\\pi + \\alpha$"
+  ],
+  "practice": [
+    "Draw $y = \\cos\\theta$ and mark all solutions of $\\cos\\theta = -\\tfrac12$ in $[0, 2\\pi]$.",
+    "How many solutions does $\\tan\\theta = 1$ have in $[0, 3\\pi]$? Count from the graph, then verify by formula."
+  ],
+  "practiceQuestions": [
+    "Why does $\\sin\\theta = k$ have no solution for $k = 2$?",
+    "Which symmetry of the sine graph links the two solutions in one period?",
+    "For $\\sin 2\\theta = \\frac12$, how does the picture change?"
+  ],
+  "examNotes": [
+    "State the general solution first, then restrict to the interval.",
+    "Justify rejection of extraneous roots by substitution."
+  ],
+  "examShortTricks": [
+    "Reference angle $\\alpha = \\sin^{-1}|k|$; then mirror: $\\pi - \\alpha$ in the second quadrant, $\\pi + \\alpha$ third, $2\\pi - \\alpha$ fourth.",
+    "$(-1)^n$ formula only for sine; cosine and tangent use their own."
+  ],
+  "specialNotes": [
+    "For $\\sin(k\\theta) = k'$, first solve for $k\\theta$, then divide the whole general solution by $k$."
+  ],
+  "importantNotes": [
+    "The plot is a schematic of shape and period; intersection positions are exact values from the formulas, not measurements of the drawing."
+  ],
+  "importantConcepts": [
+    "Periodicity",
+    "General solution",
+    "Reference angle",
+    "Intersection counting"
+  ],
+  "importantTasks": [
+    "Sketch one period before solving.",
+    "Mark all intersections, then generalise."
+  ],
+  "mcs": [
+    {
+      "question": "The general solution of $\\sin\\theta = \\frac12$ is",
+      "options": [
+        "$n\\pi + (-1)^n\\frac{\\pi}{6}$",
+        "$2n\\pi + \\frac{\\pi}{6}$",
+        "$n\\pi + \\frac{\\pi}{6}$",
+        "$2n\\pi \\pm \\frac{\\pi}{3}$"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Number of solutions of $\\sin\\theta = 0$ in $[0, 2\\pi]$ is",
+      "options": ["1", "2", "3 (0, π, 2π)", "infinite"],
+      "answer": "C"
+    },
+    {
+      "question": "The period of $\\tan\\theta$ is",
+      "options": ["$2\\pi$", "$\\pi$", "$\\frac{\\pi}{2}$", "$4\\pi$"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The general solution of $\\sin\\theta = \\frac12$ is",
+      "options": [
+        "$n\\pi + (-1)^n\\frac{\\pi}{6}$",
+        "$2n\\pi + \\frac{\\pi}{6}$",
+        "$n\\pi + \\frac{\\pi}{6}$",
+        "$2n\\pi \\pm \\frac{\\pi}{3}$"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Number of solutions of $\\sin\\theta = 0$ in $[0, 2\\pi]$ is",
+      "options": ["1", "2", "3 (0, π, 2π)", "infinite"],
+      "answer": "C"
+    },
+    {
+      "question": "The period of $\\tan\\theta$ is",
+      "options": ["$2\\pi$", "$\\pi$", "$\\frac{\\pi}{2}$", "$4\\pi$"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Solve $\\sin 2\\theta = \\tfrac12$ in $[0, \\pi]$.",
+      "steps": [
+        "$2\\theta = n\\pi + (-1)^n \\frac{\\pi}{6}$.",
+        "For $0 \\le \\theta \\le \\pi$, $2\\theta \\in [0, 2\\pi]$: $2\\theta = \\frac{\\pi}{6}, \\frac{5\\pi}{6}, \\frac{13\\pi}{6}, \\frac{17\\pi}{6}$.",
+        "Divide by 2: $\\theta = \\frac{\\pi}{12}, \\frac{5\\pi}{12}, \\frac{13\\pi}{12}, \\frac{17\\pi}{12}$.",
+        "All four lie in $[0, \\pi]$: the doubled frequency doubles the solution count per period."
+      ],
+      "answer": "$\\theta = \\frac{\\pi}{12}, \\frac{5\\pi}{12}, \\frac{13\\pi}{12}, \\frac{17\\pi}{12}$."
+    }
+  ],
+  "summary": "The sine curve meets a horizontal line twice per period, so $\\sin\\theta = k$ ($|k|<1$) has the general solution $\\theta = n\\pi + (-1)^n\\sin^{-1}k$; interval questions are solved by listing intersections inside the interval."
+}

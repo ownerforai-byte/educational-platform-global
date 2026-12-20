@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Young's modulus, extension and breaking load of a wire",
+  "unitSlug": "elasticity",
+  "topicSlug": "elastic-modulus-young-modulus-bulk-modulus-shear-modulus",
+  "topicTitle": "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A steel wire $2.0\\ \\text{m}$ long and $1.0\\ \\text{mm}$ in diameter is loaded with $8.0\\ \\text{kg}$. Take $Y=2.0\\times10^{11}\\ \\text{Pa}$, $g=10\\ \\text{m s}^{-2}$. Find (a) the extension, (b) the stress, (c) the elastic energy stored and (d) the breaking load if the breaking stress is $6.0\\times10^{8}\\ \\text{Pa}$.",
+    "**Given →** $L=2.0\\ \\text{m}$, $d=1.0\\ \\text{mm}=10^{-3}\\ \\text{m}$, $m=8.0\\ \\text{kg}$, $F=mg=80\\ \\text{N}$, $Y=2.0\\times10^{11}\\ \\text{Pa}$.",
+    "**Formula →** $A=\\dfrac{\\pi d^{2}}{4}$; $\\ell=\\dfrac{FL}{AY}$; stress $=\\dfrac{F}{A}$; $W=\\tfrac12F\\ell$; breaking load $=$ breaking stress $\\times A$.",
+    "**Working (a) →** $A=\\dfrac{\\pi(10^{-3})^{2}}{4}=7.85\\times10^{-7}\\ \\text{m}^{2}$; $\\ell=\\dfrac{80\\times2.0}{7.85\\times10^{-7}\\times2.0\\times10^{11}}=\\dfrac{160}{1.57\\times10^{5}}=1.02\\times10^{-3}\\ \\text{m}$.\n**Working (b) →** stress $=\\dfrac{80}{7.85\\times10^{-7}}=1.02\\times10^{8}\\ \\text{Pa}$; strain $=\\dfrac{\\ell}{L}=5.1\\times10^{-4}$ ✓ (stress/strain $=2.0\\times10^{11}$ Pa).",
+    "**Working (c) →** $W=\\tfrac12F\\ell=\\tfrac12\\times80\\times1.02\\times10^{-3}=4.1\\times10^{-2}\\ \\text{J}$.\n**Working (d) →** $F_{\\max}=6.0\\times10^{8}\\times7.85\\times10^{-7}=471\\ \\text{N}$.",
+    "**Answer →** extension $\\mathbf{1.02\\ \\text{mm}}$; stress $\\mathbf{1.02\\times10^{8}\\ \\text{Pa}}$; energy stored $\\mathbf{4.1\\times10^{-2}\\ \\text{J}}$; the wire breaks at about $\\mathbf{471\\ \\text{N}}$ (≈48 kg)."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Tension in the string against position in a vertical circle",
+  "unitSlug": "circular-motion",
+  "topicSlug": "motion-in-a-vertical-circle",
+  "topicTitle": "Motion in a vertical circle",
+  "relevance": 90,
+  "notes": [
+    "At the position making an angle $\\theta$ from the lowest point (measured at the centre), the inward radial equation is $T-mg\\cos\\theta=\\dfrac{mv^{2}}{r}$, so $T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$.",
+    "**Read the graph (critical motion, $v^{2}=5gr$ at the bottom):** at the bottom ($\\theta=0°$) $T=5mg+mg=6mg$ — the maximum; at the sides ($\\theta=90°$) $T=5mg$; at the top ($\\theta=180°$) $T=5mg-mg=4mg$. *Note: the actual critical case has $v_{\\rm top}^{2}=gr$ if energy is conserved, giving $T_{\\rm top}=0$; the pure $T=5mg+mg\\cos\\theta$ curve assumes the same speed throughout, which is the \"constant speed\" model.*",
+    "**With energy conservation** the speed itself falls as the bob rises, so the real tension drops even faster: the graph of $T$ against $\\theta$ is still maximum at the bottom and reaches $T=0$ at the top at the critical speed $\\sqrt{gr}$.",
+    "**Physical meaning:** the string can only pull. If the computed $T$ becomes negative anywhere, the bob would go slack and leave the circular path — the string condition is $T\\ge0$ everywhere, tightest at the top."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "T = mv²/r + mg cos θ for motion in a vertical circle",
+    "xLabel": "Angle θ from the lowest point",
+    "yLabel": "Tension T",
+    "xUnit": "°",
+    "yUnit": "N",
+    "curve": {
+      "type": "cosine curve — maximum at the bottom, minimum at the top"
+    },
+    "peak": {
+      "x": 0,
+      "y": 6,
+      "label": "θ = 0° (bottom) → T = mv²/r + mg = 6mg at critical speed"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 45,
+        "y": 5.71
+      },
+      {
+        "x": 90,
+        "y": 5
+      },
+      {
+        "x": 135,
+        "y": 4.29
+      },
+      {
+        "x": 180,
+        "y": 4
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Tension is largest at the top because the bob is highest.' ✅ Tension is largest at the bottom, where the weight and the centripetal demand add.",
+    "❌ 'The speed is the same at the top and the bottom.' ✅ Energy conservation gives a much larger speed at the bottom.",
+    "❌ 'A negative tension means a strong string is needed.' ✅ A string cannot push; the bob simply falls out of the circle."
+  ],
+  "keyPoints": [
+    "T = mv²/r + mg cos θ: maximum at the lowest point, minimum at the highest.",
+    "At the critical speed the tension at the top is zero and v_top = √(gr).",
+    "Energy conservation links the speeds at the top and the bottom: v_b² = v_t² + 4gr."
+  ],
+  "importantStatements": [
+    "For a body in a vertical circle $T=\\frac{mv^{2}}{r}+mg\\cos\\theta$. Since a string cannot push, the minimum speed at the top is $\\sqrt{gr}$, and the corresponding speed at the bottom is $\\sqrt{5gr}$."
+  ],
+  "formulas": [
+    "$T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$",
+    "$v_{\\rm top}=\\sqrt{gr}$, $v_{\\rm bottom}=\\sqrt{5gr}$",
+    "$T_{\\rm bottom}=6mg$ at the critical speed"
+  ],
+  "practiceQuestions": [
+    "Using the graph, in which position is the tension least? What is that value for a 0.5 kg bob at 10 m s⁻¹ in a 1 m circle?",
+    "Find the tension at the horizontal position (θ = 90°) for the same data.",
+    "Explain why a slack string makes the bob a projectile at the top."
+  ],
+  "summary": "Tension in a vertical circle is a cosine function of the angle from the bottom: greatest at the lowest point and least at the highest, where it must still be non-negative."
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Biomolecules",
+  "confusion": [
+    "❌ 'All sugars are reducing sugars.' ✅ Only sugars with a free aldehyde or ketone group (or one that can tautomerise to one), such as glucose and maltose, reduce Fehling's or Tollens' reagent. Sucrose is non-reducing because both anomeric carbons are locked in the glycosidic bond.",
+    "❌ 'Starch and cellulose differ only in the number of glucose units.' ✅ Both are polysaccharides of glucose, but starch has α-glycosidic C1–C4 links (digestible by humans) while cellulose has β-glycosidic C1–C4 links (indigestible — dietary fibre).",
+    "❌ 'An amino acid exists only as the neutral H₂N–CHR–COOH form in solution.' ✅ In aqueous solution and in the solid state amino acids exist mainly as zwitterions ⁺H₃N–CHR–COO⁻, which explains their high melting points and water solubility.",
+    "❌ 'Enzymes are changed or used up during the reactions they catalyse.' ✅ Enzymes lower activation energy and are regenerated unchanged after each catalytic cycle; only their activity is affected by temperature, pH and inhibitors."
+  ],
+  "notes": [
+    "**Carbohydrates — classification:** carbohydrates have the general formula Cₓ(H₂O)ᵧ and are classified by hydrolysis. Monosaccharides (glucose C₆H₁₂O₆, fructose C₆H₁₂O₆, galactose) cannot be hydrolysed further; disaccharides (sucrose C₁₂H₂₂O₁₁, maltose, lactose) yield two monosaccharide units; polysaccharides (starch, cellulose, glycogen) yield many. $(CH_2O)_n$ is the general hydrated-carbon formula.",
+    "**Glucose — structures:** glucose (C₆H₁₂O₆, Mᵣ = 180) is a aldohexose. Evidence for its structure: it pentaacetylates (five –OH groups), gives an oxime with NH₂OH (one –CHO group), on oxidation with HNO₃ gives a six-carbon dicarboxylic acid (straight chain), and it exists as α- and β-anomers (differing at C1). Open-chain: $\\text{CH}_2\\text{OH}-(\\text{CHOH})_4-\\text{CHO}$. In solution the C5 –OH attacks the C1 carbonyl to form a six-membered **Haworth pyranose ring**; –OH at C1 below the ring is α-D-glucose, above is β-D-glucose.",
+    "**Reducing vs non-reducing sugars:** reducing sugars (glucose, maltose, lactose) reduce Fehling's solution to red Cu₂O and Tollens' reagent to a silver mirror; sucrose does not. Hydrolysis of sucrose (invert sugar) gives glucose + fructose, which are reducing.",
+    "**Disaccharides and polysaccharides:** sucrose = α-glucose + β-fructose (α1→β2 glycosidic link); maltose = two α-glucose units (α1→4); lactose = galactose + glucose. Starch (amylose + amylopectin) is the plant storage α-glucan; glycogen is the animal storage form; cellulose is the structural β-glucan of cell walls. Hydrolysis: $(C_6H_{10}O_5)_n + nH_2O \\xrightarrow{H^+/enzyme} nC_6H_{12}O_6$.",
+    "**Amino acids:** amino acids are $\\text{H}_2N-CHR-COOH$; in water and crystals they exist as **zwitterions** $^{+}H_3N-CHR-COO^{-}$. The **isoelectric point (pI)** is the pH at which the amino acid carries no net charge (migrates neither to cathode nor anode); at pH below pI it is cationic, above pI anionic. Amino acids are classified as neutral, acidic (Asp, Glu) or basic (Lys, Arg) and α-, β- etc. by the position of –NH₂.",
+    "**Peptide bond and proteins:** two amino acids join by a **peptide bond** ($-CO-NH-$) with loss of water; three or more give peptides, and long chains give proteins. Protein structure levels: primary (sequence of amino acids joined by peptide bonds), secondary (α-helix, β-pleated sheet held by H-bonds), tertiary (3-D folding via disulphide bridges, salt bridges, H-bonds) and quaternary (association of multiple polypeptide chains, as in haemoglobin).",
+    "**Enzymes — biological catalysts:** enzymes are protein catalysts with an active site that binds the substrate — the **lock-and-key** model explains their **specificity**. They lower activation energy $E_a$ and speed reactions by factors up to 10⁸. Activity shows a bell-shaped dependence on temperature (optimum ≈ 37 °C for human enzymes; denaturation above ≈ 50 °C) and on pH (pepsin ≈ 1.8, salivary amylase ≈ 6.8). Denaturation destroys the tertiary structure and the active site; cofactors (metal ions) and coenzymes (vitamin derivatives) assist many enzymes.",
+    "**Nucleic acids:** DNA and RNA are polynucleotides. Each **nucleotide** = pentose sugar + nitrogenous base + phosphate group. DNA contains 2-deoxyribose and bases A, G, C, T; RNA contains ribose and bases A, G, C, U. In DNA, A–T (two H-bonds) and G–C (three H-bonds) form the complementary double helix; RNA is usually single-stranded and functions in protein synthesis (mRNA, tRNA, rRNA).",
+    "**Vitamins:** fat-soluble vitamins (A, D, E, K) are stored in liver and adipose tissue; deficiency causes night blindness (A), rickets/osteomalacia (D), and poor clotting (K). Water-soluble vitamins (B-complex, C) must be supplied regularly; deficiency causes beriberi (B₁), pellagra (B₃/niacin), pernicious anaemia (B₁₂) and scurvy (C). They act as coenzyme precursors in metabolism."
+  ],
+  "tables": [
+    {
+      "caption": "Comparison of major biomolecule classes",
+      "headers": ["Biomolecule", "Monomer unit", "Key linkage/bond", "Function/example"],
+      "rows": [
+        ["Polysaccharide (starch, cellulose)", "α/β-glucose", "Glycosidic C1–C4 link", "Energy storage (starch); structure (cellulose)"],
+        ["Protein", "α-amino acid", "Peptide bond –CO–NH–", "Enzymes, hormones, structural (insulin, keratin)"],
+        ["DNA/RNA", "Nucleotide (sugar + base + phosphate)", "Phosphodiester bond; H-bonds between bases", "Genetic information storage and expression"],
+        ["Vitamin (coenzyme precursor)", "—", "—", "Regulates metabolism (A, D, E, K, B, C)"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Identify the type of a carbohydrate from a test",
+      "steps": [
+        "Test with Tollens'/Fehling's: no reaction means a non-reducing sugar (e.g., sucrose).",
+        "Hydrolyse the sample with dilute acid, neutralise, then retest — a positive result shows it was a non-reducing di/polysaccharide.",
+        "Hydrolysis products: two identical glucose units indicate starch or cellulose; glucose + fructose indicate sucrose; glucose + galactose indicate lactose.",
+        "Confirm the monosaccharide by osazone formation or oxidation behaviour.",
+        "State reducing vs non-reducing character and the glycosidic linkage type (α or β)."
+      ]
+    },
+    {
+      "label": "Explain how enzyme activity is measured and interpreted",
+      "steps": [
+        "Fix substrate concentration and enzyme amount; vary one factor at a time (temperature or pH).",
+        "Measure product formed per minute (e.g., mL of O₂ from H₂O₂ decomposition by catalase).",
+        "Plot rate vs temperature: rate rises to an optimum (~37 °C) then falls sharply as denaturation begins (~50 °C).",
+        "Cool after heating: activity does not recover above 50 °C — denaturation is irreversible; at 0 °C activity is near zero but reversible.",
+        "Conclude with optimum conditions and the effect of inhibitors on the active site."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "α-D-glucopyranose Haworth projection showing the six-membered pyranose ring, the anomeric –OH at C1 (below the ring for α) and the CH₂OH group at C5.",
+      "searchQuery": "alpha-D-glucose Haworth projection pyranose ring structure"
+    }
+  ]
+}

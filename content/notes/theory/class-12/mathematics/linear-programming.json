@@ -1,0 +1,79 @@
+{
+  "title": "Linear Programming: Formulation, Graphical Method, Maximisation & Minimisation",
+  "confusion": [
+    "❌ 'The objective function must be maximised.' ✅ It can be maximised (profit) or minimised (cost); the corner principle works for both.",
+    "❌ 'The optimum can be anywhere in the feasible region.' ✅ For a linear objective on a polygonal region, an optimum occurs at a corner (vertex); interior points never strictly beat every corner.",
+    "❌ 'Every point satisfying the constraints is feasible.' ✅ Feasible points satisfy ALL constraints INCLUDING the non-negativity $x \\ge 0$, $y \\ge 0$ when they apply.",
+    "❌ 'If the region is unbounded, no minimum exists.' ✅ An unbounded region can still have a minimum (and a maximum may fail); check by the corner values plus the behaviour at infinity.",
+    "❌ 'Shade the feasible region directly.' ✅ The reliable routine is to test the origin $(0,0)$ in each inequality: if true, the feasible half-plane contains the origin; intersect all such half-planes."
+  ],
+  "notes": [
+    "**Linear programming problem (LPP):** optimise a linear objective $Z = ax + by$ subject to linear constraints (inequalities) plus non-negativity. The set of points satisfying all constraints is the feasible region; its corners are the vertices; an optimal solution (if it exists) is attained at a vertex (corner-point theorem).",
+    "**Formulation steps:** name the decision variables, write the objective, translate each limitation into an inequality, add non-negativity, then solve.",
+    "**Graphical method:** draw each constraint line (equality), decide half-planes by testing a point, intersect to get the feasible polygon, list the vertices (intersections of pairs of boundary lines), evaluate $Z$ at each, and pick the best. An optimum along an entire EDGE happens when the objective is parallel to that edge (multiple optimal solutions).",
+    "**Corner theorem justification:** $Z$ is linear, so along any segment its values interpolate; the extremum of a linear function on a polygon must be at a vertex (or an entire edge of them).",
+    "**Unbounded feasibility:** if the region has no vertices in a direction, the objective may grow without limit; a minimum can still exist at a vertex.",
+    "**Infeasibility:** if the half-planes do not intersect (e.g. $x + y \\ge 5$ with $x + y \\le 3$), there is no solution; the picture shows an empty region.",
+    "**Word problems (classic NEB types):** production mix (maximise profit with resource limits), diet (minimise cost with nutrient minimums), transport (minimise cost), investment mix."
+  ],
+  "tables": [
+    {
+      "caption": "Reading a corner solution",
+      "headers": [
+        "Step",
+        "What to do",
+        "Why"
+      ],
+      "rows": [
+        [
+          "1",
+          "Draw all boundary lines",
+          "Region is bounded by them"
+        ],
+        [
+          "2",
+          "Test one point per inequality",
+          "Decide the half-plane"
+        ],
+        [
+          "3",
+          "Intersect the half-planes",
+          "Feasible region"
+        ],
+        [
+          "4",
+          "Solve pairs of lines for vertices",
+          "Candidates for optimum"
+        ],
+        [
+          "5",
+          "Evaluate Z at each vertex",
+          "Corner theorem"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve an LPP graphically",
+      "steps": [
+        "Write all constraints in the form $ax + by \\le c$ (or $\\ge$).",
+        "Plot each line by intercepts.",
+        "Identify the feasible region by testing a point.",
+        "Find every vertex: axis intercepts and pairwise line intersections inside the region.",
+        "Evaluate $Z$ at each vertex; choose max/min; state the answer with the variable values.",
+        "Sanity-check: does the answer satisfy every constraint?"
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Feasible region polygon with objective line sliding to the optimal vertex",
+      "searchQuery": "linear programming graphical method feasible region optimal vertex diagram"
+    },
+    {
+      "caption": "Unbounded feasible region example",
+      "searchQuery": "unbounded feasible region linear programming diagram"
+    }
+  ]
+}

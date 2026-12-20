@@ -1,0 +1,169 @@
+{
+  "title": "Reflection at a Curved Mirror — Mirror Formula, Magnification and Real and Virtual Images",
+  "confusion": [
+    "❌ 'The focal length of a concave mirror is R/2 measured from the edge.' ✅ f = R/2 is measured from the pole; the radius R is measured to the centre of curvature.",
+    "❌ 'A virtual image cannot be seen on a screen — so a plane mirror forms no image.' ✅ A virtual image is formed *behind* the mirror and is seen by the eye; it just cannot be caught on a screen.",
+    "❌ 'Concave mirrors always give a real image.' ✅ When the object is between the pole and the focus, a concave mirror gives a virtual, erect, magnified image (used in a shaving or dentist's mirror).",
+    "❌ 'Magnification is negative means the image is inverted.' ✅ With the New Cartesian convention a negative m means a **real and inverted** image; positive m means a virtual and erect one."
+  ],
+  "notes": [
+    "**Reflection at a spherical surface** obeys the law of reflection at each point: $i=r$, with the normal at the point passing through the centre of curvature C. **Pole P** is the apex, **C** the centre of curvature, **F** the focus with $PF=f=\\dfrac{R}{2}$ (paraxial rays only).",
+    "**Concave mirror:** reflecting surface is the inner (caved-in) surface; it is **converging** and has a **real focus** in front of the mirror. **Convex mirror:** the reflecting surface bulges out; it is **diverging** and has a virtual focus behind the mirror.",
+    "**New Cartesian sign convention:** the pole P is the origin; the principal axis is the x-axis; distances measured in the direction of the incident light (to the right) are **positive**, against it **negative**; heights above the axis are positive, below negative. Hence for a concave mirror $f<0$ ($f=-R/2$) and $R<0$; for a convex mirror $f>0$ ($f=+R/2$).",
+    "**Mirror formula:** $\\dfrac{1}{v}+\\dfrac{1}{u}=\\dfrac{1}{f}=\\dfrac{2}{R}$, where $u$ (object distance), $v$ (image distance) and $f$ are all measured from the pole with the sign convention. **Magnification** $m=-\\dfrac{v}{u}=\\dfrac{h'}{h}$: |m| > 1 magnified, |m| < 1 diminished; the minus sign carries the inverted/erect information.",
+    "**Image formation by a concave mirror:** object at infinity → real, inverted, at F, point-size; beyond C → real, inverted, between F and C, diminished; at C → real, inverted, at C, same size; between C and F → real, inverted, beyond C, magnified; at F → image at infinity; between P and F → virtual, erect, behind the mirror, magnified.",
+    "**Convex mirror:** always gives a **virtual, erect, diminished** image between P and F, whatever the object distance — hence its use as a rear-view and security mirror with a wide field of view.",
+    "**Uses:** concave — shaving mirror, dentist's mirror, headlight/solar cooker reflectors (parallel beam from a source at F); convex — rear-view mirror, blind-corner mirror.",
+    "**Spherical aberration** arises for non-paraxial (marginal) rays; paraboloidal mirrors remove it, and the mirror formula holds strictly only for small apertures."
+  ],
+  "tables": [
+    {
+      "caption": "Image formed by a concave mirror",
+      "headers": [
+        "Object position",
+        "Image position",
+        "Nature",
+        "Magnification"
+      ],
+      "rows": [
+        [
+          "At infinity",
+          "At F",
+          "Real, inverted",
+          "Point size"
+        ],
+        [
+          "Beyond C",
+          "Between F and C",
+          "Real, inverted",
+          "Diminished"
+        ],
+        [
+          "At C",
+          "At C",
+          "Real, inverted",
+          "Same size"
+        ],
+        [
+          "Between C and F",
+          "Beyond C",
+          "Real, inverted",
+          "Magnified"
+        ],
+        [
+          "At F",
+          "At infinity",
+          "Real, inverted",
+          "Highly magnified"
+        ],
+        [
+          "Between P and F",
+          "Behind the mirror",
+          "Virtual, erect",
+          "Magnified"
+        ]
+      ]
+    },
+    {
+      "caption": "Sign conventions (New Cartesian)",
+      "headers": [
+        "Quantity",
+        "Concave",
+        "Convex"
+      ],
+      "rows": [
+        [
+          "f (focal length)",
+          "negative (−R/2)",
+          "positive (+R/2)"
+        ],
+        [
+          "u (object distance)",
+          "negative",
+          "negative"
+        ],
+        [
+          "v (real image)",
+          "negative",
+          "—"
+        ],
+        [
+          "v (virtual image)",
+          "positive",
+          "positive"
+        ],
+        [
+          "m (real image)",
+          "negative (inverted)",
+          "—"
+        ],
+        [
+          "m (virtual image)",
+          "positive (erect)",
+          "positive (erect)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any mirror numerical",
+      "steps": [
+        "Draw the principal axis, mark P, F and C with the New Cartesian signs.",
+        "Write u, f (with signs: concave f negative, convex f positive).",
+        "Use 1/v + 1/u = 1/f to get v, then m = −v/u.",
+        "Interpret: v < 0 → real image in front; v > 0 → virtual behind; m < 0 → inverted, m > 0 → erect."
+      ]
+    },
+    {
+      "label": "Choose the right mirror for a task",
+      "steps": [
+        "Decide the image requirement: magnified erect → concave, object inside f.",
+        "Wide field, always erect and diminished → convex mirror.",
+        "Parallel beam / concentrate light → concave with source or absorber at F.",
+        "Check the image distance with the mirror formula before finalising."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Ray diagram for a concave mirror — object between C and F",
+      "searchQuery": "concave mirror ray diagram object between C and F class 11"
+    },
+    {
+      "caption": "Convex mirror forming a virtual, erect, diminished image",
+      "searchQuery": "convex mirror ray diagram virtual erect diminished image"
+    },
+    {
+      "caption": "New Cartesian sign convention for a concave mirror",
+      "searchQuery": "sign convention curved mirror new cartesian diagram physics"
+    }
+  ],
+  "keyPoints": [
+    "Mirror formula: 1/v + 1/u = 1/f = 2/R.",
+    "f = R/2 for paraxial rays only.",
+    "Magnification m = −v/u = h′/h.",
+    "Concave: real focus (f negative); convex: virtual focus (f positive), always virtual/erect/diminished.",
+    "Object between P and F of a concave mirror gives a virtual, erect, magnified image."
+  ],
+  "formulas": [
+    "$\\dfrac{1}{v}+\\dfrac{1}{u}=\\dfrac{1}{f}=\\dfrac{2}{R}$",
+    "$f=\\dfrac{R}{2}$",
+    "$m=-\\dfrac{v}{u}=\\dfrac{h'}{h}$",
+    "$\\dfrac{1}{f}=\\dfrac{1}{v}+\\dfrac{1}{u}$ (concave: f < 0; convex: f > 0)",
+    "Distance of image from pole $=|v|$"
+  ],
+  "examples": [
+    "An object 5 cm high is 20 cm from a concave mirror of f = 15 cm: $\\dfrac1v=\\dfrac1{-15}-\\dfrac1{-20}=\\dfrac{-4+3}{60}=-\\dfrac{1}{60}$ → $v=-60\\ \\text{cm}$ (real, in front); $m=-\\dfrac{-60}{-20}=-3$ (inverted, 15 cm high).",
+    "The same object at 10 cm (inside f): $\\dfrac{1}{v}=\\dfrac1{-15}+\\dfrac{1}{10}=\\dfrac{1}{30}\\Rightarrow v=+30\\ \\text{cm}$ (virtual, behind); $m=-30/(-10)=+3$ (erect, magnified).",
+    "A convex mirror of f = 20 cm with object at 30 cm: $\\dfrac1v=\\dfrac{1}{20}+\\dfrac{1}{30}=\\dfrac{5}{60}\\Rightarrow v=+12\\ \\text{cm}$; $m=+\\dfrac{12}{30}=0.4$ — virtual, erect, diminished.",
+    "Radius of curvature R = 30 cm → f = 15 cm. An object at C (u = −30 cm) gives v = −30 cm and m = −1 (same size, inverted, at C)."
+  ],
+  "mcqs": [
+    "The focal length of a spherical mirror of radius R is: (a) R (b) R/2 (c) 2R (d) R/4 — Answer: (b).",
+    "A convex mirror always forms an image that is: (a) real and inverted (b) virtual and erect (c) real and magnified (d) virtual and inverted — Answer: (b).",
+    "For a concave mirror, an object placed between P and F gives: (a) a real magnified image (b) a virtual erect magnified image (c) a real diminished image (d) no image — Answer: (b).",
+    "Magnification in a mirror is given by: (a) u/v (b) −v/u (c) v·u (d) 1/v — Answer: (b).",
+    "The image formed by a concave mirror of an object at C is: (a) same size, inverted (b) magnified, erect (c) diminished, inverted (d) virtual — Answer: (a)."
+  ]
+}

@@ -34,8 +34,21 @@ enum class StudyAccessLevel(val rank: Int, val label: String) {
 /** `frontend/lib/owner.ts` — the configured operator account (public allowlist). */
 private const val OWNER_EMAIL = "sahrocky81@gmail.com"
 
-/** Port of `aiSparkTierFor`: owner allowlist/role first, then pro, plus, member. */
-fun studyAccessLevelFor(user: UserDto?): StudyAccessLevel {
+/** Minimum wallet sparks required to unlock non-owner tier content & AI tools (above the 4-spark daily starter pool). */
+const val SPARK_ACCESS_MIN_BALANCE = 5
+
+fun userSparkBalance(user: UserDto?): Int =
+    maxOf(user?.credits ?: 0, user?.sparkBalance ?: 0)
+
+fun hasEarnedSparks(user: UserDto?): Boolean =
+    user != null && userSparkBalance(user) >= SPARK_ACCESS_MIN_BALANCE
+
+/**
+ * Plan-only access level (ignores earned referral sparks). Used where features
+ * stay gated by subscription plan rather than spark balance (e.g. chat study
+ * widgets: Understanding & Objective are Plus+, Member sees Subjective only).
+ */
+fun planAccessLevelFor(user: UserDto?): StudyAccessLevel {
     if (user == null) return StudyAccessLevel.GUEST
     val email = user.email?.trim()?.lowercase()
     if (email == OWNER_EMAIL) return StudyAccessLevel.OWNER
@@ -46,6 +59,16 @@ fun studyAccessLevelFor(user: UserDto?): StudyAccessLevel {
     if (role == "pro" || plan == "pro" || tier == "pro" || user.premiumStatus == true) return StudyAccessLevel.PRO
     if (role == "plus" || plan in STUDY_PLUS_ALIASES || tier in STUDY_PLUS_ALIASES) return StudyAccessLevel.PLUS
     return StudyAccessLevel.MEMBER
+}
+
+fun hasFullStudyWidgets(user: UserDto?): Boolean =
+    planAccessLevelFor(user).rank >= StudyAccessLevel.PLUS.rank
+
+/** Port of `aiSparkTierFor`: owner allowlist/role first, then pro, plus, earned sparks, member. */
+fun studyAccessLevelFor(user: UserDto?): StudyAccessLevel {
+    val base = planAccessLevelFor(user)
+    if (base == StudyAccessLevel.MEMBER && hasEarnedSparks(user)) return StudyAccessLevel.PRO
+    return base
 }
 
 private val STUDY_PLUS_ALIASES = setOf("plus", "plus_20")

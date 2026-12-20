@@ -1,0 +1,34 @@
+{
+  "title": "Vectors (XI) — Overview Notes: Dependence, Coplanarity & Linear Combinations",
+  "unitSlug": "vectors",
+  "topicSlug": "linear-combination-of-vectors",
+  "topicTitle": "Linear combination of vectors, linearly dependent and independent vectors",
+  "relevance": 100,
+  "notes": [
+    "**Vector vs scalar:** a vector carries magnitude AND direction ($\\vec a$, $\\vec{AB}$); a scalar is a single number. Two vectors are equal when both magnitude and direction agree, regardless of starting point (free vectors).",
+    "**Collinear vectors** are parallel to one line: $\\vec b = \\lambda \\vec a$ for some scalar $\\lambda$ (including antiparallel, $\\lambda < 0$). Non-collinear vectors span a whole plane instead of a line.",
+    "**Coplanar vectors** lie parallel to one plane. Three vectors are coplanar iff one is a linear combination of the other two (assuming those two are non-collinear) iff their scalar triple product is zero in space.",
+    "**Linear combination:** $\\vec v = \\lambda_1 \\vec a_1 + \\lambda_2 \\vec a_2 + \\dots + \\lambda_n \\vec a_n$. The set $\\{\\vec a_i\\}$ is linearly DEPENDENT if some non-trivial combination gives $\\vec 0$ (some coefficient non-zero); INDEPENDENT if only the trivial combination $\\lambda_1 = \\dots = \\lambda_n = 0$ gives $\\vec 0$.",
+    "**Counting rule:** two vectors are dependent iff collinear; three are dependent iff coplanar. In a 2-D plane any three vectors are automatically dependent, in 3-D space any four are.",
+    "**Basis idea:** two non-collinear vectors in a plane form a basis: every planar vector is a UNIQUE combination of them. Three non-coplanar vectors form a basis of space. Uniqueness is what makes coordinate representations possible.",
+    "**Position vectors:** $\\vec{AB} = \\vec{OB} - \\vec{OA}$; points $A, B, C$ are collinear iff $\\vec{AB}$ and $\\vec{AC}$ are dependent; the midpoint of $AB$ has position vector $\\frac{\\vec a + \\vec b}{2}$.",
+    "**How it connects:** the same dependence language (rank, determinant non-zero) reappears in matrices and in Class 12 vector algebra (dot/cross products, triple products); the determinant test for three coplanar vectors is the scalar triple product."
+  ],
+  "confusion": [
+    "Dependent does NOT mean 'equal': dependent vectors are merely multiples/combinations. Even opposite vectors are dependent.",
+    "Zero coefficients must all vanish for INDEPENDENT sets: one non-zero coefficient is enough for dependence.",
+    "Three vectors in a plane are always coplanar but need not be collinear.",
+    "Collinear ⇒ coplanar, but coplanar does not imply collinear."
+  ],
+  "practice": [
+    "Decide whether $\\vec a = \\hat i + 2\\hat j$, $\\vec b = 2\\hat i + 4\\hat j$, $\\vec c = \\hat j$ are dependent, and exhibit a non-trivial relation.",
+    "Show $\\vec{AB}$ and $\\vec{AC}$ dependent implies $A, B, C$ collinear for $A(1, 2)$, $B(3, 5)$, $C(5, 8)$.",
+    "Express $(7, 11)$ as a combination of $(2, 1)$ and $(1, 3)$, and explain why the answer is unique.",
+    "Three forces $\\vec F_1 = 2\\hat i - \\hat j$, $\\vec F_2 = \\hat i + 3\\hat j$, $\\vec F_3 = -5\\hat i - 5\\hat j$: show they are linearly dependent and find a relation (equilibrium interpretation)."
+  ],
+  "universalFacts": [
+    "In an $n$-dimensional space every set of more than $n$ vectors is automatically dependent.",
+    "Linear dependence is exactly 'one of them is redundant': it adds no new direction.",
+    "The Gram determinant (built from dot products) is non-zero iff the set is independent."
+  ]
+}

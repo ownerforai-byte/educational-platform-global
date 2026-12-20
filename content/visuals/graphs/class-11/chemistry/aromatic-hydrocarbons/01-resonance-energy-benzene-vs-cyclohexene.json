@@ -1,0 +1,60 @@
+{
+  "title": "Resonance energy — why benzene is far more stable than cyclohexene-type π systems",
+  "unitSlug": "aromatic-hydrocarbons",
+  "topicSlug": "resonance-energy",
+  "topicTitle": "Resonance energy of benzene",
+  "relevance": 88,
+  "notes": [
+    "The graph plots the extra stabilisation (resonance/conjugation energy) of six-membered rings against the number of π bonds in the ring: cyclohexane (0), cyclohexene (1), 1,3-cyclohexadiene (2) and benzene (3).",
+    "Simple conjugation adds only a little stability: 1,3-cyclohexadiene is about **8 kJ/mol** more stable than an isolated diene reference, so the step from cyclohexene to cyclohexadiene is small.",
+    "Benzene jumps to about **150 kJ/mol** (152 kJ/mol from heat-of-hydrogenation data: hypothetical cyclohexatriene −360 kJ/mol vs actual −208 kJ/mol) — this extra aromatic stabilisation is why benzene resists addition.",
+    "The large jump at three π bonds reflects **full cyclic delocalisation** (6 π electrons in a closed shell, Hückel 4n+2 rule): benzene behaves as a stable aromatic system, not as three isolated double bonds."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Resonance energy of six-membered rings rises sharply for aromatic benzene",
+    "xLabel": "Number of π bonds in the ring (cyclohexane → cyclohexene → 1,3-cyclohexadiene → benzene)",
+    "yLabel": "Resonance (delocalisation) energy",
+    "xUnit": "π bonds",
+    "yUnit": "kJ/mol",
+    "curve": {
+      "type": "rising steps with a large jump at 3 π bonds (aromatic benzene)"
+    },
+    "peak": {
+      "x": 3,
+      "y": 150,
+      "label": "Benzene: ≈150 kJ/mol aromatic resonance energy (−360 hypothetical vs −208 observed heat of hydrogenation)"
+    },
+    "points": [
+      {"x": 0, "y": 0},
+      {"x": 1, "y": 0},
+      {"x": 2, "y": 8},
+      {"x": 3, "y": 150}
+    ]
+  },
+  "confusion": [
+    "❌ 'Benzene is just cyclohexatriene with three double bonds.' ✅ Benzene is a resonance hybrid; its delocalised sextet gives ~150 kJ/mol extra stability, which no localised structure has.",
+    "❌ 'Conjugation and aromaticity give the same stabilisation.' ✅ A conjugated diene gains only ~8 kJ/mol; aromatic cyclic delocalisation gains ~150 kJ/mol — an order of magnitude more.",
+    "❌ 'The high resonance energy makes benzene very reactive.' ✅ It makes benzene unusually *unreactive* toward addition; benzene prefers substitution that preserves the aromatic sextet."
+  ],
+  "keyPoints": [
+    "Resonance energy of benzene ≈ 150 kJ/mol.",
+    "Simple conjugation (1,3-cyclohexadiene) adds only ≈8 kJ/mol.",
+    "Aromatic stability explains why benzene undergoes substitution, not addition."
+  ],
+  "importantStatements": [
+    "The resonance energy of benzene, obtained from hydrogenation data, is $\\text{RE}=3\\times(-120)-(-208)=152\\ \\text{kJ mol}^{-1}\\approx150\\ \\text{kJ/mol}$."
+  ],
+  "formulas": [
+    "$\\text{RE}=3\\,\\Delta H_{\\text{hyd}}(\\text{cyclohexene})-\\Delta H_{\\text{hyd}}(\\text{benzene})$",
+    "$\\Delta H_{\\text{hyd}}(\\text{cyclohexene})=-120\\ \\text{kJ mol}^{-1}$",
+    "$\\Delta H_{\\text{hyd}}(\\text{benzene})=-208\\ \\text{kJ mol}^{-1}$"
+  ],
+  "practiceQuestions": [
+    "Estimate the resonance energy if benzene's heat of hydrogenation were −210 kJ/mol instead of −208.",
+    "Why does 1,3-cyclohexadiene show only a small step on this graph?",
+    "Sketch how the curve would change if the ring had 4n π electrons (antiaromatic behaviour)."
+  ],
+  "summary": "Resonance energy stays near zero for isolated and simply conjugated double bonds but jumps to about 150 kJ/mol for aromatic benzene, the hallmark of cyclic delocalisation."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — power and efficiency of a water pump",
+  "unitSlug": "work-energy-and-power",
+  "topicSlug": "power",
+  "topicTitle": "Power",
+  "relevance": 88,
+  "notes": [
+    "**Question:** A pump raises $1.5\\ \\text{m}^{3}$ of water per minute to a height of $12\\ \\text{m}$. If the pump motor is rated $5\\ \\text{kW}$, find the useful power and the efficiency. ($g=10\\ \\text{m s}^{-2}$, density of water $=1000\\ \\text{kg m}^{-3}$.)",
+    "**Given →** $V=1.5\\ \\text{m}^{3}$, $t=60\\ \\text{s}$, $h=12\\ \\text{m}$, $P_{\\rm in}=5000\\ \\text{W}$.",
+    "**Formula →** mass $m=\\rho V$; useful work $=mgh$; useful power $P_{\\rm out}=mgh/t$; efficiency $\\eta=P_{\\rm out}/P_{\\rm in}\\times100\\%$.",
+    "**Working →** $m=1000\\times1.5=1500\\ \\text{kg}$; $W=1500\\times10\\times12=1.8\\times10^{5}\\ \\text{J}$; $P_{\\rm out}=\\dfrac{1.8\\times10^{5}}{60}=3000\\ \\text{W}$.",
+    "**Answer →** useful power $=\\mathbf{3.0\\ \\text{kW}}$; efficiency $\\eta=\\dfrac{3000}{5000}\\times100\\%=\\mathbf{60\\%}$. The remaining $2\\ \\text{kW}$ is lost mainly to friction in the pipes and the pump."
+  ],
+  "type": "example",
+  "order": 2
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — banking of a road and the designed speed",
+  "unitSlug": "circular-motion",
+  "topicSlug": "applications-of-banking",
+  "topicTitle": "Applications of banking",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A curve of radius $150\\ \\text{m}$ is banked at $15°$. (a) Find the designed (frictionless) speed. (b) With $\\mu=0.2$ find the maximum safe speed. Take $g=9.8\\ \\text{m s}^{-2}$.",
+    "**Given →** $r=150\\ \\text{m}$, $\\theta=15°$, $\\mu=0.2$, $\\tan15°=0.268$.",
+    "**Formula →** $v=\\sqrt{rg\\tan\\theta}$; with friction $v_{\\max}=\\sqrt{rg\\dfrac{\\mu+\\tan\\theta}{1-\\mu\\tan\\theta}}$.",
+    "**Working (a) →** $v=\\sqrt{150\\times9.8\\times0.268}=\\sqrt{393.9}=19.8\\ \\text{m s}^{-1}$.\n**Working (b) →** $\\dfrac{\\mu+\\tan\\theta}{1-\\mu\\tan\\theta}=\\dfrac{0.2+0.268}{1-0.2\\times0.268}=\\dfrac{0.468}{0.946}=0.495$; $v_{\\max}=\\sqrt{150\\times9.8\\times0.495}=\\sqrt{727.7}=27.0\\ \\text{m s}^{-1}$.",
+    "**Answer →** designed speed $\\approx\\mathbf{19.8\\ \\text{m s}^{-1}}$ ($71\\ \\text{km h}^{-1}$); maximum safe speed with friction $\\approx\\mathbf{27.0\\ \\text{m s}^{-1}}$ ($97\\ \\text{km h}^{-1}$).",
+    "**Note →** the mass of the vehicle does not appear anywhere; banking angle depends only on $v$, $r$ and $g$."
+  ],
+  "type": "example",
+  "order": 2
+}

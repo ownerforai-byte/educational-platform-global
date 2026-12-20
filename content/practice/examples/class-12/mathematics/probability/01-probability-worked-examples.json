@@ -1,0 +1,21 @@
+{
+  "title": "Probability (XII) — Worked Examples",
+  "unitSlug": "probability",
+  "topicSlug": "probability-worked-examples",
+  "topicTitle": "Worked examples: conditional, Bayes, random variables, binomial, Poisson",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (conditional from a table).** 200 students: 120 study maths, 80 physics, 50 both. $P(\\text{physics}|\\text{maths}) = \\frac{50}{120} = \\frac{5}{12}$; $P(\\text{maths}|\\text{physics}) = \\frac{50}{80} = \\frac58$: conditioning is NOT symmetric.",
+    "**Example 2 (independence check).** $P(A) = \\frac12$, $P(B) = \\frac13$, $P(A\\cup B) = \\frac23$: then $P(A\\cap B) = \\frac12 + \\frac13 - \\frac23 = \\frac16 = P(A)P(B)$: independent.",
+    "**Example 3 (total probability).** Boxes: I (2W, 3B), II (4W, 1B); pick box 1 with prob 0.6, box 2 with 0.4. $P(W) = 0.6\\cdot\\frac25 + 0.4\\cdot\\frac45 = 0.24 + 0.32 = 0.56$.",
+    "**Example 4 (Bayes continued).** White drawn in Example 3: $P(I|W) = \\frac{0.24}{0.56} = \\frac37$ (prior was 0.6: the evidence demoted box I because box II is whiter).",
+    "**Example 5 (RV of two dice-sum).** $X$ = sum of two dice: $E(X) = 7$ by symmetry (each die mean 3.5, sums add); $\\operatorname{Var}(X) = 2\\cdot\\frac{35}{12} = \\frac{35}{6} \\approx 5.83$ (variances add for independent dice).",
+    "**Example 6 (binomial exact vs complement).** $X \\sim B(8, 0.4)$: $P(X \\ge 1) = 1 - 0.6^8 = 1 - 0.0168 = 0.9832$; $P(X = 3) = \\binom83 (0.4)^3(0.6)^5 = 56 \\cdot 0.064 \\cdot 0.07776 \\approx 0.2787$.",
+    "**Example 7 (recurrence for fastest computation).** Same $X$: $\\frac{P(X=4)}{P(X=3)} = \\frac{8-3}{4}\\cdot\\frac{0.4}{0.6} = \\frac{5}{4}\\cdot\\frac23 = \\frac56$: $P(X=4) = \\frac56(0.2787) \\approx 0.2323$: the mode is at $r = 3$.",
+    "**Example 8 (Poisson from a rate).** Calls at 4 per minute (Poisson): $P(2\\text{ calls}) = \\frac{e^{-4}16}{2} \\approx 0.1465$; $P(\\ge 1) = 1 - e^{-4} \\approx 0.9817$; in 30 seconds (λ = 2): $P(0) = e^{-2} \\approx 0.1353$.",
+    "**Example 9 (linear transform).** $X$ has $E = 5$, $\\operatorname{Var} = 4$: $Y = 3X - 2$ has $E = 13$, $\\operatorname{Var} = 36$, $\\sigma_Y = 6$; the $-2$ shifts but never scales spread.",
+    "**Example 10 (no-independence trap).** Cards without replacement: $P(\\text{2nd ace}|\\text{1st ace}) = \\frac{3}{51} \\ne \\frac{4}{52}$: draws without replacement are NOT independent, so the multiplication law must use the conditional, not the product of marginals."
+  ],
+  "type": "example",
+  "order": 1
+}

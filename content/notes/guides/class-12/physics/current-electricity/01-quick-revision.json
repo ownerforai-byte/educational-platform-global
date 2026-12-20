@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Current Electricity (Class 12)",
+  "notes": [
+    "- **Current:** $I=q/t$; $I=nAev_d$ with $v_d\\sim10^{-4}$ m s⁻¹; current density $J=I/A$; relaxation time τ = mean free time.",
+    "- **Microscopic Ohm's law:** $\\rho=\\dfrac{m}{ne^{2}\\tau}$; $\\sigma=\\dfrac1\\rho$; mobility $\\mu=\\dfrac{e\\tau}{m}$.",
+    "- **Ohm's law:** $V=IR$ (constant T); limitations — non-ohmic devices, high currents, low temperatures, electrolytes.",
+    "- **Resistance:** $R=\\rho\\dfrac LA$; $R_t=R_0(1+\\alpha\\Delta t)$ (α > 0 for metals, < 0 for semiconductors).",
+    "- **Combinations:** series $R=\\sum R_i$; parallel $\\dfrac1R=\\sum\\dfrac1{R_i}$; divider rules for V and I.",
+    "- **emf and internal resistance:** $E=V+Ir$, $I=\\dfrac{E}{R+r}$; series cells $nE, nr$; identical parallel cells $E, r/n$.",
+    "- **Kirchhoff:** junction rule (charge) and loop rule (energy); fix a sign convention before writing equations.",
+    "- **Wheatstone:** $\\dfrac PQ=\\dfrac RS$ at null; **metre bridge:** $\\dfrac RS=\\dfrac l{100-l}$; **potentiometer:** $V=kl$, $\\dfrac{E_1}{E_2}=\\dfrac{l_1}{l_2}$, $r=R\\left(\\dfrac{l_1}{l_2}-1\\right)$.",
+    "- **Power:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$; heat $H=I^{2}Rt$; transmission at high V reduces I²R loss.",
+    "- **Exam trap:** always include the internal resistance r in the total circuit resistance; and in a metre bridge the balance length is measured from the gap containing the **unknown** (or as stated) — read the question carefully."
+  ]
+}

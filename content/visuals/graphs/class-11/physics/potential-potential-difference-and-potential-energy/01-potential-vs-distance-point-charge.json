@@ -1,0 +1,76 @@
+{
+  "title": "Potential and field against distance for a point charge",
+  "unitSlug": "potential-potential-difference-and-potential-energy",
+  "topicSlug": "potential-difference-potential-due-to-a-point-charge-potential-energy-electron-volt",
+  "topicTitle": "Potential difference, potential due to a point charge, potential energy, electron volt",
+  "relevance": 88,
+  "notes": [
+    "For a point charge both the potential and the field fall with distance, but **differently**: $V=\\dfrac{kq}{r}\\propto\\dfrac1r$ is the gentler curve, while $E=\\dfrac{kq}{r^{2}}\\propto\\dfrac1{r^{2}}$ is steep near the charge and flattens quickly.",
+    "**Read the graph (q = 1 µC):** at $r=1\\ \\text{m}$, $V=9\\times10^{3}$ V and $E=9\\times10^{3}\\ \\text{N C}^{-1}$ (numerically equal here, but they are different quantities with different units).",
+    "**Relation between them:** $E=-\\dfrac{dV}{dr}$ is the **magnitude of the slope** of the V–r curve — steepest near the charge, flattening far away, exactly matching the E curve.",
+    "**Sign:** for a positive charge V is positive and falls to zero at infinity; for a negative charge both curves are mirrored below the axis."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "V = kq/r and E = kq/r² against distance r",
+    "xLabel": "Distance r",
+    "yLabel": "V and E",
+    "xUnit": "m",
+    "yUnit": "V or N C⁻¹",
+    "curve": {
+      "type": "two inverse curves: V ∝ 1/r (gentler) and E ∝ 1/r² (steeper)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 9000,
+      "label": "r = 1 m → V = 9 × 10³ V, E = 9 × 10³ N C⁻¹ for q = 1 µC"
+    },
+    "points": [
+      {
+        "x": 0.5,
+        "V": 18000,
+        "E": 36000
+      },
+      {
+        "x": 1,
+        "V": 9000,
+        "E": 9000
+      },
+      {
+        "x": 2,
+        "V": 4500,
+        "E": 2250
+      },
+      {
+        "x": 4,
+        "V": 2250,
+        "E": 562.5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'V and E fall at the same rate.' ✅ V ∝ 1/r, E ∝ 1/r² — E falls much faster.",
+    "❌ 'The slope of the V–r graph is E with a positive sign.' ✅ E = −dV/dr; the field points down the potential hill.",
+    "❌ 'V = 0 where E = 0.' ✅ For a point charge both go to zero only at infinity; elsewhere they are independent (e.g. V = 0 at the midpoint of a dipole but E ≠ 0)."
+  ],
+  "keyPoints": [
+    "V ∝ 1/r, E ∝ 1/r² for a point charge.",
+    "E is the magnitude of the slope of the V–r graph.",
+    "V can be zero where E is not (dipole midpoint)."
+  ],
+  "importantStatements": [
+    "For a point charge $V=kq/r$ and $E=kq/r^{2}$; the field equals the negative gradient of the potential, $E=-dV/dr$, so the V–r curve is gentler than the E–r curve."
+  ],
+  "formulas": [
+    "$V=\\dfrac{kq}{r}$",
+    "$E=\\dfrac{kq}{r^{2}}$",
+    "$E=-\\dfrac{dV}{dr}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find V and E at r = 2 m and check the 1/r and 1/r² laws.",
+    "Estimate the slope of the V curve at r = 1 m and compare with E.",
+    "Sketch the same curves for a negative charge."
+  ],
+  "summary": "Potential falls as 1/r and the field as 1/r²: both decrease with distance, the field much faster, and the field equals minus the gradient of the potential."
+}

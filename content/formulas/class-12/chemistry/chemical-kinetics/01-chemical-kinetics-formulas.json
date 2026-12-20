@@ -1,0 +1,22 @@
+{
+  "title": "Chemistry Formulas — Chemical Kinetics (NEB Grade 12)",
+  "notes": [
+    "**Chemical Kinetics — Rate, Rate Law, Order, Integrated Laws, Half-life and Arrhenius Equation**",
+    "- $$\\text{Average rate}=-\\dfrac{\\Delta[A]}{\\Delta t}=+\\dfrac{\\Delta[P]}{\\Delta t}\\ (\\text{mol L}^{-1}\\text{s}^{-1})$$ — change in concentration per unit time.",
+    "- $$\\text{rate}=k[A]^m[B]^n$$ — rate law; $m,n$ found experimentally; overall order $=m+n$.",
+    "- For $aA+bB\\rightarrow$ products: $-\\dfrac1a\\dfrac{d[A]}{dt}=-\\dfrac1b\\dfrac{d[B]}{dt}$ — rates of different species are related by stoichiometric coefficients.",
+    "- Zero order: $$[A]=[A]_0-kt,\\qquad t_{1/2}=\\dfrac{[A]_0}{2k}$$ — $[A]$ vs $t$ is linear, slope $-k$.",
+    "- First order: $$\\ln[A]=\\ln[A]_0-kt\\quad\\Longleftrightarrow\\quad [A]=[A]_0e^{-kt}$$ — $\\ln[A]$ vs $t$ is linear, slope $-k$.",
+    "- First order (log form): $$k=\\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]}$$ — convenient with common logarithms.",
+    "- First order half-life: $$t_{1/2}=\\dfrac{0.693}{k}$$ — independent of $[A]_0$; $t_{1/4}=[A]_0/4$ needs 2 half-lives.",
+    "- Second order: $$\\dfrac1{[A]}=\\dfrac1{[A]_0}+kt,\\qquad t_{1/2}=\\dfrac{1}{k[A]_0}$$ — $1/[A]$ vs $t$ is linear, slope $+k$.",
+    "- Units of $k$: zero order mol L⁻¹ s⁻¹; first order s⁻¹; second order L mol⁻¹ s⁻¹ — the unit of $k$ reveals the order.",
+    "- $$k=Ae^{-E_a/RT}$$ — Arrhenius equation; $A$ = pre-exponential (frequency) factor, $E_a$ = activation energy, $R=8.314$ J K⁻¹ mol⁻¹.",
+    "- $$\\ln k=\\ln A-\\dfrac{E_a}{RT}$$ — plot $\\ln k$ vs $1/T$: slope $=-E_a/R$, intercept $=\\ln A$.",
+    "- $$\\log\\dfrac{k_2}{k_1}=\\dfrac{E_a}{2.303R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)\\quad\\text{or}\\quad \\ln\\dfrac{k_2}{k_1}=\\dfrac{E_a}{R}\\left(\\dfrac1{T_1}-\\dfrac1{T_2}\\right)$$ — two-temperature form to find $E_a$.",
+    "- A catalyst lowers $E_a$ by opening a new path; $k$ increases for both forward and backward reactions, $\\Delta H$ unchanged.",
+    "- Order vs molecularity: order is experimental (may be 0, fractional); molecularity counts colliding species in an elementary step (integer only, ≥ 1).",
+    "- Rule from data: rate unchanged on doubling $[A]$ → zero order; rate ×2 → first order; rate ×4 → second order in A.",
+    "- Temperature coefficient: for many reactions $k$ roughly doubles per 10 K rise near room temperature."
+  ]
+}

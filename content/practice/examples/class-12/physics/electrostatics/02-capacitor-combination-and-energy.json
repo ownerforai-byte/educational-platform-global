@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — mixed capacitor network and stored energy",
+  "unitSlug": "electrostatics",
+  "topicSlug": "",
+  "topicTitle": "Capacitance and capacitors — parallel plate, series and parallel combination",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A $2\\ \\mu\\text{F}$ and a $4\\ \\mu\\text{F}$ capacitor are in series and the combination is connected in parallel with a $6\\ \\mu\\text{F}$ capacitor. The whole network is connected across a $100\\ \\text{V}$ supply. Find (a) the equivalent capacitance, (b) the total charge and energy, and (c) the charge on each capacitor.",
+    "**Given →** $C_1=2\\ \\mu\\text{F}$, $C_2=4\\ \\mu\\text{F}$ in series; $C_3=6\\ \\mu\\text{F}$ in parallel; $V=100$ V.",
+    "**Formula →** series $\\dfrac1{C_s}=\\dfrac1{C_1}+\\dfrac1{C_2}$; parallel $C=C_s+C_3$; $q=CV$; $U=\\tfrac12CV^{2}$.",
+    "**Working (a) →** $\\dfrac1{C_s}=\\dfrac12+\\dfrac14=\\dfrac34\\Rightarrow C_s=1.33\\ \\mu\\text{F}$; $C_{\\rm eq}=1.33+6=7.33\\ \\mu\\text{F}$.\n**Working (b) →** $q_{\\rm tot}=7.33\\times10^{-6}\\times100=7.33\\times10^{-4}$ C; $U=\\tfrac12\\times7.33\\times10^{-6}\\times10^{4}=0.037$ J.",
+    "**Working (c) →** the parallel branch (6 µF) gets the full 100 V: $q_3=600\\ \\mu\\text{C}$; the series branch gets 100 V divided as $\\dfrac{q_s}{C}$ with $q_s=C_sV=1.33\\times10^{-6}\\times100=133\\ \\mu\\text{C}$ — the **same** charge on both 2 µF and 4 µF ($V_1=66.7$ V, $V_2=33.3$ V).",
+    "**Answer →** $C_{\\rm eq}=\\mathbf{7.33\\ \\mu\\text{F}}$; $q_{\\rm tot}=\\mathbf{733\\ \\mu\\text{C}}$; $U=\\mathbf{0.037\\ \\text{J}}$; $q_3=\\mathbf{600\\ \\mu\\text{C}}$, $q_{2\\mu\\text{F}}=q_{4\\mu\\text{F}}=\\mathbf{133\\ \\mu\\text{C}}$. Check: 600 + 133 = 733 µC ✓."
+  ],
+  "type": "example",
+  "order": 2
+}

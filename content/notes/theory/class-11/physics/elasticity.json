@@ -1,0 +1,136 @@
+{
+  "title": "Elasticity — Stress, Strain, Elastic Moduli and Elastic Potential Energy",
+  "confusion": [
+    "❌ 'Stress and pressure are the same.' ✅ Stress (N m⁻²) may be tensile, compressive or shear; pressure is a special compressive stress in a fluid, always normal to the surface.",
+    "❌ 'Young modulus depends on the length of the wire.' ✅ Y depends only on the material — it cancels in the derivation $Y=\\dfrac{FL}{A\\ell}$.",
+    "❌ 'A body that keeps deforming elastically at very large strain.' ✅ Elasticity holds only up to the proportional limit; beyond the yield point the deformation is plastic and permanent.",
+    "❌ 'Elastic potential energy is Fℓ.' ✅ Energy stored in a stretched wire is $\\tfrac12F\\ell=\\tfrac12 k\\ell^{2}$, not $F\\ell$."
+  ],
+  "notes": [
+    "**Elasticity** is the property of a body to regain its original size and shape when the deforming force is removed; **plasticity** is the opposite (permanent deformation). Steel is more elastic than rubber because for the same stress steel suffers a much smaller strain.",
+    "**Hooke's law:** within the elastic limit, extension $\\propto$ load: $F=k\\ell$, where $k=\\dfrac{mg}{\\ell}$ is the force constant (N m⁻¹) — a property of the *specimen*.",
+    "**Stress** $=\\dfrac{F}{A}$ (N m⁻² = Pa): tensile, compressive or tangential (shear). **Strain** is dimensionless: longitudinal $\\epsilon=\\dfrac{\\ell}{L}$, volumetric $\\dfrac{\\Delta V}{V}$, shear $\\tan\\theta\\approx\\theta$.",
+    "**Young's modulus** $Y=\\dfrac{\\text{longitudinal stress}}{\\text{longitudinal strain}}=\\dfrac{FL}{A\\ell}$ (Pa) — for a wire stretched by a load, with $\\ell=\\dfrac{FL}{AY}$ the extension.",
+    "**Bulk modulus** $B=-\\dfrac{\\Delta p}{\\Delta V/V}$ (Pa); its reciprocal is compressibility $K=1/B$. **Shear modulus (rigidity)** $\\eta=\\dfrac{F/A}{\\theta}$; for most solids the order is $Y>\\eta>B$ and Poisson's ratio $\\sigma$ satisfies $Y=2\\eta(1+\\sigma)=3B(1-2\\sigma)$ with $0<\\sigma<0.5$.",
+    "**Poisson's ratio:** $\\sigma=-\\dfrac{\\text{lateral strain}}{\\text{longitudinal strain}}$ — negative sign makes it positive (a stretched wire gets thinner); theoretical range $0$ to $0.5$ (0.5 for an incompressible material).",
+    "**Elastic potential energy:** the work stored in a stretched wire is $W=\\tfrac12F\\ell=\\tfrac12k\\ell^{2}=\\tfrac12\\,(\\text{stress})(\\text{strain})\\times\\text{volume}$, so energy density $u=\\tfrac12\\times\\text{stress}\\times\\text{strain}=\\dfrac{\\text{stress}^{2}}{2Y}$.",
+    "**Stress–strain curve:** OA — linear (proportional limit, Hooke's law holds); A — elastic limit; B — yield point (plastic flow begins); C — ultimate tensile strength; D — fracture point. The area under the curve is the energy absorbed per unit volume (toughness)."
+  ],
+  "tables": [
+    {
+      "caption": "The three elastic moduli",
+      "headers": [
+        "Modulus",
+        "Formula",
+        "SI unit",
+        "Measures"
+      ],
+      "rows": [
+        [
+          "Young's modulus Y",
+          "FL/(Aℓ)",
+          "Pa",
+          "resistance to change of length"
+        ],
+        [
+          "Bulk modulus B",
+          "−Δp/(ΔV/V)",
+          "Pa",
+          "resistance to change of volume"
+        ],
+        [
+          "Shear modulus η",
+          "(F/A)/θ",
+          "Pa",
+          "resistance to change of shape"
+        ]
+      ]
+    },
+    {
+      "caption": "Typical values",
+      "headers": [
+        "Material",
+        "Young's modulus (10¹⁰ Pa)"
+      ],
+      "rows": [
+        [
+          "Steel",
+          "20"
+        ],
+        [
+          "Copper",
+          "11"
+        ],
+        [
+          "Aluminium",
+          "7.0"
+        ],
+        [
+          "Rubber",
+          "0.0005–0.02"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a Young's modulus numerical",
+      "steps": [
+        "Draw the wire data: L, diameter d → A = πd²/4, load m → F = mg, extension ℓ.",
+        "Compute stress F/A and strain ℓ/L separately in SI units.",
+        "Divide: Y = stress/strain = FL/(Aℓ).",
+        "Check the answer is of order 10¹⁰–10¹¹ Pa for a metal."
+      ]
+    },
+    {
+      "label": "Find the energy stored in a stretched wire",
+      "steps": [
+        "Find the force constant k = EA/L (or use the given load–extension graph slope).",
+        "Use W = ½kℓ² = ½Fℓ.",
+        "For energy per unit volume use ½ × stress × strain.",
+        "State the unit J (or J m⁻³ for energy density)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Stress–strain curve showing proportional limit, yield point and fracture",
+      "searchQuery": "stress strain curve elastic limit yield point class 11 physics"
+    },
+    {
+      "caption": "A wire under tension — original length L, extension ℓ, area A",
+      "searchQuery": "wire stretched under load Young modulus diagram class 11"
+    }
+  ],
+  "keyPoints": [
+    "Hooke's law: extension ∝ load within the elastic limit; F = kℓ.",
+    "Y = stress/strain = FL/Aℓ depends only on the material.",
+    "Bulk modulus relates pressure to fractional volume change; shear modulus to angular distortion.",
+    "Elastic PE = ½Fℓ = ½kℓ²; energy density = ½ stress × strain.",
+    "Steel is more elastic than rubber (higher Young's modulus)."
+  ],
+  "formulas": [
+    "$F=k\\ell$ (Hooke's law)",
+    "$\\text{stress}=\\dfrac{F}{A}$, $\\text{strain}=\\dfrac{\\ell}{L}$",
+    "$Y=\\dfrac{FL}{A\\ell}$ (Young's modulus)",
+    "$B=-\\dfrac{\\Delta p}{\\Delta V/V}$ (bulk modulus), $K=\\dfrac{1}{B}$",
+    "$\\eta=\\dfrac{F}{A\\theta}$ (shear modulus)",
+    "$\\sigma=-\\dfrac{\\Delta d/d}{\\ell/L}$ (Poisson's ratio)",
+    "$W=\\tfrac12F\\ell=\\tfrac12k\\ell^{2}$",
+    "$u=\\tfrac12\\times\\text{stress}\\times\\text{strain}=\\dfrac{\\text{stress}^{2}}{2Y}$"
+  ],
+  "examples": [
+    "A wire of length 2 m and area $1\\times10^{-6}\\ \\text{m}^{2}$ stretches by 1 mm under 200 N. $Y=\\dfrac{200\\times2}{10^{-6}\\times10^{-3}}=4\\times10^{11}\\ \\text{Pa}$.",
+    "Steel ($Y=2\\times10^{11}$ Pa) wire 1 m long, 1 mm² area, hangs 10 kg: $\\ell=\\dfrac{FL}{AY}=\\dfrac{98\\times1}{10^{-6}\\times2\\times10^{11}}=0.49\\ \\text{mm}$.",
+    "Elastic PE stored in a wire of k = 10⁵ N m⁻¹ stretched by 2 mm: $W=\\tfrac12(10^{5})(2\\times10^{-3})^{2}=0.2\\ \\text{J}$.",
+    "Water compressed by 0.5% under 10⁷ Pa: $B=\\dfrac{10^{7}}{5\\times10^{-3}}=2\\times10^{9}\\ \\text{Pa}$; compressibility $K=5\\times10^{-10}\\ \\text{Pa}^{-1}$.",
+    "Poisson's ratio: a wire of diameter 2 mm becomes 1.9996 mm when stretched 0.1%; $\\sigma=-\\dfrac{-2\\times10^{-4}}{10^{-3}}=0.2$."
+  ],
+  "mcqs": [
+    "The SI unit of stress is: (a) N (b) N m (c) N m⁻² (d) dimensionless — Answer: (c).",
+    "Young's modulus of a wire depends on: (a) its length (b) its radius (c) the material (d) the load — Answer: (c).",
+    "Which is more elastic? (a) steel (b) rubber (c) both equal (d) depends on the load — Answer: (a).",
+    "The elastic potential energy stored in a wire stretched by ℓ with force constant k is: (a) kℓ (b) ½kℓ² (c) kℓ² (d) 2kℓ² — Answer: (b).",
+    "The maximum possible value of Poisson's ratio is: (a) 0 (b) 0.25 (c) 0.5 (d) 1 — Answer: (c)."
+  ]
+}

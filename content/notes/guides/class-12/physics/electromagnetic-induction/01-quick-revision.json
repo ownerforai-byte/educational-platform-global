@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Electromagnetic Induction",
+  "notes": [
+    "- **Flux:** $\\Phi=BA\\cos\\theta$ (Wb); flux linkage $=N\\Phi$.",
+    "- **Faraday's law:** $\\varepsilon=-N\\dfrac{d\\Phi}{dt}$ — the induced emf equals the rate of change of flux linkage; zero if the flux is steady.",
+    "- **Lenz's law:** the induced current opposes the change producing it (the minus sign) — a statement of conservation of energy.",
+    "- **Motional emf:** $\\varepsilon=Blv$ (rod moving perpendicular to B); rotating rod $\\varepsilon=\\tfrac12B\\omega l^{2}$; induced current experiences an opposing force $F=BIL$.",
+    "- **Self-inductance:** $\\varepsilon=-L\\dfrac{dI}{dt}$; $N\\Phi=LI$; solenoid $L=\\dfrac{\\mu_0N^{2}A}{l}=\\mu_0n^{2}Al$; unit henry.",
+    "- **Energy in an inductor:** $U=\\tfrac12LI^{2}$; energy density $u=\\dfrac{B^{2}}{2\\mu_0}$.",
+    "- **Mutual inductance:** $\\varepsilon_2=-M\\dfrac{dI_1}{dt}$; $M=\\mu_0n_1n_2Al$; $M=k\\sqrt{L_1L_2}$; basis of the transformer.",
+    "- **LR circuits:** growth $I=I_0(1-e^{-t/\\tau})$, decay $I=I_0e^{-t/\\tau}$, time constant $\\tau=\\dfrac LR$.",
+    "- **Eddy currents:** induced currents in bulk conductors — wasteful heating (reduced by laminating cores) but useful in induction furnaces, electromagnetic braking and metal detectors.",
+    "- **Exam trap:** when the coil is rotated in a field, the flux goes as $BA\\cos\\omega t$ and $\\varepsilon=NBA\\omega\\sin\\omega t$ — differentiate the cosine, do not just multiply by BA."
+  ]
+}

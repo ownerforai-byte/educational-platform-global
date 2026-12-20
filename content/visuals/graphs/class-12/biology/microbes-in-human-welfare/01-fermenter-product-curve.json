@@ -1,0 +1,47 @@
+{
+  "title": "Microbial growth and product formation in a fermenter",
+  "unitSlug": "microbes-in-human-welfare",
+  "topicSlug": "industrial-production-of-antibiotics-alcoholic-beverages-citric-acid",
+  "topicTitle": "Industrial production of antibiotics, alcoholic beverages, citric acid",
+  "relevance": 89,
+  "notes": [
+    "In an industrial fermenter the product is not made at a constant rate. During the **trophophase** (log phase) microbes use nutrients mainly for growth, so biomass rises fast but product is low. As nutrients fall (or a stress condition appears, e.g. O₂ or N limitation), growth slows into the **stationary phase** and the microbes switch on secondary metabolism: this **idiophase** is when antibiotics (penicillin from Penicillium) and organic acids (citric acid from Aspergillus niger) accumulate. Ethanol from yeast is different: it is a primary product of anaerobic fermentation and rises with the sugar consumed.",
+    "The graph shows biomass (rising then plateauing) and product (low then rising in the idiophase) against time. In an exam, mark the phases and name the organism and the product.",
+    "Industrial control means optimising substrate, pH, temperature, aeration and inoculum, then harvesting at the best product peak, which is exactly what the two curves show.",
+    "For biogas (a different process) the curve would be cumulative methane, rising steadily as digestion proceeds."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Fermenter: biomass and secondary product over time",
+    "xLabel": "Time",
+    "yLabel": "Amount",
+    "xUnit": "h",
+    "yUnit": "relative units",
+    "curve": {
+      "type": "two-stage",
+      "x0": 48,
+      "y0": 100
+    },
+    "peak": {
+      "x": 96,
+      "y": 90,
+      "label": "Idiophase: antibiotic peak"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Trophophase: growth; idiophase: secondary metabolite",
+    "Penicillin and citric acid are secondary products",
+    "Ethanol is a primary fermentation product",
+    "Harvest at the product peak"
+  ],
+  "formulas": [
+    "$\\text{Yield} = \\dfrac{\\text{mass of product}}{\\text{mass of substrate}} \\times 100\\%$"
+  ],
+  "confusion": [
+    "More biomass does not always mean more product",
+    "Antibiotics are made mainly after growth slows"
+  ],
+  "summary": "In a fermenter biomass rises first (trophophase), then secondary products like penicillin accumulate in the idiophase; ethanol, by contrast, is made during fermentation itself."
+}

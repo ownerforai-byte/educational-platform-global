@@ -1,0 +1,32 @@
+{
+  "title": "Formula Sheet — Ideal Gas",
+  "unitSlug": "ideal-gas",
+  "notes": [
+    "- **Ideal gas equation:** $PV=nRT=\\dfrac{m}{M}RT=Nk_BT$.",
+    "- **Combined gas law:** $\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}$ (fixed mass).",
+    "- **Density form:** $\\rho=\\dfrac{PM}{RT}$; $P=\\dfrac13\\rho\\overline{c^{2}}$.",
+    "- **Kinetic energy:** $\\tfrac12m\\overline{c^{2}}=\\tfrac32k_BT$; per mole $\\tfrac32RT$.",
+    "- **rms speed:** $c_{\\rm rms}=\\sqrt{\\dfrac{3RT}{M}}=\\sqrt{\\dfrac{3P}{\\rho}}$; $\\bar c=\\sqrt{\\dfrac{8RT}{\\pi M}}$; $c_{\\rm mp}=\\sqrt{\\dfrac{2RT}{M}}$.",
+    "- **Mayer's relation:** $C_p-C_v=R$; $\\gamma=\\dfrac{C_p}{C_v}$; $C_v=\\dfrac{f}{2}R$.",
+    "- **Degrees of freedom:** monatomic f = 3 (γ = 1.67); diatomic f = 5 (γ = 1.40); polyatomic f = 6 (γ = 1.33).",
+    "- **van der Waals (per mole):** $\\left(P+\\dfrac{a}{V^{2}}\\right)(V-b)=RT$.",
+    "- **Standard molar volume:** $V_m=\\dfrac{RT}{P}=22.4\\ \\text{L mol}^{-1}$ at STP."
+  ],
+  "formulas": [
+    "$PV=nRT$",
+    "$P=\\dfrac13\\rho\\overline{c^{2}}$",
+    "$\\tfrac12m\\overline{c^{2}}=\\tfrac32k_BT$",
+    "$c_{\\rm rms}=\\sqrt{\\dfrac{3RT}{M}}$",
+    "$C_p-C_v=R$"
+  ],
+  "keyPoints": [
+    "Temperature ∝ average molecular kinetic energy.",
+    "c_rms ∝ √(T/M): lighter and hotter molecules move faster.",
+    "C_p > C_v because expansion at constant pressure needs extra work."
+  ],
+  "confusion": [
+    "❌ 'Use °C in PV = nRT.' ✅ T must be in kelvin.",
+    "❌ 'Doubling T doubles the rms speed.' ✅ It multiplies it by √2.",
+    "❌ 'γ = 1.67 for all gases.' ✅ Only for monatomic; diatomic 1.4, polyatomic 1.33."
+  ]
+}

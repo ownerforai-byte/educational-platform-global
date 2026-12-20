@@ -1,0 +1,19 @@
+{
+  "title": "Trigonometry (XI) — Worked Examples: Principal Values & General Solutions",
+  "unitSlug": "trigonometry",
+  "topicSlug": "trigonometric-equations-and-general-values",
+  "topicTitle": "Trigonometric equations and general values",
+  "relevance": 100,
+  "notes": [
+    "**Example 1 (principal value).** Evaluate $\\tan^{-1}\\sqrt3 - \\sec^{-1} 2$.\\n$\\tan^{-1}\\sqrt3 = \\frac{\\pi}{3}$ (in the principal range); $\\sec^{-1} 2 = \\frac{\\pi}{3}$ since $\\sec\\frac{\\pi}{3} = 2$. Difference $= 0$.",
+    "**Example 2 (mixed inverse proof).** Prove $\\sin^{-1}\\frac{3}{5} - \\sin^{-1}\\frac{8}{17} = \\cos^{-1}\\frac{84}{85}$.\\nLet $\\alpha = \\sin^{-1}\\frac35$, $\\beta = \\sin^{-1}\\frac{8}{17}$ (both acute, $\\cos\\alpha = \\frac45$, $\\cos\\beta = \\frac{15}{17}$). Then $\\cos(\\alpha - \\beta) = \\frac45 \\cdot \\frac{15}{17} + \\frac35 \\cdot \\frac{8}{17} = \\frac{60 + 24}{85} = \\frac{84}{85}$, and $\\alpha - \\beta \\in [0, \\pi]$ so the statement holds.",
+    "**Example 3 (equation in an interval).** Solve $\\tan^2\\theta - 3 = 0$, $0 \\le \\theta < 2\\pi$.\\n$\\tan\\theta = \\pm\\sqrt3$. $\\tan\\theta = \\sqrt3 \\Rightarrow \\theta = \\frac{\\pi}{3}, \\frac{4\\pi}{3}$; $\\tan\\theta = -\\sqrt3 \\Rightarrow \\theta = \\frac{2\\pi}{3}, \\frac{5\\pi}{3}$. Four solutions in the interval.",
+    "**Example 4 (general value with multiple angle).** Solve $\\sin 3\\theta = \\frac{1}{2}$.\\n$3\\theta = n\\pi + (-1)^n\\frac{\\pi}{6} \\Rightarrow \\theta = \\frac{n\\pi}{3} + (-1)^n\\frac{\\pi}{18}$, $n \\in \\mathbb{Z}$. Checking $n = 0,1,2$: $\\theta = \\frac{\\pi}{18}, \\frac{5\\pi}{18}, \\frac{13\\pi}{18}$ cover the distinct angles in one period of $\\sin 3\\theta$.",
+    "**Example 5 (quadratic in cos).** Solve $2\\cos^2\\theta + \\sin\\theta - 2 = 0$ for $0 \\le \\theta \\le 2\\pi$.\\nReplace $\\cos^2\\theta = 1 - \\sin^2\\theta$: $2 - 2\\sin^2\\theta + \\sin\\theta - 2 = 0 \\Rightarrow \\sin\\theta(1 - 2\\sin\\theta) = 0$. $\\sin\\theta = 0 \\Rightarrow \\theta = 0, \\pi, 2\\pi$; $\\sin\\theta = \\frac12 \\Rightarrow \\theta = \\frac{\\pi}{6}, \\frac{5\\pi}{6}$. Five solutions.",
+    "**Example 6 (auxiliary angle, no solution check).** Solve $\\sin\\theta + \\cos\\theta = 2$.\\n$\\sqrt2 \\sin\\left(\\theta + \\frac{\\pi}{4}\\right) = 2 \\Rightarrow \\sin\\left(\\theta + \\frac{\\pi}{4}\\right) = \\sqrt2 > 1$, impossible. Checking $|c| \\le \\sqrt{a^2+b^2}$ first would have saved the work: $2 \\not\\le \\sqrt2$.",
+    "**Example 7 (interval endpoint care).** Solve $\\cos\\frac{x}{2} = \\frac12$ for $x \\in [0, 4\\pi]$.\\n$\\frac{x}{2} = 2n\\pi \\pm \\frac{\\pi}{3} \\Rightarrow x = 4n\\pi \\pm \\frac{2\\pi}{3}$. In the interval: $x = \\frac{2\\pi}{3}, \\frac{10\\pi}{3}$ (from $+$) and $x = \\frac{4\\pi}{3}$ (from $-$, $n = 0$); $x = \\frac{16\\pi}{3}$ exceeds $4\\pi$. Three solutions.",
+    "**Example 8 (inverse-trig equation).** Solve $\\tan^{-1} 2x + \\tan^{-1} 3x = \\frac{\\pi}{4}$.\\nTake tangent of both sides, valid while $6x^2 < 1$: $\\frac{2x + 3x}{1 - 6x^2} = 1 \\Rightarrow 5x = 1 - 6x^2 \\Rightarrow 6x^2 + 5x - 1 = 0 \\Rightarrow (6x - 1)(x + 1) = 0$, so $x = \\frac16$ or $x = -1$. Check in the ORIGINAL equation: $x = \\frac16$ gives $\\tan^{-1}\\frac13 + \\tan^{-1}\\frac12 = \\frac{\\pi}{4}$ ✓; $x = -1$ gives a negative sum, not $\\frac{\\pi}{4}$, so it is rejected (the tangent formula can produce extraneous roots)."
+  ],
+  "type": "example",
+  "order": 1
+}

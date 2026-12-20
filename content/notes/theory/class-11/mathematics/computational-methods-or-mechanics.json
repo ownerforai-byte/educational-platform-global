@@ -1,0 +1,91 @@
+{
+  "title": "Computational Methods: Numerical Roots, Numerical Integration & Mechanics",
+  "confusion": [
+    "❌ 'Bisection needs a good first guess.' ✅ Bisection needs a sign change: $f(a)f(b) < 0$ on the bracket. A good guess speeds Newton-Raphson, not bisection's correctness.",
+    "❌ 'Trapezoidal rule is exact for curves.' ✅ It is exact for straight lines only; its error grows with curvature and shrinks like $h^2$.",
+    "❌ 'Simpson's rule works for any number of intervals.' ✅ It needs an EVEN number of subintervals (odd number of ordinates).",
+    "❌ 'Equilibrium means no forces.' ✅ Equilibrium means zero RESULTANT force (and zero resultant moment): forces may be large but balanced.",
+    "❌ 'Motion under gravity always slows down.' ✅ Only the upward leg; the downward leg accelerates at $g$."
+  ],
+  "notes": [
+    "**Root finding** solves $f(x) = 0$ numerically. Bisection: start with $[a,b]$ where $f$ changes sign, evaluate the midpoint, keep the half with the sign change; error halves each step (linear convergence, always safe). Newton-Raphson: $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$ follows the tangent to the x-axis; quadratic convergence near the root but can diverge if $f'$ is small or the guess is poor.",
+    "**Numerical integration** approximates $\\int_a^b f$: the trapezoidal rule joins ordinates with straight lines (exact for linear $f$); Simpson's rule fits parabolas through consecutive triples (exact up to cubic polynomials) and is usually far more accurate for the same number of points.",
+    "**Mechanics (optional) statics:** forces as vectors; parallelogram law for resultants; resolution into components $F_x = F\\cos\\theta$, $F_y = F\\sin\\theta$; equilibrium of a particle under coplanar forces requires $\\sum F_x = 0$ and $\\sum F_y = 0$.",
+    "**Mechanics dynamics:** motion in a straight line with uniform acceleration $a$ uses $v = u + at$, $s = ut + \\frac12 at^2$, $v^2 = u^2 + 2as$; under gravity take $a = -g$ upward (or $+g$ downward); on a smooth incline of angle $\\theta$ the acceleration is $g\\sin\\theta$ down the plane.",
+    "**Why computational methods:** most equations ($x = e^{-x}$, $\\sin x = x^2$) and most definite integrals have no closed form; approximation with guaranteed error is the only route. The NEB unit only asks for the procedures and one or two iterations by hand.",
+    "**Connection to calculus:** Newton-Raphson is the tangent-line idea; trapezoid and Simpson are the area idea; mechanics is differentiation twice for acceleration and integration for displacement."
+  ],
+  "tables": [
+    {
+      "caption": "Choosing a numerical method",
+      "headers": [
+        "Task",
+        "Method",
+        "Requirement",
+        "Convergence / error"
+      ],
+      "rows": [
+        [
+          "Root of f(x) = 0",
+          "Bisection",
+          "f(a)f(b) < 0",
+          "halves interval each step"
+        ],
+        [
+          "Root of f(x) = 0",
+          "Newton-Raphson",
+          "f' ≠ 0 near root",
+          "quadratic near root"
+        ],
+        [
+          "∫ f dx",
+          "Trapezoidal",
+          "any n",
+          "error ~ h²"
+        ],
+        [
+          "∫ f dx",
+          "Simpson 1/3",
+          "n even",
+          "error ~ h⁴"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "One Newton-Raphson iteration",
+      "steps": [
+        "Write f(x) and compute f'(x).",
+        "Take x0 (a good guess or the bisection midpoint).",
+        "Evaluate f(x0) and f'(x0).",
+        "Update x1 = x0 − f(x0)/f'(x0).",
+        "Repeat until |xn+1 − xn| is below tolerance; watch for f' ≈ 0."
+      ]
+    },
+    {
+      "label": "Equilibrium of concurrent forces",
+      "steps": [
+        "Choose axes; draw every force from the point.",
+        "Resolve each force into x and y components.",
+        "Set ΣFx = 0 and ΣFy = 0.",
+        "Solve the resulting equations for unknowns.",
+        "Check with the resultant or Lami's theorem if three forces."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Bisection: nested intervals bracketing a root where f changes sign",
+      "searchQuery": "bisection method root interval sign change graph illustration"
+    },
+    {
+      "caption": "Newton-Raphson tangent construction on a curve",
+      "searchQuery": "Newton Raphson method tangent line iteration diagram"
+    },
+    {
+      "caption": "Trapezoidal rule: area approximated by trapeziums under a curve",
+      "searchQuery": "trapezoidal rule area under curve rectangles trapeziums diagram"
+    }
+  ]
+}

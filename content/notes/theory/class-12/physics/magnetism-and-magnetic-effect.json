@@ -1,0 +1,156 @@
+{
+  "title": "Magnetism and Magnetic Effect of Current — Lorentz Force, Biot–Savart, Ampere, Galvanometer",
+  "confusion": [
+    "❌ 'A stationary charge experiences a magnetic force.' ✅ F = qvB sin θ — no force when v = 0 (or v parallel to B).",
+    "❌ 'The magnetic force does work on a moving charge.' ✅ The force is always perpendicular to v, so it does no work and only changes direction — the speed stays constant.",
+    "❌ 'The field inside a long solenoid depends on its diameter.' ✅ $B=\\mu_0nI$ — it depends only on the turn density n and the current.",
+    "❌ 'A galvanometer can measure a large current directly.' ✅ It is converted into an ammeter with a low-resistance shunt in parallel (or into a voltmeter with a high resistance in series).",
+    "❌ 'Magnetic field lines begin and end on poles.' ✅ They are continuous closed loops — there are no magnetic monopoles."
+  ],
+  "notes": [
+    "**Magnetic field (B)** is a vector (tesla, T = N A⁻¹ m⁻¹); the force on a moving charge is the **Lorentz force** $\\vec F=q(\\vec v\\times\\vec B)$, magnitude $F=qvB\\sin\\theta$, direction by Fleming's left-hand rule / right-hand screw. For a charge moving with velocity **parallel** to B the force is zero; perpendicular, it moves in a circle of radius $r=\\dfrac{mv}{qB}$ and period $T=\\dfrac{2\\pi m}{qB}$ (cyclotron frequency $\\omega=\\dfrac{qB}{m}$).",
+    "**Force on a current-carrying conductor:** $\\vec F=I\\vec L\\times\\vec B$, magnitude $F=BIL\\sin\\theta$; for two parallel wires each of length L separated by d: $\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$ — parallel currents attract, antiparallel repel. This defines the ampere.",
+    "**Biot–Savart law:** $dB=\\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^{2}}$, $\\mu_0=4\\pi\\times10^{-7}$ T m A⁻¹. Results: infinite straight wire $B=\\dfrac{\\mu_0I}{2\\pi r}$; centre of a circular loop $B=\\dfrac{\\mu_0NI}{2R}$; long solenoid $B=\\mu_0nI$ (n = turns per metre); toroid $B=\\dfrac{\\mu_0NI}{2\\pi r}$.",
+    "**Ampere's circuital law:** $\\oint\\vec B\\cdot d\\vec l=\\mu_0I_{\\rm enc}$; applied to a straight wire (circle → $B=\\mu_0I/2\\pi r$), a solenoid ($B=\\mu_0nI$) and a toroid. The field inside a long solenoid is uniform and zero outside.",
+    "**Moving-coil galvanometer:** a coil of N turns, area A in a radial field B carries current I and experiences torque $\\tau=NABI$; the restoring spring torque $=k\\phi$ gives a deflection $\\phi=\\dfrac{NAB}{k}I$ — linear in I. **Current sensitivity** $=NAB/k$, **voltage sensitivity** $=NAB/kR$. Converting: **ammeter** = galvanometer ∥ low resistance shunt $S=\\dfrac{I_gG}{I-I_g}$; **voltmeter** = galvanometer + high resistance in series $R=\\dfrac{V}{I_g}-G$.",
+    "**Magnetic materials:** diamagnetic ($\\chi<0$, weakly repelled, water, Bi), paramagnetic ($\\chi>0$ small, weakly attracted, Al, Cu), ferromagnetic ($\\chi\\gg1$, strongly attracted, Fe, Ni, Co) — the last have domains and retain magnetism.",
+    "**Earth's magnetic field and uses:** the horizontal component $B_H$, dip angle δ with $\\tan\\delta=\\dfrac{B_V}{B_H}$; uses of magnetic effects — motors, loudspeakers, moving-coil meters, cyclotron, MRI, magnetic storage."
+  ],
+  "tables": [
+    {
+      "caption": "Magnetic field of standard configurations",
+      "headers": [
+        "Configuration",
+        "Formula",
+        "Depends on"
+      ],
+      "rows": [
+        [
+          "Infinite straight wire",
+          "B = μ₀I/(2πr)",
+          "1/r"
+        ],
+        [
+          "Centre of circular loop",
+          "B = μ₀NI/(2R)",
+          "1/R"
+        ],
+        [
+          "Long solenoid",
+          "B = μ₀nI",
+          "turn density, uniform"
+        ],
+        [
+          "Toroid",
+          "B = μ₀NI/(2πr)",
+          "1/r inside"
+        ],
+        [
+          "Moving charge",
+          "F = qvB sin θ",
+          "sin θ"
+        ],
+        [
+          "Current wire in field",
+          "F = BIL sin θ",
+          "sin θ"
+        ]
+      ]
+    },
+    {
+      "caption": "Galvanometer conversions",
+      "headers": [
+        "Task",
+        "Connection",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Ammeter",
+          "shunt S in parallel",
+          "S = I_gG/(I − I_g)"
+        ],
+        [
+          "Voltmeter",
+          "R in series",
+          "R = V/I_g − G"
+        ],
+        [
+          "Ideal ammeter",
+          "zero resistance",
+          "S → 0"
+        ],
+        [
+          "Ideal voltmeter",
+          "infinite resistance",
+          "R → ∞"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a magnetic-force / field numerical",
+      "steps": [
+        "Identify the geometry: charge in a field, wire in a field, or field of a current.",
+        "Use F = qvB sin θ, F = BIL sin θ or B = μ₀I/2πr as appropriate.",
+        "Watch the angle θ between v (or L) and B — sin 0 = 0, sin 90° = 1.",
+        "State the direction from the right-hand rule."
+      ]
+    },
+    {
+      "label": "Convert a galvanometer into an ammeter or voltmeter",
+      "steps": [
+        "For an ammeter put a low-resistance shunt S in parallel: S = I_gG/(I − I_g).",
+        "For a voltmeter put a high resistance R in series: R = V/I_g − G.",
+        "Check: the ammeter must have very low resistance; the voltmeter very high.",
+        "The deflection stays proportional to the current through the coil (φ ∝ I)."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Lorentz force on a moving charge — circular path in a uniform field",
+      "searchQuery": "charged particle circular motion magnetic field diagram class 12"
+    },
+    {
+      "caption": "Moving-coil galvanometer construction",
+      "searchQuery": "moving coil galvanometer diagram class 12 physics"
+    },
+    {
+      "caption": "Right-hand rule for the field of a straight current-carrying wire",
+      "searchQuery": "right hand thumb rule magnetic field straight wire diagram"
+    }
+  ],
+  "keyPoints": [
+    "Lorentz force F = qvB sin θ; no force when v ∥ B; does no work.",
+    "Radius r = mv/(qB), period T = 2πm/(qB).",
+    "Biot–Savart: straight wire B = μ₀I/(2πr); loop B = μ₀NI/(2R); solenoid B = μ₀nI.",
+    "Ampere's law: ∮B·dl = μ₀I_enc.",
+    "Galvanometer φ ∝ I; ammeter needs a shunt, voltmeter a series resistance."
+  ],
+  "formulas": [
+    "$\\vec F=q(\\vec v\\times\\vec B)$, $F=qvB\\sin\\theta$",
+    "$r=\\dfrac{mv}{qB}$, $T=\\dfrac{2\\pi m}{qB}$",
+    "$F=BIL\\sin\\theta$",
+    "$B=\\dfrac{\\mu_0I}{2\\pi r}$ (straight wire), $B=\\dfrac{\\mu_0NI}{2R}$ (loop)",
+    "$B=\\mu_0nI$ (solenoid)",
+    "$\\oint\\vec B\\cdot d\\vec l=\\mu_0I_{\\rm enc}$",
+    "$\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$",
+    "$\\tau=NABI$, $S=\\dfrac{I_gG}{I-I_g}$, $R=\\dfrac{V}{I_g}-G$"
+  ],
+  "examples": [
+    "An electron at 10⁶ m s⁻¹ in a 1 T field: $F=1.6\\times10^{-19}\\times10^{6}\\times1=1.6\\times10^{-13}$ N; $r=\\dfrac{9.1\\times10^{-31}\\times10^{6}}{1.6\\times10^{-19}\\times1}=5.7\\ \\mu\\text{m}$.",
+    "A 5 A wire 0.2 m long at 90° in 0.4 T: $F=BIL=0.4\\times5\\times0.2=0.4$ N.",
+    "Field at 10 cm from a 10 A wire: $B=\\dfrac{4\\pi\\times10^{-7}\\times10}{2\\pi\\times0.1}=2\\times10^{-5}$ T.",
+    "A solenoid with 1000 turns per metre carrying 2 A: $B=\\mu_0nI=4\\pi\\times10^{-7}\\times1000\\times2=2.51\\times10^{-3}$ T.",
+    "A galvanometer of G = 50 Ω, I_g = 1 mA as an ammeter to read 1 A: $S=\\dfrac{10^{-3}\\times50}{1-10^{-3}}=0.05\\ \\Omega$."
+  ],
+  "mcqs": [
+    "The magnetic force on a charge moving parallel to the magnetic field is: (a) maximum (b) zero (c) qvB (d) infinite — Answer: (b).",
+    "The SI unit of magnetic field is: (a) tesla (b) weber (c) henry (d) ohm — Answer: (a).",
+    "The magnetic field inside a long solenoid depends on: (a) its length only (b) the turn density and current (c) its diameter (d) the wire's resistance — Answer: (b).",
+    "A moving-coil galvanometer measures: (a) voltage (b) current (c) resistance (d) charge — Answer: (b).",
+    "Two parallel wires carrying current in the same direction: (a) attract each other (b) repel (c) do not interact (d) twist — Answer: (a)."
+  ]
+}

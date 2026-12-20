@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Elasticity (NEB numericals)",
+  "unitSlug": "elasticity",
+  "notes": [
+    "**Q1.** A force of $200\\ \\text{N}$ stretches a spring by $4\\ \\text{cm}$. Find the force constant.\n**Answer:** $k=\\dfrac{F}{\\ell}=\\dfrac{200}{0.04}=\\mathbf{5\\times10^{3}\\ \\text{N m}^{-1}}$.",
+    "**Q2.** A wire of length $2\\ \\text{m}$ and cross-section $2\\ \\text{mm}^{2}$ extends by $0.5\\ \\text{mm}$ under a load of $100\\ \\text{N}$. Find the stress and strain.\n**Answer:** $A=2\\times10^{-6}\\ \\text{m}^{2}$; stress $=\\dfrac{100}{2\\times10^{-6}}=\\mathbf{5\\times10^{7}\\ \\text{Pa}}$; strain $=\\dfrac{0.5\\times10^{-3}}{2}=\\mathbf{2.5\\times10^{-4}}$.",
+    "**Q3.** From Q2, find Young's modulus.\n**Answer:** $Y=\\dfrac{\\text{stress}}{\\text{strain}}=\\dfrac{5\\times10^{7}}{2.5\\times10^{-4}}=\\mathbf{2\\times10^{11}\\ \\text{Pa}}$.",
+    "**Q4.** A steel wire ($Y=2\\times10^{11}$ Pa) of length $1.5\\ \\text{m}$ and diameter $1\\ \\text{mm}$ is loaded with $5\\ \\text{kg}$. Find the extension.\n**Answer:** $A=\\dfrac{\\pi d^{2}}{4}=\\dfrac{\\pi(10^{-3})^{2}}{4}=7.85\\times10^{-7}\\ \\text{m}^{2}$; $\\ell=\\dfrac{FL}{AY}=\\dfrac{49\\times1.5}{7.85\\times10^{-7}\\times2\\times10^{11}}=\\mathbf{4.7\\times10^{-4}\\ \\text{m}}$.",
+    "**Q5.** Find the elastic potential energy stored in a wire of $k=2\\times10^{5}\\ \\text{N m}^{-1}$ stretched by $3\\ \\text{mm}$.\n**Answer:** $W=\\tfrac12k\\ell^{2}=\\tfrac12\\times2\\times10^{5}\\times(3\\times10^{-3})^{2}=\\mathbf{0.9\\ \\text{J}}$.",
+    "**Q6.** A wire of $k=5\\times10^{4}\\ \\text{N m}^{-1}$ stretched $2\\ \\text{mm}$ — find the energy density if its volume is $1\\times10^{-5}\\ \\text{m}^{3}$.\n**Answer:** $W=\\tfrac12(5\\times10^{4})(2\\times10^{-3})^{2}=0.1\\ \\text{J}$; $u=\\dfrac{0.1}{10^{-5}}=\\mathbf{1\\times10^{4}\\ \\text{J m}^{-3}}$.",
+    "**Q7.** Water at $10^{5}\\ \\text{Pa}$ has $B=2.2\\times10^{9}\\ \\text{Pa}$. Find the fractional volume decrease.\n**Answer:** $\\dfrac{\\Delta V}{V}=\\dfrac{\\Delta p}{B}=\\dfrac{10^{5}}{2.2\\times10^{9}}=\\mathbf{4.5\\times10^{-5}}$.",
+    "**Q8.** A cube of side $10\\ \\text{cm}$ shears by $0.02\\ \\text{rad}$ under $200\\ \\text{N}$ on a face. Find the shear modulus.\n**Answer:** $A=0.01\\ \\text{m}^{2}$; $\\eta=\\dfrac{F}{A\\theta}=\\dfrac{200}{0.01\\times0.02}=\\mathbf{1\\times10^{6}\\ \\text{Pa}}$.",
+    "**Q9.** A wire's length increases 0.2% while its diameter decreases 0.04%. Find Poisson's ratio.\n**Answer:** $\\sigma=\\dfrac{0.04\\%}{0.2\\%}=\\mathbf{0.2}$.",
+    "**Q10.** A wire breaks under a load of $500\\ \\text{N}$ with cross-section $2.5\\times10^{-7}\\ \\text{m}^{2}$. Find the breaking stress.\n**Answer:** $\\text{stress}=\\dfrac{500}{2.5\\times10^{-7}}=\\mathbf{2\\times10^{9}\\ \\text{Pa}}$.",
+    "**Q11.** A rubber band ($Y=1\\times10^{6}$ Pa) and a steel wire ($Y=2\\times10^{11}$ Pa) of the same length and area carry the same stress. Compare the strains.\n**Answer:** $\\epsilon_{\\rm rubber}=\\dfrac{\\sigma}{10^{6}}$, $\\epsilon_{\\rm steel}=\\dfrac{\\sigma}{2\\times10^{11}}$ — the rubber stretches $\\mathbf{2\\times10^{5}}$ times more.",
+    "**Q12.** If a wire's radius is doubled, by what factor does its extension change for the same load and length?\n**Answer:** $A\\propto r^{2}\\Rightarrow A$ becomes 4×, so $\\ell\\propto1/A$ becomes $\\mathbf{1/4}$ of the original extension."
+  ],
+  "confusion": [
+    "❌ 'Using the radius for the area when the diameter is given.' ✅ A = πd²/4.",
+    "❌ 'Stress and strain have the same unit.' ✅ Strain is dimensionless (ratio of lengths).",
+    "❌ 'Elastic limit and breaking point are the same.' ✅ Elastic limit is where permanent deformation begins; fracture occurs much later."
+  ],
+  "keyPoints": [
+    "Stress uses the cross-sectional area in m² (1 mm² = 10⁻⁶ m²).",
+    "Extension ∝ length and inversely ∝ area and Y.",
+    "Area under the load–extension graph = energy stored."
+  ],
+  "formulas": [
+    "$Y=\\dfrac{FL}{A\\ell}$",
+    "$A=\\dfrac{\\pi d^{2}}{4}$",
+    "$W=\\tfrac12k\\ell^{2}$",
+    "$B=\\dfrac{\\Delta p}{\\Delta V/V}$"
+  ],
+  "practiceQuestions": [
+    "A 2 m wire stretches 1 mm under 50 N; its area is 1 mm². Find Y.",
+    "How much energy is stored in a spring of k = 200 N m⁻¹ stretched 5 cm?",
+    "Show that the compressibility of water is about 4.5×10⁻¹⁰ Pa⁻¹ if B = 2.2×10⁹ Pa."
+  ],
+  "examNotes": [
+    "Write Y = FL/(Aℓ) and substitute; show the area conversion explicitly.",
+    "For energy density questions divide by volume only in the final step."
+  ],
+  "summary": "Twelve NEB-style numericals on Hooke's law, stress, strain, Young's modulus, bulk modulus, Poisson's ratio and elastic potential energy."
+}

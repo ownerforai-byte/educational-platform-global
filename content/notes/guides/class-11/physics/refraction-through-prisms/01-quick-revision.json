@@ -1,0 +1,14 @@
+{
+  "title": "Quick Revision — Refraction through Prisms",
+  "notes": [
+    "- **Prism relations:** $r_1+r_2=A$; $\\delta=i+e-A$; hence $i+e=A+\\delta$.",
+    "- **Minimum deviation:** the ray passes symmetrically, parallel to the base; $i=e$, $r_1=r_2=\\dfrac A2$, $i=\\dfrac{A+\\delta_m}{2}$.",
+    "- **Prism formula:** $n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$ — valid **only** at minimum deviation; the standard laboratory method with a spectrometer.",
+    "- **Thin prism:** $\\delta=(n-1)A$; deviation is independent of the angle of incidence for small A.",
+    "- **Deviation curve:** δ against i is U-shaped with a single minimum; the two branches correspond to the reversible paths of the same ray.",
+    "- **Dispersion:** $n_v>n_r$ so violet bends most; angular dispersion $= (n_v-n_r)A$ for a thin prism; dispersive power $\\omega=\\dfrac{n_v-n_r}{n_y-1}$.",
+    "- **At the faces:** $n_1\\sin i=n\\sin r_1$ and $n\\sin r_2=n_2\\sin e$; use the general Snell law at each face if the surrounding medium is not air.",
+    "- **Exam trap:** the prism formula cannot be used unless minimum deviation is stated; if only i and A are given, work face by face.",
+    "- **Reversibility:** if the ray is reversed, the path retraces itself — so the value of e at one setting is the i of the reverse setting."
+  ]
+}

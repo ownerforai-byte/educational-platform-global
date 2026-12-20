@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Rate of Heat Flow",
+  "notes": [
+    "- **Conduction (Fourier's law):** $\\dfrac{Q}{t}=kA\\dfrac{\\theta_1-\\theta_2}{L}$; k in W m⁻¹ K⁻¹. Steady state → **linear** temperature drop along a uniform rod.",
+    "- **Composite slabs in series:** thermal resistance $R=\\dfrac{L}{kA}$ adds; the same heat current passes each layer and the slab with lower k has the steeper drop.",
+    "- **Searle's method** measures k of a metal bar by finding the heat conducted in steady state from the heating rate of the calorimeter water.",
+    "- **Convection:** natural (density-driven, rate ∝ (ΔT)^{5/4}) and forced (fan/pump). Sea breeze, monsoon, radiator and engine cooling are all convection.",
+    "- **Radiation:** needs no medium; a black body (e = 1) is the perfect absorber/emitter; a shiny surface has low e.",
+    "- **Stefan–Boltzmann:** emission $e\\sigma AT^{4}$, net loss $e\\sigma A(T^{4}-T_0^{4})$, $\\sigma=5.67\\times10^{-8}$; T must be in **kelvin**.",
+    "- **Wien's law:** $\\lambda_{\\max}T=2.898\\times10^{-3}$ m K — hotter bodies peak at shorter wavelengths (red → white → blue).",
+    "- **Thermos flask:** vacuum blocks conduction and convection; silvered walls block radiation; the cork lid stops evaporation.",
+    "- **Exam trap:** in Stefan's law the temperature must be absolute (K). Using °C gives nonsense and is the commonest error.",
+    "- **Ratio tricks:** for the same body, $\\dfrac{P_1}{P_2}=\\left(\\dfrac{T_1}{T_2}\\right)^{4}$; doubling T multiplies the radiated power by 16."
+  ]
+}

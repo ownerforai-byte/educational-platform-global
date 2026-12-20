@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — designing an achromatic doublet",
+  "unitSlug": "dispersion",
+  "topicSlug": "achromatism-and-its-applications",
+  "topicTitle": "Achromatism and its applications",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A convex crown lens of focal length $+30\\ \\text{cm}$ with dispersive power $0.017$ is to be combined with a concave flint lens of dispersive power $0.034$ so that the pair is achromatic. Find (a) the focal length of the flint lens and (b) the focal length of the combination.",
+    "**Given →** $f_1=+30\\ \\text{cm}$, $\\omega_1=0.017$, $\\omega_2=0.034$.",
+    "**Formula →** achromatism $\\dfrac{\\omega_1}{f_1}+\\dfrac{\\omega_2}{f_2}=0$; combination $\\dfrac1F=\\dfrac1{f_1}+\\dfrac1{f_2}$.",
+    "**Working (a) →** $\\dfrac{0.017}{30}+\\dfrac{0.034}{f_2}=0\\Rightarrow f_2=-\\dfrac{0.034\\times30}{0.017}=-60\\ \\text{cm}$.\n**Working (b) →** $\\dfrac1F=\\dfrac{1}{30}+\\dfrac{1}{-60}=\\dfrac{2-1}{60}=\\dfrac{1}{60}\\Rightarrow F=+60\\ \\text{cm}$.",
+    "**Answer →** the flint lens must be **concave** with $f_2=\\mathbf{-60\\ \\text{cm}}$; the achromatic combination has $F=\\mathbf{+60\\ \\text{cm}}$ (still converging, but weaker than the crown lens alone).",
+    "**Comment →** the two glasses must have *different dispersive powers* — a pair from the same glass would simply cancel both power and dispersion. That is why achromatic doublets use crown + flint."
+  ],
+  "type": "example",
+  "order": 2
+}

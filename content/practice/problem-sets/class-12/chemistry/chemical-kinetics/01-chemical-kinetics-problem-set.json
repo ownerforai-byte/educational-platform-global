@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Chemical Kinetics (NEB numericals)",
+  "unitSlug": "chemical-kinetics",
+  "notes": [
+    "**Q1.** A first order reaction has $k=0.0693\\ \\text{min}^{-1}$. Find its half-life.\n**Answer:** $t_{1/2}=\\dfrac{0.693}{k}=\\dfrac{0.693}{0.0693}=\\mathbf{10\\ \\text{min}}$.",
+    "**Q2.** For the reaction in Q1, find the time required for 75% completion.\n**Answer:** 75% complete = 25% left = 2 half-lives $=\\mathbf{20\\ \\text{min}}$.",
+    "**Q3.** A first order reaction is 50% complete in 30 min. Find $k$ in s⁻¹.\n**Answer:** $k=\\dfrac{0.693}{t_{1/2}}=\\dfrac{0.693}{1800\\ \\text{s}}=\\mathbf{3.85\\times10^{-4}\\ \\text{s}^{-1}}$.",
+    "**Q4.** For a first order reaction, $[A]$ falls from 0.10 M to 0.025 M in 40 min. Find $k$.\n**Answer:** 0.10 → 0.025 is 3 half-lives, so $t_{1/2}=40/3=13.3$ min; $k=\\dfrac{0.693}{13.3}=\\mathbf{0.052\\ \\text{min}^{-1}}$.",
+    "**Q5.** In a zero order reaction $[A]$ falls from 1.0 M to 0.8 M in 10 min. Find the rate constant.\n**Answer:** $[A]=[A]_0-kt\\Rightarrow k=\\dfrac{1.0-0.8}{10}=\\mathbf{0.02\\ mol\\ L^{-1}\\ min^{-1}}$.",
+    "**Q6.** The rate constant of a reaction is $3.0\\times10^{-4}\\ \\text{s}^{-1}$. What percentage of a first order sample decomposes in 30 min?\n**Answer:** $kt=3.0\\times10^{-4}\\times1800=0.54$; $[A]/[A]_0=e^{-0.54}=0.583$ → decomposed $=\\mathbf{41.7\\%}$.",
+    "**Q7.** For which order of reaction do these units of $k$ belong: (a) mol L⁻¹ s⁻¹, (b) s⁻¹, (c) L mol⁻¹ s⁻¹?\n**Answer:** (a) zero order, (b) **first order**, (c) **second order** — the units of $k$ fix the order.",
+    "**Q8.** $k$ of a reaction doubles when temperature rises from 298 K to 308 K. Find $E_a$ ($R=8.314$ J K⁻¹ mol⁻¹).\n**Answer:** $\\ln 2=\\dfrac{E_a}{8.314}\\left(\\dfrac1{298}-\\dfrac1{308}\\right)=\\dfrac{E_a}{8.314}\\times1.089\\times10^{-4}$ → $E_a=\\dfrac{0.693\\times8.314}{1.089\\times10^{-4}}=\\mathbf{5.29\\times10^{4}\\ \\text{J mol}^{-1}=52.9\\ \\text{kJ mol}^{-1}}$.",
+    "**Q9.** A reaction has $E_a=50\\ \\text{kJ mol}^{-1}$ and $A=1.0\\times10^{13}\\ \\text{s}^{-1}$. Find $k$ at 300 K.\n**Answer:** $k=Ae^{-E_a/RT}=10^{13}\\times e^{-50000/(8.314\\times300)}=10^{13}\\times e^{-20.04}=\\mathbf{1.98\\times10^{4}\\ \\text{s}^{-1}}$.",
+    "**Q10.** A plot of $\\ln[A]$ against time is a straight line with slope $-4.0\\times10^{-3}\\ \\text{s}^{-1}$. State the order, find $k$ and $t_{1/2}$.\n**Answer:** Straight $\\ln[A]$–$t$ line → **first order**; $k=\\mathbf{4.0\\times10^{-3}\\ \\text{s}^{-1}}$; $t_{1/2}=0.693/k=\\mathbf{173\\ \\text{s}}$."
+  ],
+  "confusion": [
+    "❌ 'Getting the order from the balanced equation.' ✅ Order comes only from experimental data; stoichiometric coefficients give it for elementary steps only.",
+    "❌ 'Using t½ = 0.693/k for every reaction.' ✅ That expression is valid only for first order; zero and second order half-lives depend on [A]₀.",
+    "❌ 'Using Celsius in the Arrhenius equation.' ✅ Temperature must be in kelvin (K = °C + 273)."
+  ],
+  "keyPoints": [
+    "First order: ln[A] vs t straight line, slope −k; t½ = 0.693/k.",
+    "Units of k identify the order instantly.",
+    "Two-temperature Arrhenius form finds Ea; keep T in kelvin.",
+    "Completion percentages convert neatly through half-life multiples for first order."
+  ],
+  "formulas": [
+    "$k=\\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]}$",
+    "$t_{1/2}=\\dfrac{0.693}{k}$",
+    "$\\ln\\dfrac{k_2}{k_1}=\\dfrac{E_a}{R}\\left(\\dfrac1{T_1}-\\dfrac1{T_2}\\right)$"
+  ],
+  "practiceQuestions": [
+    "A first order reaction has t½ = 20 min. What fraction remains after 60 min?",
+    "For 2N₂O₅ → 4NO₂ + O₂, [N₂O₅] drops from 0.05 M to 0.01 M in 60 min (first order). Find k.",
+    "Why does a catalyst not change ΔH of a reaction?"
+  ],
+  "examNotes": [
+    "Always state which integrated rate law you are using before substituting.",
+    "Check that temperatures are in kelvin and that % completion is converted to [A]₀/[A] before using the log formula."
+  ],
+  "summary": "Ten NEB-style numericals on rate laws, integrated equations, half-lives and activation energy."
+}

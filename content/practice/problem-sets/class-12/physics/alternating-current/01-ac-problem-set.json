@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Alternating Current (Class 12, NEB numericals)",
+  "unitSlug": "alternating-current",
+  "notes": [
+    "**Q1.** An AC current has a peak value of 10 A. Find its rms value.\n**Answer:** $I_{\\rm rms}=\\dfrac{10}{\\sqrt2}=\\mathbf{7.07\\ \\text{A}}$.",
+    "**Q2.** Find the peak value of a 230 V rms supply.\n**Answer:** $V_0=230\\sqrt2=\\mathbf{325\\ \\text{V}}$.",
+    "**Q3.** Find the reactance of a 0.25 H inductor at 50 Hz.\n**Answer:** $X_L=2\\pi\\times50\\times0.25=\\mathbf{78.5\\ \\Omega}$.",
+    "**Q4.** Find the reactance of a 10 µF capacitor at 60 Hz.\n**Answer:** $X_C=\\dfrac{1}{2\\pi\\times60\\times10^{-5}}=\\mathbf{265\\ \\Omega}$.",
+    "**Q5.** A series LCR circuit has R = 40 Ω, X_L = 100 Ω, X_C = 70 Ω. Find Z and the phase angle.\n**Answer:** $Z=\\sqrt{1600+900}=50\\ \\Omega$; $\\tan\\phi=\\dfrac{30}{40}=0.75\\Rightarrow\\phi=\\mathbf{36.9°}$ (voltage leads).",
+    "**Q6.** From Q5, find the current for a 100 V rms supply and the power dissipated.\n**Answer:** $I=\\dfrac{100}{50}=2\\ \\text{A}$; $P=I^{2}R=4\\times40=\\mathbf{160\\ \\text{W}}$; power factor $=\\cos36.9°=0.8$.",
+    "**Q7.** Find the resonant frequency of L = 0.1 H and C = 10 µF.\n**Answer:** $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}=\\dfrac{1}{2\\pi\\sqrt{10^{-6}}}=\\dfrac{1}{2\\pi\\times10^{-3}}=\\mathbf{159\\ \\text{Hz}}$.",
+    "**Q8.** A transformer with 1100 primary turns and 220 V input delivers 12 V. Find the secondary turns.\n**Answer:** $N_s=N_p\\dfrac{V_s}{V_p}=1100\\times\\dfrac{12}{220}=\\mathbf{60\\ \\text{turns}}$.",
+    "**Q9.** A transformer steps 220 V down to 22 V and supplies 2 A. Find the primary current (ideal).\n**Answer:** $I_p=\\dfrac{V_sI_s}{V_p}=\\dfrac{22\\times2}{220}=\\mathbf{0.2\\ \\text{A}}$.",
+    "**Q10.** A 100 W lamp runs on 220 V rms AC. Find the rms current and the resistance of the filament.\n**Answer:** $I=\\dfrac PV=\\dfrac{100}{220}=\\mathbf{0.45\\ \\text{A}}$; $R=\\dfrac{V^{2}}{P}=\\dfrac{48400}{100}=\\mathbf{484\\ \\Omega}$."
+  ],
+  "confusion": [
+    "❌ 'Using peak values in P = VI.' ✅ Use rms values: P = V_rms I_rms cos φ.",
+    "❌ 'Forgetting that X_C uses ωC in the denominator.' ✅ X_C = 1/(ωC).",
+    "❌ 'Thinking resonance occurs when X_L = R.' ✅ Resonance is X_L = X_C."
+  ],
+  "keyPoints": [
+    "V_rms = V₀/√2 ≈ 0.707 V₀.",
+    "Z = √(R² + (X_L − X_C)²); at resonance Z = R.",
+    "Transformer: V_s/V_p = N_s/N_p = I_p/I_s."
+  ],
+  "formulas": [
+    "$Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$",
+    "$f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$",
+    "$P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi$",
+    "$\\dfrac{N_s}{N_p}=\\dfrac{V_s}{V_p}$"
+  ],
+  "practiceQuestions": [
+    "A 5 µF capacitor is connected to 50 Hz, 100 V rms — find the rms current.",
+    "Find the resonant frequency for L = 2 H and C = 2 µF.",
+    "Why is the power factor of a pure inductor zero?"
+  ],
+  "examNotes": [
+    "Draw the phasor diagram for any LCR problem.",
+    "State whether the circuit is inductive or capacitive from the sign of X_L − X_C."
+  ],
+  "summary": "Ten NEB-style numericals on rms values, reactance, series LCR impedance, resonance, power factor and transformers."
+}

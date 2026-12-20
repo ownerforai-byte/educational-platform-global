@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Biomolecules (NEB numericals)",
+  "unitSlug": "biomolecules",
+  "notes": [
+    "**Qn.** Calculate the molar mass of glucose (C₆H₁₂O₆) and of sucrose (C₁₂H₂₂O₁₁) using C = 12, H = 1, O = 16.\n**Answer:** Glucose: $6(12) + 12(1) + 6(16) = 72 + 12 + 96 = \\mathbf{180\\ g\\ mol^{-1}}$. Sucrose: $12(12) + 22(1) + 11(16) = 144 + 22 + 176 = \\mathbf{342\\ g\\ mol^{-1}}$.",
+    "**Qn.** On complete hydrolysis, 34.2 g of sucrose gives glucose and fructose. What total mass of monosaccharide is formed (Mᵣ = 180)?\n**Answer:** $n(\\text{sucrose}) = 34.2/342 = 0.1$ mol → 0.1 mol glucose + 0.1 mol fructose = 0.2 mol total. Mass $= 0.2 \\times 180 = \\mathbf{36\\ g}$ — the extra 1.8 g beyond the sucrose mass is the water added during hydrolysis.",
+    "**Qn.** What mass of glucose is obtained by complete hydrolysis of 81 g of starch $(C_6H_{10}O_5)_n$?\n**Answer:** Anhydroglucose unit Mᵣ $= 6(12)+10(1)+5(16) = 162$. Moles of units $= 81/162 = 0.5$ mol → glucose $= 0.5 \\times 180 = \\mathbf{90\\ g}$.",
+    "**Qn.** A sugar gives a red precipitate with Fehling's solution. Name the precipitate and explain why sucrose gives no such test.\n**Answer:** The precipitate is $\\mathbf{Cu_2O}$ (red copper(I) oxide). Sucrose has no free anomeric carbon — both anomeric carbons are locked in the glycosidic bond — so it cannot open to a free aldehyde/keto form and is **non-reducing**.",
+    "**Qn.** How many peptide bonds are present in a peptide chain of 10 amino acids, and how many water molecules are released during its formation?\n**Answer:** Peptide bonds $= n - 1 = 10 - 1 = \\mathbf{9}$; water released $= \\mathbf{9}$ molecules (Mᵣ lost $= 9 \\times 18 = 162$ g per mole of decapeptide formed).",
+    "**Qn.** Write the zwitterion of glycine (R = H) and state its net charge at pH 1, at its isoelectric point and at pH 11.\n**Answer:** Zwitterion: $^{+}H_3N-CH_2-COO^{-}$. At pH 1: $^{+}H_3N-CH_2-COOH$, net $\\mathbf{+1}$. At pI: zwitterion, net $\\mathbf{0}$. At pH 11: $H_2N-CH_2-COO^{-}$, net $\\mathbf{-1}$.",
+    "**Qn.** An enzyme's activity is 45% of maximum at 20 °C and 100% at 37 °C. Explain the shape of the activity–temperature curve and what happens at 80 °C.\n**Answer:** Below the optimum (~37 °C) the rate rises with kinetic energy and collision frequency; above it, hydrogen bonds break, the active site loses its shape (**denaturation**), and the rate falls sharply. At 80 °C activity is **zero and irreversible** — cooling cannot restore it — unlike 0 °C where activity is near zero but fully recoverable.",
+    "**Qn.** A disaccharide (Mᵣ = 342) is non-reducing and hydrolyses to give two products each with Mᵣ = 180, one of which is fructose. Identify it and name the hydrolysis product mixture.\n**Answer:** The sugar is **sucrose** (α-glucose + β-fructose). Hydrolysis gives **invert sugar**, an equimolar mixture of glucose and fructose, which is reducing (levorotation is the classic observation).",
+    "**Qn.** 18 g of invert sugar (equimolar glucose + fructose, each Mᵣ = 180) is analysed. What mass of glucose does it contain?\n**Answer:** Total moles of monosaccharide $= 18/180 = 0.1$ mol, split equally → 0.05 mol glucose $= 0.05 \\times 180 = \\mathbf{9\\ g}$ (and 9 g fructose).",
+    "**Qn.** A double-stranded DNA sample contains 30% adenine. Find the percentages of thymine, guanine and cytosine.\n**Answer:** By complementary base pairing A = T = **30%**. Remaining $= 100 - 60 = 40\\%$, shared equally by G and C: G = C = **20% each**."
+  ],
+  "confusion": [
+    "❌ 'All disaccharides are reducing sugars.' ✅ Sucrose is non-reducing; only sugars with a free anomeric carbon (glucose, maltose, lactose) reduce Fehling's/Tollens'.",
+    "❌ 'Denaturation destroys the amino acid sequence of a protein.' ✅ Denaturation destroys secondary/tertiary structure and activity; the primary sequence (peptide bonds) remains intact.",
+    "❌ 'Starch and cellulose are the same because both are glucose polymers.' ✅ Starch uses α-glycosidic links (digestible); cellulose uses β-glycosidic links (indigestible dietary fibre)."
+  ],
+  "keyPoints": [
+    "Molar masses: glucose 180, sucrose 342, anhydroglucose unit 162.",
+    "Reducing sugars give red Cu₂O with Fehling's and a silver mirror with Tollens'.",
+    "Peptide bonds = amino acids − 1; water released equals the number of peptide bonds.",
+    "Enzyme activity peaks near 37 °C and is irreversibly lost above about 50 °C."
+  ],
+  "formulas": [
+    "$M_r = \\sum (n_i \\times A_r)$",
+    "$(C_6H_{10}O_5)_n + nH_2O \\rightarrow nC_6H_{12}O_6$",
+    "$n = \\dfrac{\\text{mass}}{M_r}$"
+  ],
+  "practiceQuestions": [
+    "Calculate the mass of glucose produced by complete hydrolysis of 81 g of starch.",
+    "Explain, using Haworth structures, why sucrose is non-reducing but maltose is reducing.",
+    "A protein contains 20 amino acids in one chain. How many peptide bonds and how many water molecules are involved in its formation?"
+  ],
+  "examNotes": [
+    "Show the molar-mass sum (C = 12, H = 1, O = 16) before giving the numerical answer.",
+    "For hydrolysis questions remember the water mass added: 342 g sucrose + 18 g water → 360 g of monosaccharides."
+  ],
+  "summary": "Ten NEB-style numericals on molar masses, hydrolysis stoichiometry, reducing-sugar tests, peptide bonds, zwitterions, enzyme temperature behaviour and DNA base percentages."
+}

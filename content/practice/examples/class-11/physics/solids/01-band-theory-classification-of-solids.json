@@ -1,0 +1,16 @@
+{
+  "title": "Worked example-style analysis — classifying solids with band theory",
+  "unitSlug": "solids",
+  "topicSlug": "difference-between-metals-insulators-and-semiconductors-using-band-theory",
+  "topicTitle": "Difference between metals, insulators and semiconductors using band theory",
+  "relevance": 90,
+  "notes": [
+    "**Question:** The forbidden energy gaps of three solids are $X$: 0.0 eV (bands overlap), $Y$: 1.1 eV, $Z$: 5.5 eV. (a) Classify each. (b) Which one will have a high conductivity that *decreases* on heating? (c) Which behaves as a good insulator at 300 K? (d) Which could be used to make a thermistor?",
+    "**Given →** $E_g(X)=0$ eV, $E_g(Y)=1.1$ eV (silicon), $E_g(Z)=5.5$ eV (diamond).",
+    "**Reasoning →** the thermal energy available at room temperature is $k_BT\\approx0.026$ eV.",
+    "**Working →** $X$: no gap, free electrons available → **metal/conductor**. $Y$: small gap 1.1 eV, a few electrons thermally excited → **semiconductor**. $Z$: huge gap, essentially no electron can cross at 300 K → **insulator**.",
+    "**Answer →** (a) X conductor, Y semiconductor, Z insulator; (b) X (metal — lattice scattering increases with T, so resistance rises); (c) Z (diamond); (d) Y, since its resistance falls sharply with temperature — ideal for a thermistor."
+  ],
+  "type": "example",
+  "order": 1
+}

@@ -1,0 +1,138 @@
+{
+  "title": "Alternating Current — AC through R, L, C, LCR Resonance, Power Factor and the Transformer",
+  "confusion": [
+    "❌ 'In an inductor the current leads the voltage.' ✅ In a pure inductor the **voltage leads the current** by 90° (current lags).",
+    "❌ 'In a capacitor the voltage leads the current.' ✅ In a pure capacitor the **current leads the voltage** by 90°.",
+    "❌ 'The rms value of AC equals the peak value.' ✅ $V_{\\rm rms}=\\dfrac{V_0}{\\sqrt2}=0.707V_0$.",
+    "❌ 'A transformer increases power.' ✅ A transformer conserves power ($V_pI_p=V_sI_s$) and steps up voltage only at the cost of current.",
+    "❌ 'At resonance the impedance is maximum.' ✅ At resonance $X_L=X_C$, the impedance $Z=R$ is **minimum** and the current maximum."
+  ],
+  "notes": [
+    "**Alternating current:** $I=I_0\\sin\\omega t$, $V=V_0\\sin\\omega t$ with $\\omega=2\\pi f$; **rms (virtual) values** $I_{\\rm rms}=\\dfrac{I_0}{\\sqrt2}$, $V_{\\rm rms}=\\dfrac{V_0}{\\sqrt2}$ — the DC values that would give the same heating. Average over a cycle is zero.",
+    "**AC through a resistor:** current and voltage are in phase; $I_{\\rm rms}=\\dfrac{V_{\\rm rms}}{R}$; power dissipated $P=V_{\\rm rms}I_{\\rm rms}$. **Inductive reactance** $X_L=\\omega L$ — in a pure inductor the current lags the voltage by 90° and averages no power. **Capacitive reactance** $X_C=\\dfrac{1}{\\omega C}$ — the current leads by 90°, also zero average power.",
+    "**LC oscillations:** energy oscillates between the electric field of the capacitor and the magnetic field of the inductor; natural frequency $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$ (Thomson's formula) — undamped only if R = 0.",
+    "**LCR series circuit:** impedance $Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$; $I_{\\rm rms}=\\dfrac{V_{\\rm rms}}{Z}$; the phase angle $\\tan\\phi=\\dfrac{X_L-X_C}{R}$ — the voltage leads the current if $X_L>X_C$ (inductive) and lags if $X_C>X_L$ (capacitive).",
+    "**Resonance:** when $X_L=X_C$, i.e. $\\omega_0=\\dfrac1{\\sqrt{LC}}$, $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$ — the impedance is minimum ($Z=R$), current maximum, phase angle zero, power factor unity. The resonance curve is sharp for small R (high Q factor $\\dfrac{\\omega_0L}{R}$).",
+    "**Power in AC:** $P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi$, where $\\cos\\phi=\\dfrac{R}{Z}$ is the **power factor**; it is 1 for a purely resistive circuit and 0 for a purely inductive or capacitive one. **Wattless current** flows when $\\phi=90°$.",
+    "**Transformer:** a device that changes an alternating voltage using mutual induction. **Step-up:** $N_s>N_p$, $V_s>V_p$; **step-down:** $N_s<N_p$. Relations: $\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}=\\dfrac{I_p}{I_s}$ and $V_pI_p=V_sI_s$ (ideal). **Losses and remedies:** copper loss $I^2R$ (thick wires), eddy-current loss (laminated core), hysteresis loss (soft iron core), flux leakage (tight winding); efficiency 95–99%."
+  ],
+  "tables": [
+    {
+      "caption": "AC through R, L and C (pure elements)",
+      "headers": [
+        "Element",
+        "Reactance",
+        "Phase relation",
+        "Average power"
+      ],
+      "rows": [
+        [
+          "Resistor",
+          "R",
+          "in phase",
+          "V_rms I_rms"
+        ],
+        [
+          "Inductor",
+          "X_L = ωL",
+          "V leads I by 90°",
+          "0"
+        ],
+        [
+          "Capacitor",
+          "X_C = 1/ωC",
+          "I leads V by 90°",
+          "0"
+        ]
+      ]
+    },
+    {
+      "caption": "Transformer relations",
+      "headers": [
+        "Quantity",
+        "Ideal relation"
+      ],
+      "rows": [
+        [
+          "Voltage ratio",
+          "V_s/V_p = N_s/N_p"
+        ],
+        [
+          "Current ratio",
+          "I_s/I_p = N_p/N_s"
+        ],
+        [
+          "Power",
+          "V_pI_p = V_sI_s (100% efficient)"
+        ],
+        [
+          "Efficiency",
+          "η = (V_sI_s)/(V_pI_p) × 100%"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve an LCR series circuit numerical",
+      "steps": [
+        "Compute X_L = ωL and X_C = 1/(ωC) with ω = 2πf.",
+        "Z = √(R² + (X_L − X_C)²).",
+        "I_rms = V_rms/Z; phase tan φ = (X_L − X_C)/R.",
+        "P = V_rms I_rms cos φ = I²R; resonance when X_L = X_C."
+      ]
+    },
+    {
+      "label": "Work with a transformer",
+      "steps": [
+        "Use V_s/V_p = N_s/N_p = I_p/I_s.",
+        "Convert rms values if the problem gives peak values (V_0/√2).",
+        "Efficiency η = output/input × 100%; for a loss question compute the difference.",
+        "Classify as step-up or step-down from the turn ratio."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Phasor diagram for a series LCR circuit",
+      "searchQuery": "LCR series circuit phasor diagram class 12 physics"
+    },
+    {
+      "caption": "Resonance curve of an LCR series circuit — sharp peak at f₀",
+      "searchQuery": "LCR series resonance curve graph class 12"
+    },
+    {
+      "caption": "Transformer construction with primary and secondary coils on a laminated core",
+      "searchQuery": "transformer construction diagram step-up step-down"
+    }
+  ],
+  "keyPoints": [
+    "V_rms = V₀/√2 ≈ 0.707 V₀.",
+    "X_L = ωL, X_C = 1/ωC, Z = √(R² + (X_L − X_C)²).",
+    "Resonance: f₀ = 1/(2π√(LC)); Z_min = R, current maximum.",
+    "Power factor cos φ = R/Z; P = V_rmsI_rms cos φ.",
+    "Transformer: V_s/V_p = N_s/N_p = I_p/I_s; power is conserved."
+  ],
+  "formulas": [
+    "$I=I_0\\sin\\omega t$, $I_{\\rm rms}=\\dfrac{I_0}{\\sqrt2}$",
+    "$X_L=\\omega L$, $X_C=\\dfrac{1}{\\omega C}$",
+    "$Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$, $\\tan\\phi=\\dfrac{X_L-X_C}{R}$",
+    "$f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$",
+    "$P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi$, $\\cos\\phi=\\dfrac RZ$",
+    "$\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}=\\dfrac{I_p}{I_s}$"
+  ],
+  "examples": [
+    "A 230 V rms supply has peak value $V_0=230\\sqrt2=325$ V.",
+    "A 2 µF capacitor across 50 Hz: $X_C=\\dfrac{1}{2\\pi\\times50\\times2\\times10^{-6}}=1592\\ \\Omega$.",
+    "A 0.5 H inductor at 50 Hz: $X_L=2\\pi\\times50\\times0.5=157\\ \\Omega$.",
+    "LCR series: R = 30 Ω, X_L = 50 Ω, X_C = 10 Ω → Z = √(900 + 1600) = 50 Ω; cos φ = 30/50 = 0.6.",
+    "Transformer: 220 V primary with 1100 turns, 500 turns on the secondary → $V_s=220\\times\\dfrac{500}{1100}=100$ V."
+  ],
+  "mcqs": [
+    "The rms value of an alternating current of peak value I₀ is: (a) I₀ (b) I₀/√2 (c) I₀√2 (d) 2I₀ — Answer: (b).",
+    "In a purely inductive AC circuit, the current: (a) leads the voltage by 90° (b) lags by 90° (c) is in phase (d) leads by 45° — Answer: (b).",
+    "At resonance in a series LCR circuit, the impedance is: (a) maximum (b) minimum and equal to R (c) zero (d) infinite — Answer: (b).",
+    "The power factor of a purely capacitive circuit is: (a) 1 (b) 0 (c) 0.5 (d) ∞ — Answer: (b).",
+    "A step-up transformer: (a) increases voltage and current (b) increases voltage and decreases current (c) decreases both (d) increases power — Answer: (b)."
+  ]
+}

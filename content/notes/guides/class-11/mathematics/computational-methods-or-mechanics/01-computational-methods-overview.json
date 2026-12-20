@@ -1,0 +1,35 @@
+{
+  "title": "Computational Methods or Mechanics (XI) — Overview Notes",
+  "unitSlug": "computational-methods-or-mechanics",
+  "topicSlug": "numerical-computation",
+  "topicTitle": "Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** two numerical ideas (finding roots, computing integrals) plus the optional mechanics track (statics and dynamics) — each a direct application of calculus to computation.",
+    "**Root finding:** bisection is the 'safe' method (always converges when a sign change brackets a root, but slowly); Newton-Raphson is the 'fast' method (quadratic convergence but can jump away when $f'$ is near zero). Exams typically ask for 2–3 iterations of either.",
+    "**Numerical integration:** the trapezoidal rule and Simpson's rule approximate area; Simpson 1/3 is the default when $n$ is even because its error order is two powers of $h$ better. Always tabulate ordinates carefully: one arithmetic slip ruins the result.",
+    "**Mechanics (optional) statics:** composition and resolution of forces, parallelogram law, Lami's theorem for three concurrent forces in equilibrium: $\\frac{P}{\\sin\\alpha} = \\frac{Q}{\\sin\\beta} = \\frac{R}{\\sin\\gamma}$.",
+    "**Mechanics (optional) dynamics:** uniform acceleration equations, motion under gravity, and down a smooth incline ($a = g\\sin\\theta$). These are the '$s$-$t$-$v$-$a$' relations you will differentiate again in Class 12.",
+    "**How they connect:** Newton-Raphson uses the derivative; numerical integration uses the definite integral; mechanics uses both (velocity from displacement, force from acceleration). The unit is a bridge from Class 11 calculus to numerical and applied work."
+  ],
+  "confusion": [
+    "Bisection cannot start without a sign change: check $f(a)f(b) < 0$ first.",
+    "Newton-Raphson can fail (oscillate or diverge) when $f'(x_n) \\approx 0$; the method's speed does not remove the need to sanity-check.",
+    "Simpson's rule with an ODD number of intervals silently gives a wrong answer; pair the intervals.",
+    "In statics, components use $\\cos$ with the adjacent direction and $\\sin$ with the opposite one: sketch the angle first.",
+    "On a smooth incline the normal reaction is $mg\\cos\\theta$, while the accelerating force is $mg\\sin\\theta$."
+  ],
+  "practice": [
+    "Use bisection on $x^3 - x - 1 = 0$ starting from $[1, 2]$: three iterations and an error estimate.",
+    "Apply Newton-Raphson to $\\sqrt{2}$ via $f(x) = x^2 - 2$ from $x_0 = 1$ for two steps.",
+    "Estimate $\\int_0^1 \\frac{1}{1+x}\\,dx$ by trapezoidal (n = 4) and Simpson (n = 4), compare with $\\ln 2$.",
+    "Two forces 5 N and 12 N at 90°: resultant magnitude and direction.",
+    "A body slides from rest down a smooth 30° incline of length 10 m: find the time to the bottom with $g = 10$.",
+    "Resolve a 100 N force at 60° to the horizontal and check the sum of squares of components is $100^2$."
+  ],
+  "universalFacts": [
+    "The bisection error after n steps is at most $(b - a)/2^n$.",
+    "Simpson's rule is exact for polynomials up to degree 3.",
+    "Lami's theorem applies only to exactly three concurrent coplanar forces in equilibrium."
+  ]
+}

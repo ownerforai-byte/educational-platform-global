@@ -1,0 +1,23 @@
+{
+  "title": "Worked examples — Newton's second law: apparent weight in a lift and a two-mass pulley",
+  "unitSlug": "dynamics",
+  "topicSlug": "application-of-newton-s-laws",
+  "topicTitle": "Application of Newton's laws",
+  "relevance": 92,
+  "notes": [
+    "**Q1. A person of mass $60\\ \\text{kg}$ stands on a weighing machine in a lift. Find the reading (in newton) when the lift (a) moves up with acceleration $2.0\\ \\text{m s}^{-2}$, (b) moves down with acceleration $2.0\\ \\text{m s}^{-2}$ and (c) moves with uniform velocity. Take $g=9.8\\ \\text{m s}^{-2}$.**",
+    "**Given →** $m=60\\ \\text{kg}$, $a=2.0\\ \\text{m s}^{-2}$, $g=9.8\\ \\text{m s}^{-2}$.",
+    "**Formula →** the machine reads the normal reaction $R$. Taking up as positive: $R-mg=ma\\Rightarrow R=m(g+a)$ for upward acceleration, and $R=m(g-a)$ for downward acceleration.",
+    "**Working →** (a) $R=60(9.8+2.0)=60\\times11.8=708\\ \\text{N}$. (b) $R=60(9.8-2.0)=60\\times7.8=468\\ \\text{N}$. (c) $a=0\\Rightarrow R=60\\times9.8=588\\ \\text{N}$.",
+    "**Answer →** (a) $\\mathbf{708\\ \\text{N}}$ (apparent weight increases), (b) $\\mathbf{468\\ \\text{N}}$ (apparent weight decreases), (c) $\\mathbf{588\\ \\text{N}}$ (true weight). If the cable snapped and the lift fell freely ($a=g$) the reading would be **zero** — the state of apparent weightlessness.",
+    "**Q2. Two masses $m_1=4.0\\ \\text{kg}$ and $m_2=6.0\\ \\text{kg}$ hang from a light frictionless pulley. Find the acceleration of the system, the tension in the string and the pull on the pulley.**",
+    "**Given →** $m_1=4.0\\ \\text{kg}$, $m_2=6.0\\ \\text{kg}$, $g=10\\ \\text{m s}^{-2}$.",
+    "**Formula →** both masses have the same magnitude of acceleration $a$: for the heavier $m_2g-T=m_2a$; for the lighter $T-m_1g=m_1a$. Adding, $a=\\dfrac{(m_2-m_1)g}{m_1+m_2}$ and $T=\\dfrac{2m_1m_2g}{m_1+m_2}$.",
+    "**Working →** $a=\\dfrac{(6.0-4.0)\\times10}{10.0}=\\dfrac{20}{10}=2.0\\ \\text{m s}^{-2}$; $T=\\dfrac{2\\times4.0\\times6.0\\times10}{10.0}=\\dfrac{480}{10}=48\\ \\text{N}$; the pulley carries $2T=96\\ \\text{N}$.",
+    "**Answer →** $a=\\mathbf{2.0\\ \\text{m s}^{-2}}$ (the 6 kg mass descends), $T=\\mathbf{48\\ \\text{N}}$ and the force on the pulley support $=\\mathbf{96\\ \\text{N}}$.",
+    "**Check →** $m_2g-T=60-48=12\\ \\text{N}=m_2a=6\\times2$ ✓ and $T-m_1g=48-40=8\\ \\text{N}=m_1a=4\\times2$ ✓.",
+    "**Pitfall →** the tension is *not* simply the weight of either mass; it always lies between $m_1g$ and $m_2g$. Also, for a massless string over a frictionless pulley the tension is the same on both sides."
+  ],
+  "type": "example",
+  "order": 1
+}

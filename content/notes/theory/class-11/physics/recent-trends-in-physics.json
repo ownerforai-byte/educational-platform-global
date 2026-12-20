@@ -1,0 +1,149 @@
+{
+  "title": "Recent Trends in Physics — Particle Physics, the Expanding Universe and Modern Frontiers",
+  "confusion": [
+    "❌ 'A quark can be isolated and observed alone.' ✅ Quarks are never found free — they are always confined inside hadrons (baryons and mesons).",
+    "❌ 'Antiparticles have negative energy.' ✅ They have the same mass and opposite charge/quantum numbers; annihilation converts their mass-energy to photons.",
+    "❌ 'The Big Bang happened at a point in space.' ✅ It happened everywhere simultaneously about 13.8 billion years ago; space itself expanded.",
+    "❌ 'The Hubble law says galaxies move through space away from the Milky Way.' ✅ The universe's space expands; the recession rate is v = H₀d with H₀ ≈ 70 km s⁻¹ Mpc⁻¹.",
+    "❌ 'Gravitational waves are sound waves in air.' ✅ They are ripples in space-time detected by LIGO (2015) from merging black holes."
+  ],
+  "notes": [
+    "**Particles and antiparticles:** every particle has an antiparticle of the same mass and opposite quantum numbers (electron/positron, proton/antiproton, neutrino/antineutrino). Particle–antiparticle pairs annihilate into photons (or other particles) conserving energy, momentum, charge and lepton/baryon number.",
+    "**Fundamental constituents — the Standard Model:** 6 quarks (up, down, charm, strange, top, bottom) with fractional charges (+2/3 e, −1/3 e), 6 leptons (electron, muon, tau and their neutrinos) with charge 0 or −1, and the force-carrying bosons (photon for EM, gluon for strong, W/Z for weak, and the Higgs boson for mass).",
+    "**Quarks and hadrons:** quarks combine to form **baryons** (3 quarks: proton = uud, neutron = udd) and **mesons** (quark–antiquark pair: pion = u d̄, kaon = u s̄). Charged particles are called leptons (electron, muon, tau) or hadrons (baryons/mesons); neutrinos are uncharged leptons that interact only weakly.",
+    "**The Universe:** the **Big Bang** model (Hot Big Bang): the universe began in an extremely hot, dense state about **13.8 billion years ago** and has been expanding and cooling since; evidence — cosmic microwave background (CMB, 2.7 K), the abundance of light elements, and the observed redshift of galaxies.",
+    "**Hubble's law:** distant galaxies recede with speed $v=H_0d$, where $H_0\\approx70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}$ (the Hubble constant); redshift $z=\\dfrac{\\Delta\\lambda}{\\lambda}\\approx\\dfrac vc$ for small z. The inverse of H₀ gives the Hubble time, ≈ 14 billion years — a rough age estimate of the universe.",
+    "**Dark matter and dark energy:** **dark matter** (about 27% of the universe's energy budget) is invisible matter detected from its gravitational effects (galaxy rotation curves, gravitational lensing); **dark energy** (about 68%) drives the accelerating expansion; ordinary baryonic matter is only about 5%.",
+    "**Black holes:** regions where gravity is so strong that nothing — not even light — escapes past the event horizon; the Schwarzschild radius is $r_s=\\dfrac{2GM}{c^{2}}$ (for the Sun ≈ 3 km; for the Earth ≈ 9 mm). Formed from collapsed massive stars; the supermassive black hole at our galaxy's centre is Sgr A*.",
+    "**Gravitational waves:** ripples in space-time produced by accelerating massive objects (merging black holes or neutron stars), predicted by general relativity and detected by LIGO in 2015 — opening a new window on astronomy."
+  ],
+  "tables": [
+    {
+      "caption": "The Standard Model particles",
+      "headers": [
+        "Family",
+        "Members",
+        "Charge",
+        "Role"
+      ],
+      "rows": [
+        [
+          "Quarks",
+          "u, d, c, s, t, b",
+          "+2/3 e, −1/3 e",
+          "build hadrons (baryons, mesons)"
+        ],
+        [
+          "Leptons",
+          "e, μ, τ and ν_e, ν_μ, ν_τ",
+          "−1 e or 0",
+          "weakly interacting particles"
+        ],
+        [
+          "Gauge bosons",
+          "photon, gluon, W±, Z⁰",
+          "0 or ±1",
+          "carry EM, strong, weak forces"
+        ],
+        [
+          "Higgs boson",
+          "H⁰",
+          "0",
+          "gives mass through the Higgs field"
+        ]
+      ]
+    },
+    {
+      "caption": "Cosmology numbers",
+      "headers": [
+        "Quantity",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Age of the universe",
+          "13.8 billion years"
+        ],
+        [
+          "Hubble constant H₀",
+          "≈ 70 km s⁻¹ Mpc⁻¹"
+        ],
+        [
+          "CMB temperature",
+          "2.7 K"
+        ],
+        [
+          "Dark energy / dark matter / ordinary matter",
+          "68% / 27% / 5%"
+        ],
+        [
+          "Schwarzschild radius of the Sun",
+          "≈ 3 km"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Classify a particle from its composition",
+      "steps": [
+        "Does it feel the strong force (made of quarks)? → hadron; otherwise lepton.",
+        "Count quarks: 3 quarks → baryon (proton uud, neutron udd); quark + antiquark → meson (pion).",
+        "Check charge from the quark content: u = +2/3, d = −1/3.",
+        "Identify the antiparticle by flipping charge and baryon/lepton number."
+      ]
+    },
+    {
+      "label": "Use Hubble's law to estimate a recession speed or distance",
+      "steps": [
+        "Convert distance to megaparsecs (1 Mpc = 3.086 × 10²² m).",
+        "Apply v = H₀d with H₀ ≈ 70 km s⁻¹ Mpc⁻¹.",
+        "For a redshift z, use v ≈ cz (z must be small).",
+        "The Hubble time t ≈ 1/H₀ gives the approximate age of the universe."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "The Standard Model — quarks, leptons and bosons",
+      "searchQuery": "standard model elementary particles chart physics"
+    },
+    {
+      "caption": "Expanding universe — Hubble's law and galaxy recession",
+      "searchQuery": "expanding universe Hubble law diagram balloon analogy"
+    },
+    {
+      "caption": "Gravitational waves from merging black holes (LIGO)",
+      "searchQuery": "gravitational waves merging black holes LIGO diagram"
+    }
+  ],
+  "keyPoints": [
+    "Every particle has an antiparticle; pairs annihilate into energy.",
+    "Quarks (6) and leptons (6) are the fundamental fermions; hadrons = baryons (3 quarks) and mesons (q q̄).",
+    "Big Bang: 13.8 billion years ago; CMB 2.7 K is its remnant.",
+    "Hubble's law v = H₀d; H₀ ≈ 70 km s⁻¹ Mpc⁻¹.",
+    "Dark energy 68%, dark matter 27%, ordinary matter 5%.",
+    "Black hole Schwarzschild radius r_s = 2GM/c²; gravitational waves detected 2015."
+  ],
+  "formulas": [
+    "$v=H_0d$, $H_0\\approx70\\ \\text{km s}^{-1}\\text{Mpc}^{-1}$",
+    "$z=\\dfrac{\\Delta\\lambda}{\\lambda}\\approx\\dfrac vc$ (small z)",
+    "$t_{\\rm Hubble}\\approx\\dfrac{1}{H_0}\\approx1.4\\times10^{10}\\ \\text{y}$",
+    "$r_s=\\dfrac{2GM}{c^{2}}$",
+    "Proton: uud (+1e); neutron: udd (0)"
+  ],
+  "examples": [
+    "A proton is uud: charge $=\\dfrac23+\\dfrac23-\\dfrac13=+1$. A neutron is udd: $\\dfrac23-\\dfrac13-\\dfrac13=0$.",
+    "A pion π⁺ is u d̄: charge $=\\dfrac23+\\dfrac13=+1$.",
+    "A galaxy at 100 Mpc recedes at $v=70\\times100=7000\\ \\text{km s}^{-1}$ (≈ 2.3% of c).",
+    "Hubble time $t=1/H_0$ with H₀ = 70 km s⁻¹ Mpc⁻¹ → $4.4\\times10^{17}$ s ≈ 14 billion years.",
+    "Schwarzschild radius of the Sun: $r_s=\\dfrac{2\\times6.67\\times10^{-11}\\times2\\times10^{30}}{(3\\times10^{8})^{2}}=2.96\\times10^{3}\\ \\text{m}\\approx3$ km."
+  ],
+  "mcqs": [
+    "A baryon is made of: (a) one quark (b) two quarks (c) three quarks (d) a quark and an antiquark — Answer: (c).",
+    "Which of the following is a lepton? (a) proton (b) neutron (c) electron (d) pion — Answer: (c).",
+    "The charge of an up quark is: (a) +2/3 e (b) −1/3 e (c) +1 e (d) 0 — Answer: (a).",
+    "Hubble's law states that: (a) galaxies are stationary (b) recession speed ∝ distance (c) recession speed ∝ 1/distance (d) the universe is contracting — Answer: (b).",
+    "The age of the universe according to the Big Bang model is about: (a) 4.6 billion years (b) 13.8 billion years (c) 1 million years (d) 100 billion years — Answer: (b)."
+  ]
+}

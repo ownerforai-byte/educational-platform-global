@@ -1,0 +1,62 @@
+{
+  "title": "Enzyme activity vs temperature — the bell curve",
+  "unitSlug": "biomolecules",
+  "topicSlug": "enzyme-activity-vs-temperature",
+  "topicTitle": "Enzyme activity and temperature",
+  "relevance": 88,
+  "notes": [
+    "Enzyme-catalysed rate rises with temperature because molecules move faster and collide more often — until the enzyme denatures.",
+    "Human enzymes show maximum activity near 37 °C (body temperature); some thermophilic bacterial enzymes peak much higher.",
+    "Above about 50 °C hydrogen bonds break, the active site loses its shape and the rate falls sharply to zero by about 80 °C — this denaturation is irreversible.",
+    "At 0 °C activity is near zero but fully reversible: warming restores the original rate, unlike heating to 80 °C."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Enzyme activity (%) vs temperature (°C) for a human enzyme",
+    "xLabel": "Temperature",
+    "yLabel": "Relative enzyme activity",
+    "xUnit": "°C",
+    "yUnit": "% of maximum",
+    "curve": "Bell-shaped rise to an optimum at 37 °C, then a steep fall as thermal denaturation destroys the active site",
+    "peak": {
+      "x": 37,
+      "y": 100,
+      "label": "Optimum activity ≈ 37 °C (human body temperature); denaturation dominates above ≈ 50 °C"
+    },
+    "points": [
+      {"x": 0, "y": 5},
+      {"x": 20, "y": 45},
+      {"x": 37, "y": 100},
+      {"x": 45, "y": 85},
+      {"x": 55, "y": 30},
+      {"x": 65, "y": 8},
+      {"x": 80, "y": 0}
+    ]
+  },
+  "confusion": [
+    "❌ 'Enzymes work fastest at any high temperature.' ✅ Rate rises only up to the optimum (~37 °C); beyond that denaturation makes activity fall to zero.",
+    "❌ 'An enzyme boiled at 80 °C works again when cooled.' ✅ Denaturation above ~50 °C is irreversible; only chilling to 0 °C (reversible near-zero activity) recovers on warming.",
+    "❌ 'All enzymes have the same optimum temperature.' ✅ Human enzymes peak near 37 °C, pepsin near 37 °C at pH ~1.8, and thermophilic bacterial enzymes far above 50 °C."
+  ],
+  "keyPoints": [
+    "Optimum ≈ 37 °C for human enzymes; sharp denaturation above ≈ 50 °C.",
+    "Low-temperature inactivity (0 °C) is reversible; high-temperature inactivity is not.",
+    "Denaturation destroys the active site, not the peptide sequence."
+  ],
+  "importantStatements": [
+    "$\\text{rate} \\propto e^{-E_a/RT}$ up to the optimum temperature.",
+    "$v = v_{max}$ at $T_{opt} \\approx 37\\ ^\\circ C$ for human enzymes.",
+    "Activity $\\to 0$ at $T \\approx 80\\ ^\\circ C$ due to irreversible denaturation."
+  ],
+  "formulas": [
+    "$k = Ae^{-E_a/RT}$",
+    "$T_{opt}(\\text{human enzymes}) \\approx 37\\ ^\\circ C$"
+  ],
+  "practiceQuestions": [
+    "Why does enzyme activity drop to zero at 80 °C but return after warming from 0 °C?",
+    "Sketch and label the same curve for a thermophilic bacterial enzyme.",
+    "How does pH change the curve, and where does pepsin's optimum lie?"
+  ],
+  "summary": "The activity–temperature graph is a bell curve: kinetic energy raises the rate to an optimum near 37 °C, after which irreversible denaturation collapses activity to zero."
+}

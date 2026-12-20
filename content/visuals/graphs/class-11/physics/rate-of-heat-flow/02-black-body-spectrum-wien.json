@@ -1,0 +1,71 @@
+{
+  "title": "Black-body radiation spectrum at different temperatures",
+  "unitSlug": "rate-of-heat-flow",
+  "topicSlug": "black-body-radiation",
+  "topicTitle": "Black-body radiation",
+  "relevance": 88,
+  "notes": [
+    "A black body is a perfect absorber (absorptivity 1) and, by Kirchhoff's law, also a perfect emitter. Its spectrum — intensity against wavelength — is entirely fixed by its **temperature**.",
+    "**Two features to read:** (i) as T rises the **peak shifts to shorter wavelength** ($\\lambda_{\\max}T=b=2.898\\times10^{-3}$ m K — Wien's displacement law); (ii) the **area under the curve** grows very rapidly ($\\propto T^{4}$ — Stefan–Boltzmann law).",
+    "**Read the graph:** the 3000 K curve peaks at about 966 nm (infrared, invisible); the 6000 K curve peaks at about 483 nm (blue-green, the Sun's visible peak) and its peak height is about 16 times higher — consistent with $T^{4}=(6000/3000)^{4}=16$.",
+    "**Everyday link:** a heated poker glows dull red at ~900 K, orange at ~1500 K and white-hot above 2500 K — the peak is moving towards visible wavelengths."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Intensity against wavelength for a black body at 3000 K, 4000 K and 6000 K",
+    "xLabel": "Wavelength λ",
+    "yLabel": "Spectral intensity E_λ",
+    "xUnit": "nm",
+    "yUnit": "arbitrary units",
+    "curve": {
+      "type": "Planck-type asymmetric humps — peak shifts to shorter λ and rises sharply with T"
+    },
+    "peak": {
+      "x": 483,
+      "y": 100,
+      "label": "6000 K peaks near 483 nm (visible); 3000 K peaks near 966 nm (infrared)"
+    },
+    "points": [
+      {
+        "x": 483,
+        "T": 6000,
+        "region": "peak of 6000 K curve"
+      },
+      {
+        "x": 725,
+        "T": 4000,
+        "region": "peak of 4000 K curve"
+      },
+      {
+        "x": 966,
+        "T": 3000,
+        "region": "peak of 3000 K curve"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'A black body emits no radiation.' ✅ It is the most efficient emitter of all.",
+    "❌ 'The shape of the spectrum depends on the material.' ✅ The black-body spectrum depends only on temperature.",
+    "❌ 'The peak wavelength grows with temperature.' ✅ It falls: λ_max ∝ 1/T."
+  ],
+  "keyPoints": [
+    "λ_max T = 2.898 × 10⁻³ m K (Wien's displacement law).",
+    "Area under the curve ∝ T⁴ (Stefan–Boltzmann).",
+    "At 6000 K the peak is in the visible; at 3000 K it is in the infrared."
+  ],
+  "importantStatements": [
+    "A black body's radiation spectrum depends only on its temperature: the peak wavelength satisfies $\\lambda_{\\max}T=2.898\\times10^{-3}$ m K (Wien), while the total radiated power per unit area is $\\sigma T^{4}$ (Stefan–Boltzmann)."
+  ],
+  "formulas": [
+    "$\\lambda_{\\max}T=2.898\\times10^{-3}\\ \\text{m K}$",
+    "$\\dfrac{E}{At}=\\sigma T^{4}$",
+    "$\\dfrac{P_1}{P_2}=\\left(\\dfrac{T_1}{T_2}\\right)^{4}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the peak wavelength at 4000 K and check Wien's law.",
+    "Explain why a hot object glows red first and white later.",
+    "Sketch the 8000 K curve on the same axes."
+  ],
+  "summary": "A black body's spectrum is a hump whose peak shifts to shorter wavelengths (∝ 1/T) and whose area grows as T⁴."
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Foundation and Fundamentals of Chemistry",
+  "confusion": [
+    "❌ 'Mass and weight are the same thing.' ✅ 'Mass is the amount of matter (kg, constant), while weight is the gravitational force on it ($W=mg$, newtons, changes with location).'",
+    "❌ 'An atom always gains or loses electrons when it forms a molecule.' ✅ 'Atoms may share electrons (covalent bond) or transfer them (ionic bond); neutral atoms have equal protons and electrons.'",
+    "❌ 'The mole is a tiny mass unit like a milligram.' ✅ 'The mole is a counting unit: 1 mol = $6.022\\times10^{23}$ particles (Avogadro's number), and 1 mol of a substance has a mass in grams equal to its formula/molecular mass.'",
+    "❌ 'A compound's percentage composition changes depending on sample size.' ✅ 'Percentage composition is an intensive property: water is always 11.19% H and 88.81% O by mass, whatever the sample.'"
+  ],
+  "notes": [
+    "**Chemistry as a science:** Chemistry studies matter, its composition, structure, properties and transformations. It connects physics (energy, motion) with biology (biochemistry), and follows the scientific method: observation → hypothesis → experiment → conclusion.",
+    "**Matter and its classification:** Matter is anything having mass and volume. Pure substances are elements (Fe, $O_2$) and compounds ($H_2O$, $NaCl$); mixtures are homogeneous (sugar solution) or heterogeneous (sand in water). Mixtures are separated by physical methods (filtration, distillation, chromatography).",
+    "**Measurements and units:** SI base units include mass (kg), length (m), time (s) and amount (mol). Derived units like density $\\rho=\\dfrac{m}{V}$ ($g\\,cm^{-1}$) link measured quantities; precision (reproducibility) differs from accuracy (closeness to true value).",
+    "**Classification of pure substances:** Elements are classified into metals, non-metals and metalloids by properties; compounds have fixed composition (law of constant proportions) and are built from at most ~118 known elements arranged in the periodic table.",
+    "**Types of chemical reactions:** Combination ($2H_2+O_2\\rightarrow2H_2O$), decomposition ($2HgO\\rightarrow2Hg+O_2$), displacement ($Zn+CuSO_4\\rightarrow ZnSO_4+Cu$), double displacement ($AgNO_3+NaCl\\rightarrow AgCl\\downarrow+NaNO_3$) and redox/combustion reactions cover most NEB-level transformations.",
+    "**Atomic structure basics:** An atom has a nucleus (protons, neutrons) and electrons in shells. Atomic number $Z$ = protons; mass number $A$ = protons + neutrons; isotopes (e.g. $^{35}Cl$ and $^{37}Cl$) share $Z$ but differ in neutrons. Electron shells hold $2n^2$ electrons (K=2, L=8, M=18).",
+    "**The mole concept:** 1 mol = $6.022\\times10^{23}$ particles. Number of moles $n=\\dfrac{\\text{given mass}}{\\text{molar mass}}=\\dfrac{N}{N_A}$. Molar mass of $H_2SO_4$ = $2(1)+32+4(16)=98\\ g\\,mol^{-1}$, so 49 g of $H_2SO_4$ = 0.5 mol.",
+    "**Empirical and molecular formula:** Empirical formula gives the simplest whole-atom ratio; molecular formula = $(empirical\\ formula)_n$ where $n=\\dfrac{molecular\\ mass}{empirical\\ formula\\ mass}$. Glucose: empirical $CH_2O$ (mass 30), molecular mass 180, so $n=6$ and molecular formula $C_6H_{12}O_6$.",
+    "**Percentage composition and stoichiometry foundation:** % of an element $=\\dfrac{n\\times atomic\\ mass}{molecular\\ mass}\\times100$. Balanced equations give mole ratios: in $N_2+3H_2\\rightarrow2NH_3$, 1 mol $N_2$ reacts with 3 mol $H_2$ to give 2 mol $NH_3$ — the basis of all quantitative chemistry."
+  ],
+  "tables": [
+    {
+      "caption": "Common subatomic particles and their contributions",
+      "headers": ["Particle", "Charge", "Relative mass (u)", "Location"],
+      "rows": [
+        ["Proton", "+1", "1", "Nucleus"],
+        ["Neutron", "0", "1", "Nucleus"],
+        ["Electron", "−1", "1/1836", "Orbits/shells"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Steps to find the empirical formula from percentage composition",
+      "steps": [
+        "Assume 100 g of compound, so each percentage becomes grams.",
+        "Divide each mass by the atomic mass to get moles.",
+        "Divide all mole values by the smallest one.",
+        "Multiply to whole numbers if needed and write the formula."
+      ]
+    },
+    {
+      "label": "Steps to balance a chemical equation",
+      "steps": [
+        "Write correct formulae of reactants and products.",
+        "Balance atoms one element at a time, starting with elements appearing in fewest compounds.",
+        "Check H and O last; use coefficients only (never change subscripts).",
+        "Add state symbols (s), (l), (g) and verify atom counts on both sides."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Bohr model of an atom showing nucleus with protons and neutrons and electrons in K, L, M shells",
+      "searchQuery": "bohr model atom nucleus electron shells"
+    }
+  ]
+}

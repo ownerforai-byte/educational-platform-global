@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Thermal Expansion",
+  "notes": [
+    "- **Linear:** $\\Delta L=L_0\\alpha\\Delta\\theta$; unit K⁻¹; α(steel) = 1.2×10⁻⁵ K⁻¹.",
+    "- **Area and volume:** $\\Delta A=A_0\\beta\\Delta\\theta$ with β ≈ 2α; $\\Delta V=V_0\\gamma\\Delta\\theta$ with γ ≈ 3α (from $(1+\\alpha\\Delta\\theta)^{3}$).",
+    "- **A liquid has only volume expansion.** Apparent (measured in the vessel) $\\gamma_a$ and real $\\gamma_r$ are related by $\\gamma_r=\\gamma_a+3\\alpha_{\\rm vessel}$.",
+    "- **Dulong–Petit method:** two liquid columns, one heated; $\\gamma_r=\\dfrac{h_2-h_1}{h_1\\Delta\\theta}$ — the real expansion, independent of the vessel.",
+    "- **Anomalous expansion of water:** contracts 0 → 4 °C, maximum density at 4 °C, expands above it.",
+    "- **Density change:** $\\rho'=\\dfrac{\\rho}{1+\\gamma\\Delta\\theta}$ (density always falls on heating).",
+    "- **Thermal stress:** $\\sigma=Y\\alpha\\Delta\\theta$, force $F=YA\\alpha\\Delta\\theta$; prevented expansion is dangerous (rails, bridges, clamped wires).",
+    "- **Hole in a plate:** behaves like a disc of the same metal — the hole **expands** by α.",
+    "- **Exam trap:** temperature difference Δθ is the same in °C and K (1 °C interval = 1 K interval). Never convert Δθ by adding 273.",
+    "- **Pendulum clock:** period $T\\propto\\sqrt{L}$, so heating lengthens the pendulum and the clock loses time in summer."
+  ]
+}

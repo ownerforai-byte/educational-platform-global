@@ -1,0 +1,24 @@
+{
+  "title": "Biology Formulas — Organisms and Environment (Class 12, Ch 7)",
+  "notes": [
+    "**Population change**",
+    "- $\\Delta N = (B - D) + (I - E)$",
+    "**Exponential growth**",
+    "- $\\dfrac{dN}{dt} = rN$",
+    "- $N_t = N_0 e^{rt}$",
+    "- Doubling time $t_d = \\dfrac{\\ln 2}{r} \\approx \\dfrac{0.693}{r}$",
+    "**Logistic growth**",
+    "- $\\dfrac{dN}{dt} = rN\\left(1 - \\dfrac{N}{K}\\right)$",
+    "- $N_t = \\dfrac{K}{1 + \\left(\\dfrac{K-N_0}{N_0}\\right)e^{-rt}}$",
+    "- Maximum growth rate at $N = K/2$",
+    "**Ecosystem**",
+    "- $NPP = GPP - R$",
+    "- Energy at level $n \\approx 0.1 \\times$ energy at level $n-1$",
+    "**Nitrogen cycle**",
+    "- Fixation: $N_2 \\rightarrow NH_3$ (Rhizobium, Azotobacter, lightning)",
+    "- Nitrification: $NH_3 \\rightarrow NO_2^- \\rightarrow NO_3^-$ (Nitrosomonas, Nitrobacter)",
+    "- Denitrification: $NO_3^- \\rightarrow N_2$ (Pseudomonas)",
+    "**Human population**",
+    "- Growth rate $\\approx$ (birth rate − death rate) per 1 000 (Nepal: about 1.3% per year recently)"
+  ]
+}

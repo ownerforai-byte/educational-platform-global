@@ -1,0 +1,151 @@
+{
+  "title": "Ray Optics — Mirrors, Refraction, Prisms, Lenses and Optical Instruments",
+  "confusion": [
+    "❌ 'A convex mirror can form a real image.' ✅ Never for a real object — it is always virtual, erect and diminished.",
+    "❌ 'Total internal reflection happens from rarer to denser medium.' ✅ It needs denser → rarer and i > C, with sin C = 1/n.",
+    "❌ 'The prism formula holds at any angle of incidence.' ✅ Only at minimum deviation, where i = e and r₁ = r₂ = A/2.",
+    "❌ 'Magnification of a compound microscope is the sum of the objective and eyepiece magnifications.' ✅ It is the **product** M = m₀ × M_e.",
+    "❌ 'A telescope increases the apparent size because it magnifies the object.' ✅ It increases the *angle* subtended at the eye: M = f₀/f_e."
+  ],
+  "notes": [
+    "**Reflection at spherical mirrors:** mirror formula $\\dfrac1v+\\dfrac1u=\\dfrac1f$, $f=\\dfrac R2$ (New Cartesian sign convention: distances from the pole, incident light positive; concave f < 0, convex f > 0); magnification $m=-\\dfrac vu$. A concave mirror gives a virtual, erect, magnified image for an object inside f; a convex mirror always gives a virtual, erect, diminished image.",
+    "**Refraction at plane surfaces:** Snell's law $\\dfrac{\\sin i}{\\sin r}=n_{21}$; $n=\\dfrac cv=\\dfrac{\\lambda_0}{\\lambda}$; **lateral shift** $d=t\\dfrac{\\sin(i-r)}{\\cos r}$; **apparent depth** $\\dfrac{\\text{real}}{\\text{apparent}}=n$; **critical angle** $\\sin C=\\dfrac1n$; total internal reflection for i > C (denser → rarer) — optical fibres, totally reflecting prisms.",
+    "**Prisms:** $r_1+r_2=A$; $\\delta=i+e-A$; at **minimum deviation** $i=e$, $r_1=r_2=\\dfrac A2$, $n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$; thin prism $\\delta=(n-1)A$; dispersion because $n_v>n_r$.",
+    "**Thin lenses:** $\\dfrac1v-\\dfrac1u=\\dfrac1f$; $m=\\dfrac vu$; **lens maker's formula** $\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$; **power** $P=\\dfrac1{f(\\text{m})}$ in dioptre; combinations in contact $P=P_1+P_2$; separated by d: $P=P_1+P_2-dP_1P_2$; angular magnification of a simple magnifier $M=1+\\dfrac Df$.",
+    "**Combination of a lens and a mirror or two lenses:** image of the first acts as the object of the second; total magnification is the product of the individual magnifications; a lens–mirror combination can be treated as an equivalent mirror.",
+    "**Microscope (compound):** objective of short focal length f₀ forms a real, inverted, magnified image inside the focal length of the eyepiece; final image virtual, inverted, highly magnified: $M=-\\dfrac{v_0}{u_0}\\left(1+\\dfrac{D}{f_e}\\right)$ (image at near point) or $-\\dfrac{v_0}{u_0}\\cdot\\dfrac{D}{f_e}$ (at infinity); length $L=v_0+f_e$.",
+    "**Astronomical telescope:** objective of large focal length/aperture, eyepiece small; final image inverted and virtual at infinity; $M=\\dfrac{f_0}{f_e}$, tube length $L=f_0+f_e$ (normal adjustment); with the image at the near point $M=\\dfrac{f_0}{f_e}\\left(1+\\dfrac{f_e}{D}\\right)$. A **terrestrial telescope** adds an erecting lens; a **reflecting telescope** uses a paraboloidal mirror to avoid chromatic aberration.",
+    "**Defects and corrections:** spherical and chromatic aberration (corrected by stops and achromatic doublets); myopia corrected by a concave lens, hypermetropia by a convex lens, presbyopia by bifocals, astigmatism by a cylindrical lens."
+  ],
+  "tables": [
+    {
+      "caption": "Sign convention and formulas",
+      "headers": [
+        "Element",
+        "Formula",
+        "Sign note"
+      ],
+      "rows": [
+        [
+          "Mirror",
+          "1/v + 1/u = 1/f",
+          "concave f < 0, convex f > 0"
+        ],
+        [
+          "Lens",
+          "1/v − 1/u = 1/f",
+          "convex f > 0, concave f < 0"
+        ],
+        [
+          "Magnification (mirror)",
+          "m = −v/u",
+          "negative = inverted"
+        ],
+        [
+          "Magnification (lens)",
+          "m = v/u",
+          "negative = inverted"
+        ],
+        [
+          "Power",
+          "P = 1/f(m)",
+          "dioptre; + converging"
+        ]
+      ]
+    },
+    {
+      "caption": "Optical instruments",
+      "headers": [
+        "Instrument",
+        "Magnification",
+        "Length"
+      ],
+      "rows": [
+        [
+          "Simple magnifier",
+          "M = 1 + D/f",
+          "—"
+        ],
+        [
+          "Compound microscope",
+          "M = −(v₀/u₀)(1 + D/f_e)",
+          "L = v₀ + f_e"
+        ],
+        [
+          "Telescope (normal)",
+          "M = f₀/f_e",
+          "L = f₀ + f_e"
+        ],
+        [
+          "Telescope (near point)",
+          "M = (f₀/f_e)(1 + f_e/D)",
+          "L = f₀ + u_e"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a mirror or lens numerical",
+      "steps": [
+        "Sketch the principal axis and mark P (or the optic centre), F and C with signs.",
+        "Write u, f with signs; use 1/v + 1/u = 1/f for a mirror and 1/v − 1/u = 1/f for a lens.",
+        "Compute v, then m; interpret the sign of v (real/virtual) and m (inverted/erect).",
+        "For combinations, treat the first image as the object for the second element."
+      ]
+    },
+    {
+      "label": "Work out an optical instrument",
+      "steps": [
+        "Microscope: objective forms a real image at v₀; the eyepiece acts as a magnifier of that image.",
+        "Magnification = (objective m) × (eyepiece M) — a product, not a sum.",
+        "Telescope in normal adjustment: M = f₀/f_e and tube length = f₀ + f_e.",
+        "Large objective focal length and small eyepiece focal length give a large magnification."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Compound microscope ray diagram",
+      "searchQuery": "compound microscope ray diagram class 12 physics"
+    },
+    {
+      "caption": "Astronomical telescope in normal adjustment",
+      "searchQuery": "astronomical telescope ray diagram class 12 physics"
+    },
+    {
+      "caption": "Total internal reflection in an optical fibre",
+      "searchQuery": "total internal reflection optical fibre diagram class 12"
+    }
+  ],
+  "keyPoints": [
+    "Mirror: 1/v + 1/u = 1/f; lens: 1/v − 1/u = 1/f.",
+    "sin C = 1/n; TIR needs denser → rarer.",
+    "Prism at minimum deviation: n = sin[(A+δ_m)/2]/sin(A/2).",
+    "P = 1/f(m) dioptre; combinations add powers.",
+    "Microscope M = m₀ × M_e; telescope M = f₀/f_e."
+  ],
+  "formulas": [
+    "$\\dfrac1v+\\dfrac1u=\\dfrac1f$ (mirror), $\\dfrac1v-\\dfrac1u=\\dfrac1f$ (lens)",
+    "$m=-\\dfrac vu$ (mirror), $m=\\dfrac vu$ (lens)",
+    "$\\sin C=\\dfrac1n$",
+    "$n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$",
+    "$\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$",
+    "$P=\\dfrac1{f(\\text{m})}$; $M_{\\rm telescope}=\\dfrac{f_0}{f_e}$",
+    "$M_{\\rm microscope}=-\\dfrac{v_0}{u_0}\\left(1+\\dfrac{D}{f_e}\\right)$"
+  ],
+  "examples": [
+    "Concave mirror f = 15 cm, object at 20 cm: v = −60 cm (real), m = −3.",
+    "Critical angle of glass (n = 1.5): C = 41.8°; diamond (2.42): 24.4°.",
+    "A 60° prism with δ_m = 38°: n = sin49°/sin30° = 1.51.",
+    "Convex lens f = 20 cm with object at 30 cm: $\\dfrac1v = \\dfrac1{20} - \\dfrac1{30}$ → v = 60 cm, m = −2.",
+    "Telescope f₀ = 100 cm, f_e = 5 cm: M = 20, tube length 105 cm."
+  ],
+  "mcqs": [
+    "The image formed by a convex mirror of a real object is always: (a) real and inverted (b) virtual and diminished (c) real and magnified (d) virtual and magnified — Answer: (b).",
+    "Total internal reflection occurs when light travels from: (a) rarer to denser medium (b) denser to rarer beyond the critical angle (c) at the critical angle only (d) in vacuum — Answer: (b).",
+    "At minimum deviation the ray inside a prism is: (a) perpendicular to the base (b) parallel to the base (c) along the base (d) normal to a face — Answer: (b).",
+    "The power of a lens of focal length 25 cm is: (a) 4 D (b) 0.25 D (c) 2.5 D (d) 25 D — Answer: (a).",
+    "The magnifying power of an astronomical telescope in normal adjustment is: (a) f_e/f₀ (b) f₀/f_e (c) f₀·f_e (d) f₀ + f_e — Answer: (b)."
+  ]
+}

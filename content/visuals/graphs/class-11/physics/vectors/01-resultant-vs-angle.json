@@ -1,0 +1,76 @@
+{
+  "title": "Resultant of two vectors against the angle between them",
+  "unitSlug": "vectors",
+  "topicSlug": "triangle-parallelogram-and-polygon-laws-of-vectors",
+  "topicTitle": "Triangle, parallelogram and polygon laws of vectors",
+  "relevance": 90,
+  "notes": [
+    "The resultant of two vectors $\\vec A$ and $\\vec B$ making an angle $\\theta$ is $R=\\sqrt{A^{2}+B^{2}+2AB\\cos\\theta}$, and its direction with $\\vec A$ is $\\tan\\alpha=\\dfrac{B\\sin\\theta}{A+B\\cos\\theta}$.",
+    "**Read the graph (A = B = 5 N):** at $\\theta=0°$ the vectors are parallel, $R=10\\ \\text{N}$ (maximum); at $\\theta=90°$, $R=\\sqrt{50}=7.07\\ \\text{N}$; at $\\theta=120°$, $R=5\\ \\text{N}$ — equal to either vector; at $\\theta=180°$ they are antiparallel, $R=0$ (minimum).",
+    "Because $\\cos\\theta$ decreases from $+1$ to $-1$ as $\\theta$ goes from $0°$ to $180°$, the curve is a smooth cosine-like fall with **maximum at 0° and minimum at 180°**. The mid-value $R_{\\rm min}^{\\rm equal} = \\sqrt{A^2+B^2}$ occurs at $90°$, not at $90°$-symmetric equals.",
+    "**Special case A = B:** $R=2A\\cos(\\theta/2)$, which halves the angle in the formula and is the quickest route in numericals."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "R = √(A² + B² + 2AB cos θ) for |A| = |B| = 5 N",
+    "xLabel": "Angle θ between the vectors",
+    "yLabel": "Magnitude of resultant R",
+    "xUnit": "°",
+    "yUnit": "N",
+    "curve": {
+      "type": "cosine law — R = √(A² + B² + 2AB cos θ)"
+    },
+    "peak": {
+      "x": 0,
+      "y": 10,
+      "label": "θ = 0° → R_max = A + B = 10 N"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 10
+      },
+      {
+        "x": 60,
+        "y": 8.66
+      },
+      {
+        "x": 90,
+        "y": 7.07
+      },
+      {
+        "x": 120,
+        "y": 5
+      },
+      {
+        "x": 180,
+        "y": 0
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'R is always A + B.' ✅ Only when θ = 0°; in general R depends on cos θ.",
+    "❌ 'Ranges of R are A + B and A − B at all angles.' ✅ R_min = |A − B| occurs only at θ = 180°.",
+    "❌ 'R is largest at 90°.' ✅ R is largest at 0° (parallel) and smallest at 180° (antiparallel)."
+  ],
+  "keyPoints": [
+    "R_max = A + B at θ = 0°; R_min = |A − B| at θ = 180°.",
+    "For A = B, R = 2A cos(θ/2) and the bisector direction is the resultant direction.",
+    "The graph is symmetric about θ = 90° in the sense that R(θ) = R(−θ); cos θ is even."
+  ],
+  "importantStatements": [
+    "Parallelogram law: $R=\\sqrt{A^{2}+B^{2}+2AB\\cos\\theta}$ with $\\tan\\alpha=\\frac{B\\sin\\theta}{A+B\\cos\\theta}$. The magnitude of a resultant is greatest when the vectors are parallel and least (zero for equal magnitudes) when they are antiparallel."
+  ],
+  "formulas": [
+    "$R=\\sqrt{A^{2}+B^{2}+2AB\\cos\\theta}$",
+    "$\\tan\\alpha=\\dfrac{B\\sin\\theta}{A+B\\cos\\theta}$",
+    "Equal magnitudes: $R=2A\\cos(\\theta/2)$"
+  ],
+  "practiceQuestions": [
+    "Two forces of 6 N and 8 N act at 90°. Read the corresponding R from the formula and locate it on the curve.",
+    "At what angle is R equal to either vector when A = B?",
+    "Two 5 N vectors give R = 5 N. Find the angle between them."
+  ],
+  "summary": "For two vectors of 5 N each, the resultant falls smoothly from 10 N at 0° through 7.07 N at 90° to 0 N at 180°."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — variation of g with altitude and with depth",
+  "unitSlug": "gravitation",
+  "topicSlug": "variation-in-value-of-g-due-to-altitude-and-depth",
+  "topicTitle": "Variation in value of 'g' due to altitude and depth",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Take $R=6400\\ \\text{km}$ and $g=9.8\\ \\text{m s}^{-2}$. Find g (a) at a height of $3200\\ \\text{km}$ above the surface and (b) at a depth of $3200\\ \\text{km}$ below the surface. Compare.",
+    "**Given →** $R=6400\\ \\text{km}$, $h=d=3200$ km $=0.5R$, $g=9.8\\ \\text{m s}^{-2}$.",
+    "**Formula →** $g_h=g\\left(\\dfrac{R}{R+h}\\right)^{2}$; $g_d=g\\left(1-\\dfrac{d}{R}\\right)$.",
+    "**Working (a) →** $g_h=9.8\\left(\\dfrac{6400}{9600}\\right)^{2}=9.8\\times\\left(\\dfrac{2}{3}\\right)^{2}=9.8\\times0.444=4.36\\ \\text{m s}^{-2}$.\n**Working (b) →** $g_d=9.8\\left(1-\\dfrac{3200}{6400}\\right)=9.8\\times0.5=4.90\\ \\text{m s}^{-2}$.",
+    "**Answer →** at $3200$ km **altitude** $g=\\mathbf{4.36\\ \\text{m s}^{-2}}$; at $3200$ km **depth** $g=\\mathbf{4.90\\ \\text{m s}^{-2}}$.",
+    "**Conclusion →** the decrease with depth is linear and gentler than the inverse-square decrease with altitude: the same distance outward removes more gravity than the same distance inward."
+  ],
+  "type": "example",
+  "order": 1
+}

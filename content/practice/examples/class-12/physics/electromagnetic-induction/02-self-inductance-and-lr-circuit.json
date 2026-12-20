@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — self-inductance of a solenoid and the LR growth curve",
+  "unitSlug": "electromagnetic-induction",
+  "topicSlug": "",
+  "topicTitle": "Growing and decaying current in LR circuits",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A solenoid $0.50\\ \\text{m}$ long with 500 turns and a cross-section of $4.0\\ \\text{cm}^{2}$ is connected in series with a $10\\ \\Omega$ resistor and a $5.0\\ \\text{V}$ battery. Find (a) the self-inductance, (b) the final current, (c) the time constant and (d) the time to reach half the final current.",
+    "**Given →** $l=0.50$ m, $N=500$, $A=4.0\\times10^{-4}$ m², $R=10\\ \\Omega$, $E=5.0$ V.",
+    "**Formula →** $L=\\dfrac{\\mu_0N^{2}A}{l}$; $I_0=\\dfrac ER$; $\\tau=\\dfrac LR$; $I=I_0(1-e^{-t/\\tau})$, so for $I=I_0/2$, $t=\\tau\\ln2$.",
+    "**Working (a) →** $L=\\dfrac{4\\pi\\times10^{-7}\\times2.5\\times10^{5}\\times4.0\\times10^{-4}}{0.50}=\\dfrac{1.2566\\times10^{-4}}{0.50}=2.51\\times10^{-4}\\ \\text{H}$.\n**Working (b) →** $I_0=\\dfrac{5.0}{10}=0.50$ A.\n**Working (c) →** $\\tau=\\dfrac{2.51\\times10^{-4}}{10}=2.51\\times10^{-5}$ s.",
+    "**Working (d) →** $t=\\tau\\ln2=2.51\\times10^{-5}\\times0.693=1.74\\times10^{-5}$ s.",
+    "**Answer →** $L=\\mathbf{0.251\\ \\text{mH}}$; $I_0=\\mathbf{0.50\\ \\text{A}}$; $\\tau=\\mathbf{25.1\\ \\mu\\text{s}}$; $t_{1/2}=\\mathbf{17.4\\ \\mu\\text{s}}$. The inductor delays the rise of current: the current reaches 63% of its final value in one time constant."
+  ],
+  "type": "example",
+  "order": 2
+}

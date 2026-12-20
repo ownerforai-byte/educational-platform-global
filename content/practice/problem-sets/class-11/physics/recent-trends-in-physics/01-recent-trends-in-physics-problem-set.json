@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Recent Trends in Physics (NEB conceptual and numerical)",
+  "unitSlug": "recent-trends-in-physics",
+  "notes": [
+    "**Q1.** What are quarks? Name the six quarks and state their charges.\n**Answer:** fundamental spin-½ particles that combine to form hadrons; u, c, t have charge +2/3 e and d, s, b have −1/3 e.",
+    "**Q2.** Show that the proton is uud and the neutron is udd, and verify their charges.\n**Answer:** proton: $\\dfrac23+\\dfrac23-\\dfrac13=+1$ e; neutron: $\\dfrac23-\\dfrac13-\\dfrac13=0$.",
+    "**Q3.** Classify the following as baryon, meson or lepton: proton, pion, electron, neutron, neutrino.\n**Answer:** baryons — proton, neutron; meson — pion; leptons — electron, neutrino.",
+    "**Q4.** Distinguish particles from antiparticles.\n**Answer:** same mass and spin, opposite electric charge, baryon/lepton number and magnetic moment; they annihilate in pairs.",
+    "**Q5.** State Hubble's law and calculate the recession speed of a galaxy 200 Mpc away (H₀ = 70 km s⁻¹ Mpc⁻¹).\n**Answer:** $v=H_0d=70\\times200=\\mathbf{1.4\\times10^{4}\\ \\text{km s}^{-1}}$.",
+    "**Q6.** A galaxy's recession speed is 3500 km s⁻¹. Find its distance (H₀ = 70 km s⁻¹ Mpc⁻¹).\n**Answer:** $d=\\dfrac v{H_0}=\\dfrac{3500}{70}=\\mathbf{50\\ \\text{Mpc}}$.",
+    "**Q7.** Estimate the age of the universe from H₀ = 70 km s⁻¹ Mpc⁻¹.\n**Answer:** $t=\\dfrac1{H_0}=\\dfrac{1}{70\\times10^{3}/(3.086\\times10^{22})}=\\dfrac{3.086\\times10^{22}}{70\\times10^{3}}=4.41\\times10^{17}\\ \\text{s}\\approx\\mathbf{1.4\\times10^{10}\\ \\text{years}}$.",
+    "**Q8.** Find the Schwarzschild radius of a black hole of 10 solar masses ($M_\\odot=2\\times10^{30}$ kg).\n**Answer:** $r_s=\\dfrac{2\\times6.67\\times10^{-11}\\times2\\times10^{31}}{9\\times10^{16}}=\\mathbf{29.6\\ \\text{km}}$.",
+    "**Q9.** What are dark matter and dark energy? Give one piece of evidence for each.\n**Answer:** dark matter — invisible mass detected by flat galaxy rotation curves and gravitational lensing; dark energy — the accelerating expansion inferred from distant supernovae.",
+    "**Q10.** What are gravitational waves? How were they first detected?\n**Answer:** ripples in space-time produced by accelerating masses; detected by LIGO in 2015 as the chirp from two merging black holes 1.3 billion light-years away."
+  ],
+  "confusion": [
+    "❌ 'Quarks can be observed in isolation.' ✅ They are confined inside hadrons.",
+    "❌ 'Neutrinos have a charge.' ✅ They are electrically neutral leptons.",
+    "❌ 'H₀ is constant in time.' ✅ H₀ is the present-day value; the expansion rate changes with cosmic time."
+  ],
+  "keyPoints": [
+    "Baryons: 3 quarks; mesons: quark–antiquark; leptons: electron family.",
+    "Hubble's law is the cornerstone of the expanding universe.",
+    "Black hood radius from r_s = 2GM/c²."
+  ],
+  "formulas": [
+    "$v=H_0d$",
+    "$r_s=\\dfrac{2GM}{c^{2}}$",
+    "$z\\approx\\dfrac vc$"
+  ],
+  "practiceQuestions": [
+    "Find the charge of a particle made of u d d̄ quarks.",
+    "A galaxy at 50 Mpc — find its recession speed and redshift.",
+    "Explain why the CMB is evidence for the Big Bang."
+  ],
+  "examNotes": [
+    "Quote the quark composition whenever you name a hadron.",
+    "Give one piece of evidence for each cosmological claim."
+  ],
+  "summary": "Ten NEB-style questions on particle physics, the expanding universe, dark matter, black holes and gravitational waves."
+}

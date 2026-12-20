@@ -1,0 +1,56 @@
+{
+  "title": "Product formed vs amount of second reactant — limiting reagent behaviour",
+  "unitSlug": "stoichiometry",
+  "topicSlug": "limiting-reagent-vs-reactant-amount",
+  "topicTitle": "Limiting reagent vs reactant amount",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is mass of $H_2$ added (mol shown in moles) reacting with a fixed 1 mol of $N_2$; y-axis is mass of $NH_3$ produced.",
+    "**Shape/slope:** Up to 3 mol $H_2$ the product rises linearly (slope $\\dfrac{34\\ g\\ NH_3}{3\\ mol\\ H_2}=11.33\\ g$ per mol $H_2$); beyond 3 mol $H_2$ the line flattens because $N_2$ becomes limiting and $NH_3$ stays at 34 g.",
+    "**Worked read:** Adding 6 mol $H_2$ still gives only 34 g $NH_3$; the kink at (3 mol, 34 g) is the exact stoichiometric point.",
+    "**Why it matters:** The plateau identifies the limiting reagent: any excess reactant cannot create more product, a favourite NEB limiting-reagent reasoning question."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Mass of NH₃ produced vs moles of H₂ (fixed 1 mol N₂)",
+    "xLabel": "Moles of $H_2$ added",
+    "yLabel": "Mass of $NH_3$ formed",
+    "xUnit": "mol",
+    "yUnit": "g",
+    "curve": { "type": "linear increase up to 3 mol H₂, then horizontal plateau (N₂ limiting)" },
+    "peak": { "x": 3, "y": 34, "label": "Stoichiometric point: 1 mol N₂ + 3 mol H₂ → 2 mol NH₃ = 34 g" },
+    "points": [
+      { "x": 1, "y": 11.3 },
+      { "x": 2, "y": 22.7 },
+      { "x": 3, "y": 34 },
+      { "x": 4, "y": 34 },
+      { "x": 5, "y": 34 },
+      { "x": 6, "y": 34 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Adding more reactant always makes more product.' ✅ 'Beyond the stoichiometric point (3 mol $H_2$ per 1 mol $N_2$), the other reagent is limiting and product stops increasing.'",
+    "❌ 'The limiting reagent is the one with smaller mass.' ✅ 'It is the reagent whose available mole ratio is less than the required mole ratio — moles, not mass, decide.'",
+    "❌ 'Both reagents are always fully used up.' ✅ 'Only at the exact stoichiometric ratio; otherwise one reagent is left over (the excess reagent).'"
+  ],
+  "keyPoints": [
+    "Compare available moles ÷ coefficients to find the limiting reagent.",
+    "Product is calculated only from the limiting reagent.",
+    "Excess reagent remains unreacted after the reaction stops."
+  ],
+  "importantStatements": [
+    "$N_2+3H_2\\rightarrow2NH_3$",
+    "Limiting reagent determines the maximum product (theoretical yield)."
+  ],
+  "formulas": [
+    "$n=\\dfrac{m}{M}$",
+    "$\\dfrac{n_{\\text{available}}}{\\text{coefficient}}\\ \\text{smallest} \\Rightarrow \\text{limiting reagent}$"
+  ],
+  "practiceQuestions": [
+    "For $2H_2+O_2\\rightarrow2H_2O$, if 4 g $H_2$ and 32 g $O_2$ react, which is limiting and how much water forms?",
+    "At what moles of $O_2$ does the plateau begin for 2 mol of $H_2$ in the water-forming reaction?",
+    "If 0.5 mol $N_2$ is fixed instead, what is the new maximum mass of $NH_3$?"
+  ],
+  "summary": "Product rises with reactant amount only until the limiting reagent is used up, then plateaus — the graph of limiting-reagent behaviour."
+}

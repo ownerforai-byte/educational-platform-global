@@ -266,9 +266,9 @@ describe("billing and referrals", () => {
     expect(r[0].label).toBe("Theory unlock");
     expect(summarizeLedger(r)).toEqual({ granted: 10, spent: 1, adjusted: -2, net: 7, count: 3 });
   });
-  it("gates /billing (member) and /referrals (plus) and links them everywhere", () => {
+  it("gates /billing (member) and /referrals (member) and links them everywhere", () => {
     expect(sectionForPath("/billing")?.minTier).toBe("member");
-    expect(sectionForPath("/referrals")?.minTier).toBe("plus");
+    expect(sectionForPath("/referrals")?.minTier).toBe("member");
     expect(NAV_HREFS).toEqual(expect.arrayContaining(["/billing", "/referrals"]));
     const flat = JSON.stringify(buildSiteIndex());
     expect(flat).toContain('"/billing"');

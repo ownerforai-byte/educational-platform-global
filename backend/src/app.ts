@@ -44,6 +44,7 @@ export function createApp(): express.Express {
         "X-Storage-Path",
         "X-Rn-Client",
         "X-Rn-Signing-Cert",
+        "X-Rn-Device-Id",
       ],
     }),
   );

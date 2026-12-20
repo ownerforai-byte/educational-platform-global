@@ -1,0 +1,84 @@
+{
+  "title": "Binding energy per nucleon against mass number",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "mass-defect-packing-fraction-binding-energy-per-nucleon",
+  "topicTitle": "Mass defect, packing fraction, binding energy per nucleon",
+  "relevance": 92,
+  "notes": [
+    "The binding energy per nucleon rises steeply for the lightest nuclei, peaks at about **8.8 MeV near A = 56 (iron)**, and then decreases slowly towards the heavy nuclei (~7.5 MeV for uranium).",
+    "**Read the graph:** ²H has only 1.1 MeV per nucleon (weakly bound); ⁴He has 7.07 MeV (a local bump — unusually tight); Fe-56 is the maximum at 8.8 MeV; ²³⁸U is down to 7.5 MeV.",
+    "**Fusion (left → right):** combining very light nuclei produces a nucleus with a higher BE per nucleon — the surplus appears as energy. That is why stars shine: ²H + ³H → ⁴He + n releases 17.6 MeV.",
+    "**Fission (right → left):** splitting a heavy nucleus into medium nuclei moves towards the peak, releasing about 200 MeV per fission. **Both processes are energetically downhill towards iron.**"
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "BE per nucleon vs mass number A — peak near Fe-56",
+    "xLabel": "Mass number A",
+    "yLabel": "Binding energy per nucleon",
+    "xUnit": "u",
+    "yUnit": "MeV",
+    "curve": {
+      "type": "rises sharply from H, peaks near A = 56, then falls slowly towards U"
+    },
+    "peak": {
+      "x": 56,
+      "y": 8.8,
+      "label": "Fe-56 → BE/A ≈ 8.8 MeV (most stable)"
+    },
+    "points": [
+      {
+        "x": 2,
+        "y": 1.1
+      },
+      {
+        "x": 4,
+        "y": 7.07
+      },
+      {
+        "x": 12,
+        "y": 7.43
+      },
+      {
+        "x": 16,
+        "y": 7.72
+      },
+      {
+        "x": 56,
+        "y": 8.8
+      },
+      {
+        "x": 127,
+        "y": 8.4
+      },
+      {
+        "x": 238,
+        "y": 7.5
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'BE per nucleon keeps increasing with A.' ✅ It peaks at Fe-56 and declines for heavier nuclei.",
+    "❌ 'A high BE/A means an unstable nucleus.' ✅ High BE/A means tightly bound and *stable* — that is why iron is the end product of stellar burning.",
+    "❌ 'Only fission releases nuclear energy.' ✅ Fusion of light nuclei releases even more per nucleon — but requires very high temperature."
+  ],
+  "keyPoints": [
+    "BE/A peaks at ≈ 8.8 MeV near A = 56.",
+    "Fusion of light nuclei and fission of heavy nuclei both move towards the peak and release energy.",
+    "Helium-4 has an anomalously high BE/A for its size."
+  ],
+  "importantStatements": [
+    "The binding energy per nucleon is a maximum of about 8.8 MeV near $A=56$ (iron); nuclei lighter than iron release energy by fusion and those heavier than iron release energy by fission, both moving towards the peak of the curve."
+  ],
+  "formulas": [
+    "$BE/A=\\dfrac{\\Delta m c^{2}}{A}$",
+    "$\\Delta m=\\left[Zm_p+Nm_n\\right]-M$",
+    "$1\\ \\text{u}=931.5\\ \\text{MeV}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the BE/A of Fe-56 and U-238 and explain why fission of U releases energy.",
+    "Why is ⁴He a local peak on the curve?",
+    "Sketch the curve and mark the regions where fusion and fission release energy."
+  ],
+  "summary": "Binding energy per nucleon rises to a peak of about 8.8 MeV at iron-56 and then falls: fusion of light nuclei and fission of heavy nuclei both release energy by moving towards this peak."
+}

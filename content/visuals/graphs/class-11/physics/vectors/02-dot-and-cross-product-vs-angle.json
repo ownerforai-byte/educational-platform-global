@@ -1,0 +1,97 @@
+{
+  "title": "Scalar and vector products against the angle between the vectors",
+  "unitSlug": "vectors",
+  "topicSlug": "scalar-and-vector-products",
+  "topicTitle": "Scalar and vector products",
+  "relevance": 88,
+  "notes": [
+    "The **scalar (dot) product** is $\\vec A\\cdot\\vec B = AB\\cos\\theta$ — a scalar that measures \"how much of one vector lies along the other\". The **vector (cross) product** is $\\lvert\\vec A\\times\\vec B\\rvert=AB\\sin\\theta$ — a vector perpendicular to the plane of $\\vec A$ and $\\vec B$ (right-hand rule).",
+    "**Read the graph:** the dot product starts at its maximum $AB$ at $\\theta=0°$, falls to zero at $90°$ and becomes $-AB$ at $180°$ (the vectors oppose). The cross-product magnitude starts at zero at $0°$, peaks at $AB$ at $90°$ and returns to zero at $180°$.",
+    "So the two curves are **complementary**: $\\cos\\theta$ and $\\sin\\theta$ are $90°$ out of phase, and $\\vec A\\cdot\\vec B=AB\\cos\\theta$, $\\lvert\\vec A\\times\\vec B\\rvert=AB\\sin\\theta$ together with $\\cos^{2}\\theta+\\sin^{2}\\theta=1$ give $\\lvert\\vec A\\cdot\\vec B\\rvert^{2}+\\lvert\\vec A\\times\\vec B\\rvert^{2}=A^{2}B^{2}$.",
+    "**Physical examples:** $W=\\vec F\\cdot\\vec d$ (maximum work when force and displacement are parallel), $\\vec\\tau=\\vec r\\times\\vec F$ (maximum torque when force is perpendicular to the arm), $\\vec v=\\vec\\omega\\times\\vec r$."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "A·B = AB cos θ and |A × B| = AB sin θ",
+    "xLabel": "Angle θ between the vectors",
+    "yLabel": "Product magnitude",
+    "xUnit": "°",
+    "yUnit": "N² (AB)",
+    "curve": {
+      "type": "complementary sine and cosine curves"
+    },
+    "peak": {
+      "x": 90,
+      "y": 1,
+      "label": "|A × B| max at 90°; A·B max at 0°"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 100,
+        "curve": "dot"
+      },
+      {
+        "x": 30,
+        "y": 86.6,
+        "curve": "dot"
+      },
+      {
+        "x": 60,
+        "y": 50,
+        "curve": "dot"
+      },
+      {
+        "x": 90,
+        "y": 0,
+        "curve": "dot"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "curve": "cross"
+      },
+      {
+        "x": 30,
+        "y": 50,
+        "curve": "cross"
+      },
+      {
+        "x": 60,
+        "y": 86.6,
+        "curve": "cross"
+      },
+      {
+        "x": 90,
+        "y": 100,
+        "curve": "cross"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The dot product is a vector.' ✅ It is a scalar; the cross product is the vector.",
+    "❌ 'A × B changes sign with the angle and is negative for θ > 90°.' ✅ The cross product is a directed vector; reversing the direction of rotation gives −θ, so A × B = −(B × A).",
+    "❌ 'Both products are zero at 90°.' ✅ Only the dot product is zero at 90°; the cross product is maximum there."
+  ],
+  "keyPoints": [
+    "A·B = 0 for perpendicular vectors; |A × B| = 0 for parallel/antiparallel vectors.",
+    "i·i = j·j = k·k = 1, i·j = j·k = k·i = 0.",
+    "i × i = 0, i × j = k, j × k = i, k × i = j (cyclic order)."
+  ],
+  "importantStatements": [
+    "$\\vec A\\cdot\\vec B=AB\\cos\\theta$ is a scalar and is zero for perpendicular vectors; $\\lvert\\vec A\\times\\vec B\\rvert=AB\\sin\\theta$ is a vector normal to the plane of $\\vec A$ and $\\vec B$ and is maximum for perpendicular vectors."
+  ],
+  "formulas": [
+    "$\\vec A\\cdot\\vec B=AB\\cos\\theta=A_xB_x+A_yB_y+A_zB_z$",
+    "$\\vec A\\times\\vec B=AB\\sin\\theta\\,\\hat n$",
+    "$W=\\vec F\\cdot\\vec d=Fs\\cos\\theta$",
+    "$\\vec\\tau=\\vec r\\times\\vec F$"
+  ],
+  "practiceQuestions": [
+    "At what angle is the work done by a force zero? Justify from the dot-product curve.",
+    "For A = 3 N and B = 4 N at 60°, find both products.",
+    "Show that |A·B|² + |A × B|² = A²B²."
+  ],
+  "summary": "The dot product AB cos θ and the cross-product magnitude AB sin θ are complementary curves: dot is maximum at 0°, cross is maximum at 90°."
+}

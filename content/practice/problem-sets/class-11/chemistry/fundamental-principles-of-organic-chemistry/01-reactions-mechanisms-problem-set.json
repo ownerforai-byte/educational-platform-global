@@ -1,0 +1,41 @@
+{
+  "title": "Practice Set — Reactions and Mechanisms (NEB numericals)",
+  "unitSlug": "fundamental-principles-of-organic-chemistry",
+  "notes": [
+    "**Q1.** Arrange carbocations in decreasing stability: $CH_3^+$, $CH_3CH_2^+$, $(CH_3)_3C^+$.\n**Answer:** $(CH_3)_3C^+ > CH_3CH_2^+ > CH_3^+$ — hyperconjugation and +I effect: 3° > 2° > 1°.",
+    "**Q2.** Which reacts faster by SN2: 1-bromobutane or 2-bromo-2-methylpropane? Why?\n**Answer:** 1-bromobutane — SN2 needs an unhindered backside; 3° RX blocks it (favours SN1).",
+    "**Q3.** Write the rate law of an SN1 reaction and name the slow step.\n**Answer:** Rate $=k[RX]$; slow step is carbocation formation (ionisation).",
+    "**Q4.** Give the product of propene + HBr (no peroxide).\n**Answer:** 2-bromopropane — Markovnikov addition via the more stable 2° carbocation.",
+    "**Q5.** Arrange in increasing acidity: $CH_3COOH$, $ClCH_2COOH$, $Cl_2CHCOOH$, $Cl_3CCOOH$.\n**Answer:** $CH_3COOH < ClCH_2COOH < Cl_2CHCOOH < Cl_3CCOOH$ — more −I chlorines stabilise the carboxylate.",
+    "**Q6.** Distinguish homolytic and heterolytic fission with one equation each.\n**Answer:** Homolytic: $Cl_2\\xrightarrow{h\\nu}2Cl\\bullet$ (radicals); heterolytic: $CH_3Cl\\rightarrow CH_3^+ + Cl^-$ (ions).",
+    "**Q7.** Why is phenol more acidic than ethanol?\n**Answer:** Phenoxide ion is resonance-stabilised over the ring; ethoxide is not.",
+    "**Q8.** Which gives a positive Tollens' test: propanone or propanal? Write the observation.\n**Answer:** Propanal — silver mirror; ketones do not reduce Tollens' reagent.",
+    "**Q9.** State the stereochemical outcome of an SN2 reaction at a chiral carbon.\n**Answer:** Complete inversion of configuration (Walden inversion).",
+    "**Q10.** Identify electrophile and nucleophile in $CH_3Br + OH^-\\rightarrow CH_3OH + Br^-$.\n**Answer:** Electrophile: the $C^{\\delta+}$ of $CH_3Br$; nucleophile: $OH^-$."
+  ],
+  "confusion": [
+    "❌ 'SN1 reactions are first order because one molecule reacts.' ✅ 'First order because only [RX] appears in the rate-determining ionisation step — nucleophile comes later.'",
+    "❌ 'Carbocation stability follows molecular weight.' ✅ 'It follows hyperconjugation/+I from attached alkyl groups: 3° > 2° > 1° > methyl.'",
+    "❌ 'Electron-withdrawing groups make acids weaker.' ✅ 'They stabilise the conjugate base and strengthen the acid (trichloroacetic ≫ acetic).'"
+  ],
+  "keyPoints": [
+    "Mechanism = stepwise electron movement; arrows go electron-rich → electron-poor.",
+    "SN1: 2 steps, racemisation, 3° favoured; SN2: 1 step, inversion, 1° favoured.",
+    "Markovnikov: H adds to the carbon with more hydrogens.",
+    "−I groups ↑ acidity; resonance-stabilised conjugate bases ↑ acidity."
+  ],
+  "formulas": [
+    "$\\text{Rate}_{SN1}=k[RX]$; $\\text{Rate}_{SN2}=k[RX][Nu]$",
+    "Carbocation stability: $3^\\circ>2^\\circ>1^\\circ>CH_3^+$"
+  ],
+  "practiceQuestions": [
+    "Draw the mechanism of ethene + Br₂ (bromine water test).",
+    "Explain why alcoholic KOH gives alkenes from haloalkanes while aqueous KOH gives alcohols.",
+    "Rank phenol, acetic acid and ethanol in decreasing acidity."
+  ],
+  "examNotes": [
+    "SN1 vs SN2 comparison (table format) and carbocation stability reasoning are the highest-yield mechanism questions.",
+    "Markovnikov/anti-Markovnikov product prediction appears with alkene addition reagents every year."
+  ],
+  "summary": "Organic reactivity is governed by electron effects and mechanism: intermediates, arrows and rate laws decide products NEB asks about."
+}

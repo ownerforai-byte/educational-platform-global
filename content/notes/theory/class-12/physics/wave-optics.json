@@ -1,0 +1,150 @@
+{
+  "title": "Wave Optics — Huygens' Principle, Interference, Diffraction and Polarisation",
+  "confusion": [
+    "❌ 'Light needs a medium to travel as a wave.' ✅ Electromagnetic waves need no medium; Huygens' principle describes the propagation of the wavefront itself.",
+    "❌ 'Interference proves light is a particle.' ✅ Interference and diffraction are wave phenomena; the photoelectric effect shows the particle nature.",
+    "❌ 'The fringe width increases when the slit separation increases.' ✅ β = λD/d — the fringes get *narrower* as d increases.",
+    "❌ 'In single-slit diffraction the central maximum is as wide as the others.' ✅ It is twice as wide as the secondary maxima.",
+    "❌ 'Polarisation can be shown with longitudinal waves.' ✅ Only transverse waves can be polarised — that is how polarisation proves light is transverse."
+  ],
+  "notes": [
+    "**Wavefront and Huygens' principle:** a wavefront is a surface of constant phase (spherical from a point source, plane at large distance). Every point on a wavefront acts as a secondary source of spherical wavelets; the new wavefront is the common tangent (envelope) of these wavelets. Consequences: rectilinear propagation, reflection (i = r) and Snell's law $\\dfrac{\\sin i}{\\sin r}=\\dfrac{v_1}{v_2}=n_{21}$.",
+    "**Interference:** superposition of two coherent waves — **constructive** when the path difference $\\Delta= n\\lambda$ (bright), **destructive** when $\\Delta=(2n-1)\\dfrac{\\lambda}{2}$ (dark). Coherent sources have a constant phase difference (obtained from a single source by splitting the beam).",
+    "**Young's double-slit experiment:** fringe width $\\beta=\\dfrac{\\lambda D}{d}$ (D = slit-screen distance, d = slit separation); position of the nth bright fringe $y_n=\\dfrac{n\\lambda D}{d}$; dark fringes at $\\dfrac{(2n-1)\\lambda D}{2d}$. White light gives a white central fringe with coloured fringes on either side.",
+    "**Diffraction:** the bending of light around obstacles/slits. **Single slit of width a:** minima at $a\\sin\\theta=n\\lambda$ ($n=1,2,\\ldots$); the central maximum (width $2\\lambda D/a$) is twice as wide and much brighter than the secondary maxima; the intensity of the secondary maxima falls rapidly. Diffraction limits the resolution of optical instruments (Rayleigh criterion $\\theta=1.22\\lambda/D$).",
+    "**Polarisation:** restricting the vibration of the electric field to one plane — possible only for transverse waves. Unpolarised light becomes plane-polarised after passing through a polaroid (or by reflection at the polarising angle). **Malus's law:** $I=I_0\\cos^{2}\\theta$ for a polariser–analyser pair; crossed polaroids (θ = 90°) give zero intensity.",
+    "**Brewster's law:** at the polarising angle $i_p$, the reflected light is completely plane-polarised, and $\\tan i_p=n$; the reflected and refracted rays are then perpendicular. Uses: polaroid sunglasses, glare reduction, LCD screens, stress analysis and 3-D cinema.",
+    "**Coherence and conditions:** sustained interference needs coherent sources, equal (or nearly equal) amplitude, similar frequencies and a constant phase difference; hence lasers or a single slit source are used (an ordinary lamp's two bulbs are incoherent)."
+  ],
+  "tables": [
+    {
+      "caption": "Interference and diffraction compared",
+      "headers": [
+        "Feature",
+        "Interference",
+        "Diffraction"
+      ],
+      "rows": [
+        [
+          "Origin",
+          "superposition of two coherent waves",
+          "superposition of wavelets from one wavefront"
+        ],
+        [
+          "Fringes",
+          "equally spaced, equal width",
+          "central maximum twice as wide"
+        ],
+        [
+          "Intensity",
+          "all bright fringes nearly equal",
+          "sharp fall from central maximum"
+        ],
+        [
+          "Condition",
+          "path difference = nλ or (2n−1)λ/2",
+          "a sin θ = nλ (minima)"
+        ]
+      ]
+    },
+    {
+      "caption": "Key formulas",
+      "headers": [
+        "Phenomenon",
+        "Formula",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "YDSE fringe width",
+          "β = λD/d",
+          "∝ λ and D, ∝ 1/d"
+        ],
+        [
+          "Single slit minima",
+          "a sin θ = nλ",
+          "n = 1, 2, …"
+        ],
+        [
+          "Malus's law",
+          "I = I₀ cos²θ",
+          "polariser–analyser"
+        ],
+        [
+          "Brewster's law",
+          "tan i_p = n",
+          "reflected light polarised"
+        ],
+        [
+          "Rayleigh criterion",
+          "θ = 1.22 λ/D",
+          "resolution limit"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a YDSE numerical",
+      "steps": [
+        "Convert λ to metres and d, D to metres.",
+        "Fringe width β = λD/d; nth bright fringe y = nλD/d.",
+        "Path difference Δ = d sin θ ≈ dy/D; bright if Δ = nλ, dark if Δ = (2n−1)λ/2.",
+        "In a medium of index n, λ becomes λ/n, so β shrinks by n."
+      ]
+    },
+    {
+      "label": "Handle polarisation problems",
+      "steps": [
+        "Unpolarised → polariser: intensity halves (I₀/2).",
+        "Polariser → analyser at angle θ: I = I₀ cos²θ (Malus's law).",
+        "Crossed (90°): I = 0; parallel (0°): I = I₀.",
+        "Brewster angle: tan i_p = n; reflected light is polarised perpendicular to the plane of incidence."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Young's double-slit experiment geometry with fringe pattern",
+      "searchQuery": "Young double slit experiment diagram fringe pattern class 12"
+    },
+    {
+      "caption": "Single-slit diffraction intensity distribution",
+      "searchQuery": "single slit diffraction intensity graph diagram class 12"
+    },
+    {
+      "caption": "Polarisation by two polaroids and Malus's law",
+      "searchQuery": "polarisation polariser analyser Malus law diagram class 12"
+    }
+  ],
+  "keyPoints": [
+    "Huygens: each point on a wavefront is a source of secondary wavelets.",
+    "β = λD/d for YDSE; bright when Δ = nλ, dark when Δ = (2n−1)λ/2.",
+    "Single slit: a sin θ = nλ gives the minima; the central maximum is twice as wide.",
+    "Malus's law: I = I₀cos²θ.",
+    "Brewster: tan i_p = n; polarisation proves light is a transverse wave."
+  ],
+  "formulas": [
+    "$\\beta=\\dfrac{\\lambda D}{d}$ (fringe width)",
+    "$y_n=\\dfrac{n\\lambda D}{d}$ (bright fringe), $y_n=\\dfrac{(2n-1)\\lambda D}{2d}$ (dark)",
+    "$\\Delta=n\\lambda$ (constructive), $\\Delta=(2n-1)\\dfrac{\\lambda}{2}$ (destructive)",
+    "$a\\sin\\theta=n\\lambda$ (single-slit minima)",
+    "$I=I_0\\cos^{2}\\theta$ (Malus)",
+    "$\\tan i_p=n$ (Brewster)",
+    "$\\theta=1.22\\dfrac{\\lambda}{D}$ (Rayleigh)"
+  ],
+  "examples": [
+    "YDSE with λ = 600 nm, d = 1 mm, D = 1 m: $\\beta=\\dfrac{6\\times10^{-7}\\times1}{10^{-3}}=6\\times10^{-4}\\ \\text{m}=0.6$ mm.",
+    "Third bright fringe: $y_3=3\\beta=1.8$ mm.",
+    "Single slit a = 0.1 mm, λ = 500 nm: first minimum at $\\sin\\theta=\\dfrac{5\\times10^{-7}}{10^{-4}}=5\\times10^{-3}\\Rightarrow\\theta=0.29°$.",
+    "Malus: unpolarised light of intensity I₀ through polariser → I₀/2; analyser at 60° → $\\dfrac{I_0}{2}\\cos^{2}60°=I_0/8$.",
+    "Brewster angle for glass n = 1.5: $i_p=\\tan^{-1}(1.5)=56.3°$."
+  ],
+  "mcqs": [
+    "In Young's double-slit experiment the fringe width is: (a) λD/d (b) λd/D (c) Dd/λ (d) λ/Dd — Answer: (a).",
+    "The central maximum in single-slit diffraction is: (a) narrower than the others (b) twice as wide as the others (c) the same width (d) absent — Answer: (b).",
+    "Malus's law states that the transmitted intensity is proportional to: (a) cos θ (b) cos²θ (c) sin θ (d) sin²θ — Answer: (b).",
+    "Polarisation of light proves that light is: (a) longitudinal (b) transverse (c) a particle (d) a mechanical wave — Answer: (b).",
+    "The fringe width increases when: (a) d increases (b) D decreases (c) λ decreases (d) d decreases — Answer: (d)."
+  ]
+}

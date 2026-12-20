@@ -1,0 +1,85 @@
+{
+  "title": "Amines",
+  "confusion": [
+    "❌ 'Alkyl amines are more basic in the order 3° > 2° > 1° > NH₃ like in the gas phase.' ✅ In WATER the order is $(\\text{CH}_3)_2\\text{NH} > \\text{CH}_3\\text{NH}_2 > \\text{(CH}_3)_3\\text{N} > \\text{NH}_3 > \\text{C}_6\\text{H}_5\\text{NH}_2$ — the +I effect increases basicity, but the more alkyl groups the fewer N–H bonds for hydrogen bonding, so the conjugate acid is less stabilised by solvation; the two effects make 2° amine the strongest in aqueous solution.",
+    "❌ 'Aniline is as basic as ammonia.' ✅ Aniline is much weaker ($pK_b \\approx 9.4$ vs 4.75 for NH₃) because the lone pair on nitrogen is delocalised into the benzene ring by resonance and is therefore less available for protonation.",
+    "❌ 'All amines give the carbylamine (isocyanide) test.' ✅ Only **primary** amines (aliphatic and aromatic) give the foul-smelling isocyanide with CHCl₃ + alcoholic KOH; secondary and tertiary amines do not — this is the standard test to distinguish 1°, 2° and 3° amines (with Hinsberg's reagent too).",
+    "❌ 'Aromatic primary amines couple with phenol at high temperature.' ✅ The diazonium salt must be kept **below 278 K (5 °C)** or it decomposes; coupling with phenol (alkaline) or aniline (slightly acidic) then gives the bright orange/azimuth azo dye used as an azo test."
+  ],
+  "notes": [
+    "**Classification:** amines are derivatives of NH₃ — primary RNH₂ (one H replaced), secondary R₂NH (two replaced), tertiary R₃N (three replaced). Aromatic amines have N attached to an aryl ring (e.g. aniline C₆H₅NH₂). Note: 1°/2°/3° classification of amines counts N–C bonds, unlike alcohols where it counts the carbinol carbon.",
+    "**Nomenclature:** common names list alkyl groups + 'amine' (methylamine CH₃NH₂, dimethylamine (CH₃)₂NH, trimethylamine (CH₃)₃N, ethylmethylamine C₂H₅NHCH₃); IUPAC uses the suffix -amine on the parent alkane (methanamine, N-methylethanamine) or 'aniline' for C₆H₅NH₂ derivatives (e.g. 4-nitroaniline, 2,4,6-tribromoaniline).",
+    "**Preparation — from ammonia:** excess NH₃ with alkyl halide gives mixtures (SN2): $\\text{CH}_3\\text{Br} + \\text{NH}_3 \\rightarrow \\text{CH}_3\\text{NH}_2 + \\text{HBr}$; use excess ammonia to maximise the 1° amine (Hofmann's method). Gabriel phthalimide synthesis gives only 1° aliphatic amines (no aryl amines).",
+    "**Preparation — from nitro compounds:** reduction of nitroarenes: $\\text{C}_6\\text{H}_5\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Sn/HCl}} \\text{C}_6\\text{H}_5\\text{NH}_2 + 2\\text{H}_2\\text{O}$ (the NEB standard route to aniline); aliphatic nitro compounds reduce similarly.",
+    "**Hofmann bromamide degradation:** an amide loses one carbon to give a 1° amine: $\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$ — e.g. acetamide → methylamine. Also Hofmann exhaustive methylation of amines with CH₃I/Ag₂O gives the least substituted alkene.",
+    "**Basicity:** amines are Lewis/Brønsted bases via the lone pair: $\\text{RNH}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{RNH}_3^+ + \\text{OH}^-$, $K_b = \\frac{[\\text{RNH}_3^+][\\text{OH}^-]}{[\\text{RNH}_2]}$. In water: $(\\text{CH}_3)_2\\text{NH}\\ (pK_b\\ 3.27) > \\text{CH}_3\\text{NH}_2\\ (3.38) > (\\text{CH}_3)_3\\text{N}\\ (4.20) > \\text{NH}_3\\ (4.75) > \\text{C}_6\\text{H}_5\\text{NH}_2\\ (9.38)$; in the gas phase only the +I order holds: $(\\text{CH}_3)_3\\text{N} > (\\text{CH}_3)_2\\text{NH} > \\text{CH}_3\\text{NH}_2 > \\text{NH}_3$. Electron-withdrawing groups (–NO₂) sharply reduce basicity.",
+    "**Reactions of amines — acylation and tests:** acylation with acetyl chloride: $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CH}_3\\text{COCl} \\rightarrow \\text{C}_6\\text{H}_5\\text{NHCOCH}_3 + \\text{HCl}$ (acetanilide; reduces the –I activation of the ring). **Carbylamine test** (1° amines only): $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{CHCl}_3 + 3\\text{KOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{NC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$ (foul smell). **Hinsberg test** with benzenesulphonyl chloride distinguishes 1° (sulphonamide soluble in alkali), 2° (insoluble in alkali) and 3° (no reaction).",
+    "**Reactions of aniline — electrophilic substitution:** –NH₂ is a strongly activating, o/p-directing group. With bromine water, aniline gives a white precipitate of **2,4,6-tribromoaniline**: $\\text{C}_6\\text{H}_5\\text{NH}_2 + 3\\text{Br}_2 \\rightarrow \\text{C}_6\\text{H}_2\\text{Br}_3\\text{NH}_2 + 3\\text{HBr}$. To get monobromination, first acetylate (protect), brominate, then hydrolyse the acetamide.",
+    "**Diazotization and coupling:** $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\xrightarrow{0-5\\ °\\text{C}} \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$ (benzenediazonium chloride, stable below 278 K). Coupling: $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{C}_6\\text{H}_5\\text{OH} \\rightarrow p\\text{-HO-C}_6\\text{H}_4\\text{-N=N-C}_6\\text{H}_5$ (orange-yellow azo dye — the azo dye test for aromatic 1° amines). Aliphatic diazonium salts are unstable and give N₂ + alcohols."
+  ],
+  "tables": [
+    {
+      "caption": "Basicity of amines in water — pKb and reasons",
+      "headers": [
+        "Amine",
+        "pKb (water, 25 °C)",
+        "Dominant factor"
+      ],
+      "rows": [
+        [
+          "(CH₃)₂NH (dimethylamine)",
+          "3.27",
+          "Two +I CH₃ groups but two N–H bonds still allow good solvation of (CH₃)₂NH₂⁺"
+        ],
+        [
+          "CH₃NH₂ (methylamine)",
+          "3.38",
+          "One +I CH₃; three N–H bonds — strong solvation of CH₃NH₃⁺"
+        ],
+        [
+          "NH₃ (ammonia)",
+          "4.75",
+          "No alkyl groups — reference point"
+        ],
+        [
+          "(CH₃)₃N (trimethylamine)",
+          "4.20",
+          "Three +I groups but only one N–H — poorly solvated cation; poorly solvated cation outweighs the extra +I effect relative to the 1° and 2° amines"
+        ],
+        [
+          "C₆H₅NH₂ (aniline)",
+          "9.38",
+          "Lone pair delocalised into the ring by resonance — far less available"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Distinguish primary, secondary and tertiary amines (Hinsberg test)",
+      "steps": [
+        "Add benzenesulphonyl chloride (C₆H₅SO₂Cl) to the amine.",
+        "1° amine: forms C₆H₅SO₂NHR, soluble in alkali (acidic N–H).",
+        "2° amine: forms C₆H₅SO₂NR₂, insoluble in alkali (no N–H left).",
+        "3° amine: no reaction — the amine remains as an insoluble layer.",
+        "Confirm a 1° amine additionally by the carbylamine test (foul isocyanide smell with CHCl₃/KOH)."
+      ]
+    },
+    {
+      "label": "Convert aniline to an azo dye",
+      "steps": [
+        "Dissolve aniline in dilute HCl and cool to 278 K (0–5 °C).",
+        "Add NaNO₂ solution slowly — diazotization gives benzenediazonium chloride.",
+        "Keep the temperature below 278 K; the salt decomposes if warmer.",
+        "Add the cold diazonium solution to phenol in NaOH (or to aniline in mild acid).",
+        "An orange-yellow azo dye (p-hydroxyazobenzene) couples at the para position — positive azo dye test."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Resonance delocalisation of the nitrogen lone pair in aniline",
+      "searchQuery": "aniline resonance lone pair delocalisation benzene ring diagram"
+    }
+  ]
+}

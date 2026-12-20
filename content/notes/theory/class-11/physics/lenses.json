@@ -1,0 +1,166 @@
+{
+  "title": "Lenses — Lens Formula, Lens Maker's Formula, Power and Magnification",
+  "confusion": [
+    "❌ 'The focal length of a convex lens is always positive.' ✅ It is positive only by the usual sign convention (real focus); a diverging lens has f negative — what matters is the sign convention applied consistently.",
+    "❌ 'Power of a lens is measured in metres.' ✅ Power is measured in dioptre (D = m⁻¹); P = 1/f(m).",
+    "❌ 'A lens in water has the same focal length as in air.' ✅ f depends on the *relative* refractive index: f increases in a denser medium because $n_{rel}-1$ becomes smaller.",
+    "❌ 'Angular magnification and linear magnification are the same.' ✅ Angular magnification compares the visual angles (used for instruments); linear magnification is m = v/u."
+  ],
+  "notes": [
+    "**Spherical lenses:** a transparent medium bounded by two spherical surfaces. A **convex** lens is thicker in the middle (converging, real focus); a **concave** lens is thinner in the middle (diverging, virtual focus). Optic centre, principal axis, focus F and points 2F determine image positions.",
+    "**Lens formula:** $\\dfrac{1}{v}-\\dfrac{1}{u}=\\dfrac{1}{f}$ with the New Cartesian convention (distances measured from the optic centre, along the incident light positive). **Linear magnification** $m=\\dfrac{v}{u}=\\dfrac{h'}{h}$; for a lens the convention makes a real image give m < 0 (inverted).",
+    "**Lens maker's formula:** $\\dfrac{1}{f}=(n-1)\\left(\\dfrac{1}{R_1}-\\dfrac{1}{R_2}\\right)$ — the focal length depends on the **material** (n) and the **curvature** of the two surfaces, not on the surrounding? No — it also contains the relative index $n=n_{\\rm lens}/n_{\\rm medium}$. Equiconvex lens (R₁=R, R₂=−R): $\\dfrac{1}{f}=\\dfrac{2(n-1)}{R}$.",
+    "**Power of a lens:** $P=\\dfrac{1}{f(\\text{m})}$ in **dioptre** (D). A convex lens of f = 20 cm has P = +5 D; a concave lens of f = 50 cm has P = −2 D. **Lenses in contact:** $P=P_1+P_2$, $\\dfrac1F=\\dfrac1{f_1}+\\dfrac1{f_2}$; in series separated by distance d: $P=P_1+P_2-d\\,P_1P_2$.",
+    "**Image formation by a convex lens:** object beyond 2F → real, inverted, diminished, between F and 2F; at 2F → real, inverted, same size, at 2F; between F and 2F → real, inverted, magnified, beyond 2F; at F → at infinity; inside F → virtual, erect, magnified. A concave lens always gives a virtual, erect, diminished image between F and the lens.",
+    "**Angular magnification:** for a simple magnifier $M=1+\\dfrac{D}{f}$ (image at the near point D ≈ 25 cm) or $M=\\dfrac{D}{f}$ (image at infinity) — the ratio of the angle subtended at the eye with and without the instrument.",
+    "**Lens combination / other formulas:** two thin lenses in contact behave as a single lens of power $P=P_1+P_2$; the image of the first is the object for the second (left-to-right distance from the optic centre of each).",
+    "**Defects:** spherical aberration and chromatic aberration (see the Dispersion unit); a stopped-down lens or an achromatic doublet corrects them."
+  ],
+  "tables": [
+    {
+      "caption": "Image formed by a convex lens",
+      "headers": [
+        "Object position",
+        "Image position",
+        "Nature",
+        "Magnification"
+      ],
+      "rows": [
+        [
+          "At infinity",
+          "At F",
+          "Real, inverted",
+          "Point size"
+        ],
+        [
+          "Beyond 2F",
+          "Between F and 2F",
+          "Real, inverted",
+          "Diminished"
+        ],
+        [
+          "At 2F",
+          "At 2F",
+          "Real, inverted",
+          "Same size"
+        ],
+        [
+          "Between F and 2F",
+          "Beyond 2F",
+          "Real, inverted",
+          "Magnified"
+        ],
+        [
+          "At F",
+          "At infinity",
+          "Real, inverted",
+          "Highly magnified"
+        ],
+        [
+          "Between F and lens",
+          "Same side, behind the object",
+          "Virtual, erect",
+          "Magnified"
+        ]
+      ]
+    },
+    {
+      "caption": "Sign convention and powers",
+      "headers": [
+        "Lens",
+        "f (m)",
+        "P (D)",
+        "Image"
+      ],
+      "rows": [
+        [
+          "Convex, f = 20 cm",
+          "+0.2",
+          "+5",
+          "real or virtual"
+        ],
+        [
+          "Convex, f = 10 cm",
+          "+0.1",
+          "+10",
+          "real or virtual"
+        ],
+        [
+          "Concave, f = 50 cm",
+          "−0.5",
+          "−2",
+          "always virtual, erect, diminished"
+        ],
+        [
+          "Two lenses in contact P = 4 D and −2 D",
+          "f = 0.5",
+          "+2",
+          "converging system"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any lens numerical",
+      "steps": [
+        "Choose the sign: convex f positive, concave f negative in the standard convention; u negative for a real object.",
+        "Apply 1/v − 1/u = 1/f and get v.",
+        "Compute m = v/u and read off the nature (v positive = real, on the other side for a convex lens).",
+        "For a two-lens system treat the first image as the object for the second lens."
+      ]
+    },
+    {
+      "label": "Find f and power from the lens maker's formula",
+      "steps": [
+        "Identify R₁ and R₂ with signs (convex first surface positive, concave surface negative).",
+        "Compute n_rel = n_lens/n_medium.",
+        "Use 1/f = (n_rel − 1)(1/R₁ − 1/R₂).",
+        "Convert f to metres and take the reciprocal for power in dioptres."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Ray diagram for a convex lens — object beyond 2F",
+      "searchQuery": "convex lens ray diagram object beyond 2F class 11"
+    },
+    {
+      "caption": "Concave lens forming a virtual, erect, diminished image",
+      "searchQuery": "concave lens ray diagram virtual image physics"
+    },
+    {
+      "caption": "Lens maker's geometry — two refracting surfaces with radii R₁ and R₂",
+      "searchQuery": "lens maker formula derivation diagram two surfaces"
+    }
+  ],
+  "keyPoints": [
+    "Lens formula: 1/v − 1/u = 1/f; magnification m = v/u.",
+    "Lens maker's formula: 1/f = (n−1)(1/R₁ − 1/R₂).",
+    "Power P = 1/f(m) in dioptres; lenses in contact add powers.",
+    "Convex: converging; concave: diverging, always virtual-erect-diminished.",
+    "f increases when the lens is placed in water."
+  ],
+  "formulas": [
+    "$\\dfrac1v-\\dfrac1u=\\dfrac1f$",
+    "$m=\\dfrac vu=\\dfrac{h'}h$",
+    "$\\dfrac1f=(n-1)\\left(\\dfrac{1}{R_1}-\\dfrac{1}{R_2}\\right)$",
+    "$P=\\dfrac{1}{f(\\text{m})}$ (dioptre)",
+    "$P=P_1+P_2$, $\\dfrac1F=\\dfrac1{f_1}+\\dfrac1{f_2}$ (in contact)",
+    "$M=1+\\dfrac Df$ (simple magnifier)"
+  ],
+  "examples": [
+    "An object 30 cm from a convex lens of f = 10 cm: $\\dfrac1v=\\dfrac1{10}+\\dfrac1{-30}=\\dfrac{2}{30}\\Rightarrow v=15\\ \\text{cm}$ (real, other side); $m=\\dfrac{15}{-30}=-0.5$.",
+    "Equiconvex glass lens (n = 1.5, R = 20 cm): $\\dfrac1f=0.5\\times\\dfrac{2}{0.2}=5\\Rightarrow f=0.2\\ \\text{m}=20\\ \\text{cm}$; P = +5 D.",
+    "Same lens in water (n_w = 1.33): n_rel = 1.5/1.33 = 1.128; $\\dfrac1f=(0.128)\\times10=1.28\\Rightarrow f=0.78\\ \\text{m}$ — nearly four times larger.",
+    "Two lenses of +5 D and −3 D in contact: P = +2 D → F = 50 cm, converging.",
+    "A concave lens of f = −20 cm with object at 30 cm: $\\dfrac1v=\\dfrac1{-20}+\\dfrac1{30}=\\dfrac{-1}{60}\\Rightarrow v=-15\\ \\text{cm}$ (virtual, same side); $m=\\dfrac{-15}{-30}=+0.5$."
+  ],
+  "mcqs": [
+    "The power of a lens is measured in: (a) m (b) dioptre (c) watt (d) m⁻¹ K⁻¹ — Answer: (b).",
+    "The lens formula is: (a) 1/v + 1/u = 1/f (b) 1/v − 1/u = 1/f (c) v + u = f (d) 1/f = 1/u − 1/v — Answer: (b).",
+    "A concave lens always forms an image that is: (a) real and inverted (b) virtual and erect (c) real and magnified (d) real, same size — Answer: (b).",
+    "If a lens of focal length f is placed in water, its focal length: (a) decreases (b) increases (c) stays the same (d) becomes zero — Answer: (b).",
+    "Two lenses of powers +4 D and −1 D are in contact. The power of the combination is: (a) 5 D (b) 3 D (c) −4 D (d) 0.25 D — Answer: (b)."
+  ]
+}

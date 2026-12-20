@@ -1,0 +1,130 @@
+{
+  "title": "Human Health and Diseases",
+  "confusion": [
+    "❌ 'Malaria is caused by a virus.' ✅ Malaria is caused by the protozoan Plasmodium, transmitted by the female Anopheles mosquito.",
+    "❌ 'Dengue spreads person to person.' ✅ Dengue spreads through the bite of an infected Aedes mosquito, not directly between people.",
+    "❌ 'AIDS is caused by a bacterium.' ✅ AIDS is caused by HIV, a retrovirus (RNA).",
+    "❌ 'Ringworm is a worm.' ✅ Ringworm is a fungal infection (dermatophytes), not a worm.",
+    "❌ 'Immunity is always acquired.' ✅ Innate immunity is present from birth; acquired (adaptive) immunity develops after exposure or vaccination.",
+    "❌ 'Vaccines give antibodies directly.' ✅ A vaccine gives antigens, so the body makes its own antibodies and memory cells."
+  ],
+  "notes": [
+    "**Pathogens and diseases** (NEB list): **malaria** (Plasmodium, female Anopheles, fever); **dengue** (dengue virus, Aedes aegypti, high fever, rash, body ache; severe dengue has bleeding); **filariasis** (elephantiasis, Wuchereria bancrofti, mosquito vector, swelling of limbs); **ascariasis** (roundworm Ascaris lumbricoides, contaminated food/soil, abdominal pain); **pneumonia** (bacteria such as Streptococcus pneumoniae, or viruses, lung inflammation); **typhoid** (Salmonella typhi, contaminated water, step-ladder fever); **tuberculosis** (Mycobacterium tuberculosis, airborne droplets, lung lesions; BCG vaccine); **common cold** (rhinovirus, sneezing); **AIDS** (HIV retrovirus, blood/sexual/mother-to-child, destroys CD4 helper T cells); **ringworm** (fungal skin infection).",
+    "**Pathogen diversity:** virus (dengue, HIV, cold), bacterium (TB, typhoid, pneumonia), protozoan (malaria), helminth (Ascaris, Wuchereria), fungus (ringworm).",
+    "**Immune system:** **innate immunity** is non-specific and present from birth: physical barriers (skin, mucous membrane), physiological barriers (pH, HCl, saliva), cellular barriers (macrophages, neutrophils, NK cells), cytokine barriers (interferon). **Adaptive (acquired) immunity** is specific and has memory: **humoral** via B-cells producing antibodies, and **cell-mediated** via T-cells (helper T₄ and cytotoxic T₈). Primary response is slow; secondary response to the same antigen is faster and stronger (memory cells).",
+    "**Antigen** = any foreign molecule that triggers an immune response (protein coat of a pathogen). **Antibody** = immunoglobulin (IgG, IgA, IgM, IgE, IgD), a Y-shaped protein that binds a specific antigen. Antibody–antigen complexes help destroy the pathogen.",
+    "**Vaccination** = introducing the weakened/killed antigen or toxoid to give active immunity (BCG for TB, DTP, polio, measles, COVID-19). **Passive immunity** is short-term (mother's milk IgG, antiserum). **Immunisation** = the whole process (vaccination + immunity). Herd immunity protects unvaccinated people when enough others are immune.",
+    "**Allergy**: exaggerated immune response to a harmless antigen (allergen) such as pollen or dust: IgE-mediated, histamine release → sneezing, rashes, asthma. **Autoimmune disease**: the immune system attacks self-antigens (rheumatoid arthritis, type 1 diabetes, myasthenia gravis).",
+    "**AIDS mechanism:** HIV binds CD4 on helper T cells, reverses RNA → DNA (reverse transcriptase), integrates into the genome, then kills T cells. When CD4 counts fall, opportunistic infections (TB, pneumonia, Kaposi's sarcoma) kill. ELISA detects antibodies, and window periods exist. No cure, but antiretroviral therapy (ART) controls it; prevention = safe behaviour, screened blood, treated needles."
+  ],
+  "keyPoints": [
+    "Malaria: Plasmodium + Anopheles; TB: Mycobacterium; typhoid: Salmonella; AIDS: HIV.",
+    "Innate = non-specific, from birth; adaptive = specific, with memory.",
+    "Humoral immunity (B cells → antibodies) vs cell-mediated (T cells).",
+    "Vaccination gives active immunity via antigens; antisera give passive immunity.",
+    "Allergy = IgE/histamine to an allergen; autoimmune = attack on self.",
+    "HIV destroys CD4 helper T cells."
+  ],
+  "importantStatements": [
+    "The secondary immune response is faster and stronger because of memory cells.",
+    "BCG protects against tuberculosis.",
+    "Dengue is transmitted by Aedes, malaria by female Anopheles."
+  ],
+  "examples": [
+    "Malaria: chill → fever cycle every 48 h in vivax.",
+    "AIDS: HIV → CD4 drop → opportunistic TB.",
+    "Allergy: pollen → sneeze.",
+    "Autoimmune: rheumatoid arthritis."
+  ],
+  "universalFacts": [
+    "Antibodies are proteins of the immunoglobulin family.",
+    "AIDS was first reported in 1981.",
+    "TB is airborne.",
+    "Dengue and malaria are both mosquito-borne but different vectors and pathogens."
+  ],
+  "formulas": [
+    "No formulas; use a pathogen–vector–symptom table instead"
+  ],
+  "practice": [
+    "For a disease question: pathogen → vector/mode of spread → symptom → prevention.",
+    "For immunity: define → innate or adaptive → humoral or cell-mediated → example."
+  ],
+  "practiceQuestions": [
+    "Write the pathogen, mode of transmission, symptoms and prevention of malaria, dengue, TB, AIDS (any three).",
+    "Explain innate and acquired immunity with examples.",
+    "Differentiate humoral and cell-mediated immunity.",
+    "What is vaccination? Explain active vs passive immunity.",
+    "How does HIV cause AIDS? Add its prevention.",
+    "Differentiate allergy and autoimmune disease with an example each.",
+    "Draw a table comparing the ten diseases named in the syllabus.",
+    "Why are antibiotics useless against the common cold?"
+  ],
+  "examNotes": [
+    "NEB long answers: immunity (8), AIDS (4–8), malaria/dengue (4).",
+    "A tabular answer (disease | pathogen | vector | symptom | control) earns marks quickly."
+  ],
+  "examShortTricks": [
+    "Anopheles → malaria; Aedes → dengue; mosquito for filariasis too (Culex).",
+    "HIV = CD4 killer → opportunistic infections.",
+    "BCG = TB vaccine.",
+    "Ringworm = fungus, not worm."
+  ],
+  "specialNotes": [
+    "Dengue has no specific drug: supportive treatment + mosquito control.",
+    "Antibiotics attack bacteria, not viruses.",
+    "Malaria control: nets, larvicide, draining stagnant water, antimalarial drugs."
+  ],
+  "importantNotes": [
+    "Do not mix the vectors of malaria (Anopheles) and dengue (Aedes).",
+    "AIDS is the disease, HIV is the virus.",
+    "Allergy is not an immunodeficiency; autoimmune is an over-reaction against self."
+  ],
+  "importantConcepts": [
+    "Pathogens",
+    "Disease transmission",
+    "Innate immunity",
+    "Adaptive immunity",
+    "Antigen–antibody",
+    "Vaccination",
+    "Allergy",
+    "Autoimmunity",
+    "AIDS"
+  ],
+  "importantTasks": [
+    "Make a 10-row disease table from the syllabus list.",
+    "Draw the HIV–CD4 sequence.",
+    "Write an 8-mark answer on the immune system."
+  ],
+  "mcs": [
+    {
+      "question": "Malaria is transmitted by",
+      "options": ["Aedes aegypti", "Female Anopheles", "Housefly", "Sand fly"],
+      "answer": "B"
+    },
+    {
+      "question": "The BCG vaccine is used against",
+      "options": ["Malaria", "Tuberculosis", "Dengue", "AIDS"],
+      "answer": "B"
+    },
+    {
+      "question": "Antibodies are secreted by",
+      "options": ["Helper T cells", "B cells (plasma cells)", "Macrophages", "Neutrophils"],
+      "answer": "B"
+    },
+    {
+      "question": "HIV mainly destroys",
+      "options": ["Red blood cells", "CD4 helper T cells", "Neurons", "Platelets"],
+      "answer": "B"
+    },
+    {
+      "question": "Ringworm is caused by",
+      "options": ["A worm", "A fungus", "A virus", "A bacterium"],
+      "answer": "B"
+    },
+    {
+      "question": "Immunity present from birth is",
+      "options": ["Acquired", "Innate", "Passive only", "Memory-based"],
+      "answer": "B"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Three Dimensional Geometry (XII) — Graded Problem Set",
+  "unitSlug": "three-dimensional-geometry",
+  "topicSlug": "angle-between-two-lines-two-planes-and-a-line-and-a-plane",
+  "topicTitle": "Angle between two lines, two planes, and a line and a plane",
+  "relevance": 100,
+  "notes": [
+    "<h2>Group A — Short (1-2 marks)</h2>",
+    "<p><b>A1.</b> Find the direction cosines of $(2, -1, 2)$.</p>",
+    "<p><b>Solution:</b> magnitude 3: $\\left(\\frac23, -\\frac13, \\frac23\\right)$.</p>",
+    "<p><b>A2.</b> Write the plane through $(1, 0, 2)$ with normal $(1, 1, 1)$.</p>",
+    "<p><b>Solution:</b> $(x - 1) + y + (z - 2) = 0$, i.e. $x + y + z = 3$.</p>",
+    "<p><b>A3.</b> Distance of the origin from $2x - 3y + 6z - 14 = 0$.</p>",
+    "<p><b>Solution:</b> $\\frac{14}{\\sqrt{4 + 9 + 36}} = \\frac{14}{7} = 2$.</p>",
+    "<h2>Group B — Medium (3-4 marks)</h2>",
+    "<p><b>B1.</b> Find the angle between the lines $\\frac{x-1}{1} = \\frac{y}{2} = \\frac{z-2}{2}$ and $\\frac{x}{2} = \\frac{y-1}{1} = \\frac{z+1}{-2}$.</p>",
+    "<p><b>Solution:</b> $\\vec d_1\\cdot\\vec d_2 = 2 + 2 - 4 = 0$: the lines are perpendicular ($\\theta = 90°$).</p>",
+    "<p><b>B2.</b> Find the angle between the planes $x + 2y - z = 3$ and $2x - y + z = 5$.</p>",
+    "<p><b>Solution:</b> normals $(1, 2, -1)$, $(2, -1, 1)$: dot $= 2 - 2 - 1 = -1$, $\\cos\\theta = \\frac{1}{\\sqrt6\\sqrt6} = \\frac16 \\Rightarrow \\theta \\approx 80.4°$.</p>",
+    "<p><b>B3.</b> Find the angle between the line $\\frac{x}{1} = \\frac{y-1}{2} = \\frac{z}{3}$ and the plane $x + y = 1$.</p>",
+    "<p><b>Solution:</b> $\\sin\\theta = \\frac{|1 + 2 + 0|}{\\sqrt{14}\\sqrt2} = \\frac{3}{\\sqrt{28}} \\approx 0.567 \\Rightarrow \\theta \\approx 34.5°$.</p>",
+    "<h2>Group C — Long / board level (5-6 marks)</h2>",
+    "<p><b>C1.</b> Find the distance of the point $(1, 2, 2)$ from the line $\\frac{x-2}{3} = \\frac{y}{-1} = \\frac{z+1}{2}$.</p>",
+    "<p><b>Solution:</b> $A = (2, 0, -1)$, $\\vec d = (3, -1, 2)$, $\\vec{AP} = (-1, 2, 3)$. Cross $= \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ 3 & -1 & 2\\\\ -1 & 2 & 3\\end{vmatrix} = (-3 - 4,\\ -2 - 9,\\ 6 - 1) = (-7, -11, 5)$; magnitude $\\sqrt{49 + 121 + 25} = \\sqrt{195}$; $|\\vec d| = \\sqrt{14}$; distance $= \\sqrt{\\frac{195}{14}} \\approx 3.73$.</p>",
+    "<p><b>C2.</b> Find the foot of the perpendicular from $(1, 1, 1)$ to the plane $x + 2y + 2z = 9$ and verify the distance formula.</p>",
+    "<p><b>Solution:</b> line through $P$ along $\\vec n$: $(1 + t, 1 + 2t, 1 + 2t)$. Substitute: $(1 + t) + 2(1 + 2t) + 2(1 + 2t) = 9 \\Rightarrow 5 + 9t = 9 \\Rightarrow t = \\frac49$. Foot $F = \\left(\\frac{13}{9}, \\frac{17}{9}, \\frac{17}{9}\\right)$. $PF = |t||\\vec n| = \\frac49 \\cdot 3 = \\frac43$; formula: $\\frac{|1 + 2 + 2 - 9|}{3} = \\frac43$ ✓.</p>",
+    "<p><b>C3.</b> Find the shortest distance between the lines $\\vec r = (1, 1, 0) + t(1, -1, 0)$ and $\\vec r = (0, 1, 1) + s(0, 1, 1)$.</p>",
+    "<p><b>Solution:</b> $\\vec a_2 - \\vec a_1 = (-1, 0, 1)$; $\\vec d_1\\times\\vec d_2 = \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ 1 & -1 & 0\\\\ 0 & 1 & 1\\end{vmatrix} = (-1, -1, 1)$; magnitude $\\sqrt3$. Dot: $(-1, 0, 1)\\cdot(-1, -1, 1) = 1 + 1 = 2$; distance $= \\frac{2}{\\sqrt3} = \\frac{2\\sqrt3}{3}$.</p>",
+    "<p><b>C4.</b> Find the equation of the plane through $(1, 2, 3)$, $(2, 0, 1)$ and $(0, 1, 2)$.</p>",
+    "<p><b>Solution:</b> $\\vec{AB} = (1, -2, -2)$, $\\vec{AC} = (-1, -1, -1)$; normal $\\vec{AB}\\times\\vec{AC} = \\begin{vmatrix}\\hat i & \\hat j & \\hat k\\\\ 1 & -2 & -2\\\\ -1 & -1 & -1\\end{vmatrix} = (2 - 2,\\ 2 - (-1),\\ -1 - 2) = (0, 3, -3) \\propto (0, 1, -1)$. Plane: $0(x - 1) + 1(y - 2) - 1(z - 3) = 0 \\Rightarrow y - z + 1 = 0$. Check all three points: $(1,2,3)$: $2 - 3 + 1 = 0$ ✓; $(2,0,1)$: $0 - 1 + 1 = 0$ ✓; $(0,1,2)$: $1 - 2 + 1 = 0$ ✓.</p>"
+  ]
+}

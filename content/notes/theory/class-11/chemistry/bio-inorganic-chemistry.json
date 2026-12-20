@@ -1,0 +1,58 @@
+{
+  "title": "Bio-inorganic Chemistry",
+  "confusion": [
+    "❌ 'Trace elements are needed only in tiny, unimportant amounts.' ✅ 'Trace elements like Fe, Cu, Zn, I, Co are essential — iodine deficiency causes goitre and Fe is central to haemoglobin even though each is <0.01% of body mass.'",
+    "❌ 'Hard water is just dirty water.' ✅ 'Hard water contains dissolved $Ca^{2+}$/$Mg^{2+}$ salts (temporary: bicarbonates; permanent: sulphates/chlorides) that consume soap before lather forms.'",
+    "❌ 'Enzymes are proteins that work best at any temperature.' ✅ 'Enzymes are biological catalysts with an optimum temperature (~37°C in humans); above it they denature and activity drops sharply.'",
+    "❌ 'Haemoglobin holds oxygen by ordinary covalent bonds.' ✅ 'O₂ binds the Fe²⁺ centre of haem in coordination (dative) fashion — the reversible binding is what allows transport.'"
+  ],
+  "notes": [
+    "**Major elements of living systems:** O (65%), C (18%), H (10%), N (3%), Ca (1.5%), P (1%) make up ~98% of body mass — as water, proteins, fats, carbohydrates and nucleic acids; Ca/P build bones as hydroxyapatite $Ca_{10}(PO_4)_6(OH)_2$.",
+    "**Trace elements:** Fe (haemoglobin, catalase), Cu (haemocyanin in molluscs, enzymes), Co (vitamin B₁₂ core), Zn (carbonic anhydrase, >300 enzymes), I (thyroxine), F (enamel protection: fluorapatite), Se, Mn. Deficiency diseases: goitre (I), anaemia (Fe), dental/flour bone cavities (F excess).",
+    "**Hardness of water:** Temporary hardness (bicarbonates) is removed by boiling: $Ca(HCO_3)_2\\xrightarrow{\\Delta}CaCO_3\\downarrow+H_2O+CO_2\\uparrow$; permanent hardness (sulphates/chlorides) needs washing soda ($Na_2CO_3$), ion exchange (permutit/zeolite) or distillation. Hard water wastes soap: $2C_{17}H_{35}COONa+CaCl_2\\rightarrow(C_{17}H_{35}COO)_2Ca\\downarrow+2NaCl$ (scum).",
+    "**Hardness determination:** Measured in ppm $CaCO_3$ equivalent or as French/German degrees; 1 ppm = 1 mg $CaCO_3$ per litre. EDTA titration is the modern analytical method.",
+    "**Haemoglobin and coordination:** Haemoglobin = globin protein + haem (porphyrin + $Fe^{2+}$); each Fe²⁺ binds one $O_2$ reversibly, so one Hb molecule carries 4 $O_2$: $Hb+4O_2\\rightleftharpoons Hb(O_2)_4$ (oxyhaemoglobin, bright red). CO binds ~200× more strongly, blocking transport (poisoning).",
+    "**Coordination compounds in biology:** Chlorophyll has $Mg^{2+}$ in a porphyrin ring (photosynthesis); vitamin B₁₂ contains Co; carbonic anhydrase (Zn) catalyses $CO_2+H_2O\\rightleftharpoons H_2CO_3$ in blood $CO_2$ transport.",
+    "**Enzymes as biocatalysts:** Protein catalysts lowering activation energy; specificity by lock-and-key/induced fit; affected by temperature, pH and substrate concentration; examples: amylase (starch → maltose), zymase in yeast (fermentation: $C_6H_{12}O_6\\rightarrow2C_2H_5OH+2CO_2$).",
+    "**Fertilisers and soil chemistry (applied):** NPK nutrients; ammonium nitrate $NH_4NO_3$, urea $CO(NH_2)_2$, DAP; excessive use causes eutrophication — linking non-metal chemistry to biology."
+  ],
+  "tables": [
+    {
+      "caption": "Essential trace elements and their biological roles",
+      "headers": ["Element", "Role/where found", "Deficiency effect"],
+      "rows": [
+        ["Iron (Fe)", "Haemoglobin, cytochromes", "Anaemia"],
+        ["Cobalt (Co)", "Centre of vitamin B₁₂", "Pernicious anaemia"],
+        ["Zinc (Zn)", "Carbonic anhydrase, >300 enzymes", "Growth retardation"],
+        ["Iodine (I)", "Thyroxine hormone", "Goitre, cretinism"],
+        ["Magnesium (Mg)", "Centre of chlorophyll (plants)", "Chlorosis in plants"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Removing temporary hardness by boiling",
+      "steps": [
+        "Boil the water containing $Ca(HCO_3)_2$.",
+        "Thermal decomposition: $Ca(HCO_3)_2\\xrightarrow{\\Delta}CaCO_3\\downarrow+H_2O+CO_2\\uparrow$.",
+        "Filter off the precipitated $CaCO_3$ (boiler scale).",
+        "Water is now soft for that hardness component."
+      ]
+    },
+    {
+      "label": "Oxygen transport by haemoglobin",
+      "steps": [
+        "In lungs (high $pO_2$): $Hb+4O_2\\rightarrow Hb(O_2)_4$ (oxyhaemoglobin forms at Fe²⁺).",
+        "Blood carries oxyhaemoglobin via arteries (bright red).",
+        "In tissues (low $pO_2$): equilibrium shifts left, $O_2$ released for respiration.",
+        "CO competes for the same Fe²⁺ site ~200× stronger — poisoning risk."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Haem porphyrin ring showing Fe²⁺ centre coordinated to nitrogen atoms with O₂ binding site",
+      "searchQuery": "haemoglobin haem iron porphyrin structure"
+    }
+  ]
+}

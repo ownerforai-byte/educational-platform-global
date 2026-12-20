@@ -1,0 +1,88 @@
+{
+  "title": "Titration curve — pH vs volume of HCl added to methylamine (weak base)",
+  "unitSlug": "amines",
+  "topicSlug": "titration-curve-amine-with-hcl",
+  "topicTitle": "Titration of a weak amine with a strong acid",
+  "relevance": 88,
+  "notes": [
+    "Titrating 25.0 mL of 0.1 M CH₃NH₂ (Kb = 4.4 × 10⁻⁴, pKb = 3.36) with 0.1 M HCl: the equivalence point needs 25.0 mL of acid, and because the product CH₃NH₃⁺ is acidic, the equivalence pH is **below 7** (≈ 5.3) — the signature of a weak base–strong acid titration.",
+    "**Buffer region:** before equivalence, the mixture CH₃NH₂/CH₃NH₃⁺ is a buffer. At the half-equivalence point (12.5 mL) half the amine is protonated, so pH = pKa of CH₃NH₃⁺ = 14 − 3.36 ≈ **10.6** — the flattest part of the curve.",
+    "**Start and end:** the initial pH of 0.1 M CH₃NH₂ is ≈ 11.6 (weak base, partial ionisation); after excess HCl the curve merges with the strong-acid line (pH ≈ 1.6 at 50 mL).",
+    "Reading the curve: choose an indicator changing below pH 7 (methyl orange, 3.1–4.4); phenolphthalein would change far too early. The steep region straddles the equivalence volume, not pH 7."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "pH vs volume of 0.1 M HCl added to 25.0 mL of 0.1 M CH₃NH₂",
+    "xLabel": "Volume of HCl added",
+    "yLabel": "pH of the mixture",
+    "xUnit": "mL",
+    "yUnit": "pH",
+    "curve": {
+      "type": "decreasing weak-base titration curve: high start (~11.6), flat buffer plateau near pH 10.6 at half-equivalence, steep drop through the equivalence point at 25 mL (pH ≈ 5.3, below 7), then a low tail along the strong-acid line"
+    },
+    "peak": {
+      "x": 12.5,
+      "y": 10.6,
+      "label": "Half-equivalence: [CH₃NH₂] = [CH₃NH₃⁺], pH = pKa(CH₃NH₃⁺) = 14 − 3.36 ≈ 10.6"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 11.6
+      },
+      {
+        "x": 5,
+        "y": 11.2
+      },
+      {
+        "x": 12.5,
+        "y": 10.6
+      },
+      {
+        "x": 20,
+        "y": 9.6
+      },
+      {
+        "x": 24.5,
+        "y": 6.5
+      },
+      {
+        "x": 25,
+        "y": 5.3
+      },
+      {
+        "x": 25.5,
+        "y": 4.2
+      },
+      {
+        "x": 50,
+        "y": 1.6
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The equivalence point of any acid-base titration is pH 7.' ✅ Only for strong acid–strong base. Here the salt CH₃NH₃Cl hydrolyses to give an acidic solution, so equivalence pH ≈ 5.3 < 7.",
+    "❌ 'The pH stays constant until 25 mL then drops suddenly.' ✅ A buffer plateau (gentle slope) precedes equivalence; the sharpest drop is centred ON the equivalence volume, 25 mL.",
+    "❌ 'Phenolphthalein is the right indicator.' ✅ Its range (8.3–10.0) lies above the steep region; use an indicator whose range covers pH ≈ 5 (methyl red/methyl orange region)."
+  ],
+  "keyPoints": [
+    "Weak base + strong acid: equivalence pH < 7 because the conjugate acid CH₃NH₃⁺ donates H⁺.",
+    "At half-equivalence, pH = pKa of the conjugate acid (buffer maximum).",
+    "Equivalence volume = 25.0 mL for equal concentrations of a 1 : 1 reaction."
+  ],
+  "importantStatements": [
+    "For the titration of a weak amine with a strong acid, $\\text{pH}_{eq} < 7$ because $\\text{CH}_3\\text{NH}_3^+ \\rightleftharpoons \\text{CH}_3\\text{NH}_2 + \\text{H}^+$ hydrolyses, and at half-equivalence $\\text{pH} = \\text{p}K_a(\\text{BH}^+) = 14 - \\text{p}K_b$."
+  ],
+  "formulas": [
+    "$K_b=\\dfrac{[\\text{BH}^+][\\text{OH}^-]}{[\\text{B}]}$",
+    "$\\text{pH}=\\text{p}K_a+\\log\\dfrac{[\\text{B}]}{[\\text{BH}^+]}$ (buffer)",
+    "$C_aV_a=C_bV_b\\ \\text{(1:1 equivalence)}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the pH at half-equivalence and verify it with pKa = 14 − pKb.",
+    "Why is the equivalence-point pH below 7 for this titration, whereas a strong acid-strong base titration reaches pH 7?",
+    "Which indicator range (phenolphthalein 8.3–10.0 or methyl red 4.4–6.2) suits this curve, and why?"
+  ],
+  "summary": "Titrating methylamine with HCl gives a weak-base curve that starts near pH 11.6, plateaus at pH ≈ pKa ≈ 10.6 at half-equivalence, and falls steeply through an equivalence point at 25 mL with pH ≈ 5.3 — below neutral."
+}

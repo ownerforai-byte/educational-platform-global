@@ -1,0 +1,81 @@
+{
+  "title": "Steady-state temperature profile along a composite rod",
+  "unitSlug": "rate-of-heat-flow",
+  "topicSlug": "conduction-thermal-conductivity-and-measurement",
+  "topicTitle": "Conduction: thermal conductivity and measurement",
+  "relevance": 90,
+  "notes": [
+    "In steady state the heat current $Q/t$ is the **same** in every layer, so Fourier's law $\\dfrac{Q}{t}=kA\\dfrac{d\\theta}{dx}$ forces the temperature gradient to be **larger where k is smaller**: $\\dfrac{d\\theta}{dx}\\propto\\dfrac1k$.",
+    "**Read the graph:** in the copper half (k = 400) the temperature falls only 5.9 °C over 0.2 m (slope ≈ −29 K m⁻¹); in the steel half (k = 50) it falls 94.1 °C over 0.4 m (slope ≈ −235 K m⁻¹) — about 8 times steeper, exactly the ratio of conductivities.",
+    "**Interpretation:** the poor conductor is the \"bottleneck\" and drops most of the temperature. That is why insulation works: a thin layer of low-k material can hold a large temperature drop.",
+    "**At the junction** the temperature is continuous but the **slope changes abruptly** — a kink in the graph. In a uniform rod the graph is a single straight line from θ₁ to θ₂."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Temperature against position along a copper–steel composite rod",
+    "xLabel": "Position x along the rod",
+    "yLabel": "Temperature",
+    "xUnit": "m",
+    "yUnit": "°C",
+    "curve": {
+      "type": "piecewise linear: gentle slope in copper (k large), steep slope in steel (k small)"
+    },
+    "peak": {
+      "x": 0,
+      "y": 100,
+      "label": "x = 0 → 100 °C; junction at x = 0.2 m → 94.1 °C"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 100,
+        "material": "copper"
+      },
+      {
+        "x": 0.1,
+        "y": 99.4,
+        "material": "copper"
+      },
+      {
+        "x": 0.2,
+        "y": 94.1,
+        "material": "junction"
+      },
+      {
+        "x": 0.4,
+        "y": 53,
+        "material": "steel"
+      },
+      {
+        "x": 0.6,
+        "y": 0,
+        "material": "steel"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The steeper part is where more heat flows.' ✅ The heat flow is the same everywhere; the steeper slope only reflects smaller k.",
+    "❌ 'The graph should be curved.' ✅ In steady state with uniform k, the profile is linear — a straight line.",
+    "❌ 'The junction is at the mean temperature.' ✅ It lies near the hot end here (94 °C) because steel's resistance dominates."
+  ],
+  "keyPoints": [
+    "Same heat current through every slab in series.",
+    "Temperature gradient ∝ 1/k — steep in insulators, gentle in metals.",
+    "The junction temperature is continuous; the slope is not."
+  ],
+  "importantStatements": [
+    "In steady state the rate of heat flow is the same through every layer of a composite rod, so $\\frac{d\\theta}{dx}\\propto\\frac1k$: the temperature profile is linear in each uniform slab with a much steeper slope in the poorer conductor."
+  ],
+  "formulas": [
+    "$\\dfrac{Q}{t}=kA\\dfrac{d\\theta}{dx}$",
+    "$\\dfrac{d\\theta}{dx}\\propto\\dfrac1k$",
+    "$R=\\dfrac{L}{kA}$, $R_{\\rm tot}=\\sum R_i$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the temperature at x = 0.4 m and check with the resistance formula.",
+    "Explain why the copper segment is nearly flat.",
+    "Sketch the profile if the steel rod were replaced by an insulator."
+  ],
+  "summary": "In steady state the temperature falls linearly within each slab, most steeply in the poorer conductor, and the heat current is identical in every layer."
+}

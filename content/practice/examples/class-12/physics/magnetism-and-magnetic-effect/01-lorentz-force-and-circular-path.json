@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — Lorentz force and circular motion of a charged particle",
+  "unitSlug": "magnetism-and-magnetic-effect",
+  "topicSlug": "",
+  "topicTitle": "Lorentz force and motion of charged particles in magnetic fields",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A proton ($q=1.6\\times10^{-19}$ C, $m=1.67\\times10^{-27}$ kg) moves with a speed of $2.0\\times10^{6}\\ \\text{m s}^{-1}$ perpendicular to a uniform magnetic field of $0.40\\ \\text{T}$. Find (a) the magnetic force, (b) the radius of its circular path, (c) the period of revolution and (d) the kinetic energy in eV.",
+    "**Given →** $v=2.0\\times10^{6}$ m s⁻¹, $B=0.40$ T, $\\theta=90°$.",
+    "**Formula →** $F=qvB\\sin\\theta$; $r=\\dfrac{mv}{qB}$; $T=\\dfrac{2\\pi m}{qB}$; $K=\\tfrac12mv^{2}$ (then ÷ 1.6 × 10⁻¹⁹ for eV).",
+    "**Working (a) →** $F=1.6\\times10^{-19}\\times2.0\\times10^{6}\\times0.40=1.28\\times10^{-13}$ N.\n**Working (b) →** $r=\\dfrac{1.67\\times10^{-27}\\times2.0\\times10^{6}}{1.6\\times10^{-19}\\times0.40}=\\dfrac{3.34\\times10^{-21}}{6.4\\times10^{-20}}=0.0522\\ \\text{m}$.\n**Working (c) →** $T=\\dfrac{2\\pi\\times1.67\\times10^{-27}}{1.6\\times10^{-19}\\times0.40}=1.64\\times10^{-7}$ s.",
+    "**Working (d) →** $K=\\tfrac12\\times1.67\\times10^{-27}\\times4\\times10^{12}=3.34\\times10^{-15}$ J $=\\dfrac{3.34\\times10^{-15}}{1.6\\times10^{-19}}=2.09\\times10^{4}$ eV ≈ 20.9 keV.",
+    "**Answer →** (a) $F=\\mathbf{1.28\\times10^{-13}\\ \\text{N}}$; (b) $r=\\mathbf{5.2\\ \\text{cm}}$; (c) $T=\\mathbf{1.64\\times10^{-7}\\ \\text{s}}$; (d) $K=\\mathbf{2.1\\times10^{4}\\ \\text{eV}}$. The force is always perpendicular to v, so the speed and kinetic energy stay constant — only the direction curves."
+  ],
+  "type": "example",
+  "order": 1
+}

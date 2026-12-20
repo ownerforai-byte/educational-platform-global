@@ -1,0 +1,75 @@
+{
+  "title": "Lens formula as a straight line — 1/v against 1/u",
+  "unitSlug": "lenses",
+  "topicSlug": "lens-maker-s-formula",
+  "topicTitle": "Lens maker's formula",
+  "relevance": 88,
+  "notes": [
+    "The lens formula $\\dfrac1v-\\dfrac1u=\\dfrac1f$ rearranges to $\\dfrac1v=\\dfrac1u+\\dfrac1f$ — a **straight line** when $1/v$ is plotted against $1/u$, with slope $+1$ (not −1 as for the mirror) and intercept $1/f$ on the vertical axis.",
+    "**Read the graph (f = 20 cm):** the y-intercept is $0.05\\ \\text{cm}^{-1}$ giving $f=20\\ \\text{cm}$; the x-intercept (where $1/v=0$, image at infinity) is $1/u=-0.05\\ \\text{cm}^{-1}$ → $u=-20\\ \\text{cm}$ = the focal point.",
+    "**Slope +1** is the visual signature of the lens formula; the mirror formula gives slope −1. Comparing the two graphs is a standard laboratory exercise.",
+    "**Real vs virtual:** points with $1/v>1/f$ correspond to virtual images (object inside the focus); $1/v$ between 0 and $1/f$ correspond to real images."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "1/v against 1/u for a convex lens — slope +1, intercept 1/f",
+    "xLabel": "1/u",
+    "yLabel": "1/v",
+    "xUnit": "cm⁻¹",
+    "yUnit": "cm⁻¹",
+    "curve": {
+      "type": "straight line of slope +1 (1/v = 1/u + 1/f)"
+    },
+    "peak": {
+      "x": 0,
+      "y": 0.05,
+      "label": "intercept 1/f = 0.05 cm⁻¹ → f = 20 cm"
+    },
+    "points": [
+      {
+        "x": -0.05,
+        "y": 0,
+        "note": "u = −20 cm → v = ∞"
+      },
+      {
+        "x": -0.0333,
+        "y": 0.0167,
+        "note": "u = −30 cm → v = 60 cm"
+      },
+      {
+        "x": 0,
+        "y": 0.05,
+        "note": "object at infinity → v = 20 cm"
+      },
+      {
+        "x": 0.02,
+        "y": 0.07,
+        "note": "virtual object"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Slope is −1 for a lens too.' ✅ The lens formula gives slope +1; the mirror formula gives −1.",
+    "❌ 'The intercept is f.' ✅ It is 1/f.",
+    "❌ 'Only one intercept exists.' ✅ Both intercepts equal ±1/f: the focal point and the image at infinity."
+  ],
+  "keyPoints": [
+    "1/v vs 1/u is a straight line of slope +1.",
+    "y-intercept = 1/f; x-intercept = −1/f.",
+    "Points above 1/f correspond to virtual images."
+  ],
+  "importantStatements": [
+    "Written as $\\frac1v=\\frac1u+\\frac1f$, the lens formula graphs as a straight line of slope $+1$ when $\\frac1v$ is plotted against $\\frac1u$; the intercepts give $\\pm\\frac1f$."
+  ],
+  "formulas": [
+    "$\\dfrac1v=\\dfrac1u+\\dfrac1f$",
+    "slope $=+1$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find f and the image distance for u = −30 cm.",
+    "Which part of the line corresponds to a virtual image?",
+    "Compare this graph with the mirror version."
+  ],
+  "summary": "For a lens, plotting 1/v against 1/u gives a straight line of slope +1 whose intercept is 1/f, so the focal length can be read directly."
+}

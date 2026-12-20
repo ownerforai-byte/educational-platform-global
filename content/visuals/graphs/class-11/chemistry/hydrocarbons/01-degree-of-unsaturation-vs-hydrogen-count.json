@@ -1,0 +1,54 @@
+{
+  "title": "Degree of unsaturation vs hydrogen count for fixed carbon number",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "degree-of-unsaturation-vs-hydrogen-count",
+  "topicTitle": "DoU vs hydrogen count",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is the number of hydrogen atoms per 6 carbons (6 to 14); y-axis is the degree of unsaturation (0 to 4) of $C_6H_x$.",
+    "**Shape/slope:** A straight descending line: each pair of removed hydrogens adds one degree of unsaturation, since $DoU=\\dfrac{2(6)+2-x}{2}=\\dfrac{14-x}{2}$.",
+    "**Worked read:** $C_6H_{14}$ (x = 14) → DoU 0 (hexane, saturated); $C_6H_{12}$ → 1 (hexene or cyclohexane); $C_6H_6$ → 4 (benzene: ring + 3 double bonds).",
+    "**Why it matters:** Any two points fix the line — NEB can ask 'how many degrees for C₆H₈?' (answer 3: e.g. an alkyne-alcohol-free cyclic diene type) directly from this slope of −½ per H."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "DoU of C₆Hₓ vs number of hydrogens",
+    "xLabel": "Number of H atoms (x) in $C_6H_x$",
+    "yLabel": "Degree of unsaturation",
+    "xUnit": "H atoms",
+    "yUnit": "DoU",
+    "curve": { "type": "straight descending line, slope −1/2 per H (DoU = (14 − x)/2)" },
+    "peak": { "x": 6, "y": 4, "label": "C₆H₆ (benzene): DoU = 4 — ring plus three double bonds" },
+    "points": [
+      { "x": 14, "y": 0 },
+      { "x": 12, "y": 1 },
+      { "x": 10, "y": 2 },
+      { "x": 8, "y": 3 },
+      { "x": 6, "y": 4 }
+    ]
+  },
+  "confusion": [
+    "❌ 'A ring has DoU 0 because it has no double bond.' ✅ 'Every ring removes 2 H, counting as one degree — cyclohexane ($C_6H_{12}$) has DoU 1.'",
+    "❌ 'A triple bond counts as one degree.' ✅ 'A triple bond contributes 2 degrees (two π bonds); a benzene ring totals 4.'",
+    "❌ 'DoU depends on the specific isomer.' ✅ 'For a fixed formula it depends only on H count: C₆H₁₀ is DoU 2 whether cyclohexene or hexyne.'"
+  ],
+  "keyPoints": [
+    "$DoU=\\dfrac{2C+2-H}{2}$ for hydrocarbons.",
+    "Each 2-H removal = +1 DoU (π bond or ring).",
+    "Benzene C₆H₆ = 4; alkene = 1; alkyne = 2."
+  ],
+  "importantStatements": [
+    "Saturated acyclic alkane: $C_nH_{2n+2}$, DoU = 0.",
+    "Slope of the DoU–H line is −½ per hydrogen atom."
+  ],
+  "formulas": [
+    "$DoU=\\dfrac{2C+2+N-H-X}{2}$"
+  ],
+  "practiceQuestions": [
+    "Compute DoU for C₇H₈ (toluene) and interpret its structure.",
+    "A compound C₅H₈ does not decolourise Br₂ water — ring or alkyne? Justify.",
+    "How many degrees correspond to a benzene ring plus one side-chain double bond?"
+  ],
+  "summary": "DoU falls by one for every two hydrogens removed, so a single straight line maps hydrogen count to rings and π bonds."
+}

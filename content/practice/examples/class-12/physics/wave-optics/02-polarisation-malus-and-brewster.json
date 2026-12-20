@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — polarisation: Malus's law and Brewster's angle",
+  "unitSlug": "wave-optics",
+  "topicSlug": "",
+  "topicTitle": "Polarization — Brewster's law and polaroids",
+  "relevance": 88,
+  "notes": [
+    "**Question:** Unpolarised light of intensity $I_0$ passes first through a polariser and then through an analyser whose transmission axis makes $45°$ with that of the polariser. (a) Find the intensity after the analyser. (b) At what angle would the intensity be reduced to one-eighth of $I_0$? (c) Find the Brewster angle for a glass surface of refractive index 1.5 and state what happens to the reflected light there.",
+    "**Given →** $I_0$ unpolarised, θ = 45°, n = 1.5.",
+    "**Formula →** after polariser $I_1=\\dfrac{I_0}{2}$; Malus $I=I_1\\cos^{2}\\theta$; Brewster $\\tan i_p=n$.",
+    "**Working (a) →** $I=\\dfrac{I_0}{2}\\cos^{2}45°=\\dfrac{I_0}{2}\\times0.5=\\dfrac{I_0}{4}=0.25I_0$.\n**Working (b) →** $\\dfrac{I_0}{2}\\cos^{2}\\theta=\\dfrac{I_0}{8}\\Rightarrow\\cos^{2}\\theta=\\dfrac14\\Rightarrow\\theta=60°$.\n**Working (c) →** $i_p=\\tan^{-1}(1.5)=56.3°$.",
+    "**Answer →** (a) $I=\\mathbf{I_0/4}$; (b) $\\theta=\\mathbf{60°}$; (c) $i_p=\\mathbf{56.3°}$ — at this angle the reflected beam is **completely plane-polarised** (electric vector perpendicular to the plane of incidence) and the reflected and refracted rays are perpendicular to each other.",
+    "**Application →** polaroid sunglasses are oriented to block the horizontally polarised glare reflected from roads and water at near-Brewster incidence."
+  ],
+  "type": "example",
+  "order": 2
+}

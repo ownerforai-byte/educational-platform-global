@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Ideal Gas",
+  "notes": [
+    "- **Ideal gas equation:** $PV=nRT=Nk_BT$; $R=8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}$, $k_B=1.38\\times10^{-23}\\ \\text{J K}^{-1}$, $R=N_Ak_B$.",
+    "- **Gas laws:** Boyle $PV=$ const (T const); Charles $V\\propto T$ (P const); pressure law $P\\propto T$ (V const); combined $PV/T=$ const.",
+    "- **Standard conditions:** 1 mole of any ideal gas occupies 22.4 L at 273 K and 1 atm.",
+    "- **Kinetic theory assumptions:** point molecules, random motion, elastic collisions, no intermolecular forces between collisions.",
+    "- **Pressure formula:** $P=\\dfrac13\\rho\\overline{c^{2}}=\\dfrac13\\dfrac{Nm}{V}\\overline{c^{2}}$; the ⅓ comes from $\\overline{v_x^{2}}=\\tfrac13\\overline{v^{2}}$.",
+    "- **Average KE:** $\\tfrac12m\\overline{c^{2}}=\\tfrac32k_BT$ per molecule and $\\tfrac32RT$ per mole — the link between temperature and molecular motion.",
+    "- **Speeds:** $c_{\\rm rms}=\\sqrt{\\dfrac{3RT}{M}}$, $\\bar c=\\sqrt{\\dfrac{8RT}{\\pi M}}$, $c_{\\rm mp}=\\sqrt{\\dfrac{2RT}{M}}$; ratio 1.73 : 1.60 : 1.41.",
+    "- **Heat capacities:** $C_v=\\tfrac{f}{2}R$; $C_p=C_v+R$; $\\gamma=1+2/f$ (1.67 monatomic, 1.40 diatomic). Dulong–Petit: solids ≈ 3R.",
+    "- **Exam trap:** T must be in kelvin. A gas at 27 °C is 300 K, not 27 K; and c_rms ∝ √T so doubling T increases the speed only by √2.",
+    "- **Real gases:** deviate at high P and low T; van der Waals corrects for molecular volume (b) and attraction (a)."
+  ]
+}

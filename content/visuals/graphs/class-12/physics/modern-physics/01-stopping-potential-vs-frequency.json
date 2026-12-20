@@ -1,0 +1,72 @@
+{
+  "title": "Stopping potential against frequency — slope h/e",
+  "unitSlug": "modern-physics",
+  "topicSlug": "",
+  "topicTitle": "Photoelectric effect and Einstein's photoelectric equation",
+  "relevance": 90,
+  "notes": [
+    "Einstein's photoelectric equation rearranges to $V_0=\\dfrac he\\nu-\\dfrac\\phi e$ — a **straight line** of slope $h/e$ whose x-intercept is the threshold frequency $\\nu_0=\\phi/h$.",
+    "**Read the graph:** the intercept is at $\\nu_0=5.0\\times10^{14}$ Hz (giving $\\phi=2.07$ eV); the slope is $\\dfrac{\\Delta V_0}{\\Delta\\nu}=\\dfrac{2.07}{5\\times10^{14}}=4.14\\times10^{-15}\\ \\text{V s}=h/e$ ✓.",
+    "**Universal slope:** the same slope h/e is obtained for every metal — a striking confirmation of the quantum picture. Only the **intercept** changes with the metal (different work function).",
+    "**Below the intercept** no current flows at all — the stopping potential is zero and no electrons are emitted, whatever the intensity (below threshold)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "V₀ against ν — straight line of slope h/e, intercept −φ/e",
+    "xLabel": "Frequency ν",
+    "yLabel": "Stopping potential V₀",
+    "xUnit": "10¹⁴ Hz",
+    "yUnit": "V",
+    "curve": {
+      "type": "straight line (eV₀ = hν − φ), same slope h/e for every metal"
+    },
+    "peak": {
+      "x": 5,
+      "y": 0,
+      "label": "x-intercept = threshold frequency ν₀ = 5 × 10¹⁴ Hz (φ ≈ 2.07 eV)"
+    },
+    "points": [
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 0.41
+      },
+      {
+        "x": 8,
+        "y": 1.24
+      },
+      {
+        "x": 10,
+        "y": 2.07
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The slope differs for different metals.' ✅ All metals give the same slope h/e; only the intercept changes.",
+    "❌ 'The intercept is the work function.' ✅ The x-intercept is ν₀ = φ/h; the y-intercept (extrapolated) is −φ/e.",
+    "❌ 'V₀ depends on intensity.' ✅ V₀ depends only on frequency; intensity changes the current, not the stopping potential."
+  ],
+  "keyPoints": [
+    "V₀ against ν is a straight line: eV₀ = hν − φ.",
+    "Slope = h/e = 4.14 × 10⁻¹⁵ V s for every metal.",
+    "x-intercept = threshold frequency ν₀; below it no emission."
+  ],
+  "importantStatements": [
+    "Einstein's photoelectric equation predicts that the stopping potential varies linearly with frequency, $eV_0=h\\nu-\\phi$: the graph of $V_0$ against $\\nu$ is a straight line of universal slope $h/e$ (4.14 × 10⁻¹⁵ V s) and intercept on the frequency axis at the threshold frequency $\\nu_0=\\phi/h$."
+  ],
+  "formulas": [
+    "$eV_0=h\\nu-\\phi$",
+    "$\\nu_0=\\dfrac{\\phi}{h}$",
+    "slope $=\\dfrac he$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the threshold frequency and the work function.",
+    "Find the slope and verify it equals h/e.",
+    "Sketch the line for a metal with a larger work function."
+  ],
+  "summary": "The stopping potential rises linearly with frequency with universal slope h/e; the frequency-axis intercept is the threshold frequency below which no photoelectrons appear."
+}

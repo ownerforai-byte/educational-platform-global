@@ -1,12 +1,94 @@
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+
+const referralMocks = vi.hoisted(() => ({
+  profileRow: null as { id: string; email: string; referral_code: string; full_name?: string } | null,
+  claimInserted: null as Record<string, unknown> | null,
+  refundCredits: vi.fn(),
+  spendCredits: vi.fn(),
+}));
+
+vi.mock("../../src/db/supabase", () => ({
+  supabaseAdmin: {
+    from: () => ({
+      select: () => ({
+        like: async () => ({ data: [], error: null }),
+      }),
+      upsert: async () => ({ error: null }),
+    }),
+  },
+}));
+
+vi.mock("../../src/db/repositories/base.repository.js", () => ({
+  isMissingTable: () => false,
+  getAdminClient: () => ({
+    from: (table: string) => {
+      if (table === "profiles") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({ data: referralMocks.profileRow, error: null }),
+            }),
+            not: () => ({
+              limit: async () => ({
+                data: referralMocks.profileRow ? [referralMocks.profileRow] : [],
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "referrals") {
+        return {
+          insert: (row: Record<string, unknown>) => {
+            referralMocks.claimInserted = row;
+            return {
+              select: () => ({
+                maybeSingle: async () => ({ data: { id: "ref-row-1" }, error: null }),
+              }),
+            };
+          },
+          delete: () => ({ eq: async () => ({ error: null }) }),
+        };
+      }
+      return {
+        select: () => ({
+          eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
+        }),
+      };
+    },
+  }),
+}));
+
+vi.mock("../../src/services/credit.service.js", () => ({
+  refundCredits: referralMocks.refundCredits,
+  spendCredits: referralMocks.spendCredits,
+}));
+
+vi.mock("../../src/db/repositories/user.repository.js", () => ({
+  getProfileAccessRow: async () => null,
+  updateProfileFields: async () => ({ error: null }),
+}));
+
 import {
   formatReferralCode,
   normalizeReferralCode,
+  parseReferralCode,
   referralCodeFromEmail,
+  referralCodeWithDevice,
+  referralDeviceTag,
   normalizeReferralEmail,
+  REFERRAL_ACCOUNT_CODE_LENGTH,
   REFERRAL_CODE_PREFIX,
+  REFERRAL_DEVICE_TAG_LENGTH,
 } from "../../src/db/repositories/referral.repository";
-import { REFERRAL_REWARD_SPARKS } from "../../src/services/referral.service";
+import {
+  bindReferralDevice,
+  resetDeviceSignupMemory,
+} from "../../src/utils/deviceSignup";
+import {
+  applyReferral,
+  REFERRAL_REWARD_SPARKS,
+} from "../../src/services/referral.service";
 
 /**
  * The referral code is derived from the account EMAIL, so these are the rules
@@ -122,8 +204,8 @@ describe("referral code input normalisation", () => {
 });
 
 describe("referral reward", () => {
-  test("is 500 sparks per side", () => {
-    expect(REFERRAL_REWARD_SPARKS).toBe(500);
+  test("is 100 sparks per side", () => {
+    expect(REFERRAL_REWARD_SPARKS).toBe(100);
   });
 });
 
@@ -170,5 +252,97 @@ describe("the code does not expose the email", () => {
     for (const email of emails) {
       expect(referralCodeFromEmail(email)).toBe(referralCodeFromEmail(email.toUpperCase()));
     }
+  });
+});
+
+describe("device-tagged referral codes and cross-device enforcement", () => {
+  beforeEach(() => {
+    resetDeviceSignupMemory();
+    referralMocks.claimInserted = null;
+    referralMocks.refundCredits.mockReset().mockResolvedValue(100);
+    referralMocks.spendCredits.mockReset().mockResolvedValue(0);
+    const referrerEmail = "inviter@example.com";
+    referralMocks.profileRow = {
+      id: "referrer-1",
+      email: referrerEmail,
+      referral_code: referralCodeFromEmail(referrerEmail),
+      full_name: "Inviter",
+    };
+  });
+
+  test("embeds an 8-char device tag and parses both 26-char and legacy 18-char codes", () => {
+    const base = referralCodeFromEmail("inviter@example.com");
+    const tag = referralDeviceTag("web-device-aaa-1111");
+    expect(tag).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
+    expect(tag).not.toBe(referralDeviceTag("web-device-bbb-2222"));
+
+    const full = referralCodeWithDevice("inviter@example.com", "web-device-aaa-1111");
+    expect(full).toHaveLength(REFERRAL_ACCOUNT_CODE_LENGTH + REFERRAL_DEVICE_TAG_LENGTH);
+    expect(full).toBe(`${base}${tag}`);
+
+    const parsedFull = parseReferralCode(formatReferralCode(full));
+    expect(parsedFull).toEqual({ normalized: full, accountCode: base, deviceTag: tag });
+
+    const parsedLegacy = parseReferralCode(base);
+    expect(parsedLegacy).toEqual({ normalized: base, accountCode: base, deviceTag: null });
+
+    expect(formatReferralCode(full)).toMatch(
+      /^RN [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4}$/,
+    );
+  });
+
+  test("rejects same_device when embedded device tag matches redeemer device", async () => {
+    const creatorDevice = "web-device-same-1234";
+    const fullCode = referralCodeWithDevice("inviter@example.com", creatorDevice);
+
+    const outcome = await applyReferral({
+      userId: "friend-2",
+      email: "friend@example.com",
+      code: fullCode,
+      deviceIds: [creatorDevice],
+    });
+
+    expect(outcome).toEqual({ status: "same_device" });
+    expect(referralMocks.claimInserted).toBeNull();
+    expect(referralMocks.refundCredits).not.toHaveBeenCalled();
+  });
+
+  test("rejects same_device even if 8-char device suffix is stripped when device is bound to referrer", async () => {
+    const creatorDevice = "and-device-bound-5678";
+    await bindReferralDevice(creatorDevice, "referrer-1");
+    const legacyCode = referralCodeFromEmail("inviter@example.com");
+
+    const outcome = await applyReferral({
+      userId: "friend-2",
+      email: "friend@example.com",
+      code: legacyCode,
+      deviceIds: [creatorDevice],
+    });
+
+    expect(outcome).toEqual({ status: "same_device" });
+    expect(referralMocks.claimInserted).toBeNull();
+    expect(referralMocks.refundCredits).not.toHaveBeenCalled();
+  });
+
+  test("rewards both sides when redeemed from a different device", async () => {
+    const creatorDevice = "web-device-owner-1111";
+    const friendDevice = "and-device-friend-9999";
+    await bindReferralDevice(creatorDevice, "referrer-1");
+    const fullCode = referralCodeWithDevice("inviter@example.com", creatorDevice);
+
+    const outcome = await applyReferral({
+      userId: "friend-2",
+      email: "friend@example.com",
+      code: fullCode,
+      deviceIds: [friendDevice],
+    });
+
+    expect(outcome).toEqual({
+      status: "rewarded",
+      referrerUserId: "referrer-1",
+      reward: REFERRAL_REWARD_SPARKS,
+    });
+    expect(referralMocks.claimInserted?.code).toBe(fullCode);
+    expect(referralMocks.refundCredits).toHaveBeenCalledTimes(2);
   });
 });

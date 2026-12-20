@@ -1,0 +1,17 @@
+{
+  "title": "Worked Examples — Organisms and Environment",
+  "unitSlug": "organisms-and-environment",
+  "topicSlug": "population-ecology-growth-regulation-interactions",
+  "topicTitle": "Population ecology — growth, regulation, interactions",
+  "relevance": 94,
+  "notes": [
+    "**Example 1 — Exponential growth.** A bacterial population of N₀ = 1 000 cells doubles every 30 min with unlimited food. Find N after 3 h using N = N₀e^{rt} with r = ln2/0.5 h.\n**Solution:** r = 0.693/0.5 = 1.386 h⁻¹; N = 1 000 × e^{1.386×3} = 1 000 × e^{4.159} ≈ 64 000.\n**Answer:** ≈ 64 000 cells (6 doublings = 1 000 × 2⁶ = 64 000 ✓).",
+    "**Example 2 — Doubling time.** A human population grows at r = 2% per year. Find the doubling time.\n**Solution:** t_d = 0.693/0.02 ≈ 34.6 years.\n**Answer:** ≈ 35 years.",
+    "**Example 3 — Logistic step.** With K = 1 000, r = 0.2 per year and N = 100, find dN/dt.\n**Solution:** dN/dt = rN(1 − N/K) = 0.2 × 100 × (1 − 0.1) = 0.2 × 100 × 0.9 = 18 per year.\n**Answer:** 18 individuals per year.",
+    "**Example 4 — Where is growth fastest?** In the logistic curve, at what N is dN/dt maximum?\n**Solution:** dN/dt = rN(1 − N/K) is a downward parabola in N, maximum at N = K/2.\n**Answer:** at N = K/2 (inflection point).",
+    "**Example 5 — Population balance.** In one year a population has 400 births, 250 deaths, 80 immigrants and 30 emigrants. Find the change.\n**Solution:** ΔN = (400 − 250) + (80 − 30) = 150 + 50 = 200.\n**Answer:** +200 individuals.",
+    "**Example 6 — Classify the interaction.** Tick and dog; lichen (alga and fungus); cattle egret and cattle. Which is which?\n**Solution:** tick (+/−) = parasitism; lichen (+/+) = mutualism; egret (+/0) = commensalism.\n**Answer:** parasitism, mutualism, commensalism."
+  ],
+  "type": "example",
+  "order": 1
+}

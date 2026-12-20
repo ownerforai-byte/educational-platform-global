@@ -109,7 +109,7 @@ data class ReferralsData(
     /** Ready-to-share invite link carrying the code. */
     val inviteLink: String = "",
     /** Sparks each side earns per credited friend. */
-    val rewardPerReferral: Int = 500,
+    val rewardPerReferral: Int = 100,
     val totalReferrals: Int = 0,
     val totalEarned: Int = 0,
     val referrals: List<ReferralEntry> = emptyList(),

@@ -1,0 +1,59 @@
+{
+  "title": "Fundamental Principles of Organic Chemistry",
+  "confusion": [
+    "❌ 'Reaction mechanisms show how fast reactions go.' ✅ 'Mechanisms show the step-by-step bond making/breaking (intermediates, arrows); rate is a separate kinetic quantity.'",
+    "❌ 'Electrophiles are electron-rich species.' ✅ 'Electrophiles are electron-deficient (attract electrons: $H^+$, $NO_2^+$, $AlCl_3$, carbocations); nucleophiles are electron-rich ($OH^-$, $CN^-$, $NH_3$).'",
+    "❌ 'Inductive and mesomeric effects both fall off with distance slowly.' ✅ 'The inductive effect decays rapidly with chain length (negligible beyond 3 carbons), while resonance/mesomeric effects act through the whole conjugated system.'",
+    "❌ 'Acidity increases when electron-donating groups attach to the acid.' ✅ 'Electron-withdrawing groups stabilise the conjugate base and increase acidity: $Cl_3CCOOH > Cl_2CHCOOH > ClCH_2COOH > CH_3COOH$.'"
+  ],
+  "notes": [
+    "**Bond fission:** Homolytic (each fragment keeps one electron → radicals, e.g. $Cl_2\\xrightarrow{h\\nu}2Cl\\bullet$) and heterolytic (one fragment keeps both electrons → ions: carbocation $C^+$ / carbanion $C^-$). Most organic reactions are heterolytic and driven by polarity.",
+    "**Electronic effects:** Inductive (I) effect — σ-bond electron withdrawal/donation decaying with distance; hyperconjugation — σ(C–H) donation into adjacent empty orbital (stabilises carbocations: 3° > 2° > 1°); mesomeric/resonance (M) effect — delocalisation through π systems (e.g. $CH_3COO^-$); these together set stability, acidity and reactivity.",
+    "**Reaction intermediates:** Carbocations ($sp^2$, planar, stability $3°>2°>1°$ via hyperconjugation/+I), carbanions ($sp^3$ pyramidal, stability reversed), free radicals. NEB frequently asks stability order and reason.",
+    "**Reaction types by mechanism:** Substitution ($S_N1$ via carbocation, $S_N2$ via backside attack), addition (electrophilic to alkenes: Markovnikov rule — H adds to the C with more H), elimination (E1/E2, dehydrohalogenation with alcoholic KOH), rearrangement.",
+    "**Acid–base organic chemistry (Brønsted–Lowry):** Acid donates $H^+$, base accepts. Acidity order: $HCOOH>CH_3COOH$; substituted acetic acids as above; phenol > alcohol because the phenoxide is resonance-stabilised. $pK_a$ measures strength: lower $pK_a$ = stronger acid.",
+    "**Nucleophilic substitution $S_N1$ vs $S_N2$ (NEB favourite):** $S_N1$: two steps, rate $=k[RX]$, carbocation intermediate, favoured by 3° RX and polar protic solvents, racemisation. $S_N2$: one step, rate $=k[RX][Nu]$, backside attack with inversion (Walden), favoured by 1° RX, no rearrangement.",
+    "**Carbonyl chemistry preview:** Aldehydes/ketones undergo nucleophilic addition (HCN, $NaHSO_3$) because C=O is polarised $C^{\\delta+}=O^{\\delta-}$; aldehydes are more reactive than ketones (less steric/electronic hindrance) and are oxidised by Tollens/Fehling while ketones are not.",
+    "**Aromaticity basics (Hückel):** Planar, cyclic, conjugated systems with $4n+2$ π electrons are aromatic (benzene: 6 π, n=1); antiaromatic $4n$ systems are unstable. Explains benzene's substitution-over-addition preference."
+  ],
+  "tables": [
+    {
+      "caption": "Comparison of SN1 and SN2 nucleophilic substitution",
+      "headers": ["Feature", "SN1", "SN2"],
+      "rows": [
+        ["Steps", "Two (carbocation intermediate)", "One (concerted)"],
+        ["Rate law", "Rate = k[RX]", "Rate = k[RX][Nu]"],
+        ["Substrate preference", "3° > 2° > 1°", "1° > 2° > 3°"],
+        ["Stereochemistry", "Racemisation", "Inversion (Walden)"],
+        ["Solvent", "Polar protic", "Polar aprotic"],
+        ["Rearrangement", "Possible", "Not possible"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "SN1 mechanism of tert-butyl bromide hydrolysis",
+      "steps": [
+        "Slow ionisation: $(CH_3)_3CBr\\rightarrow (CH_3)_3C^+ + Br^-$ (rate-determining).",
+        "Fast nucleophilic attack: $(CH_3)_3C^+ + OH^-\\rightarrow (CH_3)_3COH$.",
+        "Deprotonation/solvation completes the alcohol.",
+        "Result: racemic product from a chiral centre; rate depends only on [RX]."
+      ]
+    },
+    {
+      "label": "Electrophilic addition of HBr to propene (Markovnikov)",
+      "steps": [
+        "π electrons attack $H^{\\delta+}$ of H–Br; H adds to the CH₂ carbon (more H's).",
+        "More stable secondary carbocation forms at C2 (not primary at C1).",
+        "$Br^-$ attacks the carbocation.",
+        "Major product: 2-bromopropane (Markovnikov); anti-Markovnikov only with peroxides."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Curved-arrow mechanism of SN2 backside attack showing inversion of configuration",
+      "searchQuery": "SN2 mechanism backside attack arrow"
+    }
+  ]
+}

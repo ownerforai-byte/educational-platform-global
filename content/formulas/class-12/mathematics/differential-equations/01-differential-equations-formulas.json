@@ -1,0 +1,19 @@
+{
+  "title": "Differential Equations (XII) — Formula Sheet",
+  "unitSlug": "differential-equations",
+  "topicSlug": "differential-equations-formula-sheet",
+  "topicTitle": "Formation, solution methods (separable, homogeneous, linear), applications",
+  "relevance": 100,
+  "notes": [
+    "**Order/degree:** order = highest derivative; degree = its exponent after clearing radicals and fractions in derivatives.",
+    "**General solution:** contains one arbitrary constant per order; particular solution fixed by an initial condition.",
+    "**Separable:** $\\frac{dy}{dx} = f(x)g(y) \\Rightarrow \\int\\frac{dy}{g(y)} = \\int f(x)\\,dx + C$ (note solutions with $g(y) = 0$).",
+    "**Homogeneous:** substitute $y = vx$, $\\frac{dy}{dx} = v + x\\frac{dv}{dx}$; solve for $v$ then back-substitute $v = \\frac yx$.",
+    "**Linear DE:** $\\frac{dy}{dx} + P(x)y = Q(x)$; integrating factor $\\mu = e^{\\int P\\,dx}$; solution $y\\,\\mu = \\int \\mu Q\\,dx + C$.",
+    "**Bernoulli (extension):** $y' + Py = Qy^n$ becomes linear in $u = y^{1-n}$.",
+    "**Growth/decay:** $\\frac{dN}{dt} = kN \\Rightarrow N = N_0 e^{kt}$; half-life $t_{1/2} = \\frac{\\ln 2}{|k|}$; doubling time $\\frac{\\ln 2}{k}$.",
+    "**Newton's law of cooling:** $\\frac{dT}{dt} = -k(T - T_s) \\Rightarrow T - T_s = (T_0 - T_s)e^{-kt}$.",
+    "**Initial conditions:** substitute the point into the general solution to find $C$ (or $N_0$, $k$).",
+    "**Verification:** differentiate the solution and substitute into the DE; both sides must match identically."
+  ]
+}

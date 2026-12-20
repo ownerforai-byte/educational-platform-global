@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Alternating Current",
+  "notes": [
+    "- **AC and rms:** $I=I_0\\sin\\omega t$; $I_{\\rm rms}=\\dfrac{I_0}{\\sqrt2}=0.707I_0$, $V_{\\rm rms}=\\dfrac{V_0}{\\sqrt2}$; ω = 2πf.",
+    "- **Resistor:** in phase, $I=V/R$; **inductor:** $X_L=\\omega L$, voltage leads current by 90°; **capacitor:** $X_C=\\dfrac1{\\omega C}$, current leads voltage by 90°; both give zero average power.",
+    "- **LC oscillation:** $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$ (Thomson formula); energy sloshes between capacitor and inductor.",
+    "- **Series LCR:** $Z=\\sqrt{R^{2}+(X_L-X_C)^{2}}$; $\\tan\\phi=\\dfrac{X_L-X_C}{R}$; $I_{\\rm rms}=\\dfrac{V_{\\rm rms}}{Z}$.",
+    "- **Resonance:** $X_L=X_C\\Rightarrow f_0=\\dfrac1{2\\pi\\sqrt{LC}}$; Z = R minimum, current maximum, φ = 0, power factor 1; sharpness set by Q = ω₀L/R.",
+    "- **Power:** $P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi=I_{\\rm rms}^{2}R$; power factor $\\cos\\phi=\\dfrac RZ$; wattless current when φ = 90°.",
+    "- **Transformer:** $\\dfrac{Vs}{Vp}=\\dfrac{Ns}{Np}=\\dfrac{Ip}{Is}$; ideal power $V_pI_p=V_sI_s$; step-up Ns > Np.",
+    "- **Losses:** copper (I²R), eddy currents (laminated core), hysteresis (soft iron), flux leakage.",
+    "- **Exam trap:** in an inductor X_L ∝ f so it \"blocks high frequency\"; a capacitor X_C ∝ 1/f \"blocks DC and passes AC\". Higher f → larger X_L but smaller X_C.",
+    "- **Note the phase rule:** CIVIL — in a **C**apacitor **I** leads **V**; in an inductor (**L**), **V** leads **I**."
+  ]
+}

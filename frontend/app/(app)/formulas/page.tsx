@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ListTree, Sigma } from "lucide-react";
 import { FORMULA_SUBJECTS, getFormulaSheetSummaries } from "@/lib/formula-sheet";
+import { getClassifiedFormulaIndex } from "@/features/formulas/classified-catalog";
+import { ClassifiedFormulaDirectory } from "@/features/formulas/components/classified-formula-directory";
 import { OpenInAppButton } from "@/features/formulas/components/open-in-app-button";
 import { FromAppNote } from "@/features/formulas/components/from-app-note";
 
@@ -14,7 +16,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Formula Sheets — Every Subject · Ravikisan's Platform",
   description:
-    "Every formula of the Class 11 syllabus across all six subjects, extracted from the authored notes and arranged unit by unit in official NEB order.",
+    "Every available formula across Class 11 and Class 12 for all six subjects, classified unit by unit in official NEB syllabus order.",
 };
 
 const CARD_COLORS: Record<string, string> = {
@@ -27,16 +29,21 @@ const CARD_COLORS: Record<string, string> = {
 };
 
 export default async function FormulasHubPage() {
-  const summaries = await getFormulaSheetSummaries();
+  const [summaries, classifiedIndex] = await Promise.all([
+    getFormulaSheetSummaries(),
+    getClassifiedFormulaIndex(),
+  ]);
   const bySlug = new Map(summaries.map((s) => [s.slug, s]));
-  const totalFormulas = summaries.reduce((n, s) => n + s.formulaCount, 0);
+  const totalFormulas = classifiedIndex.length > 0
+    ? classifiedIndex.reduce((n, item) => n + item.formulaCount, 0)
+    : summaries.reduce((n, s) => n + s.formulaCount, 0);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10">
       <header className="space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary">
           <Sigma className="h-3.5 w-3.5" />
-          <span>Class 11 · official syllabus order</span>
+          <span>Class 11 &amp; Class 12 · official syllabus order</span>
         </div>
         <h1 className="text-3xl font-black tracking-tight text-foreground">
           Formula Sheets
@@ -44,14 +51,13 @@ export default async function FormulasHubPage() {
         <FromAppNote />
         <OpenInAppButton path="/formulas" />
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Every formula the authored notes carry, for all six subjects — Biology,
-          Physics, Chemistry, Mathematics, English and Nepali — extracted unit by
-          unit from the same notes the platform teaches, and listed in official
-          NEB curriculum order.{" "}
+          Every available formula across all six subjects — Biology, Physics,
+          Chemistry, Mathematics, English and Nepali — for both Class 11 and
+          Class 12, classified unit by unit in official NEB curriculum order.{" "}
           <span className="font-semibold text-foreground/80">
             {totalFormulas.toLocaleString()} formulas
           </span>{" "}
-          across the six subjects, each on its own unit sheet.
+          across {classifiedIndex.length} units in one place.
         </p>
       </header>
 
@@ -98,6 +104,10 @@ export default async function FormulasHubPage() {
           );
         })}
       </div>
+
+      {classifiedIndex.length > 0 && (
+        <ClassifiedFormulaDirectory items={classifiedIndex} />
+      )}
 
       <section className="rounded-2xl border border-border/70 bg-muted/20 p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground">

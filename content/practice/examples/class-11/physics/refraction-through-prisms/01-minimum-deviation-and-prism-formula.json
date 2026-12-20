@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — minimum deviation and the prism formula",
+  "unitSlug": "refraction-through-prisms",
+  "topicSlug": "relation-between-the-angle-of-prism-minimum-deviation-and-refractive-index",
+  "topicTitle": "Relation between the angle of prism, minimum deviation and refractive index",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A prism of angle $60°$ produces a minimum deviation of $37.2°$. (a) Find the refractive index. (b) For the same prism find the angle of incidence at minimum deviation and the angle of refraction inside the prism.",
+    "**Given →** $A=60°$, $\\delta_m=37.2°$.",
+    "**Formula →** $r_1=r_2=\\dfrac A2$; $i=\\dfrac{A+\\delta_m}{2}$; $n=\\dfrac{\\sin i}{\\sin r}$.",
+    "**Working →** $\\dfrac A2=30°$, so $r_1=r_2=30°$; $i=\\dfrac{60+37.2}{2}=48.6°$; $n=\\dfrac{\\sin48.6°}{\\sin30°}=\\dfrac{0.750}{0.500}=1.50$.",
+    "**Answer →** $n=\\mathbf{1.50}$ (crown glass); angle of incidence at minimum deviation $\\mathbf{48.6°}$; refracted angle inside the prism $\\mathbf{30°}$ (each face).",
+    "**Check →** at minimum deviation the path is symmetric, so the emergent angle e = i = 48.6° and δ = 48.6 + 48.6 − 60 = 37.2° ✓."
+  ],
+  "type": "example",
+  "order": 1
+}

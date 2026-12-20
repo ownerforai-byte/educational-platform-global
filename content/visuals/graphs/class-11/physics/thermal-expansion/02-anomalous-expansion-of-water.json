@@ -1,0 +1,83 @@
+{
+  "title": "Anomalous expansion of water — density against temperature",
+  "unitSlug": "thermal-expansion",
+  "topicSlug": "cubical-expansion-superficial-expansion-and-their-relation-with-linear-expansion",
+  "topicTitle": "Cubical expansion, superficial expansion and their relation with linear expansion",
+  "relevance": 86,
+  "notes": [
+    "Water **contracts** when heated from $0°$C to $4°$C (negative apparent coefficient of expansion) and **expands** above $4°$C. So its density is maximum at $4°$C — the **anomalous expansion**.",
+    "**Read the graph:** $\\rho(0°\\text{C})=999.87\\ \\text{kg m}^{-3}$, rising to $1000.0\\ \\text{kg m}^{-3}$ at $4°$C, then falling to $958.4\\ \\text{kg m}^{-3}$ at $100°$C. The curve is a shallow dome with its peak at $4°$C.",
+    "**Why:** two opposing effects — the breaking of the open hydrogen-bonded ice structure (which *increases* density as clusters collapse) and normal thermal expansion (which decreases it). Below 4 °C the first wins; above 4 °C the second wins.",
+    "**Consequence:** a pond cools from the surface; water at $4°$C sinks to the bottom and the coldest layer floats and freezes first — so a layer of ice insulates the water below and fish survive."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Density of water against temperature — maximum at 4 °C",
+    "xLabel": "Temperature",
+    "yLabel": "Density of water",
+    "xUnit": "°C",
+    "yUnit": "kg m⁻³",
+    "curve": {
+      "type": "shallow V / rounded maximum at 4 °C (anomalous expansion)"
+    },
+    "peak": {
+      "x": 4,
+      "y": 1000,
+      "label": "4 °C → maximum density ≈ 1000 kg m⁻³"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 999.87
+      },
+      {
+        "x": 2,
+        "y": 999.97
+      },
+      {
+        "x": 4,
+        "y": 1000
+      },
+      {
+        "x": 10,
+        "y": 999.7
+      },
+      {
+        "x": 20,
+        "y": 998.2
+      },
+      {
+        "x": 50,
+        "y": 988
+      },
+      {
+        "x": 100,
+        "y": 958.4
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Water expands on cooling at every temperature.' ✅ Only between 0 °C and 4 °C does it expand on cooling (contract on heating).",
+    "❌ 'Ice is denser than water.' ✅ Ice (≈917 kg m⁻³) is less dense, which is why it floats.",
+    "❌ 'Density always falls on heating.' ✅ Not in water below 4 °C."
+  ],
+  "keyPoints": [
+    "Density of water is maximum at 4 °C (≈1000 kg m⁻³).",
+    "Water contracts on heating from 0 °C to 4 °C.",
+    "This is why lakes freeze from the top and life survives beneath."
+  ],
+  "importantStatements": [
+    "Because of hydrogen bonding, water contracts on heating from $0^\\circ$C to $4^\\circ$C and expands above $4^\\circ$C; its density is therefore maximum at $4^\\circ$C, an effect called the anomalous expansion of water."
+  ],
+  "formulas": [
+    "$\\rho'=\\dfrac{\\rho}{1+\\gamma\\Delta\\theta}$",
+    "$V\\propto\\dfrac1\\rho$"
+  ],
+  "practiceQuestions": [
+    "From the graph, in which temperature range is the volume coefficient of water negative?",
+    "Explain why ice forms on the surface of a lake rather than at the bottom.",
+    "Sketch the volume against temperature curve for water from 0 °C to 100 °C."
+  ],
+  "summary": "Water's density peaks at 4 °C: it contracts on heating from 0 °C to 4 °C and expands above, so lakes freeze from the top."
+}

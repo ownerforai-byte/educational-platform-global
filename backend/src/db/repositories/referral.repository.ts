@@ -34,6 +34,12 @@ const REFERRAL_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 /** Printed prefix, so a code reads as a key rather than a random string. */
 export const REFERRAL_CODE_PREFIX = "RN";
 
+/** Base account code length: `RN` + 16 Crockford base32 characters. */
+export const REFERRAL_ACCOUNT_CODE_LENGTH = 18;
+
+/** Embedded hashed device suffix length: 8 Crockford base32 characters (40 bits). */
+export const REFERRAL_DEVICE_TAG_LENGTH = 8;
+
 /**
  * The account's referral code: `RN` plus 16 base32 characters, e.g.
  * `RN7K9MP2QL4VB8NZ3X`. 80 bits of SHA-256 output, so two accounts sharing a
@@ -52,6 +58,64 @@ export function referralCodeFromEmail(email: string): string {
     body += REFERRAL_ALPHABET[digest[i] % REFERRAL_ALPHABET.length];
   }
   return `${REFERRAL_CODE_PREFIX}${body}`;
+}
+
+/**
+ * Privacy-safe 8-character device tag derived from the creator's device id.
+ * Embedded inside the shared referral code so a code carries its origin device
+ * details as an opaque alphanumeric string without leaking raw device ids.
+ */
+export function referralDeviceTag(deviceId: string | null | undefined): string {
+  const normalized = typeof deviceId === "string" ? deviceId.trim() : "";
+  if (!normalized) return "";
+  const digest = createHash("sha256").update(`ref-dev:${normalized}`).digest();
+  let tag = "";
+  for (let i = 0; i < REFERRAL_DEVICE_TAG_LENGTH; i += 1) {
+    tag += REFERRAL_ALPHABET[digest[i] % REFERRAL_ALPHABET.length];
+  }
+  return tag;
+}
+
+/**
+ * Full shareable referral code with embedded device details when available:
+ * `RN` + 16-char account hash + 8-char device tag (26 chars total).
+ * Falls back to the 18-char account code when no device id is supplied.
+ */
+export function referralCodeWithDevice(
+  email: string,
+  deviceId: string | null | undefined,
+): string {
+  const accountCode = referralCodeFromEmail(email);
+  if (!accountCode) return "";
+  const tag = referralDeviceTag(deviceId);
+  return tag ? `${accountCode}${tag}` : accountCode;
+}
+
+/**
+ * Split a normalized referral code into its base 18-char account code and
+ * optional 8-char embedded device tag. Supports both 26-char device-tagged
+ * codes and legacy 18-char codes seamlessly.
+ */
+export function parseReferralCode(raw: string | null | undefined): {
+  normalized: string;
+  accountCode: string;
+  deviceTag: string | null;
+} {
+  const normalized = normalizeReferralCode(raw);
+  if (
+    normalized.startsWith(REFERRAL_CODE_PREFIX) &&
+    normalized.length >= REFERRAL_ACCOUNT_CODE_LENGTH + REFERRAL_DEVICE_TAG_LENGTH
+  ) {
+    return {
+      normalized,
+      accountCode: normalized.slice(0, REFERRAL_ACCOUNT_CODE_LENGTH),
+      deviceTag: normalized.slice(
+        REFERRAL_ACCOUNT_CODE_LENGTH,
+        REFERRAL_ACCOUNT_CODE_LENGTH + REFERRAL_DEVICE_TAG_LENGTH,
+      ),
+    };
+  }
+  return { normalized, accountCode: normalized, deviceTag: null };
 }
 
 /**
@@ -118,7 +182,7 @@ export interface ProfileReferralTarget {
 export async function findProfileByReferralCode(
   code: string,
 ): Promise<{ profile: ProfileReferralTarget | null; pending: boolean; error: { message: string } | null }> {
-  const normalized = normalizeReferralCode(code);
+  const normalized = parseReferralCode(code).accountCode;
   if (!normalized) return { profile: null, pending: false, error: null };
 
   const { data, error } = await getAdminClient()
@@ -144,7 +208,7 @@ export async function findProfileByReferralCode(
 export async function findProfileByDerivedEmailHash(
   code: string,
 ): Promise<{ profile: ProfileReferralTarget | null; error: { message: string } | null }> {
-  const normalized = normalizeReferralCode(code);
+  const normalized = parseReferralCode(code).accountCode;
   if (!normalized) return { profile: null, error: null };
 
   // Narrow the scan to addresses that could hash to this code. Postgres cannot

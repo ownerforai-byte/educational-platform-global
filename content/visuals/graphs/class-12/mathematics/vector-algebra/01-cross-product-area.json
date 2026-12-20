@@ -1,0 +1,139 @@
+{
+  "title": "Cross product magnitude = area of the parallelogram",
+  "unitSlug": "vector-algebra",
+  "topicSlug": "cross-product-vector-product-and-its-applications",
+  "topicTitle": "Cross product (vector product) and its applications",
+  "relevance": 90,
+  "notes": [
+    "For $\\vec a = (2, 1)$ and $\\vec b = (1, 2)$ embedded in the plane, $\\vec a\\times\\vec b = (0, 0, 2\\cdot2 - 1\\cdot1) = (0,0,3)$: magnitude 3 equals the parallelogram's area.",
+    "Geometrically $|\\vec a\\times\\vec b| = |\\vec a||\\vec b|\\sin\\theta$: base × height, exactly the parallelogram area formula.",
+    "The direction $(0,0,1)$ (out of the page, right-hand rule) is perpendicular to the plane of the two vectors: the cross product encodes BOTH area and orientation.",
+    "If the vectors were parallel ($\\theta = 0$), the parallelogram would flatten and the cross product would vanish: zero area.",
+    "The triangle with the same two sides has half the area, $\\frac32$.",
+    "In 3-D the same formula with the third component gives the slanted parallelogram area $|\\vec a\\times\\vec b|$ regardless of the plane's orientation."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Parallelogram on a = (2, 1), b = (1, 2): area 3",
+    "xLabel": "x",
+    "yLabel": "y",
+    "xUnit": "",
+    "yUnit": "",
+    "curve": {
+      "type": "two vectors from the origin a = (2, 1) and b = (1, 2) with the parallelogram they span shaded; its area equals |a × b| = 3",
+      "x0": 0,
+      "y0": 0
+    }
+  },
+  "confusion": [
+    "Area uses the cross MAGNITUDE, never the dot product.",
+    "The 2-D cross product is a scalar (the z-component here) although it is written as a 3-D vector."
+  ],
+  "keyPoints": [
+    "|a × b| = area of parallelogram.",
+    "Direction = normal by right-hand rule.",
+    "Parallel ⇒ zero area."
+  ],
+  "importantStatements": [
+    "The area of the triangle formed by $\\vec a$ and $\\vec b$ is $\\frac12|\\vec a\\times\\vec b|$."
+  ],
+  "examples": [
+    "Vertices $(0,0)$, $(2,1)$, $(1,2)$, $(3,3)$ form a parallelogram of area 3 (the fourth point is the sum)."
+  ],
+  "universalFacts": [
+    "Area is invariant under shifting the parallelogram (base-height is translation independent)."
+  ],
+  "formulas": [
+    "$A_{para} = |\\vec a\\times\\vec b|$",
+    "$A_{tri} = \\frac12|\\vec a\\times\\vec b|$"
+  ],
+  "practice": [
+    "Compute the area for $\\vec a = (3, 0)$, $\\vec b = (0, 4)$ and explain the rectangle case.",
+    "Find the area of the triangle $(1,1)$, $(4,2)$, $(3,5)$."
+  ],
+  "practiceQuestions": [
+    "What happens to the parallelogram when the vectors are nearly parallel?",
+    "Why does the cross product give the normal direction too?"
+  ],
+  "examNotes": [
+    "Write the determinant with $\\hat i, \\hat j, \\hat k$ first.",
+    "Take the magnitude as the last step, never before simplification."
+  ],
+  "examShortTricks": [
+    "2-D shortcut: $|a_1b_2 - a_2b_1|$ is the area.",
+    "Right triangle legs $p, q$: area $\\frac{pq}{2}$."
+  ],
+  "specialNotes": [
+    "The sketch is schematic; area 3 comes from the determinant."
+  ],
+  "importantNotes": [
+    "Order matters for the direction but not for the magnitude of area."
+  ],
+  "importantConcepts": [
+    "Cross product",
+    "Parallelogram area",
+    "Right-hand rule",
+    "Triangle area"
+  ],
+  "importantTasks": [
+    "Embed 2-D vectors with zero third component.",
+    "Compute the determinant carefully."
+  ],
+  "mcs": [
+    {
+      "question": "|a × b| equals",
+      "options": [
+        "a · b",
+        "|a||b| cos θ",
+        "|a||b| sin θ",
+        "|a| + |b|"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "The area of the triangle on the same two vectors is",
+      "options": ["3", "1.5", "6", "9"],
+      "answer": "B"
+    },
+    {
+      "question": "If a and b are parallel, |a × b| is",
+      "options": ["Maximum", "Zero", "Equal to a · b", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "|a × b| equals",
+      "options": [
+        "a · b",
+        "|a||b| cos θ",
+        "|a||b| sin θ",
+        "|a| + |b|"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "The area of the triangle on the same two vectors is",
+      "options": ["3", "1.5", "6", "9"],
+      "answer": "B"
+    },
+    {
+      "question": "If a and b are parallel, |a × b| is",
+      "options": ["Maximum", "Zero", "Equal to a · b", "Undefined"],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the area of the triangle with vertices $(1,1)$, $(4,2)$, $(3,5)$.",
+      "steps": [
+        "$\\vec u = (3, 1)$, $\\vec v = (2, 4)$.",
+        "2-D cross: $3\\cdot4 - 1\\cdot2 = 10$.",
+        "Area $= \\frac{10}{2} = 5$ square units."
+      ],
+      "answer": "5 square units."
+    }
+  ],
+  "summary": "The cross product bundles the parallelogram's area (magnitude) and its normal direction (right-hand rule); the triangle halves it."
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Analytic Geometry: Straight Lines, Pair of Lines & Space Coordinates",
+  "confusion": [
+    "❌ 'The perpendicular distance formula gives a negative number sometimes.' ✅ The distance is $\\frac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}}$ with absolute value; the SIGNED value $\\frac{ax_1+by_1+c}{\\sqrt{a^2+b^2}}$ is positive on one side of the line and negative on the other.",
+    "❌ 'There is one angle bisector.' ✅ Two perpendicular bisectors exist, one for each pair of vertical angles. Their equations come from setting the signed distances to the two lines equal with ±.",
+    "❌ 'A homogeneous second-degree equation $ax^2+2hxy+by^2=0$ is always two lines.' ✅ It represents a real pair only when $h^2 \\ge ab$; for $h^2 < ab$ there is only the single point $(0,0)$ (imaginary lines).",
+    "❌ 'Direction ratios (2, 3, 6) are unit direction cosines.' ✅ Direction ratios are any triple proportional to the direction; direction cosines divide by $\\sqrt{l^2+m^2+n^2}$ and satisfy $l^2+m^2+n^2=1$."
+  ],
+  "notes": [
+    "**Distance from a point to a line:** for $P(x_1, y_1)$ and $ax + by + c = 0$, the perpendicular distance is $d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$. It is the projection of any segment from $P$ to the line onto the line's normal $(a, b)$.",
+    "**Angle bisectors:** a point on either bisector is equidistant from both lines. Writing the two lines as $a_1x + b_1y + c_1 = 0$ and $a_2x + b_2y + c_2 = 0$, the pair is $\\frac{a_1x + b_1y + c_1}{\\sqrt{a_1^2+b_1^2}} = \\pm \\frac{a_2x + b_2y + c_2}{\\sqrt{a_2^2+b_2^2}}$; the two signs give the two bisectors, which are perpendicular.",
+    "**Acute vs obtuse bisector:** make both $a_1x + b_1y + c_1$ and $a_2x + b_2y + c_2$ positive at a test point, or decide from $a_1a_2 + b_1b_2$: if it is positive the bisector taken with the + sign is the obtuse-angle bisector's companion rule (the + sign bisector is the obtuse-pair one when $a_1a_2+b_1b_2 > 0$).",
+    "**Pair of straight lines:** the homogeneous equation $ax^2 + 2hxy + by^2 = 0$ represents two lines through the origin with slopes $m_1, m_2$ satisfying $bm^2 + 2hm + a = 0$. Hence $m_1 + m_2 = -\\frac{2h}{b}$ and $m_1 m_2 = \\frac{a}{b}$.",
+    "**Angle between the pair:** $\\tan\\theta = \\left|\\frac{m_1 - m_2}{1 + m_1m_2}\\right| = \\left|\\frac{2\\sqrt{h^2 - ab}}{a + b}\\right|$. Lines are perpendicular iff $a + b = 0$ and coincide iff $h^2 = ab$.",
+    "**General second degree:** $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ represents a pair of lines iff $abc + 2fgh - af^2 - bg^2 - ch^2 = 0$ (and $h^2 - ab \\ge 0$ for a real pair).",
+    "**Bisectors of the pair $ax^2 + 2hxy + by^2 = 0$:** $\\frac{x^2 - y^2}{a - b} = \\frac{xy}{h}$, the perpendicular pair through the origin.",
+    "**Coordinates in space:** $P(x_1,y_1,z_1)$, $Q(x_2,y_2,z_2)$: $PQ = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$; direction ratios of $\\vec{PQ}$ are $(x_2-x_1, y_2-y_1, z_2-z_1)$; direction cosines are those ratios divided by $PQ$, so $l^2 + m^2 + n^2 = 1$."
+  ],
+  "tables": [
+    {
+      "caption": "Distance and angle formulas",
+      "headers": [
+        "Quantity",
+        "Formula"
+      ],
+      "rows": [
+        [
+          "Distance point-line",
+          "d = |ax1 + by1 + c| / √(a² + b²)"
+        ],
+        [
+          "Distance two parallel lines ax+by+c1=0, ax+by+c2=0",
+          "d = |c1 − c2| / √(a² + b²)"
+        ],
+        [
+          "Angle between lines (slopes m1, m2)",
+          "tan θ = |(m1 − m2)/(1 + m1 m2)|"
+        ],
+        [
+          "Angle between pair ax²+2hxy+by²=0",
+          "tan θ = |2√(h² − ab) / (a + b)|"
+        ],
+        [
+          "Distance in space",
+          "PQ = √((x2−x1)² + (y2−y1)² + (z2−z1)²)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Find both angle bisectors of two lines",
+      "steps": [
+        "Write both lines in general form ax + by + c = 0.",
+        "Compute each normal length √(a² + b²).",
+        "Set the signed distances equal with the + sign, then with the − sign.",
+        "Clear denominators and simplify: the two resulting lines must be perpendicular.",
+        "Decide which is the acute-angle bisector by testing a point or using a1a2 + b1b2."
+      ]
+    },
+    {
+      "label": "Analyse a pair of lines ax² + 2hxy + by² = 0",
+      "steps": [
+        "Check h² − ab ≥ 0 for a real pair.",
+        "Solve bm² + 2hm + a = 0 for the slopes.",
+        "Get the angle from tan θ = |2√(h² − ab)/(a + b)|.",
+        "Perpendicular iff a + b = 0; coincident iff h² = ab.",
+        "Write the bisectors from x² − y² over (a − b) equals xy over h."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Two intersecting lines with both angle bisectors marked",
+      "searchQuery": "angle bisectors of two straight lines diagram coordinate geometry"
+    },
+    {
+      "caption": "Direction cosines of a line in space with the three axes",
+      "searchQuery": "direction cosines ratios line in space three dimensional coordinate axes diagram"
+    }
+  ]
+}

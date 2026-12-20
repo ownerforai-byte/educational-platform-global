@@ -1,0 +1,95 @@
+{
+  "title": "Statistics and Probability: Dispersion, Skewness & Basic Probability",
+  "confusion": [
+    "❌ 'Range is a good measure of dispersion.' ✅ Range uses only two extreme values and ignores the rest; standard deviation uses every observation.",
+    "❌ 'Variance and standard deviation are interchangeable.' ✅ Variance is the mean square deviation (units²); SD = √variance restores the original units.",
+    "❌ 'Coefficient of variation compares means.' ✅ C.V. = (SD / mean) × 100% compares CONSISTENCY: a smaller C.V. means more consistent (less variable) data, even if the mean is smaller.",
+    "❌ 'Skewness and dispersion measure the same thing.' ✅ Dispersion measures spread; skewness measures asymmetry (which side the tail is on). Karl Pearson's coefficient is $\\frac{\\bar x - M_o}{\\sigma}$ (or with median in the same style).",
+    "❌ 'P(A ∪ B) = P(A) + P(B) always.' ✅ Only for mutually exclusive events; in general subtract $P(A \\cap B)$.",
+    "❌ 'Two events with P(A ∩ B) = 0 are independent.' ✅ That means mutually exclusive (disjoint). Independent instead means $P(A \\cap B) = P(A)P(B)$."
+  ],
+  "notes": [
+    "**Measure of dispersion** quantifies how spread out observations are around the centre. The chapter's toolkit: range, mean deviation, variance, standard deviation, coefficient of variation, and skewness.",
+    "**Variance and SD:** for raw data $\\sigma^2 = \\frac{1}{n}\\sum (x_i - \\bar x)^2 = \\frac{\\sum x_i^2}{n} - \\bar x^2$; for a frequency distribution $\\sigma^2 = \\frac{\\sum f_i (x_i - \\bar x)^2}{\\sum f_i}$. SD has the same units as the data, which is why it is preferred when reporting.",
+    "**Coefficient of variation:** $CV = \\frac{\\sigma}{\\bar x} \\times 100\\%$. Use it to compare two data sets' relative variability (different units or very different means).",
+    "**Skewness:** a distribution is symmetric when mean = median = mode. Positive skew (tail to the right) has mean > median > mode; negative skew reverses. Karl Pearson's coefficient: $S_k = \\frac{\\bar x - M_o}{\\sigma}$ (with $M_o = 3M_e - 2\\bar x$ if the mode is not given), interpreted as $|S_k| < 0.1$ nearly symmetric, $> 0$ right-skewed, $< 0$ left-skewed.",
+    "**Probability definitions:** classical (mathematical) $P(A) = \\frac{\\text{favourable outcomes}}{\\text{total equally likely outcomes}}$; empirical (relative frequency) $P(A) \\approx \\frac{\\text{times A occurred}}{\\text{trials}}$, stabilising as trials grow.",
+    "**Two basic laws:** addition $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$; multiplication for independent events $P(A \\cap B) = P(A)P(B)$. Conditional form appears when dependence exists.",
+    "**Independent cases:** repeated tosses/draws with replacement: multiply probabilities. Without replacement the second probability changes (dependent).",
+    "**Axioms:** $0 \\le P(A) \\le 1$, $P(S) = 1$, $P(A') = 1 - P(A)$; complementary counting often simplifies the work."
+  ],
+  "tables": [
+    {
+      "caption": "Dispersion measures at a glance",
+      "headers": [
+        "Measure",
+        "Formula",
+        "Units",
+        "Use"
+      ],
+      "rows": [
+        [
+          "Range",
+          "max − min",
+          "same as data",
+          "quick, crude"
+        ],
+        [
+          "Variance σ²",
+          "Σ(xi − x̄)²/n",
+          "units²",
+          "theory, computation"
+        ],
+        [
+          "SD σ",
+          "√variance",
+          "same as data",
+          "spread reporting"
+        ],
+        [
+          "C.V.",
+          "(σ/x̄) × 100%",
+          "percent",
+          "consistency comparison"
+        ],
+        [
+          "Skewness Sk",
+          "(x̄ − Mo)/σ",
+          "pure number",
+          "asymmetry direction"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Compute SD of a frequency table fast",
+      "steps": [
+        "Find the mean x̄ = Σfx / Σf.",
+        "Build a column x² or (x − x̄)².",
+        "Multiply each by f and total.",
+        "Variance = (Σfx² / Σf) − x̄², then σ = √variance.",
+        "Report σ with units and CV as a percentage."
+      ]
+    },
+    {
+      "label": "Decide independence vs mutual exclusivity",
+      "steps": [
+        "Compute P(A), P(B), P(A ∩ B).",
+        "Disjoint test: is P(A ∩ B) = 0?",
+        "Independence test: is P(A ∩ B) = P(A)P(B)?",
+        "A pair can be neither, or one but not the other; never assume either."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Two overlapping events drawn as a Venn diagram with areas P(A), P(B), P(A ∩ B)",
+      "searchQuery": "Venn diagram two events probability addition rule"
+    },
+    {
+      "caption": "Symmetric, positively and negatively skewed frequency curves compared with mean/median/mode positions",
+      "searchQuery": "positive negative skewness distribution mean median mode diagram"
+    }
+  ]
+}

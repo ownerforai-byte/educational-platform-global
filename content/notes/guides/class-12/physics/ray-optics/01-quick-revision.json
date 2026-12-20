@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Ray Optics",
+  "notes": [
+    "- **Mirror:** $\\dfrac1v+\\dfrac1u=\\dfrac1f$, $f=\\dfrac R2$; concave f < 0, convex f > 0; $m=-\\dfrac vu$; convex mirror → always virtual, erect, diminished.",
+    "- **Refraction:** $n_1\\sin i=n_2\\sin r$; $n=\\dfrac cv$; lateral shift $d=t\\dfrac{\\sin(i-r)}{\\cos r}$; apparent depth $=\\dfrac{\\text{real}}{n}$; $\\sin C=\\dfrac1n$; TIR for denser → rarer and i > C.",
+    "- **Prism:** $r_1+r_2=A$, $\\delta=i+e-A$; minimum deviation: $i=e$, $r_1=r_2=A/2$, $n=\\dfrac{\\sin[(A+\\delta_m)/2]}{\\sin(A/2)}$; thin prism $\\delta=(n-1)A$.",
+    "- **Lens:** $\\dfrac1v-\\dfrac1u=\\dfrac1f$; $m=\\dfrac vu$; lens maker $\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$; power $P=\\dfrac1f$(m) D; lenses in contact $P=P_1+P_2$.",
+    "- **Combination separated by d:** $P=P_1+P_2-dP_1P_2$; equivalent focal length $F$ accordingly.",
+    "- **Simple magnifier:** $M=1+\\dfrac Df$ (image at near point D = 25 cm) or $M=\\dfrac Df$ (at infinity).",
+    "- **Compound microscope:** $M=-\\dfrac{v_0}{u_0}\\left(1+\\dfrac{D}{f_e}\\right)$; length $L=v_0+f_e$; high magnification needs small f₀ and f_e.",
+    "- **Telescope:** $M=\\dfrac{f_0}{f_e}$ in normal adjustment with $L=f_0+f_e$; large aperture objective for light-gathering and resolution.",
+    "- **Eye defects:** myopia → concave lens; hypermetropia → convex lens; astigmatism → cylindrical lens; presbyopia → bifocals.",
+    "- **Exam trap:** the mirror formula has a plus sign and the lens formula a minus sign; and the sign of v depends on the convention — a real image by a concave mirror has v negative, while a real image by a convex lens has v positive."
+  ]
+}

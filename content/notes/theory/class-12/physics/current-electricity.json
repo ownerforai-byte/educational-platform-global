@@ -1,0 +1,159 @@
+{
+  "title": "Current Electricity — Drift Velocity, Ohm's Law, Kirchhoff's Laws, Wheatstone Bridge and Potentiometer",
+  "confusion": [
+    "❌ 'The drift velocity of electrons is nearly the speed of light.' ✅ It is about 10⁻⁴ m s⁻¹; the electric signal travels at ~c because the field is set up almost instantly.",
+    "❌ 'Resistivity of a metal falls on heating.' ✅ It rises (ρ ∝ T roughly), while for a semiconductor it falls.",
+    "❌ 'The emf of a cell is its terminal voltage.' ✅ Emf is the open-circuit voltage; with current, V = E − Ir.",
+    "❌ 'A Wheatstone bridge is used to measure a resistance directly.' ✅ It compares resistances: at balance P/Q = R/S, and from this the unknown is found.",
+    "❌ 'A potentiometer measures current.' ✅ It measures emf/pd by a null method — no current is drawn from the cell being measured."
+  ],
+  "notes": [
+    "**Electric current** $I=\\dfrac qt$ (ampere). In a conductor the current is carried by drifting electrons: $I=nAev_d$, so $v_d=\\dfrac{I}{nAe}\\sim10^{-4}$ m s⁻¹. **Relaxation time** τ ≈ 10⁻¹⁴ s is the mean free time between collisions; resistivity $\\rho=\\dfrac{m}{ne^{2}\\tau}$ links the microscopic picture to Ohm's law.",
+    "**Ohm's law:** $V=IR$ at constant temperature; conductance $G=1/R$ (siemens). **Limitations:** it fails for non-ohmic devices (diodes, thyristors), for very high currents (heating), for very low temperatures (superconductivity) and for electrolytes with varying concentration.",
+    "**Resistance and resistivity:** $R=\\rho\\dfrac LA$; $\\rho$ in Ω m; $R_t=R_0(1+\\alpha\\Delta t)$. Drift speed and current density $J=\\dfrac IA=nеv_d$; the mobility $\\mu=\\dfrac{v_d}{E}=\\dfrac{e\\tau}{m}$.",
+    "**Combinations:** series $R=\\sum R_i$ (same current); parallel $\\dfrac1R=\\sum\\dfrac1{R_i}$ (same pd); current division $I_1=\\dfrac{R_2}{R_1+R_2}I$; potential divider $V_1=\\dfrac{R_1}{R_1+R_2}V$.",
+    "**emf and internal resistance:** a cell of emf E and internal resistance r gives $I=\\dfrac{E}{R+r}$, $V=E-Ir$; cells in series $E_{\\rm tot}=nE$, $r_{\\rm tot}=nr$; identical cells in parallel $E_{\\rm tot}=E$, $r_{\\rm tot}=r/n$; the combination is sometimes mismatched and then a group arrangement is used.",
+    "**Kirchhoff's laws:** (i) junction rule $\\sum I=0$ (conservation of charge); (ii) loop rule $\\sum\\Delta V=0$ (conservation of energy). Sign convention: the potential drops by IR in the direction of the current, and rises EMF → + on going from − to + inside a cell.",
+    "**Wheatstone bridge:** four resistances P, Q, R, S with a galvanometer between B and D; at balance (no deflection) $\\dfrac PQ=\\dfrac RS$ — a null method independent of the galvanometer's sensitivity and of the emf. The **metre bridge** implements this with a 1 m wire: $\\dfrac RS=\\dfrac l{100-l}$ (R in the left gap).",
+    "**Potentiometer:** a uniform wire carrying a constant current from a driver cell; the pd across a length l is proportional to l: $V=kl$ (k = potential gradient, V m⁻¹). Applications: comparing two emfs ($\\dfrac{E_1}{E_2}=\\dfrac{l_1}{l_2}$), measuring the internal resistance of a cell ($r=R\\left(\\dfrac{l_1}{l_2}-1\\right)$), and finding the emf of a cell directly — all null methods drawing no current.",
+    "**Work and power:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$; $H=I^{2}Rt$ joule heat; transmission uses high voltage to reduce I²R losses."
+  ],
+  "tables": [
+    {
+      "caption": "Microscopic relations",
+      "headers": [
+        "Quantity",
+        "Relation",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "Current",
+          "I = nAev_d",
+          "macroscopic flow"
+        ],
+        [
+          "Current density",
+          "J = I/A = nev_d",
+          "flow per unit area"
+        ],
+        [
+          "Resistivity",
+          "ρ = m/(ne²τ)",
+          "material property"
+        ],
+        [
+          "Mobility",
+          "μ = v_d/E = eτ/m",
+          "drift per unit field"
+        ],
+        [
+          "Drift velocity",
+          "v_d = I/(nAe)",
+          "≈ 10⁻⁴ m s⁻¹"
+        ]
+      ]
+    },
+    {
+      "caption": "Measuring instruments and methods",
+      "headers": [
+        "Method",
+        "Formula",
+        "Key feature"
+      ],
+      "rows": [
+        [
+          "Ohm's law",
+          "V = IR",
+          "constant temperature"
+        ],
+        [
+          "Wheatstone bridge",
+          "P/Q = R/S",
+          "null method"
+        ],
+        [
+          "Metre bridge",
+          "R/S = l/(100−l)",
+          "1 m uniform wire"
+        ],
+        [
+          "Potentiometer",
+          "V = kl, E₁/E₂ = l₁/l₂",
+          "draws no current"
+        ],
+        [
+          "Internal resistance",
+          "r = R(l₁/l₂ − 1)",
+          "potentiometer method"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a network numerical",
+      "steps": [
+        "Reduce series and parallel combinations step by step.",
+        "Find the total current using I = E/(R + r) with the internal resistance included.",
+        "Work back: same current in series branches, same p.d. across parallel branches.",
+        "Check by summing powers: EI = ΣI²R."
+      ]
+    },
+    {
+      "label": "Apply a potentiometer or metre bridge",
+      "steps": [
+        "For the metre bridge read the balance length l from the left gap and write R/S = l/(100 − l).",
+        "For a potentiometer use V = kl; with two cells E₁/E₂ = l₁/l₂.",
+        "For internal resistance use r = R(l₁/l₂ − 1), where l₁ is the balance length on open circuit.",
+        "Remember it is a null method — the galvanometer carries no current at balance."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Wheatstone bridge network with galvanometer at balance",
+      "searchQuery": "Wheatstone bridge circuit diagram class 12 physics"
+    },
+    {
+      "caption": "Metre bridge arrangement with resistance box and jockey",
+      "searchQuery": "metre bridge diagram class 12 physics"
+    },
+    {
+      "caption": "Potentiometer circuit for comparing two cells",
+      "searchQuery": "potentiometer circuit diagram class 12 physics"
+    }
+  ],
+  "keyPoints": [
+    "I = nAev_d; ρ = m/(ne²τ).",
+    "R = ρL/A; R_t = R₀(1 + αΔt).",
+    "E = V + Ir; I = E/(R + r).",
+    "Kirchhoff: ΣI = 0 at a junction, ΣΔV = 0 around a loop.",
+    "Wheatstone balance P/Q = R/S; metre bridge R/S = l/(100 − l).",
+    "Potentiometer: V ∝ l, null method, draws no current."
+  ],
+  "formulas": [
+    "$I=\\dfrac qt=nAev_d$",
+    "$R=\\rho\\dfrac LA$, $R_t=R_0(1+\\alpha\\Delta t)$",
+    "$E=V+Ir$, $I=\\dfrac{E}{R+r}$",
+    "$\\sum I=0$, $\\sum\\Delta V=0$ (Kirchhoff)",
+    "$\\dfrac PQ=\\dfrac RS$ (Wheatstone)",
+    "$\\dfrac RS=\\dfrac l{100-l}$ (metre bridge)",
+    "$V=kl$, $\\dfrac{E_1}{E_2}=\\dfrac{l_1}{l_2}$, $r=R\\left(\\dfrac{l_1}{l_2}-1\\right)$",
+    "$P=VI=I^{2}R$"
+  ],
+  "examples": [
+    "A wire of A = 1 mm² and n = 8.5×10²⁸ m⁻³ carrying 3 A: $v_d = 3/(8.5\\times10^{28}\\times10^{-6}\\times1.6\\times10^{-19})=2.2\\times10^{-4}$ m s⁻¹.",
+    "A 2 Ω and 6 Ω in parallel: 1.5 Ω; in series: 8 Ω.",
+    "A cell (E = 1.5 V, r = 0.5 Ω) with R = 2.5 Ω: I = 0.5 A, V = 1.25 V.",
+    "Metre bridge balance at 45 cm with a 5 Ω standard in the left gap: $R=5\\times\\dfrac{45}{55}=4.09$ Ω.",
+    "Potentiometer: a 2 m wire with a 3 V driver cell gives k = 1.5 V m⁻¹; a cell balances at 1.1 m → E = 1.65 V."
+  ],
+  "mcqs": [
+    "The drift velocity of electrons in a copper wire carrying current is of the order of: (a) 10⁸ m s⁻¹ (b) 10⁴ m s⁻¹ (c) 10⁻⁴ m s⁻¹ (d) 10⁻¹² m s⁻¹ — Answer: (c).",
+    "Kirchhoff's junction rule is based on the conservation of: (a) energy (b) charge (c) momentum (d) mass — Answer: (b).",
+    "In a balanced Wheatstone bridge the galvanometer reads zero because: (a) no current flows in the circuit (b) the potential at B equals that at D (c) the resistances are equal (d) the battery is dead — Answer: (b).",
+    "The resistivity of a semiconductor with rising temperature: (a) increases (b) decreases (c) is constant (d) becomes infinite — Answer: (b).",
+    "A potentiometer is preferred for measuring emf because: (a) it is cheap (b) it draws no current at balance (c) it measures current (d) it has a low resistance — Answer: (b)."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Random error against number of repeat readings",
+  "unitSlug": "physical-quantities",
+  "topicSlug": "precision-and-significant-figures",
+  "topicTitle": "Precision and significant figures",
+  "relevance": 86,
+  "notes": [
+    "When one quantity is measured $N$ times and averaged, the **random** error in the mean falls as $\\dfrac{\\Delta x}{\\sqrt{N}}$. The graph plots percentage random error against $N$: the curve drops steeply at first and then flattens — four readings halve the error, but sixteen readings only quarter it.",
+    "**Read the graph:** the vertical axis is the percentage random error of the *mean*, the horizontal axis is the number of independent repeat readings. At $N=1$ the error equals that of a single reading ($1.0\\%$ in this example); at $N=4$ it is $0.5\\%$; at $N=16$ it is $0.25\\%$.",
+    "**Why $1/\\sqrt{N}$:** independent random errors are equally likely to be positive or negative, so they partly cancel when averaged. Adding errors in quadrature gives $\\Delta x_{\\rm mean}=\\Delta x/\\sqrt{N}$.",
+    "**What the graph does NOT show:** averaging never reduces **systematic** error (zero error, wrong calibration, parallax from a bent scale). A curve that flattens is the tell-tale sign that the remaining error floor is systematic."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Random error vs number of repeat readings (∝ 1/√N)",
+    "xLabel": "Number of repeat readings N",
+    "yLabel": "Percentage random error",
+    "xUnit": "count",
+    "yUnit": "%",
+    "curve": {
+      "type": "inverse square root (error ∝ 1/√N)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 1,
+      "label": "N = 1 → 1.0 % error (single reading)"
+    },
+    "points": [
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 0.5
+      },
+      {
+        "x": 9,
+        "y": 0.33
+      },
+      {
+        "x": 16,
+        "y": 0.25
+      },
+      {
+        "x": 25,
+        "y": 0.2
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Averaging 4 readings cuts the error to 1/4.' ✅ It cuts it to 1/√4 = 1/2 of the single-reading error.",
+    "❌ 'More readings remove zero error.' ✅ Zero error is systematic — only calibration removes it.",
+    "❌ 'Precision and accuracy are the same.' ✅ Precision = least count / repeatability; accuracy = closeness to the true value."
+  ],
+  "keyPoints": [
+    "Random error of the mean ∝ 1/√N.",
+    "Systematic error is unaffected by averaging.",
+    "Percentage error = (absolute error ÷ measured value) × 100%."
+  ],
+  "importantStatements": [
+    "The random error in the mean of $N$ readings is $\\Delta x/\\sqrt{N}$, so the percentage random error falls as $1/\\sqrt{N}$ — this is the reason repeated measurements improve precision but not accuracy."
+  ],
+  "formulas": [
+    "Mean: $\\bar{x}=\\dfrac{1}{n}\\sum x_i$",
+    "Mean absolute error: $\\Delta\\bar{x}=\\dfrac{1}{n}\\sum\\lvert x_i-\\bar{x}\\rvert$",
+    "Percentage error: $\\%\\text{ error}=\\dfrac{\\Delta\\bar{x}}{\\bar{x}}\\times100\\%$",
+    "Random error of the mean: $\\Delta x_{\\rm mean}=\\dfrac{\\Delta x}{\\sqrt{N}}$"
+  ],
+  "practiceQuestions": [
+    "If a single reading has 2.4% random error, what is the error after 9 repeat readings?",
+    "Sketch the same graph for a quantity whose dominant error is a zero error of 0.5%.",
+    "Why does the curve flatten instead of reaching zero?"
+  ],
+  "summary": "Percentage random error of the mean falls as 1/√N: steep at small N, flat at large N, and never zero because systematic error sets a floor."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — potentiometer: comparing emfs and finding internal resistance",
+  "unitSlug": "current-electricity",
+  "topicSlug": "",
+  "topicTitle": "Potentiometer and its applications",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A potentiometer wire of length $4.0\\ \\text{m}$ carries a constant current and a potential gradient of $0.5\\ \\text{V m}^{-1}$. (a) A standard cell of emf $1.5\\ \\text{V}$ balances at a length $l_1$ — find $l_1$. (b) A second cell balances at $2.4\\ \\text{m}$ — find its emf. (c) When the second cell is shunted by a $5\\ \\Omega$ resistor, the balance length falls to $2.0\\ \\text{m}$ — find its internal resistance.",
+    "**Given →** $k=0.5$ V m⁻¹, $E_1=1.5$ V, $l_2=2.4$ m (open circuit), $l_2'=2.0$ m (with $R=5\\ \\Omega$).",
+    "**Formula →** $E=kl$; $\\dfrac{E_1}{E_2}=\\dfrac{l_1}{l_2}$; $r=R\\left(\\dfrac{l_1}{l_2}-1\\right)$ (here with $l_2$ open and $l_2'$ closed).",
+    "**Working (a) →** $l_1=\\dfrac{E_1}{k}=\\dfrac{1.5}{0.5}=3.0\\ \\text{m}$.\n**Working (b) →** $E_2=kl_2=0.5\\times2.4=1.2\\ \\text{V}$.\n**Working (c) →** $r=R\\left(\\dfrac{l_2}{l_2'}-1\\right)=5\\left(\\dfrac{2.4}{2.0}-1\\right)=5\\times0.2=1.0\\ \\Omega$.",
+    "**Answer →** (a) $l_1=\\mathbf{3.0\\ \\text{m}}$; (b) $E_2=\\mathbf{1.2\\ \\text{V}}$; (c) $r=\\mathbf{1.0\\ \\Omega}$.",
+    "**Why it works →** at balance the galvanometer carries no current, so the potentiometer measures the **true emf** (open circuit) rather than a terminal pd reduced by internal resistance — the great advantage over a voltmeter."
+  ],
+  "type": "example",
+  "order": 2
+}

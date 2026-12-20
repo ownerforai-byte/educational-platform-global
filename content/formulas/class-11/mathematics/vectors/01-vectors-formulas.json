@@ -1,0 +1,19 @@
+{
+  "title": "Vectors (XI) — Dependence & Linear Combination: Formula Sheet",
+  "unitSlug": "vectors",
+  "topicSlug": "vectors-formula-sheet",
+  "topicTitle": "Collinear and non-collinear, coplanar and non-coplanar vectors; linear combination; linear dependence and independence",
+  "relevance": 100,
+  "notes": [
+    "**Representation:** $\\vec a = a_1\\hat i + a_2\\hat j + a_3\\hat k$; magnitude $|\\vec a| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$; unit vector $\\hat a = \\frac{\\vec a}{|\\vec a|}$ ($\\vec a \\ne \\vec 0$).",
+    "**Equality:** $\\vec a = \\vec b \\iff$ same components $\\iff$ same magnitude and direction.",
+    "**Combination:** $\\vec v = \\lambda \\vec a + \\mu \\vec b$; in components solve the linear system for $\\lambda, \\mu$.",
+    "**Collinearity (2 vectors):** $\\vec a, \\vec b$ dependent $\\iff \\vec b = \\lambda \\vec a \\iff \\frac{a_1}{b_1} = \\frac{a_2}{b_2} = \\frac{a_3}{b_3}$ (zero components handled by the cross product test $\\vec a \\times \\vec b = \\vec 0$ in Class 12).",
+    "**Coplanarity (3 vectors):** dependent $\\iff$ scalar triple product $[\\vec a\\ \\vec b\\ \\vec c] = \\vec a \\cdot (\\vec b \\times \\vec c) = \\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix} = 0$.",
+    "**Dependence test in components:** the vectors $\\vec v_1, \\dots, \\vec v_k$ are dependent $\\iff$ the matrix whose rows are the components has rank less than $k$ (some non-zero $\\lambda_i$ solve $\\sum \\lambda_i \\vec v_i = \\vec 0$).",
+    "**Collinearity of points:** $A, B, C$ collinear $\\iff \\vec{AB} = \\lambda \\vec{AC}$; $\\vec{AB} = \\vec b - \\vec a$ for position vectors.",
+    "**Coplanarity of points:** $A, B, C, D$ coplanar $\\iff \\vec{AB}, \\vec{AC}, \\vec{AD}$ coplanar $\\iff$ determinant of the three difference vectors is $0$.",
+    "**Section formula:** point dividing $AB$ in ratio $m : n$ has position vector $\\frac{m\\vec b + n\\vec a}{m + n}$; midpoint $\\frac{\\vec a + \\vec b}{2}$.",
+    "**Triangle inequality:** $|\\vec a + \\vec b| \\le |\\vec a| + |\\vec b|$, equality iff $\\vec a, \\vec b$ are parallel and same-sense; $|\\vec a + \\vec b|^2 + |\\vec a - \\vec b|^2 = 2(|\\vec a|^2 + |\\vec b|^2)$ (parallelogram law)."
+  ]
+}

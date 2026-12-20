@@ -1,0 +1,44 @@
+{
+  "title": "Practice Set — Gravitation (NEB numericals)",
+  "unitSlug": "gravitation",
+  "notes": [
+    "**Q1.** Find the force between two $1000\\ \\text{kg}$ masses separated by $2\\ \\text{m}$.\n**Answer:** $F=\\dfrac{6.67\\times10^{-11}\\times10^{6}}{4}=\\mathbf{1.67\\times10^{-5}\\ \\text{N}}$.",
+    "**Q2.** Calculate g on the surface of Mars ($M=6.42\\times10^{23}\\ \\text{kg}$, $R=3.39\\times10^{6}\\ \\text{m}$).\n**Answer:** $g=\\dfrac{6.67\\times10^{-11}\\times6.42\\times10^{23}}{(3.39\\times10^{6})^{2}}=\\mathbf{3.73\\ \\text{m s}^{-2}}$.",
+    "**Q3.** At what height above the Earth's surface does g fall to one-fourth of its surface value?\n**Answer:** $g_h=\\dfrac{g}{4}\\Rightarrow\\dfrac{R+h}{R}=2\\Rightarrow h=R=\\mathbf{6.37\\times10^{6}\\ \\text{m}}$.",
+    "**Q4.** Find g at a depth of $3200\\ \\text{km}$ inside the Earth (R = 6400 km, g = 9.8 m s⁻²).\n**Answer:** $g'=9.8\\left(1-\\dfrac{3200}{6400}\\right)=\\mathbf{4.9\\ \\text{m s}^{-2}}$.",
+    "**Q5.** A satellite orbits at $700\\ \\text{km}$ above the Earth's surface. Find its speed and period (R = 6400 km, g = 9.8 m s⁻²).\n**Answer:** $r=7.1\\times10^{6}\\ \\text{m}$; $v=\\sqrt{\\dfrac{gR^{2}}{r}}=\\sqrt{\\dfrac{9.8\\times(6.4\\times10^{6})^{2}}{7.1\\times10^{6}}}=\\mathbf{7.52\\times10^{3}\\ \\text{m s}^{-1}}$; $T=\\dfrac{2\\pi r}{v}=\\mathbf{5930\\ \\text{s}\\approx99\\ \\text{min}}$.",
+    "**Q6.** Find the escape velocity from the Moon ($M=7.35\\times10^{22}\\ \\text{kg}$, $R=1.74\\times10^{6}\\ \\text{m}$).\n**Answer:** $v_e=\\sqrt{\\dfrac{2\\times6.67\\times10^{-11}\\times7.35\\times10^{22}}{1.74\\times10^{6}}}=\\mathbf{2.37\\times10^{3}\\ \\text{m s}^{-1}}$.",
+    "**Q7.** Find the height of a geostationary satellite (T = 24 h, R = 6.4×10⁶ m, g = 9.8 m s⁻²).\n**Answer:** $r=\\left(\\dfrac{gR^{2}T^{2}}{4\\pi^{2}}\\right)^{1/3}=\\left(\\dfrac{9.8\\times4.096\\times10^{13}\\times7.46\\times10^{9}}{39.48}\\right)^{1/3}=4.22\\times10^{7}\\ \\text{m}$; $h=r-R=\\mathbf{3.58\\times10^{7}\\ \\text{m}}$.",
+    "**Q8.** A $500\\ \\text{kg}$ satellite orbits at $r=8\\times10^{6}\\ \\text{m}$. Find its KE, PE and total energy.\n**Answer:** $KE=\\dfrac{gR^{2}m}{2r}=\\dfrac{9.8\\times(6.4\\times10^{6})^{2}\\times500}{2\\times8\\times10^{6}}=\\mathbf{1.25\\times10^{10}\\ \\text{J}}$; $PE=-2.51\\times10^{10}\\ \\text{J}$; $E=\\mathbf{-1.25\\times10^{10}\\ \\text{J}}$.",
+    "**Q9.** How much work is required to move a $200\\ \\text{kg}$ body from the Earth's surface to infinity?\n**Answer:** $W=\\dfrac{GMm}{R}=mgR=200\\times9.8\\times6.4\\times10^{6}=\\mathbf{1.25\\times10^{10}\\ \\text{J}}$.",
+    "**Q10.** Two $5\\ \\text{kg}$ and $7\\ \\text{kg}$ masses are $2\\ \\text{m}$ apart. Locate the centre of mass.\n**Answer:** $x=\\dfrac{m_2d}{m_1+m_2}=\\dfrac{7\\times2}{12}$ from the 5 kg mass $=\\mathbf{1.17\\ \\text{m}}$ from the 5 kg mass (0.83 m from the 7 kg mass).",
+    "**Q11.** Find the gravitational potential at a height of $800\\ \\text{km}$ above the Earth's surface (R = 6400 km).\n**Answer:** $V=-\\dfrac{gR^{2}}{r}=-\\dfrac{9.8\\times(6.4\\times10^{6})^{2}}{7.2\\times10^{6}}=\\mathbf{-5.57\\times10^{7}\\ \\text{J kg}^{-1}}$.",
+    "**Q12.** The period of a satellite is 24 h at radius r. What is the period at radius 4r?\n**Answer:** $T\\propto r^{3/2}\\Rightarrow T'=24\\times4^{3/2}=24\\times8=\\mathbf{192\\ \\text{h}}$."
+  ],
+  "confusion": [
+    "❌ 'Use h for the orbital radius.' ✅ r = R + h.",
+    "❌ 'g changes as 1/r² inside the Earth.' ✅ Inside, g decreases linearly with depth.",
+    "❌ 'v_e needs the mass of the rock.' ✅ Escape velocity is independent of the projectile's mass."
+  ],
+  "keyPoints": [
+    "Replace GM by gR² to avoid carrying 10²⁴ numbers.",
+    "T² ∝ r³ for any planet; ratios are faster than full substitution.",
+    "Satellite energy: E = −KE and PE = 2E."
+  ],
+  "formulas": [
+    "$v=\\sqrt{gR^{2}/r}$",
+    "$T=2\\pi\\sqrt{r^{3}/GM}$",
+    "$v_e=\\sqrt{2gR}$",
+    "$E=-\\dfrac{GMm}{2r}$"
+  ],
+  "practiceQuestions": [
+    "At what height is the orbital speed half the surface orbital speed?",
+    "Find the period of a satellite orbiting just above the Earth's surface.",
+    "Show that the escape velocity does not depend on the angle of projection."
+  ],
+  "examNotes": [
+    "Write the formula, then substitute in SI units; geostationary answers must state the equatorial plane.",
+    "For energy questions remember PE = 2E and E = −KE."
+  ],
+  "summary": "Twelve NEB-style numericals on the law of gravitation, variation of g, satellite orbit, escape velocity and energy."
+}

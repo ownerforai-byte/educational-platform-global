@@ -1,0 +1,37 @@
+{
+  "title": "Probability (XII) — Overview Notes",
+  "unitSlug": "probability",
+  "topicSlug": "conditional-probability-and-multiplication-theorem",
+  "topicTitle": "Conditional probability and multiplication theorem",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** conditioning shrinks the sample space; Bayes reverses it; random variables turn outcomes into numbers with distributions (binomial, Poisson) summarised by mean and variance.",
+    "**Conditional probability** is the engine: $P(A|B) = \\frac{P(A\\cap B)}{P(B)}$. Independence is the special case $P(A|B) = P(A)$.",
+    "**Total probability** averages likelihoods over cases (a tree's branches); **Bayes** then runs the tree backwards to update a prior. Every 'given that the test is positive / the ball is red / the item is defective' question is one of these.",
+    "**Random variables** attach numbers to outcomes, so we can average: expectation, variance, SD. The formulas $E(X) = \\sum xp$ and $\\operatorname{Var} = E(X^2) - [E(X)]^2$ are the whole toolkit.",
+    "**Binomial** models counting successes over fixed independent trials; **Poisson** models rare-event counts with a rate; Poisson is the limit of binomial for large $n$, small $p$.",
+    "**Where it connects:** Class 11 probability (basic laws, independence) is the prerequisite; counting with $\\binom{n}{r}$ from algebra powers the binomial formula.",
+    "**Problem habits:** identify $n$, $p$ or $\\lambda$; verify $\\sum p_i = 1$; interpret 'at least one' via the complement."
+  ],
+  "confusion": [
+    "Draw the tree (or Venn) before computing: most errors are misassigned conditionals, not arithmetic.",
+    "For 'at least one' in binomial: $1 - P(0) = 1 - q^n$ is much faster than summing.",
+    "The Poisson $\\lambda$ must match the interval units of the question (per hour vs per 30 min).",
+    "Bayes denominators are the total evidence probability: forgetting it (dividing by the posterior's own numerator) is the classic mistake."
+  ],
+  "practice": [
+    "Two bags: Bag 1 has 3 red 2 blue; Bag 2 has 1 red 4 blue. A bag is chosen at random, a red ball drawn. Find P(Bag 1 | red) by Bayes.",
+    "A disease affects 1% of a population; a test is 95% sensitive and 90% specific. Find P(disease | positive) and comment on the surprise.",
+    "Roll two dice: X = sum. Tabulate the distribution, then $E(X)$, $\\operatorname{Var}(X)$.",
+    "$X \\sim B(6, \\frac13)$: compute $P(X = 2)$, $P(X \\ge 1)$, $E$, $\\operatorname{Var}$.",
+    "Typos occur at 2 per page on average (Poisson): $P(0)$, $P(\\ge 2)$ on one page.",
+    "Show $E(3X + 2) = 3E(X) + 2$ and $\\operatorname{Var}(3X + 2) = 9\\operatorname{Var}(X)$ for the dice-sum variable.",
+    "For what $p$ does $B(4,p)$ have variance maximal? (npq = 4p(1−p) maximal at p = 1/2.)"
+  ],
+  "universalFacts": [
+    "For independent events, complements are independent: P(A' ∩ B') = P(A')P(B').",
+    "Binomial with n = 1 is the Bernoulli distribution (mean p, variance pq).",
+    "Poisson probabilities sum to 1 because e^λ = Σ λ^r/r! (the exponential series).",
+    "Variance of a constant is 0; adding a constant never changes variance."
+  ]
+}

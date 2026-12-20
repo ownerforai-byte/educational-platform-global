@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Refraction through Prisms (NEB numericals)",
+  "unitSlug": "refraction-through-prisms",
+  "notes": [
+    "**Q1.** A prism has A = 60° and its angle of minimum deviation is 38°. Find its refractive index.\n**Answer:** $n=\\dfrac{\\sin49°}{\\sin30°}=\\dfrac{0.755}{0.5}=\\mathbf{1.51}$.",
+    "**Q2.** A prism of n = 1.5 and A = 60° is at minimum deviation. Find δ_m.\n**Answer:** $\\sin\\dfrac{A+\\delta_m}{2}=n\\sin\\dfrac A2=1.5\\times0.5=0.75\\Rightarrow\\dfrac{A+\\delta_m}{2}=48.6°$; $\\delta_m=\\mathbf{37.2°}$.",
+    "**Q3.** Light hits a 60° prism at i = 50° and emerges at e = 45°. Find the deviation.\n**Answer:** $\\delta=i+e-A=50+45-60=\\mathbf{35°}$.",
+    "**Q4.** In a prism r₁ = 30° when A = 60°. Find r₂ and the minimum deviation condition if i = e.\n**Answer:** $r_2=A-r_1=30°$; since $r_1=r_2$ the prism is at minimum deviation; $\\delta_m=2i-A$.",
+    "**Q5.** Find the deviation of a thin prism of A = 8° and n = 1.6.\n**Answer:** $\\delta=(n-1)A=0.6\\times8=\\mathbf{4.8°}$.",
+    "**Q6.** A thin prism of 6° produces a deviation of 3°. Find its refractive index.\n**Answer:** $n=1+\\dfrac{\\delta}{A}=1+\\dfrac{3}{6}=\\mathbf{1.5}$.",
+    "**Q7.** A 60° prism has n = 1.6. Find the minimum deviation.\n**Answer:** $\\sin\\dfrac{A+\\delta_m}{2}=1.6\\times0.5=0.8\\Rightarrow\\dfrac{A+\\delta_m}{2}=53.1°$; $\\delta_m=\\mathbf{46.2°}$.",
+    "**Q8.** For a prism, A = 60°, i = 40°, n = 1.5. Find r₁ and r₂.\n**Answer:** $\\sin r_1=\\dfrac{\\sin40°}{1.5}=0.428\\Rightarrow r_1=\\mathbf{25.4°}$; $r_2=60-25.4=\\mathbf{34.6°}$.",
+    "**Q9.** A ray traverses a 30° prism symmetrically with n = 1.732. Find the angle of incidence and the deviation.\n**Answer:** $r_1=r_2=15°$; $\\sin i=1.732\\sin15°=0.448\\Rightarrow i=\\mathbf{26.6°}$; $\\delta=2\\times26.6-30=\\mathbf{23.2°}$.",
+    "**Q10.** A thin prism of 5° made of glass (n = 1.52) disperses light. Find the angular dispersion if n_v = 1.523 and n_r = 1.514.\n**Answer:** $(n_v-n_r)A=(1.523-1.514)\\times5=\\mathbf{0.045°}$."
+  ],
+  "confusion": [
+    "❌ 'Using the prism formula when only i is given.' ✅ Use face-by-face Snell's law instead.",
+    "❌ 'r₁ + r₂ = A + δ.' ✅ r₁ + r₂ = A; only the deviation equation includes δ.",
+    "❌ 'Minimum deviation happens at i = 0.' ✅ At i = 0 the ray grazes the face; minimum deviation needs i = e."
+  ],
+  "keyPoints": [
+    "At minimum deviation the ray is symmetric: i = e, r₁ = r₂ = A/2.",
+    "The prism formula needs minimum deviation.",
+    "Thin prism: δ = (n − 1)A."
+  ],
+  "formulas": [
+    "$r_1+r_2=A$",
+    "$\\delta=i+e-A$",
+    "$n=\\dfrac{\\sin\\left(\\frac{A+\\delta_m}{2}\\right)}{\\sin(A/2)}$",
+    "$\\delta=(n-1)A$"
+  ],
+  "practiceQuestions": [
+    "A 60° prism gives δ_m = 51°. Find n.",
+    "Find the deviation of a 60° prism (n = 1.5) for i = 90° (grazing incidence).",
+    "Why does a prism split white light?"
+  ],
+  "examNotes": [
+    "Draw the prism with the normal at each face before using Snell's law.",
+    "For minimum deviation questions, go straight to the prism formula."
+  ],
+  "summary": "Ten NEB-style numericals on prism geometry, minimum deviation, the prism formula and thin prisms."
+}

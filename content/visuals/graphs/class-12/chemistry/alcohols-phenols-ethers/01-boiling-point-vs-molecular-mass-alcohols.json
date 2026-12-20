@@ -1,0 +1,84 @@
+{
+  "title": "Boiling point against molar mass — alcohols, ethers and alkanes compared",
+  "unitSlug": "alcohols-phenols-ethers",
+  "topicSlug": "boiling-point-vs-molecular-mass-alcohols",
+  "topicTitle": "Boiling point trends and hydrogen bonding",
+  "relevance": 88,
+  "notes": [
+    "All three curves rise with molar mass (stronger dispersion forces), but they start at very different heights because only the alcohols can **donate hydrogen bonds** through their O–H group.",
+    "**Read the graph at M ≈ 46 g mol⁻¹:** ethanol (alcohol) boils at 78 °C; dimethyl ether (isomeric ether) at −24 °C — a 102 °C gap from hydrogen bonding alone; ethane (alkane) at −89 °C.",
+    "**At M ≈ 60 g mol⁻¹:** propan-1-ol 97 °C vs methoxy-methane-family ether ≈ 7–11 °C vs butane −0.5 °C — the alcohol curve stays roughly 90–100 °C above the ether throughout.",
+    "**Within the alcohol curve, branching bends it down:** compare isomers of the same formula — butan-1-ol (118 °C) > butan-2-ol (99 °C) > 2-methylpropan-2-ol (82 °C, 1° > 2° > 3°) — because compact shapes have smaller contact area for dispersion forces and sterically hinder hydrogen bonding."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Boiling point against molar mass for an alcohol, an ether and an alkane series",
+    "xLabel": "Molar mass",
+    "yLabel": "Boiling point",
+    "xUnit": "g mol⁻¹",
+    "yUnit": "°C",
+    "curve": {
+      "type": "three rising curves: alcohols highest (H-bond donation), ethers ~90–100 °C lower (H-bond acceptance only), alkanes lowest (dispersion only)"
+    },
+    "peak": {
+      "x": 46,
+      "y": 78,
+      "label": "Ethanol (M = 46): 78 °C vs dimethyl ether −24 °C vs ethane −89 °C — the H-bond gap"
+    },
+    "points": [
+      {
+        "x": 30,
+        "y": 65
+      },
+      {
+        "x": 46,
+        "y": 78
+      },
+      {
+        "x": 60,
+        "y": 97
+      },
+      {
+        "x": 74,
+        "y": 118
+      },
+      {
+        "x": 46,
+        "y": -24
+      },
+      {
+        "x": 60,
+        "y": 11
+      },
+      {
+        "x": 30,
+        "y": -89
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Ethers boil higher than alcohols of the same mass because the C–O–C bond is polar.' ✅ Polarity alone cannot beat hydrogen bonding; ether bp is ~100 °C below the isomeric alcohol.",
+    "❌ 'Boiling point rises only with molar mass.' ✅ At equal mass, H-bonding ability and branching decide the order: 1° > 2° > 3°.",
+    "❌ 'Phenol boils lower than benzyl-type alcohols because it is aromatic.' ✅ Phenol's strong H-bonding and polarity put it far above comparable non-H-bonding aromatics."
+  ],
+  "keyPoints": [
+    "Alcohols donate H-bonds → bp ~100 °C above isomeric ethers.",
+    "All curves rise with molar mass (dispersion forces grow).",
+    "Branching lowers bp within one family (less surface contact)."
+  ],
+  "importantStatements": [
+    "Intermolecular hydrogen bonding raises boiling points in the order alkane < ether < alcohol at equal molar mass; for example ethanol (78 °C) boils 102 °C above its isomer dimethyl ether (−24 °C)."
+  ],
+  "formulas": [
+    "$\\text{bp}\\propto\\text{dispersion forces (rise with M)}$",
+    "$\\text{H-bond energy}\\approx20\\ \\text{kJ mol}^{-1}\\gg\\text{dipole–dipole}$",
+    "$\\text{same formula: }1^\\circ>2^\\circ>3^\\circ\\text{ (branching lowers bp)}$"
+  ],
+  "practiceQuestions": [
+    "Predict the boiling order of ethanol, dimethyl ether and ethane (M = 46, 46, 30) and justify.",
+    "From the graph, estimate how much higher propan-1-ol boils above an ether of the same molar mass.",
+    "Why does 2-methylpropan-2-ol (82 °C) boil below butan-1-ol (118 °C)?"
+  ],
+  "summary": "Boiling point climbs with molar mass in every series, but hydrogen-bond donation puts alcohols roughly 100 °C above isomeric ethers, and branching shaves further degrees off."
+}

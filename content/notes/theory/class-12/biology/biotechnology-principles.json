@@ -1,0 +1,135 @@
+{
+  "title": "Biotechnology — Principles and Processes",
+  "confusion": [
+    "❌ 'Restriction enzymes cut DNA randomly.' ✅ They are sequence-specific (palindromic recognition sites), e.g. EcoRI cuts GAATTC.",
+    "❌ 'Sticky ends are the same as blunt ends.' ✅ Sticky ends have short single-strand overhangs, so they base-pair with a complementary insert, while blunt ends do not.",
+    "❌ 'Plasmids are linear.' ✅ Natural bacterial plasmids are circular extrachromosomal DNA that replicate independently.",
+    "❌ 'PCR copies DNA in living cells.' ✅ PCR is in-vitro thermal cycling with Taq polymerase.",
+    "❌ 'Gel electrophoresis uses charge only.' ✅ DNA is separated by size because it moves through a gel sieve in an electric field (all DNA is negatively charged)."
+  ],
+  "notes": [
+    "**Biotechnology** = using living organisms or their products to make useful goods or services. **Modern biotechnology** (genetic engineering) = manipulating genes with recombinant DNA (rDNA) technology.",
+    "**Principles** (two core techniques): (1) **genetic engineering**: alteration of genetic material to introduce it into a host; (2) maintaining a **sterile microbial contamination-free environment** for chemical engineering processes (large-scale culture in fermenters). The rDNA steps: isolation of DNA → cutting with restriction enzymes → joining with ligase into a vector → transfer into host → selection → multiplication → product extraction.",
+"**Tools:** **Restriction enzymes** ('molecular scissors', discovered by Arber, Smith and Nathans; named EcoRI: E=Escherichia, co=strain, R=RI). They recognise palindromic sequences and cut between specific bases, producing sticky ends. DNA ligase ('molecular glue') joins the insert to the vector. **Vectors**: carriers that replicate in a host: plasmid (pBR322 with ampicillin and tetracycline resistance markers), bacteriophage, cosmid, BAC, YAC, and *Agrobacterium tumefaciens* Ti-plasmid for plants. Features: ori (origin of replication), selectable marker, restriction sites, small size. **Competent host**: the cell that takes the vector, made competent with CaCl₂ treatment or electroporation, or by microinjection/gene gun/Agrobacterium in plants.",
+    "**Processes:** **isolation of DNA** (from cells with a cell wall by enzymes like lysozyme/cellulase, then membrane disruption with detergent, RNA removal with ribonuclease, precipitation with chilled ethanol); **cutting** with restriction enzymes; **amplification by PCR** (polymerase chain reaction, Kary Mullis): denaturation (~94 °C) → primer annealing (~50–60 °C) → extension (~72 °C by Taq polymerase from *Thermus aquaticus*), repeated 30+ times → 2ⁿ copies; **gel electrophoresis** (agarose gel, DNA is negatively charged so it moves to the anode and is separated by size, smaller fragments faster; visualised with ethidium bromide under UV); **ligation** into the vector; **gene transfer** into the competent host; **selection** (only transformed cells survive the antibiotic); **culture** and **product extraction** (e.g. insulin).",
+    "**Applications of rDNA** technology: insulin (human insulin 'humulin' by Eli Lilly), human growth hormone, vaccines (hepatitis B), gene therapy, GM crops, industrial enzymes, forensic DNA profiling, disease diagnosis, monoclonal antibodies."
+  ],
+  "keyPoints": [
+    "Two core techniques: genetic engineering + sterile fermentation.",
+    "Restriction enzymes cut at specific palindromic sites producing sticky ends.",
+    "Vector needs ori, selectable marker and restriction sites.",
+    "PCR = denature, anneal, extend with Taq polymerase (2ⁿ amplification).",
+    "Gel electrophoresis separates DNA by size (charge is uniform).",
+    "Competent host takes up rDNA (CaCl₂, electroporation).",
+    "Key applications: insulin, vaccines, gene therapy, GM crops."
+  ],
+  "importantStatements": [
+    "EcoRI cuts between G and A in GAATTC.",
+    "DNA from all organisms is chemically the same, which makes rDNA possible across species.",
+    "The Ti plasmid of Agrobacterium is a natural plant genetic engineer.",
+    "Taq polymerase is heat-stable, which is why PCR can cycle at high temperature."
+  ],
+  "examples": [
+    "EcoRI: GAATTC → sticky end AATT.",
+    "pBR322: Amp^r, Tet^r markers.",
+    "Insulin production: human insulin gene in E. coli.",
+    "PCR: n = 30 cycles → 2³⁰ ≈ 10⁹ copies.",
+    "Agrobacterium transfers T-DNA into plant cells."
+  ],
+  "universalFacts": [
+    "Genetic code is universal, so bacteria can read human genes.",
+    "DNA is negatively charged, so it moves toward the positive electrode.",
+    "Restriction enzymes are bacterial defence against phage DNA."
+  ],
+  "formulas": [
+    "PCR copies after $n$ cycles $= N_0 \\times 2^{n}$ (e.g. 30 cycles ≈ $10^{9}$ from 1 copy)",
+    "Distance in gel $\\propto \\log$ of DNA fragment length (roughly)"
+  ],
+  "practice": [
+    "For rDNA: list the steps in order with one enzyme per step.",
+    "For a PCR question: name the three steps with temperatures and the enzyme.",
+    "For a vector: state ori, marker, restriction sites."
+  ],
+  "practiceQuestions": [
+    "Define biotechnology. Differentiate traditional and modern.",
+    "Describe the principles of biotechnology.",
+    "What are restriction enzymes? Explain with the EcoRI example.",
+    "What is a vector? Give its features and two examples.",
+    "How is a host made competent?",
+    "Describe the isolation of DNA from a plant cell.",
+    "Explain PCR with its steps and enzyme.",
+    "Describe gel electrophoresis with a labelled diagram.",
+    "Explain the steps of rDNA technology with a flow chart.",
+    "Write two applications of rDNA technology in medicine."
+  ],
+  "examNotes": [
+    "NEB asks: rDNA steps (8), PCR (4), gel electrophoresis (4), restriction enzymes (4), vectors (4).",
+    "A flow chart earns most marks for the process answer."
+  ],
+  "examShortTricks": [
+    "EcoRI = E. coli R strain; cuts GAATTC.",
+    "PCR: 94 → 55 → 72 °C; Taq from Thermus aquaticus.",
+    "Vector = ori + marker + restriction site.",
+    "Gel: smaller fragment travels farther.",
+    "2ⁿ copies after n PCR cycles."
+  ],
+  "specialNotes": [
+    "Sticky-end ligation is more efficient than blunt-end.",
+    "Ethidium bromide + UV visualises DNA bands (safety hazard).",
+    "Insulin was the first human protein made in bacteria (1982)."
+  ],
+  "importantNotes": [
+    "DNA ligase joins sugar–phosphate backbones; restriction enzyme cuts them (the two are opposite).",
+    "In gel electrophoresis all DNA has roughly the same charge, so it is the size that separates them.",
+    "Agrobacterium is used for plants, plasmids for bacteria."
+  ],
+  "importantConcepts": [
+    "rDNA technology",
+    "Restriction enzyme",
+    "Ligase",
+    "Vector",
+    "Competent host",
+    "PCR",
+    "Gel electrophoresis",
+    "Gene transfer",
+    "Applications"
+  ],
+  "importantTasks": [
+    "Draw the rDNA flow chart.",
+    "Draw the PCR thermal cycle.",
+    "Draw a gel-electrophoresis setup with the anode and cathode.",
+    "Write an 8-mark answer on 'Tools of rDNA technology'."
+  ],
+  "mcs": [
+    {
+      "question": "EcoRI is a",
+      "options": ["Ligase", "Restriction endonuclease", "Polymerase", "Vector"],
+      "answer": "B"
+    },
+    {
+      "question": "Taq polymerase is obtained from",
+      "options": ["E. coli", "Thermus aquaticus", "Yeast", "Agrobacterium"],
+      "answer": "B"
+    },
+    {
+      "question": "After 10 PCR cycles, copies from one DNA molecule are",
+      "options": ["10", "100", "1024", "20"],
+      "answer": "C"
+    },
+    {
+      "question": "During electrophoresis DNA moves toward",
+      "options": ["Cathode", "Anode", "Both", "Neither"],
+      "answer": "B"
+    },
+    {
+      "question": "A selectable marker in a vector is usually",
+      "options": ["A promoter", "An antibiotic-resistance gene", "A primer", "A codon"],
+      "answer": "B"
+    },
+    {
+      "question": "Ti plasmid is found in",
+      "options": ["Agrobacterium tumefaciens", "E. coli", "Yeast", "Bacillus"],
+      "answer": "A"
+    }
+  ]
+}

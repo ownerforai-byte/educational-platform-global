@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Current Electricity (Class 12, NEB numericals)",
+  "unitSlug": "current-electricity",
+  "notes": [
+    "**Q1.** A copper wire of cross-section 1.0 mm² carries 2 A. Given n = 8.5 × 10²⁸ m⁻³, find the drift velocity.\n**Answer:** $v_d=\\dfrac{2}{8.5\\times10^{28}\\times10^{-6}\\times1.6\\times10^{-19}}=\\mathbf{1.47\\times10^{-4}\\ \\text{m s}^{-1}}$.",
+    "**Q2.** A wire 2 m long with A = 0.5 mm² has R = 0.068 Ω. Find its resistivity.\n**Answer:** $\\rho=\\dfrac{RA}{L}=\\dfrac{0.068\\times0.5\\times10^{-6}}{2}=\\mathbf{1.7\\times10^{-8}\\ \\Omega\\ \\text{m}}$.",
+    "**Q3.** A resistance of 100 Ω at 20 °C increases to 112 Ω at 80 °C. Find α.\n**Answer:** $\\alpha=\\dfrac{112-100}{100\\times60}=\\mathbf{2\\times10^{-3}\\ \\text{K}^{-1}}$.",
+    "**Q4.** Find the equivalent resistance of 3 Ω, 6 Ω in parallel, in series with 4 Ω.\n**Answer:** parallel = 2 Ω; total = $\\mathbf{6\\ \\Omega}$.",
+    "**Q5.** A cell of emf 2 V and internal resistance 0.5 Ω is connected to 3.5 Ω. Find the current and terminal pd.\n**Answer:** $I=\\dfrac{2}{4}=0.5\\ \\text{A}$; $V=2-0.5\\times0.5=\\mathbf{1.75\\ \\text{V}}$.",
+    "**Q6.** Four identical cells (each 1.5 V, 0.5 Ω) are in series and drive a 4 Ω load. Find the current.\n**Answer:** $E=6$ V, $r=2\\ \\Omega$; $I=\\dfrac{6}{6}=\\mathbf{1\\ \\text{A}}$.",
+    "**Q7.** In a metre bridge the balance point is 60 cm from the left with an unknown resistance in the left gap and 5 Ω in the right gap. Find the unknown.\n**Answer:** $R=5\\times\\dfrac{60}{40}=\\mathbf{7.5\\ \\Omega}$.",
+    "**Q8.** A potentiometer wire of 10 m length has a potential gradient of 0.2 V m⁻¹. A cell balances at 6.5 m. Find its emf.\n**Answer:** $E=kl=0.2\\times6.5=\\mathbf{1.3\\ \\text{V}}$.",
+    "**Q9.** With a 5 Ω resistance across a cell, the potentiometer balance lengths are 120 cm (open circuit) and 100 cm (closed). Find the internal resistance.\n**Answer:** $r=R\\left(\\dfrac{l_1}{l_2}-1\\right)=5\\left(\\dfrac{120}{100}-1\\right)=\\mathbf{1\\ \\Omega}$.",
+    "**Q10.** Two cells of 1.5 V each with balance lengths 150 cm and 100 cm on a potentiometer. Find the emf of the second cell.\n**Answer:** $E_2=E_1\\dfrac{l_2}{l_1}=1.5\\times\\dfrac{100}{150}=\\mathbf{1.0\\ \\text{V}}$."
+  ],
+  "confusion": [
+    "❌ 'Using the balance length in cm without the total 100 cm.' ✅ R/S = l/(100 − l).",
+    "❌ 'Forgetting internal resistance in series cell combinations.' ✅ r_tot = nr.",
+    "❌ 'Using the wrong formula for r in the potentiometer method.' ✅ r = R(l₁/l₂ − 1) with l₁ > l₂ (open-circuit length is longer)."
+  ],
+  "keyPoints": [
+    "nAev_d gives the drift velocity.",
+    "Terminal pd less than emf while discharging.",
+    "Potentiometer and bridge are null methods."
+  ],
+  "formulas": [
+    "$I=nAev_d$",
+    "$R=\\rho\\dfrac LA$",
+    "$\\dfrac RS=\\dfrac l{100-l}$",
+    "$E=kl$"
+  ],
+  "practiceQuestions": [
+    "A 12 V battery of 1 Ω internal resistance drives 5 Ω — find the terminal pd and the power wasted inside.",
+    "Find the balance length if R = 4 Ω and S = 6 Ω in a metre bridge.",
+    "Why is a potentiometer better than a voltmeter for measuring emf?"
+  ],
+  "examNotes": [
+    "State the null condition before using a bridge or potentiometer formula.",
+    "Show the reduction of the network step by step."
+  ],
+  "summary": "Ten NEB-style numericals on drift velocity, resistivity, combinations, Kirchhoff, Wheatstone bridge and potentiometer."
+}

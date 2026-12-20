@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Wave Optics",
+  "unitSlug": "wave-optics",
+  "notes": [
+    "- **Huygens/Snell:** $\\dfrac{\\sin i}{\\sin r}=\\dfrac{v_1}{v_2}=n_{21}$; in a medium $\\lambda=\\dfrac{\\lambda_0}{n}$.",
+    "- **Path difference:** $\\Delta=n\\lambda$ (constructive), $\\Delta=(2n-1)\\dfrac\\lambda2$ (destructive); phase difference $\\phi=\\dfrac{2\\pi}{\\lambda}\\Delta$.",
+    "- **YDSE:** fringe width $\\beta=\\dfrac{\\lambda D}{d}$; bright $y_n=\\dfrac{n\\lambda D}{d}$; dark $y_n=\\dfrac{(2n-1)\\lambda D}{2d}$; $\\Delta\\approx\\dfrac{dy}{D}$.",
+    "- **Single-slit diffraction:** minima $a\\sin\\theta=n\\lambda$ ($n=1,2,\\ldots$); angular width of the central maximum $\\dfrac{2\\lambda}{a}$.",
+    "- **Resolving power / Rayleigh:** $\\theta=1.22\\dfrac{\\lambda}{D}$.",
+    "- **Polarisation:** $I=I_0\\cos^{2}\\theta$ (Malus); unpolarised through a polariser → $\\dfrac{I_0}{2}$; $\\tan i_p=n$ (Brewster).",
+    "- **Fresnel distance:** $z_F=\\dfrac{a^{2}}{\\lambda}$ (where diffraction starts to matter).",
+    "- **Small angle:** $\\sin\\theta\\approx\\theta\\approx\\tan\\theta$ in radians."
+  ],
+  "formulas": [
+    "$\\beta=\\dfrac{\\lambda D}{d}$",
+    "$a\\sin\\theta=n\\lambda$",
+    "$I=I_0\\cos^{2}\\theta$",
+    "$\\tan i_p=n$",
+    "$\\Delta=n\\lambda$"
+  ],
+  "keyPoints": [
+    "β = λD/d: fringes widen with λ and D, narrow with d.",
+    "Central diffraction maximum is twice as wide as the others.",
+    "Polarisation shows light is transverse."
+  ],
+  "confusion": [
+    "❌ 'Increasing the slit separation widens the fringes.' ✅ β ∝ 1/d, so fringes narrow.",
+    "❌ 'Two separate bulbs give interference.' ✅ They are incoherent; the phase relation is random.",
+    "❌ 'Diffraction and refraction are the same.' ✅ Diffraction is spreading around obstacles; refraction is bending at a boundary."
+  ]
+}

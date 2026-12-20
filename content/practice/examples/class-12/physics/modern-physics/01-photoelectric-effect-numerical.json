@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — photoelectric effect: threshold, stopping potential and work function",
+  "unitSlug": "modern-physics",
+  "topicSlug": "",
+  "topicTitle": "Photoelectric effect and Einstein's photoelectric equation",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Light of wavelength $400\\ \\text{nm}$ is incident on a metal surface whose work function is $2.0\\ \\text{eV}$. Find (a) the energy of the incident photon in eV, (b) the maximum kinetic energy of the emitted photoelectrons, (c) the stopping potential and (d) the threshold wavelength of the metal. ($h=6.63\\times10^{-34}$ J s, $c=3\\times10^{8}$ m s⁻¹.)",
+    "**Given →** $\\lambda=400$ nm $=4.0\\times10^{-7}$ m, $\\phi=2.0$ eV.",
+    "**Formula →** $E=\\dfrac{hc}{\\lambda}$; $KE_{\\max}=h\\nu-\\phi$; $eV_0=KE_{\\max}$; $\\lambda_0=\\dfrac{hc}{\\phi}$.",
+    "**Working (a) →** $E=\\dfrac{6.63\\times10^{-34}\\times3\\times10^{8}}{4.0\\times10^{-7}}=4.97\\times10^{-19}$ J $=\\dfrac{4.97\\times10^{-19}}{1.6\\times10^{-19}}=3.11$ eV (or $1242/400=3.11$ eV).\n**Working (b) →** $KE_{\\max}=3.11-2.0=1.11$ eV $=1.11\\times1.6\\times10^{-19}=1.78\\times10^{-19}$ J.",
+    "**Working (c) →** $V_0=\\dfrac{KE_{\\max}}{e}=\\dfrac{1.11\\ \\text{eV}}{e}=1.11$ V.\n**Working (d) →** $\\lambda_0=\\dfrac{1242}{2.0}=621$ nm.",
+    "**Answer →** (a) $E=\\mathbf{3.11\\ \\text{eV}}$; (b) $KE_{\\max}=\\mathbf{1.11\\ \\text{eV}=1.78\\times10^{-19}\\ \\text{J}}$; (c) $V_0=\\mathbf{1.11\\ \\text{V}}$; (d) $\\lambda_0=\\mathbf{621\\ \\text{nm}}$. As long as λ < 621 nm emission occurs; longer wavelengths give nothing however intense the beam."
+  ],
+  "type": "example",
+  "order": 1
+}

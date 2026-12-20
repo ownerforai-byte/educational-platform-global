@@ -1,0 +1,81 @@
+{
+  "title": "Newton's law of cooling — exponential fall towards room temperature",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "newton-s-law-of-cooling",
+  "topicTitle": "Newton's law of cooling",
+  "relevance": 88,
+  "notes": [
+    "Newton's law of cooling says the rate of loss of heat to the surroundings is proportional to the **excess temperature**: $\\dfrac{d\\theta}{dt}\\propto-(\\theta-\\theta_0)$.",
+    "Solving with $\\theta-\\theta_0=y$: $y=y_ie^{-kt}$, i.e. an **exponential decay** that approaches zero asymptotically — the body never cools below the room temperature.",
+    "**Read the graph (room 20 °C, initial 80 °C):** excess falls from 60 °C at $t=0$ to 32 °C at 10 min, 17 °C at 20 min, 13 °C at 25 min — halving roughly every 8.4 minutes.",
+    "**Linearised test:** plotting $\\ln(\\theta-\\theta_0)$ against $t$ gives a straight line of slope $-k$ — the standard laboratory verification of the law. A plot of the *rate* $\\dfrac{d\\theta}{dt}$ against the excess temperature is also a straight line through the origin.",
+    "**Limitation:** the law holds only for small excess temperatures (natural convection/radiation). Large ΔT invalidates it; radiation makes the true law $\\propto(\\theta^{4}-\\theta_0^{4})$."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Excess temperature (θ − θ₀) against time — exponential decay",
+    "xLabel": "Time t",
+    "yLabel": "Excess temperature θ − θ₀",
+    "xUnit": "min",
+    "yUnit": "°C",
+    "curve": {
+      "type": "exponential decay towards zero (θ − θ₀ = (θ_i − θ₀)e^{−kt})"
+    },
+    "peak": {
+      "x": 0,
+      "y": 60,
+      "label": "Excess temperature starts at 60 °C (room at 20 °C)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 60
+      },
+      {
+        "x": 5,
+        "y": 44
+      },
+      {
+        "x": 10,
+        "y": 32
+      },
+      {
+        "x": 15,
+        "y": 24
+      },
+      {
+        "x": 20,
+        "y": 17
+      },
+      {
+        "x": 25,
+        "y": 13
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The graph is a straight line.' ✅ Cooling is exponential because the rate itself depends on the excess temperature.",
+    "❌ 'The body cools past room temperature.' ✅ Room temperature is the asymptote.",
+    "❌ 'Newton's law means the cooling rate is constant.' ✅ It falls as the body approaches room temperature."
+  ],
+  "keyPoints": [
+    "Rate of cooling ∝ (θ − θ₀).",
+    "Excess temperature falls exponentially: θ − θ₀ = (θ_i − θ₀)e^{−kt}.",
+    "ln(θ − θ₀) vs t is a straight line of slope −k."
+  ],
+  "importantStatements": [
+    "Newton's law of cooling states that for small temperature differences the rate of loss of heat by a body is proportional to the excess of its temperature over that of the surroundings; hence its excess temperature decays exponentially, $\\theta-\\theta_0=(\\theta_i-\\theta_0)e^{-kt}$."
+  ],
+  "formulas": [
+    "$\\dfrac{d\\theta}{dt}=-k(\\theta-\\theta_0)$",
+    "$\\theta-\\theta_0=(\\theta_i-\\theta_0)e^{-kt}$",
+    "$\\ln(\\theta-\\theta_0)=\\ln(\\theta_i-\\theta_0)-kt$"
+  ],
+  "practiceQuestions": [
+    "From the graph, estimate k (per minute) for the cooling.",
+    "How long does the body take to reach within 5 °C of room temperature?",
+    "Sketch the ln(θ − θ₀) against t graph for the same data."
+  ],
+  "summary": "The excess temperature of a cooling body falls exponentially towards zero; the rate of cooling is proportional to how far the body is above room temperature."
+}

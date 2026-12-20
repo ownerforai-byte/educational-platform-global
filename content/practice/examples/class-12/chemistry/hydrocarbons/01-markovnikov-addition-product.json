@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — Markovnikov addition of HBr to propene",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "markovnikov-addition-product",
+  "topicTitle": "Markovnikov addition and product prediction",
+  "relevance": 92,
+  "notes": [
+    "**Question:** Propene ($CH_3-CH=CH_2$) reacts with HBr under two sets of conditions: (a) in the dark with no peroxide, and (b) in the presence of a peroxide. Predict the major product in each case, name it by IUPAC nomenclature, and explain each with the relevant rule.",
+    "**Given →** Unsymmetrical alkene (propene) + unsymmetrical reagent (HBr) — classic regioselectivity case.",
+    "**Formula →** Markovnikov's rule: H adds to the double-bond carbon bearing more hydrogens, via the more stable carbocation. Peroxide (Kharasch) effect — for HBr only: free-radical addition through the more stable radical, giving anti-Markovnikov product.",
+    "**Working (a) →** Protonation gives the choice of a secondary cation $CH_3-\\overset{+}{C}H-CH_3$ or a primary cation $CH_3-CH_2-\\overset{+}{C}H_2$; the 2° cation is far more stable (hyperconjugation), so Br⁻ attacks it:\n$CH_3-CH=CH_2+HBr\\rightarrow CH_3-CHBr-CH_3$.\n**Working (b) →** Peroxide generates Br• radicals; Br• adds to the terminal CH₂ so that the radical forms on the more substituted (secondary) carbon: $CH_3-\\overset{\\bullet}{C}H-CH_2Br$; H-abstraction from HBr completes the chain:\n$CH_3-CH=CH_2+HBr\\xrightarrow{R-O-O-R}CH_3-CH_2-CH_2Br$.",
+    "**Answer →** (a) \\mathbf{2-bromopropane} (Markovnikov, carbocation route); (b) \\mathbf{1-bromopropane} (anti-Markovnikov, radical route). Note the peroxide effect is shown only by HBr — with HCl or HI both conditions give the Markovnikov product."
+  ],
+  "type": "example",
+  "order": 1
+}

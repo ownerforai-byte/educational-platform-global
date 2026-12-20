@@ -458,7 +458,7 @@ export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
       <section className="w-full rounded-3xl border border-border bg-card p-8 shadow-sm">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Welcome</h1>
         <p className="mt-2 text-sm text-muted-foreground">Will be available here soon</p>
-        <div className="mt-6 flex items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <span className="text-sm font-medium text-muted-foreground">Community</span>
           <Link
             href="/ai/community"
@@ -466,6 +466,15 @@ export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
           >
             Go
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
+          <span>Refer a friend and get 100 sparks for Veer AI and content.</span>
+          <Link
+            href="/referrals"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Referrals
           </Link>
         </div>
       </section>

@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — kinetic theory: rms speed, kinetic energy and pressure",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "derivation-of-pressure-exerted-by-gas",
+  "topicTitle": "Derivation of pressure exerted by gas",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A vessel of volume $30\\ \\text{L}$ contains $1.2\\ \\text{kg}$ of helium gas at $300\\ \\text{K}$. Take M = 4.0 g mol⁻¹. Find (a) the pressure, (b) the rms speed, (c) the average kinetic energy per molecule and (d) the total translational kinetic energy.",
+    "**Given →** $V=30\\times10^{-3}\\ \\text{m}^{3}$, $m=1.2\\ \\text{kg}$, $T=300\\ \\text{K}$, $M=0.004\\ \\text{kg mol}^{-1}$.",
+    "**Formula →** $n=m/M$; $P=\\dfrac{nRT}{V}$; $c_{\\rm rms}=\\sqrt{\\dfrac{3RT}{M}}$; $\\bar E=\\tfrac32k_BT$; total $KE=\\tfrac32nRT$.",
+    "**Working (a) →** $n=\\dfrac{1.2}{0.004}=300$ mol; $P=\\dfrac{300\\times8.314\\times300}{0.03}=2.49\\times10^{7}\\ \\text{Pa}$.\n**Working (b) →** $c_{\\rm rms}=\\sqrt{\\dfrac{3\\times8.314\\times300}{0.004}}=\\sqrt{1.871\\times10^{6}}=1.37\\times10^{3}\\ \\text{m s}^{-1}$.",
+    "**Working (c) →** $\\bar E=1.5\\times1.38\\times10^{-23}\\times300=6.21\\times10^{-21}\\ \\text{J}$.\n**Working (d) →** total $KE=\\tfrac32nRT=1.5\\times300\\times8.314\\times300=1.12\\times10^{6}\\ \\text{J}$.",
+    "**Answer →** $P=\\mathbf{2.49\\times10^{7}\\ \\text{Pa}}$; $c_{\\rm rms}=\\mathbf{1.37\\ \\text{km s}^{-1}}$; KE per molecule $\\mathbf{6.2\\times10^{-21}\\ \\text{J}}$; total translational KE $\\mathbf{1.12\\times10^{6}\\ \\text{J}}$. Note that the *same* energy per molecule holds for any gas at 300 K."
+  ],
+  "type": "example",
+  "order": 2
+}

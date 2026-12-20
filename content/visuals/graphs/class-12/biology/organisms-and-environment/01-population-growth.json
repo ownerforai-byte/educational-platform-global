@@ -1,0 +1,48 @@
+{
+  "title": "Exponential (J) vs logistic (S) population growth",
+  "unitSlug": "organisms-and-environment",
+  "topicSlug": "population-ecology-growth-regulation-interactions",
+  "topicTitle": "Population ecology — growth, regulation, interactions",
+  "relevance": 95,
+  "notes": [
+    "With unlimited resources a population grows exponentially, dN/dt = rN, so N rises without limit as a J-shaped curve. With limited resources growth slows as N approaches the carrying capacity K (logistic, dN/dt = rN(1 − N/K)): the S-shaped curve has a lag phase, a rapid phase, and a plateau at K where births = deaths.",
+    "The inflection point of the S-curve is at N = K/2, where the growth rate dN/dt is maximum. This is ecologically important: harvesting at about K/2 gives the maximum sustainable yield, and a population below K/2 can struggle to recover.",
+    "In the graph, the exponential curve keeps rising while the logistic curve levels at K (dashed line). Under real conditions, overshoot and oscillation around K can occur, but the ideal logistic model settles asymptotically.",
+    "Nepal's rhino and tiger numbers illustrate recovery after protection (moving up the S-curve), while yeast in a closed culture illustrates the plateau when sugar is exhausted."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Population growth: exponential vs logistic",
+    "xLabel": "Time",
+    "yLabel": "Population size N",
+    "xUnit": "years",
+    "yUnit": "individuals",
+    "curve": {
+      "type": "s-curve-logistic",
+      "x0": 25,
+      "y0": 500
+    },
+    "peak": {
+      "x": 50,
+      "y": 1000,
+      "label": "K = carrying capacity"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "J curve: no limit (dN/dt = rN)",
+    "S curve: limit K (dN/dt = rN(1 − N/K))",
+    "Maximum growth at N = K/2",
+    "K is the environment's carrying capacity"
+  ],
+  "formulas": [
+    "$N_t = N_0 e^{rt}$ (exponential)",
+    "$\\dfrac{dN}{dt} = rN\\left(1 - \\dfrac{N}{K}\\right)$ (logistic)"
+  ],
+  "confusion": [
+    "r is a rate, K is a capacity",
+    "J curve applies to unlimited conditions only (lab, invasion, early growth)"
+  ],
+  "summary": "Populations grow as a J curve with unlimited resources, but as an S curve approaching K when resources are limited; the fastest growth is at K/2."
+}

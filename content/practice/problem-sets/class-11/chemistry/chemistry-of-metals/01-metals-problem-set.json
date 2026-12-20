@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Chemistry of Metals (NEB numericals)",
+  "unitSlug": "chemistry-of-metals",
+  "notes": [
+    "**Q1.** Will copper react with dilute HCl to give H₂? Justify using the electrochemical series.\n**Answer:** No — Cu lies below hydrogen, so it cannot displace $H^+$.",
+    "**Q2.** Predict the reaction (if any): $Cu + ZnSO_4$ solution.\n**Answer:** No reaction — Zn is above Cu in the series; only a more reactive metal displaces a less reactive one.",
+    "**Q3.** Calculate the mass of Fe obtained from 160 g of $Fe_2O_3$ (blast furnace, excess CO). (Fe = 56, O = 16)\n**Answer:** $Fe_2O_3+3CO\\rightarrow2Fe+3CO_2$; $n(Fe_2O_3)=\\dfrac{160}{160}=1$ mol → Fe = 2 mol = 112 g.",
+    "**Q4.** Why is Zn used to galvanise iron?\n**Answer:** Zn is above Fe in the series and acts as a sacrificial anode, corroding preferentially to protect Fe.",
+    "**Q5.** Write the equation for roasting of zinc blende.\n**Answer:** $2ZnS+3O_2\\rightarrow2ZnO+2SO_2$.",
+    "**Q6.** How does aluminium resist corrosion despite being highly reactive?\n**Answer:** A thin, adherent $Al_2O_3$ layer forms passivating the surface.",
+    "**Q7.** Which metal is obtained by thermal decomposition alone: Hg, Fe or Al?\n**Answer:** Hg — $2HgO\\xrightarrow{\\Delta}2Hg+O_2$.",
+    "**Q8.** Name the process and equation for extracting very pure aluminium.\n**Answer:** Hall–Héroult process — electrolysis of $Al_2O_3$ dissolved in molten cryolite: $Al_2O_3\\rightarrow2Al+\\tfrac{3}{2}O_2$.",
+    "**Q9.** 6.5 g of Zn reacts with excess $CuSO_4$. Find the mass of Cu deposited. (Zn = 65, Cu = 63.5)\n**Answer:** $n(Zn)=0.1$ mol → 0.1 mol Cu = 6.35 g.",
+    "**Q10.** Distinguish calcination from roasting with one equation each.\n**Answer:** Calcination (limited air, carbonate): $ZnCO_3\\rightarrow ZnO+CO_2$; roasting (excess air, sulphide): $2ZnS+3O_2\\rightarrow2ZnO+2SO_2$."
+  ],
+  "confusion": [
+    "❌ 'Any metal can displace any other from its salt.' ✅ 'Only a metal higher in the electrochemical series displaces a lower one (Zn from Cu²⁺ yes; Cu from Zn²⁺ no).'",
+    "❌ 'Aluminium is extracted by reducing Al₂O₃ with carbon.' ✅ 'Al is too reactive for carbon reduction — electrolysis (Hall–Héroult) is required.'",
+    "❌ 'Galvanisation coats iron with tin-like inert metal only.' ✅ 'In galvanisation zinc actively protects even if scratched, because Zn oxidises first (sacrificial protection).'"
+  ],
+  "keyPoints": [
+    "Series order decides displacement, H₂ release and extraction method.",
+    "Reactive metals: electrolysis; moderate: carbon/CO reduction; low: heat alone.",
+    "Roasting = sulphide + air; calcination = carbonate, limited air.",
+    "Rusting needs O₂ + water; Zn coating gives sacrificial protection."
+  ],
+  "formulas": [
+    "$Fe_2O_3+3CO\\rightarrow2Fe+3CO_2$",
+    "$Zn+CuSO_4\\rightarrow ZnSO_4+Cu$",
+    "$2HgO\\xrightarrow{\\Delta}2Hg+O_2$"
+  ],
+  "practiceQuestions": [
+    "Calculate the mass of ZnO formed by roasting 9.7 g of ZnS (Zn = 65, S = 32).",
+    "Explain why Na is stored in kerosene with equations.",
+    "Give the cathode and anode reactions in electrolytic refining of copper."
+  ],
+  "examNotes": [
+    "Displacement predictions and blast-furnace numericals are the two most repeated metal questions in NEB.",
+    "Learn each extraction method paired with one metal and one balanced equation — 'give reason' format favours this."
+  ],
+  "summary": "The electrochemical series predicts displacement, hydrogen release and extraction routes for every NEB metal question."
+}

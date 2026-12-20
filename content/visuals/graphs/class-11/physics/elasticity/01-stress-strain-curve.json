@@ -1,0 +1,91 @@
+{
+  "title": "Stress–strain curve for a ductile metal",
+  "unitSlug": "elasticity",
+  "topicSlug": "stress-strain-elasticity-and-plasticity",
+  "topicTitle": "Stress; strain; elasticity and plasticity",
+  "relevance": 92,
+  "notes": [
+    "**O → A (linear):** stress $\\propto$ strain and Hooke's law holds; the slope of the straight part is **Young's modulus**. Point A is the proportional limit.",
+    "**A → B:** elastic behaviour continues beyond the proportional limit but not linearly; B is the **elastic limit** — beyond it the deformation becomes permanent even when the load is removed.",
+    "**B → C (yield):** the material begins to flow plastically at nearly constant stress — the **yield point**; the strain grows rapidly with little extra stress.",
+    "**C → D:** strain hardening up to the **ultimate tensile strength** D (the highest point, $\\approx6\\times10^{8}$ Pa here). Beyond D the cross-section \"necks\" and the stress falls until **fracture** at E.",
+    "**Area under the curve** = energy absorbed per unit volume before fracture (toughness). A brittle material (glass) has a short, steep curve with no plastic region; a ductile metal (steel) has a long plastic region."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Stress against strain — elastic region to fracture",
+    "xLabel": "Strain",
+    "yLabel": "Stress",
+    "xUnit": "dimensionless",
+    "yUnit": "Pa",
+    "curve": {
+      "type": "linear (elastic) → plastic plateau → ultimate peak → drop to fracture"
+    },
+    "peak": {
+      "x": 0.25,
+      "y": 600000000,
+      "label": "Ultimate tensile strength ≈ 6 × 10⁸ Pa"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.001,
+        "y": 200000000,
+        "region": "proportional limit / Hooke's law"
+      },
+      {
+        "x": 0.002,
+        "y": 260000000,
+        "region": "yield point (plastic flow starts)"
+      },
+      {
+        "x": 0.1,
+        "y": 500000000,
+        "region": "plastic region"
+      },
+      {
+        "x": 0.25,
+        "y": 600000000,
+        "region": "ultimate tensile strength"
+      },
+      {
+        "x": 0.35,
+        "y": 400000000,
+        "region": "necking"
+      },
+      {
+        "x": 0.38,
+        "y": 0,
+        "region": "fracture"
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The whole curve is a straight line.' ✅ Only up to the proportional limit A; then plasticity takes over.",
+    "❌ 'The ultimate strength is the elastic limit.' ✅ They are different points: elastic limit is far earlier, ultimate strength is the peak.",
+    "❌ 'A ductile material breaks immediately after the yield point.' ✅ It undergoes large plastic strain and work-hardening first."
+  ],
+  "keyPoints": [
+    "Slope of the straight part = Young's modulus.",
+    "Proportional limit → elastic limit → yield point → ultimate tensile strength → fracture.",
+    "Area under the stress–strain curve = toughness (energy per unit volume)."
+  ],
+  "importantStatements": [
+    "The stress–strain curve of a ductile metal is linear up to the proportional limit (Hooke's law, slope = Young's modulus), then bends to the elastic limit and yields plastically before reaching the ultimate tensile strength and finally fracturing."
+  ],
+  "formulas": [
+    "$Y=\\dfrac{\\text{stress}}{\\text{strain}}$ (slope of OA)",
+    "$u=\\tfrac12\\,\\sigma\\epsilon$ (energy density in the linear region)",
+    "$u=\\int\\sigma\\,d\\epsilon$ (area under the whole curve)"
+  ],
+  "practiceQuestions": [
+    "Read Young's modulus from the slope of the linear part of the graph.",
+    "Why does the curve fall after the ultimate point D?",
+    "Sketch the corresponding curve for a brittle material such as glass."
+  ],
+  "summary": "The stress–strain curve is linear (Hooke's law) up to the proportional limit, then plastic, peaking at the ultimate tensile strength before fracture."
+}

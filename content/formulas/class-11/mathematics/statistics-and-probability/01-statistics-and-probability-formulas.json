@@ -1,0 +1,24 @@
+{
+  "title": "Statistics and Probability (XI) — Dispersion, Skewness & Probability: Formula Sheet",
+  "unitSlug": "statistics-and-probability",
+  "topicSlug": "statistics-and-probability-formula-sheet",
+  "topicTitle": "Measure of dispersion; skewness; probability: independent cases, mathematical and empirical definition, two basic laws",
+  "relevance": 100,
+  "notes": [
+    "**Mean (raw):** $\\bar x = \\frac{\\sum x_i}{n}$; **frequency:** $\\bar x = \\frac{\\sum f_i x_i}{\\sum f_i}$.",
+    "**Range:** $R = x_{max} - x_{min}$; coefficient of range $= \\frac{x_{max} - x_{min}}{x_{max} + x_{min}}$.",
+    "**Variance (raw):** $\\sigma^2 = \\frac{\\sum (x_i - \\bar x)^2}{n} = \\frac{\\sum x_i^2}{n} - \\bar x^2$.",
+    "**Variance (frequency):** $\\sigma^2 = \\frac{\\sum f_i(x_i - \\bar x)^2}{\\sum f_i} = \\frac{\\sum f_i x_i^2}{\\sum f_i} - \\bar x^2$.",
+    "**Standard deviation:** $\\sigma = \\sqrt{\\sigma^2}$; same units as the data.",
+    "**Coefficient of variation:** $CV = \\frac{\\sigma}{\\bar x} \\times 100\\%$ (smaller CV = more consistent).",
+    "**Combined SD** of two groups (sizes $n_1, n_2$, means $\\bar x_1, \\bar x_2$, SDs $\\sigma_1, \\sigma_2$): $\\sigma^2 = \\frac{n_1(\\sigma_1^2 + d_1^2) + n_2(\\sigma_2^2 + d_2^2)}{n_1 + n_2}$ with $d_i = \\bar x_i - \\bar x$ the group mean minus combined mean.",
+    "**Karl Pearson's skewness:** $S_k = \\frac{\\bar x - M_o}{\\sigma}$; if mode missing: $M_o = 3M_e - 2\\bar x$, so $S_k = \\frac{3(\\bar x - M_e)}{\\sigma}$. $S_k > 0$ right tail, $< 0$ left tail.",
+    "**Classical probability:** $P(A) = \\frac{n(A)}{n(S)}$ for equally likely outcomes.",
+    "**Empirical probability:** $P(A) \\approx \\frac{\\text{frequency of A}}{\\text{total trials}}$.",
+    "**Complement:** $P(A') = 1 - P(A)$.",
+    "**Addition law:** $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$; mutually exclusive ⇒ $P(A \\cup B) = P(A) + P(B)$.",
+    "**Multiplication law:** independent ⇒ $P(A \\cap B) = P(A)P(B)$; general: $P(A \\cap B) = P(A) \\cdot P(B|A)$.",
+    "**Odds:** odds in favour $a : b \\iff P = \\frac{a}{a+b}$.",
+    "**Scaling rules:** if every value is multiplied by $k$, $\\bar x \\to k\\bar x$, $\\sigma \\to |k|\\sigma$; adding a constant $c$ shifts the mean but leaves $\\sigma$ unchanged."
+  ]
+}

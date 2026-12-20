@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Wave Optics (Class 12, NEB numericals)",
+  "unitSlug": "wave-optics",
+  "notes": [
+    "**Q1.** In YDSE, d = 0.5 mm, D = 1.5 m and λ = 600 nm. Find the fringe width.\n**Answer:** $\\beta=\\dfrac{\\lambda D}{d}=\\dfrac{6\\times10^{-7}\\times1.5}{5\\times10^{-4}}=\\mathbf{1.8\\ \\text{mm}}$.",
+    "**Q2.** Find the distance of the 5th bright fringe in Q1.\n**Answer:** $y_5=5\\beta=\\mathbf{9\\ \\text{mm}}$.",
+    "**Q3.** In Q1, what is the path difference at the 3rd dark fringe?\n**Answer:** $\\Delta=(2n-1)\\dfrac\\lambda2=\\dfrac{5\\lambda}{2}=2.5\\times600=\\mathbf{1500\\ \\text{nm}}$.",
+    "**Q4.** The fringe width is 0.6 mm in air. Find it when the apparatus is immersed in water (n = 1.33).\n**Answer:** $\\beta'=\\dfrac\\beta n=\\dfrac{0.6}{1.33}=\\mathbf{0.45\\ \\text{mm}}$.",
+    "**Q5.** Light of 500 nm falls on a single slit of width 0.2 mm. Find the angular position of the first minimum.\n**Answer:** $\\sin\\theta=\\dfrac{\\lambda}{a}=\\dfrac{5\\times10^{-7}}{2\\times10^{-4}}=2.5\\times10^{-3}\\Rightarrow\\theta=\\mathbf{0.143°}$.",
+    "**Q6.** Unpolarised light of intensity I₀ passes through a polariser and then an analyser at 30° to the polariser axis. Find the final intensity.\n**Answer:** after the polariser $I_0/2$; after the analyser $\\dfrac{I_0}{2}\\cos^{2}30°=\\dfrac{I_0}{2}\\times0.75=\\mathbf{0.375I_0}$.",
+    "**Q7.** At what angle should the analyser be set to reduce the intensity to one-fourth of that after the polariser?\n**Answer:** $\\cos^{2}\\theta=\\dfrac14\\Rightarrow\\cos\\theta=\\dfrac12\\Rightarrow\\theta=\\mathbf{60°}$.",
+    "**Q8.** Find the Brewster angle for glass of n = 1.5.\n**Answer:** $i_p=\\tan^{-1}(1.5)=\\mathbf{56.3°}$.",
+    "**Q9.** In YDSE the 4th bright fringe is 2.4 mm from the centre with λ = 640 nm and D = 1 m. Find the slit separation.\n**Answer:** $d=\\dfrac{n\\lambda D}{y_n}=\\dfrac{4\\times6.4\\times10^{-7}\\times1}{2.4\\times10^{-3}}=\\mathbf{1.07\\times10^{-3}\\ \\text{m}=1.07\\ \\text{mm}}$.",
+    "**Q10.** A telescope of objective diameter 20 cm observes light of 550 nm. Find the minimum angular resolution.\n**Answer:** $\\theta=1.22\\dfrac{\\lambda}{D}=1.22\\dfrac{5.5\\times10^{-7}}{0.2}=\\mathbf{3.36\\times10^{-6}\\ \\text{rad}}$."
+  ],
+  "confusion": [
+    "❌ 'Forgetting that unpolarised light loses half its intensity at the first polariser.' ✅ I = I₀/2 after the polariser, then Malus applies.",
+    "❌ 'Using degrees in a sin θ formula with mixed units.' ✅ Work in radians for small angles, or keep everything in degrees consistently.",
+    "❌ 'Using β = λD/d with d in mm and D in m without converting.' ✅ Convert both to metres."
+  ],
+  "keyPoints": [
+    "β = λD/d; bright y = nλD/d.",
+    "Single slit: a sin θ = nλ for minima.",
+    "Malus: I = I₀cos²θ; Brewster: tan i_p = n."
+  ],
+  "formulas": [
+    "$\\beta=\\dfrac{\\lambda D}{d}$",
+    "$a\\sin\\theta=n\\lambda$",
+    "$I=I_0\\cos^{2}\\theta$",
+    "$\\tan i_p=n$"
+  ],
+  "practiceQuestions": [
+    "In YDSE, d = 0.8 mm, D = 2 m, λ = 500 nm — find β.",
+    "Two polarisers are crossed at 90° — what intensity emerges?",
+    "Why is the central maximum of a single-slit pattern brighter than the others?"
+  ],
+  "examNotes": [
+    "State whether the condition is for a bright or dark fringe before substituting.",
+    "Sketch the YDSE geometry with d, D, θ and the path difference."
+  ],
+  "summary": "Ten NEB-style numericals on Young's double slit, single-slit diffraction, Malus's law and Brewster's angle."
+}

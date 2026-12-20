@@ -1,0 +1,71 @@
+{
+  "title": "Snell's law as a straight line — sin i against sin r",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "topicSlug": "laws-of-refraction-refractive-index",
+  "topicTitle": "Laws of refraction: refractive index",
+  "relevance": 88,
+  "notes": [
+    "Snell's law $\\dfrac{\\sin i}{\\sin r}=n$ is **linear** in $\\sin i$ and $\\sin r$: the graph of $\\sin i$ (air) against $\\sin r$ (medium) is a straight line through the origin with **slope equal to the refractive index**.",
+    "**Read the graph:** the line passes through the origin and $(0.5, 0.75)$, so $n=\\dfrac{0.75}{0.5}=1.5$ — a typical glass.",
+    "**Experimental use:** measuring pairs of $(i,r)$ and plotting $\\sin i$ vs $\\sin r$ is the standard way to determine n and to test Snell's law: the points should lie on one straight line.",
+    "**Range limit:** $\\sin r$ can approach 1 at the critical angle when light travels the other way; then $i$ reaches $90°$ and TIR begins — the straight line ends at the boundary of the total-internal-reflection region."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "sin i against sin r — slope = n (Snell's law)",
+    "xLabel": "sin r",
+    "yLabel": "sin i",
+    "xUnit": "dimensionless",
+    "yUnit": "dimensionless",
+    "curve": {
+      "type": "straight line through the origin with slope n"
+    },
+    "peak": {
+      "x": 0.5,
+      "y": 0.75,
+      "label": "slope = n = 1.5 (glass)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.2,
+        "y": 0.3
+      },
+      {
+        "x": 0.4,
+        "y": 0.6
+      },
+      {
+        "x": 0.5,
+        "y": 0.75
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'Plot i against r to get a straight line.' ✅ Only sin i versus sin r is linear.",
+    "❌ 'Slope = 1/n.' ✅ For air → medium, slope = n; if the axes were reversed, slope = 1/n.",
+    "❌ 'The line is straight only for small angles.' ✅ It is straight for all angles within the validity of Snell's law."
+  ],
+  "keyPoints": [
+    "sin i vs sin r is a straight line through the origin: Snell's law.",
+    "Slope = refractive index of the second medium relative to the first.",
+    "The graph is the experimental verification of Snell's law."
+  ],
+  "importantStatements": [
+    "Snell's law states $\\sin i/\\sin r=n$; plotting $\\sin i$ against $\\sin r$ gives a straight line through the origin of slope n, which is how the refractive index is determined experimentally."
+  ],
+  "formulas": [
+    "$\\dfrac{\\sin i}{\\sin r}=n$",
+    "slope $=n$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find r when i = 30°.",
+    "What is n if the slope is 1.33? Which substance is it?",
+    "How would the graph change for light going from glass to air?"
+  ],
+  "summary": "Snell's law plotted as sin i against sin r is a straight line through the origin whose slope is the refractive index n."
+}

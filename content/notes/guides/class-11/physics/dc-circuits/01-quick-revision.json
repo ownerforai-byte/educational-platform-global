@@ -1,0 +1,16 @@
+{
+  "title": "Quick Revision — DC Circuits",
+  "notes": [
+    "- **Current:** $I=q/t$, ampere; conventional current is opposite to electron flow; $I=nAev_d$ with $v_d\\sim10^{-4}$ m s⁻¹.",
+    "- **Ohm's law:** $V=IR$ at constant temperature; ohmic devices give straight V–I graphs through the origin.",
+    "- **Resistance:** $R=\\rho L/A$ (Ω); ρ in Ω m; $\\Delta R=R_0\\alpha\\Delta t$ (metals α > 0, semiconductors α < 0).",
+    "- **Series:** $R=\\sum R_i$ (same I, p.d. divides); **parallel:** $\\dfrac1R=\\sum\\dfrac1{R_i}$ (same V, current divides).",
+    "- **Potential divider:** $V_1=\\dfrac{R_1}{R_1+R_2}V$.",
+    "- **emf and internal resistance:** $E=V+Ir$; $I=\\dfrac{E}{R+r}$; short-circuit $I_{\\max}=\\dfrac Er$; max power when $R=r$.",
+    "- **Cells in combination:** series $E=nE,\\ r=nr$; identical in parallel $E=E,\\ r=\\dfrac rn$.",
+    "- **Power and heating:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$; $H=I^{2}Rt$. Use high voltage for transmission to reduce I²R losses.",
+    "- **Kirchhoff:** junction rule $\\sum I=0$; loop rule $\\sum\\Delta V=0$. Apply the loop rule with signs: the current direction defines the drop across each resistor.",
+    "- **Instruments:** ammeter in series (very low resistance); voltmeter in parallel (very high resistance); ideal ammeter has zero resistance and ideal voltmeter infinite resistance.",
+    "- **Exam trap:** do NOT forget the internal resistance when the question gives it; and for parallel branches the *current* divides inversely with the resistance."
+  ]
+}

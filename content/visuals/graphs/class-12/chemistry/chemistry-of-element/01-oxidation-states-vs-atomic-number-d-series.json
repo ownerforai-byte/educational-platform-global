@@ -1,0 +1,62 @@
+{
+  "title": "Maximum oxidation state vs atomic number — 3d series (Sc → Zn)",
+  "unitSlug": "chemistry-of-element",
+  "topicSlug": "oxidation-states-vs-atomic-number-d-series",
+  "topicTitle": "Oxidation States vs Atomic Number (3d Series)",
+  "relevance": 88,
+  "notes": [
+    "The curve plots the maximum/common oxidation state of each 3d element against its atomic number (Sc Z=21 to Zn Z=30).",
+    "It rises almost linearly — Sc +3, Ti +4, V +5, Cr +6 — to a peak at Mn (+7, Z=25), where the group number equals the count of accessible 3d + 4s electrons.",
+    "After Mn it falls steeply to Fe +3 (common; +6 rare) and levels off around +2: Co +3 rare, Ni +2, Cu +2, Zn +2 — pairing and d-shell contraction block higher states.",
+    "The ladder/bell shape is the signature of the d-block: variable oxidation states exist only while the (n−1)d subshell is incompletely filled."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Maximum oxidation state of the 3d series (Sc–Zn)",
+    "xLabel": "Atomic number (Sc=21 … Zn=30)",
+    "yLabel": "Maximum oxidation state",
+    "xUnit": "Z",
+    "yUnit": "oxidation state",
+    "curve": "Rises linearly Sc(+3)→Mn(+7), peaks at Mn, then declines to a +2 plateau (Fe–Zn)",
+    "peak": {
+      "x": 25,
+      "y": 7,
+      "label": "Mn +7 (MnO₄⁻) — maximum = group 7"
+    },
+    "points": [
+      { "x": 21, "y": 3 },
+      { "x": 22, "y": 4 },
+      { "x": 23, "y": 5 },
+      { "x": 24, "y": 6 },
+      { "x": 25, "y": 7 },
+      { "x": 26, "y": 3 },
+      { "x": 29, "y": 2 },
+      { "x": 30, "y": 2 }
+    ]
+  },
+  "confusion": [
+    "❌ 'The oxidation state keeps rising to Zn because Z keeps increasing.' ✅ After the Mn +7 peak the states fall — pairing and poor shielding contract the 3d shell so deeper removal becomes impossible.",
+    "❌ 'Zn reaches +7 like Mn since it has more protons.' ✅ Zn²⁺ has a stable filled $3d^{10}$ shell; breaking it needs enormous energy, so Zn shows only +2.",
+    "❌ 'Fe's maximum is +3 so it cannot be oxidised further.' ✅ Fe can reach +6 (ferrate, $FeO_4^{2-}$) under special conditions, but +2/+3 are the common states."
+  ],
+  "keyPoints": [
+    "Max oxidation state = group number from Sc to Mn (3 → 7).",
+    "Peak at Mn (+7); the ladder shape is caused by d-electron availability.",
+    "Post-Mn decline reflects pairing, d-shell contraction and rising ionisation energy."
+  ],
+  "importantStatements": [
+    "$\\text{max O.S.} \\le \\text{group number} = \\#(3d + 4s)\\ \\text{electrons}$",
+    "$Mn^{7+}: [Ar]3d^0$ in $MnO_4^-$ — all seven valence electrons used"
+  ],
+  "formulas": [
+    "$\\text{max oxidation state} = \\text{group number}\\ (\\text{Sc–Mn})$",
+    "$\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$"
+  ],
+  "practiceQuestions": [
+    "Read from the graph: which element has a maximum oxidation state of +6, and in which compound does it appear?",
+    "Why is the segment from Fe to Zn nearly flat near +2?",
+    "Predict the maximum oxidation state of Tc (Group 7, 4d series) and justify."
+  ],
+  "summary": "The 3d-series oxidation-state graph rises from Sc +3 to a Mn +7 peak, then falls to a +2 plateau as the d subshell fills — the fingerprint of transition-element chemistry."
+}

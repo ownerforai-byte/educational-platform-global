@@ -1,0 +1,57 @@
+{
+  "title": "Chemistry of Non-metals",
+  "confusion": [
+    "❌ 'All non-metals are gases at room temperature.' ✅ 'Bromine is a liquid and iodine and sulfur are solids; only a few (O₂, N₂, Cl₂) are gases.'",
+    "❌ 'Halogens get more reactive down the group.' ✅ 'Reactivity as oxidising agents decreases down group 17: $F_2>Cl_2>Br_2>I_2$, since radius and electron attraction weaken.'",
+    "❌ 'Hydrogen is always +1 in compounds.' ✅ 'H is −1 in metal hydrides like NaH and CaH₂, where hydrogen gains an electron (hydride ion).'",
+    "❌ 'Ozone is just oxygen in small amount.' ✅ 'Ozone ($O_3$) is an allotrope with different properties — a stronger oxidant than $O_2$ and the stratospheric UV absorber.'"
+  ],
+  "notes": [
+    "**Hydrogen:** A diatomic gas (H₂) prepared in the lab by $Zn+H_2SO_4\\rightarrow ZnSO_4+H_2\\uparrow$; lighter than air, burns with a pop test: $2H_2+O_2\\rightarrow2H_2O$. Acts as a reducing agent in metallurgy and occupies both +1 (acids) and −1 (hydrides) states.",
+    "**Water and hydrogen peroxide:** $H_2O_2$ (20-volume solution used as oxidant/rocket propellant source) decomposes: $2H_2O_2\\rightarrow2H_2O+O_2$ (catalysed by $MnO_2$). Heavy water $D_2O$ is used as a moderator in nuclear reactors.",
+    "**Halogens — general trends:** Group 17 elements ($ns^2np^5$) exist as diatomic molecules; electronegativity, electron affinity and oxidising power decrease F → I; acidic strength of hydrides increases $HF<HCl<HBr<HI$ as H–X bond weakens.",
+    "**Preparation and properties of HCl:** Lab: $NaCl+H_2SO_4\\rightarrow NaHSO_4+HCl\\uparrow$ (below 200°C); at higher T: $NaHSO_4+NaCl\\rightarrow Na_2SO_4+HCl\\uparrow$. Dissolves in water to give hydrochloric acid, a strong monobasic acid; industrial manufacture by the contact-type HCl synthesis burner: $H_2+Cl_2\\rightarrow2HCl$.",
+    "**Bleaching powder:** Made by passing $Cl_2$ over dry slaked lime: $Ca(OH)_2+Cl_2\\rightarrow Ca(OCl)Cl+H_2O$; releases $Cl_2$ with acids and is used to bleach pulp/cloth and disinfect water.",
+    "**Sulfur and its compounds:** Rhombic ($S_8$, <95.5°C) and monoclinic (>95.5°C) allotropes. Key compound $H_2SO_4$ made by the Contact process: $S\\rightarrow SO_2\\xrightarrow{V_2O_5}SO_3\\xrightarrow{H_2O}H_2SO_4$; concentrated $H_2SO_4$ is a dehydrating agent (chares sugar: $C_{12}H_{22}O_{11}\\rightarrow12C+11H_2O$).",
+    "**Nitrogen and its oxides:** $N_2$ is inert due to the triple bond ($N\\equiv N$, 946 kJ/mol). $NO$ forms from $N_2+O_2\\rightarrow2NO$ (lightning/engines) and oxidises in air: $2NO+O_2\\rightarrow2NO_2$ (brown gas). $HNO_3$ is manufactured by the Ostwald process (catalytic oxidation of $NH_3$ over Pt/Rh at 800°C).",
+    "**Noble gases (Group 18):** Inert due to complete duplet (He) or octet configurations; used as protective atmosphere (Ar in bulbs), He for balloons and diving mixtures. Compounds like $XeF_2$ show heavy noble gases can react."
+  ],
+  "tables": [
+    {
+      "caption": "Trends among the halogens (F₂ to I₂)",
+      "headers": ["Property", "Trend F → I", "Consequence"],
+      "rows": [
+        ["Atomic radius", "Increases", "Weaker nuclear pull on incoming electron"],
+        ["Electronegativity/oxidising power", "Decreases", "F₂ displaces Cl₂, Br₂, I₂ from their salts"],
+        ["Melting/boiling point", "Increases", "Stronger dispersion forces (gas → liquid → solid)"],
+        ["Acid strength of HX in water", "Increases", "H–X bond weakens down the group"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Laboratory preparation of HCl gas",
+      "steps": [
+        "Heat solid NaCl with concentrated H₂SO₄ below 200°C.",
+        "Collect the evolved HCl gas over mercury or by upward delivery (denser than air).",
+        "Dry the gas with concentrated H₂SO₄.",
+        "Dissolve in water to make hydrochloric acid; test with NH₃ fumes (white smoke of NH₄Cl)."
+      ]
+    },
+    {
+      "label": "Contact process steps for sulfuric acid",
+      "steps": [
+        "Burn sulfur: $S+O_2\\rightarrow SO_2$.",
+        "Catalytically oxidise over V₂O₅ at ~450°C: $2SO_2+O_2\\rightleftharpoons2SO_3$.",
+        "Absorb SO₃ in 98% H₂SO₄ to form oleum ($H_2S_2O_7$) — direct water addition is too violent.",
+        "Dilute oleum with water to get H₂SO₄ of desired concentration."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Industrial flow chart of the Contact process from sulfur to sulfuric acid",
+      "searchQuery": "contact process sulfuric acid flow chart"
+    }
+  ]
+}

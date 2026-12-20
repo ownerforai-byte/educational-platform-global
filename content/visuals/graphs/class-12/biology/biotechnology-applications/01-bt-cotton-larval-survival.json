@@ -1,0 +1,46 @@
+{
+  "title": "Bollworm mortality on Bt vs non-Bt cotton",
+  "unitSlug": "biotechnology-applications",
+  "topicSlug": "biotechnological-applications-in-agriculture-bt-cotton-nematode-resistant-tobacco",
+  "topicTitle": "Biotechnological applications in agriculture: Bt cotton, nematode-resistant tobacco",
+  "relevance": 90,
+  "notes": [
+    "The bar chart compares the survival of bollworm larvae feeding on ordinary cotton and on Bt cotton. On ordinary cotton most larvae survive and damage the bolls; on Bt cotton the Cry toxin is ingested, activated in the alkaline gut and forms pores in the gut cells, so almost all larvae die. The height of the bars is the % survival after a fixed exposure time.",
+    "In field terms pesticide sprays drop sharply on Bt cotton, which saves cost and reduces chemical pollution. But the long-term risk is resistance: if a few larvae survive, their offspring may build up resistance, so refugia (areas of non-Bt cotton) and resistance monitoring are part of management.",
+    "Read the graph: x = type of cotton, y = % larval survival, and the inset shows the mechanism (protoxin → active toxin → gut pore). In the exam, state the gene (cry), the source (Bacillus thuringiensis), the target (lepidopteran larvae) and the two sides (benefit vs resistance concern)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Bollworm larval survival: non-Bt vs Bt cotton",
+    "xLabel": "Cotton type",
+    "yLabel": "Larval survival",
+    "xUnit": "type",
+    "yUnit": "% survival",
+    "curve": {
+      "type": "bar",
+      "x0": 2,
+      "y0": 90
+    },
+    "peak": {
+      "x": 1,
+      "y": 90,
+      "label": "Non-Bt ≈ 90%"
+    },
+    "dashedCurve": false
+  },
+  "keyPoints": [
+    "Bt cotton kills most bollworm larvae",
+    "Non-Bt cotton lets them survive and damage the crop",
+    "Pesticide use falls with Bt cotton",
+    "Resistance management (refugia) is needed"
+  ],
+  "formulas": [
+    "$\\text{Mortality } \\% = \\dfrac{\\text{control survival} - \\text{treatment survival}}{\\text{control survival}} \\times 100$"
+  ],
+  "confusion": [
+    "The plant makes the toxin; it is not sprayed",
+    "Mammals are much less affected because their gut is acidic and they lack the toxin receptor"
+  ],
+  "summary": "Larval survival collapses on Bt cotton compared with non-Bt cotton, showing the pest-resistance benefit, with resistance management as its limit."
+}

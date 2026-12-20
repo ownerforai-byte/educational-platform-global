@@ -1,0 +1,47 @@
+{
+  "title": "Plasmodium life cycle stages",
+  "unitSlug": "faunal-diversity",
+  "topicSlug": "paramecium-caudatum-plasmodium-vivax-habits-and-habitat-structure-reproduction-life-cycle",
+  "topicTitle": "Paramecium caudatum, Plasmodium vivax: habits and habitat, structure, reproduction, life-cycle",
+  "relevance": 93,
+  "notes": [
+    "The graph shows the approximate parasite load in human blood over time for P. vivax (tertian malaria). After the infective bite, sporozoites enter liver cells and multiply silently (pre-patent period); then merozoites enter RBCs and multiply. Each 48-hour erythrocytic cycle ends with the synchronous bursting of RBCs, releasing merozoites and haemozoin, which triggers the fever paroxysm (cold → hot → sweating stages).",
+    "The saw-tooth curve has one peak every 48 h: with the 48-h cycle you get peaks at days ~2, 4, 6…; with P. malariae (72 h) the period would be 3 days (quartan), and P. falciparum is often irregular with spikes every 36–48 h and much higher loads (malignant).",
+    "The dashed line shows the declining trend after treatment/immunity: fever subsides as the load falls, but hypnozoites in the liver can cause a relapse later, redrawn as a new rising curve.",
+    "For an exam: label the x axis 'days after infection', the y axis 'parasite density in blood (log)', mark the paroxysms, and mark the liver stage and gametocyte period."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Parasite load in blood (Plasmodium vivax, 48 h cycle)",
+    "xLabel": "Days after infection",
+    "yLabel": "Parasite density (log)",
+    "xUnit": "days",
+    "yUnit": "parasites/µL",
+    "curve": {
+      "type": "sawtooth-periodic",
+      "x0": 2,
+      "y0": 1000
+    },
+    "peak": {
+      "x": 6,
+      "y": 10000,
+      "label": "Febrile paroxysm each 48 h"
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "P. vivax has a 48-h erythrocytic cycle → tertian fever.",
+    "Peaks of parasite load coincide with the fever paroxysms.",
+    "Hypnozoites cause relapse after apparent cure.",
+    "P. falciparum is the most dangerous form."
+  ],
+  "formulas": [
+    "Doubling of load per cycle: $N_k = N_0 \\times (\\text{burst size})^k$ (schematic)"
+  ],
+  "confusion": [
+    "The fever is caused by the bursting of RBCs and haemozoin release, not by the mosquito bite directly.",
+    "Tertian (48 h) is P. vivax/P. falciparum, quartan (72 h) is P. malariae."
+  ],
+  "summary": "Plasmodium blood load rises in saw-tooth steps: one erythrocytic burst per 48 h in P. vivax, each burst producing a fever paroxysm."
+}

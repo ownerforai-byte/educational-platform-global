@@ -1,0 +1,91 @@
+{
+  "title": "Differentiation: Rules, Implicit & Parametric, Higher Order, Maxima-Minima & Applications",
+  "confusion": [
+    "❌ 'Differentiate a product by differentiating each factor.' ✅ Product rule: $(uv)' = u'v + uv'$, never $u'v'$.",
+    "❌ 'Quotient is (u/v)' = u'/v'.' ✅ $\\left(\\frac uv\\right)' = \\frac{u'v - uv'}{v^2}$: order in the numerator matters.",
+    "❌ 'Chain rule multiplies functions.' ✅ It multiplies DERIVATIVES: $\\frac{d}{dx}f(g(x)) = f'(g(x))\\cdot g'(x)$.",
+    "❌ 'dy/dx for parametric x = f(t), y = g(t) is g'(t)/f'(t) or f'(t)/g'(t) whichever.' ✅ It is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{g'(t)}{f'(t)}$ ($f'(t) \\ne 0$).",
+    "❌ 'Implicit differentiation solves y first.' ✅ Differentiate both sides term by term treating $y$ as $y(x)$, so every $y$-term brings a factor $y'$.",
+    "❌ 'f′(a) = 0 means a maximum.' ✅ It could be a minimum or an inflection with horizontal tangent; the second derivative (or sign change) decides.",
+    "❌ 'Logarithmic differentiation is just a trick.' ✅ It is the only clean way for $y = [u(x)]^{v(x)}$ (variable base AND exponent)."
+  ],
+  "notes": [
+    "**Derivative by definition:** $f'(x) = \\lim_{h\\to0}\\frac{f(x+h) - f(x)}{h}$; standard results from it: $(x^n)' = n x^{n-1}$, $(\\sin x)' = \\cos x$, $(e^x)' = e^x$, $(\\ln x)' = \\frac1x$ (from the limit definition).",
+    "**Core rules:** product $(uv)' = u'v + uv'$; quotient $\\left(\\frac uv\\right)' = \\frac{u'v - uv'}{v^2}$; chain $\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}$. All are consequences of the limit definition.",
+    "**Standard table:** $(\\tan x)' = \\sec^2 x$, $(\\cot x)' = -\\csc^2 x$, $(\\sec x)' = \\sec x\\tan x$, $(a^x)' = a^x\\ln a$, $(\\log_a x)' = \\frac{1}{x\\ln a}$, $(\\sin^{-1} x)' = \\frac{1}{\\sqrt{1-x^2}}$, $(\\tan^{-1} x)' = \\frac{1}{1+x^2}$, $(\\cos^{-1} x)' = -\\frac{1}{\\sqrt{1-x^2}}$.",
+    "**Implicit functions:** for $F(x, y) = 0$, differentiate every term, apply chain rule to $y$-terms (each produces $\\frac{dy}{dx}$), collect terms and solve. Example circle $x^2 + y^2 = 25$: $2x + 2y y' = 0 \\Rightarrow y' = -\\frac xy$.",
+    "**Parametric:** $x = f(t)$, $y = g(t)$: first derivative $\\frac{dy/dt}{dx/dt}$; second derivative $\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\Big/ \\frac{dx}{dt}$ (never differentiate the first derivative with respect to $t$ and stop).",
+    "**Higher order:** $y'' = \\frac{d}{dx}\\left(\\frac{dy}{dx}\\right)$; notations $y'', \\frac{d^2y}{dx^2}$, $f''$. Leibniz's theorem: $(uv)^{(n)} = \\sum_{r=0}^n \\binom{n}{r} u^{(n-r)} v^{(r)}$ for the nth derivative of a product.",
+    "**Logarithmic differentiation:** take $\\ln$ both sides, differentiate implicitly, multiply back: efficient for products/quotients of many factors and mandatory for $y = u(x)^{v(x)}$ ($\\ln y = v\\ln u$).",
+    "**Geometric interpretation:** $f'(a)$ = tangent slope; tangent $y - f(a) = f'(a)(x - a)$; normal slope $-\\frac{1}{f'(a)}$ (when non-zero).",
+    "**Monotonicity & extrema:** $f' > 0$ increasing, $f' < 0$ decreasing; critical points $f' = 0$ (or undefined); first-derivative sign change max/min; second derivative test $f'' < 0$ max, $f'' > 0$ min, $f'' = 0$ inconclusive (use sign of $f'$). Concavity from $f''$, inflection where $f''$ changes sign.",
+    "**Applications:** rate of change $\\frac{dQ}{dt}$; approximation $f(x + \\Delta x) \\approx f(x) + f'(x)\\Delta x$; error estimation relative error $\\approx \\frac{\\Delta x}{x}$-weighted by the exponent of the power law."
+  ],
+  "tables": [
+    {
+      "caption": "Derivative table (must-know)",
+      "headers": [
+        "Function",
+        "Derivative"
+      ],
+      "rows": [
+        [
+          "x^n",
+          "n x^(n−1)"
+        ],
+        [
+          "sin x / cos x",
+          "cos x / −sin x"
+        ],
+        [
+          "tan x",
+          "sec² x"
+        ],
+        [
+          "e^x / a^x",
+          "e^x / a^x ln a"
+        ],
+        [
+          "ln x / log_a x",
+          "1/x / 1/(x ln a)"
+        ],
+        [
+          "sin⁻¹x / cos⁻¹x / tan⁻¹x",
+          "1/√(1−x²) / −1/√(1−x²) / 1/(1+x²)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Differentiate any composite",
+      "steps": [
+        "Identify the outermost operation (power, trig, exp, log).",
+        "Differentiate it keeping the inner function intact.",
+        "Multiply by the derivative of the inner function (chain rule inward).",
+        "Repeat until the innermost is a basic function.",
+        "Simplify and state the domain where the derivative exists."
+      ]
+    },
+    {
+      "label": "Maxima-minima procedure",
+      "steps": [
+        "Find f'(x) and solve f' = 0 (also note points where f' is undefined).",
+        "Make a sign chart of f' on the domain.",
+        "Sign + to −: local max; − to +: local min; no change: neither.",
+        "Optionally confirm with f'' at the critical point.",
+        "Compare endpoints for absolute extrema on a closed interval."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Tangent and normal at a point on a curve",
+      "searchQuery": "tangent and normal line to a curve diagram derivative"
+    },
+    {
+      "caption": "Sign chart of f' classifying increasing/decreasing and extrema",
+      "searchQuery": "first derivative test sign chart maxima minima diagram"
+    }
+  ]
+}

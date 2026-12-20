@@ -1,0 +1,76 @@
+{
+  "title": "Growth and decay of current in an LR circuit",
+  "unitSlug": "electromagnetic-induction",
+  "topicSlug": "",
+  "topicTitle": "Growing and decaying current in LR circuits",
+  "relevance": 90,
+  "notes": [
+    "When the switch is closed, the inductor opposes the rise of current: $I=I_0(1-e^{-t/\\tau})$ with $I_0=\\dfrac ER$ and $\\tau=\\dfrac LR$. The current starts at zero and approaches $I_0$ asymptotically.",
+    "When the source is removed, the current decays as $I=I_0e^{-t/\\tau}$ — again through the same time constant τ.",
+    "**Read the graph (τ = 1 s, I₀ = 1 A):** at $t=\\tau$ the growth curve is at 63.2% of I₀ and the decay curve at 36.8%; after 3τ both are within 5% of their final values.",
+    "**Physical meaning:** the inductor stores magnetic energy $\\tfrac12LI^{2}$; it cannot change its current instantly (that would need infinite emf). Larger L or smaller R means a longer time constant and a slower response — the reason inductors are used as \"chokes\" to smooth currents."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "I against t — exponential growth (switch on) and decay (switch off)",
+    "xLabel": "Time t",
+    "yLabel": "Current I",
+    "xUnit": "s",
+    "yUnit": "A",
+    "curve": {
+      "type": "growth: I = I₀(1 − e^{−t/τ}); decay: I = I₀e^{−t/τ}"
+    },
+    "peak": {
+      "x": 0,
+      "y": 1,
+      "label": "Growth: reaches 63% of I₀ at t = τ = L/R; decay: falls to 37% at t = τ"
+    },
+    "points": [
+      {
+        "x": 0,
+        "growth": 0,
+        "decay": 1
+      },
+      {
+        "x": 1,
+        "growth": 0.632,
+        "decay": 0.368
+      },
+      {
+        "x": 2,
+        "growth": 0.865,
+        "decay": 0.135
+      },
+      {
+        "x": 3,
+        "growth": 0.95,
+        "decay": 0.05
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The current jumps instantly to I₀.' ✅ The inductor opposes any instantaneous change; the rise is exponential.",
+    "❌ 'The decay time constant is different from the growth one.' ✅ Both are τ = L/R.",
+    "❌ 'The inductor dissipates energy.' ✅ It stores magnetic energy ½LI²; the resistor does the dissipating."
+  ],
+  "keyPoints": [
+    "Growth: I = I₀(1 − e^{−t/τ}); decay: I = I₀e^{−t/τ}.",
+    "τ = L/R; 63% rise and 37% fall in one τ.",
+    "Larger L or smaller R → slower response."
+  ],
+  "importantStatements": [
+    "In an LR circuit the current grows as $I=I_0(1-e^{-t/\\tau})$ when switched on and decays as $I=I_0e^{-t/\\tau}$ when switched off, with the time constant $\\tau=L/R$ determined by the inductance and resistance."
+  ],
+  "formulas": [
+    "$I=I_0(1-e^{-t/\\tau})$, $I=I_0e^{-t/\\tau}$",
+    "$\\tau=\\dfrac LR$",
+    "$U=\\tfrac12LI^{2}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read the current at t = 2τ on the growth curve.",
+    "Find the time constant and the inductance if R = 10 Ω.",
+    "What happens to the curve if L is doubled?"
+  ],
+  "summary": "The current in an LR circuit rises exponentially towards I₀ = E/R and decays exponentially when switched off, both with the time constant τ = L/R."
+}

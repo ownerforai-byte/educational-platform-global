@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — elastic versus inelastic head-on collision",
+  "unitSlug": "work-energy-and-power",
+  "topicSlug": "elastic-and-inelastic-collisions",
+  "topicTitle": "Elastic and inelastic collisions",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A $0.20\\ \\text{kg}$ ball moving at $8\\ \\text{m s}^{-1}$ strikes a stationary $0.60\\ \\text{kg}$ ball head-on. (a) If the collision is elastic, find both final velocities. (b) If the balls stick together, find the common velocity and the KE lost.",
+    "**Given →** $m_1=0.20\\ \\text{kg}$, $u_1=8\\ \\text{m s}^{-1}$, $m_2=0.60\\ \\text{kg}$, $u_2=0$.",
+    "**Formula →** momentum: $m_1u_1=m_1v_1+m_2v_2$; elastic: $v_1=\\dfrac{m_1-m_2}{m_1+m_2}u_1$, $v_2=\\dfrac{2m_1}{m_1+m_2}u_1$; perfectly inelastic: $v=\\dfrac{m_1u_1}{m_1+m_2}$.",
+    "**Working (a) →** $v_1=\\dfrac{0.20-0.60}{0.80}\\times8=-4\\ \\text{m s}^{-1}$ (rebounds); $v_2=\\dfrac{2\\times0.20}{0.80}\\times8=+4\\ \\text{m s}^{-1}$.\n**Check:** $KE_i=\\tfrac12(0.2)(64)=6.4\\ \\text{J}$; $KE_f=\\tfrac12(0.2)(16)+\\tfrac12(0.6)(16)=1.6+4.8=6.4\\ \\text{J}$ ✓.",
+    "**Working (b) →** $v=\\dfrac{0.20\\times8}{0.80}=2\\ \\text{m s}^{-1}$; $KE_f=\\tfrac12(0.80)(4)=1.6\\ \\text{J}$; $KE_i=6.4\\ \\text{J}$; loss $=4.8\\ \\text{J}$.",
+    "**Answer →** (a) $4\\ \\text{m s}^{-1}$ backwards for the light ball, $4\\ \\text{m s}^{-1}$ forwards for the heavy ball, with all KE retained; (b) common velocity $\\mathbf{2\\ \\text{m s}^{-1}}$ and $\\mathbf{4.8\\ \\text{J}}$ lost as heat/deformation. Note that momentum ($1.6\\ \\text{kg m s}^{-1}$) is conserved in **both** cases."
+  ],
+  "type": "example",
+  "order": 3
+}

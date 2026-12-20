@@ -1,0 +1,53 @@
+{
+  "title": "Electron affinity vs atomic number for period 2 non-metals",
+  "unitSlug": "chemistry-of-non-metals",
+  "topicSlug": "electron-affinity-vs-atomic-number-period-2",
+  "topicTitle": "Electron affinity trend (period 2)",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is atomic number of period 2 non-metals (C, N, O, F); y-axis is electron affinity in kJ/mol shown as energy released (positive upward = more exothermic).",
+    "**Shape/slope:** Electron affinity generally rises toward the halogen, but N is anomalously low (half-filled $2p^3$ resists an extra electron) and F is slightly below Cl overall in the table — among period 2, F is the highest of the four plotted.",
+    "**Worked read:** C ≈ 122, N ≈ 0–7 (nearly nil), O ≈ 141, F ≈ 328 kJ/mol — the jump to F shows why fluorine is the strongest oxidiser of the period.",
+    "**Why it matters:** This trend underlies halogen displacement reactions and the reactivity of non-metals gaining electrons to form anions ($F^-$, $O^{2-}$, $N^{3-}$)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Electron affinity of period 2 non-metals (energy released)",
+    "xLabel": "Atomic number (C=6, N=7, O=8, F=9)",
+    "yLabel": "Electron affinity (energy released)",
+    "xUnit": "Z",
+    "yUnit": "kJ/mol",
+    "curve": { "type": "rising trend with a dip at N (half-filled p³ stability)" },
+    "peak": { "x": 9, "y": 328, "label": "F releases the most energy gaining an electron (328 kJ/mol)" },
+    "points": [
+      { "x": 6, "y": 122 },
+      { "x": 7, "y": 7 },
+      { "x": 8, "y": 141 },
+      { "x": 9, "y": 328 }
+    ]
+  },
+  "confusion": [
+    "❌ 'Electron affinity increases perfectly smoothly across the period.' ✅ 'Nitrogen's half-filled 2p³ shell makes adding an electron unfavorable — its EA dips near zero.'",
+    "❌ 'Fluorine has the highest electron affinity of all elements.' ✅ 'Chlorine actually releases slightly more energy (349 vs 328 kJ/mol) because F's tiny 2p shell resists crowding; F is still the most electronegative.'",
+    "❌ 'Electron affinity is the same as electronegativity.' ✅ 'EA is energy released by an isolated atom gaining an electron; EN is the pull on shared electrons in a bond.'"
+  ],
+  "keyPoints": [
+    "EA generally increases across a period toward halogens.",
+    "N has near-zero EA due to stable half-filled 2p³.",
+    "F is the period's strongest electron-gainer; Cl edges F in absolute EA."
+  ],
+  "importantStatements": [
+    "$X(g)+e^-\\rightarrow X^-(g)$, energy change = electron affinity",
+    "Halogens have the most negative (most exothermic) EA in their periods."
+  ],
+  "formulas": [
+    "$EA = E(\\text{atom before gaining } e^-) - E(\\text{anion})$ (per mol)"
+  ],
+  "practiceQuestions": [
+    "Why does O have lower EA than S despite being above it in the group?",
+    "Rank C, N, O, F by decreasing electron affinity.",
+    "Explain why adding a second electron to O is endothermic."
+  ],
+  "summary": "Electron affinity climbs across period 2 with an N-dip from half-filled stability, peaking at fluorine's strong electron capture."
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Pressure vs volume — Boyle's law isotherm (P·V = constant)",
+  "unitSlug": "states-of-matter",
+  "topicSlug": "pressure-vs-volume-isotherm",
+  "topicTitle": "Boyle's law isotherm",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** x-axis is volume (dm³) and y-axis is pressure (kPa) for a fixed mass of gas at constant temperature.",
+    "**Shape/slope:** A rectangular hyperbola — each point satisfies $PV=k$; halving the volume doubles the pressure, so the curve is steep at small V and flattens at large V.",
+    "**Worked read:** With $k=200\\ kPa\\cdot dm^3$: at $V=2\\ dm^3$, $P=100\\ kPa$; at $V=4$, $P=50\\ kPa$; at $V=5$, $P=40\\ kPa$ — pressure × volume is 200 at every point.",
+    "**Why it matters:** Higher temperature shifts the hyperbola outward (larger $k=nRT$); the isotherm shape is the standard NEB graph question on gas laws."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Boyle's law isotherm: P vs V at constant temperature",
+    "xLabel": "Volume ($V$)",
+    "yLabel": "Pressure ($P$)",
+    "xUnit": "dm³",
+    "yUnit": "kPa",
+    "curve": { "type": "decreasing hyperbola (P ∝ 1/V, PV = 200 kPa·dm³)" },
+    "peak": { "x": 2, "y": 100, "label": "Read: at 2 dm³ the pressure is 100 kPa since 2 × 100 = 200" },
+    "points": [
+      { "x": 1, "y": 200 },
+      { "x": 2, "y": 100 },
+      { "x": 2.5, "y": 80 },
+      { "x": 4, "y": 50 },
+      { "x": 5, "y": 40 },
+      { "x": 8, "y": 25 }
+    ]
+  },
+  "confusion": [
+    "❌ 'P–V graph is a straight line for a gas.' ✅ 'It is a hyperbola: a straight line would mean P + V = constant, which violates Boyle's law ($PV=$ constant).'",
+    "❌ 'Compressing a gas at constant T lowers its pressure.' ✅ 'Compression reduces V and raises P; temperature must be held constant for Boyle's law to hold.'",
+    "❌ 'All isotherms coincide.' ✅ 'Higher temperature gives an outward-shifted hyperbola because $PV=nRT$ grows with T.'"
+  ],
+  "keyPoints": [
+    "Boyle's law: $PV=$ constant at constant T.",
+    "P–V isotherm is a rectangular hyperbola.",
+    "Plot of P vs 1/V is a straight line through the origin."
+  ],
+  "importantStatements": [
+    "$P_1V_1=P_2V_2$",
+    "$PV=nRT$ at constant T gives $PV=$ constant"
+  ],
+  "formulas": [
+    "$P=\\dfrac{k}{V},\\ k=nRT$"
+  ],
+  "practiceQuestions": [
+    "A gas at 150 kPa occupies 3 dm³; find its pressure at 4.5 dm³ at the same T.",
+    "At what volume does the pressure reach 250 kPa for k = 200 kPa·dm³?",
+    "Sketch how the isotherm changes if temperature doubles."
+  ],
+  "summary": "At constant temperature pressure varies inversely with volume, so every Boyle isotherm is a hyperbola with PV constant along it."
+}

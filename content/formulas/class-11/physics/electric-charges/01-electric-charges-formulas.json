@@ -1,0 +1,30 @@
+{
+  "title": "Formula Sheet — Electric Charges",
+  "unitSlug": "electric-charges",
+  "notes": [
+    "- **Quantisation:** $q=ne$, $e=1.6\\times10^{-19}$ C; number of electrons $n=q/e$.",
+    "- **Coulomb's law (vacuum):** $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^{2}}=k\\dfrac{q_1q_2}{r^{2}}$, $k=9\\times10^{9}$ N m² C⁻².",
+    "- **Permittivity:** $\\varepsilon_0=8.854\\times10^{-12}$ C² N⁻¹ m⁻²; $\\varepsilon=\\varepsilon_0\\varepsilon_r$; $\\varepsilon_r=\\dfrac{F_{\\rm vac}}{F_{\\rm med}}$.",
+    "- **Medium:** $F_{\\rm med}=\\dfrac{1}{4\\pi\\varepsilon_0\\varepsilon_r}\\dfrac{q_1q_2}{r^{2}}$.",
+    "- **Superposition:** $\\vec F_{\\rm net}=\\vec F_1+\\vec F_2+\\ldots$; components $F_x=\\sum F_i\\cos\\theta_i$, $F_y=\\sum F_i\\sin\\theta_i$.",
+    "- **Equilibrium of a third charge:** $\\dfrac{q_1}{x^{2}}=\\dfrac{q_2}{(d-x)^{2}}$ (like charges, between).",
+    "- **Charge density:** $\\sigma=\\dfrac qA$ (C m⁻²), $\\lambda=\\dfrac qL$ (C m⁻¹).",
+    "- **Ratio of forces:** $\\dfrac{F_1}{F_2}=\\dfrac{q_1q_2}{r_1^{2}}\\cdot\\dfrac{r_2^{2}}{q_1'q_2'}$."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$q=ne$",
+    "$F_{\\rm med}=\\dfrac{F_{\\rm vac}}{\\varepsilon_r}$",
+    "$k=\\dfrac{1}{4\\pi\\varepsilon_0}$"
+  ],
+  "keyPoints": [
+    "Coulomb's law is inverse-square and depends only on the charges and their separation.",
+    "Charge is always a multiple of e.",
+    "Induction gives a charge opposite to the charging body."
+  ],
+  "confusion": [
+    "❌ 'Coulomb force acts only between charges in contact.' ✅ It acts at a distance through the field.",
+    "❌ 'ε_r < 1.' ✅ Relative permittivity is ≥ 1; for a medium F is always reduced.",
+    "❌ 'Charge can be created by friction.' ✅ Electrons are only transferred; the total charge is conserved."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Mass vs moles for a substance — direct proportionality line",
+  "unitSlug": "foundation-and-fundamentals",
+  "topicSlug": "mass-vs-moles-stoichiometry-line",
+  "topicTitle": "Mass–mole relationship (stoichiometry line)",
+  "relevance": 88,
+  "notes": [
+    "**Axes:** The x-axis shows moles of water (mol) and the y-axis shows mass in grams; each point plots a sample of $H_2O$.",
+    "**Shape/slope:** The graph is a straight line through the origin; its slope equals the molar mass of $H_2O$ ($18\\ g\\,mol^{-1}$), because $m=n\\times M$.",
+    "**Worked read:** At $n=2\\ mol$ the line gives $m=2\\times18=36\\ g$; conversely 90 g corresponds to $n=\\dfrac{90}{18}=5\\ mol$.",
+    "**Why it matters:** The constant slope lets NEB numericals be solved by simple ratio: double the moles, double the mass — the mole concept in one line."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Mass of water vs number of moles",
+    "xLabel": "Number of moles of $H_2O$",
+    "yLabel": "Mass of $H_2O$",
+    "xUnit": "mol",
+    "yUnit": "g",
+    "curve": { "type": "straight line through origin, slope = molar mass (18 g/mol)" },
+    "peak": { "x": 5, "y": 90, "label": "5 mol of water has mass 90 g (90/18 = 5)" },
+    "points": [
+      { "x": 0.5, "y": 9 },
+      { "x": 1, "y": 18 },
+      { "x": 1.5, "y": 27 },
+      { "x": 2, "y": 36 },
+      { "x": 3, "y": 54 },
+      { "x": 4, "y": 72 },
+      { "x": 5, "y": 90 }
+    ]
+  },
+  "confusion": [
+    "❌ 'The line curves because mass grows faster than moles.' ✅ 'Mass is directly proportional to moles ($m=nM$), so the graph is a straight line through the origin.'",
+    "❌ 'The slope gives Avogadro's number.' ✅ 'The slope equals the molar mass (18 for water); $N_A$ converts moles to number of particles, not to mass.'",
+    "❌ 'Different substances give the same line as water.' ✅ 'Each substance has its own slope equal to its molar mass — $O_2$ (32) is steeper than $H_2O$ (18).'"
+  ],
+  "keyPoints": [
+    "$m = n \\times M$ — mass equals moles times molar mass.",
+    "Straight line through origin; slope = molar mass.",
+    "Steeper slope means a heavier molar mass."
+  ],
+  "importantStatements": [
+    "$1\\ \\text{mol} = 6.022\\times10^{23}\\ \\text{particles}$",
+    "$m = n \\times M$"
+  ],
+  "formulas": [
+    "$n=\\dfrac{m}{M}$",
+    "$N = n\\times 6.022\\times10^{23}$"
+  ],
+  "practiceQuestions": [
+    "Using the same line method, what mass corresponds to 2.5 mol of $CO_2$ (M = 44 g/mol)?",
+    "A straight mass–mole line has slope 32. Which substance is it plotting?",
+    "From the graph, read the mass at 3.5 mol and verify by calculation."
+  ],
+  "summary": "Mass vs moles is a straight line through the origin whose slope is the molar mass, the simplest expression of the mole concept."
+}

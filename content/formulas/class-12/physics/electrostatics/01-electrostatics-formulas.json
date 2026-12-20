@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Electrostatics (Class 12)",
+  "unitSlug": "electrostatics",
+  "notes": [
+    "- **Coulomb's law:** $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^{2}}$; $k=9\\times10^{9}$; medium $F/\\varepsilon_r$.",
+    "- **Field:** $E=kq/r^{2}$; line charge $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r}$; sheet $E=\\dfrac{\\sigma}{2\\varepsilon_0}$; conducting plate $E=\\dfrac{\\sigma}{\\varepsilon_0}$; $E=V/d$.",
+    "- **Potential:** $V=kq/r$; $V=\\sum V_i$; $U=kq_1q_2/r$; $E=-dV/dr$; $1\\ \\text{eV}=1.6\\times10^{-19}$ J.",
+    "- **Capacitance:** $C=q/V$; $C=\\dfrac{K\\varepsilon_0A}{d}$; series $\\dfrac1C=\\sum\\dfrac1{C_i}$; parallel $C=\\sum C_i$.",
+    "- **Energy:** $U=\\tfrac12qV=\\tfrac12CV^{2}=\\dfrac{q^{2}}{2C}$; $u=\\tfrac12\\varepsilon_0KE^{2}$.",
+    "- **Charge sharing:** $V_{\\rm common}=\\dfrac{C_1V_1+C_2V_2}{C_1+C_2}$; $\\Delta U=\\dfrac{C_1C_2(V_1-V_2)^{2}}{2(C_1+C_2)}$.",
+    "- **Dielectric slab of thickness t in a gap d:** $C=\\dfrac{\\varepsilon_0A}{d-t+t/K}$.",
+    "- **Field of a charged sphere:** $E=\\dfrac{kQ}{r^{2}}$ ($r\\ge R$), $0$ inside; surface $\\sigma=\\dfrac{Q}{4\\pi R^{2}}$."
+  ],
+  "formulas": [
+    "$F=k\\dfrac{q_1q_2}{r^{2}}$",
+    "$E=\\dfrac{kq}{r^{2}}$, $V=\\dfrac{kq}{r}$",
+    "$C=\\dfrac{\\varepsilon_0 A}{d}\\ (\\times K)$",
+    "$U=\\tfrac12CV^{2}$",
+    "$\\Phi=\\dfrac{q_{\\rm enc}}{\\varepsilon_0}$"
+  ],
+  "keyPoints": [
+    "Potential is scalar; field is vector.",
+    "Dielectric raises C by K and lowers the internal field by K.",
+    "Inside a conductor E = 0 and V = constant."
+  ],
+  "confusion": [
+    "❌ 'F = kq₁q₂/r² in any medium.' ✅ Divide by ε_r for a medium.",
+    "❌ 'U = ½CV.' ✅ U = ½CV² (or ½qV).",
+    "❌ 'Series capacitance is larger.' ✅ Series gives a smaller equivalent."
+  ]
+}

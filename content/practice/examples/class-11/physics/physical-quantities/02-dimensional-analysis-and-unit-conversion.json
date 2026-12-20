@@ -1,0 +1,17 @@
+{
+  "title": "Worked examples — dimensional analysis and unit conversion",
+  "unitSlug": "physical-quantities",
+  "topicSlug": "dimensions-and-uses-of-dimensional-analysis",
+  "topicTitle": "Dimensions and uses of dimensional analysis",
+  "relevance": 92,
+  "notes": [
+    "**Working principle (homogeneity):** every term of a physically correct equation has the same dimensions, $[M^aL^bT^c]$. Dimensionless quantities (angle, strain, refractive index) have $a=b=c=0$.",
+    "**Q1. Check the dimensional correctness of the time period of a simple pendulum, $T=2\\pi\\sqrt{l/g}$.**\n**LHS →** $[T]$.\n**RHS →** $\\sqrt{\\dfrac{[L]}{[LT^{-2}]}}=\\sqrt{[T^{2}]}=[T]$.\n**Answer →** LHS $=$ RHS, so the equation is **dimensionally correct**. Note that the dimensionless constant $2\\pi$ cannot be found by dimensional analysis.",
+    "**Q2. Find the dimensions of Planck's constant $h$ from $E=h\\nu$.**\n$h=\\dfrac{E}{\\nu}=\\dfrac{[ML^{2}T^{-2}]}{[T^{-1}]}=\\mathbf{[ML^{2}T^{-1}]}$ (equivalently $\\text{J s} = \\text{kg m}^{2}\\text{s}^{-1}$).\nUseful extras: $G=[M^{-1}L^{3}T^{-2}]$, $R$ (gas constant) $=[ML^{2}T^{-2}\\text{mol}^{-1}K^{-1}]$, $\\mu_0=[MLT^{-2}A^{-2}]$.",
+    "**Q3. Convert (a) $1\\ \\text{N}$ into dyne and (b) $1\\ \\text{J}$ into erg.**\n$1\\ \\text{N}=1\\ \\text{kg m s}^{-2}=(10^{3}\\ \\text{g})(10^{2}\\ \\text{cm})\\text{s}^{-2}=\\mathbf{10^{5}\\ \\text{dyne}}$.\n$1\\ \\text{J}=1\\ \\text{N m}=10^{5}\\ \\text{dyne}\\times10^{2}\\ \\text{cm}=\\mathbf{10^{7}\\ \\text{erg}}$.\n**Method →** $n_2 = n_1\\left[\\dfrac{M_1}{M_2}\\right]^{a}\\left[\\dfrac{L_1}{L_2}\\right]^{b}\\left[\\dfrac{T_1}{T_2}\\right]^{c}$.",
+    "**Q4. Using dimensions, show that the time period of a simple pendulum is $T=k\\sqrt{l/g}$.**\nLet $T\\propto l^{a}g^{b}m^{c}$; then $[T]=[L]^{a}[LT^{-2}]^{b}[M]^{c}=[M^{c}L^{a+b}T^{-2b}]$.\nComparing powers: $c=0$; $a+b=0$; $-2b=1\\Rightarrow b=-\\tfrac12$, $a=\\tfrac12$. Hence $T\\propto\\sqrt{l/g}$, i.e. $T=k\\sqrt{l/g}$ where $k=2\\pi$ is found experimentally.",
+    "**Q5. A student writes $s=ut+2at^{2}$ and claims it must be right because it is dimensionally correct. Comment.**\n$[L]=[LT^{-1}][T]$ and $[LT^{-2}][T^{2}]=[L]$ — both terms are lengths, so the equation is *dimensionally correct but physically wrong* (the correct coefficient is $\\tfrac12$). **Dimensional analysis cannot determine dimensionless numerical constants.**"
+  ],
+  "type": "example",
+  "order": 2
+}

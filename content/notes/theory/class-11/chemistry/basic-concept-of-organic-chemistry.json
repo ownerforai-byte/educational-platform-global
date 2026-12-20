@@ -1,0 +1,58 @@
+{
+  "title": "Basic Concept of Organic Chemistry",
+  "confusion": [
+    "❌ 'Organic compounds can only come from living things.' ✅ 'Since Wöhler made urea from ammonium cyanate in 1828 ($NH_4CNO\\rightarrow NH_2CONH_2$), the vital-force theory is dead — organic compounds are made synthetically.'",
+    "❌ 'All carbon compounds are flammable, conducting solids.' ✅ 'States vary widely ($CH_4$ gas, $C_2H_5OH$ liquid, diamond/graphite solid); most are non-electrolytes and poor conductors.'",
+    "❌ 'Structural isomers have different formulae.' ✅ 'Isomers share the same molecular formula but differ in structure/arrangement — e.g. $C_4H_{10}$ gives n-butane and isobutane.'",
+    "❌ 'IUPAC naming depends on the smallest chain.' ✅ 'Select the longest continuous chain containing the principal functional group as the parent; number to give the functional group/substituents the lowest locants.'"
+  ],
+  "notes": [
+    "**Origin and scope of organic chemistry:** Organic chemistry studies compounds of carbon (hydrocarbons and their derivatives). Carbon's catenation (self-linking), tetravalency and strong C–C/C–H bonds give millions of compounds — vs ~10⁵ inorganic. Properties: covalent, low melting/boiling, mostly insoluble in water, combustible, slow reactions.",
+    "**Homologous series:** A family with the same general formula, differing by $-CH_2-$ (14 u), similar chemical properties and gradating physical properties. Alkanes $C_nH_{2n+2}$, alkenes $C_nH_{2n}$, alkynes $C_nH_{2n-2}$, alcohols $C_nH_{2n+1}OH$, acids $C_nH_{2n+1}COOH$.",
+    "**Isomerism and structural drawing:** Isomers differ in molecular formula same but arrangement — chain (n-butane/isobutane), position (1-propanol/2-propanol), functional (ethanol/dimethyl ether, both $C_2H_6O$) groups. Learn to draw all isomers of $C_4H_{10}$, $C_4H_8$, $C_3H_7Cl$.",
+    "**Covalent bonding in organic compounds:** Carbon shares 4 electrons: single (σ, free rotation, e.g. ethane), double (σ + π, rigid, e.g. ethene), triple (σ + 2π, linear, e.g. ethyne). Hybridisation: $sp^3$ (tetrahedral, 109.5°, alkanes), $sp^2$ (trigonal planar, 120°, alkenes), $sp$ (linear, 180°, alkynes).",
+    "**Functional groups and nomenclature:** Suffix/priority order: $-COOH$ > $-SO_3H$ > ester > acid halide > amide > nitrile > aldehyde ($-CHO$) > ketone ($C=O$) > alcohol ($-OH$) > amine ($-NH_2$) > alkene > alkyne. Prefixes: halogen ($X-$), nitro ($-NO_2$), alkyl (methyl, ethyl...).",
+    "**IUPAC rules workflow:** (1) find longest chain with the principal group; (2) number for lowest locants to principal group; (3) name substituents alphabetically with locants; (4) use di/tri for repeats; e.g. $CH_3CH(Cl)CH_2CH_3$ = 2-chlorobutane; $(CH_3)_2CHOH$ = propan-2-ol.",
+    "**Representations:** Molecular, structural (complete/condensed), and electron (dot/cross) formulae; ethanoic acid $CH_3COOH$ vs formic acid $HCOOH$ — same series, different chain length behaviour (acidic strength, solubility).",
+    "**Physical trend logic:** Boiling point rises with chain length (more van der Waals) and falls with branching (less surface contact); alcohols boil far above alkanes of similar mass due to H-bonding; solubility in water drops as the hydrophobic chain grows (methanol ∞ soluble, octanol barely)."
+  ],
+  "tables": [
+    {
+      "caption": "Common functional groups and suffixes used in IUPAC names",
+      "headers": ["Class", "Functional group", "Suffix/Prefix", "Example (IUPAC name)"],
+      "rows": [
+        ["Alcohol", "−OH", "−ol", "CH₃CH₂OH — ethanol"],
+        ["Aldehyde", "−CHO", "−al", "CH₃CHO — ethanal"],
+        ["Ketone", ">C=O", "−one", "CH₃COCH₃ — propanone"],
+        ["Carboxylic acid", "−COOH", "−oic acid", "CH₃COOH — ethanoic acid"],
+        ["Amine", "−NH₂", "−amine", "CH₃NH₂ — methanamine"]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Steps to name a branched organic compound by IUPAC",
+      "steps": [
+        "Identify the principal functional group and select the longest chain containing it.",
+        "Number the chain from the end nearer the principal group (lowest locants).",
+        "Name and number substituents alphabetically (ethyl before methyl).",
+        "Assemble: substituent prefixes + parent + suffix with locants, e.g. 2-methylbutan-1-ol."
+      ]
+    },
+    {
+      "label": "How to predict boiling-point order within an isomer set",
+      "steps": [
+        "Compare intermolecular forces first (H-bond > dipole > dispersion).",
+        "For same forces, longer/straighter chain = higher bp (more contact area).",
+        "Branching lowers bp by reducing surface contact.",
+        "Order examples: 1-butanol > 2-butanol > isobutanol at same formula."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Structural formulae of butane isomers showing straight-chain and branched arrangements",
+      "searchQuery": "butane isomers structural formula"
+    }
+  ]
+}

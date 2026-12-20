@@ -1,0 +1,36 @@
+{
+  "title": "Vector Algebra (XII) — Overview Notes",
+  "unitSlug": "vector-algebra",
+  "topicSlug": "dot-product-scalar-product-and-its-applications",
+  "topicTitle": "Dot product (scalar product) and its applications",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** vectors do algebra like numbers EXCEPT multiplication splits into two products: dot (scalar output, measures alignment) and cross (vector output, measures perpendicular spread). Triple products then measure volume and resolve nested products.",
+    "**Dot product = projection machine:** $\\vec a\\cdot\\vec b = |\\vec a||\\vec b|\\cos\\theta$ answers angle, perpendicularity, projection and work questions. In components it is just the sum of products.",
+    "**Cross product = area & rotation machine:** magnitude is the parallelogram area, direction the right-hand normal; it answers torque, angular momentum, normals and coplanarity (combined with dot).",
+    "**Determinant memory aid:** both products are 2×2/3×3 determinants; the cross product is the determinant with $\\hat i, \\hat j, \\hat k$ in the first row.",
+    "**Applications:** work (dot), torque and angular momentum (cross), area of triangle (half cross magnitude), volume of parallelepiped (triple product), coplanarity tests.",
+    "**Geometry payoff:** lines and planes in 3-D are one vector each (direction, normal) plus one point: $\\vec r = \\vec a + t\\vec d$ and $\\vec r\\cdot\\vec n = d$ feed directly into the next chapter (3-D geometry).",
+    "**Where it connects:** class 11 vectors (dependence and combinations) are the foundations; this chapter adds the products, and 3-D geometry consumes them."
+  ],
+  "confusion": [
+    "Dot zero ⇔ perpendicular; cross zero ⇔ parallel. Keep them straight.",
+    "Projection of $\\vec a$ on $\\vec b$ is $\\frac{\\vec a\\cdot\\vec b}{|\\vec b|}$, not $\\frac{\\vec a\\cdot\\vec b}{|\\vec a|}$.",
+    "Cross product is anticommutative: $\\vec a \\times \\vec b = -\\vec b \\times \\vec a$; the order matters for direction.",
+    "Triple product zero means coplanar, not 'zero volume of all products'."
+  ],
+  "practice": [
+    "Angle between $(1,2,2)$ and $(2,−1,2)$; check perpendicularity of some pair.",
+    "Find the area of the triangle with vertices $A(1,1,1)$, $B(2,3,4)$, $C(4,1,2)$ via $\\frac12|\\vec{AB}\\times\\vec{AC}|$.",
+    "Volume of the parallelepiped on $(1,0,1)$, $(0,1,1)$, $(1,1,0)$ by the triple product.",
+    "Check coplanarity of $(1,2,3)$, $(2,1,1)$, $(5,3,7)$ (compare with the class-11 example).",
+    "Force $(2,−1,3)$ N moves a body through $(4,0,−1)$ m: compute the work.",
+    "Torque about the origin of force $(1,2,1)$ acting at point $(0,1,2)$.",
+    "Simplify $\\vec a \\times (\\vec b \\times \\vec c) + \\vec b \\times (\\vec c \\times \\vec a) + \\vec c \\times (\\vec a \\times \\vec b)$ (Jacobi identity → $\\vec 0$)."
+  ],
+  "universalFacts": [
+    "$|\\vec a \\times \\vec b|^2 + (\\vec a\\cdot\\vec b)^2 = |\\vec a|^2|\\vec b|^2$ (Lagrange identity).",
+    "The triple product equals the determinant of components, so all determinant properties transfer.",
+    "If $\\vec a, \\vec b, \\vec c$ are mutually perpendicular unit vectors, they form a basis (orthonormal triad)."
+  ]
+}

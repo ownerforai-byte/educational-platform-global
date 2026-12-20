@@ -1,0 +1,155 @@
+{
+  "title": "Modern Physics — Photoelectric Effect, Matter Waves, Bohr Atom, Nucleus, Semiconductors and Logic Gates",
+  "confusion": [
+    "❌ 'The photoelectric current depends on the frequency of light.' ✅ At a fixed intensity, saturation current depends on intensity; the stopping potential (energy) depends on frequency.",
+    "❌ 'Light of any frequency can cause the photoelectric effect if it is intense enough.' ✅ Below the threshold frequency ν₀ no emission occurs however intense the light.",
+    "❌ 'Bohr's model works for all atoms.' ✅ Only for hydrogen-like (one-electron) atoms; it fails for multi-electron atoms.",
+    "❌ 'A transistor amplifies current by creating charge.' ✅ It controls a large collector current by a small base current (current-controlled device) — charge is conserved.",
+    "❌ 'A NAND gate is formed by AND then NOT.' ✅ Yes — but NOR is OR followed by NOT; both are universal gates."
+  ],
+  "notes": [
+    "**Photoelectric effect:** light of frequency ν incident on a metal ejects electrons instantly. Einstein: a photon of energy $h\\nu$ is absorbed by one electron; part (work function φ) frees it, the rest is kinetic energy: $h\\nu=\\phi+\\tfrac12mv^{2}_{\\max}$. **Threshold frequency** $\\nu_0=\\dfrac\\phi h$; **stopping potential** $eV_0=h\\nu-\\phi$; the graph of $V_0$ against ν is a straight line of slope $\\dfrac he$, giving h. Photoelectric current ∝ intensity and independent of frequency at fixed intensity.",
+    "**De Broglie matter waves:** every moving particle has an associated wavelength $\\lambda=\\dfrac hp=\\dfrac{h}{mv}$; for an electron accelerated through V, $\\lambda=\\dfrac{h}{\\sqrt{2meV}}\\approx\\dfrac{12.27}{\\sqrt{V}}\\ \\text{\\AA}$. Confirmed by the Davisson–Germer electron diffraction experiment.",
+    "**Bohr atom (hydrogen):** angular momentum is quantised ($mvr=\\dfrac{nh}{2\\pi}$); the electron orbits the nucleus under the Coulomb force: radius $r_n=0.53n^{2}\\ \\text{\\AA}$, energy $E_n=-\\dfrac{13.6}{n^{2}}$ eV, and spectral lines from transitions $h\\nu=E_2-E_1$. Series: Lyman (UV, n→1), Balmer (visible, n→2), Paschen (IR, n→3); Rydberg formula $\\dfrac1\\lambda=R\\left(\\dfrac1{n_1^{2}}-\\dfrac1{n_2^{2}}\\right)$, R = 1.097 × 10⁷ m⁻¹.",
+    "**Nucleus:** R ∝ A^{1/3}; mass defect and binding energy BE = Δm c²; BE/A peaks at 8.8 MeV near Fe-56; **fission** of heavy nuclei (~200 MeV per fission) and **fusion** of light nuclei (D + T → ⁴He + n + 17.6 MeV) both release energy. Radioactive decay: $N=N_0e^{-\\lambda t}$, $T_{1/2}=\\dfrac{0.693}{\\lambda}$.",
+    "**Semiconductors:** intrinsic and extrinsic (n-type with pentavalent donors, p-type with trivalent acceptors); the **p-n junction** has a depletion layer and a barrier potential (0.7 V Si, 0.3 V Ge); forward bias conducts, reverse bias blocks — the **diode** (rectification). The **transistor** (npn or pnp) has emitter, base and collector; a small base current controls a large collector current: $\\beta=\\dfrac{I_C}{I_B}$, and the configurations are CB, CE (used for amplification) and CC (emitter follower).",
+    "**Logic gates:** Boolean operations on 0/1 inputs. **AND:** $Y=A\\cdot B$; **OR:** $Y=A+B$; **NOT:** $Y=\\bar A$; **NAND:** $\\overline{A\\cdot B}$; **NOR:** $\\overline{A+B}$. Truth tables: AND gives 1 only when both inputs are 1; OR gives 1 when either is 1. **NAND and NOR are universal** — any gate can be built from them.",
+    "**Lasers and other modern devices:** stimulated emission and population inversion give coherent, monochromatic, highly directional light (He–Ne, ruby, semiconductor lasers); applications — communication, surgery, cutting, CDs."
+  ],
+  "tables": [
+    {
+      "caption": "Photoelectric quantities",
+      "headers": [
+        "Quantity",
+        "Relation",
+        "Depends on"
+      ],
+      "rows": [
+        [
+          "Threshold frequency",
+          "ν₀ = φ/h",
+          "metal only"
+        ],
+        [
+          "Max KE",
+          "½mv² = hν − φ",
+          "frequency, not intensity"
+        ],
+        [
+          "Stopping potential",
+          "eV₀ = hν − φ",
+          "frequency"
+        ],
+        [
+          "Photo-current",
+          "∝ intensity",
+          "intensity (above ν₀)"
+        ],
+        [
+          "Slope of V₀–ν graph",
+          "h/e",
+          "universal constant"
+        ]
+      ]
+    },
+    {
+      "caption": "Logic gates and their truth tables",
+      "headers": [
+        "Gate",
+        "Expression",
+        "Output"
+      ],
+      "rows": [
+        [
+          "AND",
+          "Y = A·B",
+          "1 only if A = B = 1"
+        ],
+        [
+          "OR",
+          "Y = A + B",
+          "0 only if A = B = 0"
+        ],
+        [
+          "NOT",
+          "Y = Ā",
+          "inverts the input"
+        ],
+        [
+          "NAND",
+          "Y = (A·B)‾",
+          "0 only if A = B = 1"
+        ],
+        [
+          "NOR",
+          "Y = (A + B)‾",
+          "1 only if A = B = 0"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a photoelectric numerical",
+      "steps": [
+        "Convert the wavelength to frequency: ν = c/λ.",
+        "Work function φ in eV → joules (×1.6 × 10⁻¹⁹).",
+        "Einstein equation: ½mv²max = hν − φ; stopping potential V₀ = (hν − φ)/e.",
+        "Threshold: ν₀ = φ/h; λ₀ = hc/φ."
+      ]
+    },
+    {
+      "label": "Use Bohr's model for a hydrogen transition",
+      "steps": [
+        "Energy of level n: E_n = −13.6/n² eV.",
+        "Photon energy hν = E_n₂ − E_n₁; wavelength λ = hc/ΔE = 1242/ΔE(eV) nm.",
+        "Check the series: to n = 1 Lyman (UV), n = 2 Balmer (visible), n = 3 Paschen (IR).",
+        "Ionisation energy from n = 1 is 13.6 eV."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Photoelectric effect — stopping potential graph against frequency",
+      "searchQuery": "photoelectric effect stopping potential vs frequency graph class 12"
+    },
+    {
+      "caption": "Bohr model energy levels and spectral transitions of hydrogen",
+      "searchQuery": "Bohr hydrogen energy level diagram spectral series class 12"
+    },
+    {
+      "caption": "p-n junction diode and npn transistor symbol and biasing",
+      "searchQuery": "p-n junction diode transistor npn diagram class 12"
+    }
+  ],
+  "keyPoints": [
+    "hν = φ + ½mv²max; eV₀ = hν − φ; slope of V₀–ν graph = h/e.",
+    "λ = h/p = h/mv (de Broglie).",
+    "E_n = −13.6/n² eV; r_n = 0.53n² Å; 1/λ = R(1/n₁² − 1/n₂²).",
+    "BE = Δm c²; BE/A peaks at 8.8 MeV near Fe-56.",
+    "NAND and NOR are universal gates."
+  ],
+  "formulas": [
+    "$h\\nu=\\phi+\\tfrac12mv^{2}_{\\max}$",
+    "$eV_0=h\\nu-\\phi$; $\\nu_0=\\dfrac\\phi h$",
+    "$\\lambda=\\dfrac hp=\\dfrac{h}{mv}$",
+    "$E_n=-\\dfrac{13.6}{n^{2}}\\ \\text{eV}$, $r_n=0.53n^{2}\\ \\text{\\AA}$",
+    "$\\dfrac1\\lambda=R\\left(\\dfrac1{n_1^{2}}-\\dfrac1{n_2^{2}}\\right)$",
+    "$BE=\\Delta m c^{2}$; $T_{1/2}=\\dfrac{0.693}{\\lambda}$",
+    "$\\beta=\\dfrac{I_C}{I_B}$ (transistor)"
+  ],
+  "examples": [
+    "Light of 400 nm on a metal with φ = 2.0 eV: hν = 1242/400 = 3.1 eV; KE_max = 1.1 eV; V₀ = 1.1 V.",
+    "Threshold wavelength for φ = 2.0 eV: λ₀ = 1242/2.0 = 621 nm.",
+    "de Broglie wavelength of an electron accelerated through 100 V: λ = 12.27/√100 = 1.23 Å.",
+    "Energy levels: n = 2 → n = 1 transition gives ΔE = 10.2 eV → λ = 1242/10.2 = 122 nm (Lyman UV).",
+    "n = 3 → n = 2 gives ΔE = 1.89 eV → λ = 657 nm (Hα in the Balmer series)."
+  ],
+  "mcqs": [
+    "The photoelectric current depends on: (a) frequency only (b) intensity (c) work function (d) the stopping potential — Answer: (b).",
+    "The de Broglie wavelength of a particle of mass m and speed v is: (a) hmv (b) h/(mv) (c) mv/h (d) hv/m — Answer: (b).",
+    "The energy of the electron in the nth Bohr orbit of hydrogen is proportional to: (a) n (b) n² (c) 1/n² (d) 1/n — Answer: (c).",
+    "Which logic gate is universal? (a) AND (b) OR (c) NAND (d) NOT — Answer: (c).",
+    "The barrier potential of a silicon p-n junction is about: (a) 0.3 V (b) 0.7 V (c) 1.1 V (d) 5 V — Answer: (b)."
+  ]
+}

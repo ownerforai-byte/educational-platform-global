@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Communication Systems (Class 12, NEB numericals)",
+  "unitSlug": "communication-systems",
+  "notes": [
+    "**Q1.** A 10 kHz audio signal modulates a 1.0 MHz carrier. Find the sideband frequencies and the bandwidth.\n**Answer:** sidebands at $1.0\\ \\text{MHz}\\pm10\\ \\text{kHz}$ = 1.010 MHz and 0.990 MHz; bandwidth $=2f_m=\\mathbf{20\\ \\text{kHz}}$.",
+    "**Q2.** The carrier amplitude is 15 V and the modulating amplitude 6 V. Find the modulation index and the maximum and minimum amplitudes of the AM wave.\n**Answer:** $\\mu=\\dfrac{6}{15}=0.4$; $A_{\\max}=15(1+0.4)=\\mathbf{21\\ \\text{V}}$; $A_{\\min}=15(1-0.4)=\\mathbf{9\\ \\text{V}}$.",
+    "**Q3.** An AM wave has a modulation index of 0.6 with a carrier amplitude of 10 V. Find A_m.\n**Answer:** $A_m=\\mu A_c=0.6\\times10=\\mathbf{6\\ \\text{V}}$.",
+    "**Q4.** An FM station has a frequency deviation of 75 kHz and a modulating frequency of 15 kHz. Find the modulation index and the bandwidth.\n**Answer:** $\\mu_f=\\dfrac{75}{15}=5$; $\\text{BW}=2(75+15)=\\mathbf{180\\ \\text{kHz}}$.",
+    "**Q5.** Find the required minimum antenna length for a 200 kHz carrier.\n**Answer:** $\\lambda=\\dfrac{3\\times10^{8}}{2\\times10^{5}}=1500$ m; $l\\ge\\dfrac\\lambda4=\\mathbf{375\\ \\text{m}}$.",
+    "**Q6.** Find the antenna length needed for a 200 MHz TV signal.\n**Answer:** $\\lambda=1.5$ m; $l_{\\min}=\\mathbf{0.375\\ \\text{m}}$.",
+    "**Q7.** A TV tower is 150 m high. Find the line-of-sight range to the horizon ($R=6.4\\times10^{6}$ m).\n**Answer:** $d=\\sqrt{2Rh}=\\sqrt{2\\times6.4\\times10^{6}\\times150}=\\mathbf{4.38\\times10^{4}\\ \\text{m}=43.8\\ \\text{km}}$.",
+    "**Q8.** Find the bandwidth of an AM signal whose highest modulating frequency is 7.5 kHz.\n**Answer:** $2\\times7.5=\\mathbf{15\\ \\text{kHz}}$.",
+    "**Q9.** Two towers of heights 100 m and 64 m communicate. Find the maximum range ($R = 6.4\\times10^{6}$ m).\n**Answer:** $d=\\sqrt{2Rh_1}+\\sqrt{2Rh_2}=35.8+28.6=\\mathbf{64.4\\ \\text{km}}$.",
+    "**Q10.** A carrier of 100 MHz is frequency modulated with a 1 kHz tone; the deviation is 25 kHz. Find the bandwidth.\n**Answer:** $2(25+1)=\\mathbf{52\\ \\text{kHz}}$."
+  ],
+  "confusion": [
+    "❌ 'Bandwidth of AM = f_m.' ✅ It is 2f_m because there are two sidebands.",
+    "❌ 'Modulation index can be any value in AM.' ✅ μ ≤ 1 in AM; over-modulation distorts.",
+    "❌ 'Forgetting to convert kHz to Hz when computing λ.' ✅ Convert f to Hz before λ = c/f."
+  ],
+  "keyPoints": [
+    "AM bandwidth = 2f_m; sidebands at f_c ± f_m.",
+    "μ = A_m/A_c ≤ 1 for AM.",
+    "FM bandwidth ≈ 2(Δf + f_m); range d = √(2Rh)."
+  ],
+  "formulas": [
+    "$\\mu=\\dfrac{A_m}{A_c}$",
+    "$\\text{BW}_{\\rm AM}=2f_m$",
+    "$\\text{BW}_{\\rm FM}=2(\\Delta f+f_m)$",
+    "$d=\\sqrt{2Rh}$"
+  ],
+  "practiceQuestions": [
+    "A 1.2 MHz carrier is modulated by 4 kHz audio — find the sidebands and bandwidth.",
+    "Why is FM preferred for high-quality music broadcasting?",
+    "Find the minimum antenna height for a 3 MHz signal."
+  ],
+  "examNotes": [
+    "State the modulation type and the relevant formula before substituting.",
+    "Draw the AM envelope or the propagation diagram where asked."
+  ],
+  "summary": "Ten NEB-style numericals on modulation index, sidebands, bandwidth, propagation range and antenna length."
+}

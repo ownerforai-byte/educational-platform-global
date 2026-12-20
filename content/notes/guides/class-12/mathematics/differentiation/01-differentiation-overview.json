@@ -1,0 +1,37 @@
+{
+  "title": "Differentiation (XII) — Overview Notes",
+  "unitSlug": "differentiation",
+  "topicSlug": "rules-of-differentiation",
+  "topicTitle": "Rules of differentiation: product rule, quotient rule, chain rule",
+  "relevance": 100,
+  "notes": [
+    "**The unit in one line:** one definition (limit of difference quotient) generates all rules: power, product, quotient, chain, implicit, parametric, logarithmic, higher order, and then the applications (tangents, monotonicity, extrema, rates).",
+    "**Rules hierarchy:** every derivative you meet reduces to the basic table plus the chain rule. Product and quotient rules handle combinations; chain rule handles nesting; implicit/parametric/logarithmic handle functions not given as $y = f(x)$.",
+    "**Logarithmic differentiation:** the universal escape hatch for products of many factors and $u(x)^{v(x)}$: take logs, differentiate, multiply back.",
+    "**Higher order & Leibniz:** $y''$ is the derivative of $y'$; for a product of $n$th derivatives use $\\sum\\binom{n}{r}u^{(n-r)}v^{(r)}$.",
+    "**Geometry:** derivative = slope; tangent/normal pair with negative reciprocal slopes; sign of $f'$ decides monotonicity; sign of $f''$ concavity; both together classify extrema.",
+    "**Applications:** rate of change (velocity, marginal cost), approximation $\\Delta y \\approx f'\\Delta x$, error propagation, and optimisation word problems (maximise area/volume/minimise cost) that are standard NEB long questions.",
+    "**Where it leads:** integration reverses it; differential equations use it; the same tests decide curve shapes in the lab visualisations."
+  ],
+  "confusion": [
+    "Differentiate from the outside in (chain rule), never from the inside out.",
+    "For parametric second derivatives divide by $dx/dt$ again; forgetting is the most common board error.",
+    "At a point where $f'$ is undefined still check for an extremum (e.g. $|x|$ at 0).",
+    "$f''(a) = 0$ is NOT an inflection automatically: check sign change of $f''$."
+  ],
+  "practice": [
+    "Differentiate $y = x^2 \\sin x$, $y = \\frac{x}{\\ln x}$ and $y = \\sin^{-1}(2x)$.",
+    "Find $\\frac{dy}{dx}$ for $x^{2/3} + y^{2/3} = a^{2/3}$ and for $x = a(\\theta - \\sin\\theta)$, $y = a(1 - \\cos\\theta)$.",
+    "Differentiate $y = x^x$ and $y = (\\sin x)^x$ by taking logs.",
+    "Find the nth derivative of $e^x \\sin x$-style products by Leibniz (e.g. $x^2 e^x$).",
+    "Find the tangent and normal to $y = x^3 - 3x$ at $x = 1$.",
+    "Locate and classify all extrema of $f(x) = x^3 - 6x^2 + 9x + 1$ on $[-1, 5]$.",
+    "Radius of a circle grows at 2 cm/s: how fast is the area growing when $r = 5$?",
+    "Use approximation to estimate $\\sqrt{36.6}$ from $f(x) = \\sqrt x$ at $x = 36$."
+  ],
+  "universalFacts": [
+    "Differentiability at a point forces continuity there, and differentiability on an interval forces continuity on it.",
+    "If $f$ is increasing and differentiable then $f' \\ge 0$ (equality may hold at isolated points, e.g. $x^3$ at 0).",
+    "Rolle's theorem (a corollary of these ideas): $f$ continuous on $[a,b]$, differentiable, $f(a) = f(b)$ ⇒ some $c$ with $f'(c) = 0$."
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guides } from "@/lib/platform-content";
+import { guides, helpItems } from "@/lib/platform-content";
 import { GET as llmsTxt } from "@/app/llms.txt/route";
 import { GET as llmsFullTxt } from "@/app/llms-full.txt/route";
 import { GET as rssFeed } from "@/app/rss.xml/route";
@@ -43,14 +43,24 @@ describe("public study journal (GEO content)", () => {
     for (const guide of guides) {
       expect(text, `llms.txt missing ${guide.slug}`).toContain(`/blog/${guide.slug}`);
     }
+    expect(text).toContain("100 sparks");
     expect(text).toContain("/llms-full.txt");
     expect(text).toContain("/rss.xml");
+  });
+
+  it("highlights the 100-spark referral program for Veer AI and content in help FAQs", () => {
+    const referralFaq = helpItems.find((item) => /referral program/i.test(item.question));
+    expect(referralFaq).toBeDefined();
+    expect(referralFaq?.answer).toContain("100 sparks");
+    expect(referralFaq?.answer).toContain("Veer AI");
+    expect(referralFaq?.answer).not.toMatch(/subjective|understanding|objective/i);
   });
 
   it("llms-full.txt carries the complete plain-text corpus", async () => {
     const response = llmsFullTxt();
     expect(response.headers.get("content-type")).toContain("text/plain");
     const text = await response.text();
+    expect(text).toContain("100 sparks");
     for (const guide of guides) {
       expect(text, `llms-full.txt missing body of ${guide.slug}`).toContain(guide.description);
       expect(text).toContain(`/blog/${guide.slug}`);

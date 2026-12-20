@@ -1,5 +1,8 @@
 import { Router, Request, Response } from "express";
+import { existsSync } from "fs";
 import { readFile } from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 import { resolveDataPath } from "../../utils/paths";
 import { serverError } from "../../middleware/error-handler";
 import { requireAuth, requireTier } from "../../middleware/auth";
@@ -11,12 +14,14 @@ import { cursorPage, parseCursorPagination } from "./pagination.js";
 import { coordsOf, lineCountOf, loadContentManifest, notesOf, safeContentPath, titleOf } from "./manifest.js";
 
 /**
- * GET /api/mobile/formulas?class=&subject=&unit=&limit=&cursor= — the formula
- * sheet catalog for the native formula reader (parity plan §2, batch P1).
+ * GET /api/mobile/formulas?class=&subject=&unit=&limit=&cursor= — the unified,
+ * syllabus-ordered formula sheet catalog across all 6 subjects and Class 11/12.
  *
- * REUSE: reads the same generated content manifest the website's formula
- * sheets build from (frontend/features/formulas/) — `formulas/**` entries,
- * one sheet per syllabus unit, each carrying its formula lines.
+ * REUSE: reads the bundled `data/formulas-catalog.json` snapshot built by
+ * `scripts/build/build-formulas-catalog.mjs` (copied into `dist/` on build so
+ * Render serves all Class 11 + 12 formulas directly with zero external disk
+ * dependency on `content/`). Falls back to `content/manifest.json` when the
+ * snapshot is absent or when running against test fixtures.
  *
  * ACCESS: the website registers /formulas at minLevel "plus"
  * (frontend/lib/core/navigation.ts) — mirrored here with requireAuth +
@@ -24,8 +29,6 @@ import { coordsOf, lineCountOf, loadContentManifest, notesOf, safeContentPath, t
  *
  * Detail: GET /api/mobile/formulas/file?path=formulas/… returns one sheet's
  * formula lines, path-validated to the formulas section.
- *
- * ADDITIVE: no existing route changes.
  */
 const PREFIX = "formulas/";
 
@@ -40,7 +43,69 @@ interface FormulaRow {
   formulaCount: number;
 }
 
+interface BundledFormulaEntry extends FormulaRow {
+  subjectName?: string;
+  unitOrder?: number;
+  unitTitle?: string;
+  formulas: string[];
+}
+
+let cachedBundled: BundledFormulaEntry[] | null = null;
+
+function isFixtureMode(): boolean {
+  const manifestPath = resolveDataPath("content", "manifest.json");
+  return /[/\\]fixtures[/\\]/i.test(manifestPath);
+}
+
+function bundledCatalogCandidates(): string[] {
+  const candidates: string[] = [];
+  try {
+    candidates.push(fileURLToPath(new URL("./data/formulas-catalog.json", import.meta.url)));
+  } catch {
+    // Non-file URL environments fall through to cwd candidates.
+  }
+  candidates.push(
+    path.join(process.cwd(), "lib", "dist", "api", "mobile", "data", "formulas-catalog.json"),
+    path.join(process.cwd(), "backend", "dist", "api", "mobile", "data", "formulas-catalog.json"),
+    path.join(process.cwd(), "backend", "src", "api", "mobile", "data", "formulas-catalog.json"),
+    path.join(process.cwd(), "src", "api", "mobile", "data", "formulas-catalog.json"),
+  );
+  return candidates;
+}
+
+async function loadBundledFormulasCatalog(): Promise<BundledFormulaEntry[] | null> {
+  if (isFixtureMode()) return null;
+  if (cachedBundled) return cachedBundled;
+  for (const candidate of bundledCatalogCandidates()) {
+    if (!existsSync(candidate)) continue;
+    try {
+      const raw = await readFile(candidate, "utf-8");
+      const parsed = JSON.parse(raw) as unknown;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        cachedBundled = parsed as BundledFormulaEntry[];
+        return cachedBundled;
+      }
+    } catch {
+      // Try next candidate.
+    }
+  }
+  return null;
+}
+
 async function loadCatalog(): Promise<FormulaRow[]> {
+  const bundled = await loadBundledFormulasCatalog();
+  if (bundled) {
+    // Preserve exact official NEB syllabus unit order from the generator.
+    return bundled.map((entry) => ({
+      id: entry.id,
+      class: entry.class,
+      subject: entry.subject,
+      unit: entry.unit,
+      title: entry.title,
+      formulaCount: entry.formulaCount,
+    }));
+  }
+
   const manifest = await loadContentManifest();
   const rows: FormulaRow[] = [];
   for (const entry of manifest) {
@@ -97,6 +162,26 @@ router.get("/file", requireAuth, requireTier("plus"), async (req: Request, res: 
       res.status(400).json({ ok: false, error: { code: "BAD_PATH", message: "path must stay under formulas/" } });
       return;
     }
+    const targetPath = segments.join("/");
+    const bundled = await loadBundledFormulasCatalog();
+    if (bundled) {
+      const entry = bundled.find((e) => e.id === targetPath);
+      if (entry) {
+        res.setHeader("Cache-Control", "private, no-store");
+        const body = {
+          ok: true as const,
+          data: {
+            path: targetPath,
+            title: entry.title,
+            formulas: entry.formulas,
+          },
+        };
+        mobileFormulaFileResponseSchema.parse(body);
+        res.json(body);
+        return;
+      }
+    }
+
     const raw = await readFile(resolveDataPath(...segments), "utf-8");
     // Sheets ship `notes: string[]` of `$$…$$` lines today; tolerate future
     // structured rows the same way /api/mobile/pyqs/file does, and fall back
@@ -111,14 +196,14 @@ router.get("/file", requireAuth, requireTier("plus"), async (req: Request, res: 
     if (formulas.length === 0) {
       // Manifest mirror fallback: some corpora carry the lines only inline.
       const manifest = await loadContentManifest();
-      const entry = manifest.find((e) => e.path === segments.join("/"));
+      const entry = manifest.find((e) => e.path === targetPath);
       if (entry) formulas = notesOf(entry);
     }
     res.setHeader("Cache-Control", "private, no-store");
     const body = {
       ok: true as const,
       data: {
-        path: segments.join("/"),
+        path: targetPath,
         title: typeof parsed.title === "string" ? parsed.title : "",
         formulas,
       },

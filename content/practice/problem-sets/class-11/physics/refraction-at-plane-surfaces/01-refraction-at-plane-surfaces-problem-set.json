@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Refraction at Plane Surfaces (NEB numericals)",
+  "unitSlug": "refraction-at-plane-surfaces",
+  "notes": [
+    "**Q1.** Light passes from air into glass with i = 60° and r = 35°. Find the refractive index of the glass.\n**Answer:** $n=\\dfrac{\\sin60°}{\\sin35°}=\\dfrac{0.866}{0.574}=\\mathbf{1.51}$.",
+    "**Q2.** A glass block has n = 1.5. Find the speed of light in it.\n**Answer:** $v=\\dfrac{3\\times10^{8}}{1.5}=\\mathbf{2.0\\times10^{8}\\ \\text{m s}^{-1}}$.",
+    "**Q3.** Find the critical angle of glass (n = 1.5) and hence the maximum angle of refraction possible in air.\n**Answer:** $\\sin C=\\dfrac{1}{1.5}=0.667\\Rightarrow C=\\mathbf{41.8°}$; the refracted angle in air goes to 90°, the limit at the critical incidence.",
+    "**Q4.** Light travels from water ($n_w=1.33$) to glass ($n_g=1.5$). Find the refractive index of glass with respect to water and the angle of refraction for i = 30°.\n**Answer:** $n_{gw}=\\dfrac{1.5}{1.33}=\\mathbf{1.13}$; $\\sin r=\\dfrac{\\sin30°}{1.13}=0.443\\Rightarrow r=\\mathbf{26.3°}$.",
+    "**Q5.** A ray hits a 6 cm thick glass slab at 45° (n = 1.5). Find the lateral shift.\n**Answer:** $r=28.1°$; $d=0.06\\times\\dfrac{\\sin16.9°}{\\cos28.1°}=\\mathbf{0.0198\\ \\text{m}=1.98\\ \\text{cm}}$.",
+    "**Q6.** A coin lies at the bottom of a tank 12 cm deep, water n = 1.33. Find the apparent depth.\n**Answer:** $d_{\\rm app}=\\dfrac{12}{1.33}=\\mathbf{9.0\\ \\text{cm}}$.",
+    "**Q7.** A point on the bottom of a glass slab (n = 1.5, thickness 9 cm) is viewed from above. Find the normal shift of its image.\n**Answer:** $\\Delta=t\\left(1-\\dfrac1n\\right)=9\\left(1-\\dfrac{1}{1.5}\\right)=9\\times\\dfrac13=\\mathbf{3\\ \\text{cm}}$ (apparent depth 6 cm).",
+    "**Q8.** For a certain liquid the critical angle is 45°. Find its refractive index.\n**Answer:** $n=\\dfrac{1}{\\sin45°}=\\mathbf{1.414}$.",
+    "**Q9.** A light ray in air strikes a water surface at 40°. Find the angle of refraction and the angle between the refracted ray and the surface.\n**Answer:** $\\sin r=\\dfrac{\\sin40°}{1.33}=0.483\\Rightarrow r=\\mathbf{28.9°}$; angle with the surface $=90-28.9=\\mathbf{61.1°}$.",
+    "**Q10.** The refractive index of a medium is 2.4. Find the speed of light and the critical angle for that medium.\n**Answer:** $v=\\dfrac{3\\times10^{8}}{2.4}=\\mathbf{1.25\\times10^{8}\\ \\text{m s}^{-1}}$; $C=\\sin^{-1}\\left(\\dfrac{1}{2.4}\\right)=\\mathbf{24.6°}$."
+  ],
+  "confusion": [
+    "❌ 'Using degrees/radians inconsistently in the calculator.' ✅ Set the calculator to degree mode throughout.",
+    "❌ 'sin r = n sin i for denser → rarer.' ✅ Correct formula is sin r = n sin i only when n is the index of the denser medium relative to air; if the value exceeds 1, TIR occurs.",
+    "❌ 'Apparent depth larger than real depth.' ✅ From air looking into water, the object appears shallower (apparent < real)."
+  ],
+  "keyPoints": [
+    "n = sin i / sin r = c/v.",
+    "Critical angle sin C = 1/n; no TIR from rarer to denser.",
+    "Lateral shift d = t sin(i − r)/cos r for a parallel slab."
+  ],
+  "formulas": [
+    "$n=\\dfrac{\\sin i}{\\sin r}$",
+    "$\\sin C=\\dfrac1n$",
+    "$d=t\\dfrac{\\sin(i-r)}{\\cos r}$",
+    "$\\dfrac{\\text{real depth}}{\\text{apparent depth}}=n$"
+  ],
+  "practiceQuestions": [
+    "Find the critical angle for water (n = 1.33).",
+    "A glass slab 4 cm thick has n = 1.6. Find i for which r = 30°.",
+    "Why does a bent pencil look broken in a glass of water?"
+  ],
+  "examNotes": [
+    "State the normal direction before writing Snell's law.",
+    "In TIR questions first check the direction of propagation."
+  ],
+  "summary": "Ten NEB-style numericals on Snell's law, refractive index, lateral shift, apparent depth and total internal reflection."
+}

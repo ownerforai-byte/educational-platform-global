@@ -92,6 +92,16 @@ const manifest = [
     path: "notes/guides/class-11/physics/work-energy-power/01-guide.json",
     data: { title: "Work guide", unitSlug: "work-energy-power", topicSlug: "", notes: ["Alias unit folder"] },
   },
+  {
+    // Legacy unit folder that is not a syllabus unit any more. "thermo" +
+    // "dynamics" must not fold onto the `dynamics` unit.
+    path: "practice/examples/class-11/physics/thermodynamics/01-heat-engine.json",
+    data: { title: "Heat engine", unitSlug: "thermodynamics", topicSlug: "", notes: ["Engine example"] },
+  },
+  {
+    path: "notes/guides/class-11/english/grammar/01-guide.json",
+    data: { title: "Grammar guide", unitSlug: "grammar", topicSlug: "", notes: ["Short legacy folder name"] },
+  },
 ];
 
 describe("selectSupplementalContent", () => {
@@ -135,6 +145,18 @@ describe("selectSupplementalContent", () => {
     });
 
     expect(entries.map((entry) => entry.title)).toEqual(["Work guide"]);
+  });
+
+  it("folds a short legacy unit name only on whole-word boundaries", () => {
+    const titlesFor = (unitSlug: string, subjectSlug = "physics") =>
+      selectSupplementalContent(manifest, { ...location, subjectSlug, unitSlug, topics: [] }).map(
+        (entry) => entry.title,
+      );
+
+    // "thermodynamics" ends with "dynamics" but is a different unit.
+    expect(titlesFor("dynamics")).not.toContain("Heat engine");
+    // A real short-form folder still folds onto its canonical unit.
+    expect(titlesFor("language-and-grammar", "english")).toContain("Grammar guide");
   });
 
   it("skips a file that carries no learner-facing body", () => {

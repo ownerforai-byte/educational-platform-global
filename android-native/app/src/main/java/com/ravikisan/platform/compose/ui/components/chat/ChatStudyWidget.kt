@@ -20,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +29,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.ui.screens.study.hasFullStudyWidgets
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -57,7 +61,7 @@ Explain the answer as a rich, easy-to-follow classification tree in the SIMPLEST
     ),
     THEORY(
         id = "theory",
-        label = "Theory",
+        label = "Subjective",
         hint = "Full subject learning · concepts & derivations",
         instruction = """
 STUDY WIDGET MODE: THEORY (COMPLETE SUBJECT LEARNING).
@@ -94,11 +98,27 @@ object ChatStudyWidgetStore {
     private val _selected = MutableStateFlow(ChatStudyWidget.UNDERSTANDING)
     val selected: StateFlow<ChatStudyWidget> = _selected.asStateFlow()
 
-    fun select(widget: ChatStudyWidget) {
-        _selected.value = widget
+    private val _allowed = MutableStateFlow(ChatStudyWidget.values().toList())
+    val allowed: StateFlow<List<ChatStudyWidget>> = _allowed.asStateFlow()
+
+    fun syncForUser(user: UserDto?) {
+        val nextAllowed = if (hasFullStudyWidgets(user)) {
+            ChatStudyWidget.values().toList()
+        } else {
+            listOf(ChatStudyWidget.THEORY)
+        }
+        _allowed.value = nextAllowed
+        if (_selected.value !in nextAllowed) {
+            _selected.value = ChatStudyWidget.THEORY
+        }
     }
 
-    fun current(): ChatStudyWidget = _selected.value
+    fun select(widget: ChatStudyWidget) {
+        _selected.value = if (widget in _allowed.value) widget else ChatStudyWidget.THEORY
+    }
+
+    fun current(): ChatStudyWidget =
+        if (_selected.value in _allowed.value) _selected.value else ChatStudyWidget.THEORY
 }
 
 private val MCQ_STEM_REGEX = Regex("""(?m)^\s*(?:#{1,4}\s*)?(?:\*\*)?Q\d+[.):]""")
@@ -130,7 +150,16 @@ fun ChatStudyWidgetBar(
     onSelect: (ChatStudyWidget) -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
+    widgets: List<ChatStudyWidget>? = null,
 ) {
+    val allowedWidgets by ChatStudyWidgetStore.allowed.collectAsState()
+    val visibleWidgets = widgets ?: allowedWidgets
+    val effectiveSelected = if (selected in visibleWidgets) {
+        selected
+    } else {
+        visibleWidgets.firstOrNull() ?: ChatStudyWidget.THEORY
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -138,8 +167,8 @@ fun ChatStudyWidgetBar(
         horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ChatStudyWidget.values().forEach { widget ->
-            val isSelected = widget == selected
+        visibleWidgets.forEach { widget ->
+            val isSelected = widget == effectiveSelected
             val accent = widgetAccent(widget)
             Surface(
                 modifier = Modifier

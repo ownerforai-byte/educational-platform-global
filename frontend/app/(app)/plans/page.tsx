@@ -38,6 +38,11 @@ export default function PlansPage() {
         </p>
       </div>
 
+      {/* ── Referral callout ── */}
+      <div className="mx-auto max-w-3xl rounded-2xl border border-primary/25 bg-primary/10 px-5 py-3.5 text-center text-sm font-medium text-foreground">
+        Refer a friend and get <span className="font-bold text-primary">100 sparks</span> each — available on every signed-in tier and usable directly on Veer AI tools (1 spark per message) and tier study content.
+      </div>
+
       {/* ── Tier cards ── */}
       <TierCards stacked={true} />
 

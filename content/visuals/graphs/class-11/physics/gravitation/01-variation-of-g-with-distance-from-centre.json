@@ -1,0 +1,88 @@
+{
+  "title": "Variation of g inside and outside the Earth",
+  "unitSlug": "gravitation",
+  "topicSlug": "variation-in-value-of-g-due-to-altitude-and-depth",
+  "topicTitle": "Variation in value of 'g' due to altitude and depth",
+  "relevance": 92,
+  "notes": [
+    "**Inside the Earth (r < R):** only the mass inside radius r attracts, $M'=\\dfrac{4}{3}\\pi r^{3}\\rho$, so $g=\\dfrac{GM'}{r^{2}}=\\dfrac{4}{3}\\pi G\\rho r\\propto r$ — a **straight line** from $0$ at the centre to $g$ at the surface.",
+    "**Outside (r > R):** the whole mass M is inside, so $g=\\dfrac{GM}{r^{2}}$ — an **inverse-square** fall. At $r=2R$ the value is $g/4=2.45\\ \\text{m s}^{-2}$.",
+    "**Read the graph:** the peak is exactly at $r=R$ where $g=9.8\\ \\text{m s}^{-2}$; the graph is continuous there but its slope changes sign — the corner at $r=R$ shows that the surface is the maximum of g.",
+    "**Depth form:** writing $d=R-r$ inside gives $g_d=g\\left(1-\\dfrac{d}{R}\\right)$, the linear part of the same graph."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "g against distance r from the Earth's centre",
+    "xLabel": "Distance r from centre (in units of R)",
+    "yLabel": "Field strength g",
+    "xUnit": "R",
+    "yUnit": "m s⁻²",
+    "curve": {
+      "type": "piecewise: linear rise inside (g ∝ r) then inverse-square fall outside (g ∝ 1/r²)"
+    },
+    "peak": {
+      "x": 1,
+      "y": 9.8,
+      "label": "r = R (surface) → g_max = 9.8 m s⁻²"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.25,
+        "y": 2.45
+      },
+      {
+        "x": 0.5,
+        "y": 4.9
+      },
+      {
+        "x": 0.75,
+        "y": 7.35
+      },
+      {
+        "x": 1,
+        "y": 9.8
+      },
+      {
+        "x": 2,
+        "y": 2.45
+      },
+      {
+        "x": 3,
+        "y": 1.09
+      },
+      {
+        "x": 4,
+        "y": 0.61
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'g is maximum at the centre.' ✅ g = 0 at the centre; it is maximum at the surface.",
+    "❌ 'g falls as 1/r² everywhere.' ✅ Inside the Earth it falls linearly with depth.",
+    "❌ 'The graph is smooth at r = R.' ✅ There is a corner (change of slope) at the surface."
+  ],
+  "keyPoints": [
+    "g ∝ r inside the Earth (linear), zero at the centre.",
+    "g ∝ 1/r² outside the Earth.",
+    "Maximum g at the surface, r = R."
+  ],
+  "importantStatements": [
+    "Inside a uniform Earth $g=\\frac{4}{3}\\pi G\\rho r$ (linear in r, zero at the centre); outside it $g=\\frac{GM}{r^{2}}$ (inverse square). The maximum g occurs at the surface."
+  ],
+  "formulas": [
+    "$g=\\dfrac{GM}{r^{2}}$ (outside)",
+    "$g=\\dfrac{4}{3}\\pi G\\rho r$ (inside)",
+    "$g_d=g\\left(1-\\dfrac{d}{R}\\right)$"
+  ],
+  "practiceQuestions": [
+    "From the graph, read g at r = 2R and r = 0.5R.",
+    "At what fraction of R is g half its surface value (outside)?",
+    "Sketch g against depth d from the surface to the centre."
+  ],
+  "summary": "g rises linearly from zero at the centre to 9.8 m s⁻² at the surface, then falls as 1/r² outside."
+}

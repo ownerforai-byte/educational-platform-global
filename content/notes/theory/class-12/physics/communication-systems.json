@@ -1,0 +1,161 @@
+{
+  "title": "Communication Systems — Elements, Modulation (AM and FM) and Propagation of EM Waves",
+  "confusion": [
+    "❌ 'A signal of 20 kHz can be radiated directly by an antenna.' ✅ Antenna size must be comparable to λ/4; for 20 kHz λ = 15 km, so the signal must be modulated onto a high-frequency carrier.",
+    "❌ 'Modulation increases the information content.' ✅ It shifts the signal to a higher frequency band so it can be radiated and separated from other signals.",
+    "❌ 'FM has a smaller bandwidth than AM.' ✅ FM needs a much wider bandwidth (~200 kHz per station against ~10 kHz for AM) but is far less noisy.",
+    "❌ 'Sky waves travel by ground-wave propagation.' ✅ Sky waves reflect from the ionosphere (3–30 MHz); ground waves follow the Earth's surface (up to ~1.5 MHz).",
+    "❌ 'A repeater is the same as an amplifier.' ✅ A repeater receives, amplifies AND retransmits the signal on a new frequency; a simple amplifier also amplifies the noise."
+  ],
+  "notes": [
+    "**Basic elements of a communication system:** (i) **transmitter** (message → electrical signal → modulated carrier → antenna), (ii) **channel/medium** (space, cable, optical fibre), (iii) **receiver** (antenna → demodulator → amplifier → transducer) and the **transducer** at each end converting energy forms. A **repeater** receives, amplifies and retransmits to extend range.",
+    "**Need for modulation:** an antenna of length l radiates efficiently only when $l\\ge\\dfrac{\\lambda}{4}$; audio frequencies (20 Hz–20 kHz) have λ = 15 km–15 mm... too long, so a high-frequency carrier (radio/optical) is used. Modulation also allows **multiplexing** (many signals share the channel by using different carrier frequencies) and reduces antenna size and noise effects.",
+    "**Amplitude modulation (AM):** the amplitude of the carrier is varied in accordance with the modulating signal: $e_c=A_c\\sin\\omega_ct$, $e_m=A_m\\sin\\omega_mt$; the AM wave $e=A_c\\left(1+\\dfrac{A_m}{A_c}\\sin\\omega_mt\\right)\\sin\\omega_ct$, modulation index $\\mu=\\dfrac{A_m}{A_c}\\le1$. **Sidebands** at $f_c\\pm f_m$; **bandwidth** $=2f_m$; power content: sidebands carry the information, carrier carries none.",
+    "**Frequency modulation (FM):** the instantaneous frequency of the carrier is varied about $f_c$ in proportion to the modulating signal: $\\Delta f=k_fA_m$; the modulation index $\\mu_f=\\dfrac{\\Delta f}{f_m}$ (>1 allowed); **bandwidth** (Carson's rule) $\\approx2(\\Delta f+f_m)$ — about 200 kHz per commercial station. FM is more noise-resistant and has better sound quality, but needs line-of-sight propagation.",
+    "**Bandwidth of the signal:** the frequency range occupied. For a baseband signal of highest frequency $f_m$: AM needs $2f_m$; FM needs $2(\\Delta f+f_m)$; a TV channel about 6–7 MHz. More bandwidth allows more information but the channel is a scarce resource.",
+    "**Propagation of electromagnetic waves:** **ground (surface) waves** follow the Earth's curvature, useful up to ~1.5 MHz (medium/long wave radio), attenuated with distance and by obstacles; **sky waves** reflect from the ionosphere (a plasma layer 65–400 km), used for short-wave radio (3–30 MHz), depend on the ionosphere's state and time of day; **space (line-of-sight) waves** pass through the ionosphere, used for VHF/UHF TV and satellite communication — the range is $d=\\sqrt{2Rh}$ (plus the receiver's height), so high towers and satellites are needed.",
+    "**Optical fibre communication:** information is carried by light (IR, ~1300–1550 nm) totally internally reflected inside a glass fibre; extremely large bandwidth, low loss, immuneto electrical noise and secure — the backbone of modern internet and telephone networks.",
+    "**Important frequency bands and allocations:** AM broadcast 540–1600 kHz; FM broadcast 88–108 MHz; TV VHF 54–890 MHz; microwave and satellite links 1–300 GHz (uplink/downlink); mobile phones ~800 MHz–2.6 GHz."
+  ],
+  "tables": [
+    {
+      "caption": "AM and FM compared",
+      "headers": [
+        "Feature",
+        "AM",
+        "FM"
+      ],
+      "rows": [
+        [
+          "Varied quantity",
+          "amplitude of the carrier",
+          "frequency of the carrier"
+        ],
+        [
+          "Modulation index",
+          "μ = A_m/A_c ≤ 1",
+          "μ_f = Δf/f_m (any value)"
+        ],
+        [
+          "Bandwidth",
+          "2f_m (≈ 10 kHz)",
+          "≈ 2(Δf + f_m) (≈ 200 kHz)"
+        ],
+        [
+          "Noise immunity",
+          "poor",
+          "good"
+        ],
+        [
+          "Propagation",
+          "ground and sky waves",
+          "line of sight (space waves)"
+        ],
+        [
+          "Range of frequencies",
+          "medium wave 540–1600 kHz",
+          "88–108 MHz"
+        ]
+      ]
+    },
+    {
+      "caption": "Propagation of EM waves",
+      "headers": [
+        "Mode",
+        "Frequency range",
+        "Mechanism",
+        "Use"
+      ],
+      "rows": [
+        [
+          "Ground wave",
+          "< 1.5 MHz",
+          "follows the Earth's surface",
+          "medium/long-wave radio"
+        ],
+        [
+          "Sky wave",
+          "3–30 MHz",
+          "reflection from the ionosphere",
+          "short-wave radio"
+        ],
+        [
+          "Space wave",
+          "> 30 MHz",
+          "line of sight, passes the ionosphere",
+          "TV, FM, satellite"
+        ],
+        [
+          "Optical fibre",
+          "10¹⁴–10¹⁵ Hz",
+          "total internal reflection",
+          "internet, telephony"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a modulation numerical",
+      "steps": [
+        "Identify the carrier frequency f_c and the modulating (audio) frequency f_m.",
+        "AM: bandwidth = 2f_m; sideband frequencies = f_c ± f_m; modulation index μ = A_m/A_c.",
+        "FM: bandwidth ≈ 2(Δf + f_m); modulation index μ_f = Δf/f_m.",
+        "Check μ ≤ 1 for AM — over-modulation distorts the signal."
+      ]
+    },
+    {
+      "label": "Choose the propagation mode for a link",
+      "steps": [
+        "Frequency < 1.5 MHz → ground wave (long distances with high power).",
+        "3–30 MHz → sky wave (ionospheric reflection, skip distance and day/night variation).",
+        "> 30 MHz → space wave: needs line of sight, so use towers or satellites; range d = √(2Rh).",
+        "Fibre or microwave links are used where high bandwidth and low noise are required."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Block diagram of a communication system — transmitter, channel, receiver",
+      "searchQuery": "block diagram communication system transmitter channel receiver class 12"
+    },
+    {
+      "caption": "Amplitude modulated wave with sidebands",
+      "searchQuery": "amplitude modulation wave sidebands diagram class 12"
+    },
+    {
+      "caption": "Sky wave, ground wave and space wave propagation",
+      "searchQuery": "ground wave sky wave space wave propagation diagram class 12"
+    }
+  ],
+  "keyPoints": [
+    "Elements: transmitter, channel, receiver (plus transducer and repeater).",
+    "Modulation is needed because antenna size l ≥ λ/4 and to multiplex signals.",
+    "AM: μ = A_m/A_c ≤ 1, bandwidth 2f_m, sidebands at f_c ± f_m.",
+    "FM: bandwidth ≈ 2(Δf + f_m), better noise immunity.",
+    "Propagation: ground (< 1.5 MHz), sky (3–30 MHz, ionosphere), space (> 30 MHz, line of sight), optical fibre."
+  ],
+  "formulas": [
+    "$l\\ge\\dfrac{\\lambda}{4}$ (antenna size)",
+    "$e=A_c\\left(1+\\dfrac{A_m}{A_c}\\sin\\omega_mt\\right)\\sin\\omega_ct$",
+    "$\\mu=\\dfrac{A_m}{A_c}\\le1$ (AM modulation index)",
+    "$\\text{BW}_{\\rm AM}=2f_m$; sidebands $f_c\\pm f_m$",
+    "$\\mu_f=\\dfrac{\\Delta f}{f_m}$; $\\text{BW}_{\\rm FM}\\approx2(\\Delta f+f_m)$",
+    "Space-wave range $d=\\sqrt{2Rh}$",
+    "$c=f\\lambda$"
+  ],
+  "examples": [
+    "An audio signal of 5 kHz modulates a 1 MHz carrier in AM: sidebands at 1.005 MHz and 0.995 MHz; bandwidth 10 kHz.",
+    "If A_c = 20 V and A_m = 10 V, μ = 0.5 — the minimum amplitude is 10 V and the maximum 30 V.",
+    "FM with Δf = 75 kHz and f_m = 15 kHz: μ_f = 5 and bandwidth ≈ 2(75 + 15) = 180 kHz.",
+    "A TV tower 100 m high serves line-of-sight up to $d=\\sqrt{2\\times6.4\\times10^{6}\\times100}=35.8$ km.",
+    "Antenna length for a 100 MHz FM carrier: λ = c/f = 3 m, so l ≥ 0.75 m."
+  ],
+  "mcqs": [
+    "In amplitude modulation the frequency of the carrier: (a) varies (b) is constant (c) becomes zero (d) doubles — Answer: (b).",
+    "The bandwidth of an AM signal whose highest modulating frequency is 5 kHz is: (a) 5 kHz (b) 10 kHz (c) 15 kHz (d) 20 kHz — Answer: (b).",
+    "Sky wave propagation uses reflection from: (a) the Earth's surface (b) the ionosphere (c) the troposphere (d) the Moon — Answer: (b).",
+    "Which is more noise-resistant? (a) AM (b) FM (c) both (d) neither — Answer: (b).",
+    "The antenna length should be at least: (a) λ (b) λ/2 (c) λ/4 (d) 2λ — Answer: (c)."
+  ]
+}

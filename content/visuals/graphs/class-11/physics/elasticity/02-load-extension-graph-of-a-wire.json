@@ -1,0 +1,76 @@
+{
+  "title": "Load–extension graph of a wire — slope gives the force constant",
+  "unitSlug": "elasticity",
+  "topicSlug": "hooke-s-law-force-constant",
+  "topicTitle": "Hooke's law: force constant",
+  "relevance": 88,
+  "notes": [
+    "Hooke's law says the extension is proportional to the load: $F=k\\ell$. The load–extension graph is therefore a **straight line through the origin** whose slope is the force constant $k$ of the specimen.",
+    "**Read the graph:** the line passes through $(0,0)$ and $(4.0\\ \\text{mm}, 400\\ \\text{N})$, so $k=\\dfrac{400}{4.0\\times10^{-3}}=1.0\\times10^{5}\\ \\text{N m}^{-1}$.",
+    "**Area under the graph** up to a given extension is the elastic potential energy stored: $W=\\tfrac12F\\ell=\\tfrac12(400)(4\\times10^{-3})=0.8\\ \\text{J}$.",
+    "**Link to the material:** $k=\\dfrac{YA}{L}$. A thicker wire (larger A) or a shorter wire (smaller L) has a *steeper* line; the slope depends on the specimen, but $Y$ on the material only."
+  ],
+  "type": "graph",
+  "order": 2,
+  "graph": {
+    "title": "Load F against extension ℓ for a wire (F = kℓ)",
+    "xLabel": "Extension ℓ",
+    "yLabel": "Load F",
+    "xUnit": "mm",
+    "yUnit": "N",
+    "curve": {
+      "type": "straight line through the origin (Hooke's law, slope = k)"
+    },
+    "peak": {
+      "x": 4,
+      "y": 400,
+      "label": "ℓ = 4 mm → F = 400 N, so k = 1.0 × 10⁵ N m⁻¹"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 100
+      },
+      {
+        "x": 2,
+        "y": 200
+      },
+      {
+        "x": 3,
+        "y": 300
+      },
+      {
+        "x": 4,
+        "y": 400
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The slope of the load–extension graph is Young's modulus.' ✅ Slope = k = YA/L; Y needs the wire's dimensions too.",
+    "❌ 'The line continues forever.' ✅ Beyond the proportional limit the graph curves and then plastic flow begins.",
+    "❌ 'Area under the graph is stress.' ✅ Area = F × ℓ = energy in joules."
+  ],
+  "keyPoints": [
+    "Slope of the load–extension graph = force constant k (N m⁻¹).",
+    "Area under the graph = ½Fℓ = energy stored.",
+    "k = YA/L: depends on the specimen; Y depends only on the material."
+  ],
+  "importantStatements": [
+    "Within the elastic limit, the load–extension graph is a straight line through the origin; its slope is the force constant $k$ and the area under it is the elastic potential energy $\\frac12k\\ell^{2}$."
+  ],
+  "formulas": [
+    "$F=k\\ell$",
+    "$k=\\dfrac{YA}{L}$",
+    "$W=\\tfrac12k\\ell^{2}$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the extension for a load of 250 N.",
+    "Find the energy stored at 3 mm extension.",
+    "Sketch the graph for a wire of the same material but double the diameter."
+  ],
+  "summary": "A wire's load–extension graph is a straight line through the origin within the elastic limit; the slope is the force constant and the area is the stored elastic energy."
+}

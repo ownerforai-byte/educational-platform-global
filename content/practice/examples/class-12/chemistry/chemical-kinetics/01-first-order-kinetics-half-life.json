@@ -1,0 +1,16 @@
+{
+  "title": "Worked example — first order kinetics and half-life",
+  "unitSlug": "chemical-kinetics",
+  "topicSlug": "first-order-kinetics-half-life",
+  "topicTitle": "First order kinetics and half-life",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A first order decomposition reaction has a rate constant $k=3.47\\times10^{-2}\\ \\text{min}^{-1}$ at a certain temperature. Find (a) the half-life, (b) the time in which the concentration falls to 25% of its initial value, and (c) the fraction decomposed in 30 min.",
+    "**Given →** First order, $k=3.47\\times10^{-2}\\ \\text{min}^{-1}$; initial fraction $[A]/[A]_0=1$.",
+    "**Formula →** $t_{1/2}=\\dfrac{0.693}{k}$; $k=\\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]}$; $[A]=[A]_0e^{-kt}$.",
+    "**Working (a) →** $t_{1/2}=\\dfrac{0.693}{3.47\\times10^{-2}}=19.97\\approx20\\ \\text{min}$.\n**Working (b) →** 25% remaining means two half-lives: $t=2\\times20=40\\ \\text{min}$. Check with the log form: $t=\\dfrac{2.303}{3.47\\times10^{-2}}\\log 4=\\dfrac{2.303\\times0.6021}{0.0347}=40\\ \\text{min}$ ✓.\n**Working (c) →** $kt=3.47\\times10^{-2}\\times30=1.041$; $\\dfrac{[A]}{[A]_0}=e^{-1.041}=0.353$; fraction decomposed $=1-0.353=0.647$.",
+    "**Answer →** $t_{1/2}=\\mathbf{20\\ \\text{min}}$; $t(25\\%)=\\mathbf{40\\ \\text{min}}$; fraction decomposed in 30 min $=\\mathbf{0.647\\ (64.7\\%)}$. Note that the half-life stayed the same regardless of starting concentration — the defining property of first order reactions."
+  ],
+  "type": "example",
+  "order": 1
+}

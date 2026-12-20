@@ -1,0 +1,149 @@
+{
+  "title": "Circular Motion — Angular Kinematics, Centripetal Force and Applications",
+  "confusion": [
+    "❌ 'Centripetal acceleration is directed outward.' ✅ It always points towards the centre; a centrifugal push is felt only in the rotating frame.",
+    "❌ 'A body in uniform circular motion has no acceleration.' ✅ Its speed is constant but its direction changes continuously: a_c = v²/r ≠ 0.",
+    "❌ 'In a vertical circle the tension is greatest at the top.' ✅ T is greatest at the lowest point (T = mv²/r + mg) and least at the top (T = mv²/r − mg).",
+    "❌ 'Banking helps because it increases friction.' ✅ Banking tilts the normal reaction so it supplies the centripetal component even for a frictionless road."
+  ],
+  "notes": [
+    "**Angular displacement** $\\theta$ (radian) is the angle swept at the centre; $1\\ \\text{rev}=2\\pi\\ \\text{rad}=360°$. **Angular velocity** $\\omega=\\dfrac{d\\theta}{dt}$ (rad s⁻¹); **angular acceleration** $\\alpha=\\dfrac{d\\omega}{dt}$ (rad s⁻²).",
+    "**Time period and frequency:** $T=\\dfrac{2\\pi}{\\omega}$, $n=\\dfrac{1}{T}$, so $\\omega=2\\pi n$. Typical data: a 60 Hz rotor turns at $\\omega=377\\ \\text{rad s}^{-1}$.",
+    "**Linear–angular relations:** $v=r\\omega$ (m s⁻¹) and $a_t=r\\alpha$. For a wheel rolling without slipping, $v_{\\rm cm}=r\\omega$ and the contact point is instantaneously at rest.",
+    "**Centripetal acceleration:** $a_c=\\dfrac{v^{2}}{r}=r\\omega^{2}=4\\pi^{2}n^{2}r$ directed towards the centre. **Centripetal force:** $F_c=\\dfrac{mv^{2}}{r}=mr\\omega^{2}$ — it is not a new force, only the name of the *net* inward force (tension, friction, gravity or normal reaction).",
+    "**Conical pendulum:** a bob on a string of length $L$ moving in a horizontal circle of radius $r=L\\sin\\theta$; $T\\cos\\theta=mg$ and $T\\sin\\theta=\\dfrac{mv^{2}}{r}$, so $\\tan\\theta=\\dfrac{v^{2}}{rg}=\\dfrac{\\omega^{2}r}{g}$ and $T=2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}$.",
+    "**Motion in a vertical circle:** with tension $T$ and speed $v$ at an angle $\\theta$ from the lowest point, $T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$. The **minimum speed at the top** to keep the string taut is $v_{\\rm top}=\\sqrt{gr}$; the corresponding minimum speed at the bottom is $v_{\\rm bottom}=\\sqrt{5gr}$ (from energy conservation $\\tfrac12mv_b^{2}=\\tfrac12mv_t^{2}+2mgr$).",
+    "**Banking of roads:** a road banked at angle $\\theta$ supplies the centripetal force through the horizontal component of the normal reaction: $\\tan\\theta=\\dfrac{v^{2}}{rg}$. The **optimum (designed) speed** is $v=\\sqrt{rg\\tan\\theta}$, independent of the vehicle's mass. With friction included, $v_{\\max}=\\sqrt{rg\\dfrac{\\mu+\\tan\\theta}{1-\\mu\\tan\\theta}}$.",
+    "**Non-uniform circular motion:** a tangential acceleration $a_t=r\\alpha$ also exists, so the total acceleration is $a=\\sqrt{a_c^{2}+a_t^{2}}$ and is no longer radial."
+  ],
+  "tables": [
+    {
+      "caption": "Angular and linear quantities of circular motion",
+      "headers": [
+        "Linear quantity",
+        "Angular quantity",
+        "Relation"
+      ],
+      "rows": [
+        [
+          "Displacement s (m)",
+          "Angular displacement θ (rad)",
+          "s = rθ"
+        ],
+        [
+          "Velocity v (m s⁻¹)",
+          "Angular velocity ω (rad s⁻¹)",
+          "v = rω"
+        ],
+        [
+          "Acceleration a (m s⁻²)",
+          "Angular acceleration α (rad s⁻²)",
+          "a_t = rα"
+        ],
+        [
+          "Mass m (kg)",
+          "Moment of inertia I (kg m²)",
+          "I = mr² (single particle)"
+        ],
+        [
+          "Force F (N)",
+          "Torque τ (N m)",
+          "τ = rF sin θ"
+        ],
+        [
+          "Momentum p = mv",
+          "Angular momentum L = Iω",
+          "L = mvr"
+        ]
+      ]
+    },
+    {
+      "caption": "Vertical circle — key results",
+      "headers": [
+        "Position",
+        "Tension",
+        "Minimum speed (string)"
+      ],
+      "rows": [
+        [
+          "Lowest point",
+          "T = mv²/r + mg",
+          "v_bottom = √(5gr)"
+        ],
+        [
+          "Horizontal level (θ = 90°)",
+          "T = mv²/r",
+          "v = √(3gr)"
+        ],
+        [
+          "Highest point",
+          "T = mv²/r − mg",
+          "v_top = √(gr)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any circular-motion numerical",
+      "steps": [
+        "Identify the circle: its radius r (not the string length L) and the speed v or ω.",
+        "Find the net inward force — tension, friction, gravity or a normal-reaction component — and set it equal to mv²/r.",
+        "If the motion is vertical, add energy conservation between the two positions before using the tension equation.",
+        "Substitute in SI units and check that the answer has the unit N for a force and m s⁻¹ for a speed."
+      ]
+    },
+    {
+      "label": "Design a banked curve",
+      "steps": [
+        "Write tan θ = v²/(rg) for the designed (frictionless) speed.",
+        "Choose the radius r from the speed limit v and the space available.",
+        "Add friction with v_max = √(rg(μ + tan θ)/(1 − μ tan θ)) for wet conditions.",
+        "Check that θ stays small; steep banking is dangerous at low speed."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Conical pendulum — tension resolved into mg and mv²/r",
+      "searchQuery": "conical pendulum tension components diagram class 11 physics"
+    },
+    {
+      "caption": "Vertical circle — tension and speed at top and bottom",
+      "searchQuery": "motion in a vertical circle tension at top and bottom diagram"
+    },
+    {
+      "caption": "Banked road cross-section with normal reaction and friction",
+      "searchQuery": "banked road circular motion normal reaction diagram class 11"
+    }
+  ],
+  "keyPoints": [
+    "Centripetal acceleration a_c = v²/r is always directed towards the centre; it changes direction, not speed.",
+    "Minimum speed at the top of a vertical circle on a string is √(gr); at the bottom √(5gr).",
+    "Banking angle tan θ = v²/(rg) — independent of the mass of the vehicle.",
+    "Centripetal force is the net inward force, not an extra force to be added."
+  ],
+  "formulas": [
+    "$\\theta=\\dfrac{s}{r}$ rad, $\\omega=\\dfrac{d\\theta}{dt}$, $\\alpha=\\dfrac{d\\omega}{dt}$",
+    "$T=\\dfrac{2\\pi}{\\omega}=\\dfrac{1}{n}$, $\\omega=2\\pi n$",
+    "$v=r\\omega$, $a_t=r\\alpha$",
+    "$a_c=\\dfrac{v^{2}}{r}=r\\omega^{2}=4\\pi^{2}n^{2}r$",
+    "$F_c=\\dfrac{mv^{2}}{r}=mr\\omega^{2}$",
+    "Conical pendulum: $\\tan\\theta=\\dfrac{v^{2}}{rg}$, $T=2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}$",
+    "Vertical circle: $T=\\dfrac{mv^{2}}{r}+mg\\cos\\theta$; $v_{\\rm top}=\\sqrt{gr}$, $v_{\\rm bottom}=\\sqrt{5gr}$",
+    "Banking: $\\tan\\theta=\\dfrac{v^{2}}{rg}$, $v=\\sqrt{rg\\tan\\theta}$"
+  ],
+  "examples": [
+    "A wheel of radius 0.5 m makes 120 revolutions per minute. Its angular velocity is $\\omega=2\\pi n=2\\pi(2)=4\\pi\\approx12.6\\ \\text{rad s}^{-1}$ and the rim speed is $v=r\\omega=0.5\\times12.6=6.3\\ \\text{m s}^{-1}$.",
+    "A 1000 kg car takes a 50 m radius curve at 20 m s⁻¹. The friction needed is $F=\\dfrac{mv^{2}}{r}=\\dfrac{1000\\times400}{50}=8000\\ \\text{N}$, i.e. $\\mu F=0.8$ of its weight — and it must not exceed $\\mu N$.",
+    "For a vertical circle of radius 2 m, the minimum speed at the top is $\\sqrt{gr}=\\sqrt{9.8\\times2}=4.43\\ \\text{m s}^{-1}$, and at the bottom $\\sqrt{5gr}=9.9\\ \\text{m s}^{-1}$.",
+    "A road of radius 200 m banked at 15° is designed for $v=\\sqrt{rg\\tan15°}=\\sqrt{200\\times9.8\\times0.268}=22.9\\ \\text{m s}^{-1}\\approx82\\ \\text{km h}^{-1}$."
+  ],
+  "mcqs": [
+    "For a body in uniform circular motion, the acceleration is: (a) zero (b) directed along velocity (c) directed towards the centre (d) directed outwards — Answer: (c).",
+    "The minimum speed at the highest point of a vertical circle of radius r on a string is: (a) √(2gr) (b) √(gr) (c) √(5gr) (d) √(3gr) — Answer: (b).",
+    "The banking angle of a road does NOT depend on: (a) the radius (b) the speed (c) the mass of the vehicle (d) g — Answer: (c).",
+    "In a conical pendulum, the length is L and the bob moves in a circle of radius L sin θ. The tension is: (a) mg (b) mg cos θ (c) mg / cos θ (d) mg sin θ — Answer: (c).",
+    "One revolution per minute is: (a) 2π/60 rad s⁻¹ (b) 60/2π rad s⁻¹ (c) 1 rad s⁻¹ (d) 2π rad s⁻¹ — Answer: (a)."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Integration: Inverse of Differentiation, Methods, Definite Integrals & Area",
+  "confusion": [
+    "❌ 'Forget + C is a small detail.' ✅ The indefinite integral is a FAMILY: $\\int 2x\\,dx = x^2 + C$; dropping $C$ loses every other antiderivative and breaks initial-value problems.",
+    "❌ 'Substitution changes only the integrand.' ✅ It changes $dx$ too: $u = x^2 \\Rightarrow du = 2x\\,dx$; for definite integrals also change the limits to $u$-values (or convert back before evaluating).",
+    "❌ '$\\int f(x)g(x)\\,dx = \\int f \\cdot \\int g$.' ✅ Products are not split: use substitution, parts or partial fractions.",
+    "❌ '$\\int \\frac{1}{x}\\,dx = \\ln|x| + C$ can be written $\\ln x$.' ✅ The absolute value matters for negative $x$ (domain).",
+    "❌ 'The definite integral always equals area.' ✅ It equals SIGNED area: regions below the axis count negative; geometric area uses $\\int |f|$.",
+    "❌ 'Swapping limits changes nothing.' ✅ $\\int_a^b f = -\\int_b^a f$: order matters with a sign."
+  ],
+  "notes": [
+    "**Antiderivative:** $F$ with $F' = f$; the indefinite integral $\\int f(x)\\,dx = F(x) + C$ collects all of them. Integration is differentiation read backwards, so every derivative rule in reverse becomes an integration technique.",
+    "**Standard integrals:** $\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$ ($n \\ne -1$), $\\int \\frac1x dx = \\ln|x| + C$, $\\int e^x dx = e^x + C$, $\\int a^x dx = \\frac{a^x}{\\ln a} + C$, $\\int \\sin x\\,dx = -\\cos x + C$, $\\int \\cos x\\,dx = \\sin x + C$, $\\int \\sec^2 x\\,dx = \\tan x + C$, $\\int \\frac{dx}{1+x^2} = \\tan^{-1}x + C$, $\\int \\frac{dx}{\\sqrt{1-x^2}} = \\sin^{-1}x + C$.",
+    "**Substitution:** for composite forms $\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$ with $u = g(x)$. Choose $u$ = inner function usually; complete $du$ exactly.",
+    "**By parts:** $\\int u\\,dv = uv - \\int v\\,du$ (from the product rule). Choose $u$ to simplify under differentiation; the LIATE preference (log, inverse trig, algebraic, trig, exp) is a guide for which factor to take as $u$.",
+    "**Partial fractions:** for rational functions factor the denominator and split: $\\frac{px+q}{(x-a)(x-b)} = \\frac{A}{x-a} + \\frac{B}{x-b}$; repeated and quadratic factors get their own patterns.",
+    "**Definite integral & FTC:** $\\int_a^b f(x)\\,dx = F(b) - F(a)$ when $F' = f$ on $[a,b]$ (f continuous). Properties: $\\int_a^b = -\\int_b^a$, $\\int_a^c = \\int_a^b + \\int_b^c$, linearity, and $\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx$ (kernel trick).",
+    "**Special definite properties:** for even $f$: $\\int_{-a}^{a} f = 2\\int_0^a f$; for odd $f$: $\\int_{-a}^a f = 0$.",
+    "**Trig integrals:** use identities first: $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$, $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$, $\\sin A\\cos B = \\frac12[\\sin(A+B) + \\sin(A-B)]$, and $\\int \\tan x\\,dx = \\ln|\\sec x| + C$.",
+    "**Area under a curve:** $A = \\int_a^b f(x)\\,dx$ for $f \\ge 0$; between two curves $A = \\int_a^b (y_{upper} - y_{lower})\\,dx$ with intersections as limits; split at crossings if the order swaps."
+  ],
+  "tables": [
+    {
+      "caption": "Method choice",
+      "headers": [
+        "Integrand looks like",
+        "Method"
+      ],
+      "rows": [
+        [
+          "f(g(x)) · g'(x)",
+          "substitution u = g(x)"
+        ],
+        [
+          "product of unlike functions (log × poly, x e^x, x sin x)",
+          "by parts"
+        ],
+        [
+          "proper rational function",
+          "partial fractions"
+        ],
+        [
+          "powers of sin/cos",
+          "identities (double angle, product to sum)"
+        ],
+        [
+          "definite symmetric limits",
+          "check even/odd first"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Definite integral workflow",
+      "steps": [
+        "Look for symmetry (odd → 0) or a known property.",
+        "Find an antiderivative (substitute/parts/fractions as needed).",
+        "If you substituted in a definite integral, convert the limits to u or substitute back before applying [F(x)].",
+        "Evaluate F(b) − F(a) exactly.",
+        "Sanity-check the sign and rough size against a sketch."
+      ]
+    },
+    {
+      "label": "Area between two curves",
+      "steps": [
+        "Find intersections (solve f(x) = g(x)).",
+        "Decide which is upper on each sub-interval.",
+        "Integrate (upper − lower) piecewise.",
+        "Interpret: geometric area is never negative."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Area under a curve as a limit of thin rectangles (Riemann sums)",
+      "searchQuery": "area under curve rectangles Riemann sum diagram"
+    },
+    {
+      "caption": "Area between two curves with intersection limits",
+      "searchQuery": "area between two curves shaded region intersections diagram"
+    }
+  ]
+}

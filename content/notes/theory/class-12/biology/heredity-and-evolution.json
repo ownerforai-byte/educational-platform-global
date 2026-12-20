@@ -1,0 +1,151 @@
+{
+  "title": "Heredity and Evolution",
+  "confusion": [
+    "❌ 'Characters blend like paint.' ✅ Mendel showed particulate inheritance: genes segregate intact, which is why a white flower can reappear in F₂.",
+    "❌ 'Dominant means more common.' ✅ Dominant refers to expression in a heterozygote, not to frequency. A rare dominant disease allele is still dominant.",
+    "❌ 'Test cross and back cross are the same.' ✅ A test cross is always with the recessive; a back cross is with either parent (often the dominant).",
+    "❌ 'A ratio 3:1 means 3 tall : 1 dwarf always.' ✅ It is the expectation for a monohybrid with full dominance over many offspring; small samples fluctuate."
+  ],
+  "notes": [
+    "**Mendel's laws** (pea, *Pisum sativum*): (1) **Law of dominance** (F1 shows the dominant allele); (2) **Law of segregation** (the two alleles of a gene separate into different gametes: monohybrid F2 = 3:1 phenotypic, 1:2:1 genotypic); (3) **Law of independent assortment** (genes on different chromosomes assort independently: dihybrid F2 = 9:3:3:1). Mendel chose seven contrasting characters (round/wrinkled, yellow/green etc.) and used a test cross to check genotypes.",
+    "**Incomplete dominance:** the heterozygote is intermediate (Antirrhinum, *Mirabilis jalapa* pink from red × white): F2 = 1 red : 2 pink : 1 white. **Codominance:** both alleles expressed (AB blood group: I^A I^B = AB).",
+    "**Linkage and crossing over:** genes on the same chromosome tend to be inherited together (linkage; Morgan, Drosophila). Crossing over in pachytene exchanges segments between homologous chromatids, breaking linkage, with recombination frequency proportional to distance. One map unit (centiMorgan) = 1% recombination. Sturtevant made the first chromosome map.",
+    "**Sex determination:** XX/XY system (human, Drosophila), ZZ/ZW (birds, some moths), XX/XO (grasshopper), and haplodiploidy (bees). In humans the male is heterogametic (XY), the female homogametic (XX); a Y chromosome with the SRY gene determines maleness.",
+    "**Sex-linked (X-linked) disorders:** colour blindness (recessive, 8% of males, 0.4% of females), haemophilia (recessive, 'royal disease'), Duchenne muscular dystrophy (recessive). An X-linked recessive appears much more often in males because they have only one X. Y-linked traits pass father → son only.",
+    "**Chromosome theory of inheritance** (Sutton and Boveri): genes are located on chromosomes, which segregate and assort like Mendel's factors. Morgan's fruit-fly experiments gave the proof.",
+    "**Molecular basis:** DNA is a double helix (Watson–Crick 1953) with antiparallel strands, sugar–phosphate backbone outside, complementary base pairs A=T, G≡C inside (Chargaff's rule). **Replication** is semi-conservative (Meselson–Stahl): helicase unwinds, DNA polymerase adds nucleotides 5′→3′ on each template. **Transcription** (in the nucleus): RNA polymerase makes mRNA from the template strand. **Translation** (ribosome): mRNA codons read in triplets by tRNA anticodons: AUG start, UAA/UAG/UGA stop. The central dogma is DNA → RNA → protein. **Gene regulation:** the lac operon (Jacob and Monod) is switched on by lactose (inducer) and off by the repressor in its absence.",
+    "**Human genome project** (1990–2003): sequence all ~3 billion base pairs of the human genome; objectives: the DNA sequence, gene map, model organisms, ethical–legal–social issues, technology. Significance: ~20–25 000 protein-coding genes, medicine, pharmacogenomics, ancestry.",
+    "**Evolution:** evidence (fossils, homology, embryology, biochemistry, biogeography), **adaptive radiation** (Darwin's finches, marsupials in Australia), **Hardy–Weinberg equilibrium** ($p^2 + 2pq + q^2 = 1$; allele frequencies stay constant in an ideal population without mutation, migration, selection, drift or non-random mating), human evolution from the anthropoid ancestor."
+  ],
+  "keyPoints": [
+    "Monohybrid 3:1; dihybrid 9:3:3:1; test cross with the recessive.",
+    "Incomplete dominance gives 1:2:1; codominance gives both phenotypes (AB blood).",
+    "Linkage holds alleles together; crossing over breaks it; 1 map unit = 1% recombination.",
+    "Male XY is heterogametic; sex-linked recessive disorders are commoner in males.",
+    "Chromosome theory: Sutton–Boveri (genes on chromosomes), Morgan's evidence.",
+    "Central dogma: DNA → mRNA → protein; replication semi-conservative.",
+    "lac operon = inducible gene regulation.",
+    "HGP: ~3 billion bp, ~20 000 genes.",
+    "Hardy–Weinberg: p² + 2pq + q² = 1."
+  ],
+  "importantStatements": [
+    "Mendel's segregation is the separation of homologous chromosomes in meiosis I.",
+    "Independent assortment holds only for genes on different chromosomes (or far apart).",
+    "Males are hemizygous for X-linked genes, so a recessive allele is expressed.",
+    "The HGP changed the 'one gene one protein' estimate: a human gene can make several proteins by splicing."
+  ],
+  "examples": [
+    "Tall (TT) × dwarf (tt) → all Tt tall → F2 3 tall : 1 dwarf.",
+    "RrYy × RrYy → 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green.",
+    "AB blood group (I^A I^B) = codominance.",
+    "Colour-blind father × normal (carrier) mother can give a colour-blind son.",
+    "Darwin's finches = adaptive radiation (beak shapes)."
+  ],
+  "universalFacts": [
+    "Human diploid number 2n = 46 (23 pairs).",
+    "A codon is three nucleotides: 64 codons, 61 sense + 3 stop.",
+    "Hardy-Weinberg equation: p² + 2pq + q² = 1."
+  ],
+  "formulas": [
+    "Monohybrid F₂ phenotypic $3:1$, genotypic $1:2:1$",
+    "Dihybrid F₂ $9:3:3:1$",
+    "Test cross: $Aa \\times aa \\rightarrow 1:1$",
+    "Hardy–Weinberg: $p + q = 1$ and $p^2 + 2pq + q^2 = 1$",
+    "Recombination frequency $= \\dfrac{\\text{recombinants}}{\\text{total progeny}} \\times 100\\%$"
+  ],
+  "practice": [
+    "Solve genetics problems with a Punnett square and always show parental genotypes.",
+    "For molecular questions, write the central dogma first, then the names of enzymes.",
+    "For Hardy–Weinberg, convert phenotype percentages into q or q² first."
+  ],
+  "practiceQuestions": [
+    "State and explain Mendel's laws with crosses.",
+    "Differentiate incomplete dominance from codominance with examples.",
+    "What is linkage? How does crossing over break it?",
+    "How is sex determined in humans? Draw the cross.",
+    "What are sex-linked disorders? Why are they commoner in males? Give two examples.",
+    "State the chromosome theory of inheritance.",
+    "Describe DNA replication (semi-conservative).",
+    "Explain transcription and translation in brief with codons.",
+    "Explain the lac operon as a gene-regulation model.",
+    "Write the objectives and significance of the Human Genome Project.",
+    "What is adaptive radiation? Give an example.",
+    "In a population 4% are affected by a recessive disease. Find q, p and the carrier frequency.",
+    "Differentiate homologous and analogous organs with examples."
+  ],
+  "examNotes": [
+    "NEB long answers: Mendel's laws (8), sex-linked inheritance (4–8), DNA replication/transcription/translation (8), HGP (4), Hardy–Weinberg numerical (4).",
+    "Always draw a Punnett square and label the gametes."
+  ],
+  "examShortTricks": [
+    "F2 3:1 phenotype = 1:2:1 genotype (more informative).",
+    "Test cross ratio 1:1 reveals a heterozygote.",
+    "Affected 4% → q² = 0.04 → q = 0.2 → p = 0.8 → 2pq = 0.32 (32% carriers).",
+    "Male = XY; son's X comes from mother.",
+    "lac operon: lactose present → inducer → operon ON."
+  ],
+  "specialNotes": [
+    "Mendel's work was lost until 1900 (rediscovered by Correns, de Vries, Tschermak).",
+    "Mitochondrial genes are maternally inherited.",
+    "Splicing makes the number of proteins larger than the number of genes."
+  ],
+  "importantNotes": [
+    "Do not write 'genes assort independently' for linked genes on one chromosome.",
+    "Hardy–Weinberg needs a large, random-mating population with no selection/migration/mutation.",
+    "q² is the affected frequency only for a recessive disease."
+  ],
+  "importantConcepts": [
+    "Mendel's laws",
+    "Incomplete dominance",
+    "Codominance",
+    "Linkage",
+    "Crossing over",
+    "Sex determination",
+    "Sex-linked inheritance",
+    "Chromosome theory",
+    "DNA replication",
+    "Transcription",
+    "Translation",
+    "lac operon",
+    "Human Genome Project",
+    "Hardy–Weinberg",
+    "Adaptive radiation"
+  ],
+  "importantTasks": [
+    "Draw a dihybrid Punnett square 4×4.",
+    "Diagram replication, transcription and translation.",
+    "Solve 3 Hardy–Weinberg numericals."
+  ],
+  "mcs": [
+    {
+      "question": "The F2 phenotypic ratio of a monohybrid cross with dominance is",
+      "options": ["1:2:1", "3:1", "9:3:3:1", "1:1"],
+      "answer": "B"
+    },
+    {
+      "question": "Human males are",
+      "options": ["Homogametic", "Heterogametic", "Haploid", "ZZ"],
+      "answer": "B"
+    },
+    {
+      "question": "DNA replication is",
+      "options": ["Conservative", "Semi-conservative", "Dispersive", "Non-conservative"],
+      "answer": "B"
+    },
+    {
+      "question": "The start codon is",
+      "options": ["UAA", "AUG", "UGA", "GUA"],
+      "answer": "B"
+    },
+    {
+      "question": "In a population, if q = 0.2, then 2pq equals",
+      "options": ["0.04", "0.32", "0.64", "0.16"],
+      "answer": "B"
+    },
+    {
+      "question": "Crossing over occurs in",
+      "options": ["Mitotic prophase", "Pachytene of meiosis I", "Anaphase II", "Metaphase of mitosis"],
+      "answer": "B"
+    }
+  ]
+}

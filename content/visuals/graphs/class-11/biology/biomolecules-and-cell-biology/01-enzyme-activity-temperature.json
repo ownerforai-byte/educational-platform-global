@@ -1,0 +1,49 @@
+{
+  "title": "Enzyme activity vs temperature",
+  "unitSlug": "biomolecules-and-cell-biology",
+  "topicSlug": "biomolecules-introduction-and-functions-of-carbohydrates-proteins-lipids-nucleic-acids-minerals-",
+  "topicTitle": "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+  "relevance": 92,
+  "notes": [
+    "The rate of an enzyme-catalysed reaction rises with temperature because molecules collide more often with more energy (Q10 effect), reaches a **maximum at the optimum temperature** (about 37 °C for human enzymes), and then falls sharply as the enzyme is **denatured** (the hydrogen bonds holding the tertiary structure break, so the active site loses its shape).",
+    "Below the optimum, the rise is roughly exponential: rate = k·[S]·[E] with k increasing with temperature. Above the optimum, denaturation dominates and the fall is steep, not symmetric with the rise.",
+    "Denaturation is usually irreversible in practice: on cooling, a denatured enzyme does not regain its active site. A cold enzyme is inactive but not destroyed, so cooling reverses inhibition by low temperature but not by high temperature.",
+    "The graph below sketches the curve with the optimum marked. In an exam, always label the axes (temperature / °C on x, rate of reaction on y), mark the optimum, and mark the denaturation zone."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Rate of enzyme reaction vs temperature",
+    "xLabel": "Temperature",
+    "yLabel": "Rate of reaction",
+    "xUnit": "°C",
+    "yUnit": "arbitrary units",
+    "curve": {
+      "type": "optimum-peak",
+      "x0": 37,
+      "y0": 100
+    },
+    "peak": {
+      "x": 37,
+      "y": 100,
+      "label": "Optimum ≈ 37 °C"
+    },
+    "dashedCurve": false
+  },
+  "keyPoints": [
+    "Rate rises with temperature up to the optimum.",
+    "Optimum for human enzymes ≈ 37 °C.",
+    "Above the optimum, denaturation makes the rate fall sharply.",
+    "Coiling an enzyme only deactivates it; heat destroys its shape."
+  ],
+  "formulas": [
+    "$Q_{10} = \\dfrac{R_2}{R_1}$ for a 10 °C rise (below the optimum)",
+    "$v = \\dfrac{V_{max}[S]}{K_m + [S]}$ (Michaelis–Menten, at fixed temperature)"
+  ],
+  "confusion": [
+    "Cold is reversible, heat is (usually) not: cooling restores activity, heat denatures.",
+    "The peak is not at body temperature for every enzyme: thermophilic enzymes have higher optima.",
+    "Enzymes do not change the equilibrium, only how fast it is reached."
+  ],
+  "summary": "Enzyme activity follows an optimum-peak curve with temperature: rising kinetics up to ~37 °C, then denaturation-driven collapse above it."
+}

@@ -252,7 +252,396 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Label each trophic level clearly on the food web.",
               "Collect the sample from a clean, stable pond to avoid contamination bias.",
             ],
-            
+          },
+          {
+            title: "Analysis of a Soil Sample — Texture, Moisture, pH and Water-Holding Capacity",
+            aim: "To determine the texture, moisture content, pH and water-holding capacity of a given soil sample.",
+            requirement: [
+              "Soil samples from two different sites",
+              "Measuring cylinder, beakers and funnel with filter paper",
+              "Universal pH paper / pH meter",
+              "Physical balance with weight box",
+              "Drying oven or hot plate",
+            ],
+            theory: [
+              "Soil texture is decided by the sand : silt : clay ratio — sand feels gritty, silt smooth, clay sticky when moist.",
+              "Moisture content = (fresh weight − dry weight) / dry weight × 100 %; water evaporates at about 105 °C.",
+              "Soil pH controls nutrient availability; most crops grow best between pH 6.0 and 7.5.",
+              "Water-holding capacity is the percentage of water retained by a known dry weight of soil after saturation and free drainage.",
+            ],
+            procedure: [
+              "Rub a pinch of moist soil between the fingers — gritty (sandy), smooth (silty) or sticky (clayey) — and note the feel.",
+              "Weigh about 20 g of fresh soil, dry it in an oven at 105 °C for 4–6 hours and reweigh to find the moisture content.",
+              "Mix a portion of soil with equal volume of distilled water, stir and dip universal pH paper into the settled suspension; match the colour.",
+              "Pack a known dry weight of soil into a filter funnel, saturate it with water, allow free drainage for 30 minutes and weigh again.",
+              "Compare all four values for the two samples.",
+            ],
+            observation: [
+              "Texture by feel: Sample A — loamy (partly gritty, partly smooth); Sample B — sandy.",
+              "Moisture: fresh weight 20.0 g → dry weight 17.6 g, so moisture ≈ 13.6 %.",
+              "pH: Sample A ≈ 6.5 (slightly acidic); Sample B ≈ 7.0 (neutral).",
+              "Water-holding capacity: Sample A ≈ 45 %, Sample B ≈ 25 %.",
+            ],
+            result:
+              "The loamy soil holds about twice the water of the sandy soil at near-neutral pH — texture and organic matter decide the water-holding capacity.",
+            precautions: [
+              "Dry the soil completely before weighing, or the moisture value reads low.",
+              "Use distilled water for the pH suspension — tap water has its own pH.",
+              "Allow free drainage exactly the same time for both samples so the comparison is fair.",
+            ],
+          },
+          {
+            title: "Quadrat Method — Plant Population Density and Frequency",
+            aim: "To estimate the population density and frequency of plant species in a given area using a quadrat.",
+            requirement: [
+              "Quadrat frame (0.5 m × 0.5 m or 1 m × 1 m, made of string/wood)",
+              "Notebook and pencil",
+              "Measuring tape",
+              "Field guide for species naming",
+            ],
+            theory: [
+              "A quadrat is a frame of known area thrown (or laid) randomly several times inside the study area.",
+              "Density = total number of individuals of a species counted in all quadrats / (number of quadrats × quadrat area), expressed per m².",
+              "Frequency = (number of quadrats in which the species occurs / total number of quadrats) × 100 %.",
+              "More throws give a better estimate — sampling error falls as the number of quadrats rises.",
+            ],
+            procedure: [
+              "Mark out a study lawn or field of known area and choose 10 random spots (throw the quadrat blindly, or use random numbers).",
+              "At each spot, lay the quadrat flat and count the individuals of each species rooted inside it.",
+              "Record species name, count per quadrat and presence/absence in a table.",
+              "Compute density for each species and frequency for each species from the pooled data.",
+              "Compare the two most abundant species.",
+            ],
+            observation: [
+              "Cynodon dactylon (doobo grass) occurred in 9 of 10 quadrats — frequency 90 %; total 180 individuals → density 36 per m².",
+              "A broader-leaved weed occurred in 3 of 10 quadrats — frequency 30 %; total 15 individuals → density 3 per m².",
+            ],
+            result:
+              "Doobo grass dominates the lawn (density 36 per m², frequency 90 %); the weed is scattered (density 3 per m², frequency 30 %).",
+            precautions: [
+              "Throw the quadrat randomly — choosing green-looking spots biases the estimate.",
+              "Count only individuals rooted inside the frame; border individuals are counted if more than half the base lies inside.",
+              "Use at least 10 quadrat throws for a trustworthy estimate.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "bio11-diversity",
+        title: "Floral Diversity Practical (Grade 11)",
+        grade: "class-11",
+        experiments: [
+          {
+            title: "Study of the Parts of a Compound Microscope and Its Handling",
+            aim: "To identify the parts of a compound microscope and learn its correct handling.",
+            requirement: [
+              "Compound microscope",
+              "Prepared slide",
+              "Lens paper",
+              "Practical notebook",
+            ],
+            theory: [
+              "A compound microscope forms a magnified real image of the object with the objective, and magnifies that image again with the eyepiece.",
+              "Total magnification = magnification of objective × magnification of eyepiece (e.g. 10 × × 10 × = 100 ×).",
+              "The resolution (ability to show two close points as separate) is the real power of a microscope, set by the numerical aperture of the objective.",
+            ],
+            procedure: [
+              "Place the microscope on a firm bench with the arm towards you and identify every part.",
+              "Optical parts: eyepiece (ocular), objectives on the revolving nosepiece (10 ×, 40 ×, 100 ×), condenser with iris diaphragm, mirror or built-in illuminator.",
+              "Mechanical parts: tube, arm, stage with slide clips, coarse and fine adjustment knobs, base with illuminator.",
+              "Clip a prepared slide on the stage, focus with the coarse knob at 10 ×, sharpen with the fine knob; adjust the diaphragm for contrast.",
+              "Draw a neat labelled diagram of the microscope.",
+            ],
+            observation: [
+              "All optical and mechanical parts are identified and labelled on the diagram.",
+              "The specimen comes into sharp focus; total magnification at 10 × × 10 × is 100 ×.",
+            ],
+            result:
+              "The compound microscope is labelled and focused correctly; total magnification is the product of objective × eyepiece.",
+            precautions: [
+              "Always carry the microscope with both hands — one under the base, one on the arm.",
+              "Clean lenses only with lens paper; never touch glass with fingers.",
+              "Start with the low-power objective and raise the stage slowly so the lens never crashes into the slide.",
+            ],
+          },
+          {
+            title: "Study of the Vegetative and Reproductive Structure of Spirogyra",
+            aim: "To study the vegetative structure and reproduction of Spirogyra from a temporary mount.",
+            requirement: [
+              "Fresh Spirogyra (green floating scum from a pond)",
+              "Slide, cover slip, needle and forceps",
+              "Light microscope",
+            ],
+            theory: [
+              "Spirogyra is a filamentous green alga (Chlorophyceae) made of unbranched cylindrical cells joined end to end.",
+              "Each cell carries one or more ribbon-shaped spiral chloroplasts with pyrenoids — the diagnostic feature giving the genus its name.",
+              "Reproduction is vegetative by fragmentation and sexual by conjugation, where two filaments align and exchange amoeboid gametes through a conjugation tube.",
+            ],
+            procedure: [
+              "Pick a few filaments with a needle and mount them in a drop of water on a clean slide.",
+              "Cover with a cover slip and observe under 10 ×, then 40 ×.",
+              "Note the cell shape, cell wall layers and the number and position of spiral chloroplasts.",
+              "Look for a conjugating pair of filaments if available and draw the conjugation tube and zygospore.",
+              "Draw and label the filament and a single cell.",
+            ],
+            observation: [
+              "Unbranched filaments of cylindrical cells are seen, each with 1–4 spiral ribbon chloroplasts.",
+              "Pyrenoids appear as small dots spaced along each chloroplast ribbon.",
+              "A large central vacuole is suspended in the middle of each cell with the nucleus held by cytoplasmic strands.",
+            ],
+            result:
+              "Spirogyra is identified by its unbranched filament and spiral ribbon-shaped chloroplasts with pyrenoids.",
+            precautions: [
+              "Mount in water only — the filaments dry and shrivel fast.",
+              "Do not crush the filaments under the cover slip.",
+              "Look for conjugation in a week-old culture kept in the light.",
+            ],
+          },
+          {
+            title: "Study of the Vegetative and Reproductive Structure of Mucor / Rhizopus",
+            aim: "To study the mycelium, sporangiophore and sporangia of Mucor / Rhizopus (bread mould).",
+            requirement: [
+              "Bread or dung culture of Rhizopus / Mucor",
+              "Slide, cover slip, needle",
+              "Lactophenol cotton blue (stain, optional)",
+              "Light microscope",
+            ],
+            theory: [
+              "Rhizopus is a saprophytic zygomycete fungus growing as a mass of white coenocytic (aseptate) hyphae called mycelium.",
+              "Upright hyphae (sporangiophores) bear globular sporangia filled with thousands of black spores — the black peppered look of mouldy bread.",
+              "Rhizopus grows root-like rhizoids at the nodes; Mucor lacks well-formed rhizoids. Sexual reproduction forms thick-walled zygospores.",
+            ],
+            procedure: [
+              "With a needle, lift a little of the cottony mould from the culture along with its substratum.",
+              "Mount in a drop of water or lactophenol cotton blue and cover gently.",
+              "Observe the creeping hyphae, nodal rhizoids and upright sporangiophores under low power.",
+              "Focus on one sporangium and note the columella inside and the mass of spores.",
+              "Draw and label the mycelium, rhizoids, sporangiophore, sporangium and columella.",
+            ],
+            observation: [
+              "White, branched, aseptate hyphae spread over the substratum with root-like rhizoids at the nodes.",
+              "Each upright sporangiophore ends in a round black sporangium; inside, the columella is dome-shaped.",
+              "Spores are small, round and black in mass.",
+            ],
+            result:
+              "Rhizopus / Mucor is identified by its aseptate mycelium, nodal rhizoids (Rhizopus) and black globular sporangia on upright sporangiophores.",
+            precautions: [
+              "Do not inhale the spore dust — handle the culture away from the face.",
+              "Use a very small amount of culture for the mount; a heavy mount hides the structure.",
+              "Wash hands after handling mould cultures.",
+            ],
+          },
+          {
+            title: "Study of Permanent Tissue Slides — Parenchyma to Xylem and Phloem",
+            aim: "To identify parenchyma, collenchyma, sclerenchyma, xylem and phloem from permanent slides.",
+            requirement: [
+              "Permanent slides of plant tissues (stem / root T.S.)",
+              "Compound microscope",
+              "Practical notebook and pencil",
+            ],
+            theory: [
+              "Parenchyma: thin-walled, isodiametric living cells with intercellular spaces — packing and storage tissue.",
+              "Collenchyma: living cells with thickened corners (pectin + cellulose) — flexible support in young stems.",
+              "Sclerenchyma: dead, thick lignified cells, often with pointed ends — mechanical strength.",
+              "Xylem conducts water and minerals upwards; phloem translocates food — both are complex tissues made of several cell types.",
+            ],
+            procedure: [
+              "Focus each permanent slide under low power, then study one region under high power.",
+              "Identify the tissue by cell-wall thickness, living/dead state and cell contents.",
+              "Locate xylem vessels (thick, empty, lignified walls) and phloem (sieve tubes with companion cells) in the vascular bundle.",
+              "Draw each tissue with 4–5 cells and label the diagnostic features.",
+            ],
+            observation: [
+              "Parenchyma — thin uniform walls, visible nuclei, intercellular spaces.",
+              "Collenchyma — extra wall deposit at the corners, no intercellular spaces.",
+              "Sclerenchyma — very thick, dark lignified walls, empty lumen.",
+              "Xylem — large vessels with spiral / pitted walls; phloem — sieve tubes with sieve plates and small companion cells.",
+            ],
+            result:
+              "All five tissue types are identified and labelled from the permanent slides.",
+            precautions: [
+              "Use fine adjustment only at high power — permanent slides are expensive.",
+              "Draw what is actually seen, not what the book shows.",
+              "Clean the slide after use and return it to the box.",
+            ],
+          },
+          {
+            title: "Study of Types of Inflorescence",
+            aim: "To study and identify racemose and cymose types of inflorescence in locally available plants.",
+            requirement: [
+              "Fresh flowering shoots (mustard, sunflower, wheat, jasmine)",
+              "Hand lens",
+              "Needle, forceps",
+              "Notebook",
+            ],
+            theory: [
+              "An inflorescence is the arrangement of flowers on the floral axis.",
+              "Racemose: the main axis keeps growing and flowers are borne laterally in acropetal order (raceme, spike, umbel, head/capitulum, catkin).",
+              "Cymose: the main axis ends in a flower and further flowers arise from lateral branches in basipetal order (uniparous, biparous, multiparous cyme).",
+              "Special types include hypanthodium (Ficus), verticillaster and cyathium.",
+            ],
+            procedure: [
+              "Collect one flowering shoot of each available type.",
+              "Note whether the axis keeps growing (racemose) or ends in a flower (cymose).",
+              "Note the order of opening of flowers (acropetal / basipetal) and the arrangement (pedicellate / sessile).",
+              "Cut a single flower and note whether it is bracteate and its symmetry.",
+              "Draw the axis with flowers and write the type and one example.",
+            ],
+            observation: [
+              "Mustard — raceme (pedicellate flowers, acropetal).",
+              "Sunflower — capitulum/head (disc-like receptacle, ray and disc florets).",
+              "Wheat — spike (sessile flowers on a long axis).",
+              "Jasmine — cymose (axis ends in a flower).",
+            ],
+            result:
+              "The collected inflorescences are identified and classified as racemose or cymose with correct examples.",
+            precautions: [
+              "Collect young as well as mature shoots — the order of opening shows the type.",
+              "Count flowers carefully; the youngest bud marks the growing end.",
+              "Note both pedicellate and sessile conditions before naming the type.",
+            ],
+          },
+          {
+            title: "Collection and Identification of Mushrooms — Edible vs Poisonous",
+            aim: "To collect, preserve and identify available mushrooms, separating edible from poisonous forms.",
+            requirement: [
+              "Field basket and knife",
+              "Hand lens",
+              "Black and white paper (spore print)",
+              "Field guide of local mushrooms",
+            ],
+            theory: [
+              "A mushroom is the fruiting body (basidiocarp) of a club fungus (Basidiomycota).",
+              "The cap (pileus) carries gills (lamellae) on which basidia produce spores; the stalk (stipe) may carry an annulus (ring) and the base a volva (cup).",
+              "Edibility: Amanita species with a volva and white spore print are deadly poisonous; field mushrooms with brown spore prints and no volva are generally safe — but identification must be certain.",
+            ],
+            procedure: [
+              "Collect whole fruiting bodies from the field, digging gently so the base (volva) stays intact.",
+              "Note cap colour, diameter, gill attachment, ring, volva and smell for each specimen.",
+              "Place the cap gills-down on half white, half black paper under a cover for 6–12 hours to get a spore print.",
+              "Compare the features with the field guide and classify each as edible, inedible or poisonous.",
+              "Draw and label the cap, gills, ring, volva and spore print colour.",
+            ],
+            observation: [
+              "Specimen A — white cap, annulus present, volva present, white spore print → Amanita, poisonous.",
+              "Specimen B — brown cap, no volva, dark brown spore print → field mushroom, edible.",
+            ],
+            result:
+              "Collected mushrooms are identified to genus; the Amanita (volva + white spore print) is recorded as poisonous.",
+            precautions: [
+              "Never taste an unidentified mushroom — some species are lethal in one bite.",
+              "Collect the whole fruiting body — the volva at the base is the key character.",
+              "Wash hands after handling wild fungi.",
+            ],
+          },
+          {
+            title: "Study of Museum Specimens — Marchantia and Fern",
+            aim: "To study the external morphology of Marchantia (liverwort) and fern (Dryopteris) from museum specimens.",
+            requirement: [
+              "Museum specimens of Marchantia and fern (Dryopteris)",
+              "Hand lens",
+              "Notebook and pencil",
+            ],
+            theory: [
+              "Marchantia is a thalloid liverwort (Bryophyta): a flat dichotomously branched thallus with a mid-rib, gemma cups on the upper surface and rhizoids beneath; it lives in damp places and needs water for fertilization.",
+              "Fern (Dryopteris) is a pteridophyte: a true root, stem (rhizome) and large pinnate fronds; the sporangia sit in sori on the underside of the leaflet (sporophyll).",
+              "Both show alternation of generations, with the gametophyte dominant in Marchantia and the sporophyte dominant in the fern.",
+            ],
+            procedure: [
+              "Observe the Marchantia thallus — note the dichotomous branching, mid-rib, gemma cups and ventral scales/rhizoids.",
+              "Note the upright gametophore bearing antheridiophore or archegoniophore if present.",
+              "Observe the fern — note the underground rhizome, adventitious roots and the pinnately compound frond.",
+              "Turn a fertile pinna and look for brown sori, with or without an indusium.",
+              "Draw and label both specimens.",
+            ],
+            observation: [
+              "Marchantia — flat green thallus with gemma cups and rows of scales on the ventral side; gemma cups hold gemmae for vegetative reproduction.",
+              "Fern — creeping rhizome with roots; fronds divided into pinnae; dark sori on the underside of fertile pinnae.",
+            ],
+            result:
+              "Marchantia (thalloid bryophyte with gemma cups) and Dryopteris (fern with rhizome, fronds and sori) are identified and labelled.",
+            precautions: [
+              "Handle museum specimens gently — they are brittle and irreplaceable.",
+              "Use a hand lens; do not pick at the specimen.",
+              "Note the habitat (damp shade for both) in your comments.",
+            ],
+          },
+          {
+            title: "Plant Collection and Herbarium Preservation",
+            aim: "To collect local plants, press, dry, poison, mount and preserve them as herbarium sheets with correct labelling.",
+            requirement: [
+              "Digging tool, scissors and collecting bags",
+              "Plant press (wooden frames with blotters and corrugated boards)",
+              "Old newspapers / blotters",
+              "Herbarium sheets (heavy cartridge paper), gum, needle and thread",
+              "0.4 % mercuric chloride solution (poison) and brush",
+              "Herbarium labels",
+            ],
+            theory: [
+              "A herbarium is a collection of pressed, dried, labelled plant specimens arranged for reference and identification.",
+              "A good specimen shows root, stem, leaves, flowers and fruit where possible — all stages help identification.",
+              "Poisoning with mercuric chloride (or deep-freezing) kills insects and fungi so the sheet lasts for decades.",
+              "A standard label records scientific name, family, locality, altitude, date, collector and collection number.",
+            ],
+            procedure: [
+              "Collect complete plants (with flowers/fruit) in the field; note habitat, locality, altitude and date in a field notebook.",
+              "Press the specimens at once between blotters inside the plant press, spreading each organ naturally; tighten the press.",
+              "Dry the press near gentle heat, changing blotters daily until the specimen is crisp.",
+              "Poison the dry specimen with 0.4 % mercuric chloride and let it dry again.",
+              "Mount the specimen on a herbarium sheet with gum or stitches; add a filled label at the bottom right corner.",
+            ],
+            observation: [
+              "Specimens come out flat with leaves and flowers clearly spread.",
+              "The label carries: plant name, family, place, altitude, date and collector's name.",
+            ],
+            result:
+              "Pressed, dried, poisoned, mounted and labelled herbarium sheets of the collected plants are prepared.",
+            precautions: [
+              "Handle mercuric chloride with gloves — it is highly poisonous.",
+              "Change blotters daily, otherwise the specimen grows mould and blackens.",
+              "Never collect rare/protected plants in bulk.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "bio11-zoology",
+        title: "Zoology Practical (Grade 11)",
+        grade: "class-11",
+        experiments: [
+          {
+            title: "Dissection of Frog — Digestive System",
+            aim: "To dissect a frog and study its external features and digestive system.",
+            requirement: [
+              "Preserved frog specimen (Rana tigrina)",
+              "Dissection box (scalpel, scissors, forceps, pins, blunt probe)",
+              "Dissecting tray / wax plate",
+              "Water (to keep the specimen moist)",
+            ],
+            theory: [
+              "The frog is an amphibian with a short, wide body, moist glandular skin, a wide mouth, protrusible tongue and webbed hind limbs.",
+              "The alimentary canal runs: mouth → buccal cavity → pharynx → oesophagus → bilobed stomach → small intestine (duodenum + ileum) → large intestine → cloaca.",
+              "The liver (largest gland, 2–3 lobes) pours bile via the gall bladder; the pancreas lies between stomach and duodenum and pours enzymes into the intestine.",
+            ],
+            procedure: [
+              "Lay the preserved frog on its back in the tray and pin the limbs.",
+              "Note the external features first: head, trunk, fore/hind limbs, webbed toes, nostrils, eyes with eyelids, tympanum, cloacal aperture.",
+              "Lift the body wall with forceps and cut along the mid-ventral line from cloaca to jaw, then transverse cuts; pin the flaps.",
+              "Identify the alimentary canal parts in order and the liver with gall bladder and pancreas.",
+              "Trace the mesenteries holding the gut and draw the whole digestive system labelled.",
+            ],
+            observation: [
+              "External: webbed hind feet, nictitating membrane at the eye, round tympanum behind the eye, cloacal aperture at the hind end.",
+              "Internal: dark brown bilobed liver with green gall bladder, J-shaped stomach, coiled intestine and pink pancreas between stomach and duodenum.",
+            ],
+            result:
+              "The external features and the complete digestive system of the frog are exposed, identified and labelled.",
+            precautions: [
+              "Cut away from the body wall with the scissors angled up so the gut is not damaged.",
+              "Keep the specimen moist throughout the dissection.",
+              "Pin the flaps firmly — a shifting flap ruins the view.",
+              "Wash hands and tray thoroughly after the dissection.",
+            ],
           },
         ],
       },
@@ -976,7 +1365,156 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Use small weights to reduce the risk of sudden imbalance.",
               "Record the distance from the pivot to the point of suspension, not to the weight's centre.",
             ],
-            
+          },
+          {
+            title: "Radius of Curvature of a Convex Surface Using a Spherometer",
+            aim: "To determine the radius of curvature of a given spherical surface (watch glass / convex lens) with a spherometer.",
+            requirement: [
+              "Spherometer",
+              "Plane glass slab",
+              "Convex surface (watch glass / convex lens)",
+              "Spherometer screw pitch scale and circular head",
+            ],
+            theory: [
+              "A spherometer measures the sagitta h — the height of the middle leg above the plane of the three outer legs resting on the spherical surface.",
+              "If the outer legs form an equilateral triangle of side l, the radius of curvature is R = l²/6h + h/2.",
+              "Least count = pitch / number of divisions on the circular head (typically 0.5 mm / 50 = 0.01 mm).",
+            ],
+            procedure: [
+              "Find the least count of the spherometer from its pitch and circular-scale divisions.",
+              "Press the spherometer on the plane glass and note the zero reading (zero error).",
+              "Place it on the convex surface and screw the central leg down until all four legs just touch; note the reading.",
+              "Repeat three times and take the mean; h = (mean reading − zero reading), corrected for zero error.",
+              "Press the three outer legs on paper to mark the triangle, measure l with a metre scale.",
+              "Compute R = l²/6h + h/2.",
+            ],
+            observation: [
+              "Zero error = −0.02 mm; mean reading on the convex surface = 2.48 mm → h = 2.50 mm = 0.250 cm.",
+              "Distance between outer legs l = 6.0 cm.",
+            ],
+            calculation: [
+              "R = l²/6h + h/2 = (6.0)²/(6 × 0.250) + 0.250/2 = 36.0/1.50 + 0.125 = 24.125 cm.",
+              "Radius of curvature ≈ 24.1 cm.",
+            ],
+            result:
+              "The radius of curvature of the given convex surface is about 24.1 cm (matches the maker's value within experimental error).",
+            precautions: [
+              "Screw the central leg down slowly until it just touches — pressing in changes h.",
+              "Take the zero reading on the same flat glass used as reference.",
+              "Keep the surface clean; dust under a leg gives a false sagitta.",
+            ],
+          },
+          {
+            title: "Verification of Parallelogram Law of Forces (Gravesand's Apparatus)",
+            aim: "To verify the parallelogram law of forces — that the resultant of two forces is the diagonal of the parallelogram they span.",
+            requirement: [
+              "Gravesand's apparatus (vertical wooden board with pulleys)",
+              "Two weight hangers with slotted weights (P and Q)",
+              "Third weight hanger (R) at the knot",
+              "Thread, paper sheet, drawing pins, mirror strip and pencil",
+            ],
+            theory: [
+              "Parallelogram law: if two forces acting at a point are represented in magnitude and direction by the adjacent sides of a parallelogram, their resultant is the diagonal through that point.",
+              "Magnitude of the resultant: R = √(P² + Q² + 2PQ cos θ), where θ is the angle between P and Q.",
+              "At equilibrium the three forces P, Q and R (the unknown weight) balance, so the diagonal computed from P and Q must equal the third force in magnitude and opposite in direction.",
+            ],
+            procedure: [
+              "Fix the paper on the board; pass threads over the two pulleys with weights P and Q and a third thread with weight R at the common knot.",
+              "Let the system settle in equilibrium; mark the knot's position with a pin and its mirror image to set the pin vertically.",
+              "Mark the direction of each thread with pencil dots well apart and remove the paper.",
+              "Choose a scale (e.g. 1 cm = 10 g wt) and draw OA and OB for P and Q; complete the parallelogram OACB and draw diagonal OC.",
+              "Measure the length of OC and convert to gram-weight — compare with the actual weight R (with its hanger).",
+              "Repeat with different sets of P, Q and R.",
+            ],
+            observation: [
+              "P = 100 g wt, Q = 120 g wt, angle θ ≈ 60°, R (actual) = 190 g wt.",
+              "Computed diagonal OC = 19.2 cm at 1 cm = 10 g wt → 192 g wt.",
+            ],
+            calculation: [
+              "R = √(100² + 120² + 2 × 100 × 120 × cos 60°) = √(10000 + 14400 + 12000) = √36400 ≈ 191 g wt.",
+              "Graphical (parallelogram) value 192 g wt vs actual 190 g wt — within 1 %.",
+            ],
+            result:
+              "The diagonal of the parallelogram equals the equilibrant weight within experimental error — the parallelogram law of forces is verified.",
+            precautions: [
+              "Pulleys must turn freely; friction shifts the equilibrium.",
+              "Keep the board vertical and the threads in one plane, not rubbing the board.",
+              "Use the mirror-strip technique so the pin marks the knot's true position.",
+            ],
+          },
+          {
+            title: "Coefficient of Friction — Angle of Repose and Spring-Balance Method",
+            aim: "To determine the coefficient of static friction between a wooden block and a horizontal surface by the angle of repose and by the spring-balance method.",
+            requirement: [
+              "Wooden block with hook",
+              "Inclined plane (hinged wooden board with protractor)",
+              "Spring balance",
+              "Smooth horizontal plank and pulley",
+              "Standard weights, thread",
+            ],
+            theory: [
+              "Limiting friction F = μS · N, where N is the normal reaction; μS is the coefficient of static friction.",
+              "Angle of repose: the block just begins to slide when tan θ = μS — at that angle the component of weight along the plane equals limiting friction.",
+              "Spring-balance method: the pull needed to just move the block on a horizontal surface equals limiting friction, so μS = F/W (pull ÷ normal weight).",
+            ],
+            procedure: [
+              "Weigh the block with the spring balance (W).",
+              "Lay the block on the horizontal plank, attach the spring balance and pull gently until the block just begins to move; note the reading F. Repeat thrice — μS = F/W.",
+              "Place the block on the inclined plane and raise the end slowly until the block just starts sliding; note the angle θ with the protractor. Repeat thrice — μS = tan θ.",
+              "Compare the two values of μS.",
+            ],
+            observation: [
+              "Weight of block W = 200 g wt; mean pull F = 80 g wt → μS = 0.40.",
+              "Angle of repose θ = 22° → μS = tan 22° = 0.40.",
+            ],
+            calculation: [
+              "Spring balance: μS = 80/200 = 0.40.",
+              "Angle of repose: μS = tan 22° ≈ 0.404.",
+            ],
+            result:
+              "The coefficient of static friction between the block and the surface is ≈ 0.40 by both methods — the two independent results agree.",
+            precautions: [
+              "Surfaces must be clean and dry; dust changes μS badly.",
+              "Note the reading at the instant of JUST slipping, not while moving (kinetic friction is lower).",
+              "Raise the incline very slowly near the slipping point.",
+            ],
+          },
+          {
+            title: "Force Constant of a Helical Spring — Hooke's Law",
+            aim: "To find the force constant of a helical spring by plotting load against extension.",
+            requirement: [
+              "Helical spring on a stand (spring balance support)",
+              "Slotted weights and hanger (50 g steps)",
+              "Metre scale fixed vertically (pointer/clip on the spring)",
+              "Graph paper",
+            ],
+            theory: [
+              "Hooke's law: within the elastic limit, extension x ∝ load F, so F = kx, where k is the force constant (N/m).",
+              "Plotting load (y-axis) against extension (x-axis) gives a straight line through the origin whose slope is k.",
+              "Springs in series share force (1/k = 1/k₁ + 1/k₂); in parallel the extensions are equal (k = k₁ + k₂).",
+            ],
+            procedure: [
+              "Suspend the spring from a stand and fix a metre scale vertically beside it; note the pointer reading with no load.",
+              "Add 50 g at a time up to 300 g, recording the pointer reading after each addition (tap lightly and wait for equilibrium).",
+              "Unload the weights in the same steps and confirm the readings return (elasticity check).",
+              "Compute extension x = (reading − unloaded reading) for each load; plot load F (N) against x (m).",
+              "The slope of the straight line gives k; optionally repeat with two springs in series / parallel.",
+            ],
+            observation: [
+              "Loads 0–300 g in 50 g steps give extensions 0, 1.0, 2.1, 3.0, 4.1, 5.0, 6.1 cm — the extension grows in equal steps.",
+              "On unloading the pointer returns to zero (within 0.1 cm) — the elastic limit was not crossed.",
+            ],
+            calculation: [
+              "Mean extension per 50 g ≈ 1.0 cm = 0.010 m; force per step = 0.49 N.",
+              "k = F/x = 0.49 / 0.010 = 49 N/m.",
+            ],
+            result:
+              "The force constant of the spring is about 49 N/m; the load–extension graph is a straight line, verifying Hooke's law.",
+            precautions: [
+              "Never load beyond the elastic limit — check by unloading.",
+              "Read the pointer only after the spring has stopped oscillating.",
+              "Keep the scale vertical and avoid parallax by placing the eye level with the pointer.",
+            ],
           },
         ],
       },
@@ -1057,7 +1595,46 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Use a water-bath if the substance is organic to avoid scorching.",
               "Record readings at the same time interval throughout.",
             ],
-            
+          },
+          {
+            title: "Specific Heat of a Solid by the Method of Mixtures (Calorimeter)",
+            aim: "To determine the specific heat capacity of a metal solid using the method of mixtures with a calorimeter.",
+            requirement: [
+              "Copper calorimeter with stirrer and lid (fitted in a wooden box)",
+              "Metal solid (e.g. lead / brass pieces) with thread",
+              "Steam heater / boiling water bath",
+              "Two thermometers (0–110 °C, 0–50 °C)",
+              "Physical balance, spring balance",
+            ],
+            theory: [
+              "Heat lost by the hot solid = heat gained by the calorimeter + water (assuming no heat exchange with surroundings).",
+              "m·s·(t₃ − t) = (m₁·c_c + m₂·c_w)·(t − t₁), where the metal cools from t₃ (steam temperature) to the final mixture temperature t, and the calorimeter + water warm from t₁ to t.",
+              "Specific heat of the solid: s = (m₁·c_c + m₂·c_w)(t − t₁) / [m·(t₃ − t)].", 
+            ],
+            procedure: [
+              "Weigh the empty calorimeter (m₁); pour water (about two-thirds full) and weigh again to get the water mass m₂. Note the initial temperature t₁ of calorimeter + water.",
+              "Weigh the metal solid (m) and heat it in boiling water / steam; note the steam temperature t₃.",
+              "Quickly transfer the hot solid into the calorimeter water and close the lid.",
+              "Stir gently and record the highest steady temperature reached — this is the final temperature t.",
+              "Substitute all masses and temperatures into the mixture equation and find s.",
+            ],
+            observation: [
+              "Mass of calorimeter m₁ = 50.0 g; water m₂ = 100.0 g; metal solid m = 80.0 g.",
+              "Initial temperature t₁ = 20.0 °C; steam temperature t₃ = 100.0 °C; final mixture temperature t = 23.5 °C.",
+            ],
+            calculation: [
+              "Heat gained = (50 × 0.093 + 100 × 1.0) × 3.5 = (4.65 + 100) × 3.5 = 366.3 cal.",
+              "Heat lost = 80 × s × (100 − 23.5) = 6120·s cal → s = 366.3 / 6120 ≈ 0.060 cal g⁻¹ °C⁻¹.",
+              "This matches lead (s ≈ 0.031) poorly and brass/aluminium better — compare with the known value for the given metal.",
+            ],
+            result:
+              "The specific heat of the given solid is found by the method of mixtures and identified against standard values.",
+            precautions: [
+              "Transfer the hot solid quickly so it does not lose heat on the way.",
+              "Stir gently but continuously for a uniform final temperature.",
+              "The calorimeter should sit in its insulating wooden box to cut heat exchange with surroundings.",
+              "Do not use too little water — the final temperature must rise measurably.",
+            ],
           },
         ],
       },
@@ -1702,7 +2279,45 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Record the temperature and pressure immediately after collection.",
               "Use excess zinc to ensure all the acid is consumed.",
             ],
-            
+          },
+          {
+            title: "Determination of the Melting Point of a Solid Organic Compound",
+            aim: "To determine the melting point of a given solid organic compound with a Thiele tube / melting-point apparatus.",
+            requirement: [
+              "Thiele tube / melting-point apparatus with thermometer",
+              "Capillary tube (sealed at one end)",
+              "Given solid (e.g. naphthalene, benzoic acid)",
+              "Liquid paraffin / conc. H₂SO₄ (bath liquid)",
+              "Bunsen burner, stand and clamp",
+            ],
+            theory: [
+              "The melting point is the temperature at which the solid and liquid phases coexist in equilibrium — a sharp, reproducible constant for a pure compound.",
+              "Impurities lower AND widen the melting range, so a sharp melting point is evidence of purity.",
+              "In the Thiele tube the heated liquid circulates by convection, keeping the temperature around the capillary uniform.",
+            ],
+            procedure: [
+              "Pulverise the dry solid finely and pack it 2–3 mm high into the sealed end of a capillary by tapping on a hard surface.",
+              "Attach the capillary to the thermometer with a rubber ring so the solid sits level with the thermometer bulb.",
+              "Heat the bath rapidly at first to about 10 °C below the expected melting point, then slowly (1–2 °C per minute).",
+              "Note the temperature at which the first drop of liquid appears (beginning) and the temperature at which the whole mass becomes liquid (complete).",
+              "Repeat with a fresh capillary and take the mean.",
+            ],
+            observation: [
+              "For naphthalene: melting begins at 79.0 °C and completes at 80.0 °C.",
+              "For benzoic acid: melting range 121–122 °C.",
+            ],
+            calculation: [
+              "Melting point of the given solid = mean of the trials (e.g. 80.5 °C for naphthalene).",
+              "Compare with literature: naphthalene 80.2 °C, benzoic acid 122.4 °C.",
+            ],
+            result:
+              "The melting point of the given compound is found and compared with the literature value; a narrow range (≤ 2 °C) indicates purity.",
+            precautions: [
+              "The solid must be perfectly dry — moisture lowers and broadens the range.",
+              "Heat the bath slowly near the melting point; a fast rise overshoots the true value.",
+              "Never reheat a melted sample — use a fresh capillary each time.",
+              "Keep the thermometer bulb free of the tube wall.",
+            ],
           },
         ],
       },
@@ -1805,7 +2420,40 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Use acidified KMnO₄ — the reaction will not proceed without H⁺.",
               "Do not add too much KMnO₄ at once — add drop by drop.",
             ],
-            
+          },
+          {
+            title: "To Prepare Black Oxide of Copper (CuO) and Study Its Properties",
+            aim: "To prepare black cupric oxide from copper and study its physical and chemical properties.",
+            requirement: [
+              "Copper turnings or foil",
+              "Bunsen burner, deflagrating spoon / china dish",
+              "Dilute H₂SO₄ and dilute HCl",
+              "Test tubes, tongs",
+            ],
+            theory: [
+              "Copper burns (or is heated strongly in air) forming black cupric oxide: 2Cu + O₂ → 2CuO.",
+              "CuO is a basic oxide: it reacts with acids to form salts and water — CuO + H₂SO₄ → CuSO₄ + H₂O (blue solution).",
+              "CuO is insoluble in water, does not burn, and is reduced back to red copper by hydrogen: CuO + H₂ → Cu + H₂O.",
+            ],
+            procedure: [
+              "Heat copper turnings strongly in a china dish / on a deflagrating spoon in air until the surface turns black.",
+              "Collect the black CuO powder and note its colour and state.",
+              "Add a little CuO to dilute H₂SO₄ in a test tube and warm — note the blue CuSO₄ solution forming.",
+              "Repeat with dilute HCl — a bluish-green CuCl₂ solution forms.",
+              "Test the solubility of CuO in water.",
+            ],
+            observation: [
+              "The copper surface blackens on strong heating — CuO forms.",
+              "CuO dissolves in warm dilute H₂SO₄ giving a blue solution (CuSO₄) and in HCl giving bluish-green CuCl₂.",
+              "CuO is insoluble in water.",
+            ],
+            result:
+              "Black cupric oxide is prepared and shown to be a basic oxide — it dissolves in acids forming Cu²⁺ salts and is insoluble in water.",
+            precautions: [
+              "Heat the copper strongly and continuously — an incomplete reaction leaves red Cu₂O.",
+              "Use tongs / a dish holder; hot CuO powder spills cause burns.",
+              "Add CuO to the acid in small amounts; the reaction is slow when cold.",
+            ],
           },
         ],
       },
@@ -1912,7 +2560,42 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Use dilute HCl — concentrated HCl fumes and is too aggressive.",
               "Wear safety goggles when handling HCl.",
             ],
-            
+          },
+          {
+            title: "To Prepare and Study the Properties of Hydrogen Sulphide Gas (H₂S)",
+            aim: "To prepare hydrogen sulphide gas in the laboratory and study its properties.",
+            requirement: [
+              "Woulff's bottle with thistle funnel and delivery tube",
+              "Ferrous sulphide (lumps)",
+              "Dilute HCl",
+              "Lead acetate paper, litmus, test tubes",
+            ],
+            theory: [
+              "H₂S is prepared by the action of dilute acid on ferrous sulphide: FeS + 2HCl → FeCl₂ + H₂S↑.",
+              "H₂S is a colourless gas with a rotten-egg smell, heavier than air, and highly soluble in water (forming weak hydrosulphuric acid).",
+              "It turns lead acetate paper black (PbS) and acts as a reducing agent — it decolourises acidified KMnO₄ and turns an orange dichromate solution green.",
+            ],
+            procedure: [
+              "Place ferrous sulphide lumps in a Woulff's bottle and set up the thistle funnel and delivery tube.",
+              "Add dilute HCl through the funnel — H₂S begins to evolve.",
+              "Smell the gas only by wafting; note the rotten-egg odour.",
+              "Hold moist blue litmus in the gas stream — it turns red.",
+              "Bring lead acetate paper to the gas — note the black stain of PbS.",
+              "Bubble the gas into acidified KMnO₄ — note the decolourisation (reducing action).",
+            ],
+            observation: [
+              "Effervescence starts at once; the gas has a rotten-egg smell.",
+              "Moist blue litmus turns red (acidic gas).",
+              "Lead acetate paper turns shining black (PbS).",
+              "Acidified KMnO₄ is decolourised — H₂S is a reducing agent.",
+            ],
+            result:
+              "H₂S gas is prepared from FeS and HCl and shown to be acidic, detectable by lead acetate paper, and a reducing agent.",
+            precautions: [
+              "H₂S is toxic — prepare in a fume cupboard or near an open window, and NEVER inhale directly.",
+              "Stop the supply as soon as the tests are over.",
+              "Use lumps of FeS, not powder — powder froths into the delivery tube.",
+            ],
           },
         ],
       },
@@ -2034,7 +2717,81 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Use the same pipette for both liquids.",
               "Count drops carefully — do not let drops merge.",
             ],
-            
+          },
+          {
+            title: "Relative Viscosity of a Liquid by the Ostwald Viscometer",
+            aim: "To determine the relative viscosity of a given liquid (e.g. glycerine solution) with respect to water using an Ostwald viscometer.",
+            requirement: [
+              "Ostwald viscometer",
+              "Given liquid and distilled water",
+              "Stopwatch",
+              "Pipette / syringe",
+              "Thermostat water bath (or note room temperature)",
+            ],
+            theory: [
+              "Viscosity is the internal friction of a liquid — its resistance to flow; the coefficient of viscosity η has unit poise (Pa·s).",
+              "The Ostwald viscometer compares the time t for a fixed volume of liquid to flow between two marks; Poiseuille's law gives η ∝ t (for the same volume and head).",
+              "Relative viscosity: η₁/η₂ = (t₁·d₁)/(t₂·d₂), where d is the density of each liquid.",
+            ],
+            procedure: [
+              "Clean and dry the viscometer; draw distilled water up above the upper mark and time the fall of the meniscus from the upper to the lower mark; repeat three times and take the mean t₂.",
+              "Rinse the viscometer with the given liquid and repeat the timing to get t₁.",
+              "Measure the densities d₁ and d₂ with a specific-gravity bottle.",
+              "Compute the relative viscosity η₁/η₂ = (t₁·d₁)/(t₂·d₂).",
+              "Optionally repeat at a second temperature — viscosity falls as temperature rises.",
+            ],
+            observation: [
+              "Water: mean time t₂ = 15.0 s, density d₂ = 1.00 g cm⁻³.",
+              "Given liquid (10 % glycerine): mean time t₁ = 21.0 s, density d₁ = 1.02 g cm⁻³.",
+            ],
+            calculation: [
+              "η₁/η₂ = (21.0 × 1.02)/(15.0 × 1.00) = 21.42/15.0 = 1.43.",
+              "The given liquid is 1.43 times as viscous as water at room temperature.",
+            ],
+            result:
+              "The relative viscosity of the given liquid with respect to water is about 1.43 at room temperature.",
+            precautions: [
+              "Keep the viscometer perfectly vertical — tilt changes the driving head.",
+              "Both liquids must be at the SAME temperature; viscosity is strongly temperature-dependent.",
+              "Start the stopwatch exactly as the meniscus crosses the upper mark and stop exactly at the lower mark.",
+            ],
+          },
+          {
+            title: "Equivalent Weight of a Metal by the Hydrogen Displacement Method",
+            aim: "To determine the equivalent weight of a metal (e.g. magnesium) by measuring the hydrogen it displaces from an acid.",
+            requirement: [
+              "Known mass of metal (Mg ribbon / clean granulated zinc)",
+              "Dilute HCl (4 N)",
+              "Eudiometer / gas measuring tube with stand, trough",
+              "Thermometer and barometer",
+            ],
+            theory: [
+              "A metal above hydrogen in the activity series displaces hydrogen from dilute acids: Mg + 2HCl → MgCl₂ + H₂↑.",
+              "At STP one gram-equivalent of a metal liberates 11200 cm³ (11.2 L) of hydrogen — half the molar volume, since H₂ carries two atoms per molecule.",
+              "Equivalent weight = (volume of H₂ at STP released) → Eq. wt = (m × 11200) / V_STP, where m is the mass of metal used.",
+            ],
+            procedure: [
+              "Weigh a clean strip of magnesium (about 0.03–0.05 g) accurately.",
+              "Fill the eudiometer with dilute HCl, tie the Mg ribbon to the stopper hook, invert the tube in a trough of water and let the metal dissolve.",
+              "When effervescence stops, read the volume of hydrogen collected, and note the water level inside vs outside to correct for pressure.",
+              "Record room temperature and pressure; reduce the gas volume to STP (V_STP = V × 273/T × (P − p)/760).",
+              "Compute the equivalent weight = (m × 11200)/V_STP.",
+            ],
+            observation: [
+              "Mass of Mg m = 0.040 g; volume of H₂ collected = 41.0 cm³ at 27 °C and 760 mm Hg (aqueous-tension correction p = 27 mm).",
+            ],
+            calculation: [
+              "V_STP = 41.0 × 273/300 × (760 − 27)/760 = 41.0 × 0.91 × 0.964 ≈ 36.0 cm³.",
+              "Equivalent weight = (0.040 × 11200)/36.0 = 448/36.0 ≈ 12.4 — the standard value for Mg is 12.2 (within error).",
+            ],
+            result:
+              "The equivalent weight of the given metal is found to be about 12.4, agreeing with the accepted value (Mg = 12.2) within experimental error.",
+            precautions: [
+              "Clean and dry the metal strip — oxide coating stops the reaction.",
+              "Read the gas volume only when the tube's inside and outside water levels are equal (so gas pressure = atmospheric).",
+              "Subtract aqueous tension for the gas collected over water.",
+              "Use dilute acid only; concentrated acid passivates some metals.",
+            ],
           },
         ],
       },
@@ -2080,7 +2837,54 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Always acidify with dilute HNO₃ before the AgNO₃ test (to remove interfering anions).",
               "Run a blank test to confirm the reagents themselves do not give the observed result.",
             ],
-            
+          },
+        ],
+      },
+      {
+        id: "chem11-volumetric",
+        title: "Volumetric Analysis (Grade 11)",
+        grade: "class-11",
+        experiments: [
+          {
+            title: "Preparation of a Standard Solution of Oxalic Acid and Standardization of NaOH",
+            aim: "To prepare 250 cm³ of an exactly N/10 oxalic acid solution and use it to find the strength of the given sodium hydroxide solution.",
+            requirement: [
+              "Oxalic acid crystals (COOH)₂·2H₂O — a primary standard",
+              "Given NaOH solution",
+              "250 cm³ volumetric flask, 50 cm³ burette, 20 cm³ pipette with filler",
+              "Conical flasks, white glazed tile, wash bottle, funnel",
+              "Phenolphthalein indicator",
+              "Balance with weight box",
+            ],
+            theory: [
+              "Oxalic acid crystallises as a stable dihydrate that neither loses nor gains water on the balance pan — it can be weighed directly, so it is a primary standard.",
+              "Equivalent mass of oxalic acid dihydrate = 126/2 = 63; for N/10, weigh 6.3 g and dissolve to exactly 250 cm³.",
+              "Titration reaction: H₂C₂O₄ + 2NaOH → Na₂C₂O₄ + 2H₂O; phenolphthalein gives a permanent faint pink at the end point.",
+              "Strength of NaOH (g/L) = normality of NaOH × 40 (equivalent mass of NaOH).",
+            ],
+            procedure: [
+              "Weigh exactly 6.3 g of oxalic acid on a watch glass and transfer it quantitatively through a funnel into a 250 cm³ volumetric flask; wash the watch glass into the flask.",
+              "Dissolve with distilled water, make up to the mark with the last drops from a pipette, and shake well — this is N/10 oxalic acid.",
+              "Rinse and fill the burette with the given NaOH solution; pipette 20 cm³ of the oxalic acid into a conical flask and add 1–2 drops of phenolphthalein.",
+              "Run NaOH from the burette, swirling, until a faint permanent pink appears; note the reading. Repeat to get three concordant titres.",
+              "Compute N₂V₂ = N₁V₁ and find the strength of NaOH.",
+            ],
+            observation: [
+              "Burette readings (NaOH): rough 19.8; Trial 1 19.6; Trial 2 19.5; Trial 3 19.5 cm³ — concordant titre 19.5 cm³.",
+              "Volume of oxalic acid pipetted = 20.0 cm³; its normality = 0.1 N.",
+            ],
+            calculation: [
+              "N(NaOH) × 19.5 = 0.1 × 20.0 → N(NaOH) = 2.0/19.5 = 0.1026 N.",
+              "Strength of NaOH = 0.1026 × 40 = 4.10 g/L.",
+            ],
+            result:
+              "The given sodium hydroxide solution is 0.1026 N, i.e. about 4.10 g of NaOH per litre.",
+            precautions: [
+              "Weigh oxalic acid exactly and wash every crystal into the flask — a quantitative transfer is the heart of the experiment.",
+              "Read the burette with the eye level to the meniscus; record to 0.1 cm³.",
+              "Use a pipette filler — never mouth-pipette.",
+              "Stop at the FIRST permanent faint pink; a deep red end point means overshoot.",
+            ],
           },
         ],
       },

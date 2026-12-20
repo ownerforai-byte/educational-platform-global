@@ -92,6 +92,25 @@ export function hasRenderableBody(data: Record<string, unknown>): boolean {
 }
 
 /**
+ * True when one slug is a whole-word extension of the other: `grammar` wins on
+ * `language-and-grammar`, but `dynamics` must NOT win on `thermodynamics`.
+ *
+ * Compared on hyphen boundaries rather than raw substrings: the previous
+ * `includes` check attached every legacy `thermodynamics` file (heat-engine
+ * worked example, quick-revision guide) to the `dynamics` unit page, because
+ * "thermo" + "dynamics" contains the word.
+ */
+function isWordExtension(a: string, b: string): boolean {
+  const xs = a.split("-");
+  const ys = b.split("-");
+  const [short, long] = xs.length <= ys.length ? [xs, ys] : [ys, xs];
+  for (let start = 0; start + short.length <= long.length; start++) {
+    if (short.every((part, i) => long[start + i] === part)) return true;
+  }
+  return false;
+}
+
+/**
  * Resolve the unit an entry belongs to: the file's own `unitSlug`, else the unit
  * directory in its classified path. Aliased folders (`work-energy-power`) and
  * short legacy folder names (`grammar` → `language-and-grammar`) are folded onto
@@ -101,10 +120,9 @@ function matchesUnit(declaredUnit: string, unitSlug: string): boolean {
   const candidate = resolveUnitSlug(declaredUnit);
   if (!candidate) return false;
   if (candidate === unitSlug) return true;
-  // One is a longer form of the other ("grammar" / "language-and-grammar").
   // Both must be substantial so a stub folder name cannot match by chance.
   if (candidate.length < 4 || unitSlug.length < 4) return false;
-  return unitSlug.includes(candidate) || candidate.includes(unitSlug);
+  return isWordExtension(candidate, unitSlug);
 }
 
 /** The topic this entry names, if any (slug first, then title). */

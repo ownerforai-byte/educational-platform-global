@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Communication Systems",
+  "unitSlug": "communication-systems",
+  "notes": [
+    "- **Antenna requirement:** $l\\ge\\dfrac{\\lambda}{4}=\\dfrac{c}{4f}$; $c=f\\lambda$, $c=3\\times10^{8}$ m s⁻¹.",
+    "- **AM wave:** $e_c=A_c\\sin\\omega_ct$; $e_m=A_m\\sin\\omega_mt$; $e=A_c\\left(1+\\dfrac{A_m}{A_c}\\sin\\omega_mt\\right)\\sin\\omega_ct$.",
+    "- **AM modulation index:** $\\mu=\\dfrac{A_m}{A_c}\\le1$; minimum amplitude $=A_c(1-\\mu)$, maximum $=A_c(1+\\mu)$.",
+    "- **AM sidebands and bandwidth:** frequencies $f_c\\pm f_m$; bandwidth $=2f_m$.",
+    "- **FM:** $\\Delta f=k_fA_m$; modulation index $\\mu_f=\\dfrac{\\Delta f}{f_m}$; bandwidth $\\approx2(\\Delta f+f_m)$ (Carson's rule).",
+    "- **Space-wave range:** $d=\\sqrt{2Rh}$ with R = 6.4 × 10⁶ m (h = tower height); for two towers $d=\\sqrt{2Rh_1}+\\sqrt{2Rh_2}$.",
+    "- **Free-space wavelength for a frequency:** $\\lambda=\\dfrac{3\\times10^{8}}{f}$.",
+    "- **Multiplexing:** many signals share a channel by using separate carrier bands."
+  ],
+  "formulas": [
+    "$l\\ge\\dfrac{\\lambda}{4}$",
+    "$\\mu=\\dfrac{A_m}{A_c}$",
+    "$\\text{BW}_{\\rm AM}=2f_m$",
+    "$\\text{BW}_{\\rm FM}=2(\\Delta f+f_m)$",
+    "$d=\\sqrt{2Rh}$"
+  ],
+  "keyPoints": [
+    "AM varies amplitude; FM varies frequency.",
+    "Bandwidth: AM 2f_m; FM 2(Δf + f_m).",
+    "Ground, sky and space wave propagation by frequency band."
+  ],
+  "confusion": [
+    "❌ 'AM carries information in the carrier.' ✅ The carrier carries no information; the sidebands do.",
+    "❌ 'FM bandwidth is narrower than AM.' ✅ FM is much wider (≈200 kHz vs ≈10 kHz) — the price for noise immunity.",
+    "❌ 'Sky waves are used for TV.' ✅ TV uses space waves (line of sight) because its frequencies exceed 30 MHz."
+  ]
+}

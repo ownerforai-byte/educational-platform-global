@@ -1,0 +1,30 @@
+{
+  "title": "Formula Sheet — Lenses",
+  "unitSlug": "lenses",
+  "notes": [
+    "- **Lens formula:** $\\dfrac1f=\\dfrac1v-\\dfrac1u$; $v=\\dfrac{uf}{u+f}$.",
+    "- **Magnification:** $m=\\dfrac vu=\\dfrac{h'}h$; for a combination $m=m_1\\times m_2$.",
+    "- **Lens maker's formula:** $\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$; equiconvex $f=\\dfrac{R}{2(n-1)}$.",
+    "- **Power:** $P=\\dfrac1f$ (f in m), unit dioptre; for a combination $P=P_1+P_2$ (in contact).",
+    "- **Two lenses separated by d:** $P=P_1+P_2-dP_1P_2$.",
+    "- **Angular magnification (magnifier):** $M=1+\\dfrac Df$ (near point) or $M=\\dfrac Df$ (at infinity).",
+    "- **Lens in a medium:** $\\dfrac{f_{\\rm medium}}{f_{\\rm air}}$ depends on $\\dfrac{n_{\\rm rel}-1}{n-1}$.",
+    "- **Focal length from object and image:** $f=\\dfrac{uv}{u+v}$ with signs."
+  ],
+  "formulas": [
+    "$\\dfrac1f=\\dfrac1v-\\dfrac1u$",
+    "$m=\\dfrac vu$",
+    "$\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$",
+    "$P=\\dfrac1f\\ \\text{(D)}$"
+  ],
+  "keyPoints": [
+    "Convex converging, concave diverging.",
+    "Power in dioptre = 1/f in metres.",
+    "The lens maker's formula links curvature, material and focal length."
+  ],
+  "confusion": [
+    "❌ 'Using 1/v + 1/u = 1/f for a lens.' ✅ For a lens it is 1/v − 1/u = 1/f (the mirror has the plus sign).",
+    "❌ 'P in dioptre uses f in cm.' ✅ f must be in metres.",
+    "❌ 'A lens in water keeps the same power.' ✅ The relative index drops, so f increases and P decreases."
+  ]
+}

@@ -15,6 +15,7 @@ import {
   DEVICE_SIGNUP_LIMIT_MESSAGE,
   bindDeviceToAccount,
   checkDeviceSignupLimit,
+  getRequestDeviceIds,
 } from "../../utils/deviceSignup";
 import {
   clearStatusCookie,
@@ -457,9 +458,10 @@ async function applyReferralForResponse(
   userId: string,
   email: string | null,
   code: string,
+  deviceIds: string[] = [],
 ): Promise<{ referral?: { applied: boolean; reward: number; status: string } }> {
   if (!code) return {};
-  const outcome = await applyReferral({ userId, email, code });
+  const outcome = await applyReferral({ userId, email, code, deviceIds });
   if (outcome.status === "rewarded") {
     return { referral: { applied: true, reward: outcome.reward, status: outcome.status } };
   }
@@ -844,11 +846,16 @@ router.post("/signup", async (req: Request, res: Response) => {
       }).catch(() => { });
     }
     // Referral reward: both sides get sparks when the code resolves to a real,
-    // different account. Never fails the signup.
+    // different account on another device. Never fails the signup.
+    const referralDeviceIds = [
+      ...getRequestDeviceIds(req, res).all,
+      ...(deviceId ? [deviceId] : []),
+    ];
     const referral = await applyReferralForResponse(
       uid,
       email,
       readReferralInput(req, parsed.data.referralCode),
+      referralDeviceIds,
     );
     res.json({ user: extended, accessToken, ...referral } satisfies SignupResponse);
     return;
@@ -951,11 +958,16 @@ router.post("/signup", async (req: Request, res: Response) => {
     if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
 
     // Referral reward: both sides get sparks when the code resolves to a real,
-    // different account. Never fails the signup.
+    // different account on another device. Never fails the signup.
+    const referralDeviceIds = [
+      ...getRequestDeviceIds(req, res).all,
+      ...(deviceId ? [deviceId] : []),
+    ];
     const referral = await applyReferralForResponse(
       result.user.id,
       result.user.email ?? null,
       readReferralInput(req, parsed.data.referralCode),
+      referralDeviceIds,
     );
 
     const body: SignupResponse = { user: extended, accessToken: result.session.access_token, ...referral };

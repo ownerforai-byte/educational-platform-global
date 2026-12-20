@@ -1,0 +1,43 @@
+{
+  "title": "Species–area relationship",
+  "unitSlug": "floral-diversity",
+  "topicSlug": "status-of-flora-in-nepal-and-world-representation",
+  "topicTitle": "Status of flora in Nepal and world representation",
+  "relevance": 84,
+  "notes": [
+    "The number of species found in a region grows with the area surveyed, but with diminishing returns: a small area holds few species, and doubling the area adds fewer and fewer new ones. Alexander von Humboldt first noticed this, and it is summarised by the empirical power law $S = cA^{z}$ (S = species number, A = area, c = intercept for that taxon, z = slope).",
+    "For true islands and island-like habitat fragments, z is large (often 0.6–1.2 in textbook treatments, with farther islands steeper); for mainland samples within a continent it is smaller (0.1–0.2). The slope rises when the region is more isolated, because extinction is not balanced by immigration.",
+    "Why Nepal has a large flora for its area: great altitudinal span (about 60 m to 8 848 m), the meeting of the Palearctic and Indo-Malayan realms, monsoon climate, and many habitats from tropical Sal forest to alpine meadow. That is why Nepal claims roughly 2% of the world's flowering plants in about 0.1% of its land area.",
+    "On the graph, the curve is concave (diminishing marginal returns). The dashed line shows the log–log version, which appears straight with slope z, so z can be read from the log-log plot."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Species–area curve (S = cA^z)",
+    "xLabel": "Area sampled",
+    "yLabel": "Number of species",
+    "xUnit": "arbitrary area units",
+    "yUnit": "species",
+    "curve": {
+      "type": "power-law-saturation",
+      "x0": 1,
+      "y0": 10
+    },
+    "dashedCurve": true
+  },
+  "keyPoints": [
+    "Species rise with area but with diminishing returns.",
+    "The empirical law is S = cA^z.",
+    "z ≈ 0.2–0.35 for islands and fragments.",
+    "Nepal is small in area but rich in flora because of altitude and climate diversity."
+  ],
+  "formulas": [
+    "$S = cA^{z}$",
+    "$\\log S = \\log c + z\\log A$ (a straight line of slope z)"
+  ],
+  "confusion": [
+    "A large z does not mean many species, it means species turnover with area is high (isolation, endemism).",
+    "The curve is not exponential: it saturates."
+  ],
+  "summary": "Species richness increases with sampled area as a power law S = cA^z, drawn as a saturating curve and checked as a straight line on log–log axes."
+}

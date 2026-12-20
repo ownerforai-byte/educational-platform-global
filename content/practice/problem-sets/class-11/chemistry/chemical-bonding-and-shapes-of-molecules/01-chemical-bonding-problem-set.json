@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Chemical Bonding and Shapes of Molecules (NEB numericals)",
+  "unitSlug": "chemical-bonding-and-shapes-of-molecules",
+  "notes": [
+    "**Q1.** What type of bond forms between Na (EN = 0.9) and Cl (EN = 3.0)?\n**Answer:** Ionic — $\\Delta EN = 2.1$, large electronegativity difference → electron transfer ($Na^+Cl^-$).",
+    "**Q2.** State the number of bond pairs and lone pairs in $H_2O$ and give its shape.\n**Answer:** 2 bond pairs, 2 lone pairs; shape = bent/V-shaped (≈104.5°) from tetrahedral electron geometry.",
+    "**Q3.** Draw the Lewis structure of $CO_2$ and state its shape.\n**Answer:** $O=C=O$ (two double bonds, no lone pairs on C); shape = linear, 180°.",
+    "**Q4.** Why is the boiling point of NaCl much higher than that of $H_2O$ molecule-by-molecule comparison? Give the bond reason.\n**Answer:** NaCl has a 3D ionic lattice with strong electrostatic forces; water molecules only have hydrogen bonds plus weak dipole forces between molecules.",
+    "**Q5.** Predict the shape of $CH_4$ and $NH_3$ using VSEPR.\n**Answer:** $CH_4$: 4 bond pairs, 0 lone pairs → tetrahedral (109.5°); $NH_3$: 3 bond pairs + 1 lone pair → trigonal pyramidal (107°).",
+    "**Q6.** Which has stronger covalent bonds: $N_2$ or $O_2$? Justify from bond order.\n**Answer:** $N_2$ (triple bond, bond order 3, 946 kJ/mol) is stronger than $O_2$ (double bond, 498 kJ/mol).",
+    "**Q7.** Explain why a bond between two identical atoms (e.g. $Cl_2$) is non-polar covalent.\n**Answer:** $\\Delta EN = 0$; electrons are shared equally, no dipole forms.",
+    "**Q8.** State the hybridisation and shape of $BF_3$.\n**Answer:** $sp^2$ hybridisation, trigonal planar, 120°.",
+    "**Q9.** What holds the two H atoms in a water molecule together, and what holds water molecules together?\n**Answer:** Polar covalent bonds within a molecule; intermolecular hydrogen bonding between molecules.",
+    "**Q10.** Give the shape of $PCl_5$ and state its hybridisation.\n**Answer:** Trigonal bipyramidal, $sp^3d$ hybridisation (5 bond pairs, no lone pairs)."
+  ],
+  "confusion": [
+    "❌ 'Lone pairs do not affect molecular shape.' ✅ 'Lone pairs repel bond pairs and distort shapes: $CH_4$ tetrahedral, $NH_3$ pyramidal, $H_2O$ bent — all from the same tetrahedral electron arrangement.'",
+    "❌ 'Ionic compounds exist as molecules.' ✅ 'Ionic solids are giant lattices of alternating ions; NaCl has no discrete molecules.'",
+    "❌ 'A double bond is twice as strong as a single bond, so triple = three times.' ✅ 'Bond strength does not scale linearly, but bond order still tracks strength: triple > double > single (N≡N 946 > O=O 498 kJ/mol).'"
+  ],
+  "keyPoints": [
+    "Bond type from ΔEN: >1.7 ionic, 0.5–1.7 polar covalent, <0.5 non-polar covalent.",
+    "VSEPR: electron pairs (bond + lone) arrange to minimise repulsion and fix the shape.",
+    "Lone pairs compress bond angles: 109.5° → 107° → 104.5° for CH₄, NH₃, H₂O.",
+    "Hydrogen bonding raises boiling points of HF, H₂O, NH₃ above their group trends."
+  ],
+  "formulas": [
+    "$\\Delta EN = EN_A - EN_B$",
+    "Steric number = bond pairs + lone pairs (shape from VSEPR)",
+    "$H_2O$: 2 bp + 2 lp → bent; $CH_4$: 4 bp → tetrahedral"
+  ],
+  "practiceQuestions": [
+    "Predict the shape and bond angle of $BeCl_2$ and $SF_6$.",
+    "Classify the bonds in $H_2SO_4$ as polar covalent, ionic or coordinate.",
+    "Explain why $NF_3$ has a smaller bond angle than $NH_3$."
+  ],
+  "examNotes": [
+    "VSEPR shape identification (with lone-pair reasoning) is an NEB near-certainty — practise CH₄, NH₃, H₂O, BF₃, PCl₅, SF₆.",
+    "ΔEN-based bond classification appears with EN values supplied; memorise the 1.7 rule-of-thumb."
+  ],
+  "summary": "Bond type follows electronegativity difference, and molecular shape follows VSEPR counting of bond and lone pairs around the central atom."
+}

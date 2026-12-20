@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — equivalent resistance and current in a mixed network",
+  "unitSlug": "dc-circuits",
+  "topicSlug": "resistances-in-series-and-parallel",
+  "topicTitle": "Resistances in series and parallel",
+  "relevance": 92,
+  "notes": [
+    "**Question:** A $6\\ \\Omega$ resistor and a $3\\ \\Omega$ resistor are connected in parallel, and this combination is in series with a $4\\ \\Omega$ resistor across a $12\\ \\text{V}$ supply of negligible internal resistance. Find (a) the equivalent resistance, (b) the total current, (c) the p.d. across each part and (d) the current in each parallel branch.",
+    "**Given →** $R_1=6\\ \\Omega$, $R_2=3\\ \\Omega$ in parallel; $R_3=4\\ \\Omega$ in series; $V=12$ V.",
+    "**Formula →** $\\dfrac1{R_p}=\\dfrac1{R_1}+\\dfrac1{R_2}$; $R_{\\rm tot}=R_p+R_3$; $I=\\dfrac{V}{R_{\\rm tot}}$; $V=IR$.",
+    "**Working (a) →** $R_p=\\dfrac{6\\times3}{9}=2\\ \\Omega$; $R_{\\rm tot}=2+4=6\\ \\Omega$.\n**Working (b) →** $I=\\dfrac{12}{6}=2\\ \\text{A}$.\n**Working (c) →** $V_{4\\Omega}=IR_3=2\\times4=8\\ \\text{V}$; $V_p=12-8=4\\ \\text{V}$ (also $=IR_p=2\\times2$).",
+    "**Working (d) →** $I_{6\\Omega}=\\dfrac{4}{6}=0.67\\ \\text{A}$; $I_{3\\Omega}=\\dfrac{4}{3}=1.33\\ \\text{A}$; total $=2$ A ✓.",
+    "**Answer →** $R_{\\rm eq}=\\mathbf{6\\ \\Omega}$; $I=\\mathbf{2\\ \\text{A}}$; p.d. across the parallel pair $\\mathbf{4\\ \\text{V}}$ and across the 4 Ω resistor $\\mathbf{8\\ \\text{V}}$; branch currents $\\mathbf{0.67\\ \\text{A}}$ (6 Ω) and $\\mathbf{1.33\\ \\text{A}}$ (3 Ω) — the smaller resistor carries the larger share."
+  ],
+  "type": "example",
+  "order": 1
+}

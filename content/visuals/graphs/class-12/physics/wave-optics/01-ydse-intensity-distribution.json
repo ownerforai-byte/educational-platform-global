@@ -1,0 +1,76 @@
+{
+  "title": "Intensity distribution in Young's double-slit interference",
+  "unitSlug": "wave-optics",
+  "topicSlug": "",
+  "topicTitle": "Interference of light — Young's double slit experiment",
+  "relevance": 88,
+  "notes": [
+    "The intensity in Young's double-slit interference follows $I=4I_0\\cos^{2}\\left(\\dfrac{\\pi dy}{\\lambda D}\\right)$ — a **cos² pattern** with equally spaced, equally wide maxima.",
+    "**Read the graph (β = 3 mm):** bright fringes at $y=0,\\ 3,\\ 6$ mm; dark fringes at $y=1.5,\\ 4.5$ mm. The fringe spacing is uniform, in contrast with diffraction.",
+    "**Path difference link:** at the nth bright fringe the path difference is $n\\lambda$; between two adjacent bright fringes it changes by exactly λ, which is why the spacing is constant.",
+    "**Central fringe:** for the central position the path difference is zero for all wavelengths, so with white light the centre is white while the side fringes are coloured (each colour has a different β)."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Intensity against fringe position — equally spaced maxima",
+    "xLabel": "Position y on the screen",
+    "yLabel": "Intensity I",
+    "xUnit": "mm",
+    "yUnit": "arbitrary units",
+    "curve": {
+      "type": "cos² pattern: equally spaced, equal-width bright and dark fringes"
+    },
+    "peak": {
+      "x": 0,
+      "y": 4,
+      "label": "Central bright fringe at y = 0; spacing β = λD/d (3 mm here)"
+    },
+    "points": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1.5,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4.5,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 4
+      }
+    ]
+  },
+  "confusion": [
+    "❌ 'The fringes get wider away from the centre.' ✅ In interference they are equally spaced; in diffraction the central maximum is the widest.",
+    "❌ 'The bright fringes fade quickly away from the centre.' ✅ In ideal YDSE all bright fringes have the same intensity (unlike diffraction).",
+    "❌ 'The dark fringes have zero intensity only if the amplitudes are equal.' ✅ True; unequal slit widths leave a residual intensity at the minima."
+  ],
+  "keyPoints": [
+    "cos² intensity pattern — equally spaced fringes.",
+    "Bright at y = nλD/d; dark at y = (2n−1)λD/2d.",
+    "Spacing β = λD/d is the same across the pattern."
+  ],
+  "importantStatements": [
+    "In Young's double-slit experiment the intensity on the screen varies as $\\cos^{2}$, giving equally spaced bright and dark fringes of width $\\beta=\\lambda D/d$: bright where the path difference is $n\\lambda$ and dark where it is $(2n-1)\\lambda/2$."
+  ],
+  "formulas": [
+    "$\\beta=\\dfrac{\\lambda D}{d}$",
+    "$y_n=\\dfrac{n\\lambda D}{d}$",
+    "$I\\propto\\cos^{2}\\left(\\dfrac{\\pi dy}{\\lambda D}\\right)$"
+  ],
+  "practiceQuestions": [
+    "From the graph, find the fringe width and the position of the second dark fringe.",
+    "What happens to the pattern if d is doubled?",
+    "Why is the central fringe white with white light?"
+  ],
+  "summary": "Young's double-slit pattern is a cos² distribution with equally spaced fringes of width β = λD/d, bright where the path difference is a whole number of wavelengths."
+}

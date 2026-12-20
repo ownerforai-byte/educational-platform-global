@@ -1,0 +1,159 @@
+{
+  "title": "Gravitation — Field, Potential, Variation of g, Satellites and Escape Velocity",
+  "confusion": [
+    "❌ 'Gravity disappears in a satellite because there is no air.' ✅ g is still $\\approx 8.7\\ \\text{m s}^{-2}$ at that height; a satellite is in continuous free fall.",
+    "❌ 'Escape velocity depends on the mass of the body thrown.' ✅ $v_e=\\sqrt{2GM/R}$ — independent of the mass and direction of the projectile.",
+    "❌ 'g decreases both above and below the surface by the same law.' ✅ Above: $g'=g\\left(\\dfrac{R}{R+h}\\right)^{2}$ (inverse square); below: $g'=g\\left(1-\\dfrac{d}{R}\\right)$ (linear decrease to zero at the centre).",
+    "❌ 'Gravitational potential energy is always negative?' ✅ The convention $U=-\\dfrac{GMm}{r}$ is negative for bound objects; it becomes zero only at infinity.",
+    "❌ 'A geostationary satellite can be placed over any city.' ✅ It must lie on the equatorial plane at a fixed height of about $3.6\\times10^{7}$ m, orbiting west-to-east."
+  ],
+  "notes": [
+    "**Newton's law of gravitation:** every pair of point masses attracts with $F=\\dfrac{Gm_1m_2}{r^{2}}$, directed along the line joining them; $G=6.674\\times10^{-11}\\ \\text{N m}^{2}\\text{kg}^{-2}$ (universal constant). For extended bodies $r$ is the separation of their centres.",
+    "**Gravitational field strength (intensity)** $g=\\dfrac{F}{m}=\\dfrac{GM}{r^{2}}$ is the force per unit mass (N kg⁻¹); the field lines are radially inward and never end inside the mass.",
+    "**Gravitational potential** $V=-\\dfrac{GM}{r}$ (J kg⁻¹) is the work per unit mass to bring a unit mass from infinity to that point. **Potential energy of a pair** $U=-\\dfrac{GMm}{r}$. Potential is always negative, zero at infinity, and $g=-\\dfrac{dV}{dr}$.",
+    "**Variation of g with altitude:** $g_h=g\\left(\\dfrac{R}{R+h}\\right)^{2}\\approx g\\left(1-\\dfrac{2h}{R}\\right)$ for $h\\ll R$.\n**With depth d:** $g_d=g\\left(1-\\dfrac{d}{R}\\right)$ — linear decrease, zero at the Earth's centre.\n**With latitude:** $g$ increases from equator to pole because of rotation ($g_\\phi=g-\\omega^{2}R\\cos^{2}\\phi$) and the Earth's oblateness.",
+    "**Centre of mass** is the point where the whole mass of a body may be considered concentrated; **centre of gravity** is the point where gravity acts (they coincide in a uniform field). For two bodies $x_{\\rm cm}=\\dfrac{m_1x_1+m_2x_2}{m_1+m_2}$.",
+    "**Satellite:** gravity supplies the centripetal force: $\\dfrac{GMm}{r^{2}}=\\dfrac{mv^{2}}{r}=\\dfrac{m(2\\pi/T)^{2}}{r}$ with $r=R+h$. Hence\n$v=\\sqrt{\\dfrac{GM}{r}}=\\sqrt{gR^{2}/r}$ and $T=2\\pi\\sqrt{\\dfrac{r^{3}}{GM}}$. Orbital velocity near the surface $v_0=\\sqrt{gR}\\approx7.9\\ \\text{km s}^{-1}$; period near the surface $\\approx84.6$ min.",
+    "**Escape velocity:** $v_e=\\sqrt{\\dfrac{2GM}{R}}=\\sqrt{2gR}$ (ignoring air resistance and rotation) $\\approx11.2\\ \\text{km s}^{-1}$ for Earth; independent of the mass and launch angle, and $v_e=\\sqrt2\\,v_0$.",
+    "**Energy of a satellite:** $KE=\\dfrac{GMm}{2r}$, $U=-\\dfrac{GMm}{r}$, total $E=-\\dfrac{GMm}{2r}$; hence $KE=-E$ and $U=2E$ — the total energy is negative for a bound orbit (and equal to half the potential energy).",
+    "**Geostationary satellite:** $T=24\\ \\text{h}=86400\\ \\text{s}$, same angular speed and direction as the Earth, on the equatorial plane; $r=\\left(\\dfrac{GMT^{2}}{4\\pi^{2}}\\right)^{1/3}\\approx4.22\\times10^{7}\\ \\text{m}$, so height $h\\approx3.6\\times10^{7}\\ \\text{m}$ (about $36000\\ \\text{km}$), speed $\\approx3.07\\ \\text{km s}^{-1}$.",
+    "**GPS (Global Positioning System):** a constellation of about 24–31 satellites at $h\\approx20200\\ \\text{km}$ in 12-hour orbits, each broadcasting its position and atomic time; a receiver needs signals from at least four satellites to solve for $x$, $y$, $z$ and the clock offset ($d=c\\,t$)."
+  ],
+  "tables": [
+    {
+      "caption": "Key gravitational data for the Earth",
+      "headers": [
+        "Quantity",
+        "Symbol",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Gravitational constant",
+          "G",
+          "6.674 × 10⁻¹¹ N m² kg⁻²"
+        ],
+        [
+          "Mass of Earth",
+          "M",
+          "5.97 × 10²⁴ kg"
+        ],
+        [
+          "Mean radius of Earth",
+          "R",
+          "6.37 × 10⁶ m"
+        ],
+        [
+          "Surface field strength",
+          "g",
+          "9.81 N kg⁻¹"
+        ],
+        [
+          "Escape velocity",
+          "v_e",
+          "1.12 × 10⁴ m s⁻¹"
+        ],
+        [
+          "Orbital velocity (low orbit)",
+          "v_0",
+          "7.9 × 10³ m s⁻¹"
+        ]
+      ]
+    },
+    {
+      "caption": "Variation of g",
+      "headers": [
+        "Situation",
+        "Formula",
+        "Result"
+      ],
+      "rows": [
+        [
+          "At altitude h",
+          "g' = g(R/(R+h))²",
+          "decreases, ∝ 1/r²"
+        ],
+        [
+          "At depth d",
+          "g' = g(1 − d/R)",
+          "linear, zero at centre"
+        ],
+        [
+          "At equator → pole",
+          "g_φ = g − ω²R cos²φ",
+          "least at equator"
+        ],
+        [
+          "At the Earth's centre",
+          "d = R",
+          "g' = 0"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a satellite / escape-velocity numerical",
+      "steps": [
+        "Find the orbital radius r = R + h (never just h).",
+        "Set gravity = centripetal demand: GMm/r² = mv²/r (and/or 4π²mr/T²).",
+        "Eliminate GM with GM = gR² when the data give g and R instead of G and M.",
+        "State the unit and the direction (tangential to the orbit for v)."
+      ]
+    },
+    {
+      "label": "Find the change in g with height or depth",
+      "steps": [
+        "Choose the correct law: inverse square for height, linear for depth.",
+        "For small h use the binomial approximation g' ≈ g(1 − 2h/R).",
+        "Compute the fractional change Δg/g and convert to a percentage.",
+        "Check the sign: g always decreases away from the surface in either direction."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Variation of g inside and outside the Earth",
+      "searchQuery": "variation of g with altitude and depth graph class 11 gravitation"
+    },
+    {
+      "caption": "Satellite orbit with gravitation as the centripetal force",
+      "searchQuery": "satellite orbital velocity centripetal force diagram class 11"
+    },
+    {
+      "caption": "Geostationary satellite above the equator",
+      "searchQuery": "geostationary satellite equatorial orbit diagram"
+    }
+  ],
+  "keyPoints": [
+    "G = 6.674 × 10⁻¹¹ N m² kg⁻² is universal; g = GM/R² is local to a body.",
+    "g is linear in depth (zero at the centre) and inverse-square in altitude.",
+    "v_e = √2 v_0 = √(2gR) ≈ 11.2 km s⁻¹ for Earth.",
+    "Satellite: KE = −E, U = 2E, total energy negative and bound.",
+    "Geostationary orbit: equatorial, 24 h period, height ≈ 36 000 km."
+  ],
+  "formulas": [
+    "$F=\\dfrac{Gm_1m_2}{r^{2}}$",
+    "$g=\\dfrac{GM}{r^{2}}$",
+    "$V=-\\dfrac{GM}{r}$, $U=-\\dfrac{GMm}{r}$",
+    "$g_h=g\\left(\\dfrac{R}{R+h}\\right)^{2}$, $g_d=g\\left(1-\\dfrac{d}{R}\\right)$",
+    "$v_{\\rm orb}=\\sqrt{\\dfrac{GM}{r}}$, $T=2\\pi\\sqrt{\\dfrac{r^{3}}{GM}}$",
+    "$v_e=\\sqrt{\\dfrac{2GM}{R}}=\\sqrt{2gR}$",
+    "$E=-\\dfrac{GMm}{2r}$, $KE=\\dfrac{GMm}{2r}$, $U=-\\dfrac{GMm}{r}$",
+    "$r_{\\rm geo}=\\left(\\dfrac{GMT^{2}}{4\\pi^{2}}\\right)^{1/3}$, $h\\approx3.6\\times10^{7}\\ \\text{m}$"
+  ],
+  "examples": [
+    "Two $60\\ \\text{kg}$ spheres $0.5\\ \\text{m}$ apart attract with $F=\\dfrac{6.67\\times10^{-11}\\times60\\times60}{0.25}=9.6\\times10^{-7}\\ \\text{N}$ — far too small to feel.",
+    "At the surface $g=\\dfrac{GM}{R^{2}}=\\dfrac{6.67\\times10^{-11}\\times5.97\\times10^{24}}{(6.37\\times10^{6})^{2}}=9.8\\ \\text{N kg}^{-1}$.",
+    "Escape velocity: $v_e=\\sqrt{2\\times9.8\\times6.37\\times10^{6}}=1.12\\times10^{4}\\ \\text{m s}^{-1}$, about $11.2\\ \\text{km s}^{-1}$.",
+    "At depth $d=1600\\ \\text{km}$ (R = 6400 km): $g'=9.8\\left(1-\\dfrac{1600}{6400}\\right)=9.8\\times0.75=7.35\\ \\text{m s}^{-2}$.",
+    "For a 100 kg satellite at r = 7×10⁶ m: $E=-\\dfrac{GMm}{2r}=-\\dfrac{6.67\\times10^{-11}\\times5.97\\times10^{24}\\times100}{1.4\\times10^{7}}=-2.84\\times10^{9}\\ \\text{J}$."
+  ],
+  "mcqs": [
+    "The value of g at the centre of the Earth is: (a) maximum (b) 9.8 m s⁻² (c) zero (d) infinite — Answer: (c).",
+    "Escape velocity from the Earth's surface is independent of: (a) the mass of the Earth (b) the mass of the body (c) the radius of the Earth (d) G — Answer: (b).",
+    "The total energy of a satellite in orbit is: (a) positive (b) zero (c) negative (d) equal to KE — Answer: (c).",
+    "A geostationary satellite must orbit: (a) over the poles (b) in the equatorial plane (c) in any plane (d) at 1000 km height — Answer: (b).",
+    "If the radius of the Earth were halved with the same mass, g would become: (a) half (b) double (c) four times (d) unchanged — Answer: (c)."
+  ]
+}

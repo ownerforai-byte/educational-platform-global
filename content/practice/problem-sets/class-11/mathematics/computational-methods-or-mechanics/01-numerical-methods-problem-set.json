@@ -1,0 +1,32 @@
+{
+  "title": "Computational Methods or Mechanics (XI) — Graded Problem Set",
+  "unitSlug": "computational-methods-or-mechanics",
+  "topicSlug": "numerical-integration",
+  "topicTitle": "Numerical integration: Trapezoidal rule and Simpson's rule; numerical computation; mechanics (optional)",
+  "relevance": 100,
+  "notes": [
+    "<h2>Group A — Short (1-2 marks)</h2>",
+    "<p><b>A1.</b> For $f(x) = x^3 - x - 1$, check that a root lies in $[1, 2]$.</p>",
+    "<p><b>Solution:</b> $f(1) = -1 < 0$, $f(2) = 5 > 0$: sign change ⇒ at least one root in $(1,2)$.</p>",
+    "<p><b>A2.</b> State the trapezoidal rule for $n = 4$, $h = 0.25$ on $[0,1]$.</p>",
+    "<p><b>Solution:</b> $\\int_0^1 f\\,dx \\approx \\frac{0.25}{2}[f(0) + 2f(0.25) + 2f(0.5) + 2f(0.75) + f(1)]$.</p>",
+    "<p><b>A3.</b> Resolve a 50 N force at 30° to the horizontal.</p>",
+    "<p><b>Solution:</b> $F_x = 50\\cos30° = 25\\sqrt3 \\approx 43.30$ N; $F_y = 50\\sin30° = 25$ N.</p>",
+    "<h2>Group B — Medium (3-4 marks)</h2>",
+    "<p><b>B1.</b> One bisection step on $[1,2]$ for $x^3 - x - 1 = 0$, with the new interval.</p>",
+    "<p><b>Solution:</b> $m = 1.5$, $f(1.5) = 0.875 > 0$; since $f(1) < 0$, the root is in $[1, 1.5]$.</p>",
+    "<p><b>B2.</b> Two Newton-Raphson steps for $x^2 - 2 = 0$ from $x_0 = 1$.</p>",
+    "<p><b>Solution:</b> $x_{n+1} = x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{x_n}{2} + \\frac{1}{x_n}$: $x_1 = 1.5$, $x_2 = 1.4166\\ldots$ (toward $\\sqrt2 \\approx 1.41421$).</p>",
+    "<p><b>B3.</b> Estimate $\\int_0^2 x^2\\,dx$ with Simpson 1/3, $n = 2$.</p>",
+    "<p><b>Solution:</b> $h = 1$: $\\frac{1}{3}[f(0) + 4f(1) + f(2)] = \\frac{1}{3}[0 + 4 + 4] = \\frac83 \\approx 2.667$; exact $\\frac83$: Simpson is exact for the quadratic ✓.</p>",
+    "<p><b>B4.</b> Forces 3 N and 4 N at 90°: resultant and direction.</p>",
+    "<p><b>Solution:</b> $R = \\sqrt{9 + 16} = 5$ N; $\\tan\\theta = \\frac43 \\Rightarrow \\theta \\approx 53.13°$ from the 3 N force.</p>",
+    "<h2>Group C — Long / board level (5-6 marks)</h2>",
+    "<p><b>C1.</b> Evaluate $\\int_0^1 \\frac{1}{1 + x}\\,dx$ by (a) trapezoidal and (b) Simpson with $n = 4$, comparing to $\\ln 2$.</p>",
+    "<p><b>Solution:</b> $h = 0.25$; ordinates $f = 1, 0.8, 0.6667, 0.5714, 0.5$. (a) $\\frac{0.25}{2}[1 + 2(0.8 + 0.6667 + 0.5714) + 0.5] = \\frac{0.25}{2}[1 + 4.0762 + 0.5] = 0.697025$. (b) $\\frac{0.25}{3}[1 + 4(0.8 + 0.5714) + 2(0.6667) + 0.5] = \\frac{0.25}{3}[1 + 5.4856 + 1.3334 + 0.5] = \\frac{0.25}{3}(8.319) = 0.69325$. Exact $\\ln 2 = 0.693147$: Simpson error ≈ 0.0001 vs trapezoid ≈ 0.0039, matching the $h^2$ vs $h^4$ error orders.</p>",
+    "<p><b>C2.</b> A body is projected up a smooth incline (30°) with $u = 10$ m/s. Find maximum distance up the plane and total time to return ($g = 10$).</p>",
+    "<p><b>Solution:</b> $a = -g\\sin30° = -5$ m/s². Up: $v^2 = u^2 + 2as \\Rightarrow s = \\frac{100}{10} = 10$ m; time up $t_1 = \\frac{u}{5} = 2$ s; slide back from rest over 10 m: $t_2 = \\sqrt{\\frac{2\\cdot10}{5}} = 2$ s. Total 4 s.</p>",
+    "<p><b>C3.</b> Three concurrent forces are in equilibrium: $P = 10\\sqrt3$ N and $Q = 20$ N, with the angles opposite $P$, $Q$, $R$ being 120°, 90° and 150° respectively. Find $R$ by Lami's theorem.</p>",
+    "<p><b>Solution:</b> Lami: $\\frac{P}{\\sin120°} = \\frac{Q}{\\sin90°} = \\frac{R}{\\sin150°}$. Check the given data: $\\frac{10\\sqrt3}{\\sqrt3/2} = 20$ and $\\frac{20}{1} = 20$ ✓ consistent. Then $R = 20\\sin150° = 20 \\cdot \\frac12 = 10$ N.</p>"
+  ]
+}

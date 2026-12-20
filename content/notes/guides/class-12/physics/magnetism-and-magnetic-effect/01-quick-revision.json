@@ -1,0 +1,15 @@
+{
+  "title": "Quick Revision — Magnetism and Magnetic Effect of Current",
+  "notes": [
+    "- **Lorentz force:** $F=qvB\\sin\\theta$; zero for a stationary charge or v ∥ B; always perpendicular to v so it does no work.",
+    "- **Circular path:** $r=\\dfrac{mv}{qB}$, $T=\\dfrac{2\\pi m}{qB}$, $\\omega=\\dfrac{qB}{m}$ — independent of the speed for T.",
+    "- **Wire in a field:** $F=BIL\\sin\\theta$; force between parallel wires $\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$ (parallel currents attract).",
+    "- **Biot–Savart:** $dB=\\dfrac{\\mu_0}{4\\pi}\\dfrac{I dl\\sin\\theta}{r^{2}}$; straight wire $B=\\dfrac{\\mu_0I}{2\\pi r}$; loop centre $B=\\dfrac{\\mu_0NI}{2R}$; solenoid $B=\\mu_0nI$.",
+    "- **Ampere's law:** $\\oint\\vec B\\cdot d\\vec l=\\mu_0I_{\\rm enc}$; $\\mu_0=4\\pi\\times10^{-7}$ T m A⁻¹.",
+    "- **Galvanometer:** $\\tau=NABI$; deflection $\\phi=\\dfrac{NAB}{k}I$; sensitivity $=\\dfrac{NAB}{k}$.",
+    "- **Conversions:** ammeter — shunt $S=\\dfrac{I_gG}{I-I_g}$ in parallel; voltmeter — series $R=\\dfrac{V}{I_g}-G$.",
+    "- **Field lines:** always closed loops; no monopoles; density shows field strength.",
+    "- **Exam trap:** angle θ is between **v and B** (not between v and the wire); and for a charge in a magnetic field the speed stays constant — only the direction changes.",
+    "- **Order check:** B from a wire carrying 10 A at 10 cm is ~2 × 10⁻⁵ T (comparable to Earth's field 4 × 10⁻⁵ T)."
+  ]
+}

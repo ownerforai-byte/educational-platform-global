@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Electric Field (NEB numericals)",
+  "unitSlug": "electric-field",
+  "notes": [
+    "**Q1.** Find the electric field at 30 cm from a 2 µC point charge.\n**Answer:** $E=\\dfrac{9\\times10^{9}\\times2\\times10^{-6}}{(0.3)^{2}}=\\mathbf{2\\times10^{5}\\ \\text{N C}^{-1}}$ (outwards).",
+    "**Q2.** A charge of 4 µC experiences a force of 0.2 N in an electric field. Find E.\n**Answer:** $E=\\dfrac{F}{q}=\\dfrac{0.2}{4\\times10^{-6}}=\\mathbf{5\\times10^{4}\\ \\text{N C}^{-1}}$.",
+    "**Q3.** Two parallel plates 5 mm apart have a p.d. of 250 V. Find the field.\n**Answer:** $E=\\dfrac{V}{d}=\\dfrac{250}{5\\times10^{-3}}=\\mathbf{5\\times10^{4}\\ \\text{V m}^{-1}}$.",
+    "**Q4.** Find the flux through a closed surface enclosing 3 µC.\n**Answer:** $\\Phi=\\dfrac{q}{\\varepsilon_0}=\\dfrac{3\\times10^{-6}}{8.85\\times10^{-12}}=\\mathbf{3.39\\times10^{5}\\ \\text{N m}^{2}\\text{C}^{-1}}$.",
+    "**Q5.** A charge of 1 µC is placed at the centre of a cube of side 10 cm. Find the flux through one face.\n**Answer:** total flux $=\\dfrac{10^{-6}}{8.85\\times10^{-12}}=1.13\\times10^{5}$; one face gets $\\dfrac16$ = $\\mathbf{1.88\\times10^{4}\\ \\text{N m}^{2}\\text{C}^{-1}}$.",
+    "**Q6.** Find the field due to an infinite line charge of λ = 2 × 10⁻⁶ C m⁻¹ at 10 cm.\n**Answer:** $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}=\\dfrac{2\\times10^{-6}}{2\\pi\\times8.85\\times10^{-12}\\times0.1}=\\mathbf{3.6\\times10^{5}\\ \\text{N C}^{-1}}$.",
+    "**Q7.** Find the electric field due to an infinite charged sheet of surface density 5 × 10⁻⁶ C m⁻².\n**Answer:** $E=\\dfrac{\\sigma}{2\\varepsilon_0}=\\dfrac{5\\times10^{-6}}{2\\times8.85\\times10^{-12}}=\\mathbf{2.82\\times10^{5}\\ \\text{N C}^{-1}}$.",
+    "**Q8.** A charged conducting plate has σ = 4 × 10⁻⁶ C m⁻². Find the field just outside.\n**Answer:** $E=\\dfrac{\\sigma}{\\varepsilon_0}=\\dfrac{4\\times10^{-6}}{8.85\\times10^{-12}}=\\mathbf{4.52\\times10^{5}\\ \\text{N C}^{-1}}$.",
+    "**Q9.** Two charges +5 µC and −5 µC are 20 cm apart. Find the field at the midpoint.\n**Answer:** each gives $E=\\dfrac{9\\times10^{9}\\times5\\times10^{-6}}{(0.1)^{2}}=4.5\\times10^{6}$; both point the same way → $\\mathbf{9\\times10^{6}\\ \\text{N C}^{-1}}$.",
+    "**Q10.** A sphere of radius 10 cm carries 1 µC on its surface. Find E at its surface and at its centre.\n**Answer:** surface $E=\\dfrac{9\\times10^{9}\\times10^{-6}}{0.01}=\\mathbf{9\\times10^{5}\\ \\text{N C}^{-1}}$; at the centre $\\mathbf{0}$."
+  ],
+  "confusion": [
+    "❌ 'Forgetting that E is a vector at the midpoint.' ✅ The two fields may add or cancel.",
+    "❌ 'Using E = kq/r² inside a conductor.' ✅ Inside a conductor E = 0.",
+    "❌ 'σ/ε₀ for a single sheet.' ✅ σ/2ε₀ for one sheet; σ/ε₀ only for a conducting plate (two faces)."
+  ],
+  "keyPoints": [
+    "E = kq/r² for a point charge; E = V/d between plates.",
+    "Gauss's law: flux = q_enclosed/ε₀, independent of the surface shape.",
+    "Field of line charge ∝ 1/r; sheet field uniform."
+  ],
+  "formulas": [
+    "$E=\\dfrac{kq}{r^{2}}$",
+    "$\\Phi=\\dfrac{q}{\\varepsilon_0}$",
+    "$E=\\dfrac{\\sigma}{2\\varepsilon_0}$",
+    "$E=\\dfrac{V}{d}$"
+  ],
+  "practiceQuestions": [
+    "Find the field 5 cm from a line charge λ = 1 × 10⁻⁷ C m⁻¹.",
+    "Compute the flux through each face of a cube with a charge at its centre.",
+    "Why must field lines be perpendicular to a conductor's surface?"
+  ],
+  "examNotes": [
+    "State Gauss's law in words before applying it.",
+    "Draw the Gaussian surface and show the area used."
+  ],
+  "summary": "Ten NEB-style numericals on field intensity, field lines, electric flux and Gauss's law applications."
+}

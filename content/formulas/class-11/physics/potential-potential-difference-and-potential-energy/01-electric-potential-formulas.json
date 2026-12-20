@@ -1,0 +1,31 @@
+{
+  "title": "Formula Sheet — Potential, Potential Difference and Potential Energy",
+  "unitSlug": "potential-potential-difference-and-potential-energy",
+  "notes": [
+    "- **Definition:** $V=\\dfrac{W}{q_0}$; $V_A-V_B=\\dfrac{W_{AB}}{q_0}$; $W=q(V_B-V_A)$.",
+    "- **Point charge:** $V=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r}=\\dfrac{kq}{r}$; field $E=\\dfrac{kq}{r^{2}}$; $E=-\\dfrac{dV}{dr}$.",
+    "- **System of charges:** $V=\\sum\\dfrac{kq_i}{r_i}$ (algebraic sum).",
+    "- **Potential energy:** $U=qV$; pair $U=\\dfrac{kq_1q_2}{r}$; three charges $U=k\\left(\\dfrac{q_1q_2}{r_{12}}+\\dfrac{q_2q_3}{r_{23}}+\\dfrac{q_3q_1}{r_{31}}\\right)$.",
+    "- **Uniform field:** $V=Ed$; $E=\\dfrac Vd$; work $W=qEd\\cos\\theta$.",
+    "- **Electron volt:** $1\\ \\text{eV}=1.6\\times10^{-19}$ J; $K=qV$ for an accelerated charge.",
+    "- **Equipotential spacing:** $\\Delta r=\\dfrac{\\Delta V}{|E|}$ — closer where E is stronger.",
+    "- **Kinetic energy gained:** $K=qV$; speed $v=\\sqrt{2qV/m}$ (non-relativistic), e.g. an electron through 100 V: $\\sqrt{2\\times1.6\\times10^{-19}\\times100/9.1\\times10^{-31}}=5.9\\times10^{6}\\ \\text{m s}^{-1}$."
+  ],
+  "formulas": [
+    "$V=\\dfrac{kq}{r}$",
+    "$V=\\dfrac{W}{q}$",
+    "$U=\\dfrac{kq_1q_2}{r}$",
+    "$E=\\dfrac Vd$, $E=-\\dfrac{dV}{dr}$",
+    "$K=qV$"
+  ],
+  "keyPoints": [
+    "Potential is scalar; add algebraically.",
+    "E points from high to low potential and is perpendicular to equipotentials.",
+    "1 eV = 1.6 × 10⁻¹⁹ J."
+  ],
+  "confusion": [
+    "❌ 'Potential and potential energy are the same.' ✅ V is per unit charge; U = qV is the energy of a given charge.",
+    "❌ 'Potential at a point is always positive.' ✅ It can be negative near a negative charge.",
+    "❌ 'Add potentials as vectors.' ✅ Potentials add algebraically (scalar)."
+  ]
+}

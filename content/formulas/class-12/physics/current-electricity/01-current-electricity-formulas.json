@@ -1,0 +1,32 @@
+{
+  "title": "Formula Sheet — Current Electricity (Class 12)",
+  "unitSlug": "current-electricity",
+  "notes": [
+    "- **Current and drift:** $I=\\dfrac qt=nAev_d$; $J=\\dfrac IA=nev_d$; $v_d=\\dfrac{I}{nAe}$.",
+    "- **Resistivity:** $\\rho=\\dfrac{RA}{L}=\\dfrac{m}{ne^{2}\\tau}$; $\\sigma=\\dfrac1\\rho$; $R_t=R_0(1+\\alpha\\Delta t)$.",
+    "- **Combinations:** series $R=\\sum R_i$; parallel $\\dfrac1R=\\sum\\dfrac1{R_i}$; divider rules $V_1=\\dfrac{R_1}{R_1+R_2}V$ and $I_1=\\dfrac{R_2}{R_1+R_2}I$.",
+    "- **emf and internal resistance:** $E=V+Ir$; $I=\\dfrac{E}{R+r}$; $V=E-Ir$; cells in series $E_{\\rm tot}=nE$, $r_{\\rm tot}=nr$; identical parallel $E$, $r/n$.",
+    "- **Kirchhoff:** $\\sum I=0$ (junction); $\\sum\\Delta V=0$ (loop).",
+    "- **Wheatstone bridge:** $\\dfrac PQ=\\dfrac RS$; metre bridge $\\dfrac RS=\\dfrac l{100-l}$.",
+    "- **Potentiometer:** $V=kl$ ($k$ = potential gradient); $\\dfrac{E_1}{E_2}=\\dfrac{l_1}{l_2}$; $r=R\\left(\\dfrac{l_1}{l_2}-1\\right)$.",
+    "- **Power and heat:** $P=VI=I^{2}R=\\dfrac{V^{2}}{R}$; $H=I^{2}Rt$; $1\\ \\text{kWh}=3.6\\times10^{6}$ J."
+  ],
+  "formulas": [
+    "$I=nAev_d$",
+    "$R=\\rho\\dfrac LA$",
+    "$E=V+Ir$",
+    "$\\dfrac PQ=\\dfrac RS$",
+    "$V=kl$",
+    "$P=I^{2}R$"
+  ],
+  "keyPoints": [
+    "Drift velocity is tiny but the signal travels at nearly c.",
+    "Terminal p.d. V = E − Ir when discharging.",
+    "Null methods (bridge, potentiometer) do not depend on the galvanometer's calibration."
+  ],
+  "confusion": [
+    "❌ 'A bridge balance depends on the emf of the cell.' ✅ At balance the ratio condition is independent of the emf and of the galvanometer resistance.",
+    "❌ 'The current is used up by the resistors.' ✅ Charge is conserved; only energy is dissipated.",
+    "❌ 'Potentiometer measures pd even when drawing current.' ✅ It measures the open-circuit emf precisely because no current is drawn at balance."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Vegetation belts of Nepal vs altitude",
+  "unitSlug": "vegetation",
+  "topicSlug": "vegetation-introduction-types-of-vegetation-in-nepal",
+  "topicTitle": "Vegetation: Introduction, types of vegetation in Nepal",
+  "relevance": 94,
+  "notes": [
+    "Plotting vegetation types against altitude gives a staircase rather than a smooth line: each belt occupies an altitude band, and the boundaries are set by the fall of temperature with height (lapse rate ≈ 6.5 °C/km) and the moisture gradient from east to west.",
+    "The bands are: tropical (Terai, up to ~1 000 m, Sal forest), subtropical (1 000–2 000 m, Schima–Castanopsis), temperate (2 000–3 000 m, oak, rhododendron, Deodar), sub-alpine (3 000–4 000 m, fir, birch, juniper) and alpine (4 000–5 000 m, scrub and meadow). Above ~5 000 m vegetation thins to nival rock and snow cover.",
+    "The graph draws altitude on the y axis against a schematic east–west position on the x axis, to show that the same belt sits higher in the drier west (where tree lines run higher in some places) and that the eastern forests are denser because rainfall is greater. For an exam, a simple stairs diagram with the belt names and one species each is enough."
+  ],
+  "type": "graph",
+  "order": 1,
+  "graph": {
+    "title": "Nepal vegetation belts by altitude",
+    "xLabel": "East to West (schematic)",
+    "yLabel": "Altitude",
+    "xUnit": "relative position",
+    "yUnit": "m",
+    "curve": {
+      "type": "stepped-bands",
+      "x0": 0,
+      "y0": 1000
+    },
+    "dashedCurve": false
+  },
+  "keyPoints": [
+    "Five belts from tropical to alpine.",
+    "Each belt is an altitude band, not a species.",
+    "Temperature falls with altitude; moisture falls from east to west."
+  ],
+  "formulas": [
+    "$T_h = T_0 - 6.5h$ (h in km, T in °C)"
+  ],
+  "confusion": [
+    "The belt boundary is climatically fuzzy, not a sharp line.",
+    "A species can appear in more than one belt."
+  ],
+  "summary": "Nepal's vegetation forms altitude bands from tropical Terai to alpine meadow, shifted by the east–west rainfall gradient."
+}

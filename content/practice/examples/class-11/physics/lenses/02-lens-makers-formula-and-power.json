@@ -1,0 +1,17 @@
+{
+  "title": "Worked example — lens maker's formula, power and immersion in water",
+  "unitSlug": "lenses",
+  "topicSlug": "lens-maker-s-formula",
+  "topicTitle": "Lens maker's formula",
+  "relevance": 90,
+  "notes": [
+    "**Question:** A biconvex lens has surfaces of radius $30\\ \\text{cm}$ and $20\\ \\text{cm}$ and is made of glass with $n=1.5$. Find (a) its focal length in air, (b) its power, (c) its focal length in water ($n_w=4/3$) and (d) the power of a combination with a concave lens of $f=-40\\ \\text{cm}$ in contact.",
+    "**Given →** $R_1=+0.30\\ \\text{m}$, $R_2=-0.20\\ \\text{m}$ (both convex faces: the second is concave towards the incident side), $n=1.5$.",
+    "**Formula →** $\\dfrac1f=(n-1)\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$; $P=\\dfrac1f$; in water use $n_{\\rm rel}=\\dfrac{n}{n_w}$.",
+    "**Working (a) →** $\\dfrac1f=0.5\\left(\\dfrac{1}{0.30}+\\dfrac{1}{0.20}\\right)=0.5(3.333+5.0)=4.167\\Rightarrow f=0.24\\ \\text{m}=24\\ \\text{cm}$.\n**Working (b) →** $P=\\dfrac{1}{0.24}=+4.17\\ \\text{D}$.\n**Working (c) →** $n_{\\rm rel}=\\dfrac{1.5}{1.333}=1.125$; $\\dfrac1{f_w}=0.125\\times8.333=1.042\\Rightarrow f_w=0.96\\ \\text{m}=96\\ \\text{cm}$.",
+    "**Working (d) →** $P_{\\rm concave}=\\dfrac{1}{-0.40}=-2.5\\ \\text{D}$; $P_{\\rm total}=4.17-2.5=+1.67\\ \\text{D}$ → $F=0.60\\ \\text{m}$.",
+    "**Answer →** $f=\\mathbf{24\\ \\text{cm}}$ in air; $P=\\mathbf{+4.17\\ \\text{D}}$; in water $f=\\mathbf{96\\ \\text{cm}}$ (four times longer, since $\\dfrac12.125$... the relative index term falls to one-eighth); combination power $\\mathbf{+1.67\\ \\text{D}}$."
+  ],
+  "type": "example",
+  "order": 2
+}

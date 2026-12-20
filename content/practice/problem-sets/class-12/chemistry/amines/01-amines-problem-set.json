@@ -1,0 +1,42 @@
+{
+  "title": "Practice Set — Amines (NEB numericals)",
+  "unitSlug": "amines",
+  "notes": [
+    "**Q1.** Calculate the molar mass of aniline (C₆H₅NH₂). (C = 12, H = 1, N = 14)\n**Answer:** $M = 6(12) + 7(1) + 14 = 72 + 7 + 14 = \\mathbf{93\\ \\text{g mol}^{-1}}$.",
+    "**Q2.** Find the percentage by mass of nitrogen in methylamine (CH₃NH₂, Mᵣ = 31).\n**Answer:** $\\%\\text{N} = \\dfrac{14}{31} \\times 100 = \\mathbf{45.2\\%}$.",
+    "**Q3.** 18.6 g of nitrobenzene (C₆H₅NO₂, Mᵣ = 123) is reduced to aniline by Sn/HCl. Find the maximum mass of aniline formed.\n**Answer:** $\\text{C}_6\\text{H}_5\\text{NO}_2 + 6[\\text{H}] \\rightarrow \\text{C}_6\\text{H}_5\\text{NH}_2 + 2\\text{H}_2\\text{O}$ is 1 : 1; $n = 18.6/123 = 0.15$ mol → $m = 0.15 \\times 93 = \\mathbf{13.95\\ \\text{g}}$.",
+    "**Q4.** In the Hofmann bromamide reaction 11.9 g of acetamide (CH₃CONH₂, Mᵣ = 59) is treated with Br₂/NaOH. Find the mass of methylamine (CH₃NH₂, Mᵣ = 31) formed.\n**Answer:** 1 mol amide → 1 mol amine; $n = 11.9/59 = 0.2$ mol → $m = 0.2 \\times 31 = \\mathbf{6.2\\ \\text{g}}$.",
+    "**Q5.** Arrange in increasing basic strength (water): C₆H₅NH₂, NH₃, CH₃NH₂, (CH₃)₂NH.\n**Answer:** $\\mathbf{\\text{C}_6\\text{H}_5\\text{NH}_2 < \\text{NH}_3 < \\text{CH}_3\\text{NH}_2 < (\\text{CH}_3)_2\\text{NH}}$ — resonance delocalisation makes aniline weakest; +I effect of methyl groups strengthens methylamines, with two CH₃ groups optimal when solvation is also considered.",
+    "**Q6.** A 0.01 M methylamine solution is 1.0% ionised. Find its Kb and pKb.\n**Answer:** $\\alpha = 0.010$; $K_b \\approx C\\alpha^2 = 0.01 \\times (0.01)^2 = 1.0 \\times 10^{-6}$; $pK_b = -\\log(1.0 \\times 10^{-6}) = \\mathbf{6.0}$ (so the amine is weak but a stronger base than aniline, pKb ≈ 9.4).",
+    "**Q7.** 9.3 g of aniline is diazotized with NaNO₂/HCl. Find the moles of benzenediazonium chloride formed and the mass of NaCl co-product.\n**Answer:** $\\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{NaNO}_2 + 2\\text{HCl} \\rightarrow \\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{NaCl} + 2\\text{H}_2\\text{O}$; $n(\\text{aniline}) = 9.3/93 = 0.1$ mol → 0.1 mol diazonium salt; $m(\\text{NaCl}) = 0.1 \\times 58.5 = \\mathbf{5.85\\ \\text{g}}$ (Na = 23, Cl = 35.5).",
+    "**Q8.** Which of CH₃NH₂, (CH₃)₂NH and (CH₃)₃N gives the carbylamine test? Why?\n**Answer:** Only **CH₃NH₂ (1°)**: the test $\\text{RNH}_2 + \\text{CHCl}_3 + 3\\text{KOH} \\rightarrow \\text{RNC} + 3\\text{KCl} + 3\\text{H}_2\\text{O}$ needs two N–H bonds to expel water and form the isocyanide; 2° and 3° amines fail.",
+    "**Q9.** 4.5 g of a primary amine (Mᵣ = 45) is completely acetylated by excess CH₃COCl. Find the mass of the N-acetyl product (Mᵣ = 87).\n**Answer:** $\\text{RNH}_2 + \\text{CH}_3\\text{COCl} \\rightarrow \\text{RNHCOCH}_3 + \\text{HCl}$ is 1 : 1; $n = 4.5/45 = 0.1$ mol → $m = 0.1 \\times 87 = \\mathbf{8.7\\ \\text{g}}$ (Mᵣ = 45 suggests C₂H₅NH₂ or (CH₃)₂NH; being stated primary, it is ethylamine).",
+    "**Q10.** Find the volume of N₂ (at STP, 22.4 L mol⁻¹) released when 0.05 mol of benzenediazonium chloride is warmed with water.\n**Answer:** $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- + \\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{C}_6\\text{H}_5\\text{OH} + \\text{N}_2 + \\text{HCl}$; $n(\\text{N}_2) = 0.05$ mol → $V = 0.05 \\times 22.4 = \\mathbf{1.12\\ \\text{L}}$."
+  ],
+  "confusion": [
+    "❌ 'Basicity of amines always follows 3° > 2° > 1° > NH₃.' ✅ In water solvation reverses part of the +I trend: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃; the gas-phase order is the only one that follows +I strictly.",
+    "❌ 'Aniline gives the carbylamine test like all amines.' ✅ Only primary amines (aliphatic and aromatic) form the foul-smelling isocyanide.",
+    "❌ 'The diazonium salt can be heated to speed up coupling.' ✅ It must stay below 278 K (5 °C); warming decomposes it to phenol and N₂."
+  ],
+  "keyPoints": [
+    "Aqueous basicity: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂ (inductive + solvation).",
+    "Hofmann bromamide degradation: amide → amine with one carbon less.",
+    "Diazotization at 278 K then coupling with phenol gives the azo dye test.",
+    "Molar masses: CH₃NH₂ = 31, C₂H₅NH₂ = 45, CH₃CONH₂ = 59, C₆H₅NO₂ = 123, C₆H₅NH₂ = 93."
+  ],
+  "formulas": [
+    "$K_b=\\dfrac{[\\text{RNH}_3^+][\\text{OH}^-]}{[\\text{RNH}_2]},\\ pK_b=-\\log K_b$",
+    "$\\text{C}_6\\text{H}_5\\text{NO}_2 + 6[\\text{H}] \\xrightarrow{\\text{Sn/HCl}} \\text{C}_6\\text{H}_5\\text{NH}_2 + 2\\text{H}_2\\text{O}$",
+    "$\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$"
+  ],
+  "practiceQuestions": [
+    "Calculate the % nitrogen in aniline (Mᵣ = 93).",
+    "12.3 g of nitrobenzene is reduced — find the mass of aniline obtained.",
+    "Why is aniline a weaker base than ammonia? Support with resonance reasoning."
+  ],
+  "examNotes": [
+    "Balance the Hofmann and diazotization equations before mole-ratio work.",
+    "State whether basicity is asked for in water or gas phase — the orders differ."
+  ],
+  "summary": "Ten NEB-style numericals on amine molar masses, nitro reduction, Hofmann degradation, Kb/pKb, diazotization stoichiometry and the carbylamine test."
+}
