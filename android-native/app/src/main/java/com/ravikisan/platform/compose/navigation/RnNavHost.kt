@@ -430,6 +430,7 @@ object WebParity {
         "/chat" to Routes.AI_TUTOR, // same Veer chat surface
         "/ai/community" to Routes.COMMUNITY,
         "/ai/community/chat" to Routes.LOUNGE_CHAT,
+        "/practice/mistakes" to Routes.MISTAKE_BANK,
         "/search" to Routes.SEARCH,
         "/practice" to Routes.PRACTICE,
         "/profile" to Routes.PROFILE,
