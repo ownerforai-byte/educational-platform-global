@@ -9,7 +9,7 @@
  */
 import { runMgmtSql } from "./supabase-mgmt-sql.mjs";
 
-const OWNER_EMAIL = "sahrocky81@gmail.com";
+const OWNER_EMAIL = "ravikisan1814@gmail.com";
 const apply = process.argv.includes("--apply");
 
 const REPORT_SQL = `

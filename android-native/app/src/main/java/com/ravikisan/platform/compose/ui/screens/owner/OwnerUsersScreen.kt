@@ -186,7 +186,7 @@ private fun OwnerUserRow(
 }
 
 /** `frontend/lib/owner.ts` OWNER_EMAIL — the configured operator account. */
-private const val OWNER_EMAIL = "sahrocky81@gmail.com"
+private const val OWNER_EMAIL = "ravikisan1814@gmail.com"
 
 @Composable
 private fun TierChip(label: String) {

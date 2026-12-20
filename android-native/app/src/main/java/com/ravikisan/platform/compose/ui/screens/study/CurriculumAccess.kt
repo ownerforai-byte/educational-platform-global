@@ -32,7 +32,7 @@ enum class StudyAccessLevel(val rank: Int, val label: String) {
 }
 
 /** `frontend/lib/owner.ts` — the configured operator account (public allowlist). */
-private const val OWNER_EMAIL = "sahrocky81@gmail.com"
+private const val OWNER_EMAIL = "ravikisan1814@gmail.com"
 
 /** Minimum wallet sparks required to unlock non-owner tier content & AI tools (above the 4-spark daily starter pool). */
 const val SPARK_ACCESS_MIN_BALANCE = 5

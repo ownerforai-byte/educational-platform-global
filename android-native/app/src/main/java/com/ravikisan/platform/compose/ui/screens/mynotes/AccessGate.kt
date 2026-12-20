@@ -44,7 +44,7 @@ enum class AccessLevel(val rank: Int, val label: String) {
 }
 
 /** `frontend/lib/owner.ts` — the configured operator account (public allowlist). */
-private const val OWNER_EMAIL = "sahrocky81@gmail.com"
+private const val OWNER_EMAIL = "ravikisan1814@gmail.com"
 
 /** Port of `aiSparkTierFor`: owner allowlist/role first, then pro, plus, member. */
 fun accessLevelFor(user: UserDto?): AccessLevel {

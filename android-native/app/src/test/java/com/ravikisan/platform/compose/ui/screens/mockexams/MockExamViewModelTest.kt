@@ -302,7 +302,7 @@ class MockExamViewModelTest {
         assertEquals(AccessLevel.OWNER, ownerRole)
         assertTrue(hasLevel(ownerRole, AccessLevel.PRO))
         val ownerEmail = accessFor(
-            FakeSessionStore().apply { storedUser = UserDto(id = "o2", email = "sahrocky81@gmail.com") },
+            FakeSessionStore().apply { storedUser = UserDto(id = "o2", email = "ravikisan1814@gmail.com") },
         )
         assertEquals(AccessLevel.OWNER, ownerEmail)
         assertTrue(hasLevel(ownerEmail, AccessLevel.PRO))

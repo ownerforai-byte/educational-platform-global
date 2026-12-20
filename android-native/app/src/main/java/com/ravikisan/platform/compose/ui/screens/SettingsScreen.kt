@@ -582,7 +582,7 @@ fun SettingsScreen(
                 }
             }
 
-            // ── Owner & Controller (visible only to sahrocky81@gmail.com / role:owner) ──
+            // ── Owner & Controller (visible only to ravikisan1814@gmail.com / role:owner) ──
             val isOwner = com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor(state.user) ==
                 com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.OWNER
             if (isOwner && (shows("Owner") || shows("Controller") || shows("Admin") || shows("User") || shows("Flag") || shows("Approval") || shows("Premium"))) {

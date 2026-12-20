@@ -49,7 +49,7 @@ import { UserNav } from "@/components/layout/user-nav";
 
 const ownerUser = {
   id: "u1",
-  email: "sahrocky81@gmail.com",
+  email: "ravikisan1814@gmail.com",
   fullName: "Harindra Sah",
   role: "owner" as const,
   credits: 42,

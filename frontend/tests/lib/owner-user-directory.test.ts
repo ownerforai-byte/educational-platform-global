@@ -67,7 +67,7 @@ describe("owner user directory", () => {
       ...sample,
       {
         id: "o",
-        email: "sahrocky81@gmail.com",
+        email: "ravikisan1814@gmail.com",
         full_name: "Root Owner",
         role: "owner",
         effectiveTier: "owner",

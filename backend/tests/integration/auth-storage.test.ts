@@ -305,7 +305,7 @@ describe("signup stores the account", () => {
   });
 
   it("lets the owner through immediately with a session", async () => {
-    const { res, body } = await signup(OWNER_UID, "sahrocky81@gmail.com");
+    const { res, body } = await signup(OWNER_UID, "ravikisan1814@gmail.com");
     expect(res.status).toBe(200);
     expect(body.code).toBeUndefined();
     expect((body.user as { role?: string }).role).toBe("owner");

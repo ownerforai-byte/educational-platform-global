@@ -82,7 +82,7 @@ import ProfilePage from "@/app/(app)/profile/page";
 
 const ownerUser = {
   id: "u1",
-  email: "sahrocky81@gmail.com",
+  email: "ravikisan1814@gmail.com",
   fullName: "Harindra Sah",
   role: "owner" as const,
   credits: 42,
@@ -204,7 +204,7 @@ describe("ProfilePage", () => {
     fireEvent.click(screen.getByRole("button", { name: /my profile/i }));
 
     expect(screen.getAllByText("Harindra Sah").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("sahrocky81@gmail.com").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("ravikisan1814@gmail.com").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("HS")).toBeInTheDocument(); // initials
     expect(screen.getByRole("img", { name: "Verified" })).toBeInTheDocument();
     // The unified access-tier card replaces the separate plan badge.

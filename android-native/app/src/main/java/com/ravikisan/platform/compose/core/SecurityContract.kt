@@ -19,7 +19,7 @@ object SecurityContract {
     const val PACKAGE_ID: String = "com.ravikisan.platform.compose"
 
     /** Root operator — only this account may run on rooted / emulator release builds. */
-    const val OWNER_ROOT_EMAIL: String = "sahrocky81@gmail.com"
+    const val OWNER_ROOT_EMAIL: String = "ravikisan1814@gmail.com"
 
     /** Value sent in the `X-Rn-Client` header on every API request. */
     const val CLIENT_HEADER: String = "android-native"

@@ -344,7 +344,7 @@ export async function loadProfilePlan(
  * Configured operator account. Always owner. Additional operators become owners only
  * when this address (or another owner) grants `role: "owner"` live in DB.
  */
-export const OWNER_EMAIL = "sahrocky81@gmail.com";
+export const OWNER_EMAIL = "ravikisan1814@gmail.com";
 
 export const OWNER_EMAILS = new Set<string>([OWNER_EMAIL]);
 

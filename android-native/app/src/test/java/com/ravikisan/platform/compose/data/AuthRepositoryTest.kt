@@ -350,8 +350,8 @@ class AuthRepositoryTest {
             503,
             """{"error":"The reset email could not be sent right now."}""",
         )
-        val fallback = fbRepo.forgotPassword("sahrocky81@gmail.com")
+        val fallback = fbRepo.forgotPassword("ravikisan1814@gmail.com")
         assertTrue(fallback is AuthRepository.Result.Success)
-        assertEquals("sahrocky81@gmail.com", sentTo)
+        assertEquals("ravikisan1814@gmail.com", sentTo)
     }
 }

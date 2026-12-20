@@ -24,7 +24,7 @@ export function buildSessionUser(
     owner: {
       role: "owner",
       plan: "pro",
-      email: "sahrocky81@gmail.com",
+      email: "ravikisan1814@gmail.com",
       fullName: "Owner",
       credits: 999,
       premiumStatus: true,

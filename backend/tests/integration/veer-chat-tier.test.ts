@@ -373,7 +373,7 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       data: {
         user: {
           id: "owner-email-user",
-          email: "sahrocky81@gmail.com",
+          email: "ravikisan1814@gmail.com",
           email_confirmed_at: "2026-01-01T00:00:00Z",
         },
       },

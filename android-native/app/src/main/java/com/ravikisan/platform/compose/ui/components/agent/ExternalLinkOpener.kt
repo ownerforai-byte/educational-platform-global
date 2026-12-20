@@ -25,9 +25,10 @@ fun normalizeExternalUrl(
     fallbackSiteOrigin: String = DEFAULT_SITE_ORIGIN,
 ): String? {
     var cleaned = raw.trim()
-        .removePrefix("<")
-        .removeSuffix(">")
-        .trim()
+    while (cleaned.isNotEmpty() && cleaned.last() in charArrayOf('.', ',', ';', ':', '!', '?', ')', ']')) {
+        cleaned = cleaned.dropLast(1)
+    }
+    cleaned = cleaned.removePrefix("<").removeSuffix(">").trim()
     while (cleaned.isNotEmpty() && cleaned.last() in charArrayOf('.', ',', ';', ':', '!', '?', ')', ']')) {
         cleaned = cleaned.dropLast(1)
     }

@@ -56,7 +56,7 @@ describe("AI spark tier table", () => {
     // …and the hardcoded owner allowlist beats any plan row.
     expect(
       aiSparkTierFor({
-        email: "sahrocky81@gmail.com",
+        email: "ravikisan1814@gmail.com",
         plan: "member",
       }),
     ).toBe("owner");

@@ -51,7 +51,7 @@ async function rest(path, init = {}) {
 // OWNER_PASSWORD_* in the environment or in backend/.env (gitignored).
 const envPassword = (key) => process.env[key] ?? e[key] ?? "";
 const OWNERS = [
-  { email: "sahrocky81@gmail.com", password: envPassword("OWNER_PASSWORD_ROCKY"), name: "Sah Rocky" },
+  { email: "ravikisan1814@gmail.com", password: envPassword("OWNER_PASSWORD_ROCKY"), name: "Sah Rocky" },
 ];
 
 const missingPasswords = OWNERS.filter((o) => !o.password).map((o) => o.email);

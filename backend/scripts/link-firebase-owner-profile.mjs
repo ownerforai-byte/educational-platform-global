@@ -4,7 +4,7 @@
  *   node backend/scripts/link-firebase-owner-profile.mjs
  *   node backend/scripts/link-firebase-owner-profile.mjs <firebase-uid>
  *
- * Resolves uid from argument or Firebase Admin (sahrocky81@gmail.com).
+ * Resolves uid from argument or Firebase Admin (ravikisan1814@gmail.com).
  */
 import { createRequire } from "node:module";
 import { existsSync, readFileSync } from "node:fs";
@@ -16,7 +16,7 @@ import { runMgmtSql } from "./supabase-mgmt-sql.mjs";
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const OWNER_EMAIL = "sahrocky81@gmail.com";
+const OWNER_EMAIL = "ravikisan1814@gmail.com";
 
 function hydrateEnv() {
   const p = resolve(__dirname, "../.env");

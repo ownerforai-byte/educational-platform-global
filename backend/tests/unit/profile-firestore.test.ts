@@ -146,7 +146,7 @@ describe("Firestore profiles contract (signup writer)", () => {
   });
 
   it("owner signups get ACTIVE owner defaults", async () => {
-    await ensureAuthProfile(UID, { email: "sahrocky81@gmail.com", isSignup: true });
+    await ensureAuthProfile(UID, { email: "ravikisan1814@gmail.com", isSignup: true });
     expect(h.docs.get(UID)).toMatchObject({
       access_status: "ACTIVE",
       role: "owner",

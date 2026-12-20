@@ -115,14 +115,14 @@ describe("R2 per-user state storage (notes, journal, bookmarks, goals)", () => {
       "owner-1",
       "personal-notes",
       { payload: [{ id: "n2" }], version: 1, updatedAt: "2026-12-19T00:00:00Z" },
-      { email: "sahrocky81@gmail.com", role: "owner", plan: "owner" },
+      { email: "ravikisan1814@gmail.com", role: "owner", plan: "owner" },
     );
 
     expect(accountStorageObject).toHaveBeenCalledWith(
       "owner-1",
       userStateObjectKey("owner-1", "personal-notes"),
       expect.any(Number),
-      { email: "sahrocky81@gmail.com", role: "owner", plan: "owner" },
+      { email: "ravikisan1814@gmail.com", role: "owner", plan: "owner" },
     );
   });
 });

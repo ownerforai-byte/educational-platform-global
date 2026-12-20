@@ -208,7 +208,7 @@ export function bulkOwnerUserAccessStatus(
 
 /**
  * Live wipe: REJECT every ACTIVE non-owner account in the database.
- * Keeps only sahrocky81@gmail.com. Pending signups stay pending.
+ * Keeps only ravikisan1814@gmail.com. Pending signups stay pending.
  */
 export function revokeAllOwnerAccess(): Promise<{
   success: true;

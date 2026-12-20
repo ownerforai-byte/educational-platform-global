@@ -5,7 +5,7 @@ const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_R
 async function main() {
   // 1. Reset root owner password
   const { data: users } = await sb.auth.admin.listUsers();
-  const owner = users.users.find(u => u.email === 'sahrocky81@gmail.com');
+  const owner = users.users.find(u => u.email === 'ravikisan1814@gmail.com');
   console.log('owner id:', owner?.id);
   if (owner) {
     const newPassword = process.env.OWNER_NEW_PASSWORD || process.env.OWNER_PASSWORD;

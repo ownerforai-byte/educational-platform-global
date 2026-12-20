@@ -319,7 +319,7 @@ const memory = vi.hoisted(() => {
             data: {
               user: {
                 id: OWNER_ID,
-                email: "sahrocky81@gmail.com",
+                email: "ravikisan1814@gmail.com",
                 email_confirmed_at: "2026-01-01T00:00:00.000Z",
                 user_metadata: { full_name: "Platform Owner" },
               },

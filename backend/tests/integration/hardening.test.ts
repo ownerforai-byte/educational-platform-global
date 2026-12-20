@@ -1067,7 +1067,7 @@ describe("settings endpoints", () => {
       data: {
         user: {
           id: "owner-uid",
-          email: "sahrocky81@gmail.com",
+          email: "ravikisan1814@gmail.com",
           email_confirmed_at: "2026-01-01T00:00:00Z",
         },
       },

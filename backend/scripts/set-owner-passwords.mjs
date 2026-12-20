@@ -56,7 +56,7 @@ if (!NEW_PASSWORD) {
 }
 
 const OWNERS = [
-  { email: "sahrocky81@gmail.com", name: "Sah Rocky" },
+  { email: "ravikisan1814@gmail.com", name: "Sah Rocky" },
 ];
 
 async function main() {

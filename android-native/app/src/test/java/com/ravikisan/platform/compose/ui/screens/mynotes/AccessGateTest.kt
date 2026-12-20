@@ -42,10 +42,10 @@ class AccessGateTest {
     @Test
     fun `owner role or allowlist email resolves to owner (case-insensitive)`() {
         assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(role = "owner")))
-        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "sahrocky81@gmail.com")))
-        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "  SahRocky81@Gmail.com  ")))
+        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "ravikisan1814@gmail.com")))
+        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "  RaviKisan1814@Gmail.com  ")))
         // Owner wins over a lower role/plan.
-        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "sahrocky81@gmail.com", role = "member")))
+        assertEquals(AccessLevel.OWNER, accessLevelFor(UserDto(email = "ravikisan1814@gmail.com", role = "member")))
     }
 
     @Test

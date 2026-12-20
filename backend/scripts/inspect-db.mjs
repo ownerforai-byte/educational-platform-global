@@ -106,7 +106,7 @@ async function main() {
     FROM profiles p
     WHERE p.id IN (
       SELECT u.id FROM auth.users u WHERE u.email IN (
-        'sahrocky81@gmail.com'
+        'ravikisan1814@gmail.com'
       )
     )
     ORDER BY p.full_name`);
@@ -115,7 +115,7 @@ async function main() {
     SELECT u.email, u.email_confirmed_at, u.confirmed_at, u.last_sign_in_at
     FROM auth.users u
     WHERE u.email IN (
-      'sahrocky81@gmail.com'
+      'ravikisan1814@gmail.com'
     )
     ORDER BY u.email`);
 }

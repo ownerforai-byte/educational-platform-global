@@ -13,7 +13,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const APPLY = process.argv.includes('--apply');
-const OWNER_EMAIL = 'sahrocky81@gmail.com';
+const OWNER_EMAIL = 'ravikisan1814@gmail.com';
 const BOT_ID = 'rn-study-assistant';
 
 const env = fs.readFileSync(new URL('../.env', import.meta.url), 'utf8');

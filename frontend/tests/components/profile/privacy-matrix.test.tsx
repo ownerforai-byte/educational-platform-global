@@ -58,7 +58,7 @@ vi.mock("@/features/auth/hooks/use-session", () => ({
   useSession: () => ({
     user: {
       id: "u1",
-      email: "sahrocky81@gmail.com",
+      email: "ravikisan1814@gmail.com",
       fullName: "Harindra Sah",
       role: "owner",
       credits: 42,

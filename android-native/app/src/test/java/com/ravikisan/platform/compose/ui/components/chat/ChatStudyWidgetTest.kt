@@ -52,7 +52,7 @@ class ChatStudyWidgetTest {
         ChatStudyWidgetStore.syncForUser(plusUser)
         assertEquals(ChatStudyWidget.values().toList(), ChatStudyWidgetStore.allowed.value)
 
-        val ownerUser = UserDto(id = "u3", email = "sahrocky81@gmail.com", role = "owner")
+        val ownerUser = UserDto(id = "u3", email = "ravikisan1814@gmail.com", role = "owner")
         ChatStudyWidgetStore.syncForUser(ownerUser)
         assertEquals(ChatStudyWidget.values().toList(), ChatStudyWidgetStore.allowed.value)
 

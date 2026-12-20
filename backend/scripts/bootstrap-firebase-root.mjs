@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const OWNER_EMAIL = "sahrocky81@gmail.com";
+const OWNER_EMAIL = "ravikisan1814@gmail.com";
 const OWNER_NAME = "Sah Rocky";
 
 function loadEnvFile(path) {

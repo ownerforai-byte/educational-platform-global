@@ -24,7 +24,7 @@ import { sendConditionalNotification } from "../../notifications/notification.se
  *
  * Every route requires BOTH:
  *   1. A valid authenticated session (requireAuth).
- *   2. An owner account: root email (sahrocky81@gmail.com) OR a live
+ *   2. An owner account: root email (ravikisan1814@gmail.com) OR a live
  *      `role: "owner"` grant assigned from the console.
  *
  * Member/Plus/Pro access is live (`access_status`). The configured operator account can
@@ -366,7 +366,7 @@ router.get("/users", requireAuth, async (req: Request, res: Response) => {
 /**
  * POST /api/owner/users/revoke-all
  * Live wipe: REJECT every ACTIVE (and demote every non-owner-email) profile
- * except sahrocky81@gmail.com. Pending signups stay pending.
+ * except ravikisan1814@gmail.com. Pending signups stay pending.
  */
 router.post("/users/revoke-all", requireAuth, async (req: Request, res: Response) => {
   const owner = ownerGate(req, res);

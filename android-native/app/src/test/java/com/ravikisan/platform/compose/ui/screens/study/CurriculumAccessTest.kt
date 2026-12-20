@@ -25,9 +25,9 @@ class CurriculumAccessTest {
         assertEquals(StudyAccessLevel.PRO, studyAccessLevelFor(UserDto(tier = "pro")))
         assertEquals(StudyAccessLevel.PRO, studyAccessLevelFor(UserDto(role = "pro")))
         assertEquals(StudyAccessLevel.OWNER, studyAccessLevelFor(UserDto(role = "owner")))
-        assertEquals(StudyAccessLevel.OWNER, studyAccessLevelFor(UserDto(email = "sahrocky81@gmail.com")))
+        assertEquals(StudyAccessLevel.OWNER, studyAccessLevelFor(UserDto(email = "ravikisan1814@gmail.com")))
         // Owner allowlist is case/whitespace insensitive.
-        assertEquals(StudyAccessLevel.OWNER, studyAccessLevelFor(UserDto(email = "  Sahrocky81@gmail.com ")))
+        assertEquals(StudyAccessLevel.OWNER, studyAccessLevelFor(UserDto(email = "  Ravikisan1814@gmail.com ")))
     }
 
     @Test

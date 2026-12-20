@@ -589,7 +589,7 @@ describe("auth flow", () => {
   });
 
   test.each([
-    { email: "sahrocky81@gmail.com", profile: null },
+    { email: "ravikisan1814@gmail.com", profile: null },
     { email: "operator@example.com", profile: { role: "owner", access_status: "REJECTED" } },
   ])("existing owner $email signs in like any account ($profile)", async ({ email, profile }) => {
     // The gate is retired: an owner signs in through the same path. A REJECTED
@@ -819,7 +819,7 @@ describe("auth flow", () => {
   );
 
   test.each([
-    { name: "allowlisted owner with unavailable profile", email: "sahrocky81@gmail.com", profile: null, error: { message: "Profile unavailable" }, denied: false },
+    { name: "allowlisted owner with unavailable profile", email: "ravikisan1814@gmail.com", profile: null, error: { message: "Profile unavailable" }, denied: false },
     { name: "normalized legacy owner with PENDING status", email: "operator@example.com", profile: { role: " ADMIN ", access_status: "PENDING" }, error: null, denied: false },
     // A REJECTED status is an owner decision on that account and denies it
     // like any other account — the retired gate kept this one denial.

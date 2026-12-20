@@ -4,7 +4,7 @@
  * coded allowlist entry. Additional operators work as owner only when the
  * root owner grants them `role: "owner"` live in the database.
  */
-export const OWNER_EMAIL = "sahrocky81@gmail.com";
+export const OWNER_EMAIL = "ravikisan1814@gmail.com";
 
 /** Canonical owner display / username — not used for the community bot persona. */
 export const OWNER_DISPLAY_NAME = "Sahrocky81";

@@ -30,7 +30,7 @@ export function buildProfile(overrides?: DeepPartial<ProfileFixture>): ProfileFi
 
 export function buildOwnerProfile(overrides?: DeepPartial<ProfileFixture>): ProfileFixture {
   return buildProfile({
-    email: "sahrocky81@gmail.com",
+    email: "ravikisan1814@gmail.com",
     full_name: "Owner",
     role: "owner",
     plan: "pro",

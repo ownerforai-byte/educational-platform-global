@@ -127,7 +127,7 @@ describe("SparkGate — inline mode (explicit rung)", () => {
   });
 
   it("renders the block for the owner regardless of plan", () => {
-    session.user = { email: "sahrocky81@gmail.com", role: "owner" };
+    session.user = { email: "ravikisan1814@gmail.com", role: "owner" };
     render(<SparkGate minLevel="pro">{CONTENT}</SparkGate>);
     expect(screen.getByTestId("section-content")).toBeInTheDocument();
   });
