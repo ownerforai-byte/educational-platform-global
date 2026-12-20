@@ -7,7 +7,8 @@
   "notes": [
     "In a closed (batch) culture, the number of bacterial cells plotted against time gives four phases. **Lag phase:** the cells adjust and synthesise enzymes, so the count rises slowly. **Log (exponential) phase:** every cell divides by binary fission at the maximum rate, so the count grows as $N = N_0 2^n$ and the curve is steep. **Stationary phase:** nutrients run low and toxic waste accumulates, so the growth rate equals the death rate and the curve flattens. **Decline (death) phase:** death exceeds growth and the count falls.",
     "On a linear axis the log phase looks like an upward curve; on a logarithmic axis it is a straight line whose slope gives the growth rate. The generation time g is the time for one doubling.",
-    "The graph below sketches the four phases. In an exam, always label the axes (time on x, log number of cells on y) and name each phase."
+    "The graph below sketches the four phases. In an exam, always label the axes (time on x, log number of cells on y) and name each phase.",
+    "**Maths link:** in log phase N = N₀·2^(t/g), so log N = log N₀ + (t/g)·log 2 is linear in t; the slope of the log plot gives 1/g. Generation time of E. coli is about 20 minutes under ideal conditions."
   ],
   "type": "graph",
   "order": 1,

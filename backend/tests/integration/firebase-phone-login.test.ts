@@ -55,7 +55,7 @@ vi.mock("../../src/auth/firebase-admin-auth.js", () => ({
 
 vi.mock("../../src/services/auth-profile.js", () => ({
   alignNonOwnerToMemberBaseline: vi.fn().mockResolvedValue(undefined),
-  ensureAuthProfile: vi.fn().mockResolvedValue(undefined),
+  ensureAuthProfile: vi.fn().mockResolvedValue({ created: false }),
 }));
 
 vi.mock("../../src/storage/firebase-store.js", async (importOriginal) => {
