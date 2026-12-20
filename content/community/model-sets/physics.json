@@ -1,0 +1,11 @@
+[
+  {
+    "question": "When light of wavelength 400 nm falls on a metal surface of work function 2.0 eV, photoelectrons are emitted. Using hc = 1240 eV·nm, (a) find the maximum kinetic energy of the emitted photoelectrons, (b) find the threshold wavelength of the metal, (c) find the stopping potential, and (d) find the de Broglie wavelength of the most energetic photoelectron.",
+    "answer": "(a) Photon energy: E = hc/λ = (1240 eV·nm)/(400 nm) = 3.10 eV (= 3.10 × 1.6×10⁻¹⁹ J = 4.96×10⁻¹⁹ J)\nEinstein's photoelectric equation: Kmax = E − φ = 3.10 eV − 2.00 eV = 1.10 eV = 1.10 × 1.6×10⁻¹⁹ J = 1.76×10⁻¹⁹ J\n\n(b) Threshold wavelength: λ₀ = hc/φ = (1240 eV·nm)/(2.00 eV) = 620 nm\n(Threshold frequency f₀ = c/λ₀ = 3×10⁸/620×10⁻⁹ = 4.84×10¹⁴ Hz)\n\n(c) Stopping potential: eV₀ = Kmax ⇒ V₀ = Kmax/e = 1.10 eV/e = 1.10 V\n\n(d) de Broglie wavelength: λ = h/√(2mK) = 1.227 nm/√(V₀ in volts) = 1.227/√1.10 = 1.17 nm (= 1.17×10⁻⁹ m)\n\nResult: Kmax = 1.1 eV (1.76×10⁻¹⁹ J), λ₀ = 620 nm, V₀ = 1.1 V, λ_dB ≈ 1.17 nm.",
+    "explanation": "First, one photon of 400 nm light carries E = hc/λ = 1240/400 = 3.10 eV, which is greater than the 2.0 eV work function, so emission is possible and there is 1.10 eV of surplus energy — this surplus is the maximum kinetic energy of an electron that loses nothing inside the metal.\nSecond, the threshold wavelength follows from setting Kmax = 0, i.e. hc/λ₀ = φ, giving λ₀ = 1240/2.0 = 620 nm; any wavelength longer than 620 nm produces no emission, which is consistent with 400 nm < 620 nm.\nThird, the stopping potential is the retarding voltage that just stops the fastest electrons, so eV₀ = Kmax gives V₀ = 1.10 V.\nFourth, treating that electron as a matter wave with momentum p = √(2mK), λ = h/p = 1.227 nm/√V = 1.17 nm, which matches the h/√(2mK) calculation because K = eV₀. Units are checked throughout: eV for energies, V for potential, nm for wavelengths.",
+    "kind": "neb",
+    "subject": "physics",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-20T10:00:42Z"
+  }
+]
