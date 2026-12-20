@@ -27,6 +27,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,11 +57,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
 import com.ravikisan.platform.compose.data.api.HomeGuideRequest
 import com.ravikisan.platform.compose.data.api.HomeGuideTurnDto
 import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.common.RnSkeletonBox
 import com.ravikisan.platform.compose.ui.components.common.rememberRnShimmerBrush
+import com.ravikisan.platform.compose.ui.screens.ai.AiHistorySessions
 import com.ravikisan.platform.compose.ui.theme.RnMotion
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -79,11 +85,17 @@ data class HomeGuideUiState(
     val messages: List<HomeGuideMessage> = emptyList(),
     val loading: Boolean = false,
     val error: String? = null,
+    val currentSessionId: String? = null,
+    val historyOpen: Boolean = false,
+    val historyLoading: Boolean = false,
+    val historySessions: List<ChatSessionSummaryDto> = emptyList(),
 )
 
 @HiltViewModel
 class HomeGuideViewModel @Inject constructor(
     private val api: RnApi,
+    private val chatRepository: AiChatRepository,
+    private val sessionStore: SessionStore,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeGuideUiState())
     val state: StateFlow<HomeGuideUiState> = _state.asStateFlow()
@@ -99,10 +111,14 @@ class HomeGuideViewModel @Inject constructor(
             .map { HomeGuideTurnDto(role = if (it.isUser) "user" else "assistant", content = it.text) }
 
         val userMsg = HomeGuideMessage(id = nextId++, isUser = true, text = question)
+        val activeSessionId = _state.value.currentSessionId
+            ?: if (sessionStore.isSignedIn) AiHistorySessions.newThread("${AiHistorySessions.AGENT}:guide") else null
         _state.value = _state.value.copy(
             messages = _state.value.messages + userMsg,
             loading = true,
             error = null,
+            currentSessionId = activeSessionId,
+            historyOpen = false,
         )
 
         viewModelScope.launch {
@@ -124,6 +140,17 @@ class HomeGuideViewModel @Inject constructor(
                         loading = false,
                         error = null,
                     )
+                    if (sessionStore.isSignedIn && activeSessionId != null) {
+                        runCatching {
+                            chatRepository.saveChatTurns(
+                                session = activeSessionId,
+                                messages = listOf(
+                                    AiChatHistoryMessageDto(role = "user", content = question),
+                                    AiChatHistoryMessageDto(role = "assistant", content = reply),
+                                ),
+                            )
+                        }
+                    }
                 } else {
                     _state.value = _state.value.copy(
                         loading = false,
@@ -136,6 +163,59 @@ class HomeGuideViewModel @Inject constructor(
                     error = "Couldn't reach the guide right now. Check your connection and try again.",
                 )
             }
+        }
+    }
+
+    fun toggleHistory() {
+        val nextOpen = !_state.value.historyOpen
+        _state.value = _state.value.copy(historyOpen = nextOpen)
+        if (nextOpen && sessionStore.isSignedIn) {
+            _state.value = _state.value.copy(historyLoading = true)
+            viewModelScope.launch {
+                chatRepository.chatSessions(prefix = "${AiHistorySessions.AGENT}:guide").fold(
+                    onSuccess = { res ->
+                        _state.value = _state.value.copy(
+                            historyLoading = false,
+                            historySessions = res.sessions,
+                        )
+                    },
+                    onFailure = {
+                        _state.value = _state.value.copy(historyLoading = false)
+                    },
+                )
+            }
+        }
+    }
+
+    fun openHistorySession(session: String) {
+        _state.value = _state.value.copy(
+            historyOpen = false,
+            loading = true,
+            currentSessionId = session,
+            error = null,
+        )
+        viewModelScope.launch {
+            chatRepository.chatHistory(session = session, limit = 100).fold(
+                onSuccess = { res ->
+                    val loaded = res.messages.map {
+                        HomeGuideMessage(
+                            id = nextId++,
+                            isUser = it.role == "user",
+                            text = it.content,
+                        )
+                    }
+                    _state.value = _state.value.copy(
+                        messages = loaded,
+                        loading = false,
+                    )
+                },
+                onFailure = {
+                    _state.value = _state.value.copy(
+                        loading = false,
+                        error = "Could not load saved guide session.",
+                    )
+                },
+            )
         }
     }
 
@@ -230,6 +310,17 @@ fun HomeGuideWidget(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                if (audience == "member") {
+                    TextButton(onClick = viewModel::toggleHistory) {
+                        Icon(
+                            imageVector = Icons.Filled.History,
+                            contentDescription = "Guide History",
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text("History", style = MaterialTheme.typography.labelMedium)
+                    }
+                }
                 if (state.messages.isNotEmpty()) {
                     TextButton(onClick = viewModel::clear) {
                         Icon(
@@ -239,6 +330,52 @@ fun HomeGuideWidget(
                         )
                         Spacer(Modifier.width(4.dp))
                         Text("Clear", style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+
+            AnimatedVisibility(visible = state.historyOpen) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    when {
+                        state.historyLoading -> Text(
+                            "Loading saved Agent History…",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        state.historySessions.isEmpty() -> Text(
+                            "No saved guide sessions yet.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        else -> state.historySessions.forEach { session ->
+                            Surface(
+                                onClick = { viewModel.openHistorySession(session.session) },
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = session.preview.ifBlank { session.session },
+                                        style = MaterialTheme.typography.labelMedium,
+                                        modifier = Modifier.weight(1f),
+                                        maxLines = 1,
+                                    )
+                                    Text(
+                                        text = "${session.messages} msg",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }

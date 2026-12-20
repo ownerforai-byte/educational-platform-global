@@ -39,6 +39,7 @@ object AiHistorySessions {
     const val DEEP_DIVE = "tool:deep-dive"
     const val MATH = "tool:math"
     const val DIAGRAMS = "tool:diagram"
+    const val AGENT = "tool:agent"
 
     /** Subject classrooms are `subj:<slug>:<thread>` (see `subjectSessionPrefix`). */
     const val CLASSROOM = "subj"
@@ -62,6 +63,9 @@ object AiHistorySessions {
     fun isTutor(session: String): Boolean =
         owns(session, TUTOR) || isLegacyTutor(session)
 
+    fun isAgent(session: String): Boolean =
+        owns(session, AGENT)
+
     /**
      * Name of the AI that owns [session] — the heading AI History groups under,
      * so a student can see which tool a conversation belongs to.
@@ -73,6 +77,7 @@ object AiHistorySessions {
         owns(session, DEEP_DIVE) -> "Deep dive"
         owns(session, MATH) -> "Math solver"
         owns(session, DIAGRAMS) || session.startsWith("diagram:") -> "Diagram studio"
+        isAgent(session) -> "Agent History"
         isVeer(session) -> "Veer chat"
         else -> "Other AI conversations"
     }
@@ -85,6 +90,7 @@ object AiHistorySessions {
         owns(session, MATH) -> "ai/math"
         owns(session, DEEP_DIVE) -> "ai/deep-dive"
         owns(session, DIAGRAMS) || session.startsWith("diagram:") -> "ai/diagrams"
+        isAgent(session) -> "ai/tutor"
         isTutor(session) || owns(session, CONSOLE) -> "ai/tutor"
         isVeer(session) -> "ai-tutor"
         else -> "ai/tutor"

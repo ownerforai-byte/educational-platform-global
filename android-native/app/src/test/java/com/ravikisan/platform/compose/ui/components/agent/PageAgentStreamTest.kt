@@ -177,4 +177,69 @@ class PageAgentStreamTest {
         assertTrue(vm.state.value.summary.contains("Ionization Energy"))
         assertEquals(1, chat.streamCalls.size)
     }
+
+    @Test
+    fun `agent briefing and follow-up auto-save into tool-agent history namespace`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val repo = RecordingRepo()
+        val chat = FakeAiChatRepository().apply {
+            streamChunks = listOf(
+                AiStreamChunk.Content("# Electrostatics\n- Charge is quantized"),
+                AiStreamChunk.Done(remaining = null, limit = null, continued = false),
+            )
+        }
+        val vm = PageAgentViewModel(repo, chat, CoroutineScope(SupervisorJob() + dispatcher))
+        vm.onContextChanged(PageAgentContextResolver.resolve("periodic-table"))
+
+        vm.open()
+        val sessionId = vm.state.value.currentSessionId
+        assertTrue(sessionId != null && sessionId.startsWith("tool:agent:"))
+        assertEquals(1, chat.savedTurns.size)
+        assertEquals(sessionId, chat.savedTurns[0].first)
+        assertEquals("user", chat.savedTurns[0].second[0].role)
+        assertEquals("assistant", chat.savedTurns[0].second[1].role)
+
+        vm.askCustom("Explain shielding effect")
+        assertEquals(2, chat.savedTurns.size)
+        assertEquals(sessionId, chat.savedTurns[1].first)
+        assertEquals("Explain shielding effect", chat.savedTurns[1].second[0].content)
+    }
+
+    @Test
+    fun `toggleHistory loads saved agent sessions and opens transcript`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val repo = RecordingRepo()
+        val chat = FakeAiChatRepository().apply {
+            sessionsResult = Result.success(
+                com.ravikisan.platform.compose.core.contract.ChatSessionsResponseDto(
+                    sessions = listOf(
+                        com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto(
+                            session = "tool:agent:abc123",
+                            messages = 2,
+                            lastMessageAt = "2026-12-20T09:00:00Z",
+                            preview = "Periodic Table briefing",
+                        ),
+                    ),
+                ),
+            )
+            historyResult = Result.success(
+                com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto(
+                    messages = listOf(
+                        com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto("user", "Periodic Table briefing"),
+                        com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto("assistant", "# Trends\n- Radius decreases"),
+                    ),
+                ),
+            )
+        }
+        val vm = PageAgentViewModel(repo, chat, CoroutineScope(SupervisorJob() + dispatcher))
+        vm.toggleHistory()
+
+        assertTrue(vm.state.value.historyOpen)
+        assertEquals(listOf("tool:agent"), chat.sessionPrefixCalls)
+        assertEquals(1, vm.state.value.historySessions.size)
+
+        vm.openHistorySession("tool:agent:abc123")
+        assertEquals("tool:agent:abc123", vm.state.value.viewingHistorySession)
+        assertEquals(2, vm.state.value.viewingHistoryMessages.size)
+    }
 }

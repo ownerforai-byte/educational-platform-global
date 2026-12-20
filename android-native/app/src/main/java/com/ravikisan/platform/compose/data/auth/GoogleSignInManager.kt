@@ -23,9 +23,11 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.OAuthProvider
+import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.R
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
@@ -81,6 +84,16 @@ class GoogleSignInManager @Inject constructor(
     }
 
     /**
+     * Debug builds are signed with ephemeral CI/local debug keystores whose SHA-1
+     * is not registered in `google-services.json`, causing Tier 1/2 Play Services
+     * Google Sign-In to fail with DEVELOPER_ERROR or silently dismiss. Prefer
+     * Firebase Auth's web OAuth provider (Custom Tabs) which authenticates via
+     * the shared web client (`client_type: 3`).
+     */
+    fun shouldPreferFirebaseWebOAuth(): Boolean =
+        BuildConfig.DEBUG || webClientId.isBlank() || !isGooglePlayServicesAvailable()
+
+    /**
      * Tier 1: Jetpack Credential Manager Google Sign-In sheet.
      * Tries [GetGoogleIdOption] first for saved device Google accounts, then
      * falls back to [GetSignInWithGoogleOption] explicit account picker.
@@ -116,6 +129,7 @@ class GoogleSignInManager @Inject constructor(
         credentialManager: CredentialManager,
         option: androidx.credentials.CredentialOption,
     ): GoogleSignInResult {
+        val startedAtMs = System.currentTimeMillis()
         return try {
             val request = GetCredentialRequest.Builder()
                 .addCredentialOption(option)
@@ -142,7 +156,12 @@ class GoogleSignInManager @Inject constructor(
                 GoogleSignInResult.FallbackNeeded("Unexpected credential type: ${credential.type}")
             }
         } catch (_: GetCredentialCancellationException) {
-            GoogleSignInResult.Cancelled
+            val elapsedMs = System.currentTimeMillis() - startedAtMs
+            if (elapsedMs < INSTANT_CANCEL_THRESHOLD_MS) {
+                GoogleSignInResult.FallbackNeeded("Credential Manager dismissed immediately")
+            } else {
+                GoogleSignInResult.Cancelled
+            }
         } catch (e: NoCredentialException) {
             GoogleSignInResult.FallbackNeeded(e.message ?: "No Credential Manager Google credential")
         } catch (e: GetCredentialException) {
@@ -163,7 +182,9 @@ class GoogleSignInManager @Inject constructor(
      */
     suspend fun prepareLegacySignInIntent(): Intent? {
         val client = googleSignInClient ?: return null
-        runCatching { client.signOut().awaitOAuthTask() }
+        withTimeoutOrNull(2_000L) {
+            runCatching { client.signOut().awaitOAuthTask() }
+        }
         return runCatching { client.signInIntent }.getOrNull()
     }
 
@@ -218,7 +239,10 @@ class GoogleSignInManager @Inject constructor(
      * returning a ready-to-verify Firebase ID token directly for `POST /api/auth/login`.
      */
     suspend fun signInWithFirebaseWebOAuth(activity: Activity): GoogleSignInResult {
-        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            runCatching { FirebaseApp.initializeApp(context) }
+        }
+        if (FirebaseApp.getApps(context).isEmpty()) {
             return GoogleSignInResult.Error(
                 "Google sign-in isn't configured for this build. Use email and password for now.",
             )
@@ -247,6 +271,9 @@ class GoogleSignInManager @Inject constructor(
     }
 
     private fun mapFirebaseOAuthException(e: Exception): GoogleSignInResult {
+        if (e is GoogleOAuthCancelledException) {
+            return GoogleSignInResult.Cancelled
+        }
         if (e is FirebaseAuthUserCollisionException) {
             return GoogleSignInResult.Error(
                 e.localizedMessage
@@ -291,6 +318,8 @@ class GoogleSignInManager @Inject constructor(
             }
         }
 
+        internal const val INSTANT_CANCEL_THRESHOLD_MS = 750L
+
         internal fun mapGoogleApiStatusCode(statusCode: Int): GoogleSignInResult = when (statusCode) {
             CommonStatusCodes.CANCELED, 12501 -> GoogleSignInResult.Cancelled
             12502, 12500, CommonStatusCodes.DEVELOPER_ERROR ->
@@ -323,6 +352,8 @@ sealed class GoogleSignInResult {
     data class Error(val message: String) : GoogleSignInResult()
 }
 
+private class GoogleOAuthCancelledException : Exception("Google sign-in was cancelled")
+
 private suspend fun <T> Task<T>.awaitOAuthTask(): T = suspendCancellableCoroutine { cont ->
     addOnSuccessListener { value ->
         if (cont.isActive) cont.resume(value)
@@ -331,6 +362,6 @@ private suspend fun <T> Task<T>.awaitOAuthTask(): T = suspendCancellableCoroutin
         if (cont.isActive) cont.resumeWithException(error)
     }
     addOnCanceledListener {
-        if (cont.isActive) cont.cancel()
+        if (cont.isActive) cont.resumeWithException(GoogleOAuthCancelledException())
     }
 }

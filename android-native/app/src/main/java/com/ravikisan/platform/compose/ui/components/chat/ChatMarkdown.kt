@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
@@ -49,6 +50,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.ui.components.agent.normalizeExternalUrl
+import com.ravikisan.platform.compose.ui.components.agent.openExternalSite
 import com.ravikisan.platform.compose.ui.components.reader.DisplayMathBlock
 import com.ravikisan.platform.compose.ui.components.reader.InlineMathRunText
 import com.ravikisan.platform.compose.ui.components.reader.MathRun
@@ -416,6 +419,7 @@ internal fun AnnotatedString.Builder.appendChatAnnotated(
     highlightKeyTerms: Boolean = false,
     termHighlightBackground: Color = Color.Unspecified,
     termHighlightColor: Color = Color.Unspecified,
+    onOpenUrl: ((String) -> Unit)? = null,
 ) {
     var i = 0
     while (i < text.length) {
@@ -480,31 +484,66 @@ internal fun AnnotatedString.Builder.appendChatAnnotated(
                     // Keeping the angle brackets made the tapped URL literally
                     // "<https://…>", so reference links in answers never opened.
                     val target = text.substring(paren + 1, end)
-                        .trim()
-                        .removePrefix("<")
-                        .removeSuffix(">")
-                        .trim()
+                    val resolvedUrl = normalizeExternalUrl(target)
                     val label = text.substring(i + 1, close)
                     val linkStyle = SpanStyle(
                         color = linkColor,
                         textDecoration = TextDecoration.Underline,
                         fontWeight = FontWeight.Medium,
                     )
-                    if (target.startsWith("http://") || target.startsWith("https://")) {
-                        // withLink, not pushStringAnnotation: a plain `Text` only
-                        // makes a link tappable when it carries a LinkAnnotation.
+                    if (resolvedUrl != null) {
+                        // withLink + explicit listener opens any browser reliably,
+                        // including when URLs target our own App Link domain.
                         withLink(
                             LinkAnnotation.Url(
-                                url = target,
+                                url = resolvedUrl,
                                 styles = TextLinkStyles(style = linkStyle),
+                                linkInteractionListener = onOpenUrl?.let { opener ->
+                                    LinkInteractionListener { opener(resolvedUrl) }
+                                },
                             ),
                         ) { append(label) }
                     } else {
-                        // Relative/malformed target: keep the words, drop a tap
+                        // Unsafe or unlaunchable target: keep the words, drop a tap
                         // that would open nothing.
                         withStyle(linkStyle) { append(label) }
                     }
                     i = end + 1
+                } else {
+                    append(c)
+                    i += 1
+                }
+            }
+            (c == 'h' || c == 'H' || c == 'w' || c == 'W') &&
+                (text.startsWith("https://", i, ignoreCase = true) ||
+                    text.startsWith("http://", i, ignoreCase = true) ||
+                    text.startsWith("www.", i, ignoreCase = true)) -> {
+                var end = i
+                while (end < text.length && !text[end].isWhitespace() && text[end] !in charArrayOf('<', '>', '"', '\'')) {
+                    end += 1
+                }
+                var trimmedEnd = end
+                while (trimmedEnd > i && text[trimmedEnd - 1] in charArrayOf('.', ',', ';', ':', '!', '?', ')', ']')) {
+                    trimmedEnd -= 1
+                }
+                val rawUrl = text.substring(i, trimmedEnd)
+                val resolvedUrl = normalizeExternalUrl(rawUrl)
+                if (resolvedUrl != null && trimmedEnd > i + 4) {
+                    val linkStyle = SpanStyle(
+                        color = linkColor,
+                        textDecoration = TextDecoration.Underline,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    withLink(
+                        LinkAnnotation.Url(
+                            url = resolvedUrl,
+                            styles = TextLinkStyles(style = linkStyle),
+                            linkInteractionListener = onOpenUrl?.let { opener ->
+                                LinkInteractionListener { opener(resolvedUrl) }
+                            },
+                        ),
+                    ) { append(rawUrl) }
+                    i = trimmedEnd
                 } else {
                     append(c)
                     i += 1
@@ -529,6 +568,7 @@ fun chatAnnotated(
     highlightKeyTerms: Boolean = false,
     termHighlightBackground: Color = Color.Unspecified,
     termHighlightColor: Color = Color.Unspecified,
+    onOpenUrl: ((String) -> Unit)? = null,
 ): AnnotatedString = buildAnnotatedString {
     appendChatAnnotated(
         text = text,
@@ -537,6 +577,7 @@ fun chatAnnotated(
         highlightKeyTerms = highlightKeyTerms,
         termHighlightBackground = termHighlightBackground,
         termHighlightColor = termHighlightColor,
+        onOpenUrl = onOpenUrl,
     )
 }
 
@@ -566,6 +607,8 @@ fun ChatRichText(
         style.color != Color.Unspecified -> style.color
         else -> LocalContentColor.current
     }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val openLink: (String) -> Unit = remember(context) { { url -> openExternalSite(context, url) } }
     val runs = remember(text) { splitMathRuns(text) }
     if (runs.isEmpty()) return
 
@@ -579,6 +622,7 @@ fun ChatRichText(
                 highlightKeyTerms = highlightKeyTerms,
                 termHighlightBackground = termHighlightBackground,
                 termHighlightColor = termHighlightColor,
+                onOpenUrl = openLink,
             ),
             modifier = modifier,
             style = style,
@@ -615,6 +659,7 @@ fun ChatRichText(
                             highlightKeyTerms = highlightKeyTerms,
                             termHighlightBackground = termHighlightBackground,
                             termHighlightColor = termHighlightColor,
+                            onOpenUrl = openLink,
                         )
                     },
                 )
@@ -915,7 +960,6 @@ internal fun ChatCodeBlock(code: String) {
 @Composable
 internal fun ChatImage(image: MdBlock.Image) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val isSvg = remember(image.url) {
         image.url.substringBefore('?').substringBefore('#').endsWith(".svg", ignoreCase = true)
     }
@@ -940,7 +984,7 @@ internal fun ChatImage(image: MdBlock.Image) {
                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
                 // A diagram is tappable: opens the full-size source image.
                 .clickable {
-                    runCatching { uriHandler.openUri(image.url) }
+                    openExternalSite(context, image.url)
                 },
         )
         if (image.caption.isNotEmpty()) {

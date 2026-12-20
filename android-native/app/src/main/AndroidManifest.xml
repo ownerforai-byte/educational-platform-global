@@ -23,6 +23,23 @@
         android:xlargeScreens="true"
         android:anyDensity="true" />
 
+    <!-- Android 11+ (API 30+) package visibility so Agent/Web source links can open any browser -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
     <application
         android:name=".RnApp"
         android:allowBackup="false"

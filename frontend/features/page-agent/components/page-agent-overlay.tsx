@@ -10,12 +10,16 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowLeft,
   ArrowUp,
   Check,
+  ExternalLink,
   Globe,
+  History,
   Loader2,
   RotateCw,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
@@ -30,7 +34,14 @@ import {
 import { ClassificationTree } from "./classification-tree";
 import { VoiceMicButton } from "@/components/ai/voice-mic-button";
 import { useVoiceInput } from "@/lib/hooks/use-voice-input";
-import { streamChat } from "@/lib/api/ai";
+import {
+  clearChatHistory,
+  getChatHistory,
+  saveChatHistory,
+  streamChat,
+  type ChatHistoryMessage,
+} from "@/lib/api/ai";
+import { getChatSessions, type ChatSessionSummary } from "@/lib/api/history-search";
 import type { AIChatMessage } from "@/types/api";
 import { fetchPageAgent, errorStatus } from "../api";
 import {
@@ -306,6 +317,23 @@ function QuestionsSection({
   );
 }
 
+function normalizeExternalUrl(raw?: string, fallback?: string): string | null {
+  const candidates = [raw, fallback].filter((value): value is string => Boolean(value && value.trim()));
+  for (const candidate of candidates) {
+    let cleaned = candidate.trim().replace(/^<+/, "").replace(/>+$/, "").trim();
+    cleaned = cleaned.replace(/[.,;:!?)\]]+$/, "");
+    if (!cleaned) continue;
+    if (/^(?:javascript|data|file|vbscript|intent):/i.test(cleaned)) continue;
+    if (/^https?:\/\//i.test(cleaned)) return cleaned;
+    if (cleaned.startsWith("//")) return `https:${cleaned}`;
+    if (cleaned.startsWith("/")) return cleaned;
+    if (/^www\./i.test(cleaned) || /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?(?:\/.*)?$/i.test(cleaned)) {
+      return `https://${cleaned}`;
+    }
+  }
+  return null;
+}
+
 function SourcesSection({ sources }: { sources: PageAgentSource[] }) {
   if (sources.length === 0) return null;
   return (
@@ -313,20 +341,21 @@ function SourcesSection({ sources }: { sources: PageAgentSource[] }) {
       <p className="text-xs font-bold text-muted-foreground">Web Sources</p>
       {sources.map((source, index) => {
         const label = [source.displayLink, source.title].filter(Boolean).join(" · ");
-        const clickable = source.url.startsWith("http");
+        const href = normalizeExternalUrl(source.url, source.displayLink);
         const row = (
           <>
             <Globe className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0 truncate">{label}</span>
+            <span className="min-w-0 flex-1 truncate">{label}</span>
+            {href && <ExternalLink className="h-3 w-3 shrink-0 text-primary" aria-hidden />}
           </>
         );
-        return clickable ? (
+        return href ? (
           <a
             key={`${source.url}-${index}`}
-            href={source.url}
+            href={href}
             target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 rounded-lg bg-muted/60 px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-lg bg-muted/60 px-2.5 py-1.5 text-xs text-primary hover:bg-muted hover:underline"
           >
             {row}
           </a>
@@ -399,6 +428,82 @@ export function PageAgentOverlay() {
 
   const userIdRef = useRef<string | null>(null);
   const signedInRef = useRef(Boolean(user));
+  const agentSessionIdRef = useRef<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historySessions, setHistorySessions] = useState<ChatSessionSummary[]>([]);
+  const [viewingSession, setViewingSession] = useState<string | null>(null);
+  const [viewingMessages, setViewingMessages] = useState<ChatHistoryMessage[]>([]);
+  const [viewingLoading, setViewingLoading] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+
+  const mintAgentSessionId = useCallback(() => {
+    const id = `tool:agent:${Date.now().toString(36)}${Math.floor(Math.random() * 1000).toString(36)}`;
+    agentSessionIdRef.current = id;
+    return id;
+  }, []);
+
+  const persistAgentTurn = useCallback((sessionId: string, userContent: string, assistantContent: string) => {
+    if (!signedInRef.current || !assistantContent.trim()) return;
+    void saveChatHistory(sessionId, [
+      { role: "user", content: userContent.trim().slice(0, 12000) || "Agent briefing" },
+      { role: "assistant", content: assistantContent.trim().slice(0, 120000) },
+    ]).catch(() => {});
+  }, []);
+
+  const loadAgentHistory = useCallback(async () => {
+    if (!signedInRef.current) return;
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      const res = await getChatSessions("tool:agent");
+      setHistorySessions(res.sessions ?? []);
+    } catch {
+      setHistoryError("Could not load Agent History.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, []);
+
+  const toggleAgentHistory = useCallback(() => {
+    setHistoryOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setViewingSession(null);
+        setViewingMessages([]);
+        void loadAgentHistory();
+      }
+      return next;
+    });
+  }, [loadAgentHistory]);
+
+  const openAgentHistorySession = useCallback(async (session: string) => {
+    setViewingSession(session);
+    setViewingMessages([]);
+    setViewingLoading(true);
+    setHistoryError(null);
+    try {
+      const res = await getChatHistory(session);
+      setViewingMessages(res.messages ?? []);
+    } catch {
+      setHistoryError("Could not load this saved session.");
+    } finally {
+      setViewingLoading(false);
+    }
+  }, []);
+
+  const deleteAgentHistorySession = useCallback(async (session: string) => {
+    setHistorySessions((prev) => prev.filter((item) => item.session !== session));
+    if (viewingSession === session) {
+      setViewingSession(null);
+      setViewingMessages([]);
+    }
+    try {
+      await clearChatHistory(session);
+    } catch {
+      void loadAgentHistory();
+    }
+  }, [loadAgentHistory, viewingSession]);
   useEffect(() => {
     userIdRef.current = user?.id ?? null;
     signedInRef.current = Boolean(user);
@@ -537,6 +642,9 @@ export function PageAgentOverlay() {
       // while fetching structured MCQs/sources in parallel.
       if (reset) {
         let streamedAny = false;
+        let streamedText = "";
+        const structuredHolder: { value: PageAgentResponse | null } = { value: null };
+        setHistoryOpen(false);
         setStreamingBriefing(true);
         setStreamPhase(null);
         const streamPromise = streamInto(
@@ -546,6 +654,7 @@ export function PageAgentOverlay() {
           (accumulated, _done) => {
             if (signatureRef.current !== targetSignature) return;
             streamedAny = true;
+            streamedText = accumulated;
             setStreamPhase(null);
             setHeadline(ctx.pageTitle);
             setSummary(accumulated);
@@ -584,6 +693,7 @@ export function PageAgentOverlay() {
           controller.signal,
         ).then((response) => {
           if (signatureRef.current !== targetSignature || controller.signal.aborted) return;
+          structuredHolder.value = response;
           fetchedSignatureRef.current = targetSignature;
           if (streamedAny) {
             setFacts((prev) => mergeBy(prev, response.keyFacts ?? [], (f) => f.label.trim().toLowerCase()));
@@ -602,7 +712,22 @@ export function PageAgentOverlay() {
         });
 
         await Promise.allSettled([streamPromise, structuredPromise]);
-        if (signatureRef.current === targetSignature) setLoading(false);
+        if (signatureRef.current === targetSignature) {
+          setLoading(false);
+          const structuredRes = structuredHolder.value;
+          const bodyToSave = agentTreeMarkdown(
+            structuredRes?.headline || ctx.pageTitle,
+            streamedText || structuredRes?.summary || "",
+            FACTS_HEADINGS[ctx.template],
+            structuredRes?.keyFacts ?? [],
+            structuredRes?.theory ?? "",
+          );
+          if (streamedText.trim() || structuredRes) {
+            const sessionId = mintAgentSessionId();
+            const promptLabel = userQuery?.trim() || `Agent briefing · ${ctx.pageTitle} (${ctx.route})`;
+            persistAgentTurn(sessionId, promptLabel, bodyToSave);
+          }
+        }
         return;
       }
 
@@ -637,7 +762,7 @@ export function PageAgentOverlay() {
         if (signatureRef.current === targetSignature) setLoading(false);
       }
     },
-    [applyResponse, questions, streamInto, user],
+    [applyResponse, mintAgentSessionId, persistAgentTurn, questions, streamInto, user],
   );
 
   // Context change: reset, and refetch immediately while open (Android parity).
@@ -734,10 +859,12 @@ export function PageAgentOverlay() {
       };
 
       try {
+        let savedFollowUp = "";
         const streamed = await streamInto(
           prompt,
           history,
           (accumulated, done) => {
+            savedFollowUp = accumulated;
             patchEntry({ loading: false, streaming: !done, headline: prompt, summary: accumulated });
           },
         );
@@ -755,6 +882,13 @@ export function PageAgentOverlay() {
             history,
           });
           if (signatureRef.current !== targetSignature) return;
+          savedFollowUp = agentTreeMarkdown(
+            response.headline || prompt,
+            response.summary,
+            FACTS_HEADINGS[ctx.template],
+            response.keyFacts ?? [],
+            response.theory ?? "",
+          );
           patchEntry({
             loading: false,
             streaming: false,
@@ -766,6 +900,10 @@ export function PageAgentOverlay() {
             sources: response.sources ?? [],
             webSearchUsed: response.webSearchUsed,
           });
+        }
+        if (savedFollowUp.trim() && signatureRef.current === targetSignature) {
+          const sessionId = agentSessionIdRef.current ?? mintAgentSessionId();
+          persistAgentTurn(sessionId, prompt, savedFollowUp);
         }
       } catch (followUpError) {
         if (signatureRef.current !== targetSignature) return;
@@ -783,7 +921,7 @@ export function PageAgentOverlay() {
         if (signatureRef.current === targetSignature) setAsking(false);
       }
     },
-    [asking, followUps.length, historyForFollowUp, questions, streamInto, user],
+    [asking, followUps.length, historyForFollowUp, mintAgentSessionId, persistAgentTurn, questions, streamInto, user],
   );
 
   const openPanel = useCallback(() => {
@@ -874,6 +1012,19 @@ export function PageAgentOverlay() {
               </div>
               <button
                 type="button"
+                onClick={toggleAgentHistory}
+                aria-label="Agent History"
+                title="Agent History"
+                className={
+                  historyOpen
+                    ? "rounded-lg bg-primary/15 p-1.5 text-primary transition"
+                    : "rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                }
+              >
+                <History className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
                 onClick={() => void fetchBriefing(true)}
                 disabled={loading || asking || needsLogin}
                 aria-label="Refresh for current page"
@@ -899,7 +1050,109 @@ export function PageAgentOverlay() {
           </header>
 
           <div ref={bodyRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
-            {needsLogin ? (
+            {historyOpen ? (
+              <div className="space-y-3">
+                {viewingSession ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setViewingSession(null);
+                          setViewingMessages([]);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Back
+                      </button>
+                      <span className="truncate text-xs font-bold text-foreground">Saved Agent Session</span>
+                    </div>
+                    {viewingLoading ? (
+                      <p className="flex items-center gap-2 py-4 text-xs text-muted-foreground">
+                        <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
+                        Loading transcript&hellip;
+                      </p>
+                    ) : viewingMessages.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">No messages stored in this session.</p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {viewingMessages.map((msg, idx) => (
+                          <div
+                            key={`${msg.role}-${idx}`}
+                            className={
+                              msg.role === "user"
+                                ? "rounded-xl border border-primary/25 bg-primary/10 p-2.5"
+                                : "rounded-xl border border-border bg-muted/40 p-2.5"
+                            }
+                          >
+                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                              {msg.role === "user" ? "You" : "Agent"}
+                            </p>
+                            <InteractiveMarkdown content={msg.content} className="chat-reading text-xs" />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-bold text-foreground">Agent History</p>
+                      <button
+                        type="button"
+                        onClick={() => void loadAgentHistory()}
+                        disabled={historyLoading}
+                        className="text-xs font-semibold text-primary hover:underline disabled:opacity-50"
+                      >
+                        Refresh
+                      </button>
+                    </div>
+                    {historyError && <p className="text-xs text-destructive">{historyError}</p>}
+                    {historyLoading ? (
+                      <p className="flex items-center gap-2 py-4 text-xs text-muted-foreground">
+                        <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
+                        Loading Agent History&hellip;
+                      </p>
+                    ) : historySessions.length === 0 ? (
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        No saved agent sessions yet. Every briefing and follow-up saves here automatically.
+                      </p>
+                    ) : (
+                      <ul className="space-y-2">
+                        {historySessions.map((item) => (
+                          <li
+                            key={item.session}
+                            className="flex items-center gap-2 rounded-xl border border-border bg-muted/35 p-2.5"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => void openAgentHistorySession(item.session)}
+                              className="min-w-0 flex-1 text-left"
+                            >
+                              <p className="truncate text-xs font-semibold text-foreground">
+                                {item.preview || item.session}
+                              </p>
+                              <p className="text-[10px] text-muted-foreground">
+                                {item.messages} msg · {item.lastMessageAt.slice(0, 10)}
+                              </p>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void deleteAgentHistorySession(item.session)}
+                              aria-label="Delete saved session"
+                              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )}
+              </div>
+            ) : needsLogin ? (
               <div className="rounded-xl border border-border bg-muted/50 p-4">
                 <p className="text-sm font-bold text-foreground">Please login</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

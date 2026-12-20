@@ -267,19 +267,31 @@ export function HistoryConsole() {
           </p>
         ) : (
           <ul className="mt-3 divide-y divide-border/50">
-            {sessions.map((s: ChatSessionSummary) => (
-              <li key={s.session} className="flex items-start justify-between gap-4 py-2.5">
-                <div className="min-w-0">
-                  <p className="truncate text-[11px] font-bold text-foreground">{s.session}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                    {s.preview || "(no preview)"}
-                  </p>
-                </div>
-                <span className="shrink-0 text-[11px] font-medium text-muted-foreground">
-                  {s.messages} msg
-                </span>
-              </li>
-            ))}
+            {sessions.map((s: ChatSessionSummary) => {
+              const isAgentSession = s.session.startsWith("tool:agent");
+              return (
+                <li key={s.session} className="flex items-start justify-between gap-4 py-2.5">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-[11px] font-bold text-foreground">
+                        {isAgentSession ? "Agent History" : s.session}
+                      </p>
+                      {isAgentSession && (
+                        <span className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[9px] font-semibold text-primary">
+                          Agent
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                      {s.preview || "(no preview)"}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-medium text-muted-foreground">
+                    {s.messages} msg
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         )}
         {sessions.length > 0 && (

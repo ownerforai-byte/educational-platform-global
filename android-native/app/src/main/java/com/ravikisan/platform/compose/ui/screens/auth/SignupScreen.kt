@@ -113,6 +113,7 @@ fun SignupScreen(
     var googleError by remember { mutableStateOf<String?>(null) }
     var googleBusy by remember { mutableStateOf(false) }
     var lastAuthViaGoogle by remember { mutableStateOf(false) }
+    var legacyLaunchedAtMs by remember { mutableStateOf(0L) }
 
     val isGooglePlayAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
 
@@ -142,22 +143,18 @@ fun SignupScreen(
             googleBusy = true
             googleError = null
             scope.launch {
-                when (val fallback = googleSignInManager.signInWithFirebaseWebOAuth(activity)) {
-                    is GoogleSignInResult.Success -> {
-                        googleBusy = false
-                        completeGoogleSuccess(fallback)
+                try {
+                    when (val fallback = googleSignInManager.signInWithFirebaseWebOAuth(activity)) {
+                        is GoogleSignInResult.Success -> completeGoogleSuccess(fallback)
+                        is GoogleSignInResult.Cancelled -> Unit
+                        is GoogleSignInResult.FallbackNeeded -> googleError = fallback.reason
+                        is GoogleSignInResult.Error -> googleError = fallback.message
                     }
-                    is GoogleSignInResult.Cancelled -> {
-                        googleBusy = false
-                    }
-                    is GoogleSignInResult.FallbackNeeded -> {
-                        googleBusy = false
-                        googleError = fallback.reason
-                    }
-                    is GoogleSignInResult.Error -> {
-                        googleBusy = false
-                        googleError = fallback.message
-                    }
+                } catch (e: Exception) {
+                    googleError = e.message?.takeIf { it.isNotBlank() }
+                        ?: "Google Sign-In failed. Please try again."
+                } finally {
+                    googleBusy = false
                 }
             }
         }
@@ -167,10 +164,15 @@ fun SignupScreen(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         googleBusy = false
+        val elapsedMs = System.currentTimeMillis() - legacyLaunchedAtMs
         when (val signInResult = googleSignInManager.handleSignInResult(result.data)) {
             is GoogleSignInResult.Success -> completeGoogleSuccess(signInResult)
             is GoogleSignInResult.Cancelled -> {
-                googleError = null
+                if (elapsedMs in 0..800L) {
+                    runFirebaseGoogleFallback()
+                } else {
+                    googleError = null
+                }
             }
             is GoogleSignInResult.FallbackNeeded -> {
                 runFirebaseGoogleFallback()
@@ -187,43 +189,52 @@ fun SignupScreen(
         googleError = null
         if (activity == null) {
             googleError = "Unable to open Google Sign-In from this context."
+        } else if (googleSignInManager.shouldPreferFirebaseWebOAuth()) {
+            runFirebaseGoogleFallback()
         } else {
             googleBusy = true
             scope.launch {
-                val credResult = runCatching {
-                    googleSignInManager.signInWithCredentialManager(activity)
-                }.getOrElse { err ->
-                    GoogleSignInResult.FallbackNeeded(err.message ?: "Credential Manager failed")
-                }
-                when (credResult) {
-                    is GoogleSignInResult.Success -> {
-                        googleBusy = false
-                        completeGoogleSuccess(credResult)
+                try {
+                    val credResult = runCatching {
+                        googleSignInManager.signInWithCredentialManager(activity)
+                    }.getOrElse { err ->
+                        GoogleSignInResult.FallbackNeeded(err.message ?: "Credential Manager failed")
                     }
-                    is GoogleSignInResult.Cancelled -> {
-                        googleBusy = false
-                    }
-                    is GoogleSignInResult.FallbackNeeded -> {
-                        if (isGooglePlayAvailable) {
-                            val legacyIntent = runCatching {
-                                googleSignInManager.prepareLegacySignInIntent()
-                            }.getOrNull()
-                            val launched = legacyIntent != null && runCatching {
-                                googleSignInLauncher.launch(legacyIntent)
-                            }.isSuccess
-                            if (!launched) {
+                    when (credResult) {
+                        is GoogleSignInResult.Success -> {
+                            googleBusy = false
+                            completeGoogleSuccess(credResult)
+                        }
+                        is GoogleSignInResult.Cancelled -> {
+                            googleBusy = false
+                        }
+                        is GoogleSignInResult.FallbackNeeded -> {
+                            if (isGooglePlayAvailable) {
+                                val legacyIntent = runCatching {
+                                    googleSignInManager.prepareLegacySignInIntent()
+                                }.getOrNull()
+                                legacyLaunchedAtMs = System.currentTimeMillis()
+                                val launched = legacyIntent != null && runCatching {
+                                    googleSignInLauncher.launch(legacyIntent)
+                                }.isSuccess
+                                if (!launched) {
+                                    googleBusy = false
+                                    runFirebaseGoogleFallback()
+                                }
+                            } else {
                                 googleBusy = false
                                 runFirebaseGoogleFallback()
                             }
-                        } else {
+                        }
+                        is GoogleSignInResult.Error -> {
                             googleBusy = false
-                            runFirebaseGoogleFallback()
+                            googleError = credResult.message
                         }
                     }
-                    is GoogleSignInResult.Error -> {
-                        googleBusy = false
-                        googleError = credResult.message
-                    }
+                } catch (e: Exception) {
+                    googleBusy = false
+                    googleError = e.message?.takeIf { it.isNotBlank() }
+                        ?: "Google Sign-In failed. Please try again."
                 }
             }
         }
@@ -458,7 +469,6 @@ fun SignupScreen(
                 if (!lastAuthViaGoogle) {
                     AuthFeedback(message = state.error)
                 }
-                AuthFeedback(message = googleError ?: if (lastAuthViaGoogle) state.error else null)
                 AuthFeedback(message = state.info, tone = AuthFeedbackTone.SUCCESS)
 
                 Button(
@@ -522,6 +532,10 @@ fun SignupScreen(
                     modifier = Modifier.fillMaxWidth(),
                     mode = "signup",
                 )
+                val googleFeedback = googleError ?: if (lastAuthViaGoogle) state.error else null
+                if (!googleFeedback.isNullOrBlank()) {
+                    AuthFeedback(message = googleFeedback)
+                }
             }
 
             Spacer(Modifier.height(20.dp))

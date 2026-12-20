@@ -1,6 +1,8 @@
 package com.ravikisan.platform.compose.ui.components.agent
 
 import androidx.lifecycle.ViewModel
+import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
 import com.ravikisan.platform.compose.core.contract.PageAgentChatTurnDto
 import com.ravikisan.platform.compose.core.contract.PageAgentFactDto
 import com.ravikisan.platform.compose.core.contract.PageAgentLaneDto
@@ -15,6 +17,7 @@ import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.repository.AiStreamChunk
 import com.ravikisan.platform.compose.data.repository.PageAgentRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.screens.ai.AiHistorySessions
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -83,6 +86,14 @@ data class PageAgentUiState(
     val batch: Int = 1,
     val requiresLogin: Boolean = false,
     val error: String? = null,
+    val currentSessionId: String? = null,
+    val historyOpen: Boolean = false,
+    val historyLoading: Boolean = false,
+    val historySessions: List<ChatSessionSummaryDto> = emptyList(),
+    val viewingHistorySession: String? = null,
+    val viewingHistoryMessages: List<AiChatHistoryMessageDto> = emptyList(),
+    val viewingHistoryLoading: Boolean = false,
+    val historyError: String? = null,
 )
 
 @HiltViewModel
@@ -193,6 +204,9 @@ class PageAgentViewModel private constructor(
             lastUserQuery = null,
             batch = 1,
             error = null,
+            currentSessionId = null,
+            viewingHistorySession = null,
+            viewingHistoryMessages = emptyList(),
         )
         if (shouldFetchNow) {
             fetch(reset = true)
@@ -225,7 +239,156 @@ class PageAgentViewModel private constructor(
     }
 
     fun refresh() {
+        _state.value = _state.value.copy(historyOpen = false, viewingHistorySession = null)
         fetch(reset = true, userQuery = _state.value.lastUserQuery)
+    }
+
+    fun toggleHistory() {
+        val current = _state.value
+        val nextOpen = !current.historyOpen
+        _state.value = current.copy(
+            historyOpen = nextOpen,
+            viewingHistorySession = null,
+            viewingHistoryMessages = emptyList(),
+            historyError = null,
+        )
+        if (nextOpen) {
+            loadHistory()
+        }
+    }
+
+    fun loadHistory() {
+        val repo = chatRepository ?: return
+        if (!isUserSignedIn()) {
+            _state.value = _state.value.copy(
+                historyLoading = false,
+                historySessions = emptyList(),
+                historyError = "Sign in to view your saved Agent History.",
+            )
+            return
+        }
+        _state.value = _state.value.copy(historyLoading = true, historyError = null)
+        scope.launch {
+            repo.chatSessions(prefix = AiHistorySessions.AGENT).fold(
+                onSuccess = { res ->
+                    _state.value = _state.value.copy(
+                        historyLoading = false,
+                        historySessions = res.sessions,
+                        historyError = null,
+                    )
+                },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(
+                        historyLoading = false,
+                        historyError = err.message?.takeIf { it.isNotBlank() }
+                            ?: "Could not load Agent History.",
+                    )
+                },
+            )
+        }
+    }
+
+    fun openHistorySession(session: String) {
+        val repo = chatRepository ?: return
+        _state.value = _state.value.copy(
+            viewingHistorySession = session,
+            viewingHistoryMessages = emptyList(),
+            viewingHistoryLoading = true,
+            historyError = null,
+        )
+        scope.launch {
+            repo.chatHistory(session = session, limit = 200).fold(
+                onSuccess = { res ->
+                    _state.value = _state.value.copy(
+                        viewingHistoryLoading = false,
+                        viewingHistoryMessages = res.messages,
+                    )
+                },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(
+                        viewingHistoryLoading = false,
+                        historyError = err.message?.takeIf { it.isNotBlank() }
+                            ?: "Could not load this saved conversation.",
+                    )
+                },
+            )
+        }
+    }
+
+    fun closeHistorySession() {
+        _state.value = _state.value.copy(
+            viewingHistorySession = null,
+            viewingHistoryMessages = emptyList(),
+            viewingHistoryLoading = false,
+        )
+    }
+
+    fun deleteHistorySession(session: String) {
+        val repo = chatRepository ?: return
+        val previous = _state.value.historySessions
+        _state.value = _state.value.copy(
+            historySessions = previous.filterNot { it.session == session },
+            viewingHistorySession = if (_state.value.viewingHistorySession == session) null else _state.value.viewingHistorySession,
+            viewingHistoryMessages = if (_state.value.viewingHistorySession == session) emptyList() else _state.value.viewingHistoryMessages,
+            historyError = null,
+        )
+        scope.launch {
+            repo.clearChatHistory(session).onFailure { err ->
+                _state.value = _state.value.copy(
+                    historySessions = previous,
+                    historyError = err.message?.takeIf { it.isNotBlank() }
+                        ?: "Could not delete saved session.",
+                )
+            }
+        }
+    }
+
+    private fun formatAgentAssistantContent(
+        headline: String,
+        theory: String,
+        summary: String,
+        facts: List<PageAgentFactDto>,
+        questions: List<PageAgentQuestionDto>,
+    ): String = buildString {
+        if (headline.isNotBlank()) append("# ").append(headline.trim()).append("\n\n")
+        if (theory.isNotBlank()) append("## Theory\n").append(theory.trim()).append("\n\n")
+        if (summary.isNotBlank()) append(summary.trim()).append("\n\n")
+        if (facts.isNotEmpty()) {
+            append("## Key Facts\n")
+            facts.forEach { fact ->
+                append("- **").append(fact.label.trim()).append("**: ").append(fact.detail.trim()).append('\n')
+            }
+            append('\n')
+        }
+        if (questions.isNotEmpty()) {
+            append("## Practice Questions\n")
+            questions.forEachIndexed { idx, q ->
+                append("${idx + 1}. ").append(q.question.trim()).append('\n')
+                if (q.answer.isNotBlank()) append("   - Answer: ").append(q.answer.trim()).append('\n')
+            }
+        }
+    }.trim()
+
+    private fun persistAgentTurn(
+        sessionId: String,
+        userText: String,
+        assistantText: String,
+    ) {
+        val repo = chatRepository ?: return
+        if (!isUserSignedIn() || assistantText.isBlank()) return
+        val cleanUser = userText.trim().ifBlank { "Agent briefing" }.take(12000)
+        val cleanAssistant = assistantText.trim().take(120000)
+        scope.launch {
+            runCatching {
+                repo.saveChatTurns(
+                    session = sessionId,
+                    messages = listOf(
+                        AiChatHistoryMessageDto(role = "user", content = cleanUser),
+                        AiChatHistoryMessageDto(role = "assistant", content = cleanAssistant),
+                    ),
+                )
+            }
+        }
     }
 
     fun updateCustomQuery(value: String) {
@@ -320,9 +483,22 @@ class PageAgentViewModel private constructor(
                         error = null,
                     )
                     val updatedList = latest.followUps.toMutableList().apply { set(entryIndex, resolvedEntry) }
+                    val activeSessionId = latest.currentSessionId ?: AiHistorySessions.newThread(AiHistorySessions.AGENT)
                     _state.value = latest.copy(
                         askingFollowUp = false,
                         followUps = updatedList,
+                        currentSessionId = activeSessionId,
+                    )
+                    persistAgentTurn(
+                        activeSessionId,
+                        trimmed,
+                        formatAgentAssistantContent(
+                            headline = resolvedEntry.headline,
+                            theory = resolvedEntry.theory,
+                            summary = resolvedEntry.summary,
+                            facts = resolvedEntry.facts,
+                            questions = resolvedEntry.questions,
+                        ),
                     )
                 },
                 onFailure = { err ->
@@ -475,10 +651,26 @@ class PageAgentViewModel private constructor(
             entry.copy(loading = false, streaming = false)
         }
         val finalList = latest.followUps.toMutableList().apply { set(entryIndex, finalEntry) }
+        val activeSessionId = if (!isEmpty) {
+            latest.currentSessionId ?: AiHistorySessions.newThread(AiHistorySessions.AGENT)
+        } else {
+            latest.currentSessionId
+        }
         _state.value = latest.copy(
             askingFollowUp = false,
             followUps = finalList,
+            currentSessionId = activeSessionId,
         )
+        if (!isEmpty && activeSessionId != null) {
+            val savedAssistant = formatAgentAssistantContent(
+                headline = finalEntry.headline,
+                theory = finalEntry.theory,
+                summary = finalEntry.summary,
+                facts = finalEntry.facts,
+                questions = finalEntry.questions,
+            )
+            persistAgentTurn(activeSessionId, prompt, savedAssistant)
+        }
     }
 
     private fun buildStreamPrompt(context: PageAgentContext, question: String): String = buildString {
@@ -673,15 +865,23 @@ class PageAgentViewModel private constructor(
                         mergeAgents(latest.agents, response.agents)
                     }
 
+                    val activeSessionId = if (reset) {
+                        AiHistorySessions.newThread(AiHistorySessions.AGENT)
+                    } else {
+                        latest.currentSessionId ?: AiHistorySessions.newThread(AiHistorySessions.AGENT)
+                    }
+                    val resolvedHeadline = response.headline.ifBlank { targetContext.pageTitle }
+                    val resolvedTheory = if (reset || latest.theory.isBlank()) response.theory else latest.theory
+                    val resolvedSummary = if (reset || latest.summary.isBlank()) response.summary else latest.summary
                     _state.value = latest.copy(
                         loading = false,
                         loadingMore = false,
                         stale = false,
                         hasFetchedCurrentContext = true,
                         assignedModel = response.assignedModel,
-                        headline = response.headline.ifBlank { targetContext.pageTitle },
-                        theory = if (reset || latest.theory.isBlank()) response.theory else latest.theory,
-                        summary = if (reset || latest.summary.isBlank()) response.summary else latest.summary,
+                        headline = resolvedHeadline,
+                        theory = resolvedTheory,
+                        summary = resolvedSummary,
                         facts = mergedFacts,
                         questions = mergedQuestions,
                         sources = mergedSources,
@@ -691,7 +891,21 @@ class PageAgentViewModel private constructor(
                         selectedOptions = if (reset) emptyMap() else latest.selectedOptions,
                         revealedAnswers = if (reset) emptySet() else latest.revealedAnswers,
                         batch = targetBatch,
+                        currentSessionId = activeSessionId,
                         error = null,
+                    )
+                    val userPrompt = userQuery?.takeIf { it.isNotBlank() }
+                        ?: "Agent briefing · ${targetContext.pageTitle} (${targetContext.route})"
+                    persistAgentTurn(
+                        activeSessionId,
+                        userPrompt,
+                        formatAgentAssistantContent(
+                            headline = resolvedHeadline,
+                            theory = resolvedTheory,
+                            summary = resolvedSummary,
+                            facts = response.keyFacts,
+                            questions = response.questions,
+                        ),
                     )
                 },
                 onFailure = { err ->
@@ -888,13 +1102,31 @@ class PageAgentViewModel private constructor(
         } else {
             null
         }
+        val savedSessionId = if (!latest.requiresLogin && !nothingLoaded) {
+            AiHistorySessions.newThread(AiHistorySessions.AGENT)
+        } else {
+            latest.currentSessionId
+        }
         _state.value = latest.copy(
             loading = false,
             loadingMore = false,
             streaming = false,
             structuredPending = false,
+            currentSessionId = savedSessionId,
             error = finalError,
         )
+        if (!latest.requiresLogin && !nothingLoaded && savedSessionId != null) {
+            val userPrompt = userQuery?.takeIf { it.isNotBlank() }
+                ?: "Agent briefing · ${targetContext.pageTitle} (${targetContext.route})"
+            val savedAssistant = formatAgentAssistantContent(
+                headline = latest.headline.ifBlank { targetContext.pageTitle },
+                theory = latest.theory,
+                summary = latest.summary,
+                facts = latest.facts,
+                questions = latest.questions,
+            )
+            persistAgentTurn(savedSessionId, userPrompt, savedAssistant)
+        }
     }
 
     private fun mergeFacts(

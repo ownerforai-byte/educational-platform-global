@@ -42,11 +42,12 @@ export function searchHistory(question: string): Promise<HistorySearchResponse> 
 }
 
 /** The account's conversation list: name, size, last activity and a preview. */
-export function getChatSessions(): Promise<{
+export function getChatSessions(prefix?: string): Promise<{
   sessions: ChatSessionSummary[];
   migrated: boolean;
 }> {
+  const qs = prefix?.trim() ? `?prefix=${encodeURIComponent(prefix.trim())}` : "";
   return apiFetch<{ sessions: ChatSessionSummary[]; migrated: boolean }>(
-    "/api/chat-history/sessions"
+    `/api/chat-history/sessions${qs}`
   );
 }

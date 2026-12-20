@@ -234,6 +234,20 @@ export const InteractiveMarkdown = memo(function InteractiveMarkdown({
       });
     });
 
+    // Ensure external links always open the target site cleanly in a new tab.
+    root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((anchor) => {
+      const rawHref = (anchor.getAttribute("href") ?? "").trim();
+      if (!rawHref || /^(?:javascript|data|file|vbscript):/i.test(rawHref)) return;
+      if (/^www\./i.test(rawHref)) {
+        anchor.setAttribute("href", `https://${rawHref}`);
+      }
+      const href = (anchor.getAttribute("href") ?? "").trim();
+      if (/^https?:\/\//i.test(href) || href.startsWith("//")) {
+        anchor.setAttribute("target", "_blank");
+        anchor.setAttribute("rel", "noopener noreferrer");
+      }
+    });
+
     // :::copy boxes above keep their own markdown-source button; the
     // whole-reply action row below the bubble covers copy-everything, so a
     // reply carries exactly those two copy controls and nothing per block.

@@ -36,10 +36,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Palette
@@ -70,7 +74,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -84,6 +87,7 @@ import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.core.theme.ThemePreference
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import com.ravikisan.platform.compose.ui.components.chat.ChatRichText
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
 import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import com.ravikisan.platform.compose.ui.components.shell.ThemeQuickControls
@@ -224,6 +228,11 @@ fun PageAgentOverlay(
                     onSignIn = onSignIn,
                     onRefresh = viewModel::refresh,
                     onClose = viewModel::close,
+                    onToggleHistory = viewModel::toggleHistory,
+                    onRefreshHistory = viewModel::loadHistory,
+                    onOpenHistorySession = viewModel::openHistorySession,
+                    onCloseHistorySession = viewModel::closeHistorySession,
+                    onDeleteHistorySession = viewModel::deleteHistorySession,
                     onSelectOption = viewModel::selectMcqOption,
                     onToggleReveal = viewModel::toggleRevealAnswer,
                     onAskQuestionFollowUp = viewModel::askFollowUpOnQuestion,
@@ -251,6 +260,11 @@ private fun PageAgentPanel(
     onSignIn: (() -> Unit)?,
     onRefresh: () -> Unit,
     onClose: () -> Unit,
+    onToggleHistory: () -> Unit,
+    onRefreshHistory: () -> Unit,
+    onOpenHistorySession: (String) -> Unit,
+    onCloseHistorySession: () -> Unit,
+    onDeleteHistorySession: (String) -> Unit,
     onSelectOption: (Int, Int) -> Unit,
     onToggleReveal: (Int) -> Unit,
     onAskQuestionFollowUp: (String) -> Unit,
@@ -261,7 +275,8 @@ private fun PageAgentPanel(
 ) {
     val palette = LocalRnPalette.current
     val scrollState = rememberScrollState()
-    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val openSite: (String) -> Unit = { rawUrl -> openExternalSite(context, rawUrl) }
     var inputToolNotice by remember { mutableStateOf<String?>(null) }
     var themePickerOpen by remember { mutableStateOf(false) }
     val maxPanelHeight = (LocalConfiguration.current.screenHeightDp.dp * 0.78f).coerceIn(300.dp, 560.dp)
@@ -367,6 +382,14 @@ private fun PageAgentPanel(
                             )
                         }
                     }
+                    IconButton(onClick = onToggleHistory) {
+                        Icon(
+                            imageVector = Icons.Filled.History,
+                            contentDescription = "Agent History",
+                            tint = if (state.historyOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                     IconButton(onClick = { themePickerOpen = !themePickerOpen }) {
                         Icon(
                             imageVector = Icons.Filled.Palette,
@@ -426,6 +449,15 @@ private fun PageAgentPanel(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 when {
+                    state.historyOpen -> {
+                        AgentHistorySection(
+                            state = state,
+                            onRefresh = onRefreshHistory,
+                            onOpenSession = onOpenHistorySession,
+                            onCloseSession = onCloseHistorySession,
+                            onDeleteSession = onDeleteHistorySession,
+                        )
+                    }
                     needsLogin -> {
                         Card(
                             colors = CardDefaults.cardColors(
@@ -559,7 +591,7 @@ private fun PageAgentPanel(
                         if (displaySources.isNotEmpty()) {
                             SourcesSection(
                                 sources = displaySources,
-                                onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+                                onOpenUrl = openSite,
                             )
                         }
 
@@ -584,7 +616,7 @@ private fun PageAgentPanel(
                                         onFollowUpToggleReveal(fIdx, qIdx)
                                     },
                                     onAskFollowUp = onAskQuestionFollowUp,
-                                    onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+                                    onOpenUrl = openSite,
                                 )
                             }
                         }
@@ -1134,13 +1166,16 @@ private fun SourcesSection(
     )
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         sources.forEach { src ->
+            val resolvedUrl = remember(src.url, src.displayLink) {
+                normalizeExternalUrl(src.url.ifBlank { src.displayLink })
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
-                    .clickable(enabled = src.url.startsWith("http")) { onOpenUrl(src.url) }
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                    .clickable(enabled = resolvedUrl != null) { resolvedUrl?.let(onOpenUrl) }
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -1156,10 +1191,157 @@ private fun SourcesSection(
                         src.title.takeIf { it.isNotBlank() },
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (resolvedUrl != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
+                if (resolvedUrl != null) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                        contentDescription = "Open website",
+                        modifier = Modifier.size(13.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AgentHistorySection(
+    state: PageAgentUiState,
+    onRefresh: () -> Unit,
+    onOpenSession: (String) -> Unit,
+    onCloseSession: () -> Unit,
+    onDeleteSession: (String) -> Unit,
+) {
+    val palette = LocalRnPalette.current
+    if (state.viewingHistorySession != null) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            IconButton(onClick = onCloseSession, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back to Agent History",
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Text(
+                text = "Saved Agent Session",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        when {
+            state.viewingHistoryLoading -> RnListCardSkeleton(count = 3, showBottomBar = false)
+            state.viewingHistoryMessages.isEmpty() -> Text(
+                text = "No messages stored in this session.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                state.viewingHistoryMessages.forEach { msg ->
+                    val isUser = msg.role == "user"
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (isUser) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, palette.cardBorder),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = if (isUser) "You" else "Agent",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            ChatMarkdown(text = msg.content)
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = "Agent History",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        TextButton(onClick = onRefresh, enabled = !state.historyLoading) {
+            Text("Refresh", style = MaterialTheme.typography.labelMedium)
+        }
+    }
+    state.historyError?.let { err ->
+        Text(
+            text = err,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.error,
+        )
+    }
+    when {
+        state.historyLoading -> RnListCardSkeleton(count = 3, showBottomBar = false)
+        state.historySessions.isEmpty() -> Text(
+            text = "No saved agent sessions yet. Every briefing and follow-up saves here automatically.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            state.historySessions.forEach { session ->
+                Surface(
+                    onClick = { onOpenSession(session.session) },
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
+                    border = BorderStroke(1.dp, palette.cardBorder),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = session.preview.ifBlank { session.session },
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = "${session.messages} msg · ${session.lastMessageAt.take(10)}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        IconButton(onClick = { onDeleteSession(session.session) }, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Filled.DeleteOutline,
+                                contentDescription = "Delete saved session",
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
