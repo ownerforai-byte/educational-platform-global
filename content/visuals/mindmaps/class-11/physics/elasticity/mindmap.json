@@ -217,5 +217,461 @@
         ]
       }
     ]
+  },
+  "root": {
+    "id": "mm-elasticity-3172",
+    "label": "ELASTICITY",
+    "children": [
+      {
+        "id": "mm-hooke-s-law-and-force-constant-3098",
+        "label": "Hooke's Law and Force Constant",
+        "children": [
+          {
+            "id": "mm-key-points-3077",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-f-kx-holds-only-within-the-elastic-limit-marked--3072",
+                "label": "F = kx holds only within the elastic limit — marked by the straight-line region of the F–x graph."
+              },
+              {
+                "id": "mm-k-measures-stiffness-in-n-m-a-larger-k-is-a-stif-3073",
+                "label": "k measures stiffness in N/m; a larger k is a stiffer spring."
+              },
+              {
+                "id": "mm-series-springs-combine-like-1-k-1-k-1-k-softer-3074",
+                "label": "Series springs combine like 1/k = 1/k₁ + 1/k₂ (softer)."
+              },
+              {
+                "id": "mm-parallel-springs-combine-like-k-k-k-stiffer-3075",
+                "label": "Parallel springs combine like k = k₁ + k₂ (stiffer)."
+              },
+              {
+                "id": "mm-energy-stored-in-a-stretched-spring-is-kx-the-tr-3076",
+                "label": "Energy stored in a stretched spring is ½kx² — the triangle under the F–x graph."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3083",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-hooke-s-law-f-kx-3078",
+                "label": "Hooke's law: F = kx"
+              },
+              {
+                "id": "mm-spring-constant-k-f-x-units-n-m-3079",
+                "label": "Spring constant: k = F/x (units N/m)"
+              },
+              {
+                "id": "mm-series-springs-1-k-1-k-1-k-3080",
+                "label": "Series springs: 1/k = 1/k₁ + 1/k₂"
+              },
+              {
+                "id": "mm-parallel-springs-k-k-k-3081",
+                "label": "Parallel springs: k = k₁ + k₂"
+              },
+              {
+                "id": "mm-elastic-potential-energy-u-kx-oscillation-k-m-3082",
+                "label": "Elastic potential energy: U = ½kx²; oscillation ω = √(k/m)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3087",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-hooke-s-law-f-kx-within-the-elastic-limit-3084",
+                "label": "Hooke's law: F = kx within the elastic limit."
+              },
+              {
+                "id": "mm-the-spring-constant-k-measures-the-force-per-uni-3085",
+                "label": "The spring constant k measures the force per unit deformation (N/m)."
+              },
+              {
+                "id": "mm-series-springs-1-k-eq-1-k-1-k-combination-is-sof-3086",
+                "label": "Series springs: 1/k_eq = 1/k₁ + 1/k₂ (combination is softer)."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3093",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-the-force-required-to-extend-a-spring-doubles-wh-3088",
+                "label": "The force required to extend a spring doubles when the extension doubles (F = kx)."
+              },
+              {
+                "id": "mm-combinations-of-springs-are-a-guaranteed-numeric-3089",
+                "label": "Combinations of springs are a guaranteed numerical question."
+              },
+              {
+                "id": "mm-finding-k-from-a-graph-slope-is-a-frequent-neb-s-3090",
+                "label": "Finding k from a graph slope is a frequent NEB short question."
+              },
+              {
+                "id": "mm-spring-constant-from-graph-k-slope-of-f-x-line-i-3091",
+                "label": "Spring constant from graph: k = slope of F–x line in the linear region."
+              },
+              {
+                "id": "mm-series-parallel-use-the-same-rule-as-capacitors--3092",
+                "label": "Series/parallel: use the same rule as capacitors (series) and resistors (parallel)."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3097",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-f-kx-means-force-depends-on-extension-precisely--3094",
+                "label": "❌ 'F = kx means force depends on extension.' ✅ Precisely that — for a spring, doubling the extension doubles…"
+              },
+              {
+                "id": "mm-k-is-a-property-only-of-the-material-k-depends-o-3095",
+                "label": "❌ 'k is a property only of the material.' ✅ k depends on the geometry too (length, coil radius, number of…"
+              },
+              {
+                "id": "mm-a-stiffer-spring-stretches-more-a-stiffer-spring-3096",
+                "label": "❌ 'A stiffer spring stretches more.' ✅ A stiffer spring stretches LESS for the same force — it has a larger…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-hooke-s-law-and-force-constant-3103",
+        "label": "Hooke's Law and Force Constant",
+        "children": [
+          {
+            "id": "mm-key-points-3100",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-restoring-force-the-spring-exerts-a-restoring-fo-3099",
+                "label": "Restoring Force: The spring exerts a restoring force $F = -kx$ that always opposes the displacement.…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3102",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-hooke-s-law-f-kx-is-valid-only-in-the-linear-reg-3101",
+                "label": "Hooke's law F = kx is valid only in the linear region of the F–x graph, up to the proportionality limit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-stress-strain-elasticity-and-plasticity-3130",
+        "label": "Stress, Strain, Elasticity and Plasticity",
+        "children": [
+          {
+            "id": "mm-key-points-3109",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-stress-is-force-per-unit-area-strain-is-fraction-3104",
+                "label": "Stress is force per unit area; strain is fractional deformation (dimensionless)."
+              },
+              {
+                "id": "mm-elasticity-recovery-of-shape-when-the-force-is-r-3105",
+                "label": "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation."
+              },
+              {
+                "id": "mm-stress-is-proportional-to-strain-only-within-the-3106",
+                "label": "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε)."
+              },
+              {
+                "id": "mm-the-stress-strain-curve-has-six-regions-proporti-3107",
+                "label": "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture."
+              },
+              {
+                "id": "mm-ductile-materials-deform-plastically-before-brea-3108",
+                "label": "Ductile materials deform plastically before breaking; brittle ones break suddenly near the elastic limit."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3115",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-stress-f-a-n-m-or-pa-3110",
+                "label": "Stress: σ = F/A (N/m² or Pa)"
+              },
+              {
+                "id": "mm-strain-l-l-dimensionless-v-v-v-shear-3111",
+                "label": "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)"
+              },
+              {
+                "id": "mm-hooke-s-law-in-stress-strain-form-e-3112",
+                "label": "Hooke's law in stress–strain form: σ = Eε"
+              },
+              {
+                "id": "mm-young-s-modulus-e-f-a-l-l-fl-a-l-3113",
+                "label": "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)"
+              },
+              {
+                "id": "mm-bulk-modulus-b-p-v-v-shear-modulus-g-3114",
+                "label": "Bulk modulus: B = −P/(ΔV/V); Shear modulus: G = τ/θ"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3119",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-stress-is-the-internal-force-per-unit-area-resis-3116",
+                "label": "Stress is the internal force per unit area resisting deformation: σ = F/A."
+              },
+              {
+                "id": "mm-strain-is-the-fractional-change-in-dimension-and-3117",
+                "label": "Strain is the fractional change in dimension and is dimensionless: ε = Δl/l."
+              },
+              {
+                "id": "mm-within-the-elastic-limit-stress-is-proportional--3118",
+                "label": "Within the elastic limit stress is proportional to strain (Hooke's law): σ = Eε."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3125",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-stress-and-strain-numericals-are-a-guaranteed-ex-3120",
+                "label": "Stress and strain numericals are a guaranteed exam topic — practice unit conversions (mm² → m²)."
+              },
+              {
+                "id": "mm-labeling-the-stress-strain-curve-and-identifying-3121",
+                "label": "Labeling the stress–strain curve and identifying regions carries direct marks."
+              },
+              {
+                "id": "mm-young-s-modulus-problems-extension-of-a-wire-app-3122",
+                "label": "Young's modulus problems (extension of a wire) appear almost every year."
+              },
+              {
+                "id": "mm-remember-strain-has-no-units-a-quick-sanity-chec-3123",
+                "label": "Remember: strain has NO units — a quick sanity check for MCQs."
+              },
+              {
+                "id": "mm-to-find-e-rearrange-to-e-fl-a-l-compute-then-div-3124",
+                "label": "To find E: rearrange to E = Fl/(AΔl) — compute σ then divide by ε."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3129",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-stress-and-pressure-are-the-same-both-have-units-3126",
+                "label": "❌ 'Stress and pressure are the same.' ✅ Both have units N/m², but stress is the INTERNAL resisting force per…"
+              },
+              {
+                "id": "mm-strain-has-units-strain-is-dimensionless-it-is-a-3127",
+                "label": "❌ 'Strain has units.' ✅ Strain is dimensionless — it is a ratio of lengths (or volumes/angles). This is…"
+              },
+              {
+                "id": "mm-elasticity-means-materials-are-always-elastic-ev-3128",
+                "label": "❌ 'Elasticity means materials are always elastic.' ✅ Every material is elastic only up to its elastic limit;…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-elastic-moduli-young-bulk-shear-3156",
+        "label": "Elastic Moduli — Young, Bulk, Shear",
+        "children": [
+          {
+            "id": "mm-key-points-3136",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-e-b-g-all-have-units-n-m-pa-they-differ-by-the-t-3131",
+                "label": "E, B, G all have units N/m² (Pa) — they differ by the type of deformation they describe."
+              },
+              {
+                "id": "mm-e-stretching-b-volume-g-shape-measure-the-corres-3132",
+                "label": "E (stretching), B (volume), G (shape) measure the corresponding resistance of a material."
+              },
+              {
+                "id": "mm-the-three-moduli-are-linked-e-2g-1-and-e-3b-1-2-3133",
+                "label": "The three moduli are linked: E = 2G(1+σ) and E = 3B(1−2σ)."
+              },
+              {
+                "id": "mm-liquids-and-gases-have-g-0-they-cannot-resist-sh-3134",
+                "label": "Liquids and gases have G = 0 (they cannot resist shear) — only solids have a shear modulus."
+              },
+              {
+                "id": "mm-compressibility-is-the-reciprocal-of-b-3135",
+                "label": "Compressibility is the reciprocal of B."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3141",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-bulk-modulus-b-p-v-v-3137",
+                "label": "Bulk modulus: B = −P/(ΔV/V)"
+              },
+              {
+                "id": "mm-shear-modulus-g-f-a-3138",
+                "label": "Shear modulus: G = (F/A)/θ = τ/θ"
+              },
+              {
+                "id": "mm-relation-e-2g-1-3b-1-2-3139",
+                "label": "Relation: E = 2G(1 + σ) = 3B(1 − 2σ)"
+              },
+              {
+                "id": "mm-combined-e-9bg-3b-g-compressibility-k-1-b-3140",
+                "label": "Combined: E = 9BG/(3B + G); compressibility k = 1/B"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3145",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-young-s-modulus-e-fl-a-l-measures-resistance-to--3142",
+                "label": "Young's modulus E = Fl/(AΔl) measures resistance to longitudinal deformation."
+              },
+              {
+                "id": "mm-bulk-modulus-b-p-v-v-measures-resistance-to-unif-3143",
+                "label": "Bulk modulus B = −P/(ΔV/V) measures resistance to uniform compression."
+              },
+              {
+                "id": "mm-shear-modulus-g-measures-resistance-to-change-of-3144",
+                "label": "Shear modulus G = τ/θ measures resistance to change of shape."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3151",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-e-b-g-definitions-and-units-are-certainty-for-sh-3146",
+                "label": "E, B, G definitions and units are certainty for short-answer questions."
+              },
+              {
+                "id": "mm-young-s-modulus-wire-problems-remain-the-most-te-3147",
+                "label": "Young's modulus wire problems remain the most-tested numerical."
+              },
+              {
+                "id": "mm-the-relation-e-2g-1-is-frequently-used-to-find-p-3148",
+                "label": "The relation E = 2G(1+σ) is frequently used to find Poisson's ratio."
+              },
+              {
+                "id": "mm-unit-memory-all-three-moduli-are-in-n-m-pa-3149",
+                "label": "unit memory: all three moduli are in N/m² (Pa)."
+              },
+              {
+                "id": "mm-for-young-s-modulus-rearrange-e-fl-a-l-to-solve--3150",
+                "label": "For Young's modulus: rearrange E = Fl/(AΔl) to solve any one variable."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3155",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-all-three-moduli-have-different-units-all-three--3152",
+                "label": "❌ 'All three moduli have different units.' ✅ All three are measured in N/m² (Pa) — same units, different…"
+              },
+              {
+                "id": "mm-bulk-modulus-applies-only-to-liquids-it-applies--3153",
+                "label": "❌ 'Bulk modulus applies only to liquids.' ✅ It applies to solids and gases too — any material under uniform…"
+              },
+              {
+                "id": "mm-shear-strain-is-a-length-ratio-shear-strain-is-t-3154",
+                "label": "❌ 'Shear strain is a length ratio.' ✅ Shear strain is the ANGLE of displacement θ (radians), not a length…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-elastic-modulus-young-modulus-bulk-modulus-shear-3171",
+        "label": "Elastic modulus: Young modulus, bulk modulus, shear…",
+        "children": [
+          {
+            "id": "mm-key-points-3162",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-elastic-modulus-3157",
+                "label": "• Elastic modulus"
+              },
+              {
+                "id": "mm-young-modulus-3158",
+                "label": "• Young modulus"
+              },
+              {
+                "id": "mm-bulk-modulus-3159",
+                "label": "• Bulk modulus"
+              },
+              {
+                "id": "mm-shear-modulus-3160",
+                "label": "• Shear modulus"
+              },
+              {
+                "id": "mm-scope-elastic-modulus-young-modulus-bulk-modulus-3161",
+                "label": "Scope. Elastic modulus: Young modulus, bulk modulus, shear modulus — Elasticity, Physics (class-11-notes)."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3166",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-y-fl-a-l-3163",
+                "label": "Y = FL/(A ΔL)"
+              },
+              {
+                "id": "mm-k-p-v-v-3164",
+                "label": "K = −P/(ΔV/V)"
+              },
+              {
+                "id": "mm-u-kx-3165",
+                "label": "U = ½kx²"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3170",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-elastic-modulus-as-one-blob-split-into-ela-3167",
+                "label": "❌ treat \"Elastic modulus\" as one blob → ✅ split into: elastic modulus, young modulus, bulk modulus."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3168",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3169",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

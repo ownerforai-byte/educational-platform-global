@@ -153,5 +153,289 @@
         ]
       }
     ]
+  },
+  "root": {
+    "id": "mm-atomic-structure-1006",
+    "label": "ATOMIC STRUCTURE",
+    "children": [
+      {
+        "id": "mm-rutherford-s-atomic-model-and-its-limitations-963",
+        "label": "Rutherford's Atomic Model and its Limitations",
+        "children": [
+          {
+            "id": "mm-key-points-951",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-1-meaning-of-the-experiment-946",
+                "label": "1. Meaning of the experiment"
+              },
+              {
+                "id": "mm-thomson-s-plum-pudding-model-1904-treated-the-at-947",
+                "label": "Thomson's plum-pudding model (1904) treated the atom as diffuse positive charge with electrons embedded in…"
+              },
+              {
+                "id": "mm-2-set-up-948",
+                "label": "2. Set-up"
+              },
+              {
+                "id": "mm-radium-in-a-lead-block-with-a-collimator-gives-a-949",
+                "label": "Radium in a lead block with a collimator gives a narrow α-beam; the target is gold foil ≈4 × 10⁻⁵ cm thick…"
+              },
+              {
+                "id": "mm-3-observations-950",
+                "label": "3. Observations"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-955",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-n-theta-propto-frac-1-sin-4-theta-2-952",
+                "label": "$$N(\\theta) \\propto \\frac{1}{\\sin^{4}(\\theta/2)}$$"
+              },
+              {
+                "id": "mm-r-0-frac-2kze-2-ke-frac-2ze-2-4-pi-varepsilon-0--953",
+                "label": "$$r_{0}=\\frac{2kZe^{2}}{KE}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE}$$"
+              },
+              {
+                "id": "mm-rho-text-nucleus-approx-2-3-times10-17-mathrm-kg-954",
+                "label": "$$\\rho_{\\text{nucleus}}\\approx 2.3\\times10^{17}\\ \\mathrm{kg\\,m^{-3}}$$"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-958",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-quote-the-radiating-electron-instability-collaps-956",
+                "label": "Quote the radiating-electron instability (collapse in ≈10⁻⁸ s) and the continuous-versus-line-spectrum…"
+              },
+              {
+                "id": "mm-never-claim-rutherford-s-model-explained-the-hyd-957",
+                "label": "Never claim Rutherford's model explained the hydrogen spectrum — repairing that was Bohr's achievement (1913)."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-962",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-atom-is-totally-empty-it-is-mostly-empty-spa-959",
+                "label": "❌ The atom is 'totally empty'. ✅ It is mostly empty *space*, but ≈99.9% of the mass lies in the nucleus."
+              },
+              {
+                "id": "mm-particles-are-electrons-they-are-helium-nuclei-2-960",
+                "label": "❌ α-particles are electrons. ✅ They are helium nuclei (+2e, ≈7300 times heavier than an electron), so…"
+              },
+              {
+                "id": "mm-the-model-failed-because-particles-were-absorbed-961",
+                "label": "❌ The model failed because α-particles were absorbed. ✅ Scattering itself was explained well; the model…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-rutherford-s-atomic-model-and-its-limitations-977",
+        "label": "Rutherford's atomic model and its limitations",
+        "children": [
+          {
+            "id": "mm-key-points-969",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-rutherford-s-atomic-model-964",
+                "label": "• Rutherford's atomic model"
+              },
+              {
+                "id": "mm-its-limitations-965",
+                "label": "• Its limitations"
+              },
+              {
+                "id": "mm-scope-rutherford-s-atomic-model-and-its-limitati-966",
+                "label": "Scope. Rutherford's atomic model and its limitations — Atomic Structure, Chemistry (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-rutherford-s-atomic-model--967",
+                "label": "Tested. define it · list: rutherford's atomic model, its limitations · one worked example · one…"
+              },
+              {
+                "id": "mm-fact-indeterminate-forms-0-0-0-l-h-pital-lim-f-g-968",
+                "label": "Fact. Indeterminate forms 0/0, ∞/∞, 0·∞ → L'Hôpital: lim f/g = lim f'/g' (when applicable)."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-972",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-lim-sin-x-x-1-x-0-rad-970",
+                "label": "lim sin x/x = 1 (x→0, rad)"
+              },
+              {
+                "id": "mm-1-x-1-x-e-as-x-0-971",
+                "label": "(1+x)^{1/x} → e as x→0"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-976",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-rutherford-s-atomic-model-as-one-blob-spli-973",
+                "label": "❌ treat \"Rutherford's atomic model\" as one blob → ✅ split into: rutherford's atomic model, its limitations."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-974",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-975",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-postulates-of-bohr-s-atomic-model-and-its-applic-991",
+        "label": "Postulates of Bohr's atomic model and its application",
+        "children": [
+          {
+            "id": "mm-key-points-983",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-postulates-of-bohr-s-atomic-model-978",
+                "label": "• Postulates of Bohr's atomic model"
+              },
+              {
+                "id": "mm-its-application-979",
+                "label": "• Its application"
+              },
+              {
+                "id": "mm-scope-postulates-of-bohr-s-atomic-model-and-its--980",
+                "label": "Scope. Postulates of Bohr's atomic model and its application — Atomic Structure, Chemistry…"
+              },
+              {
+                "id": "mm-tested-define-it-list-postulates-of-bohr-s-atomi-981",
+                "label": "Tested. define it · list: postulates of bohr's atomic model, its application · one worked example · one…"
+              },
+              {
+                "id": "mm-fact-bohr-model-electron-in-fixed-circular-orbit-982",
+                "label": "Fact. Bohr model: electron in fixed circular orbits; angular momentum mvr = nh/2π; energy En = −13.6…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-987",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-en-h-13-6-z-n-ev-984",
+                "label": "En(H) = −13.6 Z²/n² eV"
+              },
+              {
+                "id": "mm-h-e-985",
+                "label": "hν = ΔE"
+              },
+              {
+                "id": "mm-h-mv-de-broglie-986",
+                "label": "λ = h/(mv) (de Broglie)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-990",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-postulates-of-bohr-s-atomic-model-as-one-b-988",
+                "label": "❌ treat \"Postulates of Bohr's atomic model\" as one blob → ✅ split into: postulates of bohr's atomic model,…"
+              },
+              {
+                "id": "mm-skip-the-key-fact-bohr-model-electron-in-fixed-c-989",
+                "label": "❌ skip the key fact → ✅ bohr model: electron in fixed circular orbits; angular momentum mvr = nh/2π; energy…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-spectrum-of-hydrogen-atom-998",
+        "label": "Spectrum of hydrogen atom",
+        "children": [
+          {
+            "id": "mm-key-points-995",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-spectrum-of-hydrogen-atom-992",
+                "label": "• Spectrum of hydrogen atom"
+              },
+              {
+                "id": "mm-scope-spectrum-of-hydrogen-atom-atomic-structure-993",
+                "label": "Scope. Spectrum of hydrogen atom — Atomic Structure, Chemistry (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-spectrum-of-hydrogen-atom--994",
+                "label": "Tested. define it · list: spectrum of hydrogen atom · one worked example · one misconception each."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-997",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-spectrum-of-hydrogen-atom-as-one-blob-spli-996",
+                "label": "❌ treat \"Spectrum of hydrogen atom\" as one blob → ✅ split into: spectrum of hydrogen atom."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-defects-of-bohr-s-theory-1005",
+        "label": "Defects of Bohr's theory",
+        "children": [
+          {
+            "id": "mm-key-points-1002",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-defects-of-bohr-s-theory-999",
+                "label": "• Defects of Bohr's theory"
+              },
+              {
+                "id": "mm-scope-defects-of-bohr-s-theory-atomic-structure--1000",
+                "label": "Scope. Defects of Bohr's theory — Atomic Structure, Chemistry (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-defects-of-bohr-s-theory-o-1001",
+                "label": "Tested. define it · list: defects of bohr's theory · one worked example · one misconception each."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1004",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-defects-of-bohr-s-theory-as-one-blob-split-1003",
+                "label": "❌ treat \"Defects of Bohr's theory\" as one blob → ✅ split into: defects of bohr's theory."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

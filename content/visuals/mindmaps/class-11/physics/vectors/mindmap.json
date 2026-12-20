@@ -36,7 +36,7 @@
               "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
               "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
               "Bounds: $|P - Q| \\le R \\le P + Q$",
-              "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} =…"
+              "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} =$…"
             ]
           },
           {
@@ -134,6 +134,276 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Scalar\" as one blob → ✅ split into: scalar, vector products."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-vectors-4446",
+    "label": "VECTORS",
+    "children": [
+      {
+        "id": "mm-triangle-parallelogram-and-polygon-laws-4414",
+        "label": "Triangle, Parallelogram and Polygon Laws",
+        "children": [
+          {
+            "id": "mm-key-points-4393",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-triangle-parallelogram-and-polygon-laws-are-thre-4388",
+                "label": "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the…"
+              },
+              {
+                "id": "mm-the-cross-term-2pq-cos-theta-is-what-makes-vecto-4389",
+                "label": "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition."
+              },
+              {
+                "id": "mm-a-closed-polygon-of-vectors-zero-resultant-equil-4390",
+                "label": "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium."
+              },
+              {
+                "id": "mm-lami-s-theorem-works-only-for-three-concurrent-f-4391",
+                "label": "Lami's theorem works only for three concurrent forces in equilibrium."
+              },
+              {
+                "id": "mm-the-equilibrant-equals-the-resultant-in-magnitud-4392",
+                "label": "The equilibrant equals the resultant in magnitude but points the opposite way."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4399",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-master-formula-r-sqrt-p-2-q-2-2pq-cos-theta-4394",
+                "label": "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$"
+              },
+              {
+                "id": "mm-direction-alpha-tan-1-left-frac-q-sin-theta-p-q--4395",
+                "label": "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+              },
+              {
+                "id": "mm-equal-vectors-r-2p-cos-theta-2-r-p-when-theta-12-4396",
+                "label": "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$"
+              },
+              {
+                "id": "mm-bounds-p-q-le-r-le-p-q-4397",
+                "label": "Bounds: $|P - Q| \\le R \\le P + Q$"
+              },
+              {
+                "id": "mm-lami-s-theorem-equilibrium-of-3-concurrent-force-4398",
+                "label": "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} =$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-4403",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-two-vectors-are-added-by-the-triangl-4400",
+                "label": "Statement 1: Two vectors are added by the triangle law; the resultant runs from the free tail to the free…"
+              },
+              {
+                "id": "mm-statement-2-the-diagonal-of-the-parallelogram-th-4401",
+                "label": "Statement 2: The diagonal of the parallelogram through the common origin represents the resultant of two…"
+              },
+              {
+                "id": "mm-statement-3-if-the-vector-polygon-closes-the-res-4402",
+                "label": "Statement 3: If the vector polygon closes, the resultant is zero and the body is in equilibrium."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-4409",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-the-parallelogram-law-derivation-with-4404",
+                "label": "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$…"
+              },
+              {
+                "id": "mm-exam-tip-2-numericals-often-combine-resolution-w-4405",
+                "label": "Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only…"
+              },
+              {
+                "id": "mm-exam-tip-3-in-show-that-the-system-is-in-equilib-4406",
+                "label": "Exam Tip 3: In 'show that the system is in equilibrium' questions, demonstrate the closed polygon OR both…"
+              },
+              {
+                "id": "mm-trick-1-resultant-equals-either-vector-equal-vec-4407",
+                "label": "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly."
+              },
+              {
+                "id": "mm-trick-2-for-max-min-resultant-mcqs-r-max-p-q-at--4408",
+                "label": "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4413",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-triangle-law-and-parallelogram-law-give-diff-4410",
+                "label": "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT —…"
+              },
+              {
+                "id": "mm-measuring-the-angle-between-the-two-sides-inside-4411",
+                "label": "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the…"
+              },
+              {
+                "id": "mm-the-resultant-of-three-vectors-is-always-bigger--4412",
+                "label": "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily — vectors can partially or…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-triangle-parallelogram-and-polygon-laws-of-vecto-4429",
+        "label": "Triangle, parallelogram and polygon laws of vectors",
+        "children": [
+          {
+            "id": "mm-key-points-4420",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-triangle-4415",
+                "label": "• Triangle"
+              },
+              {
+                "id": "mm-parallelogram-4416",
+                "label": "• Parallelogram"
+              },
+              {
+                "id": "mm-polygon-laws-of-vectors-4417",
+                "label": "• Polygon laws of vectors"
+              },
+              {
+                "id": "mm-scope-triangle-parallelogram-and-polygon-laws-of-4418",
+                "label": "Scope. Triangle, parallelogram and polygon laws of vectors — Vectors, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-triangle-parallelogram-pol-4419",
+                "label": "Tested. define it · list: triangle, parallelogram, polygon laws of vectors · one worked example · one…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4424",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-a-b-a-b-a-b-a-b-4421",
+                "label": "a·b = a₁b₁+a₂b₂+a₃b₃"
+              },
+              {
+                "id": "mm-a-b-a-b-sin-4422",
+                "label": "|a×b| = |a||b|sinθ"
+              },
+              {
+                "id": "mm-a-a-b-c-4423",
+                "label": "|a| = √(a²+b²+c²)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4428",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-triangle-as-one-blob-split-into-triangle-p-4425",
+                "label": "❌ treat \"Triangle\" as one blob → ✅ split into: triangle, parallelogram, polygon laws of vectors."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4426",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4427",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-resolution-of-vectors-unit-vectors-4437",
+        "label": "Resolution of vectors; unit vectors",
+        "children": [
+          {
+            "id": "mm-key-points-4434",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-resolution-of-vectors-4430",
+                "label": "• Resolution of vectors"
+              },
+              {
+                "id": "mm-unit-vectors-4431",
+                "label": "• Unit vectors"
+              },
+              {
+                "id": "mm-scope-resolution-of-vectors-unit-vectors-vectors-4432",
+                "label": "Scope. Resolution of vectors; unit vectors — Vectors, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-resolution-of-vectors-unit-4433",
+                "label": "Tested. define it · list: resolution of vectors, unit vectors · one worked example · one misconception…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4436",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-resolution-of-vectors-as-one-blob-split-in-4435",
+                "label": "❌ treat \"Resolution of vectors\" as one blob → ✅ split into: resolution of vectors, unit vectors."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-scalar-and-vector-products-4445",
+        "label": "Scalar and vector products",
+        "children": [
+          {
+            "id": "mm-key-points-4442",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-scalar-4438",
+                "label": "• Scalar"
+              },
+              {
+                "id": "mm-vector-products-4439",
+                "label": "• Vector products"
+              },
+              {
+                "id": "mm-scope-scalar-and-vector-products-vectors-physics-4440",
+                "label": "Scope. Scalar and vector products — Vectors, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-scalar-vector-products-one-4441",
+                "label": "Tested. define it · list: scalar, vector products · one worked example · one misconception each."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4444",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-scalar-as-one-blob-split-into-scalar-vecto-4443",
+                "label": "❌ treat \"Scalar\" as one blob → ✅ split into: scalar, vector products."
+              }
             ]
           }
         ]

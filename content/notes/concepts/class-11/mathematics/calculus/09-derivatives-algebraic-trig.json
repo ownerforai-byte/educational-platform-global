@@ -1,284 +1,284 @@
 {
-    "unitSlug":  "calculus",
-    "title":  "Derivatives: Algebraic and Trigonometric Functions",
-    "topicTitle":  "Derivatives: algebraic and trigonometric functions",
-    "topicSlug":  "derivatives-algebraic-trig",
-    "relevance":  100,
-    "notes":  [
-                  "## 1. Topic Introduction â€” The Companion Doorway to Algebraic and Trig Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of algebraic and trigonometric functions: the power rule, the trig table, and the first-principles engines behind them. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
-                  "## 2. Theorem Mirror\n\n- **Power rule:** (xâ¿)â€² = nÂ·xâ¿â»Â¹ for all real n (via the star naâ¿â»Â¹); linearity: (af + bg)â€² = afâ€² + bgâ€².\n- **Trig table (radians):** (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x; (tan x)â€² = secÂ²x; (cot x)â€² = âˆ’cosecÂ²x; (sec x)â€² = sec x tan x; (cosec x)â€² = âˆ’cosec x cot x.\n- **Engines:** sin and cos from angle addition plus the two stars; tan from the quotient rule; co-functions carry minus signs (co-derivative pattern).",
-                  "## 3. Deep Conceptual â€” The Table Is Three Facts and Closure\n\n- The entire trig table follows from **two first-principles computations** ((sin)â€² = cos, (cos)â€² = âˆ’sin) plus the quotient rule: tan = sin/cos, cot = cos/sin, sec = 1/cos, cosec = 1/sin. Memorise two proofs, derive six entries.\n- **The co-derivative pattern:** differentiating a co-function (cos, cot, cosec) flips the sign â€” because co-functions are complements, cos x = sin(Ï€/2 âˆ’ x), and the chain rule\u0027s inner derivative is âˆ’1. The pattern is the chain rule wearing a mnemonic.\n- **The power rule\u0027s generality:** n real (not just integer) because the star (xâ¿ âˆ’ aâ¿)/(x âˆ’ a) â†’ naâ¿â»Â¹ holds for all real n â€” âˆšx and 1/x are the same theorem as xâµ.",
-                  "## 4. Deep Conceptual â€” Radians Are the Derivative\u0027s Native Unit\n\n- (sin x)â€²(0) = 1 **only in radians**: the star sin h/h â†’ 1 measures the sine\u0027s slope at 0 as 1 when angle equals arc. In degrees every trig derivative carries a Ï€/180 factor â€” the table as memorised is a radian table.\n- **Consequence chain:** the differential equations yâ€² = cos x, yâ€²â€² = âˆ’y (the sinusoid\u0027s eigen-equation) hold only in radians; physics written in degrees would carry conversion factors through every formula. The radian is the unit where calculus is clean.",
-                  "## 5. Worked Example Types\n\n- **Type A â€” linearity + power:** differentiate term by term; negative and fractional powers included.\n- **Type B â€” trig table direct:** single entries and simple sums.\n- **Type C â€” quotient-derived entries:** tan, cot, sec, cosec via the quotient rule.\n- **Type D â€” first principles spot-check:** prove one table entry from scratch.",
-                  "## 6. Common Confusions\n\n**\"(sin x)â€² = cos x in degrees\":** no â€” radians only. **\"âˆ’sin x\u0027s minus is arbitrary\":** it encodes cosine decreasing at 0; the first-principles proof and the graph agree.",
-                  "**Differentiation of algebraic and trig functions â€” rule families, classified**\n\n| Family | Rule | Watch-out |\n|---|---|---|\n| Power | d(x^n) = n x^(n-1) | Valid for all real n once x is in the domain |\n| Trig core | (sin)\u0027 = cos, (cos)\u0027 = -sin | Sign flip on cosine is the classic loss |\n| Trig ratios | (tan)\u0027 = sec^2, (cot)\u0027 = -cosec^2 | Chain rule needed for inner angles |\n| Reciprocal trig | (sec)\u0027 = sec tan, (cosec)\u0027 = -cosec cot | Pairs with the sign pattern above |",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Derivatives algebraic trig - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives algebraic trig - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Derivatives algebraic trig - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives algebraic trig - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Derivatives algebraic trig - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives algebraic trig - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Derivatives algebraic trig - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives algebraic trig - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Derivatives algebraic trig - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eDerivatives algebraic trig - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$.",
-                      "Reversing the quotient rule to $\\frac{uv\u0027-u\u0027v}{v^2}$.",
-                      "Writing $\\sin^2x$ as $\\sin(x^2)$ â€” the exponent squares the value, not the argument.",
-                      "Applying these rules in degrees; the standard derivatives assume radians."
-                  ],
-    "practice":  [
-                     "Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7.",
-                     "Differentiate y = âˆšx + 1/xÂ².",
-                     "Derive (cot x)â€² = âˆ’cosecÂ²x from the quotient rule."
-                 ],
-    "universalFacts":  [
-                           "The power rule\u0027s star holds for all real n - sqrt x and 1/x are the same theorem as x^5."
-                       ],
-    "animation3D":  "calculus",
-    "motionGraphics":  "calculus",
-    "examples":  [
-                     "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule\u0027s inner derivative -1 explains every minus sign in the co-function column."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB-style (5m): Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7 and evaluate yâ€² at x = 1.** â€” **Linearity + power rule:** yâ€² = 3Â·4xÂ³ âˆ’ 2Â·2x + 0 = **12xÂ³ âˆ’ 4x**. **At x = 1:** 12 âˆ’ 4 = **8**. **Deep point:** the constant\u0027s derivative is 0 because constants do not change â€” the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
-                              "**NEB-style (5m): Differentiate y = âˆšx + 1/xÂ² and state where each term\u0027s rule applies.** â€” **Rewrite in powers:** y = x^{1/2} + x^{âˆ’2}. **Power rule (real exponents):** yâ€² = (1/2)x^{âˆ’1/2} + (âˆ’2)x^{âˆ’3} = **1/(2âˆšx) âˆ’ 2/xÂ³**. **Domains:** the first term needs x \u003e 0 (the root\u0027s domain), the second x â‰  0 âŸ¹ yâ€² valid for x \u003e 0. **Deep point:** negative and fractional exponents are the power rule\u0027s full generality â€” rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer.",
-                              "**NEB-style (6m): Derive (cot x)â€² = âˆ’cosecÂ²x using the quotient rule, and explain the minus sign.** â€” **Quotient rule:** cot x = cos x/sin x âŸ¹ (cot)â€² = [(cos)â€²Â·sin âˆ’ cosÂ·(sin)â€²]/sinÂ²x = [(âˆ’sin x)Â·sin x âˆ’ cos xÂ·cos x]/sinÂ²x = [âˆ’sinÂ²x âˆ’ cosÂ²x]/sinÂ²x = **âˆ’(sinÂ²x + cosÂ²x)/sinÂ²x = âˆ’1/sinÂ²x = âˆ’cosecÂ²x** âˆŽ. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) â€” the derivative\u0027s sign reports the function\u0027s direction; algebraically the minus came from (cos)â€² = âˆ’sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry â€” the table\u0027s entries are derived facts, each reducible to the two first-principles proofs and one rule.",
-                              "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** â€” **Quotient:** [sin(x+h) âˆ’ sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h âŸ¹ numerator = sin x(cos h âˆ’ 1) + cos xÂ·sin h âŸ¹ quotient = sin xÂ·[(cos h âˆ’ 1)/h] + cos xÂ·[sin h/h]. **The two stars (h â†’ 0, radians):** (cos h âˆ’ 1)/h â†’ **0**; sin h/h â†’ **1**. **Result:** sin xÂ·0 + cos xÂ·1 = **cos x** âˆŽ. **Star roles:** the first star kills the sin x term; the second delivers the cos x term â€” the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces\u0027 limits exist) â€” even the derivative\u0027s founding proof audits its limit laws."
-                          ],
-    "formulas":  [
-                     "(xâ¿)â€² = nÂ·xâ¿â»Â¹; (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x",
-                     "(tan x)â€² = secÂ²x; (sec x)â€² = sec xÂ·tan x"
-                 ],
-    "keyPoints":  [
-                      "Power rule (x^n)\u0027 = n x^(n-1) for all real n; linearity. Trig table (radians): sin-\u003ecos, cos-\u003e-sin, tan-\u003esec^2, cot-\u003e-cosec^2, sec-\u003esec tan, cosec-\u003e-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative\u0027s native unit - slope 1 at 0."
-                  ],
-    "summary":  "The algebraic and trigonometric derivative table is three facts and closure: the power rule for all real exponents, two first-principles trig proofs, and the quotient rule generating the remaining four entries â€” with the co-derivative pattern explaining every minus sign. Radians are the native unit, the domain statement travels with the answer, and linearity makes polynomials term-by-term. Know the two proofs and the rules, and the table is derivable rather than memorised.",
-    "specialNotes":  [
-                         "Where a formula is quoted it is valid only under the conditions stated; Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$.",
-                         "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
-                     ],
-    "importantStatements":  [
-                                "The memorised trig table is a radian table; degrees carry pi/180 through every entry."
-                            ],
-    "importantNotes":  [
-                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                       ],
-    "examShortTricks":  [
-                            "Co-function? Flip the sign. Fractional power? The power rule still applies."
-                        ],
-    "examNotes":  [
-                      "Write angles in radians throughout; convert any degree data first."
-                  ],
-    "mcs":  [
-                {
-                    "question":  "$\\frac{d}{dx}\\cos x$ is:",
-                    "options":  [
-                                    "$\\sin x$",
-                                    "$-\\sin x$",
-                                    "$\\sec x\\tan x$",
-                                    "$-\\cos x$"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
-                },
-                {
-                    "question":  "If $y=\\frac{u}{v}$, then $y\u0027$ is:",
-                    "options":  [
-                                    "$\\frac{u\u0027v\u0027}{v^2}$",
-                                    "$\\frac{u\u0027v+uv\u0027}{v^2}$",
-                                    "$\\frac{u\u0027v-uv\u0027}{v^2}$",
-                                    "$\\frac{v\u0027}{u\u0027v}$"
-                                ],
-                    "answer":  "C",
-                    "explanation":  "The quotient rule gives low-d-high minus high-d-low, all over low squared."
-                },
-                {
-                    "question":  "$\\frac{d}{dx}(\\sin x)^2$ is:",
-                    "options":  [
-                                    "$2\\cos x$",
-                                    "$2\\sin x\\cos x$",
-                                    "$\\cos^2x$",
-                                    "$2x\\cos x$"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
-                }
-            ],
-    "importantConcepts":  [
-                              "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
-                          ],
-    "importantTasks":  [
-                           "Work through the authored practice problems and re-derive each key formula from the definition."
-                       ],
-    "duplicateType":  1,
-    "visualType":  "derivative",
-    "numericals":  [
-                       "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\\newline\\newline**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f\u0027(5)=1$.\\newline\\newline**Domain analysis:** $f$ is undefined at $x=3$, so $f\u0027(3)$ does not exist â€” this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f\u0027(3)=1$.\\newline\\newline**Answer:** $f\u0027(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ â€” the same trap, just slower.",
-                       "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f\u0027(4)$.\\newline\\newline**Solution:**$^{\\bullet}$ $f\u0027(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\\newline\\newline$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\\newline\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\\newline\\newline$^{\\bullet}$ Letting $h\\to0$: $f\u0027(x)=\\dfrac{1}{2\\sqrt{x}}$.\\newline\\newline**Answer:** $f\u0027(x)=\\frac{1}{2\\sqrt{x}}$ for $x\u003e0$, so $f\u0027(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ â€” the square-root function has an infinite slope there, a vertical tangent, consistent with $f\u0027(x)\\to\\infty$.",
-                       "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\\newline\\newline**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\\newline\\newline**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\\newline\\newline**Why the formula is not a constant slope:** the circle is not a graph of a single function globally â€” the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\\newline\\newline**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
-                       "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\\newline\\newline**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\\newline\\newline**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\\newline\\newline**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
-                       "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\\newline\\newline**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction â€” do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\\newline\\newline$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\\newline\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\\newline\\newline$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\\newline\\newline**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\\newline\\newline**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f\u0027\u0027|=\\frac{1}{5}$ â€” exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
-                       "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x\u003e0$.\\newline\\newline**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\\newline\\newline**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\\newline\\newlineSo $g\u0027(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\\newline\\newline**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g\u0027 = g\\ln x$ changes from negative ($x\u003c1$) to positive ($x\u003e1$), confirming a minimum."
-                   ],
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction â€” The Companion Doorway to Algebraic and Trig Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of algebraic and trigonometric functions: the power rule, the trig table, and the first-principles engines behind them. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
-                                          "## 2. Theorem Mirror\n\n- **Power rule:** (xâ¿)â€² = nÂ·xâ¿â»Â¹ for all real n (via the star naâ¿â»Â¹); linearity: (af + bg)â€² = afâ€² + bgâ€².\n- **Trig table (radians):** (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x; (tan x)â€² = secÂ²x; (cot x)â€² = âˆ’cosecÂ²x; (sec x)â€² = sec x tan x; (cosec x)â€² = âˆ’cosec x cot x.\n- **Engines:** sin and cos from angle addition plus the two stars; tan from the quotient rule; co-functions carry minus signs (co-derivative pattern).",
-                                          "## 3. Deep Conceptual â€” The Table Is Three Facts and Closure\n\n- The entire trig table follows from **two first-principles computations** ((sin)â€² = cos, (cos)â€² = âˆ’sin) plus the quotient rule: tan = sin/cos, cot = cos/sin, sec = 1/cos, cosec = 1/sin. Memorise two proofs, derive six entries.\n- **The co-derivative pattern:** differentiating a co-function (cos, cot, cosec) flips the sign â€” because co-functions are complements, cos x = sin(Ï€/2 âˆ’ x), and the chain rule\u0027s inner derivative is âˆ’1. The pattern is the chain rule wearing a mnemonic.\n- **The power rule\u0027s generality:** n real (not just integer) because the star (xâ¿ âˆ’ aâ¿)/(x âˆ’ a) â†’ naâ¿â»Â¹ holds for all real n â€” âˆšx and 1/x are the same theorem as xâµ.",
-                                          "## 4. Deep Conceptual â€” Radians Are the Derivative\u0027s Native Unit\n\n- (sin x)â€²(0) = 1 **only in radians**: the star sin h/h â†’ 1 measures the sine\u0027s slope at 0 as 1 when angle equals arc. In degrees every trig derivative carries a Ï€/180 factor â€” the table as memorised is a radian table.\n- **Consequence chain:** the differential equations yâ€² = cos x, yâ€²â€² = âˆ’y (the sinusoid\u0027s eigen-equation) hold only in radians; physics written in degrees would carry conversion factors through every formula. The radian is the unit where calculus is clean.",
-                                          "## 5. Worked Example Types\n\n- **Type A â€” linearity + power:** differentiate term by term; negative and fractional powers included.\n- **Type B â€” trig table direct:** single entries and simple sums.\n- **Type C â€” quotient-derived entries:** tan, cot, sec, cosec via the quotient rule.\n- **Type D â€” first principles spot-check:** prove one table entry from scratch.",
-                                          "## 6. Common Confusions\n\n**\"(sin x)â€² = cos x in degrees\":** no â€” radians only. **\"âˆ’sin x\u0027s minus is arbitrary\":** it encodes cosine decreasing at 0; the first-principles proof and the graph agree.",
-                                          "**Differentiation of algebraic and trig functions â€” rule families, classified**\n\n| Family | Rule | Watch-out |\n|---|---|---|\n| Power | d(x^n) = n x^(n-1) | Valid for all real n once x is in the domain |\n| Trig core | (sin)\u0027 = cos, (cos)\u0027 = -sin | Sign flip on cosine is the classic loss |\n| Trig ratios | (tan)\u0027 = sec^2, (cot)\u0027 = -cosec^2 | Chain rule needed for inner angles |\n| Reciprocal trig | (sec)\u0027 = sec tan, (cosec)\u0027 = -cosec cot | Pairs with the sign pattern above |"
-                                      ],
-                            "keyPoints":  [
-                                              "Power rule (x^n)\u0027 = n x^(n-1) for all real n; linearity. Trig table (radians): sin-\u003ecos, cos-\u003e-sin, tan-\u003esec^2, cot-\u003e-cosec^2, sec-\u003esec tan, cosec-\u003e-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative\u0027s native unit - slope 1 at 0."
-                                          ],
-                            "importantConcepts":  [
-                                                      "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
-                                                  ],
-                            "examples":  [
-                                             "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule\u0027s inner derivative -1 explains every minus sign in the co-function column."
-                                         ],
-                            "universalFacts":  [
-                                                   "The power rule\u0027s star holds for all real n - sqrt x and 1/x are the same theorem as x^5."
-                                               ],
-                            "importantStatements":  [
-                                                        "The memorised trig table is a radian table; degrees carry pi/180 through every entry."
-                                                    ],
-                            "importantNotes":  [
-                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                                               ],
-                            "examShortTricks":  [
-                                                    "Co-function? Flip the sign. Fractional power? The power rule still applies."
-                                                ],
-                            "examNotes":  [
-                                              "Write angles in radians throughout; convert any degree data first."
-                                          ],
-                            "formulas":  [
-                                             "- (xâ¿)â€² = nÂ·xâ¿â»Â¹; (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x\n- (tan x)â€² = secÂ²x; (sec x)â€² = sec xÂ·tan x"
-                                         ],
-                            "practice":  [
-                                             "Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7.",
-                                             "Differentiate y = âˆšx + 1/xÂ².",
-                                             "Derive (cot x)â€² = âˆ’cosecÂ²x from the quotient rule."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB-style (5m): Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7 and evaluate yâ€² at x = 1.** â€” **Linearity + power rule:** yâ€² = 3Â·4xÂ³ âˆ’ 2Â·2x + 0 = **12xÂ³ âˆ’ 4x**. **At x = 1:** 12 âˆ’ 4 = **8**. **Deep point:** the constant\u0027s derivative is 0 because constants do not change â€” the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
-                                                      "**NEB-style (5m): Differentiate y = âˆšx + 1/xÂ² and state where each term\u0027s rule applies.** â€” **Rewrite in powers:** y = x^{1/2} + x^{âˆ’2}. **Power rule (real exponents):** yâ€² = (1/2)x^{âˆ’1/2} + (âˆ’2)x^{âˆ’3} = **1/(2âˆšx) âˆ’ 2/xÂ³**. **Domains:** the first term needs x \u003e 0 (the root\u0027s domain), the second x â‰  0 âŸ¹ yâ€² valid for x \u003e 0. **Deep point:** negative and fractional exponents are the power rule\u0027s full generality â€” rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer.",
-                                                      "**NEB-style (6m): Derive (cot x)â€² = âˆ’cosecÂ²x using the quotient rule, and explain the minus sign.** â€” **Quotient rule:** cot x = cos x/sin x âŸ¹ (cot)â€² = [(cos)â€²Â·sin âˆ’ cosÂ·(sin)â€²]/sinÂ²x = [(âˆ’sin x)Â·sin x âˆ’ cos xÂ·cos x]/sinÂ²x = [âˆ’sinÂ²x âˆ’ cosÂ²x]/sinÂ²x = **âˆ’(sinÂ²x + cosÂ²x)/sinÂ²x = âˆ’1/sinÂ²x = âˆ’cosecÂ²x** âˆŽ. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) â€” the derivative\u0027s sign reports the function\u0027s direction; algebraically the minus came from (cos)â€² = âˆ’sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry â€” the table\u0027s entries are derived facts, each reducible to the two first-principles proofs and one rule.",
-                                                      "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** â€” **Quotient:** [sin(x+h) âˆ’ sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h âŸ¹ numerator = sin x(cos h âˆ’ 1) + cos xÂ·sin h âŸ¹ quotient = sin xÂ·[(cos h âˆ’ 1)/h] + cos xÂ·[sin h/h]. **The two stars (h â†’ 0, radians):** (cos h âˆ’ 1)/h â†’ **0**; sin h/h â†’ **1**. **Result:** sin xÂ·0 + cos xÂ·1 = **cos x** âˆŽ. **Star roles:** the first star kills the sin x term; the second delivers the cos x term â€” the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces\u0027 limits exist) â€” even the derivative\u0027s founding proof audits its limit laws."
-                                                  ]
-                        },
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Define the derivative from first principles.",
-                          "steps":  [
-                                        "fâ€²(x) = lim(hâ†’0) [f(x+h) âˆ’ f(x)]/h",
-                                        "Rate of change / slope of tangent",
-                                        "Exists only when the limit exists"
-                                    ],
-                          "answer":  "fâ€²(x) = lim(hâ†’0) Î”f/Î”x."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Differentiate xÂ² from first principles.",
-                          "steps":  [
-                                        "[(x+h)Â² âˆ’ xÂ²]/h = (2xh + hÂ²)/h",
-                                        "= 2x + h",
-                                        "h â†’ 0"
-                                    ],
-                          "answer":  "2x."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Differentiate sin x and eË£.",
-                          "steps":  [
-                                        "(sin x)â€² = cos x (standard)",
-                                        "(eË£)â€² = eË£ â€” the fixed point of differentiation"
-                                    ],
-                          "answer":  "cos x and eË£."
-                      }
-                  ],
-    "mcqs":  [
-                 {
-                     "question":  "$\\frac{d}{dx}\\cos x$ is:",
-                     "options":  [
-                                     "$\\sin x$",
-                                     "$-\\sin x$",
-                                     "$\\sec x\\tan x$",
-                                     "$-\\cos x$"
-                                 ],
-                     "answer":  "B",
-                     "explanation":  "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
-                 },
-                 {
-                     "question":  "If $y=\\frac{u}{v}$, then $y\u0027$ is:",
-                     "options":  [
-                                     "$\\frac{u\u0027v\u0027}{v^2}$",
-                                     "$\\frac{u\u0027v+uv\u0027}{v^2}$",
-                                     "$\\frac{u\u0027v-uv\u0027}{v^2}$",
-                                     "$\\frac{v\u0027}{u\u0027v}$"
-                                 ],
-                     "answer":  "C",
-                     "explanation":  "The quotient rule gives low-d-high minus high-d-low, all over low squared."
-                 },
-                 {
-                     "question":  "$\\frac{d}{dx}(\\sin x)^2$ is:",
-                     "options":  [
-                                     "$2\\cos x$",
-                                     "$2\\sin x\\cos x$",
-                                     "$\\cos^2x$",
-                                     "$2x\\cos x$"
-                                 ],
-                     "answer":  "B",
-                     "explanation":  "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
-                 }
-             ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "unitSlug": "calculus",
+  "title": "Derivatives: Algebraic and Trigonometric Functions",
+  "topicTitle": "Derivatives: algebraic and trigonometric functions",
+  "topicSlug": "derivatives-algebraic-trig",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction â€” The Companion Doorway to Algebraic and Trig Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of algebraic and trigonometric functions: the power rule, the trig table, and the first-principles engines behind them. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
+    "## 2. Theorem Mirror\n\n- **Power rule:** (xâ¿)â€² = nÂ·xâ¿â»Â¹ for all real n (via the star naâ¿â»Â¹); linearity: (af + bg)â€² = afâ€² + bgâ€².\n- **Trig table (radians):** (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x; (tan x)â€² = secÂ²x; (cot x)â€² = âˆ’cosecÂ²x; (sec x)â€² = sec x tan x; (cosec x)â€² = âˆ’cosec x cot x.\n- **Engines:** sin and cos from angle addition plus the two stars; tan from the quotient rule; co-functions carry minus signs (co-derivative pattern).",
+    "## 3. Deep Conceptual â€” The Table Is Three Facts and Closure\n\n- The entire trig table follows from **two first-principles computations** ((sin)â€² = cos, (cos)â€² = âˆ’sin) plus the quotient rule: tan = sin/cos, cot = cos/sin, sec = 1/cos, cosec = 1/sin. Memorise two proofs, derive six entries.\n- **The co-derivative pattern:** differentiating a co-function (cos, cot, cosec) flips the sign â€” because co-functions are complements, cos x = sin(Ï€/2 âˆ’ x), and the chain rule's inner derivative is âˆ’1. The pattern is the chain rule wearing a mnemonic.\n- **The power rule's generality:** n real (not just integer) because the star (xâ¿ âˆ’ aâ¿)/(x âˆ’ a) â†’ naâ¿â»Â¹ holds for all real n â€” âˆšx and 1/x are the same theorem as xâµ.",
+    "## 4. Deep Conceptual â€” Radians Are the Derivative's Native Unit\n\n- (sin x)â€²(0) = 1 **only in radians**: the star sin h/h â†’ 1 measures the sine's slope at 0 as 1 when angle equals arc. In degrees every trig derivative carries a Ï€/180 factor â€” the table as memorised is a radian table.\n- **Consequence chain:** the differential equations yâ€² = cos x, yâ€²â€² = âˆ’y (the sinusoid's eigen-equation) hold only in radians; physics written in degrees would carry conversion factors through every formula. The radian is the unit where calculus is clean.",
+    "## 5. Worked Example Types\n\n- **Type A â€” linearity + power:** differentiate term by term; negative and fractional powers included.\n- **Type B â€” trig table direct:** single entries and simple sums.\n- **Type C â€” quotient-derived entries:** tan, cot, sec, cosec via the quotient rule.\n- **Type D â€” first principles spot-check:** prove one table entry from scratch.",
+    "## 6. Common Confusions\n\n**\"(sin x)â€² = cos x in degrees\":** no â€” radians only. **\"âˆ’sin x's minus is arbitrary\":** it encodes cosine decreasing at 0; the first-principles proof and the graph agree.",
+    "**Differentiation of algebraic and trig functions â€” rule families, classified**\n\n| Family | Rule | Watch-out |\n|---|---|---|\n| Power | d(x^n) = n x^(n-1) | Valid for all real n once x is in the domain |\n| Trig core | (sin)' = cos, (cos)' = -sin | Sign flip on cosine is the classic loss |\n| Trig ratios | (tan)' = sec^2, (cot)' = -cosec^2 | Chain rule needed for inner angles |\n| Reciprocal trig | (sec)' = sec tan, (cosec)' = -cosec cot | Pairs with the sign pattern above |",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Derivatives algebraic trig - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives algebraic trig - figure 1</text>\n</svg>\n```",
+    "### Diagram: Derivatives algebraic trig - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives algebraic trig - figure 2</text>\n</svg>\n```",
+    "### Diagram: Derivatives algebraic trig - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">aÂ² âˆ’ bÂ²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a âˆ’ b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives algebraic trig - figure 3</text>\n</svg>\n```",
+    "### Diagram: Derivatives algebraic trig - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives algebraic trig - figure 4</text>\n</svg>\n```",
+    "### Diagram: Derivatives algebraic trig - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Derivatives algebraic trig - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Derivatives algebraic trig - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$.",
+    "Reversing the quotient rule to $\\frac{uv'-u'v}{v^2}$.",
+    "Writing $\\sin^2x$ as $\\sin(x^2)$ â€” the exponent squares the value, not the argument.",
+    "Applying these rules in degrees; the standard derivatives assume radians."
+  ],
+  "practice": [
+    "Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7.",
+    "Differentiate y = âˆšx + 1/xÂ².",
+    "Derive (cot x)â€² = âˆ’cosecÂ²x from the quotient rule."
+  ],
+  "universalFacts": [
+    "The power rule's star holds for all real n - sqrt x and 1/x are the same theorem as x^5."
+  ],
+  "animation3D": "calculus",
+  "motionGraphics": "calculus",
+  "examples": [
+    "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule's inner derivative -1 explains every minus sign in the co-function column."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (5m): Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7 and evaluate yâ€² at x = 1.** â€” **Linearity + power rule:** yâ€² = 3Â·4xÂ³ âˆ’ 2Â·2x + 0 = **12xÂ³ âˆ’ 4x**. **At x = 1:** 12 âˆ’ 4 = **8**. **Deep point:** the constant's derivative is 0 because constants do not change â€” the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
+    "**NEB-style (5m): Differentiate y = âˆšx + 1/xÂ² and state where each term's rule applies.** â€” **Rewrite in powers:** y = x^{1/2} + x^{âˆ’2}. **Power rule (real exponents):** yâ€² = (1/2)x^{âˆ’1/2} + (âˆ’2)x^{âˆ’3} = **1/(2âˆšx) âˆ’ 2/xÂ³**. **Domains:** the first term needs x > 0 (the root's domain), the second x â‰  0 âŸ¹ yâ€² valid for x > 0. **Deep point:** negative and fractional exponents are the power rule's full generality â€” rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer.",
+    "**NEB-style (6m): Derive (cot x)â€² = âˆ’cosecÂ²x using the quotient rule, and explain the minus sign.** â€” **Quotient rule:** cot x = cos x/sin x âŸ¹ (cot)â€² = [(cos)â€²Â·sin âˆ’ cosÂ·(sin)â€²]/sinÂ²x = [(âˆ’sin x)Â·sin x âˆ’ cos xÂ·cos x]/sinÂ²x = [âˆ’sinÂ²x âˆ’ cosÂ²x]/sinÂ²x = **âˆ’(sinÂ²x + cosÂ²x)/sinÂ²x = âˆ’1/sinÂ²x = âˆ’cosecÂ²x** âˆŽ. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) â€” the derivative's sign reports the function's direction; algebraically the minus came from (cos)â€² = âˆ’sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry â€” the table's entries are derived facts, each reducible to the two first-principles proofs and one rule.",
+    "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** â€” **Quotient:** [sin(x+h) âˆ’ sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h âŸ¹ numerator = sin x(cos h âˆ’ 1) + cos xÂ·sin h âŸ¹ quotient = sin xÂ·[(cos h âˆ’ 1)/h] + cos xÂ·[sin h/h]. **The two stars (h â†’ 0, radians):** (cos h âˆ’ 1)/h â†’ **0**; sin h/h â†’ **1**. **Result:** sin xÂ·0 + cos xÂ·1 = **cos x** âˆŽ. **Star roles:** the first star kills the sin x term; the second delivers the cos x term â€” the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces' limits exist) â€” even the derivative's founding proof audits its limit laws."
+  ],
+  "formulas": [
+    "(xâ¿)â€² = nÂ·xâ¿â»Â¹; (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x",
+    "(tan x)â€² = secÂ²x; (sec x)â€² = sec xÂ·tan x"
+  ],
+  "keyPoints": [
+    "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0."
+  ],
+  "summary": "The algebraic and trigonometric derivative table is three facts and closure: the power rule for all real exponents, two first-principles trig proofs, and the quotient rule generating the remaining four entries â€” with the co-derivative pattern explaining every minus sign. Radians are the native unit, the domain statement travels with the answer, and linearity makes polynomials term-by-term. Know the two proofs and the rules, and the table is derivable rather than memorised.",
+  "specialNotes": [
+    "Where a formula is quoted it is valid only under the conditions stated; Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$.",
+    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+  ],
+  "importantStatements": [
+    "The memorised trig table is a radian table; degrees carry pi/180 through every entry."
+  ],
+  "importantNotes": [
+    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+  ],
+  "examShortTricks": [
+    "Co-function? Flip the sign. Fractional power? The power rule still applies."
+  ],
+  "examNotes": [
+    "Write angles in radians throughout; convert any degree data first."
+  ],
+  "mcs": [
+    {
+      "question": "$\\frac{d}{dx}\\cos x$ is:",
+      "options": [
+        "$\\sin x$",
+        "$-\\sin x$",
+        "$\\sec x\\tan x$",
+        "$-\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
+    },
+    {
+      "question": "If $y=\\frac{u}{v}$, then $y'$ is:",
+      "options": [
+        "$\\frac{u'v'}{v^2}$",
+        "$\\frac{u'v+uv'}{v^2}$",
+        "$\\frac{u'v-uv'}{v^2}$",
+        "$\\frac{v'}{u'v}$"
+      ],
+      "answer": "C",
+      "explanation": "The quotient rule gives low-d-high minus high-d-low, all over low squared."
+    },
+    {
+      "question": "$\\frac{d}{dx}(\\sin x)^2$ is:",
+      "options": [
+        "$2\\cos x$",
+        "$2\\sin x\\cos x$",
+        "$\\cos^2x$",
+        "$2x\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
+    }
+  ],
+  "importantConcepts": [
+    "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
+  ],
+  "importantTasks": [
+    "Work through the authored practice problems and re-derive each key formula from the definition."
+  ],
+  "duplicateType": 1,
+  "visualType": "derivative",
+  "numericals": [
+    "**1. [Idea: first principles on a rational function with a removable hole]** Find the derivative of $f(x)=\\dfrac{x^2-9}{x-3}$ at $x=5$, and state at which points $f$ is not differentiable.\n\n**Solution: at 5 the hole is irrelevant**, so simplify first: $f(x)=x+3$ for $x\\ne3$, hence $f'(5)=1$.\n\n**Domain analysis:** $f$ is undefined at $x=3$, so $f'(3)$ does not exist â€” this is a domain failure, not a limit failure.$^{\\bullet}$ Re-examine $x=3$ after repairing: with $f(3)=6$ the function is $x+3$ everywhere and $f'(3)=1$.\n\n**Answer:** $f'(5)=1$; the original $f$ is not differentiable at $3$ only because it is undefined there. **Trap:** students who do not simplify try first principles and hit $\\frac{(x+3)-6}{x-3}$ â€” the same trap, just slower.",
+    "**2. [Idea: first principles for a radical, where rationalising is mandatory]** Differentiate $f(x)=\\sqrt{x}$ from first principles, and hence find $f'(4)$.\n\n**Solution:**$^{\\bullet}$ $f'(x)=\\lim_{h\\to0}\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h}$.\n\n$^{\\bullet}$ Multiply by the conjugate, $\\frac{\\sqrt{x+h}+\\sqrt{x}}{\\sqrt{x+h}+\\sqrt{x}}$:$\n\\lim_{h\\to0}\\dfrac{(x+h)-x}{h\\left(\\sqrt{x+h}+\\sqrt{x}\\right)} = \\lim_{h\\to0}\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.\n\n$^{\\bullet}$ Letting $h\\to0$: $f'(x)=\\dfrac{1}{2\\sqrt{x}}$.\n\n**Answer:** $f'(x)=\\frac{1}{2\\sqrt{x}}$ for $x>0$, so $f'(4)=\\frac{1}{4}$. **Note:** the expression is undefined at $x=0$ â€” the square-root function has an infinite slope there, a vertical tangent, consistent with $f'(x)\\to\\infty$.",
+    "**3. [Idea: implicit differentiation, then eliminate to a function of one variable]** For $x^2 + y^2 = 9$, find $\\frac{dy}{dx}$ and the slope of the tangent at the point $(0,3)$.\n\n**Solution:** Differentiate throughout, treating $y$ as a function of $x$:$^{\\bullet}$ $2x + 2y\\dfrac{dy}{dx} = 0$, so $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$.\n\n**At $(0,3)$:** the formula gives $-\\frac03 = 0$, so the tangent is **horizontal** there.\n\n**Why the formula is not a constant slope:** the circle is not a graph of a single function globally â€” the top half is $y=\\sqrt{9-x^2}$ and the bottom is $-\\sqrt{9-x^2}$, with opposite slopes.\n\n**Answer:** $\\frac{dy}{dx}=-\\frac{x}{y}$; slope at $(0,3)$ is $0$. **Contrast:** at $(3,0)$ the formula divides by $y=0$, correctly signalling a **vertical** tangent.",
+    "**4. [Idea: a parametric curve whose parameter cancels, with a vertical-tangent check]** A curve is $x = 3t - t^3$, $y = 3t^2$. Find $\\frac{dy}{dx}$ and where the tangent is vertical.\n\n**Solution:**$^{\\bullet}$ $\\dfrac{dx}{dt} = 3 - 3t^2$ and $\\dfrac{dy}{dt} = 6t$.$^{\\bullet}$ $\\dfrac{dy}{dx} = \\dfrac{6t}{3-3t^2} = \\dfrac{2t}{1-t^2}$.\n\n**Horizontal tangent** ($\\frac{dy}{dx}=0$): $2t=0 \\Rightarrow t=0$, giving the point $(0,0)$.\n\n**Vertical tangent** ($\\frac{dx}{dt}=0$): $3-3t^2=0 \\Rightarrow t=\\pm1$, giving points $(2,3)$ and $(-2,3)$.\n\n**Answer:** $\\frac{dy}{dx}=\\frac{2t}{1-t^2}$; horizontal tangent at $t=0$, vertical at $t=\\pm1$. **Trap:** finding a vertical tangent by setting $\\frac{dy}{dx}$ infinite without checking that $\\frac{dx}{dt}$ is genuinely zero.",
+    "**5. [Idea: a second implicit derivative needs the original relation substituted at the end]** For $x^2+y^2 = 25$, obtain $\\frac{d^2y}{dx^2}$ in terms of $y$ alone.\n\n**Solution:** From part 3, $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$. Differentiate this fraction â€” do NOT re-derive from scratch:$^{\\bullet}$ $\\dfrac{d}{dx}\\left(-xy^{-1}\\right) = -\\left[\\left(\\frac{dx}{dx}\\right)y^{-1} + x\\left(\\frac{d}{dx}y^{-1}\\right)\\right]$.\n\n$^{\\bullet}$ Since $\\frac{d}{dx}y^{-1} = -y^{-2}\\dfrac{dy}{dx} = -y^{-2}\\left(-\\frac{x}{y}\\right) = \\dfrac{x}{y^3}$:$\n\\frac{d^2y}{dx^2} = -\\left[\\frac{1}{y} + x\\cdot\\frac{x}{y^3}\\right] = -\\frac{y^2 + x^2}{y^3}$.\n\n$^{\\bullet}$ Finally substitute $x^2+y^2=25$ to remove $x$: $\\dfrac{d^2y}{dx^2} = -\\dfrac{25}{y^3}$.\n\n**Answer:** $\\frac{d^2y}{dx^2}=-\\frac{r^2}{y^3}=-\\frac{25}{y^3}$ for a circle of radius $r=5$.\n\n**Check at the top $(0,5)$:** $-\\frac{25}{125}=-\\frac15$, so the top of the circle is concave down with $|f''|=\\frac{1}{5}$ â€” exactly $\\frac1r$, as a circle of curvature $r$ requires. **Trap:** writing $625$ by squaring $25$ again; the $25$ is already $r^2$.",
+    "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\n\n**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\n\n**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\n\nSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\n\n**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction â€” The Companion Doorway to Algebraic and Trig Derivatives\n\nThis canonical is the **short-form doorway** to derivatives of algebraic and trigonometric functions: the power rule, the trig table, and the first-principles engines behind them. The parent canonical carries the full treatment; this companion mirrors the table, adds the deep readings, and drills four heavy-mark problems.",
+      "## 2. Theorem Mirror\n\n- **Power rule:** (xâ¿)â€² = nÂ·xâ¿â»Â¹ for all real n (via the star naâ¿â»Â¹); linearity: (af + bg)â€² = afâ€² + bgâ€².\n- **Trig table (radians):** (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x; (tan x)â€² = secÂ²x; (cot x)â€² = âˆ’cosecÂ²x; (sec x)â€² = sec x tan x; (cosec x)â€² = âˆ’cosec x cot x.\n- **Engines:** sin and cos from angle addition plus the two stars; tan from the quotient rule; co-functions carry minus signs (co-derivative pattern).",
+      "## 3. Deep Conceptual â€” The Table Is Three Facts and Closure\n\n- The entire trig table follows from **two first-principles computations** ((sin)â€² = cos, (cos)â€² = âˆ’sin) plus the quotient rule: tan = sin/cos, cot = cos/sin, sec = 1/cos, cosec = 1/sin. Memorise two proofs, derive six entries.\n- **The co-derivative pattern:** differentiating a co-function (cos, cot, cosec) flips the sign â€” because co-functions are complements, cos x = sin(Ï€/2 âˆ’ x), and the chain rule's inner derivative is âˆ’1. The pattern is the chain rule wearing a mnemonic.\n- **The power rule's generality:** n real (not just integer) because the star (xâ¿ âˆ’ aâ¿)/(x âˆ’ a) â†’ naâ¿â»Â¹ holds for all real n â€” âˆšx and 1/x are the same theorem as xâµ.",
+      "## 4. Deep Conceptual â€” Radians Are the Derivative's Native Unit\n\n- (sin x)â€²(0) = 1 **only in radians**: the star sin h/h â†’ 1 measures the sine's slope at 0 as 1 when angle equals arc. In degrees every trig derivative carries a Ï€/180 factor â€” the table as memorised is a radian table.\n- **Consequence chain:** the differential equations yâ€² = cos x, yâ€²â€² = âˆ’y (the sinusoid's eigen-equation) hold only in radians; physics written in degrees would carry conversion factors through every formula. The radian is the unit where calculus is clean.",
+      "## 5. Worked Example Types\n\n- **Type A â€” linearity + power:** differentiate term by term; negative and fractional powers included.\n- **Type B â€” trig table direct:** single entries and simple sums.\n- **Type C â€” quotient-derived entries:** tan, cot, sec, cosec via the quotient rule.\n- **Type D â€” first principles spot-check:** prove one table entry from scratch.",
+      "## 6. Common Confusions\n\n**\"(sin x)â€² = cos x in degrees\":** no â€” radians only. **\"âˆ’sin x's minus is arbitrary\":** it encodes cosine decreasing at 0; the first-principles proof and the graph agree.",
+      "**Differentiation of algebraic and trig functions â€” rule families, classified**\n\n| Family | Rule | Watch-out |\n|---|---|---|\n| Power | d(x^n) = n x^(n-1) | Valid for all real n once x is in the domain |\n| Trig core | (sin)' = cos, (cos)' = -sin | Sign flip on cosine is the classic loss |\n| Trig ratios | (tan)' = sec^2, (cot)' = -cosec^2 | Chain rule needed for inner angles |\n| Reciprocal trig | (sec)' = sec tan, (cosec)' = -cosec cot | Pairs with the sign pattern above |"
+    ],
+    "keyPoints": [
+      "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0."
+    ],
+    "importantConcepts": [
+      "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
+    ],
+    "examples": [
+      "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule's inner derivative -1 explains every minus sign in the co-function column."
+    ],
+    "universalFacts": [
+      "The power rule's star holds for all real n - sqrt x and 1/x are the same theorem as x^5."
+    ],
+    "importantStatements": [
+      "The memorised trig table is a radian table; degrees carry pi/180 through every entry."
+    ],
+    "importantNotes": [
+      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+    ],
+    "examShortTricks": [
+      "Co-function? Flip the sign. Fractional power? The power rule still applies."
+    ],
+    "examNotes": [
+      "Write angles in radians throughout; convert any degree data first."
+    ],
+    "formulas": [
+      "- (xâ¿)â€² = nÂ·xâ¿â»Â¹; (sin x)â€² = cos x; (cos x)â€² = âˆ’sin x\n- (tan x)â€² = secÂ²x; (sec x)â€² = sec xÂ·tan x"
+    ],
+    "practice": [
+      "Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7.",
+      "Differentiate y = âˆšx + 1/xÂ².",
+      "Derive (cot x)â€² = âˆ’cosecÂ²x from the quotient rule."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (5m): Differentiate y = 3xâ´ âˆ’ 2xÂ² + 7 and evaluate yâ€² at x = 1.** â€” **Linearity + power rule:** yâ€² = 3Â·4xÂ³ âˆ’ 2Â·2x + 0 = **12xÂ³ âˆ’ 4x**. **At x = 1:** 12 âˆ’ 4 = **8**. **Deep point:** the constant's derivative is 0 because constants do not change â€” the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
+      "**NEB-style (5m): Differentiate y = âˆšx + 1/xÂ² and state where each term's rule applies.** â€” **Rewrite in powers:** y = x^{1/2} + x^{âˆ’2}. **Power rule (real exponents):** yâ€² = (1/2)x^{âˆ’1/2} + (âˆ’2)x^{âˆ’3} = **1/(2âˆšx) âˆ’ 2/xÂ³**. **Domains:** the first term needs x > 0 (the root's domain), the second x â‰  0 âŸ¹ yâ€² valid for x > 0. **Deep point:** negative and fractional exponents are the power rule's full generality â€” rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer.",
+      "**NEB-style (6m): Derive (cot x)â€² = âˆ’cosecÂ²x using the quotient rule, and explain the minus sign.** â€” **Quotient rule:** cot x = cos x/sin x âŸ¹ (cot)â€² = [(cos)â€²Â·sin âˆ’ cosÂ·(sin)â€²]/sinÂ²x = [(âˆ’sin x)Â·sin x âˆ’ cos xÂ·cos x]/sinÂ²x = [âˆ’sinÂ²x âˆ’ cosÂ²x]/sinÂ²x = **âˆ’(sinÂ²x + cosÂ²x)/sinÂ²x = âˆ’1/sinÂ²x = âˆ’cosecÂ²x** âˆŽ. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) â€” the derivative's sign reports the function's direction; algebraically the minus came from (cos)â€² = âˆ’sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry â€” the table's entries are derived facts, each reducible to the two first-principles proofs and one rule.",
+      "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** â€” **Quotient:** [sin(x+h) âˆ’ sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h âŸ¹ numerator = sin x(cos h âˆ’ 1) + cos xÂ·sin h âŸ¹ quotient = sin xÂ·[(cos h âˆ’ 1)/h] + cos xÂ·[sin h/h]. **The two stars (h â†’ 0, radians):** (cos h âˆ’ 1)/h â†’ **0**; sin h/h â†’ **1**. **Result:** sin xÂ·0 + cos xÂ·1 = **cos x** âˆŽ. **Star roles:** the first star kills the sin x term; the second delivers the cos x term â€” the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces' limits exist) â€” even the derivative's founding proof audits its limit laws."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the derivative from first principles.",
+      "steps": [
+        "fâ€²(x) = lim(hâ†’0) [f(x+h) âˆ’ f(x)]/h",
+        "Rate of change / slope of tangent",
+        "Exists only when the limit exists"
+      ],
+      "answer": "fâ€²(x) = lim(hâ†’0) Î”f/Î”x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate xÂ² from first principles.",
+      "steps": [
+        "[(x+h)Â² âˆ’ xÂ²]/h = (2xh + hÂ²)/h",
+        "= 2x + h",
+        "h â†’ 0"
+      ],
+      "answer": "2x."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin x and eË£.",
+      "steps": [
+        "(sin x)â€² = cos x (standard)",
+        "(eË£)â€² = eË£ â€” the fixed point of differentiation"
+      ],
+      "answer": "cos x and eË£."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\frac{d}{dx}\\cos x$ is:",
+      "options": [
+        "$\\sin x$",
+        "$-\\sin x$",
+        "$\\sec x\\tan x$",
+        "$-\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
+    },
+    {
+      "question": "If $y=\\frac{u}{v}$, then $y'$ is:",
+      "options": [
+        "$\\frac{u'v'}{v^2}$",
+        "$\\frac{u'v+uv'}{v^2}$",
+        "$\\frac{u'v-uv'}{v^2}$",
+        "$\\frac{v'}{u'v}$"
+      ],
+      "answer": "C",
+      "explanation": "The quotient rule gives low-d-high minus high-d-low, all over low squared."
+    },
+    {
+      "question": "$\\frac{d}{dx}(\\sin x)^2$ is:",
+      "options": [
+        "$2\\cos x$",
+        "$2\\sin x\\cos x$",
+        "$\\cos^2x$",
+        "$2x\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    }
+  ]
 }

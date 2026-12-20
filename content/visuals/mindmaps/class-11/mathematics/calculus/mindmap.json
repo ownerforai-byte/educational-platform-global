@@ -218,5 +218,465 @@
         ]
       }
     ]
+  },
+  "root": {
+    "id": "mm-calculus-2246",
+    "label": "CALCULUS",
+    "children": [
+      {
+        "id": "mm-limits-and-continuity-limits-of-a-function-2158",
+        "label": "Limits and continuity: limits of a function,…",
+        "children": [
+          {
+            "id": "mm-key-points-2150",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-limits-2145",
+                "label": "• Limits"
+              },
+              {
+                "id": "mm-continuity-limits-of-a-function-2146",
+                "label": "• Continuity: limits of a function"
+              },
+              {
+                "id": "mm-indeterminate-forms-2147",
+                "label": "• Indeterminate forms"
+              },
+              {
+                "id": "mm-algebraic-properties-of-limits-2148",
+                "label": "• Algebraic properties of limits"
+              },
+              {
+                "id": "mm-without-proof-2149",
+                "label": "• Without proof"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2153",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-lim-sin-x-x-1-x-0-rad-2151",
+                "label": "lim sin x/x = 1 (x→0, rad)"
+              },
+              {
+                "id": "mm-1-x-1-x-e-as-x-0-2152",
+                "label": "(1+x)^{1/x} → e as x→0"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2157",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-limits-as-one-blob-split-into-limits-conti-2154",
+                "label": "❌ treat \"Limits\" as one blob → ✅ split into: limits, continuity: limits of a function, indeterminate forms."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-2155",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-answer-with-no-steps-show-each-step-and-box-the--2156",
+                "label": "❌ answer with no steps → ✅ show each step and box the result."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-limits-of-a-function-2185",
+        "label": "Limits of a Function",
+        "children": [
+          {
+            "id": "mm-key-points-2164",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-a-limit-describes-the-value-approached-not-the-v-2159",
+                "label": "A limit describes the value approached, not the value taken at the point."
+              },
+              {
+                "id": "mm-the-two-sided-limit-exists-only-if-the-one-sided-2160",
+                "label": "The two-sided limit exists only if the one-sided limits are equal and finite."
+              },
+              {
+                "id": "mm-0-0-signals-failure-of-substitution-not-a-result-2161",
+                "label": "$0/0$ signals failure of substitution, not a result of zero."
+              },
+              {
+                "id": "mm-infinity-is-never-a-value-it-denotes-unbounded-g-2162",
+                "label": "Infinity is never a value; it denotes unbounded growth or a vertical asymptote."
+              },
+              {
+                "id": "mm-horizontal-asymptotes-come-from-limits-at-infini-2163",
+                "label": "Horizontal asymptotes come from limits at infinity via the dominant-term rule."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2170",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-limit-lim-x-to-a-f-x-l-2165",
+                "label": "Limit: $\\lim_{x \\to a} f(x) = L$"
+              },
+              {
+                "id": "mm-epsilon-delta-f-x-l-varepsilon-whenever-0-x-a-de-2166",
+                "label": "Epsilon-delta: $|f(x)-L|<\\varepsilon$ whenever $0<|x-a|<\\delta$"
+              },
+              {
+                "id": "mm-one-sided-lim-x-to-a-f-x-lim-x-to-a-f-x-l-2167",
+                "label": "One-sided: $\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L$"
+              },
+              {
+                "id": "mm-standard-limit-lim-x-to0-frac-sin-x-x-1-radians--2168",
+                "label": "Standard limit: $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ (radians only)"
+              },
+              {
+                "id": "mm-conjugate-frac-1-cos-x-1-cos-x-frac-sin-2x-1-cos-2169",
+                "label": "Conjugate: $\\frac{1-\\cos x}{1+\\cos x}=\\frac{\\sin^2x}{1+\\cos x}$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2174",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-lim-x-to-a-f-x-l-does-not-require-f--2171",
+                "label": "Statement 1: $\\lim_{x\\to a}f(x)=L$ does not require $f(a)$ to be defined."
+              },
+              {
+                "id": "mm-statement-2-the-two-sided-limit-exists-if-and-on-2172",
+                "label": "Statement 2: The two-sided limit exists if and only if both one-sided limits equal the same finite number."
+              },
+              {
+                "id": "mm-statement-3-0-0-indicates-that-substitution-fail-2173",
+                "label": "Statement 3: $0/0$ indicates that substitution failed, not that the limit is zero."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2180",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-the-epsilon-delta-definition-and-evaluation-of-0-2175",
+                "label": "The epsilon-delta definition and evaluation of $0/0$ forms are the most frequently asked 2–3 mark items from…"
+              },
+              {
+                "id": "mm-0-0-fix-order-factorise-rationalise-conjugate-di-2176",
+                "label": "$0/0$ fix order: factorise, rationalise (conjugate), divide by the highest vanishing power, then use…"
+              },
+              {
+                "id": "mm-degree-check-at-infinity-smaller-numerator-degre-2177",
+                "label": "Degree check at infinity: smaller numerator degree gives 0, equal degrees gives the ratio of leading…"
+              },
+              {
+                "id": "mm-always-state-both-one-sided-limits-when-asked-ab-2178",
+                "label": "Always state BOTH one-sided limits when asked about discontinuity at a point — the values carry the marks."
+              },
+              {
+                "id": "mm-a-limit-is-a-boundary-of-behaviour-never-an-atta-2179",
+                "label": "A limit is a boundary of behaviour, never an attained value — the same reason $f'(a)$ is independent of…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2184",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-substituting-the-point-and-stopping-the-limit-as-2181",
+                "label": "Substituting the point and stopping — the limit asks what the function APPROACHES, not what it equals there."
+              },
+              {
+                "id": "mm-concluding-the-limit-exists-because-both-sides-a-2182",
+                "label": "Concluding the limit exists because both sides are 'big' — they must be the SAME FINITE number; $0/0$ or…"
+              },
+              {
+                "id": "mm-writing-lim-infty-as-a-result-a-divergent-limit--2183",
+                "label": "Writing $\\lim = \\infty$ as a result — a divergent limit says the function is unbounded, not that it reached…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-continuity-of-a-function-types-of-discontinuity-2194",
+        "label": "Continuity of a function, types of discontinuity,…",
+        "children": [
+          {
+            "id": "mm-key-points-2191",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-continuity-of-a-function-2186",
+                "label": "• Continuity of a function"
+              },
+              {
+                "id": "mm-types-of-discontinuity-2187",
+                "label": "• Types of discontinuity"
+              },
+              {
+                "id": "mm-graphs-of-discontinuous-function-2188",
+                "label": "• Graphs of discontinuous function"
+              },
+              {
+                "id": "mm-scope-continuity-of-a-function-types-of-disconti-2189",
+                "label": "Scope. Continuity of a function, types of discontinuity, graphs … — Calculus, Mathematics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-continuity-of-a-function-t-2190",
+                "label": "Tested. define it · list: continuity of a function, types of discontinuity, graphs of discontinuous…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2193",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-continuity-of-a-function-as-one-blob-split-2192",
+                "label": "❌ treat \"Continuity of a function\" as one blob → ✅ split into: continuity of a function, types of…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-indeterminate-forms-2219",
+        "label": "Indeterminate Forms",
+        "children": [
+          {
+            "id": "mm-key-points-2200",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-an-indeterminate-form-is-a-shape-not-a-value-2195",
+                "label": "An indeterminate form is a shape, not a value."
+              },
+              {
+                "id": "mm-factorise-rationalise-or-use-l-h-pital-never-sub-2196",
+                "label": "Factorise, rationalise, or use L'Hôpital — never substitute and stop."
+              },
+              {
+                "id": "mm-l-h-pital-applies-only-to-0-0-and-infty-infty-2197",
+                "label": "L'Hôpital applies only to $0/0$ and $\\infty/\\infty$."
+              },
+              {
+                "id": "mm-for-1-infty-take-logarithms-to-reduce-to-a-0-0-q-2198",
+                "label": "For $1^\\infty$, take logarithms to reduce to a $0/0$ quotient."
+              },
+              {
+                "id": "mm-what-indeterminate-means-a-form-like-0-0-describ-2199",
+                "label": "What 'indeterminate' means: a form like $0/0$ describes the SHAPE the expression takes as $x$ approaches…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2205",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-forms-0-0-infty-infty-0-cdot-infty-infty-infty-1-2201",
+                "label": "Forms: $0/0$, $\\infty/\\infty$, $0\\cdot\\infty$, $\\infty-\\infty$, $1^\\infty$, $0^0$, $\\infty^0$"
+              },
+              {
+                "id": "mm-a-n-b-n-a-b-a-n-1-a-n-2-b-dots-b-n-1-2202",
+                "label": "$a^n-b^n = (a-b)(a^{n-1}+a^{n-2}b+\\dots+b^{n-1})$"
+              },
+              {
+                "id": "mm-l-h-pital-lim-frac-f-g-lim-frac-f-g-for-0-0-or-i-2203",
+                "label": "L'Hôpital: $\\lim\\frac{f}{g}=\\lim\\frac{f'}{g'}$ for $0/0$ or $\\infty/\\infty$"
+              },
+              {
+                "id": "mm-lim-n-to-infty-1-frac-k-n-n-e-k-2204",
+                "label": "$\\lim_{n\\to\\infty}(1+\\frac{k}{n})^n = e^k$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2209",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-0-0-and-infty-infty-are-indeterminat-2206",
+                "label": "Statement 1: $0/0$ and $\\infty/\\infty$ are indeterminate, but $5/0$ and $0/5$ are determinate."
+              },
+              {
+                "id": "mm-statement-2-l-h-pital-s-rule-may-be-applied-only-2207",
+                "label": "Statement 2: L'Hôpital's rule may be applied only to $0/0$ and $\\infty/\\infty$ forms."
+              },
+              {
+                "id": "mm-statement-3-differentiating-both-parts-is-only-p-2208",
+                "label": "Statement 3: Differentiating both parts is only part of L'Hôpital — the resulting limit must exist."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2214",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-naming-the-correct-technique-for-a-given-form-is-2210",
+                "label": "Naming the correct technique for a given form is a frequent 2-mark question in the limits block."
+              },
+              {
+                "id": "mm-match-technique-to-form-0-0-factorise-rationalis-2211",
+                "label": "Match technique to form: $0/0$ → factorise, rationalise or L'Hôpital; $1^\\infty$ → logs; $0\\cdot\\infty$ and…"
+              },
+              {
+                "id": "mm-if-the-expression-contains-a-root-reach-for-the--2212",
+                "label": "If the expression contains a root, reach for the conjugate first."
+              },
+              {
+                "id": "mm-topic-anchor-technique-4-logs-for-1-infty-with-y-2213",
+                "label": "Topic anchor: Technique 4 — logs for $1^ infty$ with $y=(1+f)^{g}$ and $f to0$, take logs and use $ lim…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2218",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-reading-0-0-as-the-answer-it-means-substitution--2215",
+                "label": "Reading $0/0$ as the answer — it means substitution failed, and the limit may be anything."
+              },
+              {
+                "id": "mm-applying-l-h-pital-to-0-cdot-infty-or-infty-inft-2216",
+                "label": "Applying L'Hôpital to $0\\cdot\\infty$ or $\\infty-\\infty$ without first rewriting as a quotient."
+              },
+              {
+                "id": "mm-differentiating-only-the-numerator-and-forgettin-2217",
+                "label": "Differentiating only the numerator and forgetting the denominator."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-algebraic-properties-of-limits-2245",
+        "label": "Algebraic Properties of Limits",
+        "children": [
+          {
+            "id": "mm-key-points-2225",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-the-laws-need-only-the-limits-to-exist-not-the-f-2220",
+                "label": "The laws need only the LIMITS to exist, not the function to be defined at the point."
+              },
+              {
+                "id": "mm-the-quotient-law-is-void-when-the-denominator-s--2221",
+                "label": "The quotient law is void when the denominator's limit is 0 — the root of $0/0$."
+              },
+              {
+                "id": "mm-squeeze-is-the-only-general-method-for-a-vanishi-2222",
+                "label": "Squeeze is the only general method for a vanishing factor times an oscillating term."
+              },
+              {
+                "id": "mm-sum-and-difference-if-lim-f-l-and-lim-g-m-then-l-2223",
+                "label": "Sum and difference: if $\\lim f = L$ and $\\lim g = M$ then $\\lim(f\\pm g)=L\\pm M$. Limits commute with…"
+              },
+              {
+                "id": "mm-product-and-quotient-lim-fg-lm-and-provided-m-ne-2224",
+                "label": "Product and quotient: $\\lim(fg)=LM$ and, provided $M\\ne0$, $\\lim\\frac{f}{g}=\\frac{L}{M}$. The condition…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2231",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-sum-difference-lim-f-pm-g-l-pm-m-2226",
+                "label": "Sum/difference: $\\lim(f\\pm g)=L\\pm M$"
+              },
+              {
+                "id": "mm-product-lim-fg-lm-2227",
+                "label": "Product: $\\lim(fg)=LM$"
+              },
+              {
+                "id": "mm-quotient-lim-frac-f-g-frac-l-m-for-m-ne0-2228",
+                "label": "Quotient: $\\lim\\frac{f}{g}=\\frac{L}{M}$ for $M\\ne0$"
+              },
+              {
+                "id": "mm-power-lim-f-n-l-n-2229",
+                "label": "Power: $\\lim f^n=L^n$"
+              },
+              {
+                "id": "mm-composition-lim-g-f-x-g-l-when-g-is-continuous-a-2230",
+                "label": "Composition: $\\lim g(f(x))=g(L)$ when $g$ is continuous at $L$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2235",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-lim-f-pm-g-l-pm-m-whenever-both-limi-2232",
+                "label": "Statement 1: $\\lim(f\\pm g)=L\\pm M$ whenever both limits exist."
+              },
+              {
+                "id": "mm-statement-2-lim-frac-f-g-frac-l-m-is-valid-only--2233",
+                "label": "Statement 2: $\\lim\\frac{f}{g}=\\frac{L}{M}$ is valid only when $M\\ne0$."
+              },
+              {
+                "id": "mm-statement-3-lim-f-n-l-n-holds-for-positive-integ-2234",
+                "label": "Statement 3: $\\lim f^n=L^n$ holds for positive integers; an even root also needs a non-negative limit."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2240",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-stating-the-limit-laws-with-the-m-ne0-condition--2236",
+                "label": "Stating the limit laws with the $M\\ne0$ condition attached is a common 2-mark question."
+              },
+              {
+                "id": "mm-check-the-denominator-s-limit-first-if-it-is-0-n-2237",
+                "label": "Check the denominator's limit FIRST — if it is 0 no law applies and the expression must be rewritten."
+              },
+              {
+                "id": "mm-small-factor-times-a-trigonometric-or-oscillatin-2238",
+                "label": "Small factor times a trigonometric or oscillating term means squeeze, immediately."
+              },
+              {
+                "id": "mm-topic-anchor-why-the-laws-survive-discontinuity--2239",
+                "label": "Topic anchor: Why the laws survive discontinuity none of these need $f$ defined at $a$, only the limits to…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2244",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-using-the-quotient-law-when-the-denominator-s-li-2241",
+                "label": "Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is…"
+              },
+              {
+                "id": "mm-taking-lim-sqrt-f-x-sqrt-lim-f-without-checking--2242",
+                "label": "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit."
+              },
+              {
+                "id": "mm-applying-the-composition-rule-through-a-disconti-2243",
+                "label": "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

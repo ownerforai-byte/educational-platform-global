@@ -272,5 +272,611 @@
         ]
       }
     ]
+  },
+  "root": {
+    "id": "mm-circular-motion-2804",
+    "label": "CIRCULAR MOTION",
+    "children": [
+      {
+        "id": "mm-angular-displacement-velocity-and-acceleration-2695",
+        "label": "Angular Displacement, Velocity and Acceleration",
+        "children": [
+          {
+            "id": "mm-key-points-2674",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-angular-displacement-is-measured-in-radians-2-ra-2669",
+                "label": "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution."
+              },
+              {
+                "id": "mm-angular-velocity-is-a-vector-along-the-axis-righ-2670",
+                "label": "Angular velocity is a vector along the axis (right-hand rule), not tangential."
+              },
+              {
+                "id": "mm-the-kinematic-equations-for-rotation-mirror-line-2671",
+                "label": "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α."
+              },
+              {
+                "id": "mm-v-r-links-linear-and-angular-speed-the-basis-of--2672",
+                "label": "v = rω links linear and angular speed — the basis of all circular motion problems."
+              },
+              {
+                "id": "mm-always-convert-rpm-to-rad-s-before-using-formula-2673",
+                "label": "Always convert rpm to rad/s before using formulas: multiply by 2π/60."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2680",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-angular-velocity-d-dt-instantaneous-t-average-2675",
+                "label": "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)"
+              },
+              {
+                "id": "mm-angular-acceleration-d-dt-d-dt-2676",
+                "label": "Angular acceleration: α = dω/dt = d²θ/dt²"
+              },
+              {
+                "id": "mm-kinematic-equations-constant-t-t-t-2-2677",
+                "label": "Kinematic equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ"
+              },
+              {
+                "id": "mm-linear-angular-links-v-r-a-t-r-a-c-v-r-r-2678",
+                "label": "Linear-angular links: v = rω; a_t = rα; a_c = v²/r = rω²"
+              },
+              {
+                "id": "mm-rpm-conversion-rad-s-rpm-2-60-revolutions-2-2679",
+                "label": "rpm conversion: ω (rad/s) = rpm × 2π/60; revolutions = θ/(2π)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2684",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-angular-velocity-is-the-rate-of-change-of-angula-2681",
+                "label": "Angular velocity is the rate of change of angular displacement: ω = dθ/dt, with direction along the axis…"
+              },
+              {
+                "id": "mm-for-constant-angular-acceleration-the-kinematic--2682",
+                "label": "For constant angular acceleration, the kinematic equations are: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ."
+              },
+              {
+                "id": "mm-linear-speed-and-angular-speed-are-linked-by-v-r-2683",
+                "label": "Linear speed and angular speed are linked by v = rω — this is why the outside of a disc moves faster than…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2690",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-rpm-to-rad-s-conversion-is-tested-every-year-kno-2685",
+                "label": "rpm to rad/s conversion is tested every year — know the factor 2π/60."
+              },
+              {
+                "id": "mm-kinematic-equation-problems-constant-are-standar-2686",
+                "label": "Kinematic equation problems (constant α) are standard — practice all four equations."
+              },
+              {
+                "id": "mm-linear-angular-link-problems-v-r-a-r-are-common--2687",
+                "label": "Linear-angular link problems (v = rω, a = rω²) are common — know both formulas."
+              },
+              {
+                "id": "mm-rpm-shortcut-multiply-by-2-60-to-get-rad-s-memor-2688",
+                "label": "rpm shortcut: multiply by 2π/60 to get rad/s — memorize this conversion factor."
+              },
+              {
+                "id": "mm-revolutions-shortcut-divide-in-radians-by-2-no-c-2689",
+                "label": "Revolutions shortcut: divide θ (in radians) by 2π — no conversion needed."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2694",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-angular-displacement-and-angle-are-the-same-angu-2691",
+                "label": "❌ 'Angular displacement and angle are the same.' ✅ Angular displacement is a vector (along the axis), while…"
+              },
+              {
+                "id": "mm-angular-velocity-is-always-constant-in-circular--2692",
+                "label": "❌ 'Angular velocity is always constant in circular motion.' ✅ Only in UNIFORM circular motion is ω constant.…"
+              },
+              {
+                "id": "mm-the-direction-of-angular-velocity-is-tangential--2693",
+                "label": "❌ 'The direction of angular velocity is tangential.' ❌ The direction of angular velocity is ALONG THE AXIS…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-centripetal-acceleration-and-force-2722",
+        "label": "Centripetal Acceleration and Force",
+        "children": [
+          {
+            "id": "mm-key-points-2701",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-centripetal-force-is-not-a-new-force-it-is-the-r-2696",
+                "label": "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction)."
+              },
+              {
+                "id": "mm-centripetal-acceleration-changes-only-the-direct-2697",
+                "label": "Centripetal acceleration changes only the direction of velocity, not its magnitude."
+              },
+              {
+                "id": "mm-centrifugal-force-is-a-pseudo-force-that-appears-2698",
+                "label": "Centrifugal force is a pseudo-force that appears only in rotating reference frames."
+              },
+              {
+                "id": "mm-if-the-centripetal-force-is-removed-the-body-mov-2699",
+                "label": "If the centripetal force is removed, the body moves tangent to the circle."
+              },
+              {
+                "id": "mm-centripetal-force-is-proportional-to-v-doubling--2700",
+                "label": "Centripetal force is proportional to v² — doubling speed quadruples the required force."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2707",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-centripetal-acceleration-a-c-v-2-r-r-omega-2-dir-2702",
+                "label": "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)"
+              },
+              {
+                "id": "mm-centripetal-force-f-c-mv-2-r-mr-omega-2-resultan-2703",
+                "label": "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)"
+              },
+              {
+                "id": "mm-maximum-speed-string-v-max-sqrt-t-max-times-r-m--2704",
+                "label": "Maximum speed (string): $v_{max} = \\sqrt{T_{max} \\times r/m}$ — when tension reaches breaking point"
+              },
+              {
+                "id": "mm-maximum-speed-flat-curve-v-max-sqrt-mu-s-rg-when-2705",
+                "label": "Maximum speed (flat curve): $v_{max} = \\sqrt{\\mu_s rg}$ — when friction reaches its maximum"
+              },
+              {
+                "id": "mm-cyclist-lean-angle-tan-theta-v-2-rg-the-angle-ne-2706",
+                "label": "Cyclist lean angle: $\\tan \\theta = v^2/(rg)$ — the angle needed to balance torque"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2711",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-centripetal-acceleration-is-directed-toward-the--2708",
+                "label": "Centripetal acceleration is directed toward the centre of the circular path: a_c = v²/r = rω²."
+              },
+              {
+                "id": "mm-centripetal-force-is-the-resultant-of-real-force-2709",
+                "label": "Centripetal force is the resultant of real forces pointing toward the centre — it is not a new force."
+              },
+              {
+                "id": "mm-if-the-centripetal-force-is-removed-the-body-mov-2710",
+                "label": "If the centripetal force is removed, the body moves tangent to the circle (Newton's first law)."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2717",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-maximum-speed-problems-string-breaking-car-skidd-2712",
+                "label": "Maximum-speed problems (string breaking, car skidding) are the most common type."
+              },
+              {
+                "id": "mm-always-identify-which-real-force-provides-the-ce-2713",
+                "label": "Always identify which real force provides the centripetal force — never add it as a separate force."
+              },
+              {
+                "id": "mm-centrifugal-force-is-a-pseudo-force-use-it-only--2714",
+                "label": "Centrifugal force is a pseudo-force — use it only in rotating reference frames."
+              },
+              {
+                "id": "mm-force-identification-trick-always-ask-which-real-2715",
+                "label": "Force identification trick: always ask 'which real force points toward the centre?' — that's your F_c."
+              },
+              {
+                "id": "mm-maximum-speed-shortcut-v-max-s-rg-for-flat-curve-2716",
+                "label": "Maximum speed shortcut: v_max = √(μ_s rg) for flat curves, v_max = √(T_max r/m) for strings."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2721",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-centrifugal-force-pulls-the-body-outward-centrif-2718",
+                "label": "❌ 'Centrifugal force pulls the body outward.' ✅ Centrifugal force is a pseudo-force that appears only in a…"
+              },
+              {
+                "id": "mm-centripetal-force-is-a-new-type-of-force-centrip-2719",
+                "label": "❌ 'Centripetal force is a new type of force.' ✅ Centripetal force is the RESULTANT of real forces (tension,…"
+              },
+              {
+                "id": "mm-the-body-in-circular-motion-is-in-equilibrium-th-2720",
+                "label": "❌ 'The body in circular motion is in equilibrium.' ✅ The body accelerates toward the centre (a_c = v²/r). It…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-conical-pendulum-2749",
+        "label": "Conical Pendulum",
+        "children": [
+          {
+            "id": "mm-key-points-2728",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-the-period-of-a-conical-pendulum-depends-only-on-2723",
+                "label": "The period of a conical pendulum depends only on L cos θ (the vertical height of the cone), not on mass."
+              },
+              {
+                "id": "mm-the-faster-the-rotation-the-larger-the-angle-the-2724",
+                "label": "The faster the rotation, the larger the angle θ — the cone becomes flatter."
+              },
+              {
+                "id": "mm-the-minimum-period-0-equals-the-period-of-a-simp-2725",
+                "label": "The minimum period (θ → 0) equals the period of a simple pendulum of the same length."
+              },
+              {
+                "id": "mm-the-tension-is-always-greater-than-mg-t-mg-cos-2726",
+                "label": "The tension is always greater than mg: T = mg/cos θ."
+              },
+              {
+                "id": "mm-the-centripetal-force-is-the-horizontal-componen-2727",
+                "label": "The centripetal force is the horizontal component of tension — no new force is added."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2734",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-vertical-equilibrium-t-cos-theta-mg-2729",
+                "label": "Vertical equilibrium: $T \\cos \\theta = mg$"
+              },
+              {
+                "id": "mm-centripetal-force-t-sin-theta-m-omega-2-l-sin-th-2730",
+                "label": "Centripetal force: $T \\sin \\theta = m\\omega^2 L \\sin \\theta ightarrow T = m\\omega^2 L$"
+              },
+              {
+                "id": "mm-angular-speed-omega-sqrt-g-l-cos-theta-2731",
+                "label": "Angular speed: $\\omega = \\sqrt{g/(L \\cos \\theta)}$"
+              },
+              {
+                "id": "mm-period-t-period-2-pi-sqrt-l-cos-theta-g-independ-2732",
+                "label": "Period: $T_{period} = 2\\pi\\sqrt{L \\cos \\theta/g}$ — independent of mass"
+              },
+              {
+                "id": "mm-radius-of-circle-r-l-sin-theta-2733",
+                "label": "Radius of circle: $r = L \\sin \\theta$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2738",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-the-period-of-a-conical-pendulum-t-2-l-cos-g-is--2735",
+                "label": "The period of a conical pendulum (T = 2π√(L cos θ/g)) is independent of the mass of the bob."
+              },
+              {
+                "id": "mm-the-centripetal-force-is-provided-by-the-horizon-2736",
+                "label": "The centripetal force is provided by the horizontal component of tension: T sin θ = mω²r."
+              },
+              {
+                "id": "mm-the-vertical-component-of-tension-balances-the-w-2737",
+                "label": "The vertical component of tension balances the weight: T cos θ = mg."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2744",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-the-derivation-of-cos-g-l-is-the-most-common-neb-2739",
+                "label": "The derivation of cos θ = g/(ω²L) is the most common NEB question on this topic."
+              },
+              {
+                "id": "mm-period-problems-use-t-2-l-cos-g-know-this-formul-2740",
+                "label": "Period problems: use T = 2π√(L cos θ/g) — know this formula."
+              },
+              {
+                "id": "mm-tension-problems-use-t-mg-cos-remember-t-mg-2741",
+                "label": "Tension problems: use T = mg/cos θ — remember T > mg."
+              },
+              {
+                "id": "mm-period-shortcut-t-2-l-cos-g-just-plug-in-l-cos-a-2742",
+                "label": "Period shortcut: T = 2π√(L cos θ/g) — just plug in L cos θ and g."
+              },
+              {
+                "id": "mm-angular-speed-shortcut-g-l-cos-the-square-root-o-2743",
+                "label": "Angular speed shortcut: ω = √(g/L cos θ) — the square root of g over L cos θ."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2748",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-tension-in-the-string-equals-mg-the-vertical-2745",
+                "label": "❌ 'The tension in the string equals mg.' ✅ The vertical component of tension equals mg. The total tension is…"
+              },
+              {
+                "id": "mm-the-bob-is-in-equilibrium-the-bob-is-in-vertical-2746",
+                "label": "❌ 'The bob is in equilibrium.' ✅ The bob is in vertical equilibrium (T cos θ = mg) but NOT horizontal…"
+              },
+              {
+                "id": "mm-the-period-depends-on-the-mass-of-the-bob-the-pe-2747",
+                "label": "❌ 'The period depends on the mass of the bob.' ✅ The period T = 2π√(L cos θ/g) is independent of mass. A…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-motion-in-a-vertical-circle-2776",
+        "label": "Motion in a Vertical Circle",
+        "children": [
+          {
+            "id": "mm-key-points-2755",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-the-minimum-speed-at-the-top-string-is-gr-indepe-2750",
+                "label": "The minimum speed at the top (string) is √(gr), independent of mass."
+              },
+              {
+                "id": "mm-the-minimum-speed-at-the-bottom-string-is-5gr-th-2751",
+                "label": "The minimum speed at the bottom (string) is √(5gr) — the most tested result."
+              },
+              {
+                "id": "mm-for-a-rigid-rod-v-bottom-min-2gr-the-rod-can-pus-2752",
+                "label": "For a rigid rod, v_bottom(min) = √(2gr) — the rod can push, not just pull."
+              },
+              {
+                "id": "mm-tension-at-the-bottom-is-always-maximum-at-the-t-2753",
+                "label": "Tension at the bottom is always maximum; at the top it is minimum."
+              },
+              {
+                "id": "mm-at-the-minimum-case-string-t-bottom-6mg-six-time-2754",
+                "label": "At the minimum case (string), T_bottom = 6mg — six times the weight."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2761",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-minimum-speed-at-top-string-v-top-gr-2756",
+                "label": "Minimum speed at top (string): v_top = √(gr)"
+              },
+              {
+                "id": "mm-minimum-speed-at-bottom-string-v-bottom-5gr-2757",
+                "label": "Minimum speed at bottom (string): v_bottom = √(5gr)"
+              },
+              {
+                "id": "mm-minimum-speed-at-bottom-rod-v-bottom-2gr-2758",
+                "label": "Minimum speed at bottom (rod): v_bottom = √(2gr)"
+              },
+              {
+                "id": "mm-tension-at-bottom-t-bottom-mg-mv-r-2759",
+                "label": "Tension at bottom: T_bottom = mg + mv²/r"
+              },
+              {
+                "id": "mm-tension-at-top-t-top-mv-r-mg-2760",
+                "label": "Tension at top: T_top = mv²/r − mg"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2765",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-the-minimum-speed-at-the-top-of-a-vertical-circl-2762",
+                "label": "The minimum speed at the top of a vertical circle (string) is √(gr), independent of mass."
+              },
+              {
+                "id": "mm-the-minimum-speed-at-the-bottom-string-is-5gr-de-2763",
+                "label": "The minimum speed at the bottom (string) is √(5gr) — derived from energy conservation."
+              },
+              {
+                "id": "mm-for-a-rigid-rod-the-body-can-complete-the-circle-2764",
+                "label": "For a rigid rod, the body can complete the circle with v_top = 0, giving v_bottom(min) = √(2gr)."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2771",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-5gr-is-tested-almost-every-year-memorize-this-re-2766",
+                "label": "√(5gr) is tested almost every year — memorize this result."
+              },
+              {
+                "id": "mm-string-vs-rod-distinction-is-a-classic-conceptua-2767",
+                "label": "String vs rod distinction is a classic conceptual question."
+              },
+              {
+                "id": "mm-tension-at-top-and-bottom-problems-are-standard--2768",
+                "label": "Tension at top and bottom problems are standard numerical questions."
+              },
+              {
+                "id": "mm-top-minimum-v-top-gr-just-take-g-r-2769",
+                "label": "Top minimum: v_top = √(gr) — just take √(g × r)."
+              },
+              {
+                "id": "mm-bottom-minimum-string-v-bottom-5gr-remember-the--2770",
+                "label": "Bottom minimum (string): v_bottom = √(5gr) — remember the factor 5."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2775",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-speed-is-constant-in-vertical-circular-motio-2772",
+                "label": "❌ 'The speed is constant in vertical circular motion.' ✅ The speed VARIES — gravity speeds up the body on…"
+              },
+              {
+                "id": "mm-the-minimum-speed-at-the-top-is-zero-for-a-strin-2773",
+                "label": "❌ 'The minimum speed at the top is zero.' ✅ For a STRING, the minimum speed at the top is √(gr). For a ROD,…"
+              },
+              {
+                "id": "mm-the-tension-is-the-same-at-all-points-the-tensio-2774",
+                "label": "❌ 'The tension is the same at all points.' ✅ The tension varies — maximum at the bottom (T = mg + mv²/r) and…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-applications-of-banking-2803",
+        "label": "Applications of Banking",
+        "children": [
+          {
+            "id": "mm-key-points-2782",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-the-ideal-banking-angle-tan-v-rg-is-independent--2777",
+                "label": "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass."
+              },
+              {
+                "id": "mm-at-design-speed-no-friction-is-needed-the-horizo-2778",
+                "label": "At design speed, no friction is needed — the horizontal component of normal force provides all centripetal…"
+              },
+              {
+                "id": "mm-banking-with-friction-increases-the-maximum-safe-2779",
+                "label": "Banking with friction increases the maximum safe speed beyond the design speed."
+              },
+              {
+                "id": "mm-railway-superelevation-h-w-tan-applies-the-same--2780",
+                "label": "Railway superelevation h = w tan θ applies the same physics to train tracks."
+              },
+              {
+                "id": "mm-over-banking-too-large-for-the-speed-causes-inwa-2781",
+                "label": "Over-banking (θ too large for the speed) causes inward sliding; under-banking causes outward skidding."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2788",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-ideal-banking-angle-no-friction-tan-v-rg-2783",
+                "label": "Ideal banking angle (no friction): tan θ = v²/(rg)"
+              },
+              {
+                "id": "mm-maximum-speed-with-friction-v-max-rg-tan-1-tan-2784",
+                "label": "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]"
+              },
+              {
+                "id": "mm-minimum-speed-with-friction-v-min-rg-tan-1-tan-2785",
+                "label": "Minimum speed with friction: v_min = √[rg(tan θ − μ)/(1 + μ tan θ)]"
+              },
+              {
+                "id": "mm-railway-superelevation-h-w-tan-where-w-track-gau-2786",
+                "label": "Railway superelevation: h = w tan θ, where w = track gauge"
+              },
+              {
+                "id": "mm-normal-force-on-banked-road-n-mg-cos-2787",
+                "label": "Normal force on banked road: N = mg/cos θ"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2792",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-the-ideal-banking-angle-is-given-by-tan-v-rg-ind-2789",
+                "label": "The ideal banking angle is given by tan θ = v²/(rg), independent of the vehicle's mass."
+              },
+              {
+                "id": "mm-on-a-banked-road-with-friction-the-maximum-safe--2790",
+                "label": "On a banked road with friction, the maximum safe speed is v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]."
+              },
+              {
+                "id": "mm-at-the-design-speed-the-horizontal-component-of--2791",
+                "label": "At the design speed, the horizontal component of the normal force alone provides the centripetal force."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2798",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-deriving-tan-v-rg-is-the-most-common-neb-questio-2793",
+                "label": "Deriving tan θ = v²/(rg) is the most common NEB question — know the force resolution steps."
+              },
+              {
+                "id": "mm-maximum-speed-with-friction-problems-are-standar-2794",
+                "label": "Maximum speed with friction problems are standard numerical questions."
+              },
+              {
+                "id": "mm-railway-superelevation-know-h-w-tan-and-that-w-1-2795",
+                "label": "Railway superelevation: know h = w tan θ and that w ≈ 1.5 m for standard gauge."
+              },
+              {
+                "id": "mm-design-speed-shortcut-v-rg-tan-square-root-of-rg-2796",
+                "label": "Design speed shortcut: v = √(rg tan θ) — square root of rg times tangent of angle."
+              },
+              {
+                "id": "mm-friction-free-shortcut-if-the-problem-says-no-fr-2797",
+                "label": "Friction-free shortcut: if the problem says 'no friction needed', use tan θ = v²/(rg)."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2802",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-banking-eliminates-friction-entirely-banking-red-2799",
+                "label": "❌ 'Banking eliminates friction entirely.' ✅ Banking REDUCES friction requirement. At the design speed (tan θ…"
+              },
+              {
+                "id": "mm-a-steeper-bank-angle-is-always-better-too-steep--2800",
+                "label": "❌ 'A steeper bank angle is always better.' ✅ Too steep a bank angle causes problems at low speeds — the…"
+              },
+              {
+                "id": "mm-the-normal-force-equals-mg-on-a-banked-road-the--2801",
+                "label": "❌ 'The normal force equals mg on a banked road.' ✅ The normal force is N = mg/cos θ, which is GREATER than…"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

@@ -22,5 +22,107 @@
     "    - f_k = μkN (kinetic)",
     "    - Independent of area; μs > μk",
     "    - Angle of repose tanθ = μ"
-  ]
+  ],
+  "root": {
+    "id": "root",
+    "label": "Dynamics Concept Map",
+    "children": [
+      {
+        "id": "n-1",
+        "label": "Dynamics (forces & motion)",
+        "children": [
+          {
+            "id": "n-2",
+            "label": "Newton's laws",
+            "children": [
+              {
+                "id": "n-3",
+                "label": "F_net = ma"
+              },
+              {
+                "id": "n-4",
+                "label": "F_AB = −F_BA"
+              },
+              {
+                "id": "n-5",
+                "label": "Inertia (mass)"
+              }
+            ]
+          },
+          {
+            "id": "n-6",
+            "label": "Momentum",
+            "children": [
+              {
+                "id": "n-7",
+                "label": "p = mv"
+              },
+              {
+                "id": "n-8",
+                "label": "Conservation: Σp constant"
+              },
+              {
+                "id": "n-9",
+                "label": "Recoil, rockets, collisions"
+              }
+            ]
+          },
+          {
+            "id": "n-10",
+            "label": "Impulse",
+            "children": [
+              {
+                "id": "n-11",
+                "label": "J = FΔt = Δp"
+              },
+              {
+                "id": "n-12",
+                "label": "Crumple zones / airbags"
+              }
+            ]
+          },
+          {
+            "id": "n-13",
+            "label": "Torque & equilibrium",
+            "children": [
+              {
+                "id": "n-14",
+                "label": "τ = F·d"
+              },
+              {
+                "id": "n-15",
+                "label": "ΣF = 0, Στ = 0"
+              },
+              {
+                "id": "n-16",
+                "label": "Couples, levers, seesaw"
+              }
+            ]
+          },
+          {
+            "id": "n-17",
+            "label": "Friction (solid)",
+            "children": [
+              {
+                "id": "n-18",
+                "label": "f_s = μsN (static, limiting)"
+              },
+              {
+                "id": "n-19",
+                "label": "f_k = μkN (kinetic)"
+              },
+              {
+                "id": "n-20",
+                "label": "Independent of area; μs > μk"
+              },
+              {
+                "id": "n-21",
+                "label": "Angle of repose tanθ = μ"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

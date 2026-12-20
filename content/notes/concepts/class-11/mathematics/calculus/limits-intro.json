@@ -1,367 +1,367 @@
 {
-    "unitSlug":  "calculus",
-    "title":  "Limits of a Function",
-    "topicTitle":  "Limits of a function",
-    "relevance":  100,
-    "notes":  [
-                  "## 1. Topic Introduction â€” The Introductory Limits Drill\n\nThis canonical is the **introductory limits drill**: first-contact problems that build the substitution-then-transform reflex gently, mirroring the parent limit-system canonical\u0027s opening. The drill\u0027s discipline is the four-line rhythm done slowly and completely.",
-                  "## 2. Theorem Mirror â€” The Starter Kit\n\n- **Substitution:** licensed wherever the function is continuous â€” polynomials, roots at interior points, |x|, rational functions off zeros.\n- **0/0 recognition:** substitute first; a 0/0 result is the signal to transform, never a verdict.\n- **Basic transforms:** difference of squares/cubes factoring; single conjugate; the two simplest stars (sin u/u â†’ 1, (eáµ˜âˆ’1)/u â†’ 1).\n- **The rhythm:** form âŸ¹ transform âŸ¹ licence âŸ¹ value.",
-                  "## 3. Deep Conceptual â€” Why Beginners Must Write All Four Lines\n\n- The four-line rhythm is **training wheels for the theorems**: the form line practices diagnosis, the transform line practices identities, the licence line practices the x â‰  a justification, the value line practices continuity-licensed substitution. Skipping lines skips the theorems.\n- **The licence line is where understanding lives:** \"for x â‰  2\" is the entire reason cancellation is legal â€” the limit\u0027s excluded point is what makes the rewritten expression equivalent *for the limit\u0027s purposes*. Students who internalise this line have internalised the definition.\n- **Slow drills build the cross-check reflex:** verifying (xÂ² âˆ’ 9)/(x âˆ’ 3) â†’ 6 against the star naâ¿â»Â¹ = 2Â·3 costs one line and builds the habit that later saves marks on harder problems.",
-                  "## 4. Deep Conceptual â€” The First Contact With \"Approach\"\n\n- Introductory drills should be *narrated*: at x = 2.9, 2.99, 2.999 the function reads 5.9, 5.99, 5.999 â€” the approach is visible numerically before it is formal. The numeric preview (f(a Â± h) for small h) is the bridge from intuition to definition, and it doubles as an error-catching cross-check.\n- **Value vs limit, first taste:** f(2) undefined next to lim = 6 is the subject\u0027s first surprise; the drill\u0027s job is to make the surprise familiar â€” the road and the destination sign are different objects.",
-                  "## 5. Worked Example Types\n\n- **Type A â€” pure substitution:** polynomials and continuous pieces; cite continuity.\n- **Type B â€” first 0/0:** difference of squares, cancel, substitute, star-check.\n- **Type C â€” first conjugate:** single radical, one multiplication, one cancellation.\n- **Type D â€” numeric preview:** table the approach, then confirm algebraically.",
-                  "## 6. Common Confusions\n\n**\"0/0 means the limit is 0\":** it means transform â€” the answer could be anything. **\"Cancelling changes the function\":** only at the excluded point, which the limit never visits.",
-                  "**Limit intuition â€” the classified behaviours near a point**\n\n| Behaviour near a | Limit verdict | Graph signature |\n|---|---|---|\n| Values settle on one number | Limit = that number | Smooth approach from both sides |\n| Left and right settle differently | Limit DNE | Step in the graph |\n| Values grow without bound | Infinite limit | Vertical asymptote |\n| Values never settle | DNE (oscillation) | Fury near the point |",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Limits - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "Substituting the point and stopping â€” the limit asks what the function APPROACHES, not what it equals there.",
-                      "Concluding the limit exists because both sides are \u0027big\u0027 â€” they must be the SAME FINITE number; $0/0$ or $-\\infty/+\\infty$ is a jump.",
-                      "Writing $\\lim = \\infty$ as a result â€” a divergent limit says the function is unbounded, not that it reached a value."
-                  ],
-    "practice":  [
-                     "Evaluate lim_{xâ†’7} (2x âˆ’ 3) and cite the theorem.",
-                     "Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with all four lines.",
-                     "Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h."
-                 ],
-    "universalFacts":  [
-                           "Every hard limit technique is a faster version of a rhythm learned on these starter problems."
-                       ],
-    "animation3D":  "calculus",
-    "motionGraphics":  "calculus",
-    "examples":  [
-                     "***The numeric preview*** - f(2.9), f(2.99), f(2.999) reading 5.9, 5.99, 5.999 previews lim = 6 before any algebra."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB-style (4m): Evaluate lim_{xâ†’7} (2x âˆ’ 3), citing the theorem.** â€” **Theorem:** every polynomial is continuous on â„ âŸ¹ lim_{xâ†’a} P(x) = P(a) â€” direct substitution licensed. **Value:** 2(7) âˆ’ 3 = **11**. **Deep point:** \"just plug in\" is the continuity theorem in action; naming it converts a habit into a justification, and the same licence covers roots and |x| at interior points of their domains.",
-                              "**NEB-style (5m): Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with the four-line rhythm.** â€” **Form:** (1 âˆ’ 1)/0 = **0/0** â€” indeterminate, transform required. **Transform:** xÂ² âˆ’ 1 = (x âˆ’ 1)(x + 1) âŸ¹ expression = x + 1 for x â‰  1. **Licence:** the cancellation is valid for x â‰  1 â€” exactly the punctured neighbourhood the limit reads. **Value:** 1 + 1 = **2**. **Cross-check:** the star gives 2Â·1 = 2 âœ“. **Deep point:** the form line diagnosed, the transform line cured, the licence line justified, the value line finished â€” four theorems, four lines, one habit.",
-                              "**NEB-style (5m): Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h and connect the answer to a derivative.** â€” **Form:** (4 âˆ’ 4)/0 = **0/0** âœ“. **Transform:** (2 + h)Â² âˆ’ 4 = 4 + 4h + hÂ² âˆ’ 4 = h(4 + h) âŸ¹ expression = 4 + h for h â‰  0. **Value:** lim = **4**. **Connection:** this is exactly the difference quotient [f(2+h) âˆ’ f(2)]/h for f(x) = xÂ² â€” the limit **is** fâ€²(2) = 4, the derivative met later as the slope of the tangent. **Deep point:** the introductory drill\u0027s h-form is the derivative\u0027s native habitat â€” every first-principles derivative is this rhythm with f\u0027s algebra substituted in; the limits unit and the derivative unit are one continuous story.",
-                              "**NEB-style (6m): For f(x) = (xÂ³ âˆ’ 1)/(x âˆ’ 1), make a numeric preview table near x = 1, state the limit, and verify algebraically.** â€” **Preview:** f(0.9) = (0.729 âˆ’ 1)/(âˆ’0.1) = 2.71; f(0.99) = (0.970299 âˆ’ 1)/(âˆ’0.01) = 2.9701; f(1.01) = (1.030301 âˆ’ 1)/(0.01) = 3.0301 âŸ¹ the values bracket **3** from both sides. **Algebraic:** xÂ³ âˆ’ 1 = (x âˆ’ 1)(xÂ² + x + 1) âŸ¹ expression = xÂ² + x + 1 for x â‰  1 âŸ¹ limit = 1 + 1 + 1 = **3** âœ“ â€” matching the preview. **Deep point:** the numeric preview is a legitimate cross-check â€” it catches sign slips and wrong-factor errors before they reach the answer line, and it makes \"approach\" tangible: the function is *heading* to 3 through values it never needs to reach."
-                          ],
-    "formulas":  [
-                     "xÂ² âˆ’ aÂ² = (x âˆ’ a)(x + a); xÂ³ âˆ’ aÂ³ = (x âˆ’ a)(xÂ² + ax + aÂ²)",
-                     "sin u/u â†’ 1; (eáµ˜ âˆ’ 1)/u â†’ 1 (u â†’ 0)"
-                 ],
-    "keyPoints":  [
-                      "Starter kit: substitution where continuous; 0/0 as the transform signal; difference-of-powers factoring; single conjugate; first stars sin u/u and (e^u-1)/u. Four-line rhythm: form, transform, licence, value - each line is a theorem. Numeric preview (f(a +- h)) bridges intuition and definition and doubles as a cross-check."
-                  ],
-    "summary":  "The introductory drill builds the subject\u0027s reflexes slowly: substitute where continuity is licensed, read 0/0 as a transform signal, run the four-line rhythm â€” form, transform, licence, value â€” and cross-check against the matching star or a numeric preview. The licence line carries the definition\u0027s deepest idea (the excluded point makes rewriting legal), and the h-form problems are the derivative unit arriving early. Master the rhythm here and every harder limit is the same four lines at speed.",
-    "specialNotes":  [
-                         "The exclusion of $x=a$ in the epsilon-delta definition is the key subtlety: it is what makes a limit independent of the function\u0027s value at the point.",
-                         "$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ holds only in radians; in degrees the value is $\\frac{\\pi}{180}$."
-                     ],
-    "importantStatements":  [
-                                "0/0 is a signal to transform, never a verdict."
-                            ],
-    "importantNotes":  [
-                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                       ],
-    "examShortTricks":  [
-                            "Write all four lines even when the algebra is easy - the rhythm is the marks."
-                        ],
-    "examNotes":  [
-                      "Preview numerically when unsure: f(a + 0.01) and f(a - 0.01) bracket the answer."
-                  ],
-    "mcs":  [
-                {
-                    "question":  "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
-                    "options":  [
-                                    "Undefined",
-                                    "0",
-                                    "4",
-                                    "2"
-                                ],
-                    "answer":  "A",
-                    "explanation":  "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
-                },
-                {
-                    "question":  "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
-                    "options":  [
-                                    "0",
-                                    "5",
-                                    "10",
-                                    "Does not exist"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "The two-sided limit exists precisely because the one-sided limits agree."
-                },
-                {
-                    "question":  "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
-                    "options":  [
-                                    "1",
-                                    "$\\frac{\\pi}{180}$",
-                                    "$\\frac{180}{\\pi}$",
-                                    "0"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
-                }
-            ],
-    "importantConcepts":  [
-                              "The licence line (\"for x != a\") is where the definition is understood - the excluded point makes cancellation legal."
-                          ],
-    "importantTasks":  [
-                           "State and interpret the epsilon-delta definition.",
-                           "Evaluate limits using factorisation, conjugates and standard trigonometric limits.",
-                           "Locate vertical and horizontal asymptotes from limits."
-                       ],
-    "duplicateType":  1,
-    "visualType":  "limit",
-    "topicSlug":  "limits",
-    "numericals":  [
-                       "**1. [Idea: the denominator\u0027s limit does not exist, so the limit cannot either]** Determine $\\lim_{x \\to 0}\\dfrac{x^2}{2x^2 + \\sin^2(1/x)}$.\\newline\\newline**Solution:** Substitute: the numerator tends to $0$ and the denominator oscillates, so the form is not even $\\frac00$ and L\u0027HÃ´pital is unavailable. Divide by $x^2$:$\\newline\\dfrac{1}{2 + \\left(\\frac{\\sin(1/x)}{x}\\right)^2}$. Put $u = 1/x$, so $u \\to \\infty$ and the squared term becomes $u^2\\sin^2 u$.\\newline\\newline**Examine two sequences:**$^{\\bullet}$ $x_n = \\frac{1}{n\\pi}$ gives $\\sin u = 0$, so the fraction is exactly $\\frac12$.$^{\\bullet}$ $y_n = \\frac{1}{\\frac\\pi2 + 2n\\pi}$ gives $|\\sin u| = 1$, so the fraction is $\\dfrac{1}{2+y_n^2} \\to 0$.\\newline\\newlineSince the two sequences give different values, **the limit does not exist**.\\newline\\newline**Answer:** DNE. **This is the concept the question tests** â€” students who see $\\frac00$ and reach for L\u0027HÃ´pital get a wrong answer.",
-                       "**2. [Idea: repeated L\u0027HÃ´pital, one application per order of vanishing]** Evaluate $\\lim_{x \\to 0}\\dfrac{x - \\sin x}{x^3}$.\\newline\\newline**Solution:** Direct substitution gives $\\frac00$. The numerator vanishes to **third order** because $x - \\sin x$ starts with the $x^3$ term, so exactly three applications are needed.$^{\\bullet}$ 1st: $\\lim\\dfrac{1 - \\cos x}{3x^2}$ â€” still $\\frac00$.$^{\\bullet}$ 2nd: $\\lim\\dfrac{\\sin x}{6x}$ â€” still $\\frac00$.$^{\\bullet}$ 3rd: $\\lim\\dfrac{\\cos x}{6} = \\frac16$.\\newline\\newline**Answer:** $\\frac16$. **Warning:** a fourth application would be differentiating an already non-zero limit, which is meaningless.",
-                       "**3. [Idea: substitute $t = 1/x$ to convert an infinity-limit into a zero-limit]** Evaluate $\\lim_{x \\to \\infty} x^3\\left(\\tan^{-1}\\dfrac1x - \\dfrac1x\\right)$.\\newline\\newline**Solution:** Naive substitution gives $\\infty^3 \\cdot 0$, so a change of variable is required. Let $t = \\frac1x$, so $t \\to 0$ and $x^3 = \\frac1{t^3}$:$\\newline\\lim_{t \\to 0}\\dfrac{\\tan^{-1}t - t}{t^3}$, a $\\frac00$ form.\\newline\\newlineL\u0027HÃ´pital:$\\newline\\lim_{t \\to 0}\\dfrac{\\frac{1}{1+t^2} - 1}{3t^2} = \\lim_{t \\to 0}\\dfrac{\\frac{1-(1+t^2)}{1+t^2}}{3t^2} = \\lim_{t \\to 0}\\dfrac{-t^2}{3t^2(1+t^2)} = -\\lim_{t\\to0}\\dfrac{1}{3(1+t^2)}$.\\newline\\newline**Answer:** $-\\frac13$. **Check:** $\\tan^{-1}t = t - \\frac{t^3}{3} + \\cdots$, so the difference is $-\\frac{t^3}{3}$ and multiplying by $x^3=\\frac1{t^3}$ indeed gives $-\\frac13$.",
-                       "**4. [Idea: the $1^\\infty$ family with a trigonometric inner function]** Evaluate $\\lim_{x \\to 0}\\left(1+\\sin x\\right)^{\\frac{1}{\\sin x}}$.\\newline\\newline**Solution:** Let $y = \\left(1+\\sin x\\right)^{1/\\sin x}$ and take logarithms:$\\newline\\ln y = \\dfrac{\\ln(1+\\sin x)}{\\sin x}$, which is $\\frac00$.\\newline\\newlineL\u0027HÃ´pital:$\\newline\\lim_{x\\to0}\\dfrac{\\frac{\\cos x}{1+\\sin x}}{\\cos x} = \\lim_{x\\to0}\\dfrac{1}{1+\\sin x} = 1$.\\newline\\newlineSo $\\ln y \\to 1$, hence $y \\to e$.\\newline\\newline**Answer:** $e$. **Check:** this is the general identity $\\lim_{u\\to0}(1+u)^{1/u}=e$ with $u = \\sin x$.",
-                       "**5. [Idea: the standard limit $\\lim\\frac{e^u-1}{u}=1$ does all the work]** Evaluate $\\lim_{x \\to 0}\\dfrac{2^{\\sin^2 x} - 1}{x^2}$.\\newline\\newline**Solution:** The form is $\\frac00$. Direct differentiation is circular, and a squeeze using $-x^2 \\le \\sin^2x \\le x^2$ only bounds the expression by $\\frac{2^{x^2}-1}{x^2}$, which tends to $\\ln 2$ â€” **a non-zero bound proves nothing**.\\newline\\newlineConvert the base instead: $2^{\\sin^2x} = e^{\\sin^2x \\ln 2}$. Set $u = \\sin^2 x\\,\\ln 2$, so $u \\to 0$, and factor the expression into three pieces each with a known limit:$\\newline\\lim_{x\\to0}\\underbrace{\\frac{e^u-1}{u}}_{\\to\\,1}\\cdot\\underbrace{\\frac{u}{\\sin^2x}}_{\\to\\,\\ln2}\\cdot\\underbrace{\\frac{\\sin^2x}{x^2}}_{\\to\\,1}$.\\newline\\newline**Answer:** $1 \\times \\ln 2 \\times 1 = \\ln 2$. **Lesson:** when a squeeze bound tends to a non-zero constant, switch to factorisation.",
-                       "**6. [Idea: chain an unknown function\u0027s limit through a rationalising identity]** Given $\\lim_{x \\to 2}\\dfrac{f(x)-f(2)}{x-2} = 3$ and $f(2) = 6$, evaluate $\\lim_{x \\to 2}\\dfrac{f^2(x) - 36}{x^2-4}$.\\newline\\newline**Solution:** Direct substitution gives $\\frac00$ and nothing can be computed without more information, so factor both sides:$^{\\bullet}$ Numerator: $f^2(x)-36 = \\left(f(x)-f(2)\\right)\\left(f(x)+f(2)\\right)$ since $36 = f^2(2)$.$^{\\bullet}$ Denominator: $x^2-4 = (x-2)(x+2)$.\\newline\\newlineThen$\\newline\\lim_{x\\to2}\\dfrac{f(x)-f(2)}{x-2}\\cdot\\dfrac{f(x)+f(2)}{x+2} = 3 \\cdot \\dfrac{6+6}{2+2} = 3 \\cdot 3$.\\newline\\newline**Answer:** $9$."
-                   ],
-    "mindmap":  {
-                    "centralConcept":  "Limits â€” the value a function approaches",
-                    "branches":  [
-                                     {
-                                         "topic":  "Level 1 â€” Foundation: the idea",
-                                         "subtopics":  [
-                                                           {
-                                                               "name":  "Definition",
-                                                               "points":  [
-                                                                              "The limit of f(x) as x tends to a is L if f(x) gets arbitrarily close to L as x approaches a",
-                                                                              "x approaches a but never needs to equal a",
-                                                                              "The function may be undefined at a and still have a limit there"
-                                                                          ]
-                                                           },
-                                                           {
-                                                               "name":  "One-sided limits",
-                                                               "points":  [
-                                                                              "Left-hand limit uses x approaching from below a",
-                                                                              "Right-hand limit uses x approaching from above a",
-                                                                              "The two-sided limit exists only if both one-sided limits exist and are equal"
-                                                                          ]
-                                                           }
-                                                       ]
-                                     },
-                                     {
-                                         "topic":  "Level 2 â€” Core: evaluating limits",
-                                         "subtopics":  [
-                                                           {
-                                                               "name":  "Algebraic methods",
-                                                               "points":  [
-                                                                              "Direct substitution first â€” if it gives a finite value, that is the limit",
-                                                                              "Factorisation and cancellation for 0/0 forms",
-                                                                              "Rationalisation for limits involving square roots"
-                                                                          ]
-                                                           },
-                                                           {
-                                                               "name":  "Standard limits",
-                                                               "points":  [
-                                                                              "lim (x to 0) sin x / x = 1",
-                                                                              "lim (x to 0) (e^x - 1)/x = 1 and lim (x to 0) log(1+x)/x = 1",
-                                                                              "lim (x to 0) (a^x - 1)/x = log a"
-                                                                          ]
-                                                           }
-                                                       ]
-                                     },
-                                     {
-                                         "topic":  "Level 3 â€” Upgraded: indeterminate forms and techniques",
-                                         "subtopics":  [
-                                                           {
-                                                               "name":  "The seven indeterminate forms",
-                                                               "points":  [
-                                                                              "0/0, infinity/infinity, 0 x infinity, infinity - infinity",
-                                                                              "1^infinity, 0^0, infinity^0",
-                                                                              "Each requires a specific technique, not substitution"
-                                                                          ]
-                                                           },
-                                                           {
-                                                               "name":  "Advanced tools",
-                                                               "points":  [
-                                                                              "L\u0027Hopital\u0027s rule for 0/0 and infinity/infinity forms",
-                                                                              "Expansion (Taylor or binomial) for small x",
-                                                                              "For 1^infinity use the exponential limit form: take log first"
-                                                                          ]
-                                                           }
-                                                       ]
-                                     },
-                                     {
-                                         "topic":  "Exam traps",
-                                         "subtopics":  [
-                                                           {
-                                                               "name":  "Frequently missed",
-                                                               "points":  [
-                                                                              "A limit existing does not mean the function is continuous there",
-                                                                              "Left and right limits must agree â€” checking only one is the commonest error",
-                                                                              "Do not apply L\u0027Hopital\u0027s rule before confirming the form is indeterminate"
-                                                                          ]
-                                                           }
-                                                       ]
-                                     }
-                                 ]
-                },
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction â€” The Introductory Limits Drill\n\nThis canonical is the **introductory limits drill**: first-contact problems that build the substitution-then-transform reflex gently, mirroring the parent limit-system canonical\u0027s opening. The drill\u0027s discipline is the four-line rhythm done slowly and completely.",
-                                          "## 2. Theorem Mirror â€” The Starter Kit\n\n- **Substitution:** licensed wherever the function is continuous â€” polynomials, roots at interior points, |x|, rational functions off zeros.\n- **0/0 recognition:** substitute first; a 0/0 result is the signal to transform, never a verdict.\n- **Basic transforms:** difference of squares/cubes factoring; single conjugate; the two simplest stars (sin u/u â†’ 1, (eáµ˜âˆ’1)/u â†’ 1).\n- **The rhythm:** form âŸ¹ transform âŸ¹ licence âŸ¹ value.",
-                                          "## 3. Deep Conceptual â€” Why Beginners Must Write All Four Lines\n\n- The four-line rhythm is **training wheels for the theorems**: the form line practices diagnosis, the transform line practices identities, the licence line practices the x â‰  a justification, the value line practices continuity-licensed substitution. Skipping lines skips the theorems.\n- **The licence line is where understanding lives:** \"for x â‰  2\" is the entire reason cancellation is legal â€” the limit\u0027s excluded point is what makes the rewritten expression equivalent *for the limit\u0027s purposes*. Students who internalise this line have internalised the definition.\n- **Slow drills build the cross-check reflex:** verifying (xÂ² âˆ’ 9)/(x âˆ’ 3) â†’ 6 against the star naâ¿â»Â¹ = 2Â·3 costs one line and builds the habit that later saves marks on harder problems.",
-                                          "## 4. Deep Conceptual â€” The First Contact With \"Approach\"\n\n- Introductory drills should be *narrated*: at x = 2.9, 2.99, 2.999 the function reads 5.9, 5.99, 5.999 â€” the approach is visible numerically before it is formal. The numeric preview (f(a Â± h) for small h) is the bridge from intuition to definition, and it doubles as an error-catching cross-check.\n- **Value vs limit, first taste:** f(2) undefined next to lim = 6 is the subject\u0027s first surprise; the drill\u0027s job is to make the surprise familiar â€” the road and the destination sign are different objects.",
-                                          "## 5. Worked Example Types\n\n- **Type A â€” pure substitution:** polynomials and continuous pieces; cite continuity.\n- **Type B â€” first 0/0:** difference of squares, cancel, substitute, star-check.\n- **Type C â€” first conjugate:** single radical, one multiplication, one cancellation.\n- **Type D â€” numeric preview:** table the approach, then confirm algebraically.",
-                                          "## 6. Common Confusions\n\n**\"0/0 means the limit is 0\":** it means transform â€” the answer could be anything. **\"Cancelling changes the function\":** only at the excluded point, which the limit never visits.",
-                                          "**Limit intuition â€” the classified behaviours near a point**\n\n| Behaviour near a | Limit verdict | Graph signature |\n|---|---|---|\n| Values settle on one number | Limit = that number | Smooth approach from both sides |\n| Left and right settle differently | Limit DNE | Step in the graph |\n| Values grow without bound | Infinite limit | Vertical asymptote |\n| Values never settle | DNE (oscillation) | Fury near the point |"
-                                      ],
-                            "keyPoints":  [
-                                              "Starter kit: substitution where continuous; 0/0 as the transform signal; difference-of-powers factoring; single conjugate; first stars sin u/u and (e^u-1)/u. Four-line rhythm: form, transform, licence, value - each line is a theorem. Numeric preview (f(a +- h)) bridges intuition and definition and doubles as a cross-check."
-                                          ],
-                            "importantConcepts":  [
-                                                      "The licence line (\"for x != a\") is where the definition is understood - the excluded point makes cancellation legal."
-                                                  ],
-                            "examples":  [
-                                             "***The numeric preview*** - f(2.9), f(2.99), f(2.999) reading 5.9, 5.99, 5.999 previews lim = 6 before any algebra."
-                                         ],
-                            "universalFacts":  [
-                                                   "Every hard limit technique is a faster version of a rhythm learned on these starter problems."
-                                               ],
-                            "importantStatements":  [
-                                                        "0/0 is a signal to transform, never a verdict."
-                                                    ],
-                            "importantNotes":  [
-                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                                               ],
-                            "examShortTricks":  [
-                                                    "Write all four lines even when the algebra is easy - the rhythm is the marks."
-                                                ],
-                            "examNotes":  [
-                                              "Preview numerically when unsure: f(a + 0.01) and f(a - 0.01) bracket the answer."
-                                          ],
-                            "formulas":  [
-                                             "- xÂ² âˆ’ aÂ² = (x âˆ’ a)(x + a); xÂ³ âˆ’ aÂ³ = (x âˆ’ a)(xÂ² + ax + aÂ²)\n- sin u/u â†’ 1; (eáµ˜ âˆ’ 1)/u â†’ 1 (u â†’ 0)"
-                                         ],
-                            "practice":  [
-                                             "Evaluate lim_{xâ†’7} (2x âˆ’ 3) and cite the theorem.",
-                                             "Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with all four lines.",
-                                             "Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB-style (4m): Evaluate lim_{xâ†’7} (2x âˆ’ 3), citing the theorem.** â€” **Theorem:** every polynomial is continuous on â„ âŸ¹ lim_{xâ†’a} P(x) = P(a) â€” direct substitution licensed. **Value:** 2(7) âˆ’ 3 = **11**. **Deep point:** \"just plug in\" is the continuity theorem in action; naming it converts a habit into a justification, and the same licence covers roots and |x| at interior points of their domains.",
-                                                      "**NEB-style (5m): Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with the four-line rhythm.** â€” **Form:** (1 âˆ’ 1)/0 = **0/0** â€” indeterminate, transform required. **Transform:** xÂ² âˆ’ 1 = (x âˆ’ 1)(x + 1) âŸ¹ expression = x + 1 for x â‰  1. **Licence:** the cancellation is valid for x â‰  1 â€” exactly the punctured neighbourhood the limit reads. **Value:** 1 + 1 = **2**. **Cross-check:** the star gives 2Â·1 = 2 âœ“. **Deep point:** the form line diagnosed, the transform line cured, the licence line justified, the value line finished â€” four theorems, four lines, one habit.",
-                                                      "**NEB-style (5m): Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h and connect the answer to a derivative.** â€” **Form:** (4 âˆ’ 4)/0 = **0/0** âœ“. **Transform:** (2 + h)Â² âˆ’ 4 = 4 + 4h + hÂ² âˆ’ 4 = h(4 + h) âŸ¹ expression = 4 + h for h â‰  0. **Value:** lim = **4**. **Connection:** this is exactly the difference quotient [f(2+h) âˆ’ f(2)]/h for f(x) = xÂ² â€” the limit **is** fâ€²(2) = 4, the derivative met later as the slope of the tangent. **Deep point:** the introductory drill\u0027s h-form is the derivative\u0027s native habitat â€” every first-principles derivative is this rhythm with f\u0027s algebra substituted in; the limits unit and the derivative unit are one continuous story.",
-                                                      "**NEB-style (6m): For f(x) = (xÂ³ âˆ’ 1)/(x âˆ’ 1), make a numeric preview table near x = 1, state the limit, and verify algebraically.** â€” **Preview:** f(0.9) = (0.729 âˆ’ 1)/(âˆ’0.1) = 2.71; f(0.99) = (0.970299 âˆ’ 1)/(âˆ’0.01) = 2.9701; f(1.01) = (1.030301 âˆ’ 1)/(0.01) = 3.0301 âŸ¹ the values bracket **3** from both sides. **Algebraic:** xÂ³ âˆ’ 1 = (x âˆ’ 1)(xÂ² + x + 1) âŸ¹ expression = xÂ² + x + 1 for x â‰  1 âŸ¹ limit = 1 + 1 + 1 = **3** âœ“ â€” matching the preview. **Deep point:** the numeric preview is a legitimate cross-check â€” it catches sign slips and wrong-factor errors before they reach the answer line, and it makes \"approach\" tangible: the function is *heading* to 3 through values it never needs to reach."
-                                                  ]
-                        },
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Evaluate lim(xâ†’2) (xÂ² âˆ’ 4)/(x âˆ’ 2).",
-                          "steps":  [
-                                        "0/0 form â€” factor the numerator",
-                                        "(xâˆ’2)(x+2)/(xâˆ’2) â†’ x+2",
-                                        "Substitute x = 2"
-                                    ],
-                          "answer":  "4."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Evaluate lim(xâ†’0) (sin 3x)/x.",
-                          "steps":  [
-                                        "Standard limit (sin u)/u â†’ 1",
-                                        "Write as 3Â·(sin 3x)/(3x)",
-                                        "u = 3x â†’ 0"
-                                    ],
-                          "answer":  "3."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Evaluate lim(xâ†’âˆž) (3xÂ² + 2x)/(5xÂ² âˆ’ 1).",
-                          "steps":  [
-                                        "Divide by xÂ² (highest power)",
-                                        "(3 + 2/x)/(5 âˆ’ 1/xÂ²)",
-                                        "x â†’ âˆž kills the 1/x terms"
-                                    ],
-                          "answer":  "3/5."
-                      }
-                  ],
-    "mcqs":  [
-                 {
-                     "question":  "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
-                     "options":  [
-                                     "Undefined",
-                                     "0",
-                                     "4",
-                                     "2"
-                                 ],
-                     "answer":  "A",
-                     "explanation":  "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
-                 },
-                 {
-                     "question":  "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
-                     "options":  [
-                                     "0",
-                                     "5",
-                                     "10",
-                                     "Does not exist"
-                                 ],
-                     "answer":  "B",
-                     "explanation":  "The two-sided limit exists precisely because the one-sided limits agree."
-                 },
-                 {
-                     "question":  "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
-                     "options":  [
-                                     "1",
-                                     "$\\frac{\\pi}{180}$",
-                                     "$\\frac{180}{\\pi}$",
-                                     "0"
-                                 ],
-                     "answer":  "B",
-                     "explanation":  "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
-                 }
-             ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "unitSlug": "calculus",
+  "title": "Limits of a Function",
+  "topicTitle": "Limits of a function",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction â€” The Introductory Limits Drill\n\nThis canonical is the **introductory limits drill**: first-contact problems that build the substitution-then-transform reflex gently, mirroring the parent limit-system canonical's opening. The drill's discipline is the four-line rhythm done slowly and completely.",
+    "## 2. Theorem Mirror â€” The Starter Kit\n\n- **Substitution:** licensed wherever the function is continuous â€” polynomials, roots at interior points, |x|, rational functions off zeros.\n- **0/0 recognition:** substitute first; a 0/0 result is the signal to transform, never a verdict.\n- **Basic transforms:** difference of squares/cubes factoring; single conjugate; the two simplest stars (sin u/u â†’ 1, (eáµ˜âˆ’1)/u â†’ 1).\n- **The rhythm:** form âŸ¹ transform âŸ¹ licence âŸ¹ value.",
+    "## 3. Deep Conceptual â€” Why Beginners Must Write All Four Lines\n\n- The four-line rhythm is **training wheels for the theorems**: the form line practices diagnosis, the transform line practices identities, the licence line practices the x â‰  a justification, the value line practices continuity-licensed substitution. Skipping lines skips the theorems.\n- **The licence line is where understanding lives:** \"for x â‰  2\" is the entire reason cancellation is legal â€” the limit's excluded point is what makes the rewritten expression equivalent *for the limit's purposes*. Students who internalise this line have internalised the definition.\n- **Slow drills build the cross-check reflex:** verifying (xÂ² âˆ’ 9)/(x âˆ’ 3) â†’ 6 against the star naâ¿â»Â¹ = 2Â·3 costs one line and builds the habit that later saves marks on harder problems.",
+    "## 4. Deep Conceptual â€” The First Contact With \"Approach\"\n\n- Introductory drills should be *narrated*: at x = 2.9, 2.99, 2.999 the function reads 5.9, 5.99, 5.999 â€” the approach is visible numerically before it is formal. The numeric preview (f(a Â± h) for small h) is the bridge from intuition to definition, and it doubles as an error-catching cross-check.\n- **Value vs limit, first taste:** f(2) undefined next to lim = 6 is the subject's first surprise; the drill's job is to make the surprise familiar â€” the road and the destination sign are different objects.",
+    "## 5. Worked Example Types\n\n- **Type A â€” pure substitution:** polynomials and continuous pieces; cite continuity.\n- **Type B â€” first 0/0:** difference of squares, cancel, substitute, star-check.\n- **Type C â€” first conjugate:** single radical, one multiplication, one cancellation.\n- **Type D â€” numeric preview:** table the approach, then confirm algebraically.",
+    "## 6. Common Confusions\n\n**\"0/0 means the limit is 0\":** it means transform â€” the answer could be anything. **\"Cancelling changes the function\":** only at the excluded point, which the limit never visits.",
+    "**Limit intuition â€” the classified behaviours near a point**\n\n| Behaviour near a | Limit verdict | Graph signature |\n|---|---|---|\n| Values settle on one number | Limit = that number | Smooth approach from both sides |\n| Left and right settle differently | Limit DNE | Step in the graph |\n| Values grow without bound | Infinite limit | Vertical asymptote |\n| Values never settle | DNE (oscillation) | Fury near the point |",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Limits - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits - figure 1</text>\n</svg>\n```",
+    "### Diagram: Limits - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits - figure 2</text>\n</svg>\n```",
+    "### Diagram: Limits - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">aÂ² âˆ’ bÂ²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a âˆ’ b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limits - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limits - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Substituting the point and stopping â€” the limit asks what the function APPROACHES, not what it equals there.",
+    "Concluding the limit exists because both sides are 'big' â€” they must be the SAME FINITE number; $0/0$ or $-\\infty/+\\infty$ is a jump.",
+    "Writing $\\lim = \\infty$ as a result â€” a divergent limit says the function is unbounded, not that it reached a value."
+  ],
+  "practice": [
+    "Evaluate lim_{xâ†’7} (2x âˆ’ 3) and cite the theorem.",
+    "Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with all four lines.",
+    "Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h."
+  ],
+  "universalFacts": [
+    "Every hard limit technique is a faster version of a rhythm learned on these starter problems."
+  ],
+  "animation3D": "calculus",
+  "motionGraphics": "calculus",
+  "examples": [
+    "***The numeric preview*** - f(2.9), f(2.99), f(2.999) reading 5.9, 5.99, 5.999 previews lim = 6 before any algebra."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (4m): Evaluate lim_{xâ†’7} (2x âˆ’ 3), citing the theorem.** â€” **Theorem:** every polynomial is continuous on â„ âŸ¹ lim_{xâ†’a} P(x) = P(a) â€” direct substitution licensed. **Value:** 2(7) âˆ’ 3 = **11**. **Deep point:** \"just plug in\" is the continuity theorem in action; naming it converts a habit into a justification, and the same licence covers roots and |x| at interior points of their domains.",
+    "**NEB-style (5m): Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with the four-line rhythm.** â€” **Form:** (1 âˆ’ 1)/0 = **0/0** â€” indeterminate, transform required. **Transform:** xÂ² âˆ’ 1 = (x âˆ’ 1)(x + 1) âŸ¹ expression = x + 1 for x â‰  1. **Licence:** the cancellation is valid for x â‰  1 â€” exactly the punctured neighbourhood the limit reads. **Value:** 1 + 1 = **2**. **Cross-check:** the star gives 2Â·1 = 2 âœ“. **Deep point:** the form line diagnosed, the transform line cured, the licence line justified, the value line finished â€” four theorems, four lines, one habit.",
+    "**NEB-style (5m): Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h and connect the answer to a derivative.** â€” **Form:** (4 âˆ’ 4)/0 = **0/0** âœ“. **Transform:** (2 + h)Â² âˆ’ 4 = 4 + 4h + hÂ² âˆ’ 4 = h(4 + h) âŸ¹ expression = 4 + h for h â‰  0. **Value:** lim = **4**. **Connection:** this is exactly the difference quotient [f(2+h) âˆ’ f(2)]/h for f(x) = xÂ² â€” the limit **is** fâ€²(2) = 4, the derivative met later as the slope of the tangent. **Deep point:** the introductory drill's h-form is the derivative's native habitat â€” every first-principles derivative is this rhythm with f's algebra substituted in; the limits unit and the derivative unit are one continuous story.",
+    "**NEB-style (6m): For f(x) = (xÂ³ âˆ’ 1)/(x âˆ’ 1), make a numeric preview table near x = 1, state the limit, and verify algebraically.** â€” **Preview:** f(0.9) = (0.729 âˆ’ 1)/(âˆ’0.1) = 2.71; f(0.99) = (0.970299 âˆ’ 1)/(âˆ’0.01) = 2.9701; f(1.01) = (1.030301 âˆ’ 1)/(0.01) = 3.0301 âŸ¹ the values bracket **3** from both sides. **Algebraic:** xÂ³ âˆ’ 1 = (x âˆ’ 1)(xÂ² + x + 1) âŸ¹ expression = xÂ² + x + 1 for x â‰  1 âŸ¹ limit = 1 + 1 + 1 = **3** âœ“ â€” matching the preview. **Deep point:** the numeric preview is a legitimate cross-check â€” it catches sign slips and wrong-factor errors before they reach the answer line, and it makes \"approach\" tangible: the function is *heading* to 3 through values it never needs to reach."
+  ],
+  "formulas": [
+    "xÂ² âˆ’ aÂ² = (x âˆ’ a)(x + a); xÂ³ âˆ’ aÂ³ = (x âˆ’ a)(xÂ² + ax + aÂ²)",
+    "sin u/u â†’ 1; (eáµ˜ âˆ’ 1)/u â†’ 1 (u â†’ 0)"
+  ],
+  "keyPoints": [
+    "Starter kit: substitution where continuous; 0/0 as the transform signal; difference-of-powers factoring; single conjugate; first stars sin u/u and (e^u-1)/u. Four-line rhythm: form, transform, licence, value - each line is a theorem. Numeric preview (f(a +- h)) bridges intuition and definition and doubles as a cross-check."
+  ],
+  "summary": "The introductory drill builds the subject's reflexes slowly: substitute where continuity is licensed, read 0/0 as a transform signal, run the four-line rhythm â€” form, transform, licence, value â€” and cross-check against the matching star or a numeric preview. The licence line carries the definition's deepest idea (the excluded point makes rewriting legal), and the h-form problems are the derivative unit arriving early. Master the rhythm here and every harder limit is the same four lines at speed.",
+  "specialNotes": [
+    "The exclusion of $x=a$ in the epsilon-delta definition is the key subtlety: it is what makes a limit independent of the function's value at the point.",
+    "$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ holds only in radians; in degrees the value is $\\frac{\\pi}{180}$."
+  ],
+  "importantStatements": [
+    "0/0 is a signal to transform, never a verdict."
+  ],
+  "importantNotes": [
+    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+  ],
+  "examShortTricks": [
+    "Write all four lines even when the algebra is easy - the rhythm is the marks."
+  ],
+  "examNotes": [
+    "Preview numerically when unsure: f(a + 0.01) and f(a - 0.01) bracket the answer."
+  ],
+  "mcs": [
+    {
+      "question": "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
+      "options": [
+        "Undefined",
+        "0",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "explanation": "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
+    },
+    {
+      "question": "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "The two-sided limit exists precisely because the one-sided limits agree."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
+      "options": [
+        "1",
+        "$\\frac{\\pi}{180}$",
+        "$\\frac{180}{\\pi}$",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
+    }
+  ],
+  "importantConcepts": [
+    "The licence line (\"for x != a\") is where the definition is understood - the excluded point makes cancellation legal."
+  ],
+  "importantTasks": [
+    "State and interpret the epsilon-delta definition.",
+    "Evaluate limits using factorisation, conjugates and standard trigonometric limits.",
+    "Locate vertical and horizontal asymptotes from limits."
+  ],
+  "duplicateType": 1,
+  "visualType": "limit",
+  "topicSlug": "limits",
+  "numericals": [
+    "**1. [Idea: the denominator's limit does not exist, so the limit cannot either]** Determine $\\lim_{x \\to 0}\\dfrac{x^2}{2x^2 + \\sin^2(1/x)}$.\n\n**Solution:** Substitute: the numerator tends to $0$ and the denominator oscillates, so the form is not even $\\frac00$ and L'HÃ´pital is unavailable. Divide by $x^2$:$\n\\dfrac{1}{2 + \\left(\\frac{\\sin(1/x)}{x}\\right)^2}$. Put $u = 1/x$, so $u \\to \\infty$ and the squared term becomes $u^2\\sin^2 u$.\n\n**Examine two sequences:**$^{\\bullet}$ $x_n = \\frac{1}{n\\pi}$ gives $\\sin u = 0$, so the fraction is exactly $\\frac12$.$^{\\bullet}$ $y_n = \\frac{1}{\\frac\\pi2 + 2n\\pi}$ gives $|\\sin u| = 1$, so the fraction is $\\dfrac{1}{2+y_n^2} \\to 0$.\n\nSince the two sequences give different values, **the limit does not exist**.\n\n**Answer:** DNE. **This is the concept the question tests** â€” students who see $\\frac00$ and reach for L'HÃ´pital get a wrong answer.",
+    "**2. [Idea: repeated L'HÃ´pital, one application per order of vanishing]** Evaluate $\\lim_{x \\to 0}\\dfrac{x - \\sin x}{x^3}$.\n\n**Solution:** Direct substitution gives $\\frac00$. The numerator vanishes to **third order** because $x - \\sin x$ starts with the $x^3$ term, so exactly three applications are needed.$^{\\bullet}$ 1st: $\\lim\\dfrac{1 - \\cos x}{3x^2}$ â€” still $\\frac00$.$^{\\bullet}$ 2nd: $\\lim\\dfrac{\\sin x}{6x}$ â€” still $\\frac00$.$^{\\bullet}$ 3rd: $\\lim\\dfrac{\\cos x}{6} = \\frac16$.\n\n**Answer:** $\\frac16$. **Warning:** a fourth application would be differentiating an already non-zero limit, which is meaningless.",
+    "**3. [Idea: substitute $t = 1/x$ to convert an infinity-limit into a zero-limit]** Evaluate $\\lim_{x \\to \\infty} x^3\\left(\\tan^{-1}\\dfrac1x - \\dfrac1x\\right)$.\n\n**Solution:** Naive substitution gives $\\infty^3 \\cdot 0$, so a change of variable is required. Let $t = \\frac1x$, so $t \\to 0$ and $x^3 = \\frac1{t^3}$:$\n\\lim_{t \\to 0}\\dfrac{\\tan^{-1}t - t}{t^3}$, a $\\frac00$ form.\n\nL'HÃ´pital:$\n\\lim_{t \\to 0}\\dfrac{\\frac{1}{1+t^2} - 1}{3t^2} = \\lim_{t \\to 0}\\dfrac{\\frac{1-(1+t^2)}{1+t^2}}{3t^2} = \\lim_{t \\to 0}\\dfrac{-t^2}{3t^2(1+t^2)} = -\\lim_{t\\to0}\\dfrac{1}{3(1+t^2)}$.\n\n**Answer:** $-\\frac13$. **Check:** $\\tan^{-1}t = t - \\frac{t^3}{3} + \\cdots$, so the difference is $-\\frac{t^3}{3}$ and multiplying by $x^3=\\frac1{t^3}$ indeed gives $-\\frac13$.",
+    "**4. [Idea: the $1^\\infty$ family with a trigonometric inner function]** Evaluate $\\lim_{x \\to 0}\\left(1+\\sin x\\right)^{\\frac{1}{\\sin x}}$.\n\n**Solution:** Let $y = \\left(1+\\sin x\\right)^{1/\\sin x}$ and take logarithms:$\n\\ln y = \\dfrac{\\ln(1+\\sin x)}{\\sin x}$, which is $\\frac00$.\n\nL'HÃ´pital:$\n\\lim_{x\\to0}\\dfrac{\\frac{\\cos x}{1+\\sin x}}{\\cos x} = \\lim_{x\\to0}\\dfrac{1}{1+\\sin x} = 1$.\n\nSo $\\ln y \\to 1$, hence $y \\to e$.\n\n**Answer:** $e$. **Check:** this is the general identity $\\lim_{u\\to0}(1+u)^{1/u}=e$ with $u = \\sin x$.",
+    "**5. [Idea: the standard limit $\\lim\\frac{e^u-1}{u}=1$ does all the work]** Evaluate $\\lim_{x \\to 0}\\dfrac{2^{\\sin^2 x} - 1}{x^2}$.\n\n**Solution:** The form is $\\frac00$. Direct differentiation is circular, and a squeeze using $-x^2 \\le \\sin^2x \\le x^2$ only bounds the expression by $\\frac{2^{x^2}-1}{x^2}$, which tends to $\\ln 2$ â€” **a non-zero bound proves nothing**.\n\nConvert the base instead: $2^{\\sin^2x} = e^{\\sin^2x \\ln 2}$. Set $u = \\sin^2 x\\,\\ln 2$, so $u \\to 0$, and factor the expression into three pieces each with a known limit:$\n\\lim_{x\\to0}\\underbrace{\\frac{e^u-1}{u}}_{\\to\\,1}\\cdot\\underbrace{\\frac{u}{\\sin^2x}}_{\\to\\,\\ln2}\\cdot\\underbrace{\\frac{\\sin^2x}{x^2}}_{\\to\\,1}$.\n\n**Answer:** $1 \\times \\ln 2 \\times 1 = \\ln 2$. **Lesson:** when a squeeze bound tends to a non-zero constant, switch to factorisation.",
+    "**6. [Idea: chain an unknown function's limit through a rationalising identity]** Given $\\lim_{x \\to 2}\\dfrac{f(x)-f(2)}{x-2} = 3$ and $f(2) = 6$, evaluate $\\lim_{x \\to 2}\\dfrac{f^2(x) - 36}{x^2-4}$.\n\n**Solution:** Direct substitution gives $\\frac00$ and nothing can be computed without more information, so factor both sides:$^{\\bullet}$ Numerator: $f^2(x)-36 = \\left(f(x)-f(2)\\right)\\left(f(x)+f(2)\\right)$ since $36 = f^2(2)$.$^{\\bullet}$ Denominator: $x^2-4 = (x-2)(x+2)$.\n\nThen$\n\\lim_{x\\to2}\\dfrac{f(x)-f(2)}{x-2}\\cdot\\dfrac{f(x)+f(2)}{x+2} = 3 \\cdot \\dfrac{6+6}{2+2} = 3 \\cdot 3$.\n\n**Answer:** $9$."
+  ],
+  "mindmap": {
+    "centralConcept": "Limits â€” the value a function approaches",
+    "branches": [
+      {
+        "topic": "Level 1 â€” Foundation: the idea",
+        "subtopics": [
+          {
+            "name": "Definition",
+            "points": [
+              "The limit of f(x) as x tends to a is L if f(x) gets arbitrarily close to L as x approaches a",
+              "x approaches a but never needs to equal a",
+              "The function may be undefined at a and still have a limit there"
+            ]
+          },
+          {
+            "name": "One-sided limits",
+            "points": [
+              "Left-hand limit uses x approaching from below a",
+              "Right-hand limit uses x approaching from above a",
+              "The two-sided limit exists only if both one-sided limits exist and are equal"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "Level 2 â€” Core: evaluating limits",
+        "subtopics": [
+          {
+            "name": "Algebraic methods",
+            "points": [
+              "Direct substitution first â€” if it gives a finite value, that is the limit",
+              "Factorisation and cancellation for 0/0 forms",
+              "Rationalisation for limits involving square roots"
+            ]
+          },
+          {
+            "name": "Standard limits",
+            "points": [
+              "lim (x to 0) sin x / x = 1",
+              "lim (x to 0) (e^x - 1)/x = 1 and lim (x to 0) log(1+x)/x = 1",
+              "lim (x to 0) (a^x - 1)/x = log a"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "Level 3 â€” Upgraded: indeterminate forms and techniques",
+        "subtopics": [
+          {
+            "name": "The seven indeterminate forms",
+            "points": [
+              "0/0, infinity/infinity, 0 x infinity, infinity - infinity",
+              "1^infinity, 0^0, infinity^0",
+              "Each requires a specific technique, not substitution"
+            ]
+          },
+          {
+            "name": "Advanced tools",
+            "points": [
+              "L'Hopital's rule for 0/0 and infinity/infinity forms",
+              "Expansion (Taylor or binomial) for small x",
+              "For 1^infinity use the exponential limit form: take log first"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "Exam traps",
+        "subtopics": [
+          {
+            "name": "Frequently missed",
+            "points": [
+              "A limit existing does not mean the function is continuous there",
+              "Left and right limits must agree â€” checking only one is the commonest error",
+              "Do not apply L'Hopital's rule before confirming the form is indeterminate"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction â€” The Introductory Limits Drill\n\nThis canonical is the **introductory limits drill**: first-contact problems that build the substitution-then-transform reflex gently, mirroring the parent limit-system canonical's opening. The drill's discipline is the four-line rhythm done slowly and completely.",
+      "## 2. Theorem Mirror â€” The Starter Kit\n\n- **Substitution:** licensed wherever the function is continuous â€” polynomials, roots at interior points, |x|, rational functions off zeros.\n- **0/0 recognition:** substitute first; a 0/0 result is the signal to transform, never a verdict.\n- **Basic transforms:** difference of squares/cubes factoring; single conjugate; the two simplest stars (sin u/u â†’ 1, (eáµ˜âˆ’1)/u â†’ 1).\n- **The rhythm:** form âŸ¹ transform âŸ¹ licence âŸ¹ value.",
+      "## 3. Deep Conceptual â€” Why Beginners Must Write All Four Lines\n\n- The four-line rhythm is **training wheels for the theorems**: the form line practices diagnosis, the transform line practices identities, the licence line practices the x â‰  a justification, the value line practices continuity-licensed substitution. Skipping lines skips the theorems.\n- **The licence line is where understanding lives:** \"for x â‰  2\" is the entire reason cancellation is legal â€” the limit's excluded point is what makes the rewritten expression equivalent *for the limit's purposes*. Students who internalise this line have internalised the definition.\n- **Slow drills build the cross-check reflex:** verifying (xÂ² âˆ’ 9)/(x âˆ’ 3) â†’ 6 against the star naâ¿â»Â¹ = 2Â·3 costs one line and builds the habit that later saves marks on harder problems.",
+      "## 4. Deep Conceptual â€” The First Contact With \"Approach\"\n\n- Introductory drills should be *narrated*: at x = 2.9, 2.99, 2.999 the function reads 5.9, 5.99, 5.999 â€” the approach is visible numerically before it is formal. The numeric preview (f(a Â± h) for small h) is the bridge from intuition to definition, and it doubles as an error-catching cross-check.\n- **Value vs limit, first taste:** f(2) undefined next to lim = 6 is the subject's first surprise; the drill's job is to make the surprise familiar â€” the road and the destination sign are different objects.",
+      "## 5. Worked Example Types\n\n- **Type A â€” pure substitution:** polynomials and continuous pieces; cite continuity.\n- **Type B â€” first 0/0:** difference of squares, cancel, substitute, star-check.\n- **Type C â€” first conjugate:** single radical, one multiplication, one cancellation.\n- **Type D â€” numeric preview:** table the approach, then confirm algebraically.",
+      "## 6. Common Confusions\n\n**\"0/0 means the limit is 0\":** it means transform â€” the answer could be anything. **\"Cancelling changes the function\":** only at the excluded point, which the limit never visits.",
+      "**Limit intuition â€” the classified behaviours near a point**\n\n| Behaviour near a | Limit verdict | Graph signature |\n|---|---|---|\n| Values settle on one number | Limit = that number | Smooth approach from both sides |\n| Left and right settle differently | Limit DNE | Step in the graph |\n| Values grow without bound | Infinite limit | Vertical asymptote |\n| Values never settle | DNE (oscillation) | Fury near the point |"
+    ],
+    "keyPoints": [
+      "Starter kit: substitution where continuous; 0/0 as the transform signal; difference-of-powers factoring; single conjugate; first stars sin u/u and (e^u-1)/u. Four-line rhythm: form, transform, licence, value - each line is a theorem. Numeric preview (f(a +- h)) bridges intuition and definition and doubles as a cross-check."
+    ],
+    "importantConcepts": [
+      "The licence line (\"for x != a\") is where the definition is understood - the excluded point makes cancellation legal."
+    ],
+    "examples": [
+      "***The numeric preview*** - f(2.9), f(2.99), f(2.999) reading 5.9, 5.99, 5.999 previews lim = 6 before any algebra."
+    ],
+    "universalFacts": [
+      "Every hard limit technique is a faster version of a rhythm learned on these starter problems."
+    ],
+    "importantStatements": [
+      "0/0 is a signal to transform, never a verdict."
+    ],
+    "importantNotes": [
+      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+    ],
+    "examShortTricks": [
+      "Write all four lines even when the algebra is easy - the rhythm is the marks."
+    ],
+    "examNotes": [
+      "Preview numerically when unsure: f(a + 0.01) and f(a - 0.01) bracket the answer."
+    ],
+    "formulas": [
+      "- xÂ² âˆ’ aÂ² = (x âˆ’ a)(x + a); xÂ³ âˆ’ aÂ³ = (x âˆ’ a)(xÂ² + ax + aÂ²)\n- sin u/u â†’ 1; (eáµ˜ âˆ’ 1)/u â†’ 1 (u â†’ 0)"
+    ],
+    "practice": [
+      "Evaluate lim_{xâ†’7} (2x âˆ’ 3) and cite the theorem.",
+      "Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with all four lines.",
+      "Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (4m): Evaluate lim_{xâ†’7} (2x âˆ’ 3), citing the theorem.** â€” **Theorem:** every polynomial is continuous on â„ âŸ¹ lim_{xâ†’a} P(x) = P(a) â€” direct substitution licensed. **Value:** 2(7) âˆ’ 3 = **11**. **Deep point:** \"just plug in\" is the continuity theorem in action; naming it converts a habit into a justification, and the same licence covers roots and |x| at interior points of their domains.",
+      "**NEB-style (5m): Evaluate lim_{xâ†’1} (xÂ² âˆ’ 1)/(x âˆ’ 1) with the four-line rhythm.** â€” **Form:** (1 âˆ’ 1)/0 = **0/0** â€” indeterminate, transform required. **Transform:** xÂ² âˆ’ 1 = (x âˆ’ 1)(x + 1) âŸ¹ expression = x + 1 for x â‰  1. **Licence:** the cancellation is valid for x â‰  1 â€” exactly the punctured neighbourhood the limit reads. **Value:** 1 + 1 = **2**. **Cross-check:** the star gives 2Â·1 = 2 âœ“. **Deep point:** the form line diagnosed, the transform line cured, the licence line justified, the value line finished â€” four theorems, four lines, one habit.",
+      "**NEB-style (5m): Evaluate lim_{hâ†’0} ((2 + h)Â² âˆ’ 4)/h and connect the answer to a derivative.** â€” **Form:** (4 âˆ’ 4)/0 = **0/0** âœ“. **Transform:** (2 + h)Â² âˆ’ 4 = 4 + 4h + hÂ² âˆ’ 4 = h(4 + h) âŸ¹ expression = 4 + h for h â‰  0. **Value:** lim = **4**. **Connection:** this is exactly the difference quotient [f(2+h) âˆ’ f(2)]/h for f(x) = xÂ² â€” the limit **is** fâ€²(2) = 4, the derivative met later as the slope of the tangent. **Deep point:** the introductory drill's h-form is the derivative's native habitat â€” every first-principles derivative is this rhythm with f's algebra substituted in; the limits unit and the derivative unit are one continuous story.",
+      "**NEB-style (6m): For f(x) = (xÂ³ âˆ’ 1)/(x âˆ’ 1), make a numeric preview table near x = 1, state the limit, and verify algebraically.** â€” **Preview:** f(0.9) = (0.729 âˆ’ 1)/(âˆ’0.1) = 2.71; f(0.99) = (0.970299 âˆ’ 1)/(âˆ’0.01) = 2.9701; f(1.01) = (1.030301 âˆ’ 1)/(0.01) = 3.0301 âŸ¹ the values bracket **3** from both sides. **Algebraic:** xÂ³ âˆ’ 1 = (x âˆ’ 1)(xÂ² + x + 1) âŸ¹ expression = xÂ² + x + 1 for x â‰  1 âŸ¹ limit = 1 + 1 + 1 = **3** âœ“ â€” matching the preview. **Deep point:** the numeric preview is a legitimate cross-check â€” it catches sign slips and wrong-factor errors before they reach the answer line, and it makes \"approach\" tangible: the function is *heading* to 3 through values it never needs to reach."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(xâ†’2) (xÂ² âˆ’ 4)/(x âˆ’ 2).",
+      "steps": [
+        "0/0 form â€” factor the numerator",
+        "(xâˆ’2)(x+2)/(xâˆ’2) â†’ x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(xâ†’0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u â†’ 1",
+        "Write as 3Â·(sin 3x)/(3x)",
+        "u = 3x â†’ 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(xâ†’âˆž) (3xÂ² + 2x)/(5xÂ² âˆ’ 1).",
+      "steps": [
+        "Divide by xÂ² (highest power)",
+        "(3 + 2/x)/(5 âˆ’ 1/xÂ²)",
+        "x â†’ âˆž kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
+      "options": [
+        "Undefined",
+        "0",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "explanation": "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
+    },
+    {
+      "question": "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "The two-sided limit exists precisely because the one-sided limits agree."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
+      "options": [
+        "1",
+        "$\\frac{\\pi}{180}$",
+        "$\\frac{180}{\\pi}$",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    }
+  ]
 }

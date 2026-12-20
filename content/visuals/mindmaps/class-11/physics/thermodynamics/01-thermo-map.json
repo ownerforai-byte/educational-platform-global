@@ -13,5 +13,67 @@
     "  - Cycles",
     "    - Carnot → most efficient",
     "    - Refrigerator → reverse cycle"
-  ]
+  ],
+  "root": {
+    "id": "root",
+    "label": "Thermodynamics Concept Map",
+    "children": [
+      {
+        "id": "n-1",
+        "label": "Thermodynamics",
+        "children": [
+          {
+            "id": "n-2",
+            "label": "Laws",
+            "children": [
+              {
+                "id": "n-3",
+                "label": "Zeroth law → temperature"
+              },
+              {
+                "id": "n-4",
+                "label": "First law → internal energy"
+              },
+              {
+                "id": "n-5",
+                "label": "Second law → entropy"
+              }
+            ]
+          },
+          {
+            "id": "n-6",
+            "label": "Processes",
+            "children": [
+              {
+                "id": "n-7",
+                "label": "Isothermal → constant T"
+              },
+              {
+                "id": "n-8",
+                "label": "Adiabatic → Q = 0"
+              },
+              {
+                "id": "n-9",
+                "label": "Isochoric → constant V"
+              }
+            ]
+          },
+          {
+            "id": "n-10",
+            "label": "Cycles",
+            "children": [
+              {
+                "id": "n-11",
+                "label": "Carnot → most efficient"
+              },
+              {
+                "id": "n-12",
+                "label": "Refrigerator → reverse cycle"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

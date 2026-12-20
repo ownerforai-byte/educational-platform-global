@@ -7,7 +7,7 @@
   "notes": [
     "Electric charge is a fundamental, quantized ($q = ne$), and conserved property of matter. Objects can be charged by triboelectric friction, conduction, or…",
     "**Electric Charge & Elementary Charge:** Electric charge is an intrinsic physical property of elementary matter that governs all electromagnetic interactions.…",
-    "**Quantization of Charge:** Electric charge is not continuous; it exists only in discrete integral multiples of the elementary electronic charge: $q = \\pm n…"
+    "**Quantization of Charge:** Electric charge is not continuous; it exists only in discrete integral multiples of the elementary electronic charge: $q = \\pm n$…"
   ],
   "uiConfig": {
     "allowZoom": true,
@@ -140,10 +140,10 @@
             "name": "Formulas & relations",
             "points": [
               "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
-              "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} =…",
-              "Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} =…",
+              "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} =$…",
+              "Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} =$…",
               "Principle of Superposition: $\\vec{F}_{net} = \\sum_{i=1}^N \\vec{F}_i$",
-              "Proportionality constant in vacuum: $k = \\frac{1}{4\\pi\\varepsilon_0} \\approx 8.99 \\times…"
+              "Proportionality constant in vacuum: $k = \\frac{1}{4\\pi\\varepsilon_0} \\approx 8.99 \\times$…"
             ]
           },
           {
@@ -189,6 +189,398 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Coulomb's law: force between two point charges\" as one blob → ✅ split into: coulomb's law: force…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-electric-charges-3258",
+    "label": "ELECTRIC CHARGES",
+    "children": [
+      {
+        "id": "mm-electric-charges-and-charging-by-induction-3198",
+        "label": "Electric Charges and Charging by Induction",
+        "children": [
+          {
+            "id": "mm-key-points-3178",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electric-charge-is-quantized-in-integral-multipl-3173",
+                "label": "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$."
+              },
+              {
+                "id": "mm-charge-is-an-isolated-invariant-scalar-conserved-3174",
+                "label": "Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions."
+              },
+              {
+                "id": "mm-induction-charges-a-conductor-with-the-sign-oppo-3175",
+                "label": "Induction charges a conductor with the sign opposite to that of the inducing charged body without contact…"
+              },
+              {
+                "id": "mm-grounding-neutralizes-electrostatic-potential-by-3176",
+                "label": "Grounding neutralizes electrostatic potential by allowing electron exchange with Earth's infinite charge…"
+              },
+              {
+                "id": "mm-electrostatic-attraction-occurs-between-unlike-c-3177",
+                "label": "Electrostatic attraction occurs between unlike charges and between any charged body and a neutral conductor…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3183",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-quantization-of-electric-charge-q-pm-n-e-quad-n--3179",
+                "label": "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$"
+              },
+              {
+                "id": "mm-conservation-of-electric-charge-sum-q-text-initi-3180",
+                "label": "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$"
+              },
+              {
+                "id": "mm-charge-sharing-between-identical-conducting-sphe-3181",
+                "label": "Charge sharing between identical conducting spheres in contact: $q' = \\frac{q_1 + q_2}{2}$"
+              },
+              {
+                "id": "mm-fractional-quark-composition-of-nucleon-p-uud-1e-3182",
+                "label": "Fractional quark composition of nucleon: $p = uud \\; (+1e), \\quad n = udd \\; (0)$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3187",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-electric-charge-is-quantized-meaning-3184",
+                "label": "Statement 1: Electric charge is quantized, meaning it exists only in integral multiples of the fundamental…"
+              },
+              {
+                "id": "mm-statement-2-the-total-electric-charge-of-an-isol-3185",
+                "label": "Statement 2: The total electric charge of an isolated system remains constant over time regardless of…"
+              },
+              {
+                "id": "mm-statement-3-electrostatic-induction-allows-charg-3186",
+                "label": "Statement 3: Electrostatic induction allows charging a conductor with a sign opposite to that of the…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3193",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-explaining-the-four-steps-of-charging-a-sphere-b-3188",
+                "label": "Explaining the four steps of charging a sphere by induction with neatly labeled diagrams is a frequent…"
+              },
+              {
+                "id": "mm-quantization-check-divide-given-charge-q-by-1-6--3189",
+                "label": "Quantization check: divide given charge Q by 1.6 × 10⁻¹⁹ C; if n is not an integer, the charge is physically…"
+              },
+              {
+                "id": "mm-induction-charge-sign-induced-net-charge-on-cond-3190",
+                "label": "Induction charge sign: Induced net charge on conductor is ALWAYS opposite to the sign of the inducing rod."
+              },
+              {
+                "id": "mm-identical-spheres-contact-trick-touching-identic-3191",
+                "label": "Identical spheres contact trick: Touching identical spheres of charges q₁ and q₂ redistributes charge…"
+              },
+              {
+                "id": "mm-remember-that-in-conductors-only-negative-charge-3192",
+                "label": "Remember that in conductors, only negative charges (free conduction electrons) physically move; positive…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3197",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thinking-induction-creates-new-charge-induction--3194",
+                "label": "Thinking induction creates new charge: Induction does not generate charge from nothing; it redistributes…"
+              },
+              {
+                "id": "mm-believing-grounding-always-pulls-electrons-down--3195",
+                "label": "Believing grounding always pulls electrons down to Earth: If a positively charged rod is inducing negative…"
+              },
+              {
+                "id": "mm-assuming-insulators-can-be-charged-permanently-b-3196",
+                "label": "Assuming insulators can be charged permanently by induction: Only materials with delocalized mobile charges…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-electric-charges-3214",
+        "label": "Electric charges",
+        "children": [
+          {
+            "id": "mm-key-points-3204",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electric-charges-3199",
+                "label": "• Electric charges"
+              },
+              {
+                "id": "mm-scope-electric-charges-electric-charges-physics--3200",
+                "label": "Scope. Electric charges — Electric Charges, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-electric-charges-one-worke-3201",
+                "label": "Tested. define it · list: electric charges · one worked example · one misconception each."
+              },
+              {
+                "id": "mm-fact-coulomb-f-1-4-q-q-r-electric-field-e-f-q-kq-3202",
+                "label": "Fact. Coulomb: F = (1/4πε₀)·q₁q₂/r². Electric field E = F/q = kq/r²; for a line/dipole use superposition."
+              },
+              {
+                "id": "mm-fact-gauss-s-law-e-da-q-enc-powerful-for-spheric-3203",
+                "label": "Fact. Gauss's law: ∮E·dA = Q_enc/ε₀ — powerful for spherical/cylindrical/planar symmetry."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3209",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-f-k-q-q-r-3205",
+                "label": "F = k q₁q₂/r²"
+              },
+              {
+                "id": "mm-e-f-q-3206",
+                "label": "E = F/q"
+              },
+              {
+                "id": "mm-e-da-q-3207",
+                "label": "∮E·dA = Q/ε₀"
+              },
+              {
+                "id": "mm-v-kq-r-3208",
+                "label": "V = kq/r"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3213",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-electric-charges-as-one-blob-split-into-el-3210",
+                "label": "❌ treat \"Electric charges\" as one blob → ✅ split into: electric charges."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3211",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3212",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-charging-by-induction-3223",
+        "label": "Charging by induction",
+        "children": [
+          {
+            "id": "mm-key-points-3218",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-charging-by-induction-3215",
+                "label": "• Charging by induction"
+              },
+              {
+                "id": "mm-scope-charging-by-induction-electric-charges-phy-3216",
+                "label": "Scope. Charging by induction — Electric Charges, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-charging-by-induction-one--3217",
+                "label": "Tested. define it · list: charging by induction · one worked example · one misconception each."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3220",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-charging-by-induction-sta-3219",
+                "label": "Governing equation for \"Charging by induction\" — state with units, then use in one numerical."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3222",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-charging-by-induction-as-one-blob-split-in-3221",
+                "label": "❌ treat \"Charging by induction\" as one blob → ✅ split into: charging by induction."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-coulomb-s-law-and-force-between-multiple-charges-3250",
+        "label": "Coulomb's Law and Force Between Multiple Charges",
+        "children": [
+          {
+            "id": "mm-key-points-3229",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-coulomb-s-law-is-an-inverse-square-central-force-3224",
+                "label": "Coulomb's law is an inverse-square central force acting along the line connecting two stationary point…"
+              },
+              {
+                "id": "mm-vector-formulation-demonstrates-mutual-symmetry--3225",
+                "label": "Vector formulation demonstrates mutual symmetry: $\\vec{F}_{12} = -\\vec{F}_{21}$, fulfilling Newton's third…"
+              },
+              {
+                "id": "mm-presence-of-a-dielectric-medium-with-relative-pe-3226",
+                "label": "Presence of a dielectric medium with relative permittivity $\\kappa > 1$ reduces electrostatic force by a…"
+              },
+              {
+                "id": "mm-the-principle-of-superposition-allows-independen-3227",
+                "label": "The principle of superposition allows independent pairwise summation of forces in multi-charge configurations."
+              },
+              {
+                "id": "mm-earnshaw-s-theorem-establishes-that-stable-elect-3228",
+                "label": "Earnshaw's theorem establishes that stable electrostatic equilibrium of stationary point charges is…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3235",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-coulomb-s-law-magnitude-f-frac-1-4-pi-varepsilon-3230",
+                "label": "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$"
+              },
+              {
+                "id": "mm-coulomb-s-law-vector-form-vec-f-12-frac-1-4-pi-v-3231",
+                "label": "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} =$…"
+              },
+              {
+                "id": "mm-force-in-dielectric-medium-f-m-frac-f-0-varepsil-3232",
+                "label": "Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} =$…"
+              },
+              {
+                "id": "mm-principle-of-superposition-vec-f-net-sum-i-1-n-v-3233",
+                "label": "Principle of Superposition: $\\vec{F}_{net} = \\sum_{i=1}^N \\vec{F}_i$"
+              },
+              {
+                "id": "mm-proportionality-constant-in-vacuum-k-frac-1-4-pi-3234",
+                "label": "Proportionality constant in vacuum: $k = \\frac{1}{4\\pi\\varepsilon_0} \\approx 8.99 \\times$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3239",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-electrostatic-force-between-two--3236",
+                "label": "Statement 1: The electrostatic force between two stationary point charges varies inversely with the square…"
+              },
+              {
+                "id": "mm-statement-2-electrostatic-forces-are-central-for-3237",
+                "label": "Statement 2: Electrostatic forces are central forces acting strictly along the straight line joining the…"
+              },
+              {
+                "id": "mm-statement-3-electrostatic-forces-satisfy-newton--3238",
+                "label": "Statement 3: Electrostatic forces satisfy Newton's third law: the force on charge 1 by charge 2 is equal in…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3245",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-state-coulomb-s-law-in-vector-form-and-derive-th-3240",
+                "label": "State Coulomb's law in vector form and derive the condition for third charge equilibrium along a line…"
+              },
+              {
+                "id": "mm-equilibrium-between-like-charges-q-and-q-at-dist-3241",
+                "label": "Equilibrium between like charges q₁ and q₂ at distance L: Third charge of opposite sign placed at x = L /…"
+              },
+              {
+                "id": "mm-ratio-of-forces-in-dielectric-medium-f-air-f-med-3242",
+                "label": "Ratio of forces in dielectric medium: F_air / F_medium = κ."
+              },
+              {
+                "id": "mm-two-identical-charges-in-symmetrical-polygons-ne-3243",
+                "label": "Two identical charges in symmetrical polygons: Net electrostatic force at the geometric center of any…"
+              },
+              {
+                "id": "mm-remember-that-the-permittivity-of-free-space-has-3244",
+                "label": "Remember that the permittivity of free space ε₀ has SI units of C²/(N·m²) or F/m, with value 8.854 × 10⁻¹²…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3249",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-adding-electrostatic-forces-as-scalar-algebraic--3246",
+                "label": "Adding electrostatic forces as scalar algebraic quantities: Electric forces are vectors! When calculating…"
+              },
+              {
+                "id": "mm-ignoring-the-medium-s-dielectric-screening-in-wa-3247",
+                "label": "Ignoring the medium's dielectric screening: In water ($\\kappa \\approx 80$), the electrostatic force between…"
+              },
+              {
+                "id": "mm-applying-coulomb-s-law-to-extended-charge-distri-3248",
+                "label": "Applying Coulomb's law to extended charge distributions at close range: Coulomb's inverse-square formula…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-coulomb-s-law-force-between-two-point-charges-3257",
+        "label": "Coulomb's law: force between two point charges",
+        "children": [
+          {
+            "id": "mm-key-points-3254",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-coulomb-s-law-force-between-two-point-charges-3251",
+                "label": "• Coulomb's law: force between two point charges"
+              },
+              {
+                "id": "mm-scope-coulomb-s-law-force-between-two-point-char-3252",
+                "label": "Scope. Coulomb's law: force between two point charges — Electric Charges, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-coulomb-s-law-force-betwee-3253",
+                "label": "Tested. define it · list: coulomb's law: force between two point charges · one worked example · one…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3256",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-coulomb-s-law-force-between-two-point-char-3255",
+                "label": "❌ treat \"Coulomb's law: force between two point charges\" as one blob → ✅ split into: coulomb's law: force…"
+              }
             ]
           }
         ]

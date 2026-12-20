@@ -36,7 +36,7 @@
               "Sum/difference: $\\Delta Z = \\Delta A + \\Delta B$ (absolute errors add)",
               "Product/quotient: $\\frac{\\Delta Z}{Z} = \\frac{\\Delta A}{A} + \\frac{\\Delta B}{B}$ (relative errors add)",
               "Power rule: $Z = A^n \\Rightarrow \\frac{\\Delta Z}{Z} = n\\,\\frac{\\Delta A}{A}$",
-              "Pendulum example: $g = \\frac{4\\pi^2 L}{T^2} \\Rightarrow \\frac{\\Delta g}{g} = \\frac{\\Delta L}{L} +…"
+              "Pendulum example: $g = \\frac{4\\pi^2 L}{T^2} \\Rightarrow \\frac{\\Delta g}{g} = \\frac{\\Delta L}{L} +$…"
             ]
           },
           {
@@ -87,7 +87,7 @@
               "Work/Energy/Torque: $[ML^2T^{-2}]$",
               "Power: $[ML^2T^{-3}]$; Pressure/Stress/Energy density: $[ML^{-1}T^{-2}]$",
               "Gravitational constant: $[G] = [M^{-1}L^3T^{-2}]$; Planck constant: $[h] = [ML^2T^{-1}]$",
-              "Unit conversion: $n_2 = n_1 \\left(\\ rac{M_1}{M_2}\\ ight)^a\\left(\\ rac{L_1}{L_2}\\ ight)^b\\left(\\…"
+              "Unit conversion: $n_2 = n_1 \\left(\\ rac{M_1}{M_2}\\ ight)^a\\right)$…"
             ]
           },
           {
@@ -114,6 +114,252 @@
               "❌ 'If an equation is dimensionally correct, it is physically correct.' ✅ Homogeneity is a necessary but not…",
               "❌ 'Dimensional formula and dimensional equation are the same.' ✅ The formula is $[F] = [MLT^{-2}]$; the…",
               "❌ 'Angle has units but no dimensions, so it is not a physical quantity.' ✅ Angle is a dimensionless…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-physical-quantities-3892",
+    "label": "PHYSICAL QUANTITIES",
+    "children": [
+      {
+        "id": "mm-precision-and-significant-figures-3864",
+        "label": "Precision and Significant Figures",
+        "children": [
+          {
+            "id": "mm-key-points-3843",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-significant-figures-express-the-precision-of-a-m-3838",
+                "label": "Significant figures express the precision of a MEASUREMENT, not of a pure number — a counted quantity like…"
+              },
+              {
+                "id": "mm-multiplication-division-fewest-significant-figur-3839",
+                "label": "Multiplication/division → fewest significant figures; addition/subtraction → fewest decimal places."
+              },
+              {
+                "id": "mm-leading-zeros-never-count-captive-zeros-always-c-3840",
+                "label": "Leading zeros never count; captive zeros always count; trailing zeros count only after a decimal point."
+              },
+              {
+                "id": "mm-uncertainty-of-a-reading-is-normally-half-the-le-3841",
+                "label": "Uncertainty of a reading is normally ± half the least count of the instrument."
+              },
+              {
+                "id": "mm-relative-errors-add-in-products-and-are-multipli-3842",
+                "label": "Relative errors add in products and are multiplied by the power for $A^n$ — highest-power quantities…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3849",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-percentage-uncertainty-text-uncertainty-frac-del-3844",
+                "label": "Percentage uncertainty: $\\%\\,\\text{uncertainty} = \\frac{\\Delta x}{x} \\times 100\\%$"
+              },
+              {
+                "id": "mm-sum-difference-delta-z-delta-a-delta-b-absolute--3845",
+                "label": "Sum/difference: $\\Delta Z = \\Delta A + \\Delta B$ (absolute errors add)"
+              },
+              {
+                "id": "mm-product-quotient-frac-delta-z-z-frac-delta-a-a-f-3846",
+                "label": "Product/quotient: $\\frac{\\Delta Z}{Z} = \\frac{\\Delta A}{A} + \\frac{\\Delta B}{B}$ (relative errors add)"
+              },
+              {
+                "id": "mm-power-rule-z-a-n-rightarrow-frac-delta-z-z-n-fra-3847",
+                "label": "Power rule: $Z = A^n \\Rightarrow \\frac{\\Delta Z}{Z} = n\\,\\frac{\\Delta A}{A}$"
+              },
+              {
+                "id": "mm-pendulum-example-g-frac-4-pi-2-l-t-2-rightarrow--3848",
+                "label": "Pendulum example: $g = \\frac{4\\pi^2 L}{T^2} \\Rightarrow \\frac{\\Delta g}{g} = \\frac{\\Delta L}{L} +$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3853",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-a-measurement-is-meaningful-only-whe-3850",
+                "label": "Statement 1: A measurement is meaningful only when stated with its uncertainty — a bare number is an…"
+              },
+              {
+                "id": "mm-statement-2-in-multiplication-and-division-the-r-3851",
+                "label": "Statement 2: In multiplication and division, the result cannot have more significant figures than the least…"
+              },
+              {
+                "id": "mm-statement-3-in-addition-and-subtraction-the-resu-3852",
+                "label": "Statement 3: In addition and subtraction, the result cannot be more precise (more decimal places) than the…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3859",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-neb-frequently-asks-1-mark-questions--3854",
+                "label": "Exam Tip 1: NEB frequently asks 1-mark questions on counting significant figures and 2-3 mark questions on…"
+              },
+              {
+                "id": "mm-exam-tip-2-in-practical-exams-quoting-a-result-b-3855",
+                "label": "Exam Tip 2: In practical exams, quoting a result beyond the instrument's least count loses marks — always…"
+              },
+              {
+                "id": "mm-exam-tip-3-when-a-question-gives-data-like-2-0-0-3856",
+                "label": "Exam Tip 3: When a question gives data like (2.0 ± 0.1) and (3.45 ± 0.02), compute the value first, then add…"
+              },
+              {
+                "id": "mm-trick-1-underline-the-significant-figures-of-eve-3857",
+                "label": "Trick 1: Underline the significant figures of EVERY given value before starting a numerical — the smallest…"
+              },
+              {
+                "id": "mm-trick-2-for-which-reading-is-more-precise-mcqs-c-3858",
+                "label": "Trick 2: For 'which reading is more precise' MCQs, compare least counts, not decimal places: 0.01 cm…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3863",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-0-00250-has-6-significant-figures-because-it-has-3860",
+                "label": "❌ '0.00250 has 6 significant figures because it has 6 digits.' ✅ Leading zeros only locate the decimal point…"
+              },
+              {
+                "id": "mm-500-has-3-significant-figures-without-a-decimal--3861",
+                "label": "❌ '500 has 3 significant figures.' ✅ Without a decimal point, trailing zeros are ambiguous — 500 could be 1,…"
+              },
+              {
+                "id": "mm-rounding-2-45-to-2-5-because-5-always-rounds-up--3862",
+                "label": "❌ Rounding 2.45 to 2.5 'because 5 always rounds up'. ✅ For an exact 5 with nothing after, round to the…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-dimensions-and-dimensional-analysis-3891",
+        "label": "Dimensions and Dimensional Analysis",
+        "children": [
+          {
+            "id": "mm-key-points-3870",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-dimensional-homogeneity-is-a-necessary-test-of-c-3865",
+                "label": "Dimensional homogeneity is a necessary test of correctness — it can reject an equation but can never fully…"
+              },
+              {
+                "id": "mm-dimensionless-constants-2-e-are-invisible-to-dim-3866",
+                "label": "Dimensionless constants (½, 2π, e) are invisible to dimensional analysis."
+              },
+              {
+                "id": "mm-quantities-with-identical-dimensions-can-still-b-3867",
+                "label": "Quantities with identical dimensions can still be physically different (work vs torque; energy vs moment)."
+              },
+              {
+                "id": "mm-the-powers-method-can-only-solve-for-as-many-unk-3868",
+                "label": "The powers method can only solve for as many unknown exponents as there are independent base dimensions…"
+              },
+              {
+                "id": "mm-angle-radian-and-steradian-are-supplementary-dim-3869",
+                "label": "Angle (radian) and steradian are supplementary, dimensionless $[M^0L^0T^0]$ units."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3876",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-force-f-mlt-2-3871",
+                "label": "Force: $[F] = [MLT^{-2}]$"
+              },
+              {
+                "id": "mm-work-energy-torque-ml-2t-2-3872",
+                "label": "Work/Energy/Torque: $[ML^2T^{-2}]$"
+              },
+              {
+                "id": "mm-power-ml-2t-3-pressure-stress-energy-density-ml--3873",
+                "label": "Power: $[ML^2T^{-3}]$; Pressure/Stress/Energy density: $[ML^{-1}T^{-2}]$"
+              },
+              {
+                "id": "mm-gravitational-constant-g-m-1-l-3t-2-planck-const-3874",
+                "label": "Gravitational constant: $[G] = [M^{-1}L^3T^{-2}]$; Planck constant: $[h] = [ML^2T^{-1}]$"
+              },
+              {
+                "id": "mm-unit-conversion-n-2-n-1-left-rac-m-1-m-2-ight-a--3875",
+                "label": "Unit conversion: $n_2 = n_1 \\left(\\ rac{M_1}{M_2}\\ ight)^a\\right)$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3880",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-dimensions-of-every-term-in-a-ph-3877",
+                "label": "Statement 1: The dimensions of every term in a physically valid equation must be identical (principle of…"
+              },
+              {
+                "id": "mm-statement-2-dimensional-methods-can-determine-th-3878",
+                "label": "Statement 2: Dimensional methods can determine the FORM of a relation but never its dimensionless constants."
+              },
+              {
+                "id": "mm-statement-3-the-numerical-value-of-a-physical-qu-3879",
+                "label": "Statement 3: The numerical value of a physical quantity changes with the unit system, but the quantity…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3886",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-a-2-mark-derivation-by-the-powers-met-3881",
+                "label": "Exam Tip 1: A 2-mark derivation by the powers method (pendulum, string wave, Stokes' law) appears in NEB…"
+              },
+              {
+                "id": "mm-exam-tip-2-always-state-limitations-when-asked-t-3882",
+                "label": "Exam Tip 2: Always state limitations when asked to 'derive and comment' — omitting them costs the last mark."
+              },
+              {
+                "id": "mm-exam-tip-3-for-conversion-numericals-show-n-1-u--3883",
+                "label": "Exam Tip 3: For conversion numericals, show $n_1 u_1 = n_2 u_2$ explicitly; the final factor without working…"
+              },
+              {
+                "id": "mm-trick-1-build-dimensional-formulas-from-known-de-3884",
+                "label": "Trick 1: Build dimensional formulas from known definitions rather than memorising: force = ma, then chain…"
+              },
+              {
+                "id": "mm-trick-2-same-dimensions-pairs-frequently-asked-w-3885",
+                "label": "Trick 2: 'Same dimensions' pairs frequently asked: work–torque–energy; Planck's constant–angular momentum;…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3890",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-if-an-equation-is-dimensionally-correct-it-is-ph-3887",
+                "label": "❌ 'If an equation is dimensionally correct, it is physically correct.' ✅ Homogeneity is a necessary but not…"
+              },
+              {
+                "id": "mm-dimensional-formula-and-dimensional-equation-are-3888",
+                "label": "❌ 'Dimensional formula and dimensional equation are the same.' ✅ The formula is $[F] = [MLT^{-2}]$; the…"
+              },
+              {
+                "id": "mm-angle-has-units-but-no-dimensions-so-it-is-not-a-3889",
+                "label": "❌ 'Angle has units but no dimensions, so it is not a physical quantity.' ✅ Angle is a dimensionless…"
+              }
             ]
           }
         ]

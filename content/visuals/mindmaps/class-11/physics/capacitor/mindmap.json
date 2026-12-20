@@ -60,7 +60,7 @@
             "points": [
               "Thinking $C$ depends on $Q$ or $V$: Although $C = Q/V$, capacitance is an intrinsic geometric and material…",
               "Believing an isolated conductor cannot store charge: An isolated conductor is actually a capacitor whose…",
-              "Confusing plate charge with total capacitor charge: The net charge on a charged capacitor is $+Q + (-Q) =…"
+              "Confusing plate charge with total capacitor charge: The net charge on a charged capacitor is $+Q + (-Q) =$…"
             ]
           }
         ]
@@ -85,7 +85,7 @@
               "Capacitance fully filled with dielectric: $C = \\frac{\\kappa \\varepsilon_0 A}{d} = \\kappa C_0$",
               "Capacitance with partially filled slab: $C = \\frac{\\varepsilon_0 A}{d - t(1 - 1/\\kappa)}$",
               "Capacitance with conducting slab ($t < d$): $C = \\frac{\\varepsilon_0 A}{d - t}$",
-              "Electrostatic force between plates: $F = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2} \\frac{\\varepsilon_0 A…"
+              "Electrostatic force between plates: $F = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2}$…"
             ]
           },
           {
@@ -159,8 +159,8 @@
           {
             "name": "Common misconceptions",
             "points": [
-              "Confusing series/parallel capacitor rules with resistor rules: Capacitors add directly in parallel ($C_p =…",
-              "Assuming energy is conserved during charge sharing: While total charge is strictly conserved ($sum Q_i =…",
+              "Confusing series/parallel capacitor rules with resistor rules: Capacitors add directly in parallel ($C_p =$…",
+              "Assuming energy is conserved during charge sharing: While total charge is strictly conserved ($sum Q_i =$…",
               "Incorrect polarity connection: If opposite-polarity terminals are joined (positive of $C_1$ to negative of…"
             ]
           }
@@ -185,7 +185,7 @@
               "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$",
               "Work done by charging battery: $W_{battery} = Q V = C V^2$",
               "Charging efficiency: $\\eta = \\frac{U}{W_{battery}} = 50\\%$",
-              "Electrostatic energy density: $u = \\frac{1}{2}\\varepsilon_0 E^2$ (in vacuum) or $u = \\frac{1}{2}\\varepsilon…"
+              "Electrostatic energy density: $u = \\frac{1}{2}\\varepsilon_0 E^2$ (in vacuum) or $u = \\frac{1}{2}\\varepsilon$…"
             ]
           },
           {
@@ -199,7 +199,7 @@
           {
             "name": "Exam focus",
             "points": [
-              "Derivation of $U = \\frac{1}{2}CV^2$ by integration and subsequent derivation of energy density $u =…",
+              "Derivation of $U = \\frac{1}{2}CV^2$ by integration and subsequent derivation of energy density $u =$…",
               "Average voltage trick: $W = Q \\times V_{avg} = Q \\times \\frac{V}{2} = \\frac{1}{2}QV$.",
               "Battery work is always double stored capacitor energy: $W_{battery} = 2 U_{cap}$.",
               "Energy density is quadratic with field: doubling $E$ quadruples energy density $u$.",
@@ -250,7 +250,7 @@
           {
             "name": "Exam focus",
             "points": [
-              "Questions on the distinction between polar and non-polar dielectrics and the derivation of $\\kappa = 1 +…",
+              "Questions on the distinction between polar and non-polar dielectrics and the derivation of $\\kappa = 1 +$…",
               "Bound charge trick: $\\sigma_p = \\sigma(1 - 1/\\kappa)$; for large $\\kappa$, $\\sigma_p \\approx \\sigma$.",
               "Relative permittivity identity: $\\kappa = 1 + \\chi_e$.",
               "Electric displacement in uniform plate capacitor: $D = \\sigma_{free} = Q/A$, completely unaffected by…",
@@ -263,6 +263,596 @@
               "Thinking polarization field cancels external field completely: Unlike an ideal conductor where mobile…",
               "Confusing free charge with bound charge: Free charge resides on the metal capacitor plates (Q_free = σ A),…",
               "Conflating electric susceptibility χ_e with dielectric constant κ: χ_e measures ease of polarization,…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-capacitor-2668",
+    "label": "CAPACITOR",
+    "children": [
+      {
+        "id": "mm-capacitance-and-capacitor-2561",
+        "label": "Capacitance and Capacitor",
+        "children": [
+          {
+            "id": "mm-key-points-2542",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-capacitance-c-q-v-is-an-invariant-characteristic-2537",
+                "label": "Capacitance C = Q/V is an invariant characteristic of conductor shape, area, separation, and dielectric…"
+              },
+              {
+                "id": "mm-grounding-the-outer-plate-creates-an-opposite-in-2538",
+                "label": "Grounding the outer plate creates an opposite induced bound charge that depresses potential, allowing far…"
+              },
+              {
+                "id": "mm-1-farad-1-coulomb-volt-practical-values-span-mic-2539",
+                "label": "1 Farad = 1 Coulomb / Volt; practical values span microfarads to picofarads."
+              },
+              {
+                "id": "mm-the-net-charge-on-any-capacitor-is-zero-stored-c-2540",
+                "label": "The net charge on any capacitor is zero; stored charge Q refers to magnitude on either plate."
+              },
+              {
+                "id": "mm-capacitance-definition-capacitance-c-of-a-conduc-2541",
+                "label": "Capacitance definition: Capacitance $C$ of a conductor is the ratio of electric charge $Q$ given to it…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2547",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-fundamental-definition-c-frac-q-v-2543",
+                "label": "Fundamental definition: $C = \\frac{Q}{V}$"
+              },
+              {
+                "id": "mm-capacitance-of-isolated-sphere-c-4-pi-varepsilon-2544",
+                "label": "Capacitance of isolated sphere: $C = 4\\pi\\varepsilon_0 \\varepsilon_r R$"
+              },
+              {
+                "id": "mm-capacitance-dimensions-m-1-l-2-t-4i-2-2545",
+                "label": "Capacitance dimensions: $[M^{-1}L^{-2}T^4I^2]$"
+              },
+              {
+                "id": "mm-reactance-to-ac-x-c-frac-1-omega-c-frac-1-2-pi-f-2546",
+                "label": "Reactance to AC: $X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi f C}$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2551",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-capacitance-is-defined-as-the-charge-2548",
+                "label": "Statement 1: Capacitance is defined as the charge required to raise the electric potential of a conductor by…"
+              },
+              {
+                "id": "mm-statement-2-the-capacitance-of-an-isolated-condu-2549",
+                "label": "Statement 2: The capacitance of an isolated conductor is directly proportional to its radius (C = 4πε₀R)."
+              },
+              {
+                "id": "mm-statement-3-an-uncharged-earthed-conducting-body-2550",
+                "label": "Statement 3: An uncharged earthed conducting body placed near a charged body reduces its potential without…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2556",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-neb-exam-frequently-asks-for-the-derivation-of-c-2552",
+                "label": "NEB exam frequently asks for the derivation of capacitance of an isolated spherical conductor and the…"
+              },
+              {
+                "id": "mm-isolated-conductor-r-9-mm-c-1-pf-multiply-radius-2553",
+                "label": "Isolated conductor: R = 9 mm ⟺ C = 1 pF; multiply radius in meters by 1.11 × 10⁻¹⁰ to get Farads directly."
+              },
+              {
+                "id": "mm-remember-mnemonic-q-cv-quickly-charged-voltage-2554",
+                "label": "Remember mnemonic: Q = CV ('Quickly Charged Voltage')."
+              },
+              {
+                "id": "mm-always-check-whether-a-capacitor-remains-connect-2555",
+                "label": "Always check whether a capacitor remains connected to a DC source (V constant, Q variable) or is isolated (Q…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2560",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thinking-c-depends-on-q-or-v-although-c-q-v-capa-2557",
+                "label": "Thinking $C$ depends on $Q$ or $V$: Although $C = Q/V$, capacitance is an intrinsic geometric and material…"
+              },
+              {
+                "id": "mm-believing-an-isolated-conductor-cannot-store-cha-2558",
+                "label": "Believing an isolated conductor cannot store charge: An isolated conductor is actually a capacitor whose…"
+              },
+              {
+                "id": "mm-confusing-plate-charge-with-total-capacitor-char-2559",
+                "label": "Confusing plate charge with total capacitor charge: The net charge on a charged capacitor is $+Q + (-Q) =$…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-parallel-plate-capacitor-2588",
+        "label": "Parallel Plate Capacitor",
+        "children": [
+          {
+            "id": "mm-key-points-2567",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-capacitance-of-a-parallel-plate-capacitor-is-dir-2562",
+                "label": "Capacitance of a parallel plate capacitor is directly proportional to plate area A and inversely…"
+              },
+              {
+                "id": "mm-inserting-a-dielectric-increases-capacitance-by--2563",
+                "label": "Inserting a dielectric increases capacitance by factor κ by reducing net internal electric field for a given…"
+              },
+              {
+                "id": "mm-a-conducting-slab-of-thickness-t-increases-capac-2564",
+                "label": "A conducting slab of thickness t increases capacitance equivalent to reducing effective separation to (d - t)."
+              },
+              {
+                "id": "mm-force-between-plates-is-attractive-and-equals-f--2565",
+                "label": "Force between plates is attractive and equals F = Q² / (2ε₀A); it is independent of d for constant charge Q."
+              },
+              {
+                "id": "mm-construction-geometry-a-parallel-plate-capacitor-2566",
+                "label": "Construction & Geometry: A parallel plate capacitor consists of two identical, parallel metallic plates…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2573",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-capacitance-with-vacuum-air-c-0-frac-varepsilon--2568",
+                "label": "Capacitance with vacuum/air: $C_0 = \\frac{\\varepsilon_0 A}{d}$"
+              },
+              {
+                "id": "mm-capacitance-fully-filled-with-dielectric-c-frac--2569",
+                "label": "Capacitance fully filled with dielectric: $C = \\frac{\\kappa \\varepsilon_0 A}{d} = \\kappa C_0$"
+              },
+              {
+                "id": "mm-capacitance-with-partially-filled-slab-c-frac-va-2570",
+                "label": "Capacitance with partially filled slab: $C = \\frac{\\varepsilon_0 A}{d - t(1 - 1/\\kappa)}$"
+              },
+              {
+                "id": "mm-capacitance-with-conducting-slab-t-d-c-frac-vare-2571",
+                "label": "Capacitance with conducting slab ($t < d$): $C = \\frac{\\varepsilon_0 A}{d - t}$"
+              },
+              {
+                "id": "mm-electrostatic-force-between-plates-f-frac-q-2-2--2572",
+                "label": "Electrostatic force between plates: $F = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2}$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2577",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-electric-field-between-two-infin-2574",
+                "label": "Statement 1: The electric field between two infinite oppositely charged parallel plates is uniform and equal…"
+              },
+              {
+                "id": "mm-statement-2-the-capacitance-of-a-parallel-plate--2575",
+                "label": "Statement 2: The capacitance of a parallel plate capacitor with air is given by C = ε₀A/d."
+              },
+              {
+                "id": "mm-statement-3-inserting-a-dielectric-slab-of-thick-2576",
+                "label": "Statement 3: Inserting a dielectric slab of thickness t increases capacitance by reducing the effective…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2583",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-c-a-d-t-1-1-is-one-of-the-most-fre-2578",
+                "label": "Derivation of C = ε₀A / [d - t(1 - 1/κ)] is one of the most frequently asked long questions in the NEB Class…"
+              },
+              {
+                "id": "mm-dielectric-slab-formula-trick-effective-air-dist-2579",
+                "label": "Dielectric slab formula trick: effective air distance becomes d_eff = d - t + t/κ."
+              },
+              {
+                "id": "mm-conducting-slab-trick-effective-distance-becomes-2580",
+                "label": "Conducting slab trick: effective distance becomes d_eff = d - t."
+              },
+              {
+                "id": "mm-attractive-force-f-q-e-total-q-v-d-2581",
+                "label": "Attractive force: F = ½ Q E_total = ½ Q (V/d)."
+              },
+              {
+                "id": "mm-remember-the-fundamental-difference-between-inse-2582",
+                "label": "Remember the fundamental difference between inserting a dielectric with battery connected (V constant, C↑,…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2587",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-using-e-sigma-varepsilon-0-for-force-calculation-2584",
+                "label": "Using $E = \\sigma/\\varepsilon_0$ for force calculation: The electric field acting ON the charge $+Q$ of…"
+              },
+              {
+                "id": "mm-confusing-effect-of-dielectric-under-connected-v-2585",
+                "label": "Confusing effect of dielectric under connected vs disconnected states: If connected to a battery, voltage…"
+              },
+              {
+                "id": "mm-misinterpreting-plate-thickness-capacitance-depe-2586",
+                "label": "Misinterpreting plate thickness: Capacitance depends strictly on separation $d$ between facing surfaces, not…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-combination-of-capacitors-2614",
+        "label": "Combination of Capacitors",
+        "children": [
+          {
+            "id": "mm-key-points-2594",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-in-series-connection-charge-q-is-identical-acros-2589",
+                "label": "In series connection, charge Q is identical across all capacitors, while potential divides inversely with…"
+              },
+              {
+                "id": "mm-in-parallel-connection-potential-difference-v-is-2590",
+                "label": "In parallel connection, potential difference V is identical across all branches, while charge distributes…"
+              },
+              {
+                "id": "mm-common-potential-is-determined-by-total-charge-d-2591",
+                "label": "Common potential is determined by total charge divided by total capacitance."
+              },
+              {
+                "id": "mm-energy-loss-during-charge-sharing-depends-quadra-2592",
+                "label": "Energy loss during charge sharing depends quadratically on initial voltage difference (V₁ - V₂)²."
+              },
+              {
+                "id": "mm-series-combination-theory-in-a-series-arrangemen-2593",
+                "label": "Series Combination Theory: In a series arrangement, capacitors $C_1, C_2, \\dots, C_n$ are connected…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2599",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-series-combination-frac-1-c-s-sum-i-1-n-frac-1-c-2595",
+                "label": "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$"
+              },
+              {
+                "id": "mm-parallel-combination-c-p-sum-i-1-n-c-i-2596",
+                "label": "Parallel combination: $C_p = \\sum_{i=1}^n C_i$"
+              },
+              {
+                "id": "mm-common-potential-on-parallel-connection-v-c-frac-2597",
+                "label": "Common potential on parallel connection: $V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$"
+              },
+              {
+                "id": "mm-energy-dissipated-on-sharing-charge-delta-u-frac-2598",
+                "label": "Energy dissipated on sharing charge: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2603",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-in-a-series-combination-of-capacitor-2600",
+                "label": "Statement 1: In a series combination of capacitors, each capacitor carries the same magnitude of electric…"
+              },
+              {
+                "id": "mm-statement-2-the-equivalent-capacitance-of-a-seri-2601",
+                "label": "Statement 2: The equivalent capacitance of a series combination is always less than the smallest capacitance…"
+              },
+              {
+                "id": "mm-statement-3-in-a-parallel-combination-of-capacit-2602",
+                "label": "Statement 3: In a parallel combination of capacitors, the potential difference across every individual…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2609",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-common-potential-and-electrostatic-2604",
+                "label": "Derivation of common potential and electrostatic energy loss on sharing charges is a prominent 4-mark…"
+              },
+              {
+                "id": "mm-two-capacitors-in-series-product-over-sum-c-s-c--2605",
+                "label": "Two capacitors in series: product over sum $C_s = (C_1 C_2) / (C_1 + C_2)$."
+              },
+              {
+                "id": "mm-energy-loss-is-always-positive-delta-u-ge-0-vani-2606",
+                "label": "Energy loss is always positive: $\\Delta U \\ge 0$, vanishing only when initial voltages are already identical…"
+              },
+              {
+                "id": "mm-ratio-c-p-c-s-n-2-for-n-identical-capacitors-2607",
+                "label": "Ratio $C_p / C_s = N^2$ for $N$ identical capacitors."
+              },
+              {
+                "id": "mm-in-bridge-networks-of-capacitors-if-c-c-c-c-the--2608",
+                "label": "In bridge networks of capacitors, if C₁/C₂ = C₃/C₄, the bridge is balanced; no charge flows through the…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2613",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-confusing-series-parallel-capacitor-rules-with-r-2610",
+                "label": "Confusing series/parallel capacitor rules with resistor rules: Capacitors add directly in parallel ($C_p =$…"
+              },
+              {
+                "id": "mm-assuming-energy-is-conserved-during-charge-shari-2611",
+                "label": "Assuming energy is conserved during charge sharing: While total charge is strictly conserved ($sum Q_i =$…"
+              },
+              {
+                "id": "mm-incorrect-polarity-connection-if-opposite-polari-2612",
+                "label": "Incorrect polarity connection: If opposite-polarity terminals are joined (positive of $C_1$ to negative of…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-energy-of-a-charged-capacitor-2640",
+        "label": "Energy of a Charged Capacitor",
+        "children": [
+          {
+            "id": "mm-key-points-2620",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electrostatic-energy-stored-equals-work-performe-2615",
+                "label": "Electrostatic energy stored equals work performed in transferring charge against accumulating electric…"
+              },
+              {
+                "id": "mm-a-battery-does-work-w-qv-in-delivering-charge-q--2616",
+                "label": "A battery does work W = QV in delivering charge Q at constant voltage V; exactly 50% is stored, 50% is lost…"
+              },
+              {
+                "id": "mm-energy-is-physically-localized-in-the-electric-f-2617",
+                "label": "Energy is physically localized in the electric field between plates with volume density u = ½ ε₀ E²."
+              },
+              {
+                "id": "mm-for-an-isolated-charged-capacitor-increasing-pla-2618",
+                "label": "For an isolated charged capacitor, increasing plate separation d increases stored energy U because positive…"
+              },
+              {
+                "id": "mm-physical-origin-of-stored-energy-charging-a-capa-2619",
+                "label": "Physical Origin of Stored Energy: Charging a capacitor involves transferring incremental charges $dq$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2625",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-stored-electrostatic-energy-u-frac-1-2-c-v-2-fra-2621",
+                "label": "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$"
+              },
+              {
+                "id": "mm-work-done-by-charging-battery-w-battery-q-v-c-v--2622",
+                "label": "Work done by charging battery: $W_{battery} = Q V = C V^2$"
+              },
+              {
+                "id": "mm-charging-efficiency-eta-frac-u-w-battery-50-2623",
+                "label": "Charging efficiency: $\\eta = \\frac{U}{W_{battery}} = 50\\%$"
+              },
+              {
+                "id": "mm-electrostatic-energy-density-u-frac-1-2-varepsil-2624",
+                "label": "Electrostatic energy density: $u = \\frac{1}{2}\\varepsilon_0 E^2$ (in vacuum) or $u = \\frac{1}{2}\\varepsilon$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2629",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-electrostatic-potential-energy-o-2626",
+                "label": "Statement 1: The electrostatic potential energy of a capacitor is stored in the electric field existing…"
+              },
+              {
+                "id": "mm-statement-2-the-total-work-done-in-charging-a-ca-2627",
+                "label": "Statement 2: The total work done in charging a capacitor to charge Q at potential V is U = ½ QV."
+              },
+              {
+                "id": "mm-statement-3-regardless-of-the-resistance-in-the--2628",
+                "label": "Statement 3: Regardless of the resistance in the charging circuit, exactly half of the energy delivered by…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2635",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-u-frac-1-2-cv-2-by-integration-and-2630",
+                "label": "Derivation of $U = \\frac{1}{2}CV^2$ by integration and subsequent derivation of energy density $u =$…"
+              },
+              {
+                "id": "mm-average-voltage-trick-w-q-times-v-avg-q-times-fr-2631",
+                "label": "Average voltage trick: $W = Q \\times V_{avg} = Q \\times \\frac{V}{2} = \\frac{1}{2}QV$."
+              },
+              {
+                "id": "mm-battery-work-is-always-double-stored-capacitor-e-2632",
+                "label": "Battery work is always double stored capacitor energy: $W_{battery} = 2 U_{cap}$."
+              },
+              {
+                "id": "mm-energy-density-is-quadratic-with-field-doubling--2633",
+                "label": "Energy density is quadratic with field: doubling $E$ quadruples energy density $u$."
+              },
+              {
+                "id": "mm-always-identify-if-q-or-v-is-constant-when-evalu-2634",
+                "label": "Always identify if Q or V is constant when evaluating work and energy changes: use U = Q²/(2C) when isolated…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2639",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thinking-all-battery-energy-enters-the-capacitor-2636",
+                "label": "Thinking all battery energy enters the capacitor: The battery delivers $W = QV = CV^2$, but the capacitor…"
+              },
+              {
+                "id": "mm-factor-of-1-2-misconception-why-is-there-a-facto-2637",
+                "label": "Factor of 1/2 misconception: Why is there a factor of $\\frac{1}{2}$? Because the potential across the plates…"
+              },
+              {
+                "id": "mm-believing-energy-resides-in-the-metal-plates-ele-2638",
+                "label": "Believing energy resides in the metal plates: Electrostatic potential energy is stored in the electric field…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-effect-of-a-dielectric-polarization-and-displace-2667",
+        "label": "Effect of a Dielectric — Polarization and Displacement",
+        "children": [
+          {
+            "id": "mm-key-points-2646",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-dielectrics-lack-free-electrons-applied-electric-2641",
+                "label": "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge…"
+              },
+              {
+                "id": "mm-induced-bound-surface-charge-creates-an-opposing-2642",
+                "label": "Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ."
+              },
+              {
+                "id": "mm-polarization-vector-p-has-units-of-c-m-and-equal-2643",
+                "label": "Polarization vector P has units of C/m² and equals induced bound surface charge density σ_p."
+              },
+              {
+                "id": "mm-displacement-vector-d-depends-solely-on-free-cha-2644",
+                "label": "Displacement vector D depends solely on free charges on the conducting plates (D = σ_free)."
+              },
+              {
+                "id": "mm-dielectric-constant-relates-to-electric-suscepti-2645",
+                "label": "Dielectric constant κ relates to electric susceptibility χ_e by κ = 1 + χ_e."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2652",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-electric-polarization-vec-p-chi-e-varepsilon-0-v-2647",
+                "label": "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$"
+              },
+              {
+                "id": "mm-electric-displacement-vec-d-varepsilon-0-vec-e-v-2648",
+                "label": "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$"
+              },
+              {
+                "id": "mm-susceptibility-relation-kappa-1-chi-e-2649",
+                "label": "Susceptibility relation: $\\kappa = 1 + \\chi_e$"
+              },
+              {
+                "id": "mm-reduced-field-in-dielectric-e-e-0-e-p-frac-e-0-k-2650",
+                "label": "Reduced field in dielectric: $E = E_0 - E_p = \\frac{E_0}{\\kappa}$"
+              },
+              {
+                "id": "mm-induced-bound-surface-charge-density-sigma-p-p-s-2651",
+                "label": "Induced bound surface charge density: $\\sigma_p = P = \\sigma_{free}\\left(1 - \\frac{1}{\\kappa}\\right)$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-2656",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-in-a-dielectric-placed-in-an-electri-2653",
+                "label": "Statement 1: In a dielectric placed in an electric field, induced bound charges appear on opposite faces,…"
+              },
+              {
+                "id": "mm-statement-2-the-electric-polarization-vector-p-i-2654",
+                "label": "Statement 2: The electric polarization vector P is defined as the induced electric dipole moment per unit…"
+              },
+              {
+                "id": "mm-statement-3-the-magnitude-of-the-polarization-ve-2655",
+                "label": "Statement 3: The magnitude of the polarization vector P is equal to the induced bound surface charge density…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-2662",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-questions-on-the-distinction-between-polar-and-n-2657",
+                "label": "Questions on the distinction between polar and non-polar dielectrics and the derivation of $\\kappa = 1 +$…"
+              },
+              {
+                "id": "mm-bound-charge-trick-sigma-p-sigma-1-1-kappa-for-l-2658",
+                "label": "Bound charge trick: $\\sigma_p = \\sigma(1 - 1/\\kappa)$; for large $\\kappa$, $\\sigma_p \\approx \\sigma$."
+              },
+              {
+                "id": "mm-relative-permittivity-identity-kappa-1-chi-e-2659",
+                "label": "Relative permittivity identity: $\\kappa = 1 + \\chi_e$."
+              },
+              {
+                "id": "mm-electric-displacement-in-uniform-plate-capacitor-2660",
+                "label": "Electric displacement in uniform plate capacitor: $D = \\sigma_{free} = Q/A$, completely unaffected by…"
+              },
+              {
+                "id": "mm-remember-that-dielectric-constant-is-dimensionle-2661",
+                "label": "Remember that dielectric constant κ is dimensionless, whereas electric permittivity ε has SI units of Farads…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2666",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thinking-polarization-field-cancels-external-fie-2663",
+                "label": "Thinking polarization field cancels external field completely: Unlike an ideal conductor where mobile…"
+              },
+              {
+                "id": "mm-confusing-free-charge-with-bound-charge-free-cha-2664",
+                "label": "Confusing free charge with bound charge: Free charge resides on the metal capacitor plates (Q_free = σ A),…"
+              },
+              {
+                "id": "mm-conflating-electric-susceptibility-e-with-dielec-2665",
+                "label": "Conflating electric susceptibility χ_e with dielectric constant κ: χ_e measures ease of polarization,…"
+              }
             ]
           }
         ]

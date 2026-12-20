@@ -32,8 +32,8 @@
           {
             "name": "Formulas & relations",
             "points": [
-              "$$\\text{Law of definite proportions: }\\ %\\text{element}=\\frac{\\text{mass of element in…",
-              "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly…"
+              "$$\\text{Law of definite proportions: }\\ %\\text{element}=\\frac{\\text{mass of element in$$…",
+              "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\$$…"
             ]
           },
           {
@@ -145,6 +145,292 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Mole\" as one blob → ✅ split into: mole, its relation with mass, volume."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-stoichiometry-2002",
+    "label": "STOICHIOMETRY",
+    "children": [
+      {
+        "id": "mm-dalton-s-atomic-theory-and-its-postulates-1958",
+        "label": "Dalton's Atomic Theory and its Postulates",
+        "children": [
+          {
+            "id": "mm-key-points-1946",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-1-meaning-and-background-1941",
+                "label": "1. Meaning and background"
+              },
+              {
+                "id": "mm-john-dalton-1803-1808-a-new-system-of-chemical-p-1942",
+                "label": "John Dalton (1803–1808, *A New System of Chemical Philosophy*) proposed the first quantitative atomic…"
+              },
+              {
+                "id": "mm-2-postulates-state-them-in-order-1943",
+                "label": "2. Postulates (state them in order)"
+              },
+              {
+                "id": "mm-matter-is-composed-of-extremely-small-indivisibl-1944",
+                "label": "• Matter is composed of extremely small, indivisible particles called atoms."
+              },
+              {
+                "id": "mm-atoms-of-the-same-element-are-identical-in-mass--1945",
+                "label": "• Atoms of the same element are identical in mass, size and chemical properties; atoms of different elements…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-1949",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-text-law-of-definite-proportions-text-element-fr-1947",
+                "label": "$$\\text{Law of definite proportions: }\\ %\\text{element}=\\frac{\\text{mass of element in$$…"
+              },
+              {
+                "id": "mm-text-mass-defect-nuclear-delta-m-frac-e-c-2-righ-1948",
+                "label": "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\$$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-1953",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-answer-the-limitations-question-historically-ele-1950",
+                "label": "Answer the limitations question historically: electron/proton/neutron → isotopes → isobars → transmutation →…"
+              },
+              {
+                "id": "mm-distinguish-conservation-of-mass-is-valid-for-ch-1951",
+                "label": "Distinguish 'conservation of mass is valid for chemical reactions but not nuclear reactions' — a common…"
+              },
+              {
+                "id": "mm-remember-that-dalton-s-theory-not-lavoisier-s-is-1952",
+                "label": "Remember that Dalton's theory, not Lavoisier's, is the one that *predicted* multiple proportions."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1957",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-dalton-s-atomic-theory-is-completely-wrong-today-1954",
+                "label": "❌ Dalton's atomic theory is completely wrong today. ✅ Its core (matter is atomic and reactions only…"
+              },
+              {
+                "id": "mm-atoms-of-the-same-element-always-have-the-same-m-1955",
+                "label": "❌ Atoms of the same element always have the same mass. ✅ Isotopes such as ³⁵Cl and ³⁷Cl differ in mass while…"
+              },
+              {
+                "id": "mm-dalton-explained-the-law-of-gaseous-volumes-that-1956",
+                "label": "❌ Dalton explained the law of gaseous volumes. ✅ That was Gay-Lussac (1809), and Avogadro's hypothesis was…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-dalton-s-atomic-theory-and-its-postulates-1969",
+        "label": "Dalton's atomic theory and its postulates",
+        "children": [
+          {
+            "id": "mm-key-points-1964",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-dalton-s-atomic-theory-1959",
+                "label": "• Dalton's atomic theory"
+              },
+              {
+                "id": "mm-its-postulates-1960",
+                "label": "• Its postulates"
+              },
+              {
+                "id": "mm-scope-dalton-s-atomic-theory-and-its-postulates--1961",
+                "label": "Scope. Dalton's atomic theory and its postulates — Stoichiometry, Chemistry (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-dalton-s-atomic-theory-its-1962",
+                "label": "Tested. define it · list: dalton's atomic theory, its postulates · one worked example · one…"
+              },
+              {
+                "id": "mm-its-postulates-one-line-definition-one-line-exam-1963",
+                "label": "Its postulates. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1968",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-dalton-s-atomic-theory-as-one-blob-split-i-1965",
+                "label": "❌ treat \"Dalton's atomic theory\" as one blob → ✅ split into: dalton's atomic theory, its postulates."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-1966",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-1967",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-laws-of-stoichiometry-1983",
+        "label": "Laws of stoichiometry",
+        "children": [
+          {
+            "id": "mm-key-points-1975",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-laws-of-stoichiometry-1970",
+                "label": "• Laws of stoichiometry"
+              },
+              {
+                "id": "mm-scope-laws-of-stoichiometry-stoichiometry-chemis-1971",
+                "label": "Scope. Laws of stoichiometry — Stoichiometry, Chemistry (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-laws-of-stoichiometry-one--1972",
+                "label": "Tested. define it · list: laws of stoichiometry · one worked example · one misconception each."
+              },
+              {
+                "id": "mm-fact-1-mole-6-022-10-entities-avogadro-constant--1973",
+                "label": "Fact. 1 mole = 6.022×10²³ entities (Avogadro constant, Nₐ). Molar mass (M) is g·mol⁻¹; for a compound M…"
+              },
+              {
+                "id": "mm-fact-n-mol-mass-m-volume-ideal-gas-stp-22-4-l-n--1974",
+                "label": "Fact. n (mol) = mass/M = volume(ideal gas, STP)/22.4 L = N/Nₐ."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-1979",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-n-m-m-1976",
+                "label": "n = m / M"
+              },
+              {
+                "id": "mm-n-v-22-4-g-at-stp-1977",
+                "label": "n = V / 22.4 (g at STP)"
+              },
+              {
+                "id": "mm-yield-actual-theoretical-100-1978",
+                "label": "% yield = (actual / theoretical) × 100"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1982",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-laws-of-stoichiometry-as-one-blob-split-in-1980",
+                "label": "❌ treat \"Laws of stoichiometry\" as one blob → ✅ split into: laws of stoichiometry."
+              },
+              {
+                "id": "mm-skip-the-key-fact-1-mole-6-022-10-entities-avoga-1981",
+                "label": "❌ skip the key fact → ✅ 1 mole = 6.022×10²³ entities (avogadro constant, nₐ). molar mass (m) is g·mol⁻¹; for…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-avogadro-s-law-and-some-deductions-molecular-mas-1992",
+        "label": "Avogadro's law and some deductions: molecular mass…",
+        "children": [
+          {
+            "id": "mm-key-points-1989",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-avogadro-s-law-1984",
+                "label": "• Avogadro's law"
+              },
+              {
+                "id": "mm-some-deductions-molecular-mass-1985",
+                "label": "• Some deductions: molecular mass"
+              },
+              {
+                "id": "mm-vapour-density-1986",
+                "label": "• Vapour density"
+              },
+              {
+                "id": "mm-molecular-mass-1987",
+                "label": "• Molecular mass"
+              },
+              {
+                "id": "mm-volume-of-gas-1988",
+                "label": "• Volume of gas"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1991",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-avogadro-s-law-as-one-blob-split-into-avog-1990",
+                "label": "❌ treat \"Avogadro's law\" as one blob → ✅ split into: avogadro's law, some deductions: molecular mass, vapour…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-mole-and-its-relation-with-mass-volume-and-numbe-2001",
+        "label": "Mole and its relation with mass, volume and number…",
+        "children": [
+          {
+            "id": "mm-key-points-1998",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-mole-1993",
+                "label": "• Mole"
+              },
+              {
+                "id": "mm-its-relation-with-mass-1994",
+                "label": "• Its relation with mass"
+              },
+              {
+                "id": "mm-volume-1995",
+                "label": "• Volume"
+              },
+              {
+                "id": "mm-number-of-particles-1996",
+                "label": "• Number of particles"
+              },
+              {
+                "id": "mm-scope-mole-and-its-relation-with-mass-volume-and-1997",
+                "label": "Scope. Mole and its relation with mass, volume and number of par… — Stoichiometry, Chemistry…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2000",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-mole-as-one-blob-split-into-mole-its-relat-1999",
+                "label": "❌ treat \"Mole\" as one blob → ✅ split into: mole, its relation with mass, volume."
+              }
             ]
           }
         ]

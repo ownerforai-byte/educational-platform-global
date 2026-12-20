@@ -25,13 +25,34 @@
       "label": "Ratio 1 → pH = pKa = 4.75 (maximum buffer capacity)"
     },
     "points": [
-      {"x": 0.1, "y": 3.75},
-      {"x": 0.5, "y": 4.45},
-      {"x": 1, "y": 4.75},
-      {"x": 1.78, "y": 5.0},
-      {"x": 2, "y": 5.05},
-      {"x": 5, "y": 5.45},
-      {"x": 10, "y": 5.75}
+      {
+        "x": 0.1,
+        "y": 3.75
+      },
+      {
+        "x": 0.5,
+        "y": 4.45
+      },
+      {
+        "x": 1,
+        "y": 4.75
+      },
+      {
+        "x": 1.78,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5.05
+      },
+      {
+        "x": 5,
+        "y": 5.45
+      },
+      {
+        "x": 10,
+        "y": 5.75
+      }
     ]
   },
   "confusion": [
@@ -46,8 +67,8 @@
   ],
   "importantStatements": [
     "$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",
-    "\\text{at } [\\text{salt}] = [\\text{acid}],\\ pH = pK_a = 4.75$",
-    "\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{pH - pK_a} = 10^{0.25} \\approx 1.78 \\text{ at pH } 5.00$"
+    "$\\text{at } [\\text{salt}] = [\\text{acid}],\\ pH = pK_a = 4.75$",
+    "$\\dfrac{[\\text{salt}]}{[\\text{acid}]} = 10^{pH - pK_a} = 10^{0.25} \\approx 1.78 \\text{ at pH } 5.00$"
   ],
   "formulas": [
     "$pH = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",

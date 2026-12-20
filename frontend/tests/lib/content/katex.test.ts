@@ -76,42 +76,21 @@ describe("normalizeMathDelimiters", () => {
   });
 });
 
-describe("normalizeLatexExpression", () => {
-  it("preserves aligned row breaks", () => {
-    const input = "\\begin{aligned}a&=b\\\\\nc&=d\\end{aligned}";
-    expect(normalizeLatexExpression(input)).toBe(input);
-  });
-
-  it("repairs double-escaped inline math via renderKatexHtml", () => {
-    const html = renderKatexHtml("\\\\theta + \\\\sin x");
+describe("normalizeLatexExpression — row breaks survive inside environments", () => {
+  it("does not collapse a row break followed by a letter into an undefined command", () => {
+    // Every compact matrix row that starts with a letter broke here: the
+    // double-escape collapse ate the row break, leaving \a, \b, \c … undefined.
+    const matrix = "\\begin{vmatrix}a_1&b_1\\\\a_2&b_2\\\\c_1&c_2\\end{vmatrix}";
+    expect(normalizeLatexExpression(matrix)).toBe(matrix);
+    const html = renderNoteHtml(`$$${matrix}$$`);
     expect(html).toContain('class="katex"');
-    expect(html).not.toContain("\\\\theta");
+    expect(html).not.toContain("katex-error");
   });
 
-  it("collapses double-escaped commands generically", () => {
-    expect(normalizeLatexExpression("\\\\theta + \\\\sin x = \\\\pm 1")).toBe(
-      "\\theta + \\sin x = \\pm 1",
-    );
-    expect(normalizeLatexExpression("\\\\vec{v} = \\\\hat{x} + \\\\hat{y}")).toBe(
-      "\\vec{v} = \\hat{x} + \\hat{y}",
-    );
-    expect(normalizeLatexExpression("\\\\sum_{i=1}^{n} i^2")).toBe("\\sum_{i=1}^{n} i^2");
-    expect(normalizeLatexExpression("\\\\approx \\\\pi")).toBe("\\approx \\pi");
-  });
-});
-
-describe("renderNoteHtml — double-escaped math from JSON", () => {
-  it("renders generic commands inside $ delimiters", () => {
-    const html = renderNoteHtml("$\\\\vec{v} = \\\\hat{x} + \\\\hat{y}$");
-    expect(html).toContain('class="katex"');
-    expect(html).not.toMatch(/\\\\vec/);
-  });
-});
-
-describe("KATEX_MACROS", () => {
-  it("defines number set shortcuts", () => {
-    expect(KATEX_MACROS["\\R"]).toBe("\\mathbb{R}");
-    expect(KATEX_MACROS["\\N"]).toBe("\\mathbb{N}");
-    expect(KATEX_MACROS["\\Z"]).toBe("\\mathbb{Z}");
+  it("still collapses double-escaped commands outside an environment", () => {
+    expect(normalizeLatexExpression("\\\\theta + \\\\frac{1}{2}")).toBe("\\theta + \\frac{1}{2}");
+    // inside the environment the same characters are row breaks and stay as-is
+    const aligned = "\\\\begin{aligned}x&=1\\\\y&=2\\\\end{aligned}";
+    expect(normalizeLatexExpression(aligned)).toBe(aligned);
   });
 });

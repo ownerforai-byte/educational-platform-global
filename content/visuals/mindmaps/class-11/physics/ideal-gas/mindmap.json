@@ -87,7 +87,7 @@
               "**RMS speed:** $v_{rms} = \\sqrt{3RT/M}$, where $M$ is molar mass in kg/mol. At STP (273 K), $v_{rms}$ for…",
               "**Most probable speed:** $v_p = \\sqrt{2RT/M}$. This is the speed at which the Maxwell-Boltzmann distribution…",
               "**Mean speed:** $v_{mean} = \\sqrt{8RT/\\pi M}$. The average of all molecular speeds. At 300 K for air:…",
-              "**Heat capacities - monatomic gases:** $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$. The ratio $\\gamma =…"
+              "**Heat capacities - monatomic gases:** $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$. The ratio $\\gamma =$…"
             ]
           },
           {
@@ -133,6 +133,272 @@
             "name": "Common misconceptions",
             "points": [
               "Distinguish concepts in Average Translational Kinetic Energy of Gas Molecule."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-ideal-gas-3530",
+    "label": "IDEAL GAS",
+    "children": [
+      {
+        "id": "mm-ideal-gas-equation-3490",
+        "label": "Ideal Gas Equation",
+        "children": [
+          {
+            "id": "mm-key-points-3478",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-core-principle-of-ideal-gas-equation-3473",
+                "label": "Core principle of Ideal Gas Equation"
+              },
+              {
+                "id": "mm-application-of-ideal-gas-equation-3474",
+                "label": "Application of Ideal Gas Equation"
+              },
+              {
+                "id": "mm-connection-of-ideal-gas-equation-to-other-topics-3475",
+                "label": "Connection of Ideal Gas Equation to other topics"
+              },
+              {
+                "id": "mm-ideal-gas-equation-class-11-concept-3476",
+                "label": "Ideal Gas Equation: Class 11 concept."
+              },
+              {
+                "id": "mm-why-connects-to-other-topics-3477",
+                "label": "Why: connects to other topics."
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3482",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-definition-of-ideal-gas-equation-3479",
+                "label": "Statement 1: Definition of Ideal gas equation"
+              },
+              {
+                "id": "mm-statement-2-theorem-related-to-ideal-gas-equatio-3480",
+                "label": "Statement 2: Theorem related to Ideal gas equation"
+              },
+              {
+                "id": "mm-statement-3-condition-for-ideal-gas-equation-to--3481",
+                "label": "Statement 3: Condition for Ideal gas equation to be valid"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3486",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-focus-on-ideal-gas-equation-problems-significant-3483",
+                "label": "Focus on Ideal Gas Equation problems - significant marks."
+              },
+              {
+                "id": "mm-recall-the-formula-for-ideal-gas-equation-3484",
+                "label": "Recall the formula for Ideal Gas Equation."
+              },
+              {
+                "id": "mm-ideal-gas-equation-is-based-on-fundamental-princ-3485",
+                "label": "Ideal Gas Equation is based on fundamental principles."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3489",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-distinguish-concepts-in-ideal-gas-equation-3487",
+                "label": "Distinguish concepts in Ideal Gas Equation."
+              },
+              {
+                "id": "mm-check-formula-conditions-3488",
+                "label": "Check formula conditions."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-molecular-properties-of-matter-3501",
+        "label": "Molecular Properties of Matter",
+        "children": [
+          {
+            "id": "mm-key-points-3496",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-kinetic-theory-of-matter-all-matter-is-composed--3491",
+                "label": "Kinetic theory of matter: All matter is composed of tiny particles (atoms or molecules) that are in…"
+              },
+              {
+                "id": "mm-states-of-matter-and-molecular-spacing-in-gases--3492",
+                "label": "States of matter and molecular spacing: In gases, intermolecular spacing is much larger than molecular…"
+              },
+              {
+                "id": "mm-intermolecular-forces-attractive-forces-between--3493",
+                "label": "Intermolecular forces: Attractive forces between molecules (van der Waals, hydrogen bonding,…"
+              },
+              {
+                "id": "mm-kinetic-energy-vs-potential-energy-in-matter-in--3494",
+                "label": "Kinetic energy vs potential energy in matter: In gases, kinetic energy dominates (molecules move…"
+              },
+              {
+                "id": "mm-brownian-motion-random-zigzag-motion-of-microsco-3495",
+                "label": "Brownian motion: Random zigzag motion of microscopic particles suspended in a fluid, first observed by…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3500",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-temperature-measures-the-average-kinetic-energy--3497",
+                "label": "Temperature measures the average kinetic energy of molecules, NOT the total energy. A hot object has higher…"
+              },
+              {
+                "id": "mm-heat-and-temperature-are-not-the-same-temperatur-3498",
+                "label": "Heat and temperature are NOT the same. Temperature is a measure of average molecular KE (intensive…"
+              },
+              {
+                "id": "mm-intermolecular-forces-are-not-the-same-as-intram-3499",
+                "label": "Intermolecular forces are NOT the same as intramolecular (chemical) forces. Intermolecular forces hold…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-boltzmann-constant-root-mean-square-speed-and-he-3512",
+        "label": "Boltzmann Constant, Root Mean Square Speed and Heat…",
+        "children": [
+          {
+            "id": "mm-key-points-3507",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-boltzmann-constant-k-b-r-n-a-1-38-times-10-23-j--3502",
+                "label": "Boltzmann constant: $k_B = R/N_A = 1.38 \\times 10^{-23}$ J/K. It connects microscopic and macroscopic…"
+              },
+              {
+                "id": "mm-rms-speed-v-rms-sqrt-3rt-m-where-m-is-molar-mass-3503",
+                "label": "RMS speed: $v_{rms} = \\sqrt{3RT/M}$, where $M$ is molar mass in kg/mol. At STP (273 K), $v_{rms}$ for…"
+              },
+              {
+                "id": "mm-most-probable-speed-v-p-sqrt-2rt-m-this-is-the-s-3504",
+                "label": "Most probable speed: $v_p = \\sqrt{2RT/M}$. This is the speed at which the Maxwell-Boltzmann distribution…"
+              },
+              {
+                "id": "mm-mean-speed-v-mean-sqrt-8rt-pi-m-the-average-of-a-3505",
+                "label": "Mean speed: $v_{mean} = \\sqrt{8RT/\\pi M}$. The average of all molecular speeds. At 300 K for air:…"
+              },
+              {
+                "id": "mm-heat-capacities-monatomic-gases-c-v-frac-3-2-r-c-3506",
+                "label": "Heat capacities - monatomic gases: $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$. The ratio $\\gamma =$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3511",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-ratio-gamma-c-p-c-v-is-not-always-5-3-or-7-5-3508",
+                "label": "The ratio $\\gamma = C_P/C_V$ is NOT always 5/3 or 7/5. It depends on temperature and molecular structure. At…"
+              },
+              {
+                "id": "mm-the-formula-c-v-frac-3-2-r-applies-only-to-monat-3509",
+                "label": "The formula $C_V = \\frac{3}{2}R$ applies ONLY to monatomic ideal gases. For diatomic or polyatomic gases,…"
+              },
+              {
+                "id": "mm-dulong-s-law-c-approx-3r-for-solids-works-well-a-3510",
+                "label": "Dulong's law ($C \\approx 3R$) for solids works well at room temperature but fails at very low temperatures…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-average-translational-kinetic-energy-of-gas-mole-3529",
+        "label": "Average Translational Kinetic Energy of Gas Molecule",
+        "children": [
+          {
+            "id": "mm-key-points-3518",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-core-principle-of-average-translational-kinetic--3513",
+                "label": "Core principle of Average Translational Kinetic Energy of Gas Molecule"
+              },
+              {
+                "id": "mm-application-of-average-translational-kinetic-ene-3514",
+                "label": "Application of Average Translational Kinetic Energy of Gas Molecule"
+              },
+              {
+                "id": "mm-connection-of-average-translational-kinetic-ener-3515",
+                "label": "Connection of Average Translational Kinetic Energy of Gas Molecule to other topics"
+              },
+              {
+                "id": "mm-average-translational-kinetic-energy-of-gas-mole-3516",
+                "label": "Average Translational Kinetic Energy of Gas Molecule: Class 11 concept."
+              },
+              {
+                "id": "mm-definition-and-significance-of-average-translati-3517",
+                "label": "Definition and significance of Average Translational Kinetic Energy of Gas Molecule."
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3522",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-definition-of-average-translational--3519",
+                "label": "Statement 1: Definition of Average translational kinetic energy of gas molecule"
+              },
+              {
+                "id": "mm-statement-2-theorem-related-to-average-translati-3520",
+                "label": "Statement 2: Theorem related to Average translational kinetic energy of gas molecule"
+              },
+              {
+                "id": "mm-statement-3-condition-for-average-translational--3521",
+                "label": "Statement 3: Condition for Average translational kinetic energy of gas molecule to be valid"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3526",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-focus-on-average-translational-kinetic-energy-of-3523",
+                "label": "Focus on Average Translational Kinetic Energy of Gas Molecule problems - significant marks."
+              },
+              {
+                "id": "mm-recall-the-formula-for-average-translational-kin-3524",
+                "label": "Recall the formula for Average Translational Kinetic Energy of Gas Molecule."
+              },
+              {
+                "id": "mm-average-translational-kinetic-energy-of-gas-mole-3525",
+                "label": "Average Translational Kinetic Energy of Gas Molecule is based on fundamental principles."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3528",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-distinguish-concepts-in-average-translational-ki-3527",
+                "label": "Distinguish concepts in Average Translational Kinetic Energy of Gas Molecule."
+              }
             ]
           }
         ]

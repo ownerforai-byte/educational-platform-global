@@ -36,7 +36,7 @@
               "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$",
               "Electric dipole moment: $\\vec{p} = q(2\\vec{a})$",
               "Dipole field (axial, $r \\gg a$): $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$",
-              "Dipole field (equatorial, $r \\gg a$): $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0}…"
+              "Dipole field (equatorial, $r \\gg a$): $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0}$…"
             ]
           },
           {
@@ -200,6 +200,428 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Application of Gauss law: field of a charge sphere\" as one blob → ✅ split into: application of…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-electric-field-3351",
+    "label": "ELECTRIC FIELD",
+    "children": [
+      {
+        "id": "mm-electric-field-due-to-point-charges-and-field-li-3285",
+        "label": "Electric Field Due to Point Charges and Field Lines",
+        "children": [
+          {
+            "id": "mm-key-points-3264",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electric-field-intensity-is-force-per-unit-posit-3259",
+                "label": "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m."
+              },
+              {
+                "id": "mm-point-charge-field-obeys-inverse-square-law-e-pr-3260",
+                "label": "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law…"
+              },
+              {
+                "id": "mm-field-lines-point-outward-from-positive-charges--3261",
+                "label": "Field lines point outward from positive charges and inward toward negative charges, never intersecting."
+              },
+              {
+                "id": "mm-axial-field-of-a-short-dipole-is-exactly-twice-t-3262",
+                "label": "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance…"
+              },
+              {
+                "id": "mm-in-a-uniform-electric-field-an-electric-dipole-e-3263",
+                "label": "In a uniform electric field, an electric dipole experiences zero net force but a restoring torque…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3270",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-electric-field-definition-vec-e-frac-vec-f-q-0-3265",
+                "label": "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$"
+              },
+              {
+                "id": "mm-field-of-a-point-charge-vec-e-frac-1-4-pi-vareps-3266",
+                "label": "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$"
+              },
+              {
+                "id": "mm-electric-dipole-moment-vec-p-q-2-vec-a-3267",
+                "label": "Electric dipole moment: $\\vec{p} = q(2\\vec{a})$"
+              },
+              {
+                "id": "mm-dipole-field-axial-r-gg-a-vec-e-axial-frac-1-4-p-3268",
+                "label": "Dipole field (axial, $r \\gg a$): $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$"
+              },
+              {
+                "id": "mm-dipole-field-equatorial-r-gg-a-vec-e-equatorial--3269",
+                "label": "Dipole field (equatorial, $r \\gg a$): $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0}$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3274",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-electric-field-at-any-point-in-s-3271",
+                "label": "Statement 1: The electric field at any point in space is the electrostatic force experienced per unit…"
+              },
+              {
+                "id": "mm-statement-2-electric-field-lines-originate-on-po-3272",
+                "label": "Statement 2: Electric field lines originate on positive charges, terminate on negative charges, and cannot…"
+              },
+              {
+                "id": "mm-statement-3-the-electric-field-due-to-a-point-ch-3273",
+                "label": "Statement 3: The electric field due to a point charge obeys an inverse-square distance relationship (E ∝…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3280",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-electric-field-due-to-an-electric--3275",
+                "label": "Derivation of electric field due to an electric dipole at axial and equatorial points is a premier 4-mark…"
+              },
+              {
+                "id": "mm-dipole-field-ratio-trick-at-identical-large-dist-3276",
+                "label": "Dipole field ratio trick: At identical large distance r, E_axial / E_equatorial = 2."
+              },
+              {
+                "id": "mm-neutral-point-between-like-charges-e-net-0-lies--3277",
+                "label": "Neutral point between like charges: E_net = 0 lies between them at distance x = d / (√(q₂/q₁) + 1) from q₁."
+              },
+              {
+                "id": "mm-acceleration-of-charged-particle-in-field-a-qe-m-3278",
+                "label": "Acceleration of charged particle in field: a = qE / m (direction along E for positive charge, opposite E for…"
+              },
+              {
+                "id": "mm-remember-that-the-si-units-n-c-and-v-m-are-compl-3279",
+                "label": "Remember that the SI units N/C and V/m are completely interchangeable: 1 N/C = 1 (J/m) / C = 1 (J/C) / m = 1…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3284",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-confusing-field-line-direction-with-trajectory-o-3281",
+                "label": "Confusing field line direction with trajectory of a moving charge: An electric field line represents the…"
+              },
+              {
+                "id": "mm-assuming-field-lines-can-intersect-if-two-field--3282",
+                "label": "Assuming field lines can intersect: If two field lines crossed, a test charge at the intersection would…"
+              },
+              {
+                "id": "mm-confusing-the-radial-fall-off-of-dipoles-versus--3283",
+                "label": "Confusing the radial fall-off of dipoles versus point charges: Point charge field scales as $1/r^2$, whereas…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-electric-field-due-to-point-charges-field-lines-3301",
+        "label": "Electric field due to point charges; field lines",
+        "children": [
+          {
+            "id": "mm-key-points-3291",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electric-field-due-to-point-charges-3286",
+                "label": "• Electric field due to point charges"
+              },
+              {
+                "id": "mm-field-lines-3287",
+                "label": "• Field lines"
+              },
+              {
+                "id": "mm-scope-electric-field-due-to-point-charges-field--3288",
+                "label": "Scope. Electric field due to point charges; field lines — Electric Field, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-electric-field-due-to-poin-3289",
+                "label": "Tested. define it · list: electric field due to point charges, field lines · one worked example · one…"
+              },
+              {
+                "id": "mm-fact-coulomb-f-1-4-q-q-r-electric-field-e-f-q-kq-3290",
+                "label": "Fact. Coulomb: F = (1/4πε₀)·q₁q₂/r². Electric field E = F/q = kq/r²; for a line/dipole use superposition."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3296",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-f-k-q-q-r-3292",
+                "label": "F = k q₁q₂/r²"
+              },
+              {
+                "id": "mm-e-f-q-3293",
+                "label": "E = F/q"
+              },
+              {
+                "id": "mm-e-da-q-3294",
+                "label": "∮E·dA = Q/ε₀"
+              },
+              {
+                "id": "mm-v-kq-r-3295",
+                "label": "V = kq/r"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3300",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-electric-field-due-to-point-charges-as-one-3297",
+                "label": "❌ treat \"Electric field due to point charges\" as one blob → ✅ split into: electric field due to point…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3298",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3299",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gauss-s-law-and-electric-flux-3328",
+        "label": "Gauss's Law and Electric Flux",
+        "children": [
+          {
+            "id": "mm-key-points-3307",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electric-flux-is-the-surface-integral-of-normal--3302",
+                "label": "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$."
+              },
+              {
+                "id": "mm-total-electric-flux-through-any-closed-gaussian--3303",
+                "label": "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of…"
+              },
+              {
+                "id": "mm-external-charges-contribute-zero-net-flux-to-a-c-3304",
+                "label": "External charges contribute zero net flux to a closed Gaussian surface."
+              },
+              {
+                "id": "mm-gauss-s-law-is-valid-only-because-coulomb-s-law--3305",
+                "label": "Gauss's law is valid only because Coulomb's law is an exact inverse-square law ($E \\propto 1/r^2$)."
+              },
+              {
+                "id": "mm-in-differential-form-vec-nabla-cdot-vec-e-rho-va-3306",
+                "label": "In differential form, $\\vec{\\nabla} \\cdot \\vec{E} = \\rho / \\varepsilon_0$, representing Maxwell's first…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3313",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-electric-flux-definition-phi-e-iint-s-vec-e-cdot-3308",
+                "label": "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$"
+              },
+              {
+                "id": "mm-gauss-s-law-integral-form-oint-s-vec-e-cdot-d-ve-3309",
+                "label": "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$"
+              },
+              {
+                "id": "mm-gauss-s-law-differential-form-vec-nabla-cdot-vec-3310",
+                "label": "Gauss's Law (differential form): $\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$"
+              },
+              {
+                "id": "mm-flux-through-one-face-of-cube-charge-at-center-p-3311",
+                "label": "Flux through one face of cube (charge at center): $\\Phi = \\frac{q}{6\\varepsilon_0}$"
+              },
+              {
+                "id": "mm-flux-through-cube-charge-at-corner-phi-total-fra-3312",
+                "label": "Flux through cube (charge at corner): $\\Phi_{total} = \\frac{q}{8\\varepsilon_0}$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3317",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-electric-flux-through-a-surface-is-d-3314",
+                "label": "Statement 1: Electric flux through a surface is defined as the surface integral of the electric field vector…"
+              },
+              {
+                "id": "mm-statement-2-the-total-electric-flux-through-any--3315",
+                "label": "Statement 2: The total electric flux through any closed Gaussian surface depends solely on the net charge…"
+              },
+              {
+                "id": "mm-statement-3-charges-located-outside-a-closed-gau-3316",
+                "label": "Statement 3: Charges located outside a closed Gaussian surface do not contribute to the total net electric…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3323",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-state-gauss-s-theorem-in-electrostatics-and-prov-3318",
+                "label": "State Gauss's theorem in electrostatics and prove it for a point charge enclosed by a spherical surface…"
+              },
+              {
+                "id": "mm-charge-at-center-of-cube-flux-through-each-of-th-3319",
+                "label": "Charge at center of cube: Flux through each of the 6 faces = q / (6ε₀)."
+              },
+              {
+                "id": "mm-charge-at-corner-of-cube-enclosing-it-requires-8-3320",
+                "label": "Charge at corner of cube: Enclosing it requires 8 identical cubes; total flux through 1 cube = q / (8ε₀);…"
+              },
+              {
+                "id": "mm-charge-at-center-of-face-of-cube-enclosing-requi-3321",
+                "label": "Charge at center of face of cube: Enclosing requires 2 cubes; flux through cube = q / (2ε₀)."
+              },
+              {
+                "id": "mm-remember-that-the-si-unit-of-electric-flux-is-n--3322",
+                "label": "Remember that the SI unit of electric flux is N·m²/C or V·m, with dimensional formula [M L³ T⁻³ I⁻¹]."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3327",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thinking-electric-flux-requires-an-actual-physic-3324",
+                "label": "Thinking electric flux requires an actual physical fluid to flow: Electric flux is purely a geometric…"
+              },
+              {
+                "id": "mm-believing-that-zero-net-flux-implies-zero-electr-3325",
+                "label": "Believing that zero net flux implies zero electric field everywhere: If a Gaussian surface encloses zero net…"
+              },
+              {
+                "id": "mm-confusing-the-field-vec-e-in-gauss-s-law-with-th-3326",
+                "label": "Confusing the field $\\vec{E}$ in Gauss's law with the field produced only by enclosed charges: $\\vec{E}$ in…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gauss-law-electric-flux-3339",
+        "label": "Gauss law: electric flux",
+        "children": [
+          {
+            "id": "mm-key-points-3334",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-gauss-law-3329",
+                "label": "• Gauss law"
+              },
+              {
+                "id": "mm-electric-flux-3330",
+                "label": "• Electric flux"
+              },
+              {
+                "id": "mm-scope-gauss-law-electric-flux-electric-field-phy-3331",
+                "label": "Scope. Gauss law: electric flux — Electric Field, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-gauss-law-electric-flux-on-3332",
+                "label": "Tested. define it · list: gauss law, electric flux · one worked example · one misconception each."
+              },
+              {
+                "id": "mm-electric-flux-one-line-definition-one-line-exam--3333",
+                "label": "Electric flux. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3336",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-gauss-law-electric-flux-s-3335",
+                "label": "Governing equation for \"Gauss law: electric flux\" — state with units, then use in one numerical."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3338",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-gauss-law-as-one-blob-split-into-gauss-law-3337",
+                "label": "❌ treat \"Gauss law\" as one blob → ✅ split into: gauss law, electric flux."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-application-of-gauss-law-field-of-a-charge-spher-3350",
+        "label": "Application of Gauss law: field of a charge sphere,…",
+        "children": [
+          {
+            "id": "mm-key-points-3345",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-application-of-gauss-law-field-of-a-charge-spher-3340",
+                "label": "• Application of Gauss law: field of a charge sphere"
+              },
+              {
+                "id": "mm-line-charge-3341",
+                "label": "• Line charge"
+              },
+              {
+                "id": "mm-charged-plane-conductor-3342",
+                "label": "• Charged plane conductor"
+              },
+              {
+                "id": "mm-scope-application-of-gauss-law-field-of-a-charge-3343",
+                "label": "Scope. Application of Gauss law: field of a charge sphere, line … — Electric Field, Physics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-application-of-gauss-law-f-3344",
+                "label": "Tested. define it · list: application of gauss law: field of a charge sphere, line charge, charged plane…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3347",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-application-of-gauss-law--3346",
+                "label": "Governing equation for \"Application of Gauss law: field of a charge sphere, line …\" — state with units, then…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3349",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-application-of-gauss-law-field-of-a-charge-3348",
+                "label": "❌ treat \"Application of Gauss law: field of a charge sphere\" as one blob → ✅ split into: application of…"
+              }
             ]
           }
         ]

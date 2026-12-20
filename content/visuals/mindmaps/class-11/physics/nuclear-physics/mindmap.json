@@ -25,7 +25,7 @@
               "**Atomic mass unit (u):** $1\\\\\\\\,\\ ext{u} = 1.660539\\ imes 10^{-27}\\\\\\\\,\\ ext{kg}$. Defined as exactly…",
               "**Exact mass vs mass number:** The mass number $A$ is the integer count of nucleons. The exact mass in u…",
               "**Isotopes:** atoms of the same element ($Z$ same) with different mass numbers ($A$ different). They have…",
-              "**Mass defect $\\\\\\\\Delta m$:** $\\\\\\\\Delta m = Zm_p + Nm_n - M_{\\ ext{nucleus}}$, where $m_p \\\\\\\\approx…",
+              "**Mass defect $\\\\\\\\Delta m$:** $\\\\\\\\Delta m = Zm_p + Nm_n - M_{\\ ext{nucleus}}$, where $m_p \\\\\\\\approx$…",
               "**Packing fraction:** $f = (M - A)/A$, where $M$ is the exact atomic mass in u and $A$ is the mass number.…"
             ]
           },
@@ -169,6 +169,346 @@
             "name": "Common misconceptions",
             "points": [
               "Distinguish concepts in Creation, Annihilation, Fission and Fusion."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-nuclear-physics-3815",
+    "label": "NUCLEAR PHYSICS",
+    "children": [
+      {
+        "id": "mm-atomic-mass-isotopes-and-mass-defect-3752",
+        "label": "Atomic Mass, Isotopes and Mass Defect",
+        "children": [
+          {
+            "id": "mm-key-points-3747",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-atomic-mass-unit-u-1-ext-u-1-660539-imes-10-27-e-3742",
+                "label": "Atomic mass unit (u): $1\\\\\\\\,\\ ext{u} = 1.660539\\ imes 10^{-27}\\\\\\\\,\\ ext{kg}$. Defined as exactly…"
+              },
+              {
+                "id": "mm-exact-mass-vs-mass-number-the-mass-number-a-is-t-3743",
+                "label": "Exact mass vs mass number: The mass number $A$ is the integer count of nucleons. The exact mass in u…"
+              },
+              {
+                "id": "mm-isotopes-atoms-of-the-same-element-z-same-with-d-3744",
+                "label": "Isotopes: atoms of the same element ($Z$ same) with different mass numbers ($A$ different). They have…"
+              },
+              {
+                "id": "mm-mass-defect-delta-m-delta-m-zm-p-nm-n-m-ext-nucl-3745",
+                "label": "Mass defect $\\\\\\\\Delta m$: $\\\\\\\\Delta m = Zm_p + Nm_n - M_{\\ ext{nucleus}}$, where $m_p \\\\\\\\approx$…"
+              },
+              {
+                "id": "mm-packing-fraction-f-m-a-a-where-m-is-the-exact-at-3746",
+                "label": "Packing fraction: $f = (M - A)/A$, where $M$ is the exact atomic mass in u and $A$ is the mass number.…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3751",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-misconception-mass-number-a-is-an-integer-count--3748",
+                "label": "Misconception - Mass number $A$ is an integer count of nucleons; exact atomic mass in u is not exactly $A$.…"
+              },
+              {
+                "id": "mm-misconception-packing-fraction-f-m-a-a-can-be-ne-3749",
+                "label": "Misconception - Packing fraction $f = (M - A)/A$ can be negative because the bound nucleus weighs less than…"
+              },
+              {
+                "id": "mm-misconception-isotopes-share-the-same-z-but-have-3750",
+                "label": "Misconception - Isotopes share the same $Z$ but have different $A$; isobars share the same $A$ but have…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-nucleus-discovery-of-nucleus-3765",
+        "label": "Nucleus: discovery of nucleus",
+        "children": [
+          {
+            "id": "mm-key-points-3758",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-nucleus-3753",
+                "label": "• Nucleus"
+              },
+              {
+                "id": "mm-discovery-of-nucleus-3754",
+                "label": "• Discovery of nucleus"
+              },
+              {
+                "id": "mm-scope-nucleus-discovery-of-nucleus-nuclear-physi-3755",
+                "label": "Scope. Nucleus: discovery of nucleus — Nuclear Physics, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-nucleus-discovery-of-nucle-3756",
+                "label": "Tested. define it · list: nucleus, discovery of nucleus · one worked example · one misconception each."
+              },
+              {
+                "id": "mm-discovery-of-nucleus-one-line-definition-one-lin-3757",
+                "label": "Discovery of nucleus. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3760",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-nucleus-discovery-of-nucl-3759",
+                "label": "Governing equation for \"Nucleus: discovery of nucleus\" — state with units, then use in one numerical."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3764",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-nucleus-as-one-blob-split-into-nucleus-dis-3761",
+                "label": "❌ treat \"Nucleus\" as one blob → ✅ split into: nucleus, discovery of nucleus."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3762",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3763",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-discovery-of-nucleus-3783",
+        "label": "Discovery of Nucleus",
+        "children": [
+          {
+            "id": "mm-key-points-3771",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-core-principle-of-discovery-of-nucleus-3766",
+                "label": "Core principle of Discovery of Nucleus"
+              },
+              {
+                "id": "mm-application-of-discovery-of-nucleus-3767",
+                "label": "Application of Discovery of Nucleus"
+              },
+              {
+                "id": "mm-connection-of-discovery-of-nucleus-to-other-topi-3768",
+                "label": "Connection of Discovery of Nucleus to other topics"
+              },
+              {
+                "id": "mm-discovery-of-nucleus-class-11-concept-3769",
+                "label": "Discovery of Nucleus: Class 11 concept."
+              },
+              {
+                "id": "mm-why-connects-to-other-topics-3770",
+                "label": "Why: connects to other topics."
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3775",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-definition-of-nucleus-discovery-of-n-3772",
+                "label": "Statement 1: Definition of Nucleus: discovery of nucleus; nuclear density; mass number; atomic number"
+              },
+              {
+                "id": "mm-statement-2-theorem-related-to-nucleus-discovery-3773",
+                "label": "Statement 2: Theorem related to Nucleus: discovery of nucleus; nuclear density; mass number; atomic number"
+              },
+              {
+                "id": "mm-statement-3-condition-for-nucleus-discovery-of-n-3774",
+                "label": "Statement 3: Condition for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number to be…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3779",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-focus-on-discovery-of-nucleus-problems-significa-3776",
+                "label": "Focus on Discovery of Nucleus problems - significant marks."
+              },
+              {
+                "id": "mm-recall-the-formula-for-discovery-of-nucleus-3777",
+                "label": "Recall the formula for Discovery of Nucleus."
+              },
+              {
+                "id": "mm-discovery-of-nucleus-is-based-on-fundamental-pri-3778",
+                "label": "Discovery of Nucleus is based on fundamental principles."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3782",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-distinguish-concepts-in-discovery-of-nucleus-3780",
+                "label": "Distinguish concepts in Discovery of Nucleus."
+              },
+              {
+                "id": "mm-check-formula-conditions-3781",
+                "label": "Check formula conditions."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-nuclear-density-mass-number-atomic-number-3797",
+        "label": "Nuclear density; mass number; atomic number",
+        "children": [
+          {
+            "id": "mm-key-points-3789",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-nuclear-density-3784",
+                "label": "• Nuclear density"
+              },
+              {
+                "id": "mm-mass-number-3785",
+                "label": "• Mass number"
+              },
+              {
+                "id": "mm-atomic-number-3786",
+                "label": "• Atomic number"
+              },
+              {
+                "id": "mm-scope-nuclear-density-mass-number-atomic-number--3787",
+                "label": "Scope. Nuclear density; mass number; atomic number — Nuclear Physics, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-nuclear-density-mass-numbe-3788",
+                "label": "Tested. define it · list: nuclear density, mass number, atomic number · one worked example · one…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3793",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-be-m-c-3790",
+                "label": "BE = Δm c²"
+              },
+              {
+                "id": "mm-n-n-e-t-3791",
+                "label": "N = N₀ e^(−λt)"
+              },
+              {
+                "id": "mm-t-ln2-3792",
+                "label": "t_½ = ln2 / λ"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3796",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-nuclear-density-as-one-blob-split-into-nuc-3794",
+                "label": "❌ treat \"Nuclear density\" as one blob → ✅ split into: nuclear density, mass number, atomic number."
+              },
+              {
+                "id": "mm-skip-the-key-fact-mass-defect-m-z-m-p-n-m-n-m-bi-3795",
+                "label": "❌ skip the key fact → ✅ mass defect δm = z m_p + n m_n − m; binding energy be = δm c²; be per nucleon peaks…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-creation-annihilation-fission-and-fusion-3814",
+        "label": "Creation, Annihilation, Fission and Fusion",
+        "children": [
+          {
+            "id": "mm-key-points-3803",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-core-principle-of-creation-annihilation-fission--3798",
+                "label": "Core principle of Creation, Annihilation, Fission and Fusion"
+              },
+              {
+                "id": "mm-application-of-creation-annihilation-fission-and-3799",
+                "label": "Application of Creation, Annihilation, Fission and Fusion"
+              },
+              {
+                "id": "mm-connection-of-creation-annihilation-fission-and--3800",
+                "label": "Connection of Creation, Annihilation, Fission and Fusion to other topics"
+              },
+              {
+                "id": "mm-creation-annihilation-fission-and-fusion-class-1-3801",
+                "label": "Creation, Annihilation, Fission and Fusion: Class 11 concept."
+              },
+              {
+                "id": "mm-definition-and-significance-of-creation-annihila-3802",
+                "label": "Definition and significance of Creation, Annihilation, Fission and Fusion."
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3807",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-definition-of-creation-and-annihilat-3804",
+                "label": "Statement 1: Definition of Creation and annihilation; nuclear fission and fusion"
+              },
+              {
+                "id": "mm-statement-2-theorem-related-to-creation-and-anni-3805",
+                "label": "Statement 2: Theorem related to Creation and annihilation; nuclear fission and fusion"
+              },
+              {
+                "id": "mm-statement-3-condition-for-creation-and-annihilat-3806",
+                "label": "Statement 3: Condition for Creation and annihilation; nuclear fission and fusion to be valid"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3811",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-focus-on-creation-annihilation-fission-and-fusio-3808",
+                "label": "Focus on Creation, Annihilation, Fission and Fusion problems - significant marks."
+              },
+              {
+                "id": "mm-recall-the-formula-for-creation-annihilation-fis-3809",
+                "label": "Recall the formula for Creation, Annihilation, Fission and Fusion."
+              },
+              {
+                "id": "mm-creation-annihilation-fission-and-fusion-is-base-3810",
+                "label": "Creation, Annihilation, Fission and Fusion is based on fundamental principles."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3813",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-distinguish-concepts-in-creation-annihilation-fi-3812",
+                "label": "Distinguish concepts in Creation, Annihilation, Fission and Fusion."
+              }
             ]
           }
         ]

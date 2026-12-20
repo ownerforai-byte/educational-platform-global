@@ -32,7 +32,7 @@
           {
             "name": "Formulas & relations",
             "points": [
-              "$$\\text{Boyle: }P_{1}V_{1}=P_{2}V_{2};\\qquad \\text{Charles: }\\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}};\\qquad…",
+              "$$\\text{Boyle: }P_{1}V_{1}=P_{2}V_{2};\\qquad \\text{Charles: }\\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}};\\qquad$$…",
               "$$\\text{Combined: }\\frac{P_{1}V_{1}}{T_{1}}=\\frac{P_{2}V_{2}}{T_{2}};\\qquad \\text{Ideal: }PV=nRT$$",
               "$$P_{\\text{total}}=P_{1}+P_{2}+\\dots;\\qquad P_{i}=x_{i}P_{\\text{total}}$$",
               "$$\\frac{r_{1}}{r_{2}}=\\sqrt{\\frac{d_{2}}{d_{1}}}=\\sqrt{\\frac{M_{2}}{M_{1}}}$$"
@@ -145,6 +145,292 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Deviation of real gas from ideality\" as one blob → ✅ split into: deviation of real gas from…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-states-of-matter-1940",
+    "label": "STATES OF MATTER",
+    "children": [
+      {
+        "id": "mm-gas-laws-boyle-s-charles-avogadro-s-combined-1898",
+        "label": "Gas Laws: Boyle's, Charles', Avogadro's, Combined…",
+        "children": [
+          {
+            "id": "mm-key-points-1884",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-1-meaning-1879",
+                "label": "1. Meaning"
+              },
+              {
+                "id": "mm-the-gas-laws-are-the-experimentally-established--1880",
+                "label": "The gas laws are the experimentally established relations between the pressure (P), volume (V), absolute…"
+              },
+              {
+                "id": "mm-2-boyle-s-law-1662-1881",
+                "label": "2. Boyle's law (1662)"
+              },
+              {
+                "id": "mm-at-constant-temperature-the-volume-of-a-fixed-ma-1882",
+                "label": "At constant temperature the volume of a fixed mass of gas is inversely proportional to its pressure: V ∝…"
+              },
+              {
+                "id": "mm-3-charles-law-1787-published-1802-1883",
+                "label": "3. Charles' law (1787; published 1802)"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-1889",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-text-boyle-p-1-v-1-p-2-v-2-qquad-text-charles-fr-1885",
+                "label": "$$\\text{Boyle: }P_{1}V_{1}=P_{2}V_{2};\\qquad \\text{Charles: }\\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}};\\qquad$$…"
+              },
+              {
+                "id": "mm-text-combined-frac-p-1-v-1-t-1-frac-p-2-v-2-t-2--1886",
+                "label": "$$\\text{Combined: }\\frac{P_{1}V_{1}}{T_{1}}=\\frac{P_{2}V_{2}}{T_{2}};\\qquad \\text{Ideal: }PV=nRT$$"
+              },
+              {
+                "id": "mm-p-text-total-p-1-p-2-dots-qquad-p-i-x-i-p-text-t-1887",
+                "label": "$$P_{\\text{total}}=P_{1}+P_{2}+\\dots;\\qquad P_{i}=x_{i}P_{\\text{total}}$$"
+              },
+              {
+                "id": "mm-frac-r-1-r-2-sqrt-frac-d-2-d-1-sqrt-frac-m-2-m-1-1888",
+                "label": "$$\\frac{r_{1}}{r_{2}}=\\sqrt{\\frac{d_{2}}{d_{1}}}=\\sqrt{\\frac{M_{2}}{M_{1}}}$$"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-1893",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-always-convert-temperature-to-kelvin-and-keep-pr-1890",
+                "label": "Always convert temperature to kelvin and keep pressure units consistent before substituting in the combined…"
+              },
+              {
+                "id": "mm-state-the-three-conditions-in-every-law-fixed-ma-1891",
+                "label": "State the three conditions in every law: fixed mass, one variable constant, ideal-gas behaviour."
+              },
+              {
+                "id": "mm-cite-the-limitation-near-the-critical-point-liqu-1892",
+                "label": "Cite the limitation near the critical point — liquefaction by compression alone fails above T_c."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1897",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-boyle-s-law-means-pv-is-always-constant-only-for-1894",
+                "label": "❌ Boyle's law means PV is always constant. ✅ Only for a *fixed mass* at *constant temperature*; PV changes…"
+              },
+              {
+                "id": "mm-doubling-the-celsius-temperature-doubles-the-vol-1895",
+                "label": "❌ Doubling the Celsius temperature doubles the volume. ✅ Charles' law uses kelvin: 10 °C → 40 °C is a 293 →…"
+              },
+              {
+                "id": "mm-dalton-s-law-works-for-any-gas-mixture-it-requir-1896",
+                "label": "❌ Dalton's law works for any gas mixture. ✅ It requires non-reacting gases; NH₃ and HCl react, so partial…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gaseous-state-kinetic-theory-of-gas-and-its-1913",
+        "label": "Gaseous state: Kinetic theory of gas and its…",
+        "children": [
+          {
+            "id": "mm-key-points-1904",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-gaseous-state-1899",
+                "label": "• Gaseous state"
+              },
+              {
+                "id": "mm-kinetic-theory-of-gas-1900",
+                "label": "• Kinetic theory of gas"
+              },
+              {
+                "id": "mm-its-postulates-1901",
+                "label": "• Its postulates"
+              },
+              {
+                "id": "mm-scope-gaseous-state-kinetic-theory-of-gas-and-it-1902",
+                "label": "Scope. Gaseous state: Kinetic theory of gas and its postulates — States of Matter, Chemistry…"
+              },
+              {
+                "id": "mm-tested-define-it-list-gaseous-state-kinetic-theo-1903",
+                "label": "Tested. define it · list: gaseous state, kinetic theory of gas, its postulates · one worked example ·…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-1908",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-pv-nrt-1905",
+                "label": "PV = nRT"
+              },
+              {
+                "id": "mm-c-rms-3rt-m-1906",
+                "label": "c_rms = √(3RT/M)"
+              },
+              {
+                "id": "mm-ke-mole-3rt-2-1907",
+                "label": "KE_mole = 3RT/2"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1912",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-gaseous-state-as-one-blob-split-into-gaseo-1909",
+                "label": "❌ treat \"Gaseous state\" as one blob → ✅ split into: gaseous state, kinetic theory of gas, its postulates."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-1910",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-1911",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gas-laws-boyle-s-law-charles-law-avogadro-s-law-1922",
+        "label": "Gas laws: Boyle's law, Charles' law, Avogadro's law,…",
+        "children": [
+          {
+            "id": "mm-key-points-1919",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-gas-laws-1914",
+                "label": "• Gas laws"
+              },
+              {
+                "id": "mm-boyle-s-law-1915",
+                "label": "• Boyle's law"
+              },
+              {
+                "id": "mm-charles-law-1916",
+                "label": "• Charles' law"
+              },
+              {
+                "id": "mm-avogadro-s-law-1917",
+                "label": "• Avogadro's law"
+              },
+              {
+                "id": "mm-combined-gas-equation-1918",
+                "label": "• Combined gas equation"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1921",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-gas-laws-as-one-blob-split-into-gas-laws-b-1920",
+                "label": "❌ treat \"Gas laws\" as one blob → ✅ split into: gas laws, boyle's law, charles' law."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-ideal-gas-and-ideal-gas-equation-universal-gas-1931",
+        "label": "Ideal gas and ideal gas equation; universal gas…",
+        "children": [
+          {
+            "id": "mm-key-points-1928",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-ideal-gas-1923",
+                "label": "• Ideal gas"
+              },
+              {
+                "id": "mm-ideal-gas-equation-1924",
+                "label": "• Ideal gas equation"
+              },
+              {
+                "id": "mm-universal-gas-constant-1925",
+                "label": "• Universal gas constant"
+              },
+              {
+                "id": "mm-its-significance-1926",
+                "label": "• Its significance"
+              },
+              {
+                "id": "mm-scope-ideal-gas-and-ideal-gas-equation-universal-1927",
+                "label": "Scope. Ideal gas and ideal gas equation; universal gas constant … — States of Matter, Chemistry…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1930",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-ideal-gas-as-one-blob-split-into-ideal-gas-1929",
+                "label": "❌ treat \"Ideal gas\" as one blob → ✅ split into: ideal gas, ideal gas equation, universal gas constant."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-deviation-of-real-gas-from-ideality-solving-rela-1939",
+        "label": "Deviation of real gas from ideality (solving related…",
+        "children": [
+          {
+            "id": "mm-key-points-1936",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-deviation-of-real-gas-from-ideality-1932",
+                "label": "• Deviation of real gas from ideality"
+              },
+              {
+                "id": "mm-solving-related-numerical-problems-based-on-gas--1933",
+                "label": "• Solving related numerical problems based on gas laws"
+              },
+              {
+                "id": "mm-scope-deviation-of-real-gas-from-ideality-solvin-1934",
+                "label": "Scope. Deviation of real gas from ideality (solving related nume… — States of Matter, Chemistry…"
+              },
+              {
+                "id": "mm-tested-define-it-list-deviation-of-real-gas-from-1935",
+                "label": "Tested. define it · list: deviation of real gas from ideality, solving related numerical problems based…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-1938",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-deviation-of-real-gas-from-ideality-as-one-1937",
+                "label": "❌ treat \"Deviation of real gas from ideality\" as one blob → ✅ split into: deviation of real gas from…"
+              }
             ]
           }
         ]

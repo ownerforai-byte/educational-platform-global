@@ -5,8 +5,8 @@
   "topicTitle": "refraction at plane surfaces — interactive concept map",
   "relevance": 100,
   "notes": [
-    "**Absolute refractive index:** The refractive index of a medium measured relative to vacuum (or air, approximately). $n = \\frac{c}{v}$, where $c = 3.00 \\times…",
-    "**Relative refractive index $n_{21}$:** When light passes from medium 1 to medium 2, the relative refractive index is $n_{21} = \\frac{n_2}{n_1} =…",
+    "**Absolute refractive index:** The refractive index of a medium measured relative to vacuum (or air, approximately). $n = \\frac{c}{v}$, where $c = 3.00 \\times$…",
+    "**Relative refractive index $n_{21}$:** When light passes from medium 1 to medium 2, the relative refractive index is $n_{21} = \\frac{n_2}{n_1} =$…",
     "**Snell's law with relative index:** $n_{21} = \\frac{\\sin i}{\\sin r}$, where $i$ is the angle of incidence in medium 1 and $r$ is the angle of refraction in…"
   ],
   "uiConfig": {
@@ -112,6 +112,230 @@
               "❌ TIR can occur when light goes from rarer to denser medium. ✅ TIR ONLY occurs when light travels from…",
               "❌ The critical angle exists for any pair of media. ✅ The critical angle only exists when $n_1 > n_2$. If…",
               "❌ At the critical angle, all light is reflected. ✅ At the critical angle ($i = \\theta_c$), the refracted ray…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-refraction-at-plane-surfaces-4228",
+    "label": "REFRACTION AT PLANE SURFACES",
+    "children": [
+      {
+        "id": "mm-relation-between-refractive-indices-4190",
+        "label": "Relation Between Refractive Indices",
+        "children": [
+          {
+            "id": "mm-key-points-4185",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-absolute-refractive-index-the-refractive-index-o-4180",
+                "label": "Absolute refractive index: The refractive index of a medium measured relative to vacuum (or air,…"
+              },
+              {
+                "id": "mm-relative-refractive-index-n-21-when-light-passes-4181",
+                "label": "Relative refractive index $n_{21}$: When light passes from medium 1 to medium 2, the relative refractive…"
+              },
+              {
+                "id": "mm-snell-s-law-with-relative-index-n-21-frac-sin-i--4182",
+                "label": "Snell's law with relative index: $n_{21} = \\frac{\\sin i}{\\sin r}$, where $i$ is the angle of incidence…"
+              },
+              {
+                "id": "mm-reciprocity-relation-n-12-frac-1-n-21-the-refrac-4183",
+                "label": "Reciprocity relation: $n_{12} = \\frac{1}{n_{21}}$. The refractive index of medium 1 relative to medium 2…"
+              },
+              {
+                "id": "mm-multiplicative-chain-rule-for-light-passing-thro-4184",
+                "label": "Multiplicative chain rule: For light passing through multiple media: $n_{31} = n_{32} \\times n_{21}$.…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4189",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-refractive-index-can-be-less-than-1-for-norm-4186",
+                "label": "❌ The refractive index can be less than 1. ✅ For normal materials, $n \\geq 1$ because light travels slowest…"
+              },
+              {
+                "id": "mm-a-higher-refractive-index-means-a-denser-materia-4187",
+                "label": "❌ A higher refractive index means a denser material (more mass per volume). ✅ Optical density and mass…"
+              },
+              {
+                "id": "mm-n-21-n-2-n-1-the-relative-refractive-index-is-a--4188",
+                "label": "❌ $n_{21} = n_2 - n_1$. ✅ The relative refractive index is a RATIO, not a difference: $n_{21} = n_2/n_1$.…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-laws-of-refraction-refractive-index-4205",
+        "label": "Laws of refraction: refractive index",
+        "children": [
+          {
+            "id": "mm-key-points-4196",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-laws-of-refraction-refractive-index-4191",
+                "label": "• Laws of refraction: refractive index"
+              },
+              {
+                "id": "mm-scope-laws-of-refraction-refractive-index-refrac-4192",
+                "label": "Scope. Laws of refraction: refractive index — Refraction at Plane Surfaces, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-laws-of-refraction-refract-4193",
+                "label": "Tested. define it · list: laws of refraction: refractive index · one worked example · one misconception…"
+              },
+              {
+                "id": "mm-fact-lens-maker-1-f-1-1-r-1-r-power-p-1-f-dioptr-4194",
+                "label": "Fact. Lens maker: 1/f = (μ − 1)(1/R₁ − 1/R₂). Power P = 1/f (dioptre, f in metres); lenses add powers in…"
+              },
+              {
+                "id": "mm-fact-refraction-at-a-plane-surface-snell-n-sin-n-4195",
+                "label": "Fact. Refraction at a plane surface (Snell): n₁ sinθ₁ = n₂ sinθ₂. Total internal reflection when θ >…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4200",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-1-f-1-1-r-1-r-4197",
+                "label": "1/f = (μ−1)(1/R₁ − 1/R₂)"
+              },
+              {
+                "id": "mm-p-1-f-4198",
+                "label": "P = 1/f"
+              },
+              {
+                "id": "mm-n-sin-a-d-2-sin-a-2-4199",
+                "label": "n = sin((A+D)/2)/sin(A/2)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4204",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-laws-of-refraction-refractive-index-as-one-4201",
+                "label": "❌ treat \"Laws of refraction: refractive index\" as one blob → ✅ split into: laws of refraction: refractive…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4202",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4203",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-lateral-shift-4216",
+        "label": "Lateral Shift",
+        "children": [
+          {
+            "id": "mm-key-points-4211",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-when-a-ray-of-light-passes-through-a--4206",
+                "label": "Definition: When a ray of light passes through a parallel-sided transparent slab (like a glass slab), it…"
+              },
+              {
+                "id": "mm-formula-d-t-cdot-frac-sin-i-r-cos-r-where-t-is-t-4207",
+                "label": "Formula: $d = t \\cdot \\frac{\\sin(i - r)}{\\cos r}$, where $t$ is the thickness of the slab, $i$ is the…"
+              },
+              {
+                "id": "mm-derivation-inside-the-slab-the-ray-travels-at-an-4208",
+                "label": "Derivation: Inside the slab, the ray travels at angle $r$ to the normal. The horizontal distance…"
+              },
+              {
+                "id": "mm-special-case-normal-incidence-when-i-0-d-0-the-r-4209",
+                "label": "Special case — normal incidence: When $i = 0°$, $d = 0$. The ray passes straight through without any…"
+              },
+              {
+                "id": "mm-dependence-on-thickness-the-lateral-shift-is-dir-4210",
+                "label": "Dependence on thickness: The lateral shift is directly proportional to the slab thickness $t$. A thicker…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4215",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-emergent-ray-is-deviated-from-the-original-d-4212",
+                "label": "❌ The emergent ray is deviated from the original direction. ✅ The emergent ray is PARALLEL to the incident…"
+              },
+              {
+                "id": "mm-lateral-shift-depends-on-the-refractive-index-of-4213",
+                "label": "❌ Lateral shift depends on the refractive index of the slab material only. ✅ Lateral shift depends on ALL…"
+              },
+              {
+                "id": "mm-at-normal-incidence-there-is-a-lateral-shift-at--4214",
+                "label": "❌ At normal incidence, there is a lateral shift. ✅ At normal incidence ($i = 0°$), the lateral shift is…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-total-internal-reflection-4227",
+        "label": "Total Internal Reflection",
+        "children": [
+          {
+            "id": "mm-key-points-4222",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-total-internal-reflection-tir-occurs--4217",
+                "label": "Definition: Total internal reflection (TIR) occurs when a ray of light traveling in a denser medium…"
+              },
+              {
+                "id": "mm-two-essential-conditions-1-light-must-travel-fro-4218",
+                "label": "Two essential conditions: (1) Light must travel from a DENSER medium to a RARER medium ($n_1 > n_2$).…"
+              },
+              {
+                "id": "mm-critical-angle-formula-sin-theta-c-frac-n-2-n-1--4219",
+                "label": "Critical angle formula: $\\sin\\theta_c = \\frac{n_2}{n_1}$, where $n_1$ is the refractive index of the…"
+              },
+              {
+                "id": "mm-critical-angle-for-common-materials-glass-to-air-4220",
+                "label": "Critical angle for common materials: Glass-to-air ($n = 1.52$): $\\theta_c = \\arcsin(1/1.52) = 41.1°$.…"
+              },
+              {
+                "id": "mm-what-happens-at-different-angles-if-i-theta-c-pa-4221",
+                "label": "What happens at different angles: If $i < \\theta_c$: partial reflection + refraction (most light…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4226",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-tir-can-occur-when-light-goes-from-rarer-to-dens-4223",
+                "label": "❌ TIR can occur when light goes from rarer to denser medium. ✅ TIR ONLY occurs when light travels from…"
+              },
+              {
+                "id": "mm-the-critical-angle-exists-for-any-pair-of-media--4224",
+                "label": "❌ The critical angle exists for any pair of media. ✅ The critical angle only exists when $n_1 > n_2$. If…"
+              },
+              {
+                "id": "mm-at-the-critical-angle-all-light-is-reflected-at--4225",
+                "label": "❌ At the critical angle, all light is reflected. ✅ At the critical angle ($i = \\theta_c$), the refracted ray…"
+              }
             ]
           }
         ]

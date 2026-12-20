@@ -5,7 +5,7 @@
   "topicTitle": "gravitation — interactive concept map",
   "relevance": 100,
   "notes": [
-    "Newton's law of gravitation states that every mass attracts every other mass with $F = \\frac{Gm_1m_2}{r^2}$. The universal constant $G = 6.67\\times 10^{-11}…",
+    "Newton's law of gravitation states that every mass attracts every other mass with $F = \\frac{Gm_1m_2}{r^2}$. The universal constant $G = 6.67\\times 10^{-11}$…",
     "**Law statement:** every particle in the universe attracts every other particle with a force that is proportional to the product of their masses and inversely…",
     "**The universal constant G:** $G = 6.67\\times 10^{-11} \\text{ N m}^2/\\text{kg}^2$. It is the same everywhere in the universe (hence 'universal') and was first…"
   ],
@@ -224,6 +224,496 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Variation in value of 'g' due to altitude\" as one blob → ✅ split into: variation in value of 'g'…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-gravitation-3460",
+    "label": "GRAVITATION",
+    "children": [
+      {
+        "id": "mm-newton-s-law-of-gravitation-3378",
+        "label": "Newton's Law of Gravitation",
+        "children": [
+          {
+            "id": "mm-key-points-3357",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-f-frac-gm-1m-2-r-2-force-is-always-attractive-pr-3352",
+                "label": "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in…"
+              },
+              {
+                "id": "mm-g-6-67-times-10-11-text-n-m-2-text-kg-2-is-unive-3353",
+                "label": "$G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is universal and independent of environment."
+              },
+              {
+                "id": "mm-g-frac-gm-r-2-is-the-force-per-unit-mass-on-eart-3354",
+                "label": "$g = \\frac{GM}{r^2}$ is the force per unit mass; on Earth's surface it is 9.8 m/s²."
+              },
+              {
+                "id": "mm-the-law-explains-orbital-motion-tides-and-planet-3355",
+                "label": "The law explains orbital motion, tides, and planetary orbits."
+              },
+              {
+                "id": "mm-gravity-between-everyday-objects-is-negligible-b-3356",
+                "label": "Gravity between everyday objects is negligible because G is tiny."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3363",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-newton-s-law-of-gravitation-f-frac-gm-1m-2-r-2-3358",
+                "label": "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$"
+              },
+              {
+                "id": "mm-gravitational-field-strength-g-frac-gm-r-2-3359",
+                "label": "Gravitational field strength: $g = \\frac{GM}{r^2}$"
+              },
+              {
+                "id": "mm-orbital-velocity-v-sqrt-frac-gm-r-3360",
+                "label": "Orbital velocity: $v = \\sqrt{\\frac{GM}{r}}$"
+              },
+              {
+                "id": "mm-orbital-period-t-2-pi-sqrt-frac-r-3-gm-3361",
+                "label": "Orbital period: $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$"
+              },
+              {
+                "id": "mm-g-at-height-h-g-g-left-frac-r-r-h-right-2-3362",
+                "label": "g at height h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3367",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-every-particle-attracts-every-other-particle-wit-3364",
+                "label": "Every particle attracts every other particle with a force directly proportional to the product of the masses…"
+              },
+              {
+                "id": "mm-the-gravitational-constant-g-6-67-times-10-11-te-3365",
+                "label": "The gravitational constant $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is a universal constant of…"
+              },
+              {
+                "id": "mm-gravitational-force-is-always-attractive-and-act-3366",
+                "label": "Gravitational force is always attractive and acts along the line joining the centres."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3373",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-numericals-on-f-frac-gm-1m-2-r-2-are-a-certainty-3368",
+                "label": "Numericals on $F = \\frac{Gm_1m_2}{r^2}$ are a certainty — drill at least five."
+              },
+              {
+                "id": "mm-g-at-a-height-or-depth-is-a-recurring-short-ques-3369",
+                "label": "g at a height or depth is a recurring short question."
+              },
+              {
+                "id": "mm-comparing-gravitational-and-electric-forces-betw-3370",
+                "label": "Comparing gravitational and electric forces between protons is a popular conceptual MCQ."
+              },
+              {
+                "id": "mm-doubling-the-distance-quarters-the-force-halving-3371",
+                "label": "Doubling the distance quarters the force; halving it quadruples the force (inverse-square)."
+              },
+              {
+                "id": "mm-for-g-at-height-g-g-left-frac-r-r-h-right-2-at-h-3372",
+                "label": "For g at height: $g' = g\\left(\\frac{R}{R+h}\\right)^2$; at $h = R$, $g' = g/4$."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3377",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-there-is-a-force-of-gravity-only-near-earth-grav-3374",
+                "label": "❌ 'There is a force of gravity only near Earth.' ✅ Gravity acts between ANY two masses anywhere in the…"
+              },
+              {
+                "id": "mm-g-can-change-with-temperature-or-medium-g-is-a-u-3375",
+                "label": "❌ 'G can change with temperature or medium.' ✅ G is a universal constant — independent of temperature,…"
+              },
+              {
+                "id": "mm-the-force-depends-on-the-square-of-the-distance--3376",
+                "label": "❌ 'The force depends on the square of the distance — it dies quickly.' ✅ It dies as 1/r² but never reaches…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gravitational-field-strength-3405",
+        "label": "Gravitational Field Strength",
+        "children": [
+          {
+            "id": "mm-key-points-3384",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-v-frac-gm-r-is-negative-approaching-zero-at-infi-3379",
+                "label": "$V = -\\frac{GM}{r}$ is negative, approaching zero at infinity."
+              },
+              {
+                "id": "mm-u-frac-gmm-r-is-the-energy-of-the-bound-system-n-3380",
+                "label": "$U = -\\frac{GMm}{r}$ is the energy of the (bound) system, negative for attraction."
+              },
+              {
+                "id": "mm-near-earth-s-surface-u-mgh-is-the-appropriate-ap-3381",
+                "label": "Near Earth's surface $U = mgh$ is the appropriate approximation."
+              },
+              {
+                "id": "mm-potential-and-field-connect-g-frac-dv-dr-3382",
+                "label": "Potential and field connect: $g = -\\frac{dV}{dr}$."
+              },
+              {
+                "id": "mm-total-energy-of-a-circular-orbit-is-negative-e-f-3383",
+                "label": "Total energy of a circular orbit is negative: $E = -\\frac{GMm}{2r}$."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3390",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-gravitational-potential-v-frac-gm-r-j-kg-3385",
+                "label": "Gravitational potential: $V = -\\frac{GM}{r}$ (J/kg)"
+              },
+              {
+                "id": "mm-gravitational-potential-energy-u-mv-frac-gmm-r-j-3386",
+                "label": "Gravitational potential energy: $U = mV = -\\frac{GMm}{r}$ (J)"
+              },
+              {
+                "id": "mm-near-the-surface-u-mgh-h-ll-r-3387",
+                "label": "Near the surface: $U = mgh$ ($h \\ll R$)"
+              },
+              {
+                "id": "mm-field-from-potential-g-frac-dv-dr-3388",
+                "label": "Field from potential: $g = -\\frac{dV}{dr}$"
+              },
+              {
+                "id": "mm-total-orbital-energy-e-frac-gmm-2r-u-2-3389",
+                "label": "Total orbital energy: $E = -\\frac{GMm}{2r} = U/2$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3394",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-gravitational-potential-at-a-point-is-the-work-d-3391",
+                "label": "Gravitational potential at a point is the work done per unit mass in bringing a mass from infinity to that…"
+              },
+              {
+                "id": "mm-gravitational-potential-energy-of-two-masses-is--3392",
+                "label": "Gravitational potential energy of two masses is $U = -\\frac{GMm}{r}$, taking zero at infinity."
+              },
+              {
+                "id": "mm-for-small-heights-near-earth-s-surface-u-mgh-3393",
+                "label": "For small heights near Earth's surface, $U = mgh$."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3400",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-u-frac-gmm-r-from-integrating-f-fr-3395",
+                "label": "Derivation of $U = -\\frac{GMm}{r}$ from integrating $F = \\frac{GMm}{r^2}$ is a standard question."
+              },
+              {
+                "id": "mm-numericals-on-satellite-total-energy-and-escape--3396",
+                "label": "Numericals on satellite total energy and escape energy are frequently asked."
+              },
+              {
+                "id": "mm-conceptual-mcq-why-is-potential-energy-negative--3397",
+                "label": "Conceptual MCQ: why is potential energy negative? → because zero is at infinity and gravity is attractive."
+              },
+              {
+                "id": "mm-escape-energy-shortcut-energy-to-infinity-gmm-r--3398",
+                "label": "Escape-energy shortcut: energy to infinity = $GMm/R = mgR$ (since $g = \\frac{GM}{R^2}$)."
+              },
+              {
+                "id": "mm-orbital-energy-memory-e-frac-gmm-2r-u-2-means-k--3399",
+                "label": "Orbital energy memory: $E = -\\frac{GMm}{2r} = U/2$ means $K = -U/2$."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3404",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-potential-and-potential-energy-are-the-same-pote-3401",
+                "label": "❌ 'Potential and potential energy are the same.' ✅ Potential V is work per unit mass (J/kg); potential…"
+              },
+              {
+                "id": "mm-negative-energy-is-unphysical-negative-potential-3402",
+                "label": "❌ 'Negative energy is unphysical.' ✅ Negative potential energy simply means the system is BOUND — energy…"
+              },
+              {
+                "id": "mm-u-mgh-and-u-frac-gmm-r-disagree-they-agree-for-s-3403",
+                "label": "❌ '$U = mgh$ and $U = -\\frac{GMm}{r}$ disagree.' ✅ They agree for small heights: $mgh$ is the CHANGE in…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-gravitational-potential-gravitational-potential-3421",
+        "label": "Gravitational potential; gravitational potential…",
+        "children": [
+          {
+            "id": "mm-key-points-3411",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-gravitational-potential-3406",
+                "label": "• Gravitational potential"
+              },
+              {
+                "id": "mm-gravitational-potential-energy-3407",
+                "label": "• Gravitational potential energy"
+              },
+              {
+                "id": "mm-scope-gravitational-potential-gravitational-pote-3408",
+                "label": "Scope. Gravitational potential; gravitational potential energy — Gravitation, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-gravitational-potential-gr-3409",
+                "label": "Tested. define it · list: gravitational potential, gravitational potential energy · one worked example ·…"
+              },
+              {
+                "id": "mm-fact-newton-f-g-m-m-r-g-gm-r-at-earth-s-surface--3410",
+                "label": "Fact. Newton: F = G m₁m₂/r²; g = GM/r²; at Earth's surface g = GM/R² ≈ 9.8 m/s²."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3416",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-g-gm-r-3412",
+                "label": "g = GM/r²"
+              },
+              {
+                "id": "mm-v-orb-gm-r-3413",
+                "label": "v_orb = √(GM/r)"
+              },
+              {
+                "id": "mm-v-esc-2gm-r-3414",
+                "label": "v_esc = √(2GM/r)"
+              },
+              {
+                "id": "mm-t-r-kepler-3415",
+                "label": "T² ∝ r³ (Kepler)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3420",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-gravitational-potential-as-one-blob-split--3417",
+                "label": "❌ treat \"Gravitational potential\" as one blob → ✅ split into: gravitational potential, gravitational…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3418",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3419",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-variation-in-g-due-to-altitude-and-depth-3448",
+        "label": "Variation in g due to Altitude and Depth",
+        "children": [
+          {
+            "id": "mm-key-points-3427",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-above-the-surface-g-g-left-frac-r-r-h-right-2-de-3422",
+                "label": "Above the surface: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ — decreases as $\\frac{1}{(R+h)^2}$."
+              },
+              {
+                "id": "mm-below-the-surface-g-g-left-1-frac-d-r-right-decr-3423",
+                "label": "Below the surface: $g' = g\\left(1 - \\frac{d}{R}\\right)$ — decreases linearly to zero at the centre."
+              },
+              {
+                "id": "mm-g-is-maximum-at-the-surface-3424",
+                "label": "g is maximum at the surface."
+              },
+              {
+                "id": "mm-rotation-and-oblateness-also-reduce-g-at-the-equ-3425",
+                "label": "Rotation and oblateness also reduce g at the equator."
+              },
+              {
+                "id": "mm-the-g-r-graph-linear-rise-inside-1-r-2-fall-outs-3426",
+                "label": "The $g$–$r$ graph: linear rise inside, $1/r^2$ fall outside."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3433",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-g-at-altitude-h-g-g-left-frac-r-r-h-right-2-3428",
+                "label": "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$"
+              },
+              {
+                "id": "mm-small-h-approximation-g-approx-g-left-1-frac-2h--3429",
+                "label": "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$"
+              },
+              {
+                "id": "mm-g-at-depth-d-g-g-left-1-frac-d-r-right-3430",
+                "label": "g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$"
+              },
+              {
+                "id": "mm-g-at-latitude-due-to-rotation-g-g-omega-2-r-cos--3431",
+                "label": "g at latitude λ due to rotation: $g' = g - \\omega^2 R \\cos^2 \\lambda$"
+              },
+              {
+                "id": "mm-g-inside-a-uniform-sphere-g-frac-gr-r-r-le-r-3432",
+                "label": "g inside a uniform sphere: $g' = \\frac{gr}{R}$ ($r \\le R$)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3437",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-at-altitude-h-g-g-left-frac-r-r-h-right-2-3434",
+                "label": "At altitude h, $g' = g\\left(\\frac{R}{R+h}\\right)^2$."
+              },
+              {
+                "id": "mm-at-depth-d-g-g-left-1-frac-d-r-right-3435",
+                "label": "At depth d, $g' = g\\left(1 - \\frac{d}{R}\\right)$."
+              },
+              {
+                "id": "mm-g-is-maximum-at-earth-s-surface-3436",
+                "label": "g is maximum at Earth's surface."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3443",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-deriving-g-g-left-1-frac-2h-r-right-from-the-bin-3438",
+                "label": "Deriving $g' = g\\left(1 - \\frac{2h}{R}\\right)$ from the binomial expansion is frequently asked."
+              },
+              {
+                "id": "mm-sketch-the-graph-questions-inside-outside-appear-3439",
+                "label": "Sketch-the-graph questions (inside + outside) appear in exams."
+              },
+              {
+                "id": "mm-numericals-mixing-altitude-and-depth-are-standar-3440",
+                "label": "Numericals mixing altitude and depth are standard."
+              },
+              {
+                "id": "mm-h-r-ightarrow-g-4-d-r-2-ightarrow-g-2-memorise-t-3441",
+                "label": "$h = R ightarrow g/4$; $d = R/2 ightarrow g/2$ — memorise these anchor values."
+              },
+              {
+                "id": "mm-percentage-change-at-small-h-approx-2h-r-times-1-3442",
+                "label": "Percentage change at small $h \\approx (2h/R)\\times 100\\%$."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3447",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-g-increases-with-altitude-above-the-surface-g-de-3444",
+                "label": "❌ 'g increases with altitude.' ✅ Above the surface g DEcreases as $\\frac{1}{(R+h)^2}$; below the surface it…"
+              },
+              {
+                "id": "mm-from-height-h-g-falls-by-h-r-the-small-h-approxi-3445",
+                "label": "❌ 'From height h, g falls by $h/R$.' ✅ The small-h approximation is $2h/R$ (from the square), not $h/R$. At…"
+              },
+              {
+                "id": "mm-deep-inside-earth-g-keeps-growing-it-decreases-l-3446",
+                "label": "❌ 'Deep inside Earth, g keeps growing.' ✅ It decreases linearly: $g' = g\\left(1 - \\frac{d}{R}\\right)$, zero…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-variation-in-value-of-g-due-to-altitude-and-dept-3459",
+        "label": "Variation in value of 'g' due to altitude and depth",
+        "children": [
+          {
+            "id": "mm-key-points-3454",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-variation-in-value-of-g-due-to-altitude-3449",
+                "label": "• Variation in value of 'g' due to altitude"
+              },
+              {
+                "id": "mm-depth-3450",
+                "label": "• Depth"
+              },
+              {
+                "id": "mm-scope-variation-in-value-of-g-due-to-altitude-an-3451",
+                "label": "Scope. Variation in value of 'g' due to altitude and depth — Gravitation, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-variation-in-value-of-g-du-3452",
+                "label": "Tested. define it · list: variation in value of 'g' due to altitude, depth · one worked example · one…"
+              },
+              {
+                "id": "mm-depth-one-line-definition-one-line-exam-use-3453",
+                "label": "Depth. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3456",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-variation-in-value-of-g-d-3455",
+                "label": "Governing equation for \"Variation in value of 'g' due to altitude and depth\" — state with units, then use in…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3458",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-variation-in-value-of-g-due-to-altitude-as-3457",
+                "label": "❌ treat \"Variation in value of 'g' due to altitude\" as one blob → ✅ split into: variation in value of 'g'…"
+              }
             ]
           }
         ]

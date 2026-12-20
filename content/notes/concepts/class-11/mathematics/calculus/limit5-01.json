@@ -1,279 +1,279 @@
 {
-    "unitSlug":  "calculus",
-    "title":  "Indeterminate Forms",
-    "topicTitle":  "Indeterminate forms",
-    "topicSlug":  "limit5-01",
-    "relevance":  100,
-    "notes":  [
-                  "## 1. Topic Introduction â€” The Indeterminate-Forms Drill Gallery\n\nThis canonical is the **drill gallery for the indeterminate forms**: a focused problem set where every item is a form diagnosis followed by its cure. The parent canonical teaches the forms; this companion runs them at exam speed with four heavy-mark problems.",
-                  "## 2. Theorem Mirror â€” The Diagnosis Table\n\n| Form | Cure | Signature |\n|---|---|---|\n| 0/0 | factor, conjugate, steer, L\u0027HÃ´pital | shared root or matched stars |\n| âˆž/âˆž | degree comparison, dominant division | rational or mixed-family race |\n| 0Â·âˆž | flip one factor | x ln x patterns |\n| âˆž âˆ’ âˆž | merge fractions, conjugate | sec âˆ’ tan, âˆš(xÂ²+x) âˆ’ x |\n| 1^âˆž, 0â°, âˆžâ° | log bridge f^g = e^{g ln f} | compound interest, xË£ |",
-                  "## 3. Deep Conceptual â€” Drilling the Diagnosis, Not the Algebra\n\n- The algebra of each cure is short; the **skill is the diagnosis** â€” seeing that (e^{5x} âˆ’ 1)/(ln(1+2x)) is a coefficient-ratio 0/0 before touching it. Drills train the eye: form first, cure second, arithmetic last.\n- **Cross-form recognition:** one expression can be read two ways â€” xÂ·e^{âˆ’x} is 0Â·âˆž but becomes âˆž/âˆž after the flip; the drill\u0027s lesson is that forms are *properties of the current expression*, changed by legal rewriting, not labels glued to the problem.\n- **Termination awareness:** each cure should visibly reduce the form\u0027s severity (0/0 â†’ substitution; âˆž/âˆž â†’ ladder). If a pass leaves the same form, the cure was misapplied â€” stop and re-diagnose.",
-                  "## 4. Deep Conceptual â€” The Exam Economy of Forms\n\n- **Marks live in the form line:** writing \"0/0 (indeterminate)\" earns the recognition mark even if algebra slips later; skipping it makes a correct answer look lucky.\n- **The cheapest cure wins:** a coefficient ratio (two stars) beats three L\u0027HÃ´pital passes; a degree comparison beats a dominant division. Drill trains cost ranking â€” pick the two-line cure over the five-line one when both work.\n- **Verification is one line:** differentiate back, or re-derive by a second cure. Every drill answer here carries a cross-check because the habit is the point.",
-                  "## 5. Worked Example Types\n\n- **Type A â€” matched stars:** same-order 0/0 âŸ¹ coefficient ratio.\n- **Type B â€” flip races:** 0Â·âˆž âŸ¹ quotient âŸ¹ ladder or L\u0027HÃ´pital.\n- **Type C â€” merge and resolve:** âˆž âˆ’ âˆž âŸ¹ conjugate âŸ¹ hidden constant.\n- **Type D â€” power forms:** log bridge âŸ¹ single constant âŸ¹ e^c.",
-                  "## 6. Common Confusions\n\n**\"Every 0/0 needs L\u0027HÃ´pital\":** the stars are usually cheaper. **\"âˆž âˆ’ âˆž = 0\":** the form hides anything â€” merge first.",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Limit5 01 - figure 1\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 1 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimit5 01 - figure 1\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limit5 01 - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 2 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimit5 01 - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limit5 01 - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 3 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eaÂ² âˆ’ bÂ²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a âˆ’ b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimit5 01 - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limit5 01 - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 4 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimit5 01 - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limit5 01 - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 5 method order\"\u003e\n\u003cline x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/\u003e\n  \u003ccircle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eread\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003equestion\u003c/text\u003e\n  \u003ccircle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eplan\u003c/text\u003e\n  \u003ctext x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003emethod\u003c/text\u003e\n  \u003ccircle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esolve\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003esteps\u003c/text\u003e\n  \u003ccircle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003ctext x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003everify\u003c/text\u003e\n  \u003ccircle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/\u003e\n  \u003ctext x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate\u003c/text\u003e\n  \u003ctext x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimit5 01 - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "Reading $0/0$ as the answer â€” it means substitution failed, and the limit may be anything.",
-                      "Applying L\u0027HÃ´pital to $0\\cdot\\infty$ or $\\infty-\\infty$ without first rewriting as a quotient.",
-                      "Differentiating only the numerator and forgetting the denominator."
-                  ],
-    "practice":  [
-                     "Diagnose and evaluate lim_{xâ†’0} (ln(1+4x))/(e^{2x} âˆ’ 1).",
-                     "Diagnose and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.",
-                     "Diagnose and evaluate lim_{xâ†’0âº} x^{1/x}."
-                 ],
-    "universalFacts":  [
-                           "Every indeterminate-form problem in the syllabus falls to one of the five cures in the table."
-                       ],
-    "animation3D":  "calculus",
-    "motionGraphics":  "calculus",
-    "examples":  [
-                     "***Two cures, one answer*** - (e^{3x}-1)/ln(1+2x) yields 3/2 by stars in two lines and by L\u0027Hopital in three - cost ranking is a drill skill."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0} (ln(1 + 4x))/(e^{2x} âˆ’ 1).** â€” **Form:** (ln 1)/(1 âˆ’ 1) = **0/0** âœ“. **Cure â€” coefficient ratio:** ln(1+4x) ~ 4x (coefficient 4); e^{2x} âˆ’ 1 ~ 2x (coefficient 2) âŸ¹ same order âŸ¹ **4/2 = 2**. **Rigorous:** [ln(1+4x)/(4x)]Â·[(2x)/(e^{2x}âˆ’1)]Â·2 â†’ 1Â·1Â·2 = 2 âœ“. **Deep point:** both stars are first-order with the anchor at 0 â€” the diagnosis \"matched first-order stars\" selected the two-line cure over L\u0027HÃ´pital; cost ranking is part of the method.",
-                              "**NEB-style (5m): Diagnose the form and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.** â€” **Form:** âˆž Â· 0 âŸ¹ **0Â·âˆž species**. **Flip:** xÂ²/e^{3x} âŸ¹ **âˆž/âˆž** âœ“. **Ladder:** exponential dominates any power âŸ¹ **0**. **L\u0027HÃ´pital double-check:** xÂ²/e^{3x} â†’ 2x/(3e^{3x}) â†’ 2/(9e^{3x}) â†’ 0 âœ“. **Deep point:** the flip turned the product into the ladder\u0027s home turf; two L\u0027HÃ´pital passes confirm â€” the drill\u0027s lesson is that the ladder verdict was available instantly, and the passes are the verification, not the method.",
-                              "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0âº} x^{1/x}.** â€” **Form:** base â†’ 0âº, exponent 1/x â†’ +âˆž âŸ¹ **0^âˆž** â€” actually *determinate*: a small positive base raised to a huge power collapses to 0. **Log bridge confirms:** x^{1/x} = e^{(ln x)/x}; as x â†’ 0âº, ln x â†’ âˆ’âˆž and 1/x â†’ +âˆž âŸ¹ (ln x)/x â†’ **âˆ’âˆž** (negative divided by small positive) âŸ¹ e^{âˆ’âˆž} = **0**. **Contrast:** xË£ at 0âº gave 1 (0â°, indeterminate) â€” the exponent\u0027s direction flips the verdict. **Deep point:** 0^âˆž is *not* on the indeterminate list â€” the drill\u0027s discipline is checking the list before working: determinate forms answer outright, and here the answer is 0 with the log bridge as the formal certificate.",
-                              "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’1} (1/(x âˆ’ 1) âˆ’ 1/ln x).** â€” **Form:** both terms â†’ âˆž (1/(xâˆ’1) blows up; 1/ln x â†’ âˆž since ln x â†’ 0) âŸ¹ **âˆž âˆ’ âˆž**. **Merge:** = [ln x âˆ’ (x âˆ’ 1)]/[(x âˆ’ 1)ln x]. **Form re-check:** numerator â†’ 0 âˆ’ 0 = 0; denominator â†’ 0Â·0 = 0 âŸ¹ **0/0** âœ“. **L\u0027HÃ´pital:** numeratorâ€² = 1/x âˆ’ 1; denominatorâ€² = ln x + (xâˆ’1)/x. At x = 1: (1 âˆ’ 1)/(0 + 1) = **0** â€” still 0/0? Numeratorâ€²(1) = 0, denominatorâ€²(1) = 1 âŸ¹ the ratio â†’ 0/1 = **0**. **Second pass confirms:** numeratorâ€²â€² = âˆ’1/xÂ², denominatorâ€²â€² = 1/x + 1/xÂ² âŸ¹ at 1: âˆ’1/2 âŸ¹... the first pass already resolved (0/1). **Answer: 0.** **Deep point:** the merge converted âˆž âˆ’ âˆž into a working quotient, and the re-check after merging (0/0) licensed L\u0027HÃ´pital â€” forms are properties of the *current* expression; the drill\u0027s rule is to re-diagnose after every rewrite."
-                          ],
-    "formulas":  [
-                     "0Â·âˆž âŸ¹ fÂ·g = f/(1/g)",
-                     "f^g = e^{g ln f}"
-                 ],
-    "keyPoints":  [
-                      "Drill table: 0/0 -\u003e factor/conjugate/steer/L\u0027Hopital; inf/inf -\u003e degrees/dominant division; 0*inf -\u003e flip; inf-inf -\u003e merge/conjugate; power forms -\u003e log bridge. Diagnosis is the skill; the algebra is short. Forms are properties of the current expression, changed by legal rewriting. Cheapest cure wins; every answer carries a cross-check."
-                  ],
-    "summary":  "The indeterminate-forms drill trains the subject\u0027s real skill: diagnosis. Each of the seven shapes routes to a named cure â€” factor or steer for 0/0, degrees for âˆž/âˆž, a flip for 0Â·âˆž, a merge for âˆž âˆ’ âˆž, the log bridge for the power trio â€” and the cheapest cure that works is the right one. Forms are properties of the current expression, re-checked after every rewrite; determinate neighbours (like 0^âˆž) answer outright. Write the form, apply the cure, cross-check the verdict.",
-    "specialNotes":  [
-                         "L\u0027HÃ´pital requires the derivative quotient\u0027s limit to EXIST; if it does not, the rule is silent and another technique is needed.",
-                         "Some $1^\\infty$ forms have no limit, so writing the form down never licenses the exponential answer."
-                     ],
-    "importantStatements":  [
-                                "Write the form before the cure; the recognition line is graded."
-                            ],
-    "importantNotes":  [
-                           "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                       ],
-    "examShortTricks":  [
-                            "Match-order 0/0? Coefficient ratio. Mixed families at infinity? Ladder. Power? Log bridge."
-                        ],
-    "examNotes":  [
-                      "If a cure leaves the same form, stop - the cure was misapplied; re-diagnose."
-                  ],
-    "mcs":  [
-                {
-                    "question":  "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L\u0027HÃ´pital step the quotient:",
-                    "options":  [
-                                    "equals 1",
-                                    "diverges",
-                                    "equals 0",
-                                    "stays indeterminate"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L\u0027HÃ´pital is uninformative and the squeeze theorem gives the true limit $0$."
-                },
-                {
-                    "question":  "Which of these is NOT an indeterminate form?",
-                    "options":  [
-                                    "$0/0$",
-                                    "$0\\cdot\\infty$",
-                                    "$\\infty/0$",
-                                    "$1^\\infty$"
-                                ],
-                    "answer":  "C",
-                    "explanation":  "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
-                },
-                {
-                    "question":  "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
-                    "options":  [
-                                    "1",
-                                    "3",
-                                    "$e^3$",
-                                    "$e$"
-                                ],
-                    "answer":  "C",
-                    "explanation":  "The general form is $e^k$ with $k=3$."
-                }
-            ],
-    "importantConcepts":  [
-                              "Drills train the eye: form first, cure second, arithmetic last - the diagnosis carries the method mark."
-                          ],
-    "importantTasks":  [
-                           "Work through the authored practice problems and re-derive each key formula from the definition."
-                       ],
-    "duplicateType":  1,
-    "visualType":  "indeterminate",
-    "numericals":  [
-                       "**1. [Idea: the denominator\u0027s limit does not exist, so the limit cannot either]** Determine $\\lim_{x \\to 0}\\dfrac{x^2}{2x^2 + \\sin^2(1/x)}$.\\newline\\newline**Solution:** Substitute: the numerator tends to $0$ and the denominator oscillates, so the form is not even $\\frac00$ and L\u0027HÃ´pital is unavailable. Divide by $x^2$:$\\newline\\dfrac{1}{2 + \\left(\\frac{\\sin(1/x)}{x}\\right)^2}$. Put $u = 1/x$, so $u \\to \\infty$ and the squared term becomes $u^2\\sin^2 u$.\\newline\\newline**Examine two sequences:**$^{\\bullet}$ $x_n = \\frac{1}{n\\pi}$ gives $\\sin u = 0$, so the fraction is exactly $\\frac12$.$^{\\bullet}$ $y_n = \\frac{1}{\\frac\\pi2 + 2n\\pi}$ gives $|\\sin u| = 1$, so the fraction is $\\dfrac{1}{2+y_n^2} \\to 0$.\\newline\\newlineSince the two sequences give different values, **the limit does not exist**.\\newline\\newline**Answer:** DNE. **This is the concept the question tests** â€” students who see $\\frac00$ and reach for L\u0027HÃ´pital get a wrong answer.",
-                       "**2. [Idea: repeated L\u0027HÃ´pital, one application per order of vanishing]** Evaluate $\\lim_{x \\to 0}\\dfrac{x - \\sin x}{x^3}$.\\newline\\newline**Solution:** Direct substitution gives $\\frac00$. The numerator vanishes to **third order** because $x - \\sin x$ starts with the $x^3$ term, so exactly three applications are needed.$^{\\bullet}$ 1st: $\\lim\\dfrac{1 - \\cos x}{3x^2}$ â€” still $\\frac00$.$^{\\bullet}$ 2nd: $\\lim\\dfrac{\\sin x}{6x}$ â€” still $\\frac00$.$^{\\bullet}$ 3rd: $\\lim\\dfrac{\\cos x}{6} = \\frac16$.\\newline\\newline**Answer:** $\\frac16$. **Warning:** a fourth application would be differentiating an already non-zero limit, which is meaningless.",
-                       "**3. [Idea: substitute $t = 1/x$ to convert an infinity-limit into a zero-limit]** Evaluate $\\lim_{x \\to \\infty} x^3\\left(\\tan^{-1}\\dfrac1x - \\dfrac1x\\right)$.\\newline\\newline**Solution:** Naive substitution gives $\\infty^3 \\cdot 0$, so a change of variable is required. Let $t = \\frac1x$, so $t \\to 0$ and $x^3 = \\frac1{t^3}$:$\\newline\\lim_{t \\to 0}\\dfrac{\\tan^{-1}t - t}{t^3}$, a $\\frac00$ form.\\newline\\newlineL\u0027HÃ´pital:$\\newline\\lim_{t \\to 0}\\dfrac{\\frac{1}{1+t^2} - 1}{3t^2} = \\lim_{t \\to 0}\\dfrac{\\frac{1-(1+t^2)}{1+t^2}}{3t^2} = \\lim_{t \\to 0}\\dfrac{-t^2}{3t^2(1+t^2)} = -\\lim_{t\\to0}\\dfrac{1}{3(1+t^2)}$.\\newline\\newline**Answer:** $-\\frac13$. **Check:** $\\tan^{-1}t = t - \\frac{t^3}{3} + \\cdots$, so the difference is $-\\frac{t^3}{3}$ and multiplying by $x^3=\\frac1{t^3}$ indeed gives $-\\frac13$."
-                   ],
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction â€” The Indeterminate-Forms Drill Gallery\n\nThis canonical is the **drill gallery for the indeterminate forms**: a focused problem set where every item is a form diagnosis followed by its cure. The parent canonical teaches the forms; this companion runs them at exam speed with four heavy-mark problems.",
-                                          "## 2. Theorem Mirror â€” The Diagnosis Table\n\n| Form | Cure | Signature |\n|---|---|---|\n| 0/0 | factor, conjugate, steer, L\u0027HÃ´pital | shared root or matched stars |\n| âˆž/âˆž | degree comparison, dominant division | rational or mixed-family race |\n| 0Â·âˆž | flip one factor | x ln x patterns |\n| âˆž âˆ’ âˆž | merge fractions, conjugate | sec âˆ’ tan, âˆš(xÂ²+x) âˆ’ x |\n| 1^âˆž, 0â°, âˆžâ° | log bridge f^g = e^{g ln f} | compound interest, xË£ |",
-                                          "## 3. Deep Conceptual â€” Drilling the Diagnosis, Not the Algebra\n\n- The algebra of each cure is short; the **skill is the diagnosis** â€” seeing that (e^{5x} âˆ’ 1)/(ln(1+2x)) is a coefficient-ratio 0/0 before touching it. Drills train the eye: form first, cure second, arithmetic last.\n- **Cross-form recognition:** one expression can be read two ways â€” xÂ·e^{âˆ’x} is 0Â·âˆž but becomes âˆž/âˆž after the flip; the drill\u0027s lesson is that forms are *properties of the current expression*, changed by legal rewriting, not labels glued to the problem.\n- **Termination awareness:** each cure should visibly reduce the form\u0027s severity (0/0 â†’ substitution; âˆž/âˆž â†’ ladder). If a pass leaves the same form, the cure was misapplied â€” stop and re-diagnose.",
-                                          "## 4. Deep Conceptual â€” The Exam Economy of Forms\n\n- **Marks live in the form line:** writing \"0/0 (indeterminate)\" earns the recognition mark even if algebra slips later; skipping it makes a correct answer look lucky.\n- **The cheapest cure wins:** a coefficient ratio (two stars) beats three L\u0027HÃ´pital passes; a degree comparison beats a dominant division. Drill trains cost ranking â€” pick the two-line cure over the five-line one when both work.\n- **Verification is one line:** differentiate back, or re-derive by a second cure. Every drill answer here carries a cross-check because the habit is the point.",
-                                          "## 5. Worked Example Types\n\n- **Type A â€” matched stars:** same-order 0/0 âŸ¹ coefficient ratio.\n- **Type B â€” flip races:** 0Â·âˆž âŸ¹ quotient âŸ¹ ladder or L\u0027HÃ´pital.\n- **Type C â€” merge and resolve:** âˆž âˆ’ âˆž âŸ¹ conjugate âŸ¹ hidden constant.\n- **Type D â€” power forms:** log bridge âŸ¹ single constant âŸ¹ e^c.",
-                                          "## 6. Common Confusions\n\n**\"Every 0/0 needs L\u0027HÃ´pital\":** the stars are usually cheaper. **\"âˆž âˆ’ âˆž = 0\":** the form hides anything â€” merge first."
-                                      ],
-                            "keyPoints":  [
-                                              "Drill table: 0/0 -\u003e factor/conjugate/steer/L\u0027Hopital; inf/inf -\u003e degrees/dominant division; 0*inf -\u003e flip; inf-inf -\u003e merge/conjugate; power forms -\u003e log bridge. Diagnosis is the skill; the algebra is short. Forms are properties of the current expression, changed by legal rewriting. Cheapest cure wins; every answer carries a cross-check."
-                                          ],
-                            "importantConcepts":  [
-                                                      "Drills train the eye: form first, cure second, arithmetic last - the diagnosis carries the method mark."
-                                                  ],
-                            "examples":  [
-                                             "***Two cures, one answer*** - (e^{3x}-1)/ln(1+2x) yields 3/2 by stars in two lines and by L\u0027Hopital in three - cost ranking is a drill skill."
-                                         ],
-                            "universalFacts":  [
-                                                   "Every indeterminate-form problem in the syllabus falls to one of the five cures in the table."
-                                               ],
-                            "importantStatements":  [
-                                                        "Write the form before the cure; the recognition line is graded."
-                                                    ],
-                            "importantNotes":  [
-                                                   "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
-                                               ],
-                            "examShortTricks":  [
-                                                    "Match-order 0/0? Coefficient ratio. Mixed families at infinity? Ladder. Power? Log bridge."
-                                                ],
-                            "examNotes":  [
-                                              "If a cure leaves the same form, stop - the cure was misapplied; re-diagnose."
-                                          ],
-                            "formulas":  [
-                                             "- 0Â·âˆž âŸ¹ fÂ·g = f/(1/g)\n- f^g = e^{g ln f}"
-                                         ],
-                            "practice":  [
-                                             "Diagnose and evaluate lim_{xâ†’0} (ln(1+4x))/(e^{2x} âˆ’ 1).",
-                                             "Diagnose and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.",
-                                             "Diagnose and evaluate lim_{xâ†’0âº} x^{1/x}."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0} (ln(1 + 4x))/(e^{2x} âˆ’ 1).** â€” **Form:** (ln 1)/(1 âˆ’ 1) = **0/0** âœ“. **Cure â€” coefficient ratio:** ln(1+4x) ~ 4x (coefficient 4); e^{2x} âˆ’ 1 ~ 2x (coefficient 2) âŸ¹ same order âŸ¹ **4/2 = 2**. **Rigorous:** [ln(1+4x)/(4x)]Â·[(2x)/(e^{2x}âˆ’1)]Â·2 â†’ 1Â·1Â·2 = 2 âœ“. **Deep point:** both stars are first-order with the anchor at 0 â€” the diagnosis \"matched first-order stars\" selected the two-line cure over L\u0027HÃ´pital; cost ranking is part of the method.",
-                                                      "**NEB-style (5m): Diagnose the form and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.** â€” **Form:** âˆž Â· 0 âŸ¹ **0Â·âˆž species**. **Flip:** xÂ²/e^{3x} âŸ¹ **âˆž/âˆž** âœ“. **Ladder:** exponential dominates any power âŸ¹ **0**. **L\u0027HÃ´pital double-check:** xÂ²/e^{3x} â†’ 2x/(3e^{3x}) â†’ 2/(9e^{3x}) â†’ 0 âœ“. **Deep point:** the flip turned the product into the ladder\u0027s home turf; two L\u0027HÃ´pital passes confirm â€” the drill\u0027s lesson is that the ladder verdict was available instantly, and the passes are the verification, not the method.",
-                                                      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0âº} x^{1/x}.** â€” **Form:** base â†’ 0âº, exponent 1/x â†’ +âˆž âŸ¹ **0^âˆž** â€” actually *determinate*: a small positive base raised to a huge power collapses to 0. **Log bridge confirms:** x^{1/x} = e^{(ln x)/x}; as x â†’ 0âº, ln x â†’ âˆ’âˆž and 1/x â†’ +âˆž âŸ¹ (ln x)/x â†’ **âˆ’âˆž** (negative divided by small positive) âŸ¹ e^{âˆ’âˆž} = **0**. **Contrast:** xË£ at 0âº gave 1 (0â°, indeterminate) â€” the exponent\u0027s direction flips the verdict. **Deep point:** 0^âˆž is *not* on the indeterminate list â€” the drill\u0027s discipline is checking the list before working: determinate forms answer outright, and here the answer is 0 with the log bridge as the formal certificate.",
-                                                      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’1} (1/(x âˆ’ 1) âˆ’ 1/ln x).** â€” **Form:** both terms â†’ âˆž (1/(xâˆ’1) blows up; 1/ln x â†’ âˆž since ln x â†’ 0) âŸ¹ **âˆž âˆ’ âˆž**. **Merge:** = [ln x âˆ’ (x âˆ’ 1)]/[(x âˆ’ 1)ln x]. **Form re-check:** numerator â†’ 0 âˆ’ 0 = 0; denominator â†’ 0Â·0 = 0 âŸ¹ **0/0** âœ“. **L\u0027HÃ´pital:** numeratorâ€² = 1/x âˆ’ 1; denominatorâ€² = ln x + (xâˆ’1)/x. At x = 1: (1 âˆ’ 1)/(0 + 1) = **0** â€” still 0/0? Numeratorâ€²(1) = 0, denominatorâ€²(1) = 1 âŸ¹ the ratio â†’ 0/1 = **0**. **Second pass confirms:** numeratorâ€²â€² = âˆ’1/xÂ², denominatorâ€²â€² = 1/x + 1/xÂ² âŸ¹ at 1: âˆ’1/2 âŸ¹... the first pass already resolved (0/1). **Answer: 0.** **Deep point:** the merge converted âˆž âˆ’ âˆž into a working quotient, and the re-check after merging (0/0) licensed L\u0027HÃ´pital â€” forms are properties of the *current* expression; the drill\u0027s rule is to re-diagnose after every rewrite."
-                                                  ]
-                        },
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Evaluate lim(xâ†’2) (xÂ² âˆ’ 4)/(x âˆ’ 2).",
-                          "steps":  [
-                                        "0/0 form â€” factor the numerator",
-                                        "(xâˆ’2)(x+2)/(xâˆ’2) â†’ x+2",
-                                        "Substitute x = 2"
-                                    ],
-                          "answer":  "4."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Evaluate lim(xâ†’0) (sin 3x)/x.",
-                          "steps":  [
-                                        "Standard limit (sin u)/u â†’ 1",
-                                        "Write as 3Â·(sin 3x)/(3x)",
-                                        "u = 3x â†’ 0"
-                                    ],
-                          "answer":  "3."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Evaluate lim(xâ†’âˆž) (3xÂ² + 2x)/(5xÂ² âˆ’ 1).",
-                          "steps":  [
-                                        "Divide by xÂ² (highest power)",
-                                        "(3 + 2/x)/(5 âˆ’ 1/xÂ²)",
-                                        "x â†’ âˆž kills the 1/x terms"
-                                    ],
-                          "answer":  "3/5."
-                      }
-                  ],
-    "mcqs":  [
-                 {
-                     "question":  "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L\u0027HÃ´pital step the quotient:",
-                     "options":  [
-                                     "equals 1",
-                                     "diverges",
-                                     "equals 0",
-                                     "stays indeterminate"
-                                 ],
-                     "answer":  "B",
-                     "explanation":  "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L\u0027HÃ´pital is uninformative and the squeeze theorem gives the true limit $0$."
-                 },
-                 {
-                     "question":  "Which of these is NOT an indeterminate form?",
-                     "options":  [
-                                     "$0/0$",
-                                     "$0\\cdot\\infty$",
-                                     "$\\infty/0$",
-                                     "$1^\\infty$"
-                                 ],
-                     "answer":  "C",
-                     "explanation":  "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
-                 },
-                 {
-                     "question":  "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
-                     "options":  [
-                                     "1",
-                                     "3",
-                                     "$e^3$",
-                                     "$e$"
-                                 ],
-                     "answer":  "C",
-                     "explanation":  "The general form is $e^k$ with $k=3$."
-                 }
-             ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "unitSlug": "calculus",
+  "title": "Indeterminate Forms",
+  "topicTitle": "Indeterminate forms",
+  "topicSlug": "limit5-01",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction â€” The Indeterminate-Forms Drill Gallery\n\nThis canonical is the **drill gallery for the indeterminate forms**: a focused problem set where every item is a form diagnosis followed by its cure. The parent canonical teaches the forms; this companion runs them at exam speed with four heavy-mark problems.",
+    "## 2. Theorem Mirror â€” The Diagnosis Table\n\n| Form | Cure | Signature |\n|---|---|---|\n| 0/0 | factor, conjugate, steer, L'HÃ´pital | shared root or matched stars |\n| âˆž/âˆž | degree comparison, dominant division | rational or mixed-family race |\n| 0Â·âˆž | flip one factor | x ln x patterns |\n| âˆž âˆ’ âˆž | merge fractions, conjugate | sec âˆ’ tan, âˆš(xÂ²+x) âˆ’ x |\n| 1^âˆž, 0â°, âˆžâ° | log bridge f^g = e^{g ln f} | compound interest, xË£ |",
+    "## 3. Deep Conceptual â€” Drilling the Diagnosis, Not the Algebra\n\n- The algebra of each cure is short; the **skill is the diagnosis** â€” seeing that (e^{5x} âˆ’ 1)/(ln(1+2x)) is a coefficient-ratio 0/0 before touching it. Drills train the eye: form first, cure second, arithmetic last.\n- **Cross-form recognition:** one expression can be read two ways â€” xÂ·e^{âˆ’x} is 0Â·âˆž but becomes âˆž/âˆž after the flip; the drill's lesson is that forms are *properties of the current expression*, changed by legal rewriting, not labels glued to the problem.\n- **Termination awareness:** each cure should visibly reduce the form's severity (0/0 â†’ substitution; âˆž/âˆž â†’ ladder). If a pass leaves the same form, the cure was misapplied â€” stop and re-diagnose.",
+    "## 4. Deep Conceptual â€” The Exam Economy of Forms\n\n- **Marks live in the form line:** writing \"0/0 (indeterminate)\" earns the recognition mark even if algebra slips later; skipping it makes a correct answer look lucky.\n- **The cheapest cure wins:** a coefficient ratio (two stars) beats three L'HÃ´pital passes; a degree comparison beats a dominant division. Drill trains cost ranking â€” pick the two-line cure over the five-line one when both work.\n- **Verification is one line:** differentiate back, or re-derive by a second cure. Every drill answer here carries a cross-check because the habit is the point.",
+    "## 5. Worked Example Types\n\n- **Type A â€” matched stars:** same-order 0/0 âŸ¹ coefficient ratio.\n- **Type B â€” flip races:** 0Â·âˆž âŸ¹ quotient âŸ¹ ladder or L'HÃ´pital.\n- **Type C â€” merge and resolve:** âˆž âˆ’ âˆž âŸ¹ conjugate âŸ¹ hidden constant.\n- **Type D â€” power forms:** log bridge âŸ¹ single constant âŸ¹ e^c.",
+    "## 6. Common Confusions\n\n**\"Every 0/0 needs L'HÃ´pital\":** the stars are usually cheaper. **\"âˆž âˆ’ âˆž = 0\":** the form hides anything â€” merge first.",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(hâ†’0)(f(x+h) âˆ’ f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: âˆ«ab f = F(b) âˆ’ F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Limit5 01 - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limit5 01 - figure 1</text>\n</svg>\n```",
+    "### Diagram: Limit5 01 - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limit5 01 - figure 2</text>\n</svg>\n```",
+    "### Diagram: Limit5 01 - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">aÂ² âˆ’ bÂ²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a âˆ’ b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limit5 01 - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limit5 01 - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limit5 01 - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limit5 01 - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limit5 01 - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limit5 01 - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Reading $0/0$ as the answer â€” it means substitution failed, and the limit may be anything.",
+    "Applying L'HÃ´pital to $0\\cdot\\infty$ or $\\infty-\\infty$ without first rewriting as a quotient.",
+    "Differentiating only the numerator and forgetting the denominator."
+  ],
+  "practice": [
+    "Diagnose and evaluate lim_{xâ†’0} (ln(1+4x))/(e^{2x} âˆ’ 1).",
+    "Diagnose and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.",
+    "Diagnose and evaluate lim_{xâ†’0âº} x^{1/x}."
+  ],
+  "universalFacts": [
+    "Every indeterminate-form problem in the syllabus falls to one of the five cures in the table."
+  ],
+  "animation3D": "calculus",
+  "motionGraphics": "calculus",
+  "examples": [
+    "***Two cures, one answer*** - (e^{3x}-1)/ln(1+2x) yields 3/2 by stars in two lines and by L'Hopital in three - cost ranking is a drill skill."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0} (ln(1 + 4x))/(e^{2x} âˆ’ 1).** â€” **Form:** (ln 1)/(1 âˆ’ 1) = **0/0** âœ“. **Cure â€” coefficient ratio:** ln(1+4x) ~ 4x (coefficient 4); e^{2x} âˆ’ 1 ~ 2x (coefficient 2) âŸ¹ same order âŸ¹ **4/2 = 2**. **Rigorous:** [ln(1+4x)/(4x)]Â·[(2x)/(e^{2x}âˆ’1)]Â·2 â†’ 1Â·1Â·2 = 2 âœ“. **Deep point:** both stars are first-order with the anchor at 0 â€” the diagnosis \"matched first-order stars\" selected the two-line cure over L'HÃ´pital; cost ranking is part of the method.",
+    "**NEB-style (5m): Diagnose the form and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.** â€” **Form:** âˆž Â· 0 âŸ¹ **0Â·âˆž species**. **Flip:** xÂ²/e^{3x} âŸ¹ **âˆž/âˆž** âœ“. **Ladder:** exponential dominates any power âŸ¹ **0**. **L'HÃ´pital double-check:** xÂ²/e^{3x} â†’ 2x/(3e^{3x}) â†’ 2/(9e^{3x}) â†’ 0 âœ“. **Deep point:** the flip turned the product into the ladder's home turf; two L'HÃ´pital passes confirm â€” the drill's lesson is that the ladder verdict was available instantly, and the passes are the verification, not the method.",
+    "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0âº} x^{1/x}.** â€” **Form:** base â†’ 0âº, exponent 1/x â†’ +âˆž âŸ¹ **0^âˆž** â€” actually *determinate*: a small positive base raised to a huge power collapses to 0. **Log bridge confirms:** x^{1/x} = e^{(ln x)/x}; as x â†’ 0âº, ln x â†’ âˆ’âˆž and 1/x â†’ +âˆž âŸ¹ (ln x)/x â†’ **âˆ’âˆž** (negative divided by small positive) âŸ¹ e^{âˆ’âˆž} = **0**. **Contrast:** xË£ at 0âº gave 1 (0â°, indeterminate) â€” the exponent's direction flips the verdict. **Deep point:** 0^âˆž is *not* on the indeterminate list â€” the drill's discipline is checking the list before working: determinate forms answer outright, and here the answer is 0 with the log bridge as the formal certificate.",
+    "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’1} (1/(x âˆ’ 1) âˆ’ 1/ln x).** â€” **Form:** both terms â†’ âˆž (1/(xâˆ’1) blows up; 1/ln x â†’ âˆž since ln x â†’ 0) âŸ¹ **âˆž âˆ’ âˆž**. **Merge:** = [ln x âˆ’ (x âˆ’ 1)]/[(x âˆ’ 1)ln x]. **Form re-check:** numerator â†’ 0 âˆ’ 0 = 0; denominator â†’ 0Â·0 = 0 âŸ¹ **0/0** âœ“. **L'HÃ´pital:** numeratorâ€² = 1/x âˆ’ 1; denominatorâ€² = ln x + (xâˆ’1)/x. At x = 1: (1 âˆ’ 1)/(0 + 1) = **0** â€” still 0/0? Numeratorâ€²(1) = 0, denominatorâ€²(1) = 1 âŸ¹ the ratio â†’ 0/1 = **0**. **Second pass confirms:** numeratorâ€²â€² = âˆ’1/xÂ², denominatorâ€²â€² = 1/x + 1/xÂ² âŸ¹ at 1: âˆ’1/2 âŸ¹... the first pass already resolved (0/1). **Answer: 0.** **Deep point:** the merge converted âˆž âˆ’ âˆž into a working quotient, and the re-check after merging (0/0) licensed L'HÃ´pital â€” forms are properties of the *current* expression; the drill's rule is to re-diagnose after every rewrite."
+  ],
+  "formulas": [
+    "0Â·âˆž âŸ¹ fÂ·g = f/(1/g)",
+    "f^g = e^{g ln f}"
+  ],
+  "keyPoints": [
+    "Drill table: 0/0 -> factor/conjugate/steer/L'Hopital; inf/inf -> degrees/dominant division; 0*inf -> flip; inf-inf -> merge/conjugate; power forms -> log bridge. Diagnosis is the skill; the algebra is short. Forms are properties of the current expression, changed by legal rewriting. Cheapest cure wins; every answer carries a cross-check."
+  ],
+  "summary": "The indeterminate-forms drill trains the subject's real skill: diagnosis. Each of the seven shapes routes to a named cure â€” factor or steer for 0/0, degrees for âˆž/âˆž, a flip for 0Â·âˆž, a merge for âˆž âˆ’ âˆž, the log bridge for the power trio â€” and the cheapest cure that works is the right one. Forms are properties of the current expression, re-checked after every rewrite; determinate neighbours (like 0^âˆž) answer outright. Write the form, apply the cure, cross-check the verdict.",
+  "specialNotes": [
+    "L'HÃ´pital requires the derivative quotient's limit to EXIST; if it does not, the rule is silent and another technique is needed.",
+    "Some $1^\\infty$ forms have no limit, so writing the form down never licenses the exponential answer."
+  ],
+  "importantStatements": [
+    "Write the form before the cure; the recognition line is graded."
+  ],
+  "importantNotes": [
+    "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+  ],
+  "examShortTricks": [
+    "Match-order 0/0? Coefficient ratio. Mixed families at infinity? Ladder. Power? Log bridge."
+  ],
+  "examNotes": [
+    "If a cure leaves the same form, stop - the cure was misapplied; re-diagnose."
+  ],
+  "mcs": [
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L'HÃ´pital step the quotient:",
+      "options": [
+        "equals 1",
+        "diverges",
+        "equals 0",
+        "stays indeterminate"
+      ],
+      "answer": "B",
+      "explanation": "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L'HÃ´pital is uninformative and the squeeze theorem gives the true limit $0$."
+    },
+    {
+      "question": "Which of these is NOT an indeterminate form?",
+      "options": [
+        "$0/0$",
+        "$0\\cdot\\infty$",
+        "$\\infty/0$",
+        "$1^\\infty$"
+      ],
+      "answer": "C",
+      "explanation": "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
+    },
+    {
+      "question": "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
+      "options": [
+        "1",
+        "3",
+        "$e^3$",
+        "$e$"
+      ],
+      "answer": "C",
+      "explanation": "The general form is $e^k$ with $k=3$."
+    }
+  ],
+  "importantConcepts": [
+    "Drills train the eye: form first, cure second, arithmetic last - the diagnosis carries the method mark."
+  ],
+  "importantTasks": [
+    "Work through the authored practice problems and re-derive each key formula from the definition."
+  ],
+  "duplicateType": 1,
+  "visualType": "indeterminate",
+  "numericals": [
+    "**1. [Idea: the denominator's limit does not exist, so the limit cannot either]** Determine $\\lim_{x \\to 0}\\dfrac{x^2}{2x^2 + \\sin^2(1/x)}$.\n\n**Solution:** Substitute: the numerator tends to $0$ and the denominator oscillates, so the form is not even $\\frac00$ and L'HÃ´pital is unavailable. Divide by $x^2$:$\n\\dfrac{1}{2 + \\left(\\frac{\\sin(1/x)}{x}\\right)^2}$. Put $u = 1/x$, so $u \\to \\infty$ and the squared term becomes $u^2\\sin^2 u$.\n\n**Examine two sequences:**$^{\\bullet}$ $x_n = \\frac{1}{n\\pi}$ gives $\\sin u = 0$, so the fraction is exactly $\\frac12$.$^{\\bullet}$ $y_n = \\frac{1}{\\frac\\pi2 + 2n\\pi}$ gives $|\\sin u| = 1$, so the fraction is $\\dfrac{1}{2+y_n^2} \\to 0$.\n\nSince the two sequences give different values, **the limit does not exist**.\n\n**Answer:** DNE. **This is the concept the question tests** â€” students who see $\\frac00$ and reach for L'HÃ´pital get a wrong answer.",
+    "**2. [Idea: repeated L'HÃ´pital, one application per order of vanishing]** Evaluate $\\lim_{x \\to 0}\\dfrac{x - \\sin x}{x^3}$.\n\n**Solution:** Direct substitution gives $\\frac00$. The numerator vanishes to **third order** because $x - \\sin x$ starts with the $x^3$ term, so exactly three applications are needed.$^{\\bullet}$ 1st: $\\lim\\dfrac{1 - \\cos x}{3x^2}$ â€” still $\\frac00$.$^{\\bullet}$ 2nd: $\\lim\\dfrac{\\sin x}{6x}$ â€” still $\\frac00$.$^{\\bullet}$ 3rd: $\\lim\\dfrac{\\cos x}{6} = \\frac16$.\n\n**Answer:** $\\frac16$. **Warning:** a fourth application would be differentiating an already non-zero limit, which is meaningless.",
+    "**3. [Idea: substitute $t = 1/x$ to convert an infinity-limit into a zero-limit]** Evaluate $\\lim_{x \\to \\infty} x^3\\left(\\tan^{-1}\\dfrac1x - \\dfrac1x\\right)$.\n\n**Solution:** Naive substitution gives $\\infty^3 \\cdot 0$, so a change of variable is required. Let $t = \\frac1x$, so $t \\to 0$ and $x^3 = \\frac1{t^3}$:$\n\\lim_{t \\to 0}\\dfrac{\\tan^{-1}t - t}{t^3}$, a $\\frac00$ form.\n\nL'HÃ´pital:$\n\\lim_{t \\to 0}\\dfrac{\\frac{1}{1+t^2} - 1}{3t^2} = \\lim_{t \\to 0}\\dfrac{\\frac{1-(1+t^2)}{1+t^2}}{3t^2} = \\lim_{t \\to 0}\\dfrac{-t^2}{3t^2(1+t^2)} = -\\lim_{t\\to0}\\dfrac{1}{3(1+t^2)}$.\n\n**Answer:** $-\\frac13$. **Check:** $\\tan^{-1}t = t - \\frac{t^3}{3} + \\cdots$, so the difference is $-\\frac{t^3}{3}$ and multiplying by $x^3=\\frac1{t^3}$ indeed gives $-\\frac13$."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction â€” The Indeterminate-Forms Drill Gallery\n\nThis canonical is the **drill gallery for the indeterminate forms**: a focused problem set where every item is a form diagnosis followed by its cure. The parent canonical teaches the forms; this companion runs them at exam speed with four heavy-mark problems.",
+      "## 2. Theorem Mirror â€” The Diagnosis Table\n\n| Form | Cure | Signature |\n|---|---|---|\n| 0/0 | factor, conjugate, steer, L'HÃ´pital | shared root or matched stars |\n| âˆž/âˆž | degree comparison, dominant division | rational or mixed-family race |\n| 0Â·âˆž | flip one factor | x ln x patterns |\n| âˆž âˆ’ âˆž | merge fractions, conjugate | sec âˆ’ tan, âˆš(xÂ²+x) âˆ’ x |\n| 1^âˆž, 0â°, âˆžâ° | log bridge f^g = e^{g ln f} | compound interest, xË£ |",
+      "## 3. Deep Conceptual â€” Drilling the Diagnosis, Not the Algebra\n\n- The algebra of each cure is short; the **skill is the diagnosis** â€” seeing that (e^{5x} âˆ’ 1)/(ln(1+2x)) is a coefficient-ratio 0/0 before touching it. Drills train the eye: form first, cure second, arithmetic last.\n- **Cross-form recognition:** one expression can be read two ways â€” xÂ·e^{âˆ’x} is 0Â·âˆž but becomes âˆž/âˆž after the flip; the drill's lesson is that forms are *properties of the current expression*, changed by legal rewriting, not labels glued to the problem.\n- **Termination awareness:** each cure should visibly reduce the form's severity (0/0 â†’ substitution; âˆž/âˆž â†’ ladder). If a pass leaves the same form, the cure was misapplied â€” stop and re-diagnose.",
+      "## 4. Deep Conceptual â€” The Exam Economy of Forms\n\n- **Marks live in the form line:** writing \"0/0 (indeterminate)\" earns the recognition mark even if algebra slips later; skipping it makes a correct answer look lucky.\n- **The cheapest cure wins:** a coefficient ratio (two stars) beats three L'HÃ´pital passes; a degree comparison beats a dominant division. Drill trains cost ranking â€” pick the two-line cure over the five-line one when both work.\n- **Verification is one line:** differentiate back, or re-derive by a second cure. Every drill answer here carries a cross-check because the habit is the point.",
+      "## 5. Worked Example Types\n\n- **Type A â€” matched stars:** same-order 0/0 âŸ¹ coefficient ratio.\n- **Type B â€” flip races:** 0Â·âˆž âŸ¹ quotient âŸ¹ ladder or L'HÃ´pital.\n- **Type C â€” merge and resolve:** âˆž âˆ’ âˆž âŸ¹ conjugate âŸ¹ hidden constant.\n- **Type D â€” power forms:** log bridge âŸ¹ single constant âŸ¹ e^c.",
+      "## 6. Common Confusions\n\n**\"Every 0/0 needs L'HÃ´pital\":** the stars are usually cheaper. **\"âˆž âˆ’ âˆž = 0\":** the form hides anything â€” merge first."
+    ],
+    "keyPoints": [
+      "Drill table: 0/0 -> factor/conjugate/steer/L'Hopital; inf/inf -> degrees/dominant division; 0*inf -> flip; inf-inf -> merge/conjugate; power forms -> log bridge. Diagnosis is the skill; the algebra is short. Forms are properties of the current expression, changed by legal rewriting. Cheapest cure wins; every answer carries a cross-check."
+    ],
+    "importantConcepts": [
+      "Drills train the eye: form first, cure second, arithmetic last - the diagnosis carries the method mark."
+    ],
+    "examples": [
+      "***Two cures, one answer*** - (e^{3x}-1)/ln(1+2x) yields 3/2 by stars in two lines and by L'Hopital in three - cost ranking is a drill skill."
+    ],
+    "universalFacts": [
+      "Every indeterminate-form problem in the syllabus falls to one of the five cures in the table."
+    ],
+    "importantStatements": [
+      "Write the form before the cure; the recognition line is graded."
+    ],
+    "importantNotes": [
+      "NEB-style practice beyond the verified PYQs recorded on the parent canonical."
+    ],
+    "examShortTricks": [
+      "Match-order 0/0? Coefficient ratio. Mixed families at infinity? Ladder. Power? Log bridge."
+    ],
+    "examNotes": [
+      "If a cure leaves the same form, stop - the cure was misapplied; re-diagnose."
+    ],
+    "formulas": [
+      "- 0Â·âˆž âŸ¹ fÂ·g = f/(1/g)\n- f^g = e^{g ln f}"
+    ],
+    "practice": [
+      "Diagnose and evaluate lim_{xâ†’0} (ln(1+4x))/(e^{2x} âˆ’ 1).",
+      "Diagnose and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.",
+      "Diagnose and evaluate lim_{xâ†’0âº} x^{1/x}."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0} (ln(1 + 4x))/(e^{2x} âˆ’ 1).** â€” **Form:** (ln 1)/(1 âˆ’ 1) = **0/0** âœ“. **Cure â€” coefficient ratio:** ln(1+4x) ~ 4x (coefficient 4); e^{2x} âˆ’ 1 ~ 2x (coefficient 2) âŸ¹ same order âŸ¹ **4/2 = 2**. **Rigorous:** [ln(1+4x)/(4x)]Â·[(2x)/(e^{2x}âˆ’1)]Â·2 â†’ 1Â·1Â·2 = 2 âœ“. **Deep point:** both stars are first-order with the anchor at 0 â€” the diagnosis \"matched first-order stars\" selected the two-line cure over L'HÃ´pital; cost ranking is part of the method.",
+      "**NEB-style (5m): Diagnose the form and evaluate lim_{xâ†’âˆž} xÂ²Â·e^{âˆ’3x}.** â€” **Form:** âˆž Â· 0 âŸ¹ **0Â·âˆž species**. **Flip:** xÂ²/e^{3x} âŸ¹ **âˆž/âˆž** âœ“. **Ladder:** exponential dominates any power âŸ¹ **0**. **L'HÃ´pital double-check:** xÂ²/e^{3x} â†’ 2x/(3e^{3x}) â†’ 2/(9e^{3x}) â†’ 0 âœ“. **Deep point:** the flip turned the product into the ladder's home turf; two L'HÃ´pital passes confirm â€” the drill's lesson is that the ladder verdict was available instantly, and the passes are the verification, not the method.",
+      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’0âº} x^{1/x}.** â€” **Form:** base â†’ 0âº, exponent 1/x â†’ +âˆž âŸ¹ **0^âˆž** â€” actually *determinate*: a small positive base raised to a huge power collapses to 0. **Log bridge confirms:** x^{1/x} = e^{(ln x)/x}; as x â†’ 0âº, ln x â†’ âˆ’âˆž and 1/x â†’ +âˆž âŸ¹ (ln x)/x â†’ **âˆ’âˆž** (negative divided by small positive) âŸ¹ e^{âˆ’âˆž} = **0**. **Contrast:** xË£ at 0âº gave 1 (0â°, indeterminate) â€” the exponent's direction flips the verdict. **Deep point:** 0^âˆž is *not* on the indeterminate list â€” the drill's discipline is checking the list before working: determinate forms answer outright, and here the answer is 0 with the log bridge as the formal certificate.",
+      "**NEB-style (6m): Diagnose the form and evaluate lim_{xâ†’1} (1/(x âˆ’ 1) âˆ’ 1/ln x).** â€” **Form:** both terms â†’ âˆž (1/(xâˆ’1) blows up; 1/ln x â†’ âˆž since ln x â†’ 0) âŸ¹ **âˆž âˆ’ âˆž**. **Merge:** = [ln x âˆ’ (x âˆ’ 1)]/[(x âˆ’ 1)ln x]. **Form re-check:** numerator â†’ 0 âˆ’ 0 = 0; denominator â†’ 0Â·0 = 0 âŸ¹ **0/0** âœ“. **L'HÃ´pital:** numeratorâ€² = 1/x âˆ’ 1; denominatorâ€² = ln x + (xâˆ’1)/x. At x = 1: (1 âˆ’ 1)/(0 + 1) = **0** â€” still 0/0? Numeratorâ€²(1) = 0, denominatorâ€²(1) = 1 âŸ¹ the ratio â†’ 0/1 = **0**. **Second pass confirms:** numeratorâ€²â€² = âˆ’1/xÂ², denominatorâ€²â€² = 1/x + 1/xÂ² âŸ¹ at 1: âˆ’1/2 âŸ¹... the first pass already resolved (0/1). **Answer: 0.** **Deep point:** the merge converted âˆž âˆ’ âˆž into a working quotient, and the re-check after merging (0/0) licensed L'HÃ´pital â€” forms are properties of the *current* expression; the drill's rule is to re-diagnose after every rewrite."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(xâ†’2) (xÂ² âˆ’ 4)/(x âˆ’ 2).",
+      "steps": [
+        "0/0 form â€” factor the numerator",
+        "(xâˆ’2)(x+2)/(xâˆ’2) â†’ x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(xâ†’0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u â†’ 1",
+        "Write as 3Â·(sin 3x)/(3x)",
+        "u = 3x â†’ 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(xâ†’âˆž) (3xÂ² + 2x)/(5xÂ² âˆ’ 1).",
+      "steps": [
+        "Divide by xÂ² (highest power)",
+        "(3 + 2/x)/(5 âˆ’ 1/xÂ²)",
+        "x â†’ âˆž kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L'HÃ´pital step the quotient:",
+      "options": [
+        "equals 1",
+        "diverges",
+        "equals 0",
+        "stays indeterminate"
+      ],
+      "answer": "B",
+      "explanation": "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L'HÃ´pital is uninformative and the squeeze theorem gives the true limit $0$."
+    },
+    {
+      "question": "Which of these is NOT an indeterminate form?",
+      "options": [
+        "$0/0$",
+        "$0\\cdot\\infty$",
+        "$\\infty/0$",
+        "$1^\\infty$"
+      ],
+      "answer": "C",
+      "explanation": "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
+    },
+    {
+      "question": "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
+      "options": [
+        "1",
+        "3",
+        "$e^3$",
+        "$e$"
+      ],
+      "answer": "C",
+      "explanation": "The general form is $e^k$ with $k=3$."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    }
+  ]
 }

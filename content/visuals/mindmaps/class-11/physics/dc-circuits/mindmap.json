@@ -86,7 +86,7 @@
           {
             "name": "Common misconceptions",
             "points": [
-              "The output voltage of a potential divider changes when a load is connected. The simple formula $V_{out} =…",
+              "The output voltage of a potential divider changes when a load is connected. The simple formula $V_{out} =$…",
               "A potential divider should not be used as a voltage source for high-current loads because the output voltage…",
               "The potential divider formula does not depend on the total voltage - only the ratio of resistances matters.…"
             ]
@@ -125,7 +125,7 @@
               "**EMF ($\\mathcal{E}$):** the open-circuit voltage of a source. It is the work done per unit charge in moving…",
               "**Internal resistance $r$:** the resistance inside the cell due to electrolyte and electrodes. It causes the…",
               "**Terminal voltage:** $V = \\mathcal{E} - Ir$. When no current flows ($I=0$), $V = \\mathcal{E}$. Under load,…",
-              "**Cells in series:** $\\mathcal{E}_{total} = \\mathcal{E}_1 + \\mathcal{E}_2 + \\ldots$, $r_{total} = r_1 + r_2…",
+              "**Cells in series:** $\\mathcal{E}_{total} = \\mathcal{E}_1 + \\mathcal{E}_2 + \\ldots$, $r_{total} = r_1 + r_2$…",
               "**Cells in parallel:** $\\mathcal{E}_{total} = \\mathcal{E}$ (if all equal), $r_{total} = r/n$ for $n$…"
             ]
           },
@@ -135,6 +135,280 @@
               "EMF is not a force - it is a voltage (energy per unit charge). The name is historical. EMF is measured in…",
               "Terminal voltage $V = \\\\\\\\mathcal{E} - Ir$ is less than EMF when current flows out of the cell. But when…",
               "In series, both EMF and internal resistance add. In parallel, the equivalent EMF is the same as one cell,…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-dc-circuits-2864",
+    "label": "DC CIRCUITS",
+    "children": [
+      {
+        "id": "mm-current-voltage-relations-and-ohmic-non-ohmic-2815",
+        "label": "Current-Voltage Relations and Ohmic/Non-Ohmic…",
+        "children": [
+          {
+            "id": "mm-key-points-2810",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-ohmic-conductor-obeys-ohm-s-law-the-i-v-graph-is-2805",
+                "label": "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is…"
+              },
+              {
+                "id": "mm-non-ohmic-conductor-does-not-obey-ohm-s-law-the--2806",
+                "label": "Non-ohmic conductor: does not obey Ohm's law. The $I$-$V$ graph is curved. Resistance changes with…"
+              },
+              {
+                "id": "mm-examples-of-non-ohmic-diode-conducts-easily-in-o-2807",
+                "label": "Examples of non-ohmic: diode (conducts easily in one direction only), filament lamp (resistance…"
+              },
+              {
+                "id": "mm-why-filament-lamp-is-non-ohmic-as-current-increa-2808",
+                "label": "Why filament lamp is non-ohmic: as current increases, the filament heats up, increasing its resistivity.…"
+              },
+              {
+                "id": "mm-dynamic-resistance-r-d-dv-di-at-a-point-on-the-i-2809",
+                "label": "Dynamic resistance: $R_d = dV/dI$ at a point on the $I$-$V$ curve. For non-ohmic devices, this is the…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2814",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-ohm-s-law-v-ir-is-a-definition-of-resistance-not-2811",
+                "label": "Ohm's law $V = IR$ is a definition of resistance, not a law that all materials obey. Only ohmic conductors…"
+              },
+              {
+                "id": "mm-a-filament-lamp-becomes-a-better-conductor-lower-2812",
+                "label": "A filament lamp becomes a better conductor (lower resistance) when cold. This is why bulbs often burn out at…"
+              },
+              {
+                "id": "mm-the-dynamic-resistance-dv-di-is-different-from-t-2813",
+                "label": "The dynamic resistance $dV/dI$ is different from the static resistance $V/I$. For a non-ohmic device, the…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-current-voltage-relations-ohmic-and-non-ohmic-2830",
+        "label": "Current-voltage relations; ohmic and non-ohmic…",
+        "children": [
+          {
+            "id": "mm-key-points-2821",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-current-voltage-relations-2816",
+                "label": "• Current-voltage relations"
+              },
+              {
+                "id": "mm-ohmic-2817",
+                "label": "• Ohmic"
+              },
+              {
+                "id": "mm-non-ohmic-resistance-2818",
+                "label": "• Non-ohmic resistance"
+              },
+              {
+                "id": "mm-scope-current-voltage-relations-ohmic-and-non-oh-2819",
+                "label": "Scope. Current-voltage relations; ohmic and non-ohmic resistance — DC Circuits, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-current-voltage-relations--2820",
+                "label": "Tested. define it · list: current-voltage relations, ohmic, non-ohmic resistance · one worked example ·…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-2825",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-v-ir-2822",
+                "label": "V = IR"
+              },
+              {
+                "id": "mm-p-iv-i-r-v-r-2823",
+                "label": "P = IV = I²R = V²/R"
+              },
+              {
+                "id": "mm-v-term-e-ir-2824",
+                "label": "V_term = E − Ir"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2829",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-current-voltage-relations-as-one-blob-spli-2826",
+                "label": "❌ treat \"Current-voltage relations\" as one blob → ✅ split into: current-voltage relations, ohmic, non-ohmic…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-2827",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-2828",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-potential-divider-2841",
+        "label": "Potential Divider",
+        "children": [
+          {
+            "id": "mm-key-points-2836",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-two-or-more-resistors-in-series-acros-2831",
+                "label": "Definition: two or more resistors in series across a voltage source, used to obtain a fraction of the…"
+              },
+              {
+                "id": "mm-output-voltage-v-out-v-in-rac-r-2-r-1-r-2-where--2832",
+                "label": "Output voltage: $V_{out} = V_{in} \\ rac{R_2}{R_1 + R_2}$, where $R_2$ is the resistor across which the…"
+              },
+              {
+                "id": "mm-why-useful-allows-you-to-set-any-voltage-between-2833",
+                "label": "Why useful: allows you to set any voltage between 0 and $V_{in}$ by adjusting the ratio of resistances."
+              },
+              {
+                "id": "mm-loading-effect-if-a-load-resistor-r-l-is-connect-2834",
+                "label": "Loading effect: if a load resistor $R_L$ is connected across $R_2$, the output voltage changes because…"
+              },
+              {
+                "id": "mm-potentiometer-a-continuous-potential-divider-usi-2835",
+                "label": "Potentiometer: a continuous potential divider using a uniform resistance wire. The output voltage is…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2840",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-output-voltage-of-a-potential-divider-change-2837",
+                "label": "The output voltage of a potential divider changes when a load is connected. The simple formula $V_{out} =$…"
+              },
+              {
+                "id": "mm-a-potential-divider-should-not-be-used-as-a-volt-2838",
+                "label": "A potential divider should not be used as a voltage source for high-current loads because the output voltage…"
+              },
+              {
+                "id": "mm-the-potential-divider-formula-does-not-depend-on-2839",
+                "label": "The potential divider formula does not depend on the total voltage - only the ratio of resistances matters.…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-work-and-power-in-electrical-circuits-2852",
+        "label": "Work and Power in Electrical Circuits",
+        "children": [
+          {
+            "id": "mm-key-points-2847",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-electrical-work-w-vit-i-2rt-v-2t-r-work-done-by--2842",
+                "label": "Electrical work: $W = VIt = I^2Rt = V^2t/R$. Work done by a current is the energy transferred."
+              },
+              {
+                "id": "mm-electrical-power-p-vi-i-2r-v-2-r-power-is-the-ra-2843",
+                "label": "Electrical power: $P = VI = I^2R = V^2/R$. Power is the rate of energy transfer."
+              },
+              {
+                "id": "mm-joule-heating-p-i-2r-is-the-power-dissipated-as--2844",
+                "label": "Joule heating: $P = I^2R$ is the power dissipated as heat in a resistor. This is also called $I^2R$ loss."
+              },
+              {
+                "id": "mm-kilowatt-hour-unit-of-electrical-energy-1-ext-kw-2845",
+                "label": "Kilowatt-hour: unit of electrical energy. $1\\\\\\\\,\\ ext{kWh} = 3.6 \\ imes 10^6\\\\\\\\,\\ ext{J}$. This is…"
+              },
+              {
+                "id": "mm-efficiency-useful-power-output-divided-by-total--2846",
+                "label": "Efficiency: useful power output divided by total power input. Transmission lines use high voltage to…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2851",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-power-p-i-2r-and-p-v-2-r-are-both-correct-but-ap-2848",
+                "label": "Power $P = I^2R$ and $P = V^2/R$ are both correct but apply in different contexts. Use $I^2R$ when current…"
+              },
+              {
+                "id": "mm-electrical-energy-is-measured-in-joules-j-or-kil-2849",
+                "label": "Electrical energy is measured in joules (J) or kilowatt-hours (kWh), NOT in watts (W). Watt is a unit of…"
+              },
+              {
+                "id": "mm-a-100-w-bulb-connected-to-230-v-draws-less-curre-2850",
+                "label": "A 100 W bulb connected to 230 V draws less current than a 60 W bulb (because $I = P/V$, so the 100 W bulb…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-emf-internal-resistance-and-cells-in-combination-2863",
+        "label": "EMF, Internal Resistance and Cells in Combination",
+        "children": [
+          {
+            "id": "mm-key-points-2858",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-emf-mathcal-e-the-open-circuit-voltage-of-a-sour-2853",
+                "label": "EMF ($\\mathcal{E}$): the open-circuit voltage of a source. It is the work done per unit charge in moving…"
+              },
+              {
+                "id": "mm-internal-resistance-r-the-resistance-inside-the--2854",
+                "label": "Internal resistance $r$: the resistance inside the cell due to electrolyte and electrodes. It causes the…"
+              },
+              {
+                "id": "mm-terminal-voltage-v-mathcal-e-ir-when-no-current--2855",
+                "label": "Terminal voltage: $V = \\mathcal{E} - Ir$. When no current flows ($I=0$), $V = \\mathcal{E}$. Under load,…"
+              },
+              {
+                "id": "mm-cells-in-series-mathcal-e-total-mathcal-e-1-math-2856",
+                "label": "Cells in series: $\\mathcal{E}_{total} = \\mathcal{E}_1 + \\mathcal{E}_2 + \\ldots$, $r_{total} = r_1 + r_2$…"
+              },
+              {
+                "id": "mm-cells-in-parallel-mathcal-e-total-mathcal-e-if-a-2857",
+                "label": "Cells in parallel: $\\mathcal{E}_{total} = \\mathcal{E}$ (if all equal), $r_{total} = r/n$ for $n$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-2862",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-emf-is-not-a-force-it-is-a-voltage-energy-per-un-2859",
+                "label": "EMF is not a force - it is a voltage (energy per unit charge). The name is historical. EMF is measured in…"
+              },
+              {
+                "id": "mm-terminal-voltage-v-mathcal-e-ir-is-less-than-emf-2860",
+                "label": "Terminal voltage $V = \\\\\\\\mathcal{E} - Ir$ is less than EMF when current flows out of the cell. But when…"
+              },
+              {
+                "id": "mm-in-series-both-emf-and-internal-resistance-add-i-2861",
+                "label": "In series, both EMF and internal resistance add. In parallel, the equivalent EMF is the same as one cell,…"
+              }
             ]
           }
         ]

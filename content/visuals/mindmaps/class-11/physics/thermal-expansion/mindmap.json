@@ -32,7 +32,7 @@
           {
             "name": "Common misconceptions",
             "points": [
-              "❌ $\\Delta L = L_0 \\alpha \\Delta T$ works for any temperature range. ✅ It is valid only for moderate $\\Delta…",
+              "❌ $\\Delta L = L_0 \\alpha \\Delta T$ works for any temperature range. ✅ It is valid only for moderate $\\Delta$…",
               "❌ All solids expand at the same rate. ✅ Different materials have very different $\\alpha$ values. Invar…",
               "❌ The coefficient $\\alpha$ has units of temperature. ✅ $\\alpha$ has units of K⁻¹ (or °C⁻¹). It is a…"
             ]
@@ -93,6 +93,182 @@
             "name": "Common misconceptions",
             "points": [
               "❌ treat \"Dulong\" as one blob → ✅ split into: dulong, petit method of determining expansivity of liquid."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-thermal-expansion-4354",
+    "label": "THERMAL EXPANSION",
+    "children": [
+      {
+        "id": "mm-linear-expansion-and-its-measurement-4327",
+        "label": "Linear Expansion and Its Measurement",
+        "children": [
+          {
+            "id": "mm-key-points-4322",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-linear-expansion-definition-when-a-solid-is-heat-4317",
+                "label": "Linear expansion definition: When a solid is heated, its length increases. The fractional increase in…"
+              },
+              {
+                "id": "mm-formula-delta-l-l-0-alpha-delta-t-where-l-0-is-t-4318",
+                "label": "Formula: $\\Delta L = L_0 \\alpha \\Delta T$, where $L_0$ is the original length, $\\alpha$ is the…"
+              },
+              {
+                "id": "mm-new-length-l-l-0-1-alpha-delta-t-for-small-alpha-4319",
+                "label": "New length: $L = L_0(1 + \\alpha\\Delta T)$. For small $\\alpha\\Delta T$, this is an excellent…"
+              },
+              {
+                "id": "mm-physical-origin-heating-increases-the-amplitude--4320",
+                "label": "Physical origin: Heating increases the amplitude of atomic vibrations in the lattice. Because the…"
+              },
+              {
+                "id": "mm-coefficient-of-linear-expansion-for-common-mater-4321",
+                "label": "Coefficient of linear expansion for common materials: Steel: $\\alpha \\approx 12 \\times 10^{-6}$ K⁻¹.…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4326",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-delta-l-l-0-alpha-delta-t-works-for-any-temperat-4323",
+                "label": "❌ $\\Delta L = L_0 \\alpha \\Delta T$ works for any temperature range. ✅ It is valid only for moderate $\\Delta$…"
+              },
+              {
+                "id": "mm-all-solids-expand-at-the-same-rate-different-mat-4324",
+                "label": "❌ All solids expand at the same rate. ✅ Different materials have very different $\\alpha$ values. Invar…"
+              },
+              {
+                "id": "mm-the-coefficient-alpha-has-units-of-temperature-a-4325",
+                "label": "❌ The coefficient $\\alpha$ has units of temperature. ✅ $\\alpha$ has units of K⁻¹ (or °C⁻¹). It is a…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-cubical-expansion-superficial-expansion-and-thei-4342",
+        "label": "Cubical expansion, superficial expansion and their…",
+        "children": [
+          {
+            "id": "mm-key-points-4333",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-cubical-expansion-4328",
+                "label": "• Cubical expansion"
+              },
+              {
+                "id": "mm-superficial-expansion-4329",
+                "label": "• Superficial expansion"
+              },
+              {
+                "id": "mm-their-relation-with-linear-expansion-4330",
+                "label": "• Their relation with linear expansion"
+              },
+              {
+                "id": "mm-scope-cubical-expansion-superficial-expansion-an-4331",
+                "label": "Scope. Cubical expansion, superficial expansion and their relati… — Thermal Expansion, Physics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-cubical-expansion-superfic-4332",
+                "label": "Tested. define it · list: cubical expansion, superficial expansion, their relation with linear expansion…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4337",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-l-l-t-4334",
+                "label": "ΔL = αL₀ΔT"
+              },
+              {
+                "id": "mm-3-4335",
+                "label": "γ ≈ 3α"
+              },
+              {
+                "id": "mm-3-volumetric-4336",
+                "label": "β ≈ 3α (volumetric)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4341",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-cubical-expansion-as-one-blob-split-into-c-4338",
+                "label": "❌ treat \"Cubical expansion\" as one blob → ✅ split into: cubical expansion, superficial expansion, their…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4339",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4340",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-dulong-and-petit-method-of-determining-expansivi-4353",
+        "label": "Dulong and Petit method of determining expansivity…",
+        "children": [
+          {
+            "id": "mm-key-points-4348",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-dulong-4343",
+                "label": "• Dulong"
+              },
+              {
+                "id": "mm-petit-method-of-determining-expansivity-of-liqui-4344",
+                "label": "• Petit method of determining expansivity of liquid"
+              },
+              {
+                "id": "mm-scope-dulong-and-petit-method-of-determining-exp-4345",
+                "label": "Scope. Dulong and Petit method of determining expansivity of liquid — Thermal Expansion, Physics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-dulong-petit-method-of-det-4346",
+                "label": "Tested. define it · list: dulong, petit method of determining expansivity of liquid · one worked example…"
+              },
+              {
+                "id": "mm-petit-method-of-determining-expansivity-of-liqui-4347",
+                "label": "Petit method of determining expansivity of liquid. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4350",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-dulong-and-petit-method-o-4349",
+                "label": "Governing equation for \"Dulong and Petit method of determining expansivity of liquid\" — state with units,…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4352",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-dulong-as-one-blob-split-into-dulong-petit-4351",
+                "label": "❌ treat \"Dulong\" as one blob → ✅ split into: dulong, petit method of determining expansivity of liquid."
+              }
             ]
           }
         ]

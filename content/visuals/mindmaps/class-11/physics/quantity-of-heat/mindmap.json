@@ -7,7 +7,7 @@
   "notes": [
     "**Heat is energy in transit:** Heat ($H$) is the thermal energy transferred between systems due to a temperature difference. It is NOT a property of a body -…",
     "**Mass dependency (H ∝ m):** For a given substance and temperature change, the heat required is directly proportional to the mass: $H \\propto m$. Doubling the…",
-    "**Temperature dependency (H ∝ Δθ):** For a given mass, heat is directly proportional to the temperature change: $H \\propto \\Delta\\theta$, where $\\Delta\\theta…"
+    "**Temperature dependency (H ∝ Δθ):** For a given mass, heat is directly proportional to the temperature change: $H \\propto \\Delta\\theta$, where $\\Delta\\theta$…"
   ],
   "uiConfig": {
     "allowZoom": true,
@@ -142,6 +142,294 @@
               "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass;…",
               "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight…",
               "❌ Heat capacity has no units. ✅ Heat capacity has units: J/K (SI) or cal/°C (CGS). Specific heat has units…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-quantity-of-heat-4049",
+    "label": "QUANTITY OF HEAT",
+    "children": [
+      {
+        "id": "mm-heat-h-mass-and-temperature-dependency-3997",
+        "label": "Heat (H) - Mass and Temperature Dependency",
+        "children": [
+          {
+            "id": "mm-key-points-3992",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-heat-is-energy-in-transit-heat-h-is-the-thermal--3987",
+                "label": "Heat is energy in transit: Heat ($H$) is the thermal energy transferred between systems due to a…"
+              },
+              {
+                "id": "mm-mass-dependency-h-m-for-a-given-substance-and-te-3988",
+                "label": "Mass dependency (H ∝ m): For a given substance and temperature change, the heat required is directly…"
+              },
+              {
+                "id": "mm-temperature-dependency-h-for-a-given-mass-heat-i-3989",
+                "label": "Temperature dependency (H ∝ Δθ): For a given mass, heat is directly proportional to the temperature…"
+              },
+              {
+                "id": "mm-combined-relation-combining-both-h-propto-m-cdot-3990",
+                "label": "Combined relation: Combining both: $H \\propto m \\cdot \\Delta\\theta$. Introducing the constant of…"
+              },
+              {
+                "id": "mm-sign-convention-when-heat-is-absorbed-temperatur-3991",
+                "label": "Sign convention: When heat is absorbed (temperature rises), $H > 0$ and $\\Delta\\theta > 0$. When heat is…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3996",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-heat-and-temperature-are-the-same-thing-temperat-3993",
+                "label": "❌ Heat and temperature are the same thing. ✅ Temperature is the average molecular kinetic energy…"
+              },
+              {
+                "id": "mm-a-body-contains-heat-a-body-contains-internal-en-3994",
+                "label": "❌ A body \"contains\" heat. ✅ A body contains internal energy (kinetic + potential of its molecules). Heat is…"
+              },
+              {
+                "id": "mm-all-materials-heat-up-at-the-same-rate-with-the--3995",
+                "label": "❌ All materials heat up at the same rate with the same power. ✅ Different materials have different specific…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-newton-s-law-of-cooling-4012",
+        "label": "Newton's law of cooling",
+        "children": [
+          {
+            "id": "mm-key-points-4003",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-newton-s-law-of-cooling-3998",
+                "label": "• Newton's law of cooling"
+              },
+              {
+                "id": "mm-scope-newton-s-law-of-cooling-quantity-of-heat-p-3999",
+                "label": "Scope. Newton's law of cooling — Quantity of Heat, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-newton-s-law-of-cooling-on-4000",
+                "label": "Tested. define it · list: newton's law of cooling · one worked example · one misconception each."
+              },
+              {
+                "id": "mm-fact-1st-law-inertia-a-body-stays-in-uniform-mot-4001",
+                "label": "Fact. 1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+              },
+              {
+                "id": "mm-fact-2nd-law-net-force-rate-of-change-of-momentu-4002",
+                "label": "Fact. 2nd law: net force = rate of change of momentum = m·a (for constant m)."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4007",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-f-ma-4004",
+                "label": "F = ma"
+              },
+              {
+                "id": "mm-j-f-t-m-v-4005",
+                "label": "J = F·Δt = m·Δv"
+              },
+              {
+                "id": "mm-p-mv-4006",
+                "label": "p = mv"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4011",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-newton-s-law-of-cooling-as-one-blob-split--4008",
+                "label": "❌ treat \"Newton's law of cooling\" as one blob → ✅ split into: newton's law of cooling."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4009",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4010",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-measurement-of-specific-heat-capacity-of-solids--4026",
+        "label": "Measurement of specific heat capacity of solids and…",
+        "children": [
+          {
+            "id": "mm-key-points-4018",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-measurement-of-specific-heat-capacity-of-solids-4013",
+                "label": "• Measurement of specific heat capacity of solids"
+              },
+              {
+                "id": "mm-liquids-4014",
+                "label": "• Liquids"
+              },
+              {
+                "id": "mm-scope-measurement-of-specific-heat-capacity-of-s-4015",
+                "label": "Scope. Measurement of specific heat capacity of solids and liquids — Quantity of Heat, Physics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-measurement-of-specific-he-4016",
+                "label": "Tested. define it · list: measurement of specific heat capacity of solids, liquids · one worked example…"
+              },
+              {
+                "id": "mm-fact-heat-q-mc-t-specific-heat-c-thermal-capacit-4017",
+                "label": "Fact. Heat Q = mcΔT; specific heat c, thermal capacity C = mc, heat capacity per mole = C. molar."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4022",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-q-mc-t-4019",
+                "label": "Q = mcΔT"
+              },
+              {
+                "id": "mm-q-ml-4020",
+                "label": "Q = mL"
+              },
+              {
+                "id": "mm-cp-1-5-cv-r-mayer-for-ideal-gas-4021",
+                "label": "cp = 1.5×cv + R (Mayer, for ideal gas)"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4025",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-measurement-of-specific-heat-capacity-of-s-4023",
+                "label": "❌ treat \"Measurement of specific heat capacity of solids\" as one blob → ✅ split into: measurement of…"
+              },
+              {
+                "id": "mm-skip-the-key-fact-heat-q-mc-t-specific-heat-c-th-4024",
+                "label": "❌ skip the key fact → ✅ heat q = mcδt; specific heat c, thermal capacity c = mc, heat capacity per mole = c.…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-specific-heat-capacity-c-definition-key-values-4037",
+        "label": "Specific Heat Capacity (c) - Definition & Key Values",
+        "children": [
+          {
+            "id": "mm-key-points-4032",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-specific-heat-capacity-c-is-the-amoun-4027",
+                "label": "Definition: Specific heat capacity ($c$) is the amount of heat energy required to raise the temperature…"
+              },
+              {
+                "id": "mm-formula-from-h-mc-delta-theta-solving-for-c-c-fr-4028",
+                "label": "Formula: From $H = mc\\Delta\\theta$, solving for $c$: $c = \\frac{H}{m \\cdot \\Delta\\theta}$. This…"
+              },
+              {
+                "id": "mm-water-the-benchmark-c-water-4186-text-j-kg-k-mor-4029",
+                "label": "Water - the benchmark: $c_{water} = 4186\\text{ J/kg·K}$ (more precisely 4181.3 J/kg·K at 15°C, but 4200…"
+              },
+              {
+                "id": "mm-ice-vs-liquid-water-c-ice-approx-2100-text-j-kg--4030",
+                "label": "Ice vs. liquid water: $c_{ice} \\approx 2100\\text{ J/kg·K}$ - about HALF of liquid water's specific heat.…"
+              },
+              {
+                "id": "mm-metals-low-specific-heats-copper-c-390-text-j-kg-4031",
+                "label": "Metals - low specific heats: Copper: $c = 390\\text{ J/kg·K}$, Aluminum: $c = 900\\text{ J/kg·K}$, Iron:…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4036",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-specific-heat-capacity-is-the-same-for-all-state-4033",
+                "label": "❌ Specific heat capacity is the same for all states of a substance. ✅ Ice ($c=2100$), liquid water…"
+              },
+              {
+                "id": "mm-specific-heat-depends-on-the-shape-size-of-the-o-4034",
+                "label": "❌ Specific heat depends on the shape/size of the object. ✅ Specific heat is an INTENSIVE property - it…"
+              },
+              {
+                "id": "mm-c-p-and-c-v-are-the-same-for-all-substances-for--4035",
+                "label": "❌ $c_p$ and $c_v$ are the same for all substances. ✅ For solids and liquids, $c_p \\approx c_v$ because they…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-heat-capacity-thermal-capacity-c-4048",
+        "label": "Heat Capacity (Thermal Capacity, C')",
+        "children": [
+          {
+            "id": "mm-key-points-4043",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-heat-capacity-also-called-thermal-cap-4038",
+                "label": "Definition: Heat capacity (also called thermal capacity), denoted $C'$ or simply $C$, is the amount of…"
+              },
+              {
+                "id": "mm-formula-c-m-cdot-c-where-m-is-the-mass-of-the-ob-4039",
+                "label": "Formula: $C' = m \\cdot c$, where $m$ is the mass of the object and $c$ is the specific heat capacity of…"
+              },
+              {
+                "id": "mm-heat-exchanged-using-c-h-c-cdot-delta-theta-this-4040",
+                "label": "Heat exchanged using C': $H = C' \\cdot \\Delta\\theta$. This is simpler than $H = mc\\Delta\\theta$ when you…"
+              },
+              {
+                "id": "mm-si-unit-text-j-k-joule-per-kelvin-or-text-j-c-si-4041",
+                "label": "SI unit: $\\text{J/K}$ (joule per kelvin) or $\\text{J/°C}$. Since a kelvin and a degree Celsius have the…"
+              },
+              {
+                "id": "mm-cgs-unit-text-cal-c-calorie-per-degree-celsius-w-4042",
+                "label": "CGS unit: $\\text{cal/°C}$ (calorie per degree Celsius). Water's heat capacity is $1\\text{ cal/°C}$ per…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4047",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-heat-capacity-and-specific-heat-are-the-same-thi-4044",
+                "label": "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass;…"
+              },
+              {
+                "id": "mm-a-larger-object-always-has-a-larger-heat-capacit-4045",
+                "label": "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight…"
+              },
+              {
+                "id": "mm-heat-capacity-has-no-units-heat-capacity-has-uni-4046",
+                "label": "❌ Heat capacity has no units. ✅ Heat capacity has units: J/K (SI) or cal/°C (CGS). Specific heat has units…"
+              }
             ]
           }
         ]

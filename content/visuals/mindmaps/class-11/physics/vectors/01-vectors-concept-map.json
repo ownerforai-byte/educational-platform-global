@@ -22,5 +22,109 @@
     "  - Applications",
     "    - Work = F·s",
     "    - Torque = r×F"
-  ]
+  ],
+  "root": {
+    "id": "root",
+    "label": "Vectors Concept Map",
+    "children": [
+      {
+        "id": "n-1",
+        "label": "Vectors",
+        "children": [
+          {
+            "id": "n-2",
+            "label": "Scalars vs vectors"
+          },
+          {
+            "id": "n-3",
+            "label": "Types",
+            "children": [
+              {
+                "id": "n-4",
+                "label": "Unit, null, equal, collinear"
+              },
+              {
+                "id": "n-5",
+                "label": "Coplanar, position, displacement"
+              }
+            ]
+          },
+          {
+            "id": "n-6",
+            "label": "Addition",
+            "children": [
+              {
+                "id": "n-7",
+                "label": "Triangle law"
+              },
+              {
+                "id": "n-8",
+                "label": "Parallelogram law: R = √(P²+Q²+2PQcosθ)"
+              },
+              {
+                "id": "n-9",
+                "label": "Polygon law"
+              }
+            ]
+          },
+          {
+            "id": "n-10",
+            "label": "Components / resolution",
+            "children": [
+              {
+                "id": "n-11",
+                "label": "Ax = A cosθ, Ay = A sinθ"
+              },
+              {
+                "id": "n-12",
+                "label": "Unit vectors î, ĵ, k̂"
+              }
+            ]
+          },
+          {
+            "id": "n-13",
+            "label": "Multiplication",
+            "children": [
+              {
+                "id": "n-14",
+                "label": "Scalar (dot): A·B = AB cosθ"
+              },
+              {
+                "id": "n-15",
+                "label": "Vector (cross): A×B = AB sinθ n̂"
+              }
+            ]
+          },
+          {
+            "id": "n-16",
+            "label": "Conditions",
+            "children": [
+              {
+                "id": "n-17",
+                "label": "Perpendicular: A·B = 0"
+              },
+              {
+                "id": "n-18",
+                "label": "Parallel: A×B = 0"
+              }
+            ]
+          },
+          {
+            "id": "n-19",
+            "label": "Applications",
+            "children": [
+              {
+                "id": "n-20",
+                "label": "Work = F·s"
+              },
+              {
+                "id": "n-21",
+                "label": "Torque = r×F"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

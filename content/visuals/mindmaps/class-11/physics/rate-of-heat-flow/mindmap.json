@@ -52,7 +52,7 @@
             "name": "Key points",
             "points": [
               "**Conduction:** Heat transfer through a material without any bulk motion of the material itself. Energy is…",
-              "**Fourier's law of heat conduction:** The rate of heat flow through a material is given by $H = \\frac{Q}{t}…",
+              "**Fourier's law of heat conduction:** The rate of heat flow through a material is given by $H = \\frac{Q}{t}$…",
               "**Thermal conductivity $k$:** A material property that quantifies how well a material conducts heat. Units:…",
               "**Why metals conduct heat well:** In metals, free electrons are mobile and can move rapidly through the…",
               "**Fayer's apparatus:** Used to measure thermal conductivity of liquids. A steam jacket surrounds the…"
@@ -63,7 +63,7 @@
             "points": [
               "❌ Thermal conductivity depends on the thickness of the material. ✅ $k$ is a MATERIAL PROPERTY — it does not…",
               "❌ Metals feel cold because they are at a lower temperature. ✅ Metals feel cold because they CONDUCT heat…",
-              "❌ Heat flows from hot to cold, so Fourier's law has no negative sign. ✅ The negative sign in $H =…"
+              "❌ Heat flows from hot to cold, so Fourier's law has no negative sign. ✅ The negative sign in $H =$…"
             ]
           }
         ]
@@ -99,9 +99,9 @@
             "points": [
               "**Black body:** An idealized physical body that absorbs all incident electromagnetic radiation, regardless…",
               "**Absorptivity and emissivity:** Absorptivity $\\alpha$ is the fraction of incident radiation absorbed…",
-              "**Planck's radiation law:** The spectral radiance of a black body at temperature $T$ is $B(\\lambda, T) =…",
+              "**Planck's radiation law:** The spectral radiance of a black body at temperature $T$ is $B(\\lambda, T) =$…",
               "**Wien's displacement law:** $\\lambda_{max} T = b = 2.898 \\times 10^{-3}\\,\\text{m·K}$. The wavelength of…",
-              "**Wien's approximation:** At short wavelengths (high frequencies), Planck's law simplifies to $B(\\lambda, T)…"
+              "**Wien's approximation:** At short wavelengths (high frequencies), Planck's law simplifies to $B(\\lambda, T)$…"
             ]
           },
           {
@@ -133,6 +133,272 @@
               "❌ A black body is always black in color. ✅ A black body is defined by its RADIATION properties, not its…",
               "❌ Only hot objects emit radiation. ✅ ALL objects above absolute zero emit thermal radiation.…",
               "❌ Good reflectors are also good emitters. ✅ Good REFLECTORS are POOR emitters (and poor absorbers). By…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-rate-of-heat-flow-4107",
+    "label": "RATE OF HEAT FLOW",
+    "children": [
+      {
+        "id": "mm-conduction-thermal-conductivity-and-measurement-4062",
+        "label": "Conduction: thermal conductivity and measurement",
+        "children": [
+          {
+            "id": "mm-key-points-4055",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-conduction-4050",
+                "label": "• Conduction"
+              },
+              {
+                "id": "mm-thermal-conductivity-4051",
+                "label": "• Thermal conductivity"
+              },
+              {
+                "id": "mm-measurement-4052",
+                "label": "• Measurement"
+              },
+              {
+                "id": "mm-scope-conduction-thermal-conductivity-and-measur-4053",
+                "label": "Scope. Conduction: thermal conductivity and measurement — Rate of Heat Flow, Physics (class-11-notes)."
+              },
+              {
+                "id": "mm-tested-define-it-list-conduction-thermal-conduct-4054",
+                "label": "Tested. define it · list: conduction, thermal conductivity, measurement · one worked example · one…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4057",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-conduction-thermal-conduc-4056",
+                "label": "Governing equation for \"Conduction: thermal conductivity and measurement\" — state with units, then use in…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4061",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-conduction-as-one-blob-split-into-conducti-4058",
+                "label": "❌ treat \"Conduction\" as one blob → ✅ split into: conduction, thermal conductivity, measurement."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4059",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4060",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-conduction-and-thermal-conductivity-4073",
+        "label": "Conduction and Thermal Conductivity",
+        "children": [
+          {
+            "id": "mm-key-points-4068",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-conduction-heat-transfer-through-a-material-with-4063",
+                "label": "Conduction: Heat transfer through a material without any bulk motion of the material itself. Energy is…"
+              },
+              {
+                "id": "mm-fourier-s-law-of-heat-conduction-the-rate-of-hea-4064",
+                "label": "Fourier's law of heat conduction: The rate of heat flow through a material is given by $H = \\frac{Q}{t}$…"
+              },
+              {
+                "id": "mm-thermal-conductivity-k-a-material-property-that--4065",
+                "label": "Thermal conductivity $k$: A material property that quantifies how well a material conducts heat. Units:…"
+              },
+              {
+                "id": "mm-why-metals-conduct-heat-well-in-metals-free-elec-4066",
+                "label": "Why metals conduct heat well: In metals, free electrons are mobile and can move rapidly through the…"
+              },
+              {
+                "id": "mm-fayer-s-apparatus-used-to-measure-thermal-conduc-4067",
+                "label": "Fayer's apparatus: Used to measure thermal conductivity of liquids. A steam jacket surrounds the…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4072",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-thermal-conductivity-depends-on-the-thickness-of-4069",
+                "label": "❌ Thermal conductivity depends on the thickness of the material. ✅ $k$ is a MATERIAL PROPERTY — it does not…"
+              },
+              {
+                "id": "mm-metals-feel-cold-because-they-are-at-a-lower-tem-4070",
+                "label": "❌ Metals feel cold because they are at a lower temperature. ✅ Metals feel cold because they CONDUCT heat…"
+              },
+              {
+                "id": "mm-heat-flows-from-hot-to-cold-so-fourier-s-law-has-4071",
+                "label": "❌ Heat flows from hot to cold, so Fourier's law has no negative sign. ✅ The negative sign in $H =$…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-convection-4084",
+        "label": "Convection",
+        "children": [
+          {
+            "id": "mm-key-points-4079",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-convection-heat-transfer-by-the-bulk-movement-of-4074",
+                "label": "Convection: Heat transfer by the bulk movement of a fluid (liquid or gas). Unlike conduction (molecular…"
+              },
+              {
+                "id": "mm-mechanism-of-convection-when-a-fluid-is-heated-i-4075",
+                "label": "Mechanism of convection: When a fluid is heated, it expands, becomes less dense, and rises. The cooler,…"
+              },
+              {
+                "id": "mm-natural-free-convection-fluid-motion-is-driven-s-4076",
+                "label": "Natural (free) convection: Fluid motion is driven solely by buoyancy forces arising from density…"
+              },
+              {
+                "id": "mm-forced-convection-fluid-is-driven-by-an-external-4077",
+                "label": "Forced convection: Fluid is driven by an external agent — a pump, fan, blower, or wind — rather than…"
+              },
+              {
+                "id": "mm-newton-s-law-of-cooling-convection-form-h-ha-del-4078",
+                "label": "Newton's law of cooling (convection form): $H = hA\\Delta T$, where $h$ is the convective heat transfer…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4083",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-convection-can-occur-in-solids-convection-only-o-4080",
+                "label": "❌ Convection can occur in solids. ✅ Convection ONLY occurs in fluids (liquids and gases) because only fluids…"
+              },
+              {
+                "id": "mm-convection-is-the-same-as-conduction-conduction--4081",
+                "label": "❌ Convection is the same as conduction. ✅ Conduction transfers heat through molecular collisions without…"
+              },
+              {
+                "id": "mm-a-fan-works-by-convection-a-fan-creates-forced-c-4082",
+                "label": "❌ A fan works by convection. ✅ A fan creates FORCED CONVECTION by moving air. The heat transfer mechanism is…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-black-body-radiation-4095",
+        "label": "Black-Body Radiation",
+        "children": [
+          {
+            "id": "mm-key-points-4090",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-black-body-an-idealized-physical-body-that-absor-4085",
+                "label": "Black body: An idealized physical body that absorbs all incident electromagnetic radiation, regardless…"
+              },
+              {
+                "id": "mm-absorptivity-and-emissivity-absorptivity-alpha-i-4086",
+                "label": "Absorptivity and emissivity: Absorptivity $\\alpha$ is the fraction of incident radiation absorbed…"
+              },
+              {
+                "id": "mm-planck-s-radiation-law-the-spectral-radiance-of--4087",
+                "label": "Planck's radiation law: The spectral radiance of a black body at temperature $T$ is $B(\\lambda, T) =$…"
+              },
+              {
+                "id": "mm-wien-s-displacement-law-lambda-max-t-b-2-898-tim-4088",
+                "label": "Wien's displacement law: $\\lambda_{max} T = b = 2.898 \\times 10^{-3}\\,\\text{m·K}$. The wavelength of…"
+              },
+              {
+                "id": "mm-wien-s-approximation-at-short-wavelengths-high-f-4089",
+                "label": "Wien's approximation: At short wavelengths (high frequencies), Planck's law simplifies to $B(\\lambda, T)$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4094",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-a-black-body-must-be-black-in-color-a-black-body-4091",
+                "label": "❌ A black body must be black in color. ✅ A black body is defined by $\\alpha = 1$ (perfect absorption). At…"
+              },
+              {
+                "id": "mm-only-black-bodies-emit-thermal-radiation-all-obj-4092",
+                "label": "❌ Only black bodies emit thermal radiation. ✅ ALL objects above absolute zero emit thermal radiation. A…"
+              },
+              {
+                "id": "mm-the-stefan-boltzmann-law-e-sigma-t-4-gives-the-s-4093",
+                "label": "❌ The Stefan-Boltzmann law $E = \\sigma T^4$ gives the spectral distribution. ✅ The Stefan-Boltzmann law…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-radiation-and-ideal-radiator-4106",
+        "label": "Radiation and Ideal Radiator",
+        "children": [
+          {
+            "id": "mm-key-points-4101",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-radiation-heat-transfer-by-electromagnetic-waves-4096",
+                "label": "Radiation: Heat transfer by electromagnetic waves (mainly infrared, but also visible and ultraviolet for…"
+              },
+              {
+                "id": "mm-mechanism-of-radiation-all-objects-above-absolut-4097",
+                "label": "Mechanism of radiation: All objects above absolute zero emit electromagnetic radiation due to the…"
+              },
+              {
+                "id": "mm-electromagnetic-spectrum-of-thermal-radiation-at-4098",
+                "label": "Electromagnetic spectrum of thermal radiation: At room temperature (~300 K), peak emission is in the…"
+              },
+              {
+                "id": "mm-black-body-ideal-radiator-an-idealized-object-th-4099",
+                "label": "Black body (ideal radiator): An idealized object that absorbs ALL incident radiation at every wavelength…"
+              },
+              {
+                "id": "mm-kirchhoff-s-law-of-thermal-radiation-at-thermal--4100",
+                "label": "Kirchhoff's law of thermal radiation: At thermal equilibrium, the emissivity of a body equals its…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4105",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-a-black-body-is-always-black-in-color-a-black-bo-4102",
+                "label": "❌ A black body is always black in color. ✅ A black body is defined by its RADIATION properties, not its…"
+              },
+              {
+                "id": "mm-only-hot-objects-emit-radiation-all-objects-abov-4103",
+                "label": "❌ Only hot objects emit radiation. ✅ ALL objects above absolute zero emit thermal radiation.…"
+              },
+              {
+                "id": "mm-good-reflectors-are-also-good-emitters-good-refl-4104",
+                "label": "❌ Good reflectors are also good emitters. ✅ Good REFLECTORS are POOR emitters (and poor absorbers). By…"
+              }
             ]
           }
         ]

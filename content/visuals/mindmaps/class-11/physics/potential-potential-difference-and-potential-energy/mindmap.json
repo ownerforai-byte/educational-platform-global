@@ -7,7 +7,7 @@
   "notes": [
     "Electrostatic potential V is the work done per unit positive charge in bringing a test charge from infinity, given by V = -∫E·dr, with SI unit the volt. A…",
     "**Electrostatic Potential & Potential Difference:** Electric potential at a point P is defined as the work done per unit positive charge in bringing a test…",
-    "**Potential due to an Isolated Point Charge:** For a source charge Q at the origin, the work done in bringing q₀ from infinity to distance r is $W =…"
+    "**Potential due to an Isolated Point Charge:** For a source charge Q at the origin, the work done in bringing q₀ from infinity to distance r is $W =$…"
   ],
   "uiConfig": {
     "allowZoom": true,
@@ -166,7 +166,7 @@
               "Vector relation: $\\vec{E} = -\\vec{\\nabla}V$",
               "Magnitude: $|\\vec{E}| = |\\nabla V|$",
               "Gradient along a wire: $K = \\frac{V}{l} = \\frac{I\\rho}{A}$",
-              "Cartesian components: $E_x = -\\frac{\\partial V}{\\partial x}$, $E_y = -\\frac{\\partial V}{\\partial y}$, $E_z =…"
+              "Cartesian components: $E_x = -\\frac{\\partial V}{\\partial x}$, $E_y = -\\frac{\\partial V}{\\partial y}$, $E_z =$…"
             ]
           },
           {
@@ -193,6 +193,428 @@
               "Omitting the negative sign in E = -dV/dx: The minus sign indicates that the field points toward decreasing…",
               "Assuming the potential gradient is a vector while differentiating only with respect to one variable: For a…",
               "Confusing the potential gradient with the gradient of a scalar function in general mathematics: In…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-potential-potential-difference-and-potential-ene-3986",
+    "label": "POTENTIAL POTENTIAL DIFFERENCE AND POTENTIAL ENERGY",
+    "children": [
+      {
+        "id": "mm-potential-difference-potential-due-to-a-point-3919",
+        "label": "Potential Difference, Potential Due to a Point…",
+        "children": [
+          {
+            "id": "mm-key-points-3898",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-potential-v-is-work-done-per-unit-positive-charg-3893",
+                "label": "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C)."
+              },
+              {
+                "id": "mm-potential-is-a-path-independent-scalar-electric--3894",
+                "label": "Potential is a path-independent scalar; electric field is a vector with direction given by -∇V."
+              },
+              {
+                "id": "mm-potential-due-to-a-point-charge-falls-as-1-r-whi-3895",
+                "label": "Potential due to a point charge falls as 1/r, while its electric field falls as 1/r²."
+              },
+              {
+                "id": "mm-like-charges-give-positive-u-repulsive-unbound-u-3896",
+                "label": "Like charges give positive U (repulsive, unbound); unlike charges give negative U (attractive, bound)."
+              },
+              {
+                "id": "mm-1-ev-1-602-10-j-an-energy-unit-1-mev-10-ev-is-st-3897",
+                "label": "1 eV = 1.602 × 10⁻¹⁹ J, an energy unit; 1 MeV = 10⁶ eV is standard in nuclear physics."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3904",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-potential-v-frac-w-q-0-int-infty-p-vec-e-cdot-d--3899",
+                "label": "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$"
+              },
+              {
+                "id": "mm-potential-difference-delta-v-v-b-v-a-int-a-b-vec-3900",
+                "label": "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$"
+              },
+              {
+                "id": "mm-potential-due-to-point-charge-v-frac-1-4-pi-vare-3901",
+                "label": "Potential due to point charge: $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{r} = k\\frac{Q}{r}$"
+              },
+              {
+                "id": "mm-field-potential-link-vec-e-vec-nabla-v-3902",
+                "label": "Field–potential link: $\\vec{E} = -\\vec{\\nabla}V$"
+              },
+              {
+                "id": "mm-potential-energy-of-two-charges-u-k-frac-q-1-q-2-3903",
+                "label": "Potential energy of two charges: $U = k\\frac{q_1 q_2}{r}$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3908",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-electric-potential-at-a-point-is-def-3905",
+                "label": "Statement 1: Electric potential at a point is defined as the work done per unit positive charge in bringing…"
+              },
+              {
+                "id": "mm-statement-2-the-potential-due-to-a-point-charge--3906",
+                "label": "Statement 2: The potential due to a point charge varies inversely with distance (V ∝ 1/r), whereas the…"
+              },
+              {
+                "id": "mm-statement-3-the-electric-field-at-any-point-is-t-3907",
+                "label": "Statement 3: The electric field at any point is the negative gradient of the potential at that point (E =…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3914",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-derivation-of-potential-due-to-a-point-charge-an-3909",
+                "label": "Derivation of potential due to a point charge and of potential energy of a charge system, together with the…"
+              },
+              {
+                "id": "mm-field-to-potential-conversion-trick-whenever-e-1-3910",
+                "label": "Field-to-potential conversion trick: whenever E ∝ 1/r², the corresponding potential is V ∝ 1/r; whenever E ∝…"
+              },
+              {
+                "id": "mm-sign-check-a-positive-charge-always-moves-toward-3911",
+                "label": "Sign check: a positive charge always moves toward lower V, while a negative charge moves toward higher V,…"
+              },
+              {
+                "id": "mm-ev-conversion-multiply-ev-by-1-602-10-to-get-jou-3912",
+                "label": "eV conversion: multiply eV by 1.602 × 10⁻¹⁹ to get joules, or divide joules by 1.602 × 10⁻¹⁹ to get eV."
+              },
+              {
+                "id": "mm-the-si-unit-of-potential-is-the-volt-v-where-1-v-3913",
+                "label": "The SI unit of potential is the volt (V), where 1 V = 1 J/C, and its dimensional formula is [M L² T⁻³ I⁻¹],…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3918",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treating-potential-as-a-vector-and-adding-compon-3915",
+                "label": "Treating potential as a vector and adding components: Potential V is a scalar. Only in a region with a clear…"
+              },
+              {
+                "id": "mm-confusing-potential-difference-with-potential-po-3916",
+                "label": "Confusing potential difference with potential: Potential difference is a change $\\Delta V = V_B - V_A$…"
+              },
+              {
+                "id": "mm-believing-the-electron-volt-is-a-unit-of-charge--3917",
+                "label": "Believing the electron volt is a unit of charge or potential: The electron volt (eV) is a unit of ENERGY,…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-potential-difference-potential-due-to-a-point-3932",
+        "label": "Potential difference, potential due to a point…",
+        "children": [
+          {
+            "id": "mm-key-points-3925",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-potential-difference-3920",
+                "label": "• Potential difference"
+              },
+              {
+                "id": "mm-potential-due-to-a-point-charge-3921",
+                "label": "• Potential due to a point charge"
+              },
+              {
+                "id": "mm-potential-energy-3922",
+                "label": "• Potential energy"
+              },
+              {
+                "id": "mm-electron-volt-3923",
+                "label": "• Electron volt"
+              },
+              {
+                "id": "mm-scope-potential-difference-potential-due-to-a-po-3924",
+                "label": "Scope. Potential difference, potential due to a point charge, po… — Potential, Potential Difference and…"
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3927",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-potential-difference-pote-3926",
+                "label": "Governing equation for \"Potential difference, potential due to a point charge, po…\" — state with units, then…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3931",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-potential-difference-as-one-blob-split-int-3928",
+                "label": "❌ treat \"Potential difference\" as one blob → ✅ split into: potential difference, potential due to a point…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-3929",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-3930",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-equipotential-lines-and-surfaces-3958",
+        "label": "Equipotential Lines and Surfaces",
+        "children": [
+          {
+            "id": "mm-key-points-3938",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-no-work-is-done-by-the-electric-field-in-moving--3933",
+                "label": "No work is done by the electric field in moving a charge along an equipotential surface (W = qΔV = 0)."
+              },
+              {
+                "id": "mm-equipotential-surfaces-are-always-perpendicular--3934",
+                "label": "Equipotential surfaces are always perpendicular to electric field lines."
+              },
+              {
+                "id": "mm-two-equipotential-surfaces-can-never-intersect-o-3935",
+                "label": "Two equipotential surfaces can never intersect one another."
+              },
+              {
+                "id": "mm-closely-spaced-equipotential-surfaces-indicate-a-3936",
+                "label": "Closely spaced equipotential surfaces indicate a strong electric field; widely spaced ones indicate a weak…"
+              },
+              {
+                "id": "mm-a-conductor-in-electrostatic-equilibrium-is-a-si-3937",
+                "label": "A conductor in electrostatic equilibrium is a single equipotential surface at constant V = kQ/R."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3944",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-equipotential-condition-delta-v-0-3939",
+                "label": "Equipotential condition: $\\Delta V = 0$"
+              },
+              {
+                "id": "mm-perpendicularity-condition-vec-e-cdot-d-vec-l-dv-3940",
+                "label": "Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$"
+              },
+              {
+                "id": "mm-field-from-potential-spacing-e-approx-frac-delta-3941",
+                "label": "Field from potential spacing: $E \\approx \\frac{\\Delta V}{\\Delta s}$"
+              },
+              {
+                "id": "mm-work-to-move-charge-between-surfaces-w-q-delta-v-3942",
+                "label": "Work to move charge between surfaces: $W = q\\Delta V$"
+              },
+              {
+                "id": "mm-potential-change-delta-u-q-delta-v-3943",
+                "label": "Potential change: $\\Delta U = q\\Delta V$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3948",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-no-work-is-done-by-the-electrostatic-3945",
+                "label": "Statement 1: No work is done by the electrostatic field in moving a charge along an equipotential surface,…"
+              },
+              {
+                "id": "mm-statement-2-equipotential-surfaces-are-always-pe-3946",
+                "label": "Statement 2: Equipotential surfaces are always perpendicular to the electric field lines at the points of…"
+              },
+              {
+                "id": "mm-statement-3-two-distinct-equipotential-surfaces--3947",
+                "label": "Statement 3: Two distinct equipotential surfaces can never intersect each other."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3953",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-proving-perpendicularity-of-equipotential-surfac-3949",
+                "label": "Proving perpendicularity of equipotential surfaces and field lines, along with sketching equipotentials for…"
+              },
+              {
+                "id": "mm-shape-recall-point-charge-concentric-spheres-lin-3950",
+                "label": "Shape recall: point charge → concentric spheres; line charge → coaxial cylinders; plane sheet → parallel…"
+              },
+              {
+                "id": "mm-quick-check-of-perpendicularity-if-e-had-a-compo-3951",
+                "label": "Quick check of perpendicularity: if E had a component along the equipotential surface, moving along it would…"
+              },
+              {
+                "id": "mm-equipotential-surfaces-are-the-two-dimensional-a-3952",
+                "label": "Equipotential surfaces are the two-dimensional analogue of contour lines on a topographic map: equal…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3957",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-mistaking-equipotential-surfaces-for-field-lines-3954",
+                "label": "Mistaking equipotential surfaces for field lines: Field lines show the direction of the force on a positive…"
+              },
+              {
+                "id": "mm-believing-that-equipotential-surfaces-are-widely-3955",
+                "label": "Believing that equipotential surfaces are widely spaced where the field is weak: Spacing is inversely…"
+              },
+              {
+                "id": "mm-assuming-the-potential-on-the-surface-of-a-charg-3956",
+                "label": "Assuming the potential on the surface of a charged conductor varies with position: In electrostatic…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-potential-gradient-3985",
+        "label": "Potential Gradient",
+        "children": [
+          {
+            "id": "mm-key-points-3964",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-potential-gradient-is-the-rate-of-change-of-pote-3959",
+                "label": "Potential gradient is the rate of change of potential with distance, measured in V/m (identical to N/C)."
+              },
+              {
+                "id": "mm-electric-field-equals-the-negative-of-the-potent-3960",
+                "label": "Electric field equals the negative of the potential gradient: E = -dV/dx."
+              },
+              {
+                "id": "mm-the-field-always-points-in-the-direction-of-stee-3961",
+                "label": "The field always points in the direction of steepest decrease of potential."
+              },
+              {
+                "id": "mm-differentiating-v-kq-r-reproduces-the-inverse-sq-3962",
+                "label": "Differentiating V = kQ/r reproduces the inverse-square law E = kQ/r² exactly."
+              },
+              {
+                "id": "mm-slope-of-the-potential-distance-graph-is-minus-t-3963",
+                "label": "Slope of the potential–distance graph is minus the electric field at that point."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3970",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-potential-gradient-uniform-field-e-frac-dv-dx-3965",
+                "label": "Potential gradient (uniform field): $E = -\\frac{dV}{dx}$"
+              },
+              {
+                "id": "mm-vector-relation-vec-e-vec-nabla-v-3966",
+                "label": "Vector relation: $\\vec{E} = -\\vec{\\nabla}V$"
+              },
+              {
+                "id": "mm-magnitude-vec-e-nabla-v-3967",
+                "label": "Magnitude: $|\\vec{E}| = |\\nabla V|$"
+              },
+              {
+                "id": "mm-gradient-along-a-wire-k-frac-v-l-frac-i-rho-a-3968",
+                "label": "Gradient along a wire: $K = \\frac{V}{l} = \\frac{I\\rho}{A}$"
+              },
+              {
+                "id": "mm-cartesian-components-e-x-frac-partial-v-partial--3969",
+                "label": "Cartesian components: $E_x = -\\frac{\\partial V}{\\partial x}$, $E_y = -\\frac{\\partial V}{\\partial y}$, $E_z =$…"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3974",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-the-potential-gradient-is-defined-as-3971",
+                "label": "Statement 1: The potential gradient is defined as the rate of change of potential with distance along a…"
+              },
+              {
+                "id": "mm-statement-2-the-electric-field-at-any-point-equa-3972",
+                "label": "Statement 2: The electric field at any point equals the negative of the potential gradient at that point (E…"
+              },
+              {
+                "id": "mm-statement-3-the-si-unit-of-potential-gradient-is-3973",
+                "label": "Statement 3: The SI unit of potential gradient is volt per metre, which is dimensionally and numerically…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3980",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-deriving-the-electric-field-from-a-given-potenti-3975",
+                "label": "Deriving the electric field from a given potential function using the gradient, and the numerical…"
+              },
+              {
+                "id": "mm-field-recovery-trick-differentiate-the-known-v-r-3976",
+                "label": "Field recovery trick: differentiate the known V(r) and put a minus sign to obtain E(r). E.g. V = kQ/r gives…"
+              },
+              {
+                "id": "mm-unit-trick-1-v-m-1-j-c-m-1-n-c-1-kg-m-s-c-so-vol-3977",
+                "label": "Unit trick: 1 V/m = 1 (J/C)/m = 1 N/C = 1 (kg·m/s²)/C, so volt per metre and newton per coulomb are…"
+              },
+              {
+                "id": "mm-resistivity-shortcut-k-v-l-i-a-so-v-l-a-i-3978",
+                "label": "Resistivity shortcut: K = V/l = Iρ/A, so ρ = (V/l)(A/I)."
+              },
+              {
+                "id": "mm-the-gradient-operator-v-always-points-in-the-dir-3979",
+                "label": "The gradient operator ∇V always points in the direction of maximum increase of V; the electric field is its…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3984",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-omitting-the-negative-sign-in-e-dv-dx-the-minus--3981",
+                "label": "Omitting the negative sign in E = -dV/dx: The minus sign indicates that the field points toward decreasing…"
+              },
+              {
+                "id": "mm-assuming-the-potential-gradient-is-a-vector-whil-3982",
+                "label": "Assuming the potential gradient is a vector while differentiating only with respect to one variable: For a…"
+              },
+              {
+                "id": "mm-confusing-the-potential-gradient-with-the-gradie-3983",
+                "label": "Confusing the potential gradient with the gradient of a scalar function in general mathematics: In…"
+              }
             ]
           }
         ]

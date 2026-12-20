@@ -23,5 +23,113 @@
     "    - Scientific notation",
     "    - Errors (absolute, relative, %)",
     "  - Order of magnitude (~ 10ⁿ)"
-  ]
+  ],
+  "root": {
+    "id": "root",
+    "label": "Physical Quantities & Dimensions Concept Map",
+    "children": [
+      {
+        "id": "n-1",
+        "label": "Physical quantities",
+        "children": [
+          {
+            "id": "n-2",
+            "label": "Fundamental (base)",
+            "children": [
+              {
+                "id": "n-3",
+                "label": "Length, mass, time, temperature"
+              },
+              {
+                "id": "n-4",
+                "label": "Current, amount, luminous intensity"
+              }
+            ]
+          },
+          {
+            "id": "n-5",
+            "label": "Derived",
+            "children": [
+              {
+                "id": "n-6",
+                "label": "Area, velocity, force, pressure, work"
+              }
+            ]
+          },
+          {
+            "id": "n-7",
+            "label": "Units (SI)",
+            "children": [
+              {
+                "id": "n-8",
+                "label": "m, kg, s, K, A, mol, cd"
+              }
+            ]
+          },
+          {
+            "id": "n-9",
+            "label": "Dimensions [M, L, T, A, K]",
+            "children": [
+              {
+                "id": "n-10",
+                "label": "Dimensional formula"
+              },
+              {
+                "id": "n-11",
+                "label": "Dimensional equation"
+              }
+            ]
+          },
+          {
+            "id": "n-12",
+            "label": "Dimensional analysis",
+            "children": [
+              {
+                "id": "n-13",
+                "label": "Check equations (homogeneity)"
+              },
+              {
+                "id": "n-14",
+                "label": "Derive relations"
+              },
+              {
+                "id": "n-15",
+                "label": "Convert units"
+              },
+              {
+                "id": "n-16",
+                "label": "Limitations"
+              }
+            ]
+          },
+          {
+            "id": "n-17",
+            "label": "Measurement",
+            "children": [
+              {
+                "id": "n-18",
+                "label": "Precision vs accuracy"
+              },
+              {
+                "id": "n-19",
+                "label": "Significant figures"
+              },
+              {
+                "id": "n-20",
+                "label": "Scientific notation"
+              },
+              {
+                "id": "n-21",
+                "label": "Errors (absolute, relative, %)"
+              }
+            ]
+          },
+          {
+            "id": "n-22",
+            "label": "Order of magnitude (~ 10ⁿ)"
+          }
+        ]
+      }
+    ]
+  }
 }

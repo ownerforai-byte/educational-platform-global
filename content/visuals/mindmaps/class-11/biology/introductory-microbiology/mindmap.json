@@ -211,5 +211,451 @@
         ]
       }
     ]
+  },
+  "root": {
+    "id": "mm-introductory-microbiology-790",
+    "label": "INTRODUCTORY MICROBIOLOGY",
+    "children": [
+      {
+        "id": "mm-monera-and-bacteria-717",
+        "label": "Monera and Bacteria",
+        "children": [
+          {
+            "id": "mm-key-points-697",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-monera-prokaryotic-no-true-nucleus-70s-ribosomes-692",
+                "label": "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA."
+              },
+              {
+                "id": "mm-shapes-cocci-bacilli-spirilla-arrangements-diplo-693",
+                "label": "Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-."
+              },
+              {
+                "id": "mm-nutrition-autotrophic-photo-chemo-heterotrophic--694",
+                "label": "Nutrition: autotrophic (photo/chemo) + heterotrophic (saprophytes, parasites)."
+              },
+              {
+                "id": "mm-growth-curve-lag-log-stationary-death-695",
+                "label": "Growth curve: lag, log, stationary, death."
+              },
+              {
+                "id": "mm-binary-fission-asexual-reproduction-conjugation--696",
+                "label": "Binary fission = asexual reproduction; conjugation/transformation/transduction = genetic exchange."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-702",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-binary-fission-1-cell-2-identical-daughter-cells-698",
+                "label": "Binary fission: 1 cell → 2 identical daughter cells (asexual)"
+              },
+              {
+                "id": "mm-growth-curve-n-t-n-2-n-number-of-generations-in--699",
+                "label": "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)"
+              },
+              {
+                "id": "mm-lag-log-stationary-death-700",
+                "label": "Lag → Log → Stationary → Death"
+              },
+              {
+                "id": "mm-gram-ve-thick-peptidoglycan-retains-crystal-viol-701",
+                "label": "Gram +ve: thick peptidoglycan → retains crystal violet (purple); Gram -ve: thin + LPS → pink (safranin)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-706",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-bacteria-are-the-oldest-and-most-abundant-life-f-703",
+                "label": "Bacteria are the oldest and most abundant life forms on Earth."
+              },
+              {
+                "id": "mm-binary-fission-is-the-primary-mode-of-asexual-re-704",
+                "label": "Binary fission is the primary mode of asexual reproduction in bacteria."
+              },
+              {
+                "id": "mm-cyanobacteria-are-photosynthetic-prokaryotes-tha-705",
+                "label": "Cyanobacteria are photosynthetic prokaryotes that fix atmospheric nitrogen."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-712",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-draw-and-label-a-typical-bacterium-very-common-707",
+                "label": "Draw and label a typical bacterium — very common."
+              },
+              {
+                "id": "mm-describe-the-bacterial-growth-curve-4-phases-708",
+                "label": "Describe the bacterial growth curve (4 phases)."
+              },
+              {
+                "id": "mm-explain-gram-staining-and-differentiate-ve-and-v-709",
+                "label": "Explain Gram-staining and differentiate +ve and -ve."
+              },
+              {
+                "id": "mm-monera-m-o-n-micro-osmotic-no-nucleus-710",
+                "label": "Monera = M-O-N (Micro, Osmotic, No nucleus)."
+              },
+              {
+                "id": "mm-shapes-cocci-round-bacilli-rod-spirilla-spiral-711",
+                "label": "Shapes: Cocci = round; Bacilli = rod; Spirilla = spiral."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-716",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-bacteria-are-prokaryotic-they-have-no-true-nucle-713",
+                "label": "Bacteria are prokaryotic: they have no true nucleus and no membrane-bound organelles."
+              },
+              {
+                "id": "mm-cyanobacteria-are-bacteria-prokaryotes-not-algae-714",
+                "label": "Cyanobacteria are bacteria (prokaryotes), NOT algae; they fix nitrogen but are not \"true\" algae."
+              },
+              {
+                "id": "mm-mycoplasma-lacks-a-cell-wall-it-is-the-smallest--715",
+                "label": "Mycoplasma lacks a cell wall; it is the smallest known living cell."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-introductory-microbiology-bacteria-and-viruses-743",
+        "label": "Introductory Microbiology — Bacteria and Viruses",
+        "children": [
+          {
+            "id": "mm-key-points-723",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-bacterial-cell-capsule-wall-peptidoglycan-membra-718",
+                "label": "Bacterial cell: capsule → wall (peptidoglycan) → membrane → cytoplasm (nucleoid, plasmids, 70S ribosomes)."
+              },
+              {
+                "id": "mm-gram-ve-thick-peptidoglycan-purple-gram-ve-thin--719",
+                "label": "Gram +ve: thick peptidoglycan (purple); Gram -ve: thin + LPS (pink)."
+              },
+              {
+                "id": "mm-shapes-cocci-bacilli-spirilla-spirochaetes-arran-720",
+                "label": "Shapes: cocci, bacilli, spirilla, spirochaetes; arrangements: diplo-, strepto-, staphylo-."
+              },
+              {
+                "id": "mm-nutrition-autotrophs-photo-chemo-heterotrophs-sa-721",
+                "label": "Nutrition: autotrophs (photo/chemo) + heterotrophs (saprophytes, parasites)."
+              },
+              {
+                "id": "mm-growth-curve-lag-log-stationary-death-generation-722",
+                "label": "Growth curve: lag, log, stationary, death; generation time (E. coli ~20 min)."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-728",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-gram-ve-capsule-lps-thin-peptidoglycan-membrane--724",
+                "label": "Gram -ve: capsule + LPS + thin peptidoglycan + membrane + cytoplasm (70S ribosomes, plasmids, nucleoid)"
+              },
+              {
+                "id": "mm-gram-ve-capsule-thick-peptidoglycan-membrane-mes-725",
+                "label": "Gram +ve: capsule + thick peptidoglycan + membrane + mesosomes + cytoplasm"
+              },
+              {
+                "id": "mm-growth-lag-log-2-stationary-death-726",
+                "label": "Growth: lag → log (2ⁿ) → stationary → death"
+              },
+              {
+                "id": "mm-genetic-exchange-conjugation-f-f-transformation--727",
+                "label": "Genetic exchange: conjugation (F+ → F-), transformation (DNA uptake), transduction (phage)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-732",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-the-bacterial-cell-has-a-capsule-peptidoglycan-w-729",
+                "label": "The bacterial cell has a capsule, peptidoglycan wall, plasma membrane, and cytoplasm with a naked nucleoid."
+              },
+              {
+                "id": "mm-gram-positive-bacteria-have-a-thick-peptidoglyca-730",
+                "label": "Gram-positive bacteria have a thick peptidoglycan; Gram-negative have a thin one plus an outer LPS membrane."
+              },
+              {
+                "id": "mm-bacteria-reproduce-by-binary-fission-and-exchang-731",
+                "label": "Bacteria reproduce by binary fission and exchange genes by conjugation, transformation, and transduction."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-738",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-draw-and-label-a-detailed-gram-negative-bacteriu-733",
+                "label": "Draw and label a detailed Gram-negative bacterium."
+              },
+              {
+                "id": "mm-draw-and-label-a-gram-positive-bacterium-734",
+                "label": "Draw and label a Gram-positive bacterium."
+              },
+              {
+                "id": "mm-differentiate-gram-ve-and-ve-bacteria-4-points-735",
+                "label": "Differentiate Gram +ve and -ve bacteria (4 points)."
+              },
+              {
+                "id": "mm-bacterial-cell-c-w-m-c-capsule-wall-membrane-cyt-736",
+                "label": "Bacterial cell = C-W-M-C (Capsule, Wall, Membrane, Cytoplasm)."
+              },
+              {
+                "id": "mm-growth-lag-log-stationary-death-4-phases-737",
+                "label": "Growth = lag, log, stationary, death (4 phases)."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-742",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-gram-positive-thick-peptidoglycan-retains-crysta-739",
+                "label": "Gram-positive = THICK peptidoglycan (retains crystal violet, purple); Gram-negative = THIN peptidoglycan +…"
+              },
+              {
+                "id": "mm-mesosomes-are-invaginations-of-the-plasma-membra-740",
+                "label": "Mesosomes are invaginations of the plasma membrane; they are NOT true organelles (no membrane-bound…"
+              },
+              {
+                "id": "mm-plasmids-are-small-circular-dna-they-are-not-the-741",
+                "label": "Plasmids are small circular DNA; they are NOT the chromosome (nucleoid)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-monera-general-introduction-structure-of-bacteri-754",
+        "label": "Monera: General introduction, structure of bacterial…",
+        "children": [
+          {
+            "id": "mm-key-points-749",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-monera-744",
+                "label": "• Monera"
+              },
+              {
+                "id": "mm-structure-of-bacterial-cell-745",
+                "label": "• Structure of bacterial cell"
+              },
+              {
+                "id": "mm-mode-of-nutrition-746",
+                "label": "• Mode of nutrition"
+              },
+              {
+                "id": "mm-bacterial-growth-747",
+                "label": "• Bacterial growth"
+              },
+              {
+                "id": "mm-cyanobacteria-748",
+                "label": "• Cyanobacteria"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-753",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-monera-as-one-blob-split-into-monera-struc-750",
+                "label": "❌ treat \"Monera\" as one blob → ✅ split into: monera, structure of bacterial cell, mode of nutrition."
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-751",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-752",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-impacts-of-biotechnology-in-microbiology-780",
+        "label": "Impacts of Biotechnology in Microbiology",
+        "children": [
+          {
+            "id": "mm-key-points-760",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-rdna-7-steps-isolate-cut-ligate-transform-select-755",
+                "label": "rDNA: 7 steps (isolate, cut, ligate, transform, select, express, harvest)."
+              },
+              {
+                "id": "mm-vectors-plasmids-phages-cosmids-bacs-yacs-featur-756",
+                "label": "Vectors: plasmids, phages, cosmids, BACs, YACs; features: ori, selectable marker, MCS."
+              },
+              {
+                "id": "mm-host-cells-e-coli-prokaryotic-yeast-eukaryotic-m-757",
+                "label": "Host cells: E. coli (prokaryotic), yeast (eukaryotic), mammalian cells."
+              },
+              {
+                "id": "mm-medical-insulin-1982-vaccines-hbv-hpv-monoclonal-758",
+                "label": "Medical: insulin (1982), vaccines (HBV, HPV), monoclonal antibodies, gene therapy."
+              },
+              {
+                "id": "mm-agricultural-bt-crops-herbicide-tolerant-crops-t-759",
+                "label": "Agricultural: Bt crops, herbicide-tolerant crops, tissue culture, biofertilisers."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-765",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-rdna-isolate-cut-restriction-enzyme-ligate-dna-l-761",
+                "label": "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest"
+              },
+              {
+                "id": "mm-plasmid-ori-selectable-marker-mcs-high-copy-numb-762",
+                "label": "Plasmid: ori + selectable marker + MCS + high copy number"
+              },
+              {
+                "id": "mm-insulin-human-gene-e-coli-fermentation-purificat-763",
+                "label": "Insulin: human gene → E. coli → fermentation → purification → insulin"
+              },
+              {
+                "id": "mm-crispr-guide-rna-cas9-cut-dna-repair-desired-cha-764",
+                "label": "CRISPR: guide RNA + Cas9 → cut DNA → repair → desired change"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-769",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-recombinant-dna-technology-is-the-cornerstone-of-766",
+                "label": "Recombinant DNA technology is the cornerstone of modern biotechnology."
+              },
+              {
+                "id": "mm-the-rdna-process-follows-7-detailed-steps-767",
+                "label": "The rDNA process follows 7 detailed steps."
+              },
+              {
+                "id": "mm-human-insulin-produced-by-e-coli-was-the-first-b-768",
+                "label": "Human insulin produced by E. coli was the first biotech drug (1982)."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-775",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-describe-the-7-steps-of-rdna-technology-in-detai-770",
+                "label": "Describe the 7 steps of rDNA technology in detail."
+              },
+              {
+                "id": "mm-explain-the-structure-of-a-plasmid-vector-771",
+                "label": "Explain the structure of a plasmid vector."
+              },
+              {
+                "id": "mm-explain-the-production-of-human-insulin-using-rd-772",
+                "label": "Explain the production of human insulin using rDNA."
+              },
+              {
+                "id": "mm-plasmid-ori-marker-mcs-copy-number-773",
+                "label": "Plasmid = ori + marker + MCS + copy number."
+              },
+              {
+                "id": "mm-insulin-e-coli-bacteria-make-human-protein-774",
+                "label": "Insulin = E. coli = bacteria make human protein."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-779",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-restriction-enzymes-cut-dna-at-specific-sequence-776",
+                "label": "Restriction enzymes CUT DNA at specific sequences; DNA ligase JOINS DNA fragments; they are different tools."
+              },
+              {
+                "id": "mm-a-plasmid-is-a-small-circular-dna-molecule-used--777",
+                "label": "A plasmid is a small circular DNA molecule used as a VECTOR; it is NOT the gene of interest itself."
+              },
+              {
+                "id": "mm-transformation-in-rdna-introducing-foreign-dna-i-778",
+                "label": "Transformation (in rDNA) = introducing foreign DNA into a competent cell; it is DIFFERENT from…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-virus-general-introduction-structure-and-789",
+        "label": "Virus: General introduction, structure and…",
+        "children": [
+          {
+            "id": "mm-key-points-786",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-virus-781",
+                "label": "• Virus"
+              },
+              {
+                "id": "mm-structure-782",
+                "label": "• Structure"
+              },
+              {
+                "id": "mm-importance-of-virus-783",
+                "label": "• Importance of virus"
+              },
+              {
+                "id": "mm-bacteriophage-784",
+                "label": "• Bacteriophage"
+              },
+              {
+                "id": "mm-scope-virus-general-introduction-structure-and-i-785",
+                "label": "Scope. Virus: General introduction, structure and importance of … — Introductory Microbiology, Biology…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-788",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-virus-as-one-blob-split-into-virus-structu-787",
+                "label": "❌ treat \"Virus\" as one blob → ✅ split into: virus, structure, importance of virus."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

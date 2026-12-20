@@ -51,9 +51,9 @@
           {
             "name": "Key points",
             "points": [
-              "**Definition of work (constant force):** $W = F s \\\\\\\\cos\\ heta$, where $F$ is the magnitude of the constant…",
-              "**Sign of work:** Work is POSITIVE when $0^\\\\\\\\circ \\\\\\\\le \\ heta < 90^\\\\\\\\circ$ (force component along…",
-              "**Work by multiple forces:** Total work is the sum of works by individual forces: $W_{\\ ext{net}} = \\\\\\\\sum…",
+              "**Definition of work (constant force):** $W = F s \\\\\\\\cos\\theta$, where $F$ is the magnitude of the constant…",
+              "**Sign of work:** Work is POSITIVE when $0^\\\\\\\\circ \\\\\\\\le \\theta < 90^\\\\\\\\circ$ (force component along…",
+              "**Work by multiple forces:** Total work is the sum of works by individual forces: $W_{\\ ext{net}} = \\\\\\\\sum$…",
               "**Variable force definition:** When force varies with position, work is the integral of force over the…",
               "**Work by a spring force (Hooke's law):** For an ideal spring, $F = -kx$. Work done BY the spring when…"
             ]
@@ -204,6 +204,444 @@
               "Friction does NOT have a potential energy. Many students try to write U_friction = μmgx or something…",
               "A force being 'conservative' does NOT mean the total energy of the system is conserved. It means mechanical…",
               "Normal force and tension are NOT conservative forces — they are constraint forces that do zero work (they…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-work-energy-and-power-4543",
+    "label": "WORK ENERGY AND POWER",
+    "children": [
+      {
+        "id": "mm-work-done-by-a-constant-force-and-a-variable-for-4459",
+        "label": "Work done by a constant force and a variable force",
+        "children": [
+          {
+            "id": "mm-key-points-4452",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-work-done-by-a-constant-force-4447",
+                "label": "• Work done by a constant force"
+              },
+              {
+                "id": "mm-a-variable-force-4448",
+                "label": "• A variable force"
+              },
+              {
+                "id": "mm-scope-work-done-by-a-constant-force-and-a-variab-4449",
+                "label": "Scope. Work done by a constant force and a variable force — Work, Energy and Power, Physics…"
+              },
+              {
+                "id": "mm-tested-define-it-list-work-done-by-a-constant-fo-4450",
+                "label": "Tested. define it · list: work done by a constant force, a variable force · one worked example · one…"
+              },
+              {
+                "id": "mm-a-variable-force-one-line-definition-one-line-ex-4451",
+                "label": "A variable force. one-line definition + one-line exam use."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4454",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-governing-equation-for-work-done-by-a-constant-f-4453",
+                "label": "Governing equation for \"Work done by a constant force and a variable force\" — state with units, then use in…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4458",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-treat-work-done-by-a-constant-force-as-one-blob--4455",
+                "label": "❌ treat \"Work done by a constant force\" as one blob → ✅ split into: work done by a constant force, a…"
+              },
+              {
+                "id": "mm-state-the-rule-without-its-limit-note-when-it-ap-4456",
+                "label": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+              },
+              {
+                "id": "mm-no-diagram-add-one-labelled-figure-structured-li-4457",
+                "label": "❌ no diagram → ✅ add one labelled figure / structured list."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-work-done-by-a-constant-force-and-a-variable-for-4470",
+        "label": "Work Done by a Constant Force and a Variable Force",
+        "children": [
+          {
+            "id": "mm-key-points-4465",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-of-work-constant-force-w-f-s-cos-thet-4460",
+                "label": "Definition of work (constant force): $W = F s \\\\\\\\cos\\theta$, where $F$ is the magnitude of the constant…"
+              },
+              {
+                "id": "mm-sign-of-work-work-is-positive-when-0-circ-le-the-4461",
+                "label": "Sign of work: Work is POSITIVE when $0^\\\\\\\\circ \\\\\\\\le \\theta < 90^\\\\\\\\circ$ (force component along…"
+              },
+              {
+                "id": "mm-work-by-multiple-forces-total-work-is-the-sum-of-4462",
+                "label": "Work by multiple forces: Total work is the sum of works by individual forces: $W_{\\ ext{net}} = \\\\\\\\sum$…"
+              },
+              {
+                "id": "mm-variable-force-definition-when-force-varies-with-4463",
+                "label": "Variable force definition: When force varies with position, work is the integral of force over the…"
+              },
+              {
+                "id": "mm-work-by-a-spring-force-hooke-s-law-for-an-ideal--4464",
+                "label": "Work by a spring force (Hooke's law): For an ideal spring, $F = -kx$. Work done BY the spring when…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4469",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-work-is-not-force-times-distance-in-general-it-i-4466",
+                "label": "Work is NOT force times distance in general - it is force component in the direction of displacement times…"
+              },
+              {
+                "id": "mm-work-done-by-a-force-vs-work-done-on-an-object-w-4467",
+                "label": "Work done BY a force vs work done ON an object: $W_{\\ ext{by}} = -W_{\\ ext{on}}$. The work-energy theorem…"
+              },
+              {
+                "id": "mm-holding-a-heavy-object-stationary-you-exert-a-fo-4468",
+                "label": "Holding a heavy object stationary: You exert a force, but displacement is zero, so $W = 0$! You get tired…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-power-4488",
+        "label": "Power",
+        "children": [
+          {
+            "id": "mm-key-points-4476",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-core-principle-of-power-4471",
+                "label": "Core principle of Power"
+              },
+              {
+                "id": "mm-application-of-power-4472",
+                "label": "Application of Power"
+              },
+              {
+                "id": "mm-connection-of-power-to-other-topics-4473",
+                "label": "Connection of Power to other topics"
+              },
+              {
+                "id": "mm-power-class-11-concept-4474",
+                "label": "Power: Class 11 concept."
+              },
+              {
+                "id": "mm-why-connects-to-other-topics-4475",
+                "label": "Why: connects to other topics."
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-4480",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-power-is-the-rate-of-doing-work-p-dw-dt-f-v-4477",
+                "label": "Power is the rate of doing work: P = dW/dt = F·v."
+              },
+              {
+                "id": "mm-the-si-unit-of-power-is-the-watt-w-1-w-1-j-s-4478",
+                "label": "The SI unit of power is the watt (W): 1 W = 1 J/s."
+              },
+              {
+                "id": "mm-for-constant-force-and-velocity-p-fv-cos-dot-pro-4479",
+                "label": "For constant force and velocity: P = Fv cos θ (dot product)."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-4484",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-focus-on-power-problems-significant-marks-4481",
+                "label": "Focus on Power problems - significant marks."
+              },
+              {
+                "id": "mm-recall-the-formula-for-power-4482",
+                "label": "Recall the formula for Power."
+              },
+              {
+                "id": "mm-power-is-based-on-fundamental-principles-4483",
+                "label": "Power is based on fundamental principles."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4487",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-distinguish-concepts-in-power-4485",
+                "label": "Distinguish concepts in Power."
+              },
+              {
+                "id": "mm-check-formula-conditions-4486",
+                "label": "Check formula conditions."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-conservation-of-energy-4515",
+        "label": "Conservation of Energy",
+        "children": [
+          {
+            "id": "mm-key-points-4494",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-mechanical-energy-k-u-is-conserved-only-when-all-4489",
+                "label": "Mechanical energy (K + U) is conserved ONLY when all forces are conservative."
+              },
+              {
+                "id": "mm-friction-and-air-resistance-are-non-conservative-4490",
+                "label": "Friction and air resistance are non-conservative — they convert mechanical energy to heat."
+              },
+              {
+                "id": "mm-the-work-energy-theorem-w-net-k-holds-for-all-fo-4491",
+                "label": "The work-energy theorem (W_net = ΔK) holds for ALL forces, conservative or not."
+              },
+              {
+                "id": "mm-total-energy-including-thermal-is-always-conserv-4492",
+                "label": "Total energy (including thermal) is always conserved — this is the first law of thermodynamics."
+              },
+              {
+                "id": "mm-choose-the-reference-level-for-pe-at-the-lowest--4493",
+                "label": "Choose the reference level for PE at the lowest point to simplify calculations."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4500",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-mechanical-energy-conservation-k-i-u-i-k-f-u-f-o-4495",
+                "label": "Mechanical energy conservation: K_i + U_i = K_f + U_f (only conservative forces)"
+              },
+              {
+                "id": "mm-work-energy-theorem-w-net-k-mv-f-mv-i-4496",
+                "label": "Work-energy theorem: W_net = ΔK = ½mv_f² − ½mv_i²"
+              },
+              {
+                "id": "mm-work-by-non-conservative-forces-w-nc-e-mech-k-f--4497",
+                "label": "Work by non-conservative forces: W_nc = ΔE_mech = (K_f + U_f) − (K_i + U_i)"
+              },
+              {
+                "id": "mm-gravitational-pe-u-g-mgh-near-earth-u-gmm-r-univ-4498",
+                "label": "Gravitational PE: U_g = mgh (near Earth); U = −GMm/r (universal)"
+              },
+              {
+                "id": "mm-elastic-pe-u-s-kx-total-spring-energy-mv-kx-ka-4499",
+                "label": "Elastic PE: U_s = ½kx²; total spring energy: ½mv² + ½kx² = ½kA²"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-4504",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-the-law-of-conservation-of-energy-energy-cannot--4501",
+                "label": "The law of conservation of energy: energy cannot be created or destroyed, only transformed."
+              },
+              {
+                "id": "mm-mechanical-energy-k-u-is-conserved-when-only-con-4502",
+                "label": "Mechanical energy (K + U) is conserved when only conservative forces do work."
+              },
+              {
+                "id": "mm-the-work-energy-theorem-states-that-the-net-work-4503",
+                "label": "The work-energy theorem states that the net work on a body equals its change in kinetic energy."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-4510",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-mechanical-energy-conservation-k-i-u-i-k-f-u-f-i-4505",
+                "label": "Mechanical energy conservation (K_i + U_i = K_f + U_f) is the most common problem type."
+              },
+              {
+                "id": "mm-work-energy-theorem-w-net-k-is-more-general-use--4506",
+                "label": "Work-energy theorem (W_net = ΔK) is more general — use it when friction is present."
+              },
+              {
+                "id": "mm-pendulum-and-spring-problems-are-standard-know-t-4507",
+                "label": "Pendulum and spring problems are standard — know the energy oscillation formulas."
+              },
+              {
+                "id": "mm-smooth-surface-shortcut-mgh-mv-mass-cancels-so-v-4508",
+                "label": "Smooth surface shortcut: mgh = ½mv² — mass cancels, so v = √(2gh) independent of mass."
+              },
+              {
+                "id": "mm-spring-shortcut-ka-mv-max-speed-v-a-k-m-4509",
+                "label": "Spring shortcut: ½kA² = ½mv² — max speed v = A√(k/m)."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4514",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-energy-is-not-created-or-destroyed-it-only-trans-4511",
+                "label": "Energy is NOT created or destroyed — it only transforms. When a pendulum stops swinging due to friction, the…"
+              },
+              {
+                "id": "mm-conservation-of-mechanical-energy-k-u-constant-o-4512",
+                "label": "Conservation of mechanical energy (K + U = constant) ONLY holds when ALL forces are conservative. If there…"
+              },
+              {
+                "id": "mm-potential-energy-is-not-absolute-it-is-defined-r-4513",
+                "label": "Potential energy is NOT absolute — it is defined relative to an arbitrary zero point. A ball on a table has…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-conservative-and-non-conservative-forces-4542",
+        "label": "Conservative and Non-Conservative Forces",
+        "children": [
+          {
+            "id": "mm-key-points-4521",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-conservative-forces-gravity-spring-electrostatic-4516",
+                "label": "Conservative forces (gravity, spring, electrostatic) allow potential energy definition."
+              },
+              {
+                "id": "mm-non-conservative-forces-friction-air-resistance--4517",
+                "label": "Non-conservative forces (friction, air resistance) dissipate energy as heat."
+              },
+              {
+                "id": "mm-the-closed-loop-test-if-net-work-around-a-closed-4518",
+                "label": "The closed-loop test: if net work around a closed path is zero, the force is conservative."
+              },
+              {
+                "id": "mm-when-both-types-act-use-w-nc-e-mech-general-ener-4519",
+                "label": "When both types act, use W_nc = ΔE_mech (general energy equation)."
+              },
+              {
+                "id": "mm-friction-always-does-negative-work-it-removes-me-4520",
+                "label": "Friction always does negative work — it removes mechanical energy from the system."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-4527",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-conservative-force-work-depends-only-on-endpoint-4522",
+                "label": "Conservative force: work depends only on endpoints; ∮F·dr = 0 (closed loop)"
+              },
+              {
+                "id": "mm-non-conservative-force-work-depends-on-path-f-dr-4523",
+                "label": "Non-conservative force: work depends on path; ∮F·dr ≠ 0"
+              },
+              {
+                "id": "mm-work-energy-relation-w-nc-e-mech-k-f-u-f-k-i-u-i-4524",
+                "label": "Work-energy relation: W_nc = ΔE_mech = (K_f + U_f) − (K_i + U_i)"
+              },
+              {
+                "id": "mm-conservative-force-and-pe-w-u-work-negative-chan-4525",
+                "label": "Conservative force and PE: W = −ΔU (work = negative change in potential energy)"
+              },
+              {
+                "id": "mm-friction-work-w-f-nd-always-negative-energy-diss-4526",
+                "label": "Friction work: W_f = −μNd (always negative; energy dissipated as heat)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-4531",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-a-force-is-conservative-if-the-work-done-depends-4528",
+                "label": "A force is conservative if the work done depends only on initial and final positions, not the path."
+              },
+              {
+                "id": "mm-the-work-done-by-a-conservative-force-around-any-4529",
+                "label": "The work done by a conservative force around any closed loop is zero: ∮F·dr = 0."
+              },
+              {
+                "id": "mm-non-conservative-forces-dissipate-mechanical-ene-4530",
+                "label": "Non-conservative forces dissipate mechanical energy as heat, sound, or deformation."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-4537",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-the-closed-loop-test-is-the-standard-way-to-just-4532",
+                "label": "The closed-loop test is the standard way to justify whether a force is conservative."
+              },
+              {
+                "id": "mm-gravity-spring-and-electrostatic-forces-are-alwa-4533",
+                "label": "Gravity, spring, and electrostatic forces are always conservative — memorize these."
+              },
+              {
+                "id": "mm-friction-and-air-resistance-are-always-non-conse-4534",
+                "label": "Friction and air resistance are always non-conservative — they dissipate energy."
+              },
+              {
+                "id": "mm-closed-loop-test-if-net-work-around-a-closed-pat-4535",
+                "label": "Closed-loop test: if net work around a closed path is zero, the force is conservative."
+              },
+              {
+                "id": "mm-path-independence-shortcut-gravity-spring-and-el-4536",
+                "label": "Path-independence shortcut: gravity, spring, and electrostatic forces are always conservative."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-4541",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-friction-does-not-have-a-potential-energy-many-s-4538",
+                "label": "Friction does NOT have a potential energy. Many students try to write U_friction = μmgx or something…"
+              },
+              {
+                "id": "mm-a-force-being-conservative-does-not-mean-the-tot-4539",
+                "label": "A force being 'conservative' does NOT mean the total energy of the system is conserved. It means mechanical…"
+              },
+              {
+                "id": "mm-normal-force-and-tension-are-not-conservative-fo-4540",
+                "label": "Normal force and tension are NOT conservative forces — they are constraint forces that do zero work (they…"
+              }
             ]
           }
         ]

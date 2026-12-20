@@ -7,7 +7,7 @@
   "notes": [
     "Instantaneous velocity and acceleration are defined as limits: $v = dx/dt$ and $a = dv/dt = d^2x/dt^2$. Graphically, $v$ is the tangent slope of the $x$–$t$…",
     "**Type 2 — alternate treatment:** this version complements the original note with the limit-definition approach, calculus forms and graphical slope reasoning…",
-    "**Average quantities first:** average velocity $v_{avg} = \\frac{\\Delta x}{\\Delta t}$ uses the whole interval; average acceleration $a_{avg} = \\frac{\\Delta…"
+    "**Average quantities first:** average velocity $v_{avg} = \\frac{\\Delta x}{\\Delta t}$ uses the whole interval; average acceleration $a_{avg} =$…"
   ],
   "uiConfig": {
     "allowZoom": true,
@@ -60,7 +60,7 @@
           {
             "name": "Common misconceptions",
             "points": [
-              "❌ 'Instantaneous velocity equals average velocity.' ✅ Only when motion is uniform. In general $v_{inst} =…",
+              "❌ 'Instantaneous velocity equals average velocity.' ✅ Only when motion is uniform. In general $v_{inst} =$…",
               "❌ 'Negative acceleration always means slowing down.' ✅ Slowing means $v$ and $a$ have OPPOSITE signs. A ball…",
               "❌ 'The area under an $x$–$t$ graph gives velocity.' ✅ The SLOPE of $x$–$t$ gives velocity; the AREA under a…"
             ]
@@ -239,6 +239,542 @@
               "❌ 'A projectile's horizontal velocity decreases during flight.' ✅ $v_x = u\\cos\\theta$ is CONSTANT (no…",
               "❌ 'At the top of the trajectory the velocity is zero.' ✅ Only $v_y = 0$; the horizontal component…",
               "❌ 'The path is part of a circle / straight line decaying.' ✅ The trajectory is a PARABOLA — the graph of $y…"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "id": "mm-kinematics-3673",
+    "label": "KINEMATICS",
+    "children": [
+      {
+        "id": "mm-instantaneous-velocity-and-acceleration-3580",
+        "label": "Instantaneous Velocity and Acceleration",
+        "children": [
+          {
+            "id": "mm-key-points-3559",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-instantaneous-velocity-is-the-slope-of-the-tange-3554",
+                "label": "Instantaneous velocity is the slope of the tangent of the $x$–$t$ graph; instantaneous acceleration is the…"
+              },
+              {
+                "id": "mm-displacement-is-the-area-under-the-v-t-graph-cha-3555",
+                "label": "Displacement is the area under the $v$–$t$ graph; change in velocity is the area under the $a$–$t$ graph."
+              },
+              {
+                "id": "mm-v-0-does-not-imply-a-0-turning-points-have-zero--3556",
+                "label": "$v = 0$ does not imply $a = 0$ — turning points have zero velocity but non-zero acceleration."
+              },
+              {
+                "id": "mm-speeding-up-v-and-a-share-the-same-sign-slowing--3557",
+                "label": "Speeding up ⟺ $v$ and $a$ share the same sign; slowing down ⟺ opposite signs."
+              },
+              {
+                "id": "mm-derivatives-go-down-the-chain-x-to-v-to-a-integr-3558",
+                "label": "Derivatives go down the chain $x \\to v \\to a$; integrals go up $a \\to v \\to x$, using initial conditions."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3565",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-instantaneous-velocity-v-lim-delta-t-to-0-frac-d-3560",
+                "label": "Instantaneous velocity: $v = \\lim_{\\Delta t \\to 0}\\frac{\\Delta x}{\\Delta t} = \\frac{dx}{dt}$"
+              },
+              {
+                "id": "mm-instantaneous-acceleration-a-frac-dv-dt-frac-d-2-3561",
+                "label": "Instantaneous acceleration: $a = \\frac{dv}{dt} = \\frac{d^2x}{dt^2}$"
+              },
+              {
+                "id": "mm-displacement-from-velocity-x-2-x-1-int-t-1-t-2-v-3562",
+                "label": "Displacement from velocity: $x_2 - x_1 = \\int_{t_1}^{t_2} v\\,dt$ (area under $v$–$t$ curve)"
+              },
+              {
+                "id": "mm-velocity-from-acceleration-v-2-v-1-int-t-1-t-2-a-3563",
+                "label": "Velocity from acceleration: $v_2 - v_1 = \\int_{t_1}^{t_2} a\\,dt$"
+              },
+              {
+                "id": "mm-rest-condition-v-frac-dx-dt-0-reversal-check-sig-3564",
+                "label": "Rest condition: $v = \\frac{dx}{dt} = 0$; reversal check: sign change of $v$ around that instant"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3569",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-instantaneous-velocity-is-the-limit--3566",
+                "label": "Statement 1: Instantaneous velocity is the limit of average velocity as the time interval tends to zero: $v…"
+              },
+              {
+                "id": "mm-statement-2-instantaneous-acceleration-is-the-de-3567",
+                "label": "Statement 2: Instantaneous acceleration is the derivative of velocity with respect to time: $a = dv/dt$."
+              },
+              {
+                "id": "mm-statement-3-on-a-position-time-graph-the-slope-o-3568",
+                "label": "Statement 3: On a position–time graph the slope of the tangent at any instant gives the instantaneous…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3575",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-neb-regularly-sets-2-3-mark-calculus--3570",
+                "label": "Exam Tip 1: NEB regularly sets 2-3 mark calculus questions: differentiate $x(t)$, evaluate $v$ and $a$ at a…"
+              },
+              {
+                "id": "mm-exam-tip-2-in-graph-conversion-questions-given-v-3571",
+                "label": "Exam Tip 2: In graph-conversion questions (given $v$–$t$, sketch $x$–$t$), track curvature: constant $v$ →…"
+              },
+              {
+                "id": "mm-exam-tip-3-when-asked-when-is-the-particle-at-re-3572",
+                "label": "Exam Tip 3: When asked 'when is the particle at rest', also state the acceleration at that instant —…"
+              },
+              {
+                "id": "mm-trick-1-at-rest-set-dx-dt-0-and-solve-for-t-then-3573",
+                "label": "Trick 1: 'At rest' ⇒ set $dx/dt = 0$ and solve for $t$; then check the sign of $v$ on both sides to classify…"
+              },
+              {
+                "id": "mm-trick-2-in-graph-mcqs-remember-slope-of-x-t-v-sl-3574",
+                "label": "Trick 2: In graph MCQs, remember: slope of $x$–$t$ = $v$; slope of $v$–$t$ = $a$; area of $v$–$t$ = $x$;…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3579",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-instantaneous-velocity-equals-average-velocity-o-3576",
+                "label": "❌ 'Instantaneous velocity equals average velocity.' ✅ Only when motion is uniform. In general $v_{inst} =$…"
+              },
+              {
+                "id": "mm-negative-acceleration-always-means-slowing-down--3577",
+                "label": "❌ 'Negative acceleration always means slowing down.' ✅ Slowing means $v$ and $a$ have OPPOSITE signs. A ball…"
+              },
+              {
+                "id": "mm-the-area-under-an-x-t-graph-gives-velocity-the-s-3578",
+                "label": "❌ 'The area under an $x$–$t$ graph gives velocity.' ✅ The SLOPE of $x$–$t$ gives velocity; the AREA under a…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-relative-velocity-3591",
+        "label": "Relative Velocity",
+        "children": [
+          {
+            "id": "mm-key-points-3586",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-definition-of-relative-velocity-the-velocity-of--3581",
+                "label": "Definition of relative velocity: The velocity of an object B as measured from the reference frame of…"
+              },
+              {
+                "id": "mm-same-direction-one-dimensional-if-car-a-moves-at-3582",
+                "label": "Same direction (one-dimensional): If car A moves at velocity v_A and car B at v_B in the same direction,…"
+              },
+              {
+                "id": "mm-opposite-directions-one-dimensional-if-a-and-b-m-3583",
+                "label": "Opposite directions (one-dimensional): If A and B move toward each other with speeds v_A and v_B, the…"
+              },
+              {
+                "id": "mm-vector-form-two-three-dimensions-vec-v-b-a-vec-v-3584",
+                "label": "Vector form (two/three dimensions): \\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A. This is the velocity of B in…"
+              },
+              {
+                "id": "mm-relative-velocity-in-2d-rain-example-if-rain-fal-3585",
+                "label": "Relative velocity in 2D — Rain example: If rain falls vertically downward at speed v_r and a person runs…"
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3590",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-relative-velocity-is-not-the-same-as-the-differe-3587",
+                "label": "Relative velocity is NOT the same as the difference in speeds. For two cars moving at 60 km/h and 40 km/h in…"
+              },
+              {
+                "id": "mm-when-subtracting-vectors-the-order-matters-vec-v-3588",
+                "label": "When subtracting vectors, the ORDER MATTERS: \\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A. This is the velocity of…"
+              },
+              {
+                "id": "mm-a-common-mistake-in-river-problems-students-add--3589",
+                "label": "A common mistake in river problems: students add the boat's speed to the current speed as scalars. You must…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-equations-of-motion-graphical-treatment-3618",
+        "label": "Equations of Motion — Graphical Treatment",
+        "children": [
+          {
+            "id": "mm-key-points-3597",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-slope-of-v-t-acceleration-area-under-v-t-displac-3592",
+                "label": "Slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement."
+              },
+              {
+                "id": "mm-the-three-equations-hold-only-for-constant-accel-3593",
+                "label": "The three equations hold ONLY for constant acceleration."
+              },
+              {
+                "id": "mm-v-2-u-2-2as-is-the-equation-of-choice-when-time--3594",
+                "label": "$v^2 = u^2 + 2as$ is the equation of choice when time is unknown."
+              },
+              {
+                "id": "mm-s-left-frac-u-v-2-right-t-is-the-graphical-avera-3595",
+                "label": "$s = \\left(\\frac{u+v}{2}\\right)t$ is the graphical 'average velocity × time' form."
+              },
+              {
+                "id": "mm-sign-convention-decides-deceleration-keep-one-po-3596",
+                "label": "Sign convention decides deceleration: keep one positive direction throughout the problem."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3603",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-v-u-at-slope-of-v-t-line-3598",
+                "label": "$v = u + at$ (slope of $v$–$t$ line)"
+              },
+              {
+                "id": "mm-s-ut-tfrac-1-2-at-2-rectangle-triangle-area-3599",
+                "label": "$s = ut + \\tfrac{1}{2}at^2$ (rectangle + triangle area)"
+              },
+              {
+                "id": "mm-s-left-frac-u-v-2-right-t-trapezoid-mean-height--3600",
+                "label": "$s = \\left(\\frac{u+v}{2}\\right)t$ (trapezoid mean-height form)"
+              },
+              {
+                "id": "mm-v-2-u-2-2as-time-eliminated-3601",
+                "label": "$v^2 = u^2 + 2as$ (time eliminated)"
+              },
+              {
+                "id": "mm-s-n-u-tfrac-a-2-2n-1-distance-in-the-n-th-second-3602",
+                "label": "$s_n = u + \\tfrac{a}{2}(2n - 1)$ (distance in the $n$-th second)"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3607",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-for-uniformly-accelerated-motion-the-3604",
+                "label": "Statement 1: For uniformly accelerated motion, the velocity–time graph is a straight line whose slope equals…"
+              },
+              {
+                "id": "mm-statement-2-the-displacement-in-uniformly-accele-3605",
+                "label": "Statement 2: The displacement in uniformly accelerated motion equals the area of the trapezoid under the…"
+              },
+              {
+                "id": "mm-statement-3-the-three-equations-of-motion-are-va-3606",
+                "label": "Statement 3: The three equations of motion are valid only when acceleration is constant in magnitude and…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3613",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-the-graphical-derivation-of-v-u-at-an-3608",
+                "label": "Exam Tip 1: The graphical derivation of $v = u + at$ and $s = ut + \\tfrac{1}{2}at^2$ is a repeating NEB…"
+              },
+              {
+                "id": "mm-exam-tip-2-in-numericals-write-the-chosen-equati-3609",
+                "label": "Exam Tip 2: In numericals, write the chosen equation first, then substitute — method marks live in the…"
+              },
+              {
+                "id": "mm-exam-tip-3-convert-all-units-to-si-km-h-3-6-befo-3610",
+                "label": "Exam Tip 3: Convert all units to SI (km/h ÷ 3.6) before any substitution, and state the sign convention used."
+              },
+              {
+                "id": "mm-trick-1-given-asked-table-list-u-v-a-t-s-the-equ-3611",
+                "label": "Trick 1: Given/asked table — list u, v, a, t, s; the equation missing BOTH the unknown and the unwanted…"
+              },
+              {
+                "id": "mm-trick-2-braking-distance-without-time-s-u-2-2-a--3612",
+                "label": "Trick 2: Braking distance without time: $s = u^2/2|a|$ — memorise this special case of the third equation."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3617",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-the-area-under-the-v-t-graph-gives-acceleration--3614",
+                "label": "❌ 'The area under the $v$–$t$ graph gives acceleration.' ✅ Area gives DISPLACEMENT; the SLOPE gives…"
+              },
+              {
+                "id": "mm-using-s-ut-tfrac-1-2-at-2-for-the-distance-in-th-3615",
+                "label": "❌ Using $s = ut + \\tfrac{1}{2}at^2$ for the distance in the $n$-th second directly with $t = n$. ✅ That…"
+              },
+              {
+                "id": "mm-applying-v-2-u-2-2as-with-sign-errors-during-bra-3616",
+                "label": "❌ Applying $v^2 = u^2 + 2as$ with sign errors during braking. ✅ Take one positive direction and keep it:…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-motion-of-a-freely-falling-body-3645",
+        "label": "Motion of a Freely Falling Body",
+        "children": [
+          {
+            "id": "mm-key-points-3624",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-free-fall-acceleration-g-is-independent-of-mass--3619",
+                "label": "Free fall acceleration $g$ is independent of mass, size and material."
+              },
+              {
+                "id": "mm-at-every-instant-of-the-flight-a-g-downward-incl-3620",
+                "label": "At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$)."
+              },
+              {
+                "id": "mm-up-down-symmetry-equal-speeds-at-equal-heights-e-3621",
+                "label": "Up–down symmetry: equal speeds at equal heights, equal times up and down."
+              },
+              {
+                "id": "mm-use-one-sign-convention-throughout-a-problem-put-3622",
+                "label": "Use ONE sign convention throughout a problem; put $g$'s sign in consistently."
+              },
+              {
+                "id": "mm-dropped-u-0-thrown-u-ne-0-the-equations-differ-b-3623",
+                "label": "'Dropped' = $u = 0$; 'thrown' = $u \\ne 0$ — the equations differ by the $ut$ term."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3630",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-dropped-from-rest-v-gt-h-tfrac-1-2-gt-2-v-sqrt-2-3625",
+                "label": "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$"
+              },
+              {
+                "id": "mm-thrown-up-up-positive-v-u-gt-h-ut-tfrac-1-2-gt-2-3626",
+                "label": "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$"
+              },
+              {
+                "id": "mm-maximum-height-h-max-dfrac-u-2-2g-at-v-0-3627",
+                "label": "Maximum height: $h_{max} = \\dfrac{u^2}{2g}$ (at $v = 0$)"
+              },
+              {
+                "id": "mm-times-t-up-t-down-dfrac-u-g-total-flight-t-dfrac-3628",
+                "label": "Times: $t_{up} = t_{down} = \\dfrac{u}{g}$, total flight $T = \\dfrac{2u}{g}$"
+              },
+              {
+                "id": "mm-n-th-second-fall-distance-s-n-tfrac-g-2-2n-1-rat-3629",
+                "label": "$n$-th second fall distance: $s_n = \\tfrac{g}{2}(2n - 1)$ — ratio $1:3:5:7\\ldots$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3634",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-in-free-fall-every-body-accelerates--3631",
+                "label": "Statement 1: In free fall, every body accelerates at $g$ regardless of its mass — gravity acts identically…"
+              },
+              {
+                "id": "mm-statement-2-at-the-highest-point-of-vertical-fli-3632",
+                "label": "Statement 2: At the highest point of vertical flight the velocity is zero but the acceleration is still $g$…"
+              },
+              {
+                "id": "mm-statement-3-neglecting-air-resistance-the-time-o-3633",
+                "label": "Statement 3: Neglecting air resistance, the time of ascent equals the time of descent, and the body returns…"
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3640",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-neb-loves-the-ascent-descent-proof-qu-3635",
+                "label": "Exam Tip 1: NEB loves the ascent = descent proof — quote $v = u - gt$ at top and bottom points and use…"
+              },
+              {
+                "id": "mm-exam-tip-2-in-velocity-on-reaching-ground-questi-3636",
+                "label": "Exam Tip 2: In 'velocity on reaching ground' questions, prefer $v^2 = u^2 + 2gh$; finding $t$ first wastes a…"
+              },
+              {
+                "id": "mm-exam-tip-3-always-sketch-the-motion-up-top-down--3637",
+                "label": "Exam Tip 3: Always sketch the motion (up, top, down) and mark $v = 0$ at the top — diagrams earn marks and…"
+              },
+              {
+                "id": "mm-trick-1-maximum-height-remember-u-2-2g-time-to-t-3638",
+                "label": "Trick 1: 'Maximum height' ⇒ remember $u^2/2g$; 'time to top' ⇒ $u/g$; both come from $v = 0$ in the first…"
+              },
+              {
+                "id": "mm-trick-2-total-flight-time-of-a-return-throw-t-2u-3639",
+                "label": "Trick 2: Total flight time of a return throw: $T = 2u/g$ — read the word 'returns' and write it instantly."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3644",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-heavier-bodies-fall-faster-in-free-fall-all-bodi-3641",
+                "label": "❌ 'Heavier bodies fall faster.' ✅ In free fall ALL bodies have the same acceleration $g$; observed…"
+              },
+              {
+                "id": "mm-at-the-top-of-the-flight-acceleration-is-zero-be-3642",
+                "label": "❌ 'At the top of the flight, acceleration is zero because the body stops.' ✅ $v = 0$ but $a = g$ downward at…"
+              },
+              {
+                "id": "mm-using-g-10-m-s-and-taking-h-positive-upward-in-h-3643",
+                "label": "❌ Using $g = -10$ m/s² AND taking $h$ positive upward in $h = \\tfrac{1}{2}gt^2$. ✅ Put the sign in ONCE:…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mm-projectile-motion-and-its-applications-3672",
+        "label": "Projectile Motion and Its Applications",
+        "children": [
+          {
+            "id": "mm-key-points-3651",
+            "label": "Key points",
+            "children": [
+              {
+                "id": "mm-horizontal-and-vertical-motions-are-independent--3646",
+                "label": "Horizontal and vertical motions are independent; they share only TIME."
+              },
+              {
+                "id": "mm-v-x-is-constant-v-y-changes-by-g-every-second-th-3647",
+                "label": "$v_x$ is constant; $v_y$ changes by $g$ every second; the path is a parabola."
+              },
+              {
+                "id": "mm-at-the-top-v-y-0-speed-u-cos-theta-minimum-a-g-d-3648",
+                "label": "At the top: $v_y = 0$, speed $= u\\cos\\theta$ (minimum), $a = g$ downward."
+              },
+              {
+                "id": "mm-landing-speed-equals-launch-speed-landing-angle--3649",
+                "label": "Landing speed equals launch speed; landing angle equals −launch angle (symmetry)."
+              },
+              {
+                "id": "mm-r-is-maximum-at-45-complementary-angles-give-equ-3650",
+                "label": "$R$ is maximum at 45°; complementary angles give equal ranges but different heights."
+              }
+            ]
+          },
+          {
+            "id": "mm-formulas-relations-3657",
+            "label": "Formulas & relations",
+            "children": [
+              {
+                "id": "mm-components-v-x-u-cos-theta-constant-v-y-u-sin-th-3652",
+                "label": "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$"
+              },
+              {
+                "id": "mm-time-of-flight-t-dfrac-2u-sin-theta-g-3653",
+                "label": "Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$"
+              },
+              {
+                "id": "mm-maximum-height-h-dfrac-u-2-sin-2-theta-2g-3654",
+                "label": "Maximum height: $H = \\dfrac{u^2\\sin^2\\theta}{2g}$"
+              },
+              {
+                "id": "mm-range-r-dfrac-u-2-sin-2-theta-g-r-max-dfrac-u-2--3655",
+                "label": "Range: $R = \\dfrac{u^2\\sin 2\\theta}{g}$; $R_{max} = \\dfrac{u^2}{g}$ at $\\theta = 45°$"
+              },
+              {
+                "id": "mm-trajectory-y-x-tan-theta-dfrac-gx-2-2u-2-cos-2-t-3656",
+                "label": "Trajectory: $y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}$ (parabola); $R = 4H\\cot\\theta$"
+              }
+            ]
+          },
+          {
+            "id": "mm-statements-to-quote-3661",
+            "label": "Statements to quote",
+            "children": [
+              {
+                "id": "mm-statement-1-a-projectile-s-horizontal-and-vertic-3658",
+                "label": "Statement 1: A projectile's horizontal and vertical motions are completely independent; gravity acts only on…"
+              },
+              {
+                "id": "mm-statement-2-the-horizontal-velocity-of-a-project-3659",
+                "label": "Statement 2: The horizontal velocity of a projectile remains constant throughout the flight (no air…"
+              },
+              {
+                "id": "mm-statement-3-the-trajectory-of-an-ideal-projectil-3660",
+                "label": "Statement 3: The trajectory of an ideal projectile is a parabola."
+              }
+            ]
+          },
+          {
+            "id": "mm-exam-focus-3667",
+            "label": "Exam focus",
+            "children": [
+              {
+                "id": "mm-exam-tip-1-derivations-of-t-h-and-r-from-compone-3662",
+                "label": "Exam Tip 1: Derivations of $T$, $H$ and $R$ from components are standard 4-mark questions — write the two…"
+              },
+              {
+                "id": "mm-exam-tip-2-draw-the-trajectory-with-v-x-arrows-e-3663",
+                "label": "Exam Tip 2: Draw the trajectory with $v_x$ arrows equal everywhere and $v_y$ arrows shrinking/rising —…"
+              },
+              {
+                "id": "mm-exam-tip-3-for-velocity-at-height-h-questions-us-3664",
+                "label": "Exam Tip 3: For 'velocity at height h' questions use $v_y^2 = (u\\sin\\theta)^2 - 2gh$ — avoids solving a…"
+              },
+              {
+                "id": "mm-trick-1-r-u-2-sin2-theta-g-for-30-and-60-sin-2-t-3665",
+                "label": "Trick 1: $R = u^2\\sin2\\theta/g$ — for 30° and 60°, $\\sin 2\\theta = \\sin 60° = 0.866$; write the common range…"
+              },
+              {
+                "id": "mm-trick-2-at-45-r-4h-if-a-question-gives-one-the-o-3666",
+                "label": "Trick 2: At 45°, $R = 4H$ — if a question gives one, the other is a division away."
+              }
+            ]
+          },
+          {
+            "id": "mm-common-misconceptions-3671",
+            "label": "Common misconceptions",
+            "children": [
+              {
+                "id": "mm-a-projectile-s-horizontal-velocity-decreases-dur-3668",
+                "label": "❌ 'A projectile's horizontal velocity decreases during flight.' ✅ $v_x = u\\cos\\theta$ is CONSTANT (no…"
+              },
+              {
+                "id": "mm-at-the-top-of-the-trajectory-the-velocity-is-zer-3669",
+                "label": "❌ 'At the top of the trajectory the velocity is zero.' ✅ Only $v_y = 0$; the horizontal component…"
+              },
+              {
+                "id": "mm-the-path-is-part-of-a-circle-straight-line-decay-3670",
+                "label": "❌ 'The path is part of a circle / straight line decaying.' ✅ The trajectory is a PARABOLA — the graph of $y…"
+              }
             ]
           }
         ]

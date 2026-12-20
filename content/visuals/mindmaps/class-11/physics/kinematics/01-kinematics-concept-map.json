@@ -24,5 +24,117 @@
     "    - H = u² sin²θ/2g",
     "    - R = u² sin2θ/g → max at 45°",
     "    - Path is a parabola"
-  ]
+  ],
+  "root": {
+    "id": "root",
+    "label": "Kinematics Concept Map",
+    "children": [
+      {
+        "id": "n-1",
+        "label": "Kinematics (Mechanics: statics, kinematics, dynamics)",
+        "children": [
+          {
+            "id": "n-2",
+            "label": "Describing motion",
+            "children": [
+              {
+                "id": "n-3",
+                "label": "Position, displacement, distance"
+              },
+              {
+                "id": "n-4",
+                "label": "Speed (scalar), velocity (vector)"
+              },
+              {
+                "id": "n-5",
+                "label": "Acceleration (change of velocity / time)"
+              }
+            ]
+          },
+          {
+            "id": "n-6",
+            "label": "Graphs",
+            "children": [
+              {
+                "id": "n-7",
+                "label": "x–t → slope = velocity"
+              },
+              {
+                "id": "n-8",
+                "label": "v–t → slope = acceleration, area = displacement"
+              }
+            ]
+          },
+          {
+            "id": "n-9",
+            "label": "Uniform acceleration",
+            "children": [
+              {
+                "id": "n-10",
+                "label": "v = u + at"
+              },
+              {
+                "id": "n-11",
+                "label": "s = ut + ½at²"
+              },
+              {
+                "id": "n-12",
+                "label": "v² = u² + 2as"
+              }
+            ]
+          },
+          {
+            "id": "n-13",
+            "label": "Relative velocity",
+            "children": [
+              {
+                "id": "n-14",
+                "label": "v_AB = v_A − v_B"
+              },
+              {
+                "id": "n-15",
+                "label": "Same direction → subtract; opposite → add"
+              }
+            ]
+          },
+          {
+            "id": "n-16",
+            "label": "Gravity",
+            "children": [
+              {
+                "id": "n-17",
+                "label": "Free fall: v = gt, h = ½gt²"
+              },
+              {
+                "id": "n-18",
+                "label": "Upward throw: H = u²/2g, T = 2u/g"
+              }
+            ]
+          },
+          {
+            "id": "n-19",
+            "label": "Projectile",
+            "children": [
+              {
+                "id": "n-20",
+                "label": "T = 2u sinθ/g"
+              },
+              {
+                "id": "n-21",
+                "label": "H = u² sin²θ/2g"
+              },
+              {
+                "id": "n-22",
+                "label": "R = u² sin2θ/g → max at 45°"
+              },
+              {
+                "id": "n-23",
+                "label": "Path is a parabola"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
