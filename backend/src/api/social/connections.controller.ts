@@ -1,11 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
 import { Router } from "express";
-import type { Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
 import { requireAuth, isOwnerAccount, type AuthedRequest } from "../../middleware/auth.js";
 import { asyncHandler } from "../../middleware/asyncHandler.js";
 import { supportRequestLimit } from "../../middleware/rateLimit.js";
-import { getFirestore } from "../../storage/firebase-admin.js";
+import { connectionIndex as database } from "../../storage/connection-index.js";
 import { isR2StorageActive, r2Delete } from "../../storage/r2.js";
 import { readPage, writePage, type Revision, type Page } from "../../services/connection-storage.js";
 
@@ -26,8 +25,7 @@ type Room = {
   ticket: boolean; title: string; updated: number; revision?: Revision; page: number;
 };
 const hash = (parts: string[]) => createHash("sha256").update(JSON.stringify(parts)).digest("hex");
-const rooms = (db: Firestore) => db.collection("studyConnections");
-const database = () => getFirestore() as unknown as Firestore | null;
+const rooms = (db: NonNullable<ReturnType<typeof database>>) => db.collection("studyConnections");
 const nameOf = (user: AuthedRequest["user"]) => user.fullName?.trim().slice(0, 60) || "Verner student";
 
 export function canRead(room: Room, uid: string, owner: boolean) {
