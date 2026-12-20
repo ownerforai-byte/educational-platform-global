@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -52,7 +53,7 @@ fun ExamCountdownScreen(viewModel: ExamCountdownViewModel = androidx.hilt.naviga
             )
             Spacer(Modifier.height(8.dp))
         }
-        if (state.loading) { item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } } }
+        if (state.loading) { item { RnListCardSkeleton(count = 5) } }
         state.error?.let { item { Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) { Column(Modifier.padding(16.dp)) { Text("Could not load exam dates"); TextButton(onClick = { viewModel.load() }) { Text("Retry") } } } } }
         items(state.subjects) { subj ->
             Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {

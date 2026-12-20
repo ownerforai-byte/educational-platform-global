@@ -44,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
 import com.ravikisan.platform.compose.core.contract.MobileSubjectDto
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 
 /**
  * Syllabus drill-down: class → subject → unit lists.
@@ -310,12 +311,10 @@ private fun EmptyMessage(title: String, message: String) {
 
 @Composable
 private fun LoadingRow() {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(24.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        CircularProgressIndicator()
-    }
+    RnListCardSkeleton(
+        count = 5,
+        modifier = Modifier.padding(vertical = 8.dp),
+    )
 }
 
 /** Honest offline marker: the list came from the Room cache, not the network. */

@@ -333,6 +333,23 @@ object Routes {
     }
 
     /**
+     * Open one filed document in the web-viewer route: site-relative files
+     * render through `/pdfs/read` (the website's in-app reader, which also
+     * handles .md text and the .docx panel) with the CHAPTER name as the
+     * visible title; external URLs open in the system handler instead.
+     * Mirrors `isViewableSrc`/`LOCAL_DOC_ROOTS` in frontend/lib/pdf-src.ts.
+     */
+    fun documentViewer(path: String, title: String): String? {
+        val value = path.trim()
+        if (!value.startsWith("/") || value.startsWith("//") || value.contains("..")) return null
+        val bare = value.substringBefore('?').lowercase()
+        val localRoot = listOf("/pdfs/", "/materials/", "/resources/").any { bare.startsWith(it) }
+        if (!localRoot) return null
+        val label = title.trim().ifBlank { "Document" }
+        return webPage("/pdfs/read?src=${android.net.Uri.encode(value)}&title=${android.net.Uri.encode(label)}", label)
+    }
+
+    /**
      * Route of the FULL home-rail card reader, addressed by the corpus path the
      * card was loaded from (`visuals/rails/<class>/<subject>/<unit>/<file>`).
      */
@@ -1063,7 +1080,8 @@ fun RnNavHost() {
     }
 
     val currentRoute = currentDestination?.route
-    val showShellChrome = currentRoute == null || currentRoute !in ownTopBarRoutes
+    val isHomeRoute = currentRoute == Routes.HOME
+    val showShellChrome = (currentRoute == null || currentRoute !in ownTopBarRoutes) && !isHomeRoute
     // Bottom bar stays one tap away on deep screens (study unit, web, legal);
     // only the auth flow hides it (own full-screen intro/forms).
     val showBottomBar = currentRoute == null || currentRoute !in setOf(
@@ -1156,8 +1174,15 @@ fun RnNavHost() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding),
+                .then(
+                    if (isHomeRoute) {
+                        Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+                    } else {
+                        Modifier
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding)
+                    },
+                ),
         ) {
         NavHost(
             navController = navController,
@@ -1192,6 +1217,9 @@ fun RnNavHost() {
                     onOpenRoute = openPath,
                     // A streamed rail card is a preview; this opens the whole card.
                     onOpenRailCard = { path -> navController.navigateSafely(Routes.railCard(path)) },
+                    unreadCount = shellState.unreadCount,
+                    onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
+                    onOpenProfile = { goTopLevel(Routes.PROFILE) },
                 )
             }
             composable(
@@ -2534,7 +2562,18 @@ fun RnNavHost() {
             ) { entry ->
                 val webPath = entry.arguments?.getString("path").orEmpty().ifBlank { "/" }
                 val webTitle = entry.arguments?.getString("title").orEmpty().ifBlank { "Study View" }
-                WebContentScreen(webPath, webTitle, { navController.popBackSafely() }, openWebOrNative)
+                // The reader route's own document title wins over the generic
+                // "Study View" default, so the chapter/document name is written
+                // above the web-view instead of a placeholder.
+                val displayTitle = webTitle.takeIf { it != "Study View" && webPath.contains("/pdfs/read") }
+                    ?.takeIf { it.isNotBlank() }
+                    ?: android.net.Uri.decode(webPath)
+                        .substringAfter("title=", "")
+                        .substringBefore('&')
+                        .takeIf { it.isNotBlank() }
+                        ?.replace('+', ' ')
+                    ?: webTitle
+                WebContentScreen(webPath, displayTitle, { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
                 // Native Diagram Studio (counterpart of the website's Diagram Hub):
@@ -2841,8 +2880,8 @@ fun RnNavHost() {
         }
         PageAgentOverlay(
             currentContext = pageAgentContext,
-            // Agent mode is Pro-and-Owner only; lower tiers keep the AI tools.
-            visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes &&
+            // Agent mode is Pro-and-Owner only; Home uses its own AutoHidingMascotFab.
+            visible = !showOpeningSplash && !isHomeRoute && currentRoute !in agentHiddenRoutes &&
                 shellState.access.rank >= com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PRO.rank,
             isSignedIn = shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST,
             themeMode = themeMode,

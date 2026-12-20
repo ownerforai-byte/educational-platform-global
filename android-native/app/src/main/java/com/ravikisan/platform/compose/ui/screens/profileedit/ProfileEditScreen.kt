@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.profileedit
 
+import com.ravikisan.platform.compose.ui.components.common.RnFormSkeleton
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -103,7 +104,7 @@ fun ProfileEditScreen(
         }
 
         if (state.loading) {
-            item { CircularProgressIndicator() }
+            item { RnFormSkeleton() }
             return@LazyColumn
         }
 

@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.leaderboard
 
+import com.ravikisan.platform.compose.ui.components.common.RnLeaderboardSkeleton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -686,7 +687,7 @@ fun LeaderboardScreen(
         }
         if (state.fromCache) item { ProgressOfflineBanner() }
         state.error?.let { item { ProgressErrorCard("The board could not load", it, viewModel::refresh) } }
-        if (state.loading) item { CircularProgressIndicator(Modifier.padding(16.dp)) }
+        if (state.loading) item { RnLeaderboardSkeleton(count = 6) }
         val data = state.data
         if (!state.loading && data != null && state.error == null) {
             if (!data.migrated || !data.formatKnown) {

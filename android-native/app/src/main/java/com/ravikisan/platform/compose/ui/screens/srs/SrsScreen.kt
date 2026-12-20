@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.srs
 
+import com.ravikisan.platform.compose.ui.components.common.RnFlashcardSkeleton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -90,7 +91,7 @@ fun SrsScreen(
 
         when {
             state.loadingCards -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(Modifier.padding(end = 8.dp))
+                RnFlashcardSkeleton()
                 Text("Loading cards…", style = MaterialTheme.typography.bodySmall)
             }
             state.bankUnavailable || state.deckSize == 0 -> EmptyDeckCard(onOpenPyqs)

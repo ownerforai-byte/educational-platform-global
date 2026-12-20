@@ -974,6 +974,8 @@ fun DirectStreamWebBlock(
     val destroyed = remember { booleanArrayOf(false) }
     val loadedUrl = remember { arrayOfNulls<String>(1) }
     val surfaceBgColor = MaterialTheme.colorScheme.background.toArgb()
+    // Touch-y tracker for the scroll hand-off below.
+    var downY = 0f
 
     DisposableEffect(normalized) {
         onDispose {
@@ -1007,6 +1009,29 @@ fun DirectStreamWebBlock(
                         runCatching {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)))
                         }
+                    }
+                    // Scroll hand-off. A WebView is an Android view: it swallows
+                    // vertical drags even when it has nothing left to scroll, so
+                    // the Books list it sits in froze under it (owner report:
+                    // "make those under books can be scrolled"). Nested scrolling
+                    // passes the unconsumed remainder up to the list; the touch
+                    // listener below releases the gesture at the scroll edges.
+                    isNestedScrollingEnabled = true
+                    overScrollMode = WebView.OVER_SCROLL_NEVER
+                    isVerticalScrollBarEnabled = true
+                    isHorizontalScrollBarEnabled = false
+                    setOnTouchListener { view, event ->
+                        when (event.actionMasked) {
+                            android.view.MotionEvent.ACTION_DOWN -> downY = event.y
+                            android.view.MotionEvent.ACTION_MOVE -> {
+                                val dy = event.y - downY
+                                val canScrollDown = view.canScrollVertically(1)
+                                val canScrollUp = view.canScrollVertically(-1)
+                                val webConsumes = (dy < 0 && canScrollDown) || (dy > 0 && canScrollUp)
+                                if (!webConsumes) return@setOnTouchListener false
+                            }
+                        }
+                        false
                     }
                     webChromeClient = object : WebChromeClient() {
                         override fun onProgressChanged(view: WebView?, newProgress: Int) {

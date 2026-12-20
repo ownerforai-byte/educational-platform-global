@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.knowledge
 
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -161,7 +162,7 @@ fun KnowledgeScreen(
                 if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open the Knowledge Hub.", onSignIn)
                 else ProgressLockedCard("Knowledge Hub", "Choose a plan with access to open this library.", onGoHome)
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnSubjectGridSkeleton(cardCount = 4)
             state.error != null -> ProgressErrorCard("Knowledge unavailable", state.error.orEmpty()) { refreshKey++ }
             else -> {
                 if (state.fromCache) ProgressOfflineBanner()

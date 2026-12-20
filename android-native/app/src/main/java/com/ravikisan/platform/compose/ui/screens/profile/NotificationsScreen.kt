@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.SocialNotificationDto
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 
 /**
  * Notifications screen — REAL feed (fake→real swap): likes, replies and
@@ -87,10 +88,11 @@ fun NotificationsScreen(
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = onOpenAuth) { Text("Sign in") }
             }
-            state.loading -> Row(
-                modifier = Modifier.fillMaxWidth().padding(24.dp),
-                horizontalArrangement = Arrangement.Center,
-            ) { androidx.compose.material3.CircularProgressIndicator() }
+            state.loading -> RnListCardSkeleton(
+                count = 4,
+                showBottomBar = false,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            )
             state.error != null -> Column(Modifier.padding(24.dp)) {
                 Text(state.error.orEmpty(), color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(8.dp))

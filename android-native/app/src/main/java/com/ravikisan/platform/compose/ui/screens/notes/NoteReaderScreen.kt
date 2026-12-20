@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.core.contract.MobileTopicResourceDto
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.session.SessionManager
@@ -248,11 +249,12 @@ fun NoteReader(
                             onRetry = { extrasViewModel.loadResources(classDir, subjectSlug, unitSlug) },
                             onOpen = { resource ->
                                 when {
-                                    resource.url.startsWith("/") && resource.kind.equals("docx", ignoreCase = true) ->
-                                        onNavigatePath(resource.url)
                                     resource.url.startsWith("/") ->
                                         onNavigatePath(
-                                            "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                                            Routes.webPage(
+                                                "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                                                resource.title,
+                                            ),
                                         )
                                     else -> runCatching {
                                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url)))

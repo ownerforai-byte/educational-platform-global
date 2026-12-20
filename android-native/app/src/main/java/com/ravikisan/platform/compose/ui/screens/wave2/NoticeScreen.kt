@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -52,7 +53,7 @@ fun NoticeScreen(viewModel: NoticeViewModel = androidx.hilt.navigation.compose.h
             )
             Spacer(Modifier.height(8.dp))
         }
-        if (state.loading) { item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } } }
+        if (state.loading) { item { RnListCardSkeleton(count = 4, showLeadingIcon = false, showBottomBar = false) } }
         state.error?.let { item { Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) { Column(Modifier.padding(16.dp)) { Text("Could not load notices"); TextButton(onClick = { viewModel.load() }) { Text("Retry") } } } } }
         items(state.items) { notice ->
             Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {

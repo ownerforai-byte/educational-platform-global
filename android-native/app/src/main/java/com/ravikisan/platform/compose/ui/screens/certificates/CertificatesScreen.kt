@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.certificates
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -315,7 +316,7 @@ fun CertificatesScreen(
             else -> {
                 if (state.fromCache) item { ProgressOfflineBanner() }
                 state.error?.let { item { ProgressErrorCard("Certificates could not load", it, viewModel::refresh) } }
-                if (state.loading) item { CircularProgressIndicator(Modifier.padding(16.dp)) }
+                if (state.loading) item { RnListCardSkeleton(count = 3) }
                 if (!state.loading && state.error == null) {
                     item {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

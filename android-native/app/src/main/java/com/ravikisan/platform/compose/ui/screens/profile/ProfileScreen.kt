@@ -81,6 +81,7 @@ import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import com.ravikisan.platform.compose.ui.screens.profile.local.SubjectMastery
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
@@ -131,6 +132,16 @@ fun ProfileScreen(
     val openEditor: () -> Unit = { onOpenRecord?.invoke() ?: onNavigatePath("/profile/edit") }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
+
+    if (state.loading && state.profileName == null && state.avatarUrl == null) {
+        RnHeroAndCardsSkeleton(
+            cardCount = 3,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp, vertical = 16.dp),
+        )
+        return
+    }
 
     Column(
         Modifier

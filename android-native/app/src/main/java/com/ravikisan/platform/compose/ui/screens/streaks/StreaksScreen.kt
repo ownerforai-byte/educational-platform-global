@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.streaks
 
+import com.ravikisan.platform.compose.ui.components.common.RnStatsAndChartSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -187,7 +188,7 @@ fun StreaksScreen(
         }
 
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnStatsAndChartSkeleton() }
             return@LazyColumn
         }
 

@@ -173,6 +173,28 @@ function repairLostBackslashes(expr: string): string {
     .replace(new RegExp(`[${CTRL}]`, "g"), "");
 }
 
+/** A complete `\begin{env}…\end{env}` block (matrix, aligned, cases, array…). */
+const ENV_BLOCK_RE = /\\begin\{([A-Za-z*]+)\}[\s\S]*?\\end\{\1\}/g;
+
+/**
+ * Collapse double-escaped commands (`\\theta` → `\theta`) OUTSIDE math
+ * environments. Inside one, a double backslash is a row break: collapsing
+ * `\\b_1` to `\b_1` deletes the break and leaves the undefined command `\b`,
+ * which is why every compact matrix (no space after `\\`) rendered as a red
+ * KaTeX error.
+ */
+function collapseDoubleEscapedCommands(input: string): string {
+  const outside = (chunk: string) => chunk.replace(/\\\\([A-Za-z][A-Za-z0-9]*)/g, "\\$1");
+  let out = "";
+  let last = 0;
+  for (const match of input.matchAll(ENV_BLOCK_RE)) {
+    const index = match.index ?? 0;
+    out += outside(input.slice(last, index)) + match[0];
+    last = index + match[0].length;
+  }
+  return out + outside(input.slice(last));
+}
+
 export function normalizeLatexExpression(expression: string): string {
   if (!expression) return expression;
 
@@ -184,7 +206,8 @@ export function normalizeLatexExpression(expression: string): string {
   let result = expression.replace(/\\{3,}(?=[A-Za-z])/g, "\\");
   
   // 2. Collapse double-escaped command names from JSON/export (\\theta → \theta).
-  result = result.replace(/\\\\([A-Za-z][A-Za-z0-9]*)/g, "\\$1");
+  //    Row breaks inside environments are left alone (see the helper).
+  result = collapseDoubleEscapedCommands(result);
   
   // 3. Remove only truly stray backslashes. `\\` pairs (row breaks) are
   // consumed atomically so they are never dissected; commands and non-letter

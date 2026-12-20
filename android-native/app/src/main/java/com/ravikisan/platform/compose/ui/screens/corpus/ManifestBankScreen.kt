@@ -41,6 +41,7 @@ import com.ravikisan.platform.compose.core.contract.MobilePyqFileDto
 import com.ravikisan.platform.compose.core.contract.MobilePyqItemDto
 import com.ravikisan.platform.compose.data.repository.ManifestBankRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
@@ -309,7 +310,7 @@ fun ManifestBankScreen(
                 if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open this bank.", onSignIn)
                 else ProgressLockedCard(title, "Choose a plan with access to continue.", onGoHome)
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnListCardSkeleton(count = 5)
             state.error != null -> ProgressErrorCard("Bank unavailable", state.error ?: "Unknown error") { viewModel.load(reset = true) }
             state.detailTitle != null -> {
                 if (state.fromCache) ProgressOfflineBanner()

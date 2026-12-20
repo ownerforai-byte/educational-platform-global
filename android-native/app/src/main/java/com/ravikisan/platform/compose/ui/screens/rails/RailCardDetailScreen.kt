@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.ui.screens.rails
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -169,18 +170,7 @@ fun RailCardDetail(
 
             if (state.loading && slide == null) {
                 item(key = "loading") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = 24.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        CircularProgressIndicator(Modifier.height(18.dp), strokeWidth = 2.dp)
-                        Text(
-                            "Loading the card…",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    RnHeroAndCardsSkeleton(cardCount = 2, modifier = Modifier.padding(vertical = 8.dp))
                 }
             }
 

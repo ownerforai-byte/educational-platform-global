@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.reportcard
 
+import com.ravikisan.platform.compose.ui.components.common.RnStatsAndChartSkeleton
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -254,7 +255,7 @@ fun ReportCardScreen(
         }
 
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnStatsAndChartSkeleton() }
             return@LazyColumn
         }
 

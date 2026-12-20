@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,7 +67,7 @@ fun LegendScreen(
                 if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open Concept Legends.", onSignIn)
                 else ProgressLockedCard("Concept Legends", "Choose a plan with access to continue.", onGoHome)
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnHeroAndCardsSkeleton(cardCount = 3)
             state.error != null -> ProgressErrorCard("Library unavailable", state.error.orEmpty()) { refreshKey++ }
             subjectKey != null && subject == null -> ProgressErrorCard("Subject not found", "This legend subject is not in the catalog.") { refreshKey++ }
             else -> {

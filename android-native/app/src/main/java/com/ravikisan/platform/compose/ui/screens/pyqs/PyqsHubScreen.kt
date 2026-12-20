@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
@@ -81,7 +82,7 @@ fun PyqsHubScreen(
                     )
                 }
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnSubjectGridSkeleton(cardCount = 4)
             state.error != null -> ProgressErrorCard(
                 "Bank unavailable",
                 state.error ?: "Unable to load the PYQ bank.",

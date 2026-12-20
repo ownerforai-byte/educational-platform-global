@@ -15,6 +15,7 @@ import imageHistoryRouter from "./image-history.controller.js";
 import imageSearchRouter from "./image-search.controller.js";
 import mathRouter from "./math.controller.js";
 import pageAgentRouter from "./page-agent.controller.js";
+import homeGuideRouter from "./home-guide.controller.js";
 import platformGuideRouter from "./platform-guide.controller.js";
 import quadRouter from "./quad.controller.js";
 import quizHistoryRouter from "./quiz-history.controller.js";
@@ -35,6 +36,7 @@ router.use("/enhance", enhanceRouter);
 router.use("/solve-math", mathRouter);
 router.use("/deep-dive", deepDiveRouter);
 router.use("/page-agent", pageAgentRouter);
+router.use("/home-guide", homeGuideRouter);
 router.use("/platform-guide", platformGuideRouter);
 router.use("/curate-notes", curateNotesRouter);
 // Owner-only four-model comparison desk — mounted before the default chat

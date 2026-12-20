@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
+import com.ravikisan.platform.compose.ui.components.common.RnFlashcardSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,7 +60,7 @@ fun ChapterPostPanel(
             modifier = modifier.fillMaxSize().padding(24.dp),
             contentAlignment = Alignment.Center,
         ) {
-            CircularProgressIndicator()
+            RnFlashcardSkeleton()
         }
         state.error != null -> Box(
             modifier = modifier.fillMaxSize().padding(16.dp),

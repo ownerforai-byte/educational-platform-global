@@ -9,12 +9,16 @@ import com.ravikisan.platform.compose.core.logic.daysUntilExam
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
+import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
+import com.ravikisan.platform.compose.data.repository.ClusterEProfileEditRepository
 import com.ravikisan.platform.compose.data.repository.ProgressRepository
 import com.ravikisan.platform.compose.data.repository.ProgressSummaryLite
 import com.ravikisan.platform.compose.data.repository.RecentUnit
 import com.ravikisan.platform.compose.data.repository.RecentUnitsStore
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.data.repository.summarizeProgress
+import com.ravikisan.platform.compose.ui.screens.achievements.local.ScholarLevelInfo
+import com.ravikisan.platform.compose.ui.screens.achievements.local.calculateScholarLevel
 import com.ravikisan.platform.compose.ui.screens.streaks.local.StreakStore
 import com.ravikisan.platform.compose.ui.screens.streaks.local.streakFromRaw
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -61,6 +65,9 @@ data class HomeUiState(
     val streak: Int = 0,
     /** Days to the goal exam date, null when no goal is set. */
     val examDays: Int? = null,
+    val avatarUrl: String? = null,
+    val sparks: Int = 0,
+    val level: ScholarLevelInfo = calculateScholarLevel(0),
 )
 
 @HiltViewModel
@@ -70,6 +77,8 @@ class HomeViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val recents: RecentUnitsStore,
     private val progressRepository: ProgressRepository,
+    private val profileRepository: ClusterEProfileEditRepository,
+    private val creditsRepository: ClusterECreditsRepository,
     private val streakStore: StreakStore,
     private val goalsStore: GoalsStore,
     private val fcmRegistrar: FcmRegistrar,
@@ -172,13 +181,38 @@ class HomeViewModel @Inject constructor(
             }
         }
 
+        val summary = entries?.let { summarizeProgress(it) }
+        val completed = summary?.completed ?: 0
+        val currentUser = _state.value.user
+        val initialSparks = currentUser?.credits ?: _state.value.sparks
         _state.value = _state.value.copy(
             streak = streak,
             examDays = examDays,
-            summary = entries?.let { summarizeProgress(it) },
+            summary = summary,
             nextTopicTitle = next?.topic?.title ?: next?.topicSlug,
             nextUnitId = nextUnitId,
+            sparks = initialSparks,
+            level = calculateScholarLevel(completed, initialSparks),
         )
+
+        if (currentUser != null) {
+            val freshAvatar = runCatching { profileRepository.loadProfile() }.getOrNull()
+                ?.getOrNull()?.profile?.avatarUrl?.takeIf { it.isNotBlank() }
+            val freshSparks = runCatching { creditsRepository.loadCredits() }.getOrNull()
+                ?.getOrNull()?.info?.credits
+            val resolvedSparks = freshSparks ?: initialSparks
+            _state.value = _state.value.copy(
+                avatarUrl = freshAvatar ?: _state.value.avatarUrl,
+                sparks = resolvedSparks,
+                level = calculateScholarLevel(completed, resolvedSparks),
+            )
+        } else {
+            _state.value = _state.value.copy(
+                avatarUrl = null,
+                sparks = 0,
+                level = calculateScholarLevel(0, 0),
+            )
+        }
     }
 
     fun dismissError() {

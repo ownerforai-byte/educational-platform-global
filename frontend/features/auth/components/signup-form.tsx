@@ -136,7 +136,18 @@ export function SignupForm() {
       <PasswordStrength password={password} />
 
       {referralOpen ? (
-        <ReferralField value={referralCode} onChange={setReferralCode} mode="signup" />
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-end">
+            <button
+              type="button"
+              onClick={() => setReferralOpen(false)}
+              className="rounded text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
+            >
+              Hide referral code
+            </button>
+          </div>
+          <ReferralField value={referralCode} onChange={setReferralCode} mode="signup" />
+        </div>
       ) : (
         <button
           type="button"
@@ -144,7 +155,9 @@ export function SignupForm() {
           className="flex items-center gap-1.5 rounded text-xs font-semibold text-[#D2223D] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
         >
           <Gift className="h-3.5 w-3.5" />
-          Have a referral code?
+          {referralCode.trim()
+            ? `Referral code added (${referralCode.trim()}) · Edit`
+            : "Have a referral code?"}
         </button>
       )}
 

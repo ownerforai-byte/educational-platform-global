@@ -92,6 +92,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
+import com.ravikisan.platform.compose.ui.components.common.rememberRnShimmerBrush
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.CommunityCommentDto
@@ -622,8 +624,8 @@ private fun CommentsBottomSheet(
                 )
             }
             if (state.commentsLoading) {
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    RnListCardSkeleton(count = 3, showBottomBar = false)
                 }
             } else {
                 LazyColumn(
@@ -1219,25 +1221,7 @@ private fun FeedActionPill(
 }
 
 @Composable
-private fun rememberShimmerBrush(): Brush {
-    val base = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-    val highlight = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.22f)
-    val transition = rememberInfiniteTransition(label = "community-shimmer")
-    val shift by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 900f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1100, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmer-offset",
-    )
-    return Brush.linearGradient(
-        colors = listOf(base, highlight, base),
-        start = Offset(shift - 300f, 0f),
-        end = Offset(shift, 220f),
-    )
-}
+private fun rememberShimmerBrush(): Brush = rememberRnShimmerBrush(label = "community-shimmer")
 
 /** 3-card structural shimmer skeleton displayed immediately while the feed loads. */
 @Composable
@@ -1283,7 +1267,7 @@ private val LEGACY_VIBE_PHOTO_MAP = mapOf(
 
 /**
  * Rewrite relative markdown image URLs, upgrade legacy cartoon scenic SVGs
- * (`/community/vibes/*.svg`) to real high-res photography, and sanitize any
+ * (`/community/vibes/name.svg`) to real high-res photography, and sanitize any
  * historical dev placeholder caption (`GOOGLE_CSE_API_KEY`).
  */
 private fun sanitizePostBody(body: String, webOrigin: String, title: String = ""): String {

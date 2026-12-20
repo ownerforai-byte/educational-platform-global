@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import android.content.Intent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -83,7 +84,7 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnHeroAndCardsSkeleton(cardCount = 2) }
         }
         state.error?.let { err ->
             item {

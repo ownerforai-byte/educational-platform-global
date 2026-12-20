@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.mindmap
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
+import com.ravikisan.platform.compose.ui.components.common.RnFlashcardSkeleton
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -145,7 +147,7 @@ fun MindmapScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                 SectionKicker("${MindmapViewModel.SUBJECTS.firstOrNull { it.slug == state.activeSubject }?.name.orEmpty()} · ${state.units.size} units")
-                if (state.catalogLoading) CircularProgressIndicator()
+                if (state.catalogLoading) RnListCardSkeleton(count = 3, showBottomBar = false)
             }
             OutlinedTextField(
                 value = state.unitSearch,
@@ -180,7 +182,7 @@ fun MindmapScreen(
         }
 
         if (state.mapLoading) {
-            item { Box(Modifier.fillMaxWidth().padding(28.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnFlashcardSkeleton(modifier = Modifier.padding(vertical = 8.dp)) }
         }
 
         if (state.tree != null) {

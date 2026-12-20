@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.practical
 
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -116,7 +117,7 @@ fun PracticalScreen(
                     ProgressLockedCard("Practical Manuals", "Choose a plan with access to continue.", onGoHome)
                 }
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnHeroAndCardsSkeleton(cardCount = 3)
             state.error != null -> ProgressErrorCard("Library unavailable", state.error ?: "Unknown error") { refreshKey++ }
             bundledSubjects.isNotEmpty() -> {
                 // Offline-first: the whole practical corpus ships in the APK, so

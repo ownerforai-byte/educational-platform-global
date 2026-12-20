@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.downloads
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -126,7 +127,7 @@ fun DownloadsScreen(
         when {
             state.unitsError != null -> EmptyCard(state.unitsError ?: "")
             state.loadingPack -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(Modifier.padding(end = 8.dp))
+                RnListCardSkeleton(count = 3)
                 Text("Preparing pack…", style = MaterialTheme.typography.bodySmall)
             }
             state.packUnavailable || state.packCount == 0 -> PackComingSoon(onOpenPyqBank)

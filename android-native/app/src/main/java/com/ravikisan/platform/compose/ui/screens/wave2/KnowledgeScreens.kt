@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -86,7 +88,7 @@ fun KnowledgeHubScreen(
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnSubjectGridSkeleton(cardCount = 4) }
         }
         state.error?.let { err ->
             item {
@@ -139,7 +141,7 @@ fun KnowledgeTopicScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnHeroAndCardsSkeleton(cardCount = 3) }
         }
         state.error?.let { err ->
             item {

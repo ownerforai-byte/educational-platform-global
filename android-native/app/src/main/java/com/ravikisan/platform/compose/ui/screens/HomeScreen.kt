@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -27,6 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -51,12 +55,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,6 +75,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
 import com.ravikisan.platform.compose.core.contract.MobileSubjectDto
 import com.ravikisan.platform.compose.data.repository.ProgressSummaryLite
+import com.ravikisan.platform.compose.ui.components.common.RnLoadingReveal
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
+import com.ravikisan.platform.compose.ui.components.home.AutoHidingMascotFab
+import com.ravikisan.platform.compose.ui.components.home.HOME_HERO_EXPANDED_HEIGHT
+import com.ravikisan.platform.compose.ui.components.home.HomeCollapsibleHeroHeader
+import com.ravikisan.platform.compose.ui.components.home.HomeGuideWidget
+import com.ravikisan.platform.compose.ui.components.home.rememberHomeScrollState
+import kotlinx.coroutines.launch
 import com.ravikisan.platform.compose.ui.components.shell.QuickLink
 import com.ravikisan.platform.compose.ui.components.shell.QUICK_LINKS
 import com.ravikisan.platform.compose.ui.components.shell.Spotlight
@@ -114,10 +131,17 @@ fun HomeScreen(
     onOpenRoute: (webHref: String) -> Unit = {},
     /** Opens ONE home-rail card in the full native reader, by its corpus path. */
     onOpenRailCard: (corpusPath: String) -> Unit = onOpenRoute,
+    unreadCount: Int = 0,
+    onOpenNotifications: () -> Unit = {},
+    onOpenProfile: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val access = state.access
+    val homeScrollState = rememberHomeScrollState()
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    var guideFocusSignal by remember { mutableIntStateOf(0) }
 
     // Dedicated callbacks stay wired for the destinations they own; every other
     // registry href falls through to the shell's href resolver.
@@ -141,229 +165,255 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) { viewModel.refresh() }
 
-    AnimatedContent(
-        targetState = access,
-        transitionSpec = {
-            fadeIn(animationSpec = tween(380)) togetherWith fadeOut(animationSpec = tween(280))
-        },
-        label = "homeAccessTransition",
-    ) { currentAccess ->
-    if (currentAccess == StudyAccessLevel.GUEST) {
-        PublicSimpleWelcome(onOpenAuth = onOpenAuth)
-        return@AnimatedContent
-    }
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
-    if (currentAccess == StudyAccessLevel.MEMBER) {
-        MemberSimpleWelcome(
-            displayName = state.user?.fullName,
-            onGoCommunity = onOpenCommunity,
-        )
-        return@AnimatedContent
-    }
-
-    // Continue target: the journey's in-progress topic first (website rule),
-    // then the device-local recent for a signed-out viewer.
-    val continueUnitId = state.nextUnitId ?: state.recents.firstOrNull()?.id
-    val onContinue: () -> Unit = {
-        if (continueUnitId != null) onOpenUnit(continueUnitId) else onOpenLearn()
-    }
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .nestedScroll(homeScrollState.nestedScrollConnection),
     ) {
-        // Guest header - only show for GUEST access level
-        if (access == StudyAccessLevel.GUEST) {
-            item {
-                GuestHeader(
-                    onOpenSearch = onOpenSearch,
-                    onOpenAuth = onOpenAuth,
-                )
+        AnimatedContent(
+            targetState = access,
+            transitionSpec = {
+                fadeIn(animationSpec = tween(380)) togetherWith fadeOut(animationSpec = tween(280))
+            },
+            label = "homeAccessTransition",
+        ) { currentAccess ->
+            // Continue target: the journey's in-progress topic first (website rule),
+            // then the device-local recent for a signed-out viewer.
+            val continueUnitId = state.nextUnitId ?: state.recents.firstOrNull()?.id
+            val onContinue: () -> Unit = {
+                if (continueUnitId != null) onOpenUnit(continueUnitId) else onOpenLearn()
             }
-        }
 
-        // Hide the signed-in desk cards (TierHero, DeskPulse, SyllabusCoverageBar) for guests
-        if (access != StudyAccessLevel.GUEST) {
-            state.summary?.let { summary ->
-                item {
-                    SyllabusCoverageBar(
-                        summary = summary,
-                        onContinue = onContinue,
-                    )
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = HOME_HERO_EXPANDED_HEIGHT + statusBarTop + 16.dp,
+                    bottom = 104.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
+            ) {
+                if (currentAccess == StudyAccessLevel.GUEST) {
+                    item {
+                        PublicSimpleWelcomeCard(onOpenAuth = onOpenAuth)
+                    }
+                    // Public & Member ONLY: NVIDIA NIM Platform Guide assistant widget
+                    item {
+                        HomeGuideWidget(
+                            audience = "public",
+                            focusSignal = guideFocusSignal,
+                        )
+                    }
+                } else if (currentAccess == StudyAccessLevel.MEMBER) {
+                    item {
+                        MemberSimpleWelcomeCard(
+                            displayName = state.user?.fullName,
+                            onGoCommunity = onOpenCommunity,
+                        )
+                    }
+                    // Public & Member ONLY: NVIDIA NIM Platform Guide assistant widget
+                    item {
+                        HomeGuideWidget(
+                            audience = "member",
+                            focusSignal = guideFocusSignal,
+                        )
+                    }
+                } else {
+                    state.summary?.let { summary ->
+                        item {
+                            SyllabusCoverageBar(
+                                summary = summary,
+                                onContinue = onContinue,
+                            )
+                        }
+                    }
+
+                    item {
+                        DeskPulse(
+                            state = state,
+                            onContinue = onContinue,
+                            onOpenRoute = open,
+                        )
+                    }
+
+                    item { QuickLinksRail(access = currentAccess, onOpenRoute = open) }
+
+                    item { SpotlightRow(spotlights = spotlightsFor(currentAccess), onOpenRoute = open) }
+
+                    item { OpenSectionsRail(access = currentAccess, onOpenRoute = open) }
+
+                    item {
+                        SubjectsRail(
+                            classes = state.classes,
+                            loading = state.loading && state.classes.isEmpty(),
+                            error = state.error,
+                            fromCache = state.fromCache,
+                            onRetry = viewModel::refresh,
+                            onOpenLearn = onOpenLearn,
+                            onOpenRoute = open,
+                        )
+                    }
+
+                    // Owner-only continuous subject rails matching `/home/owner`.
+                    if (currentAccess == StudyAccessLevel.OWNER) {
+                        item {
+                            com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
+                                onNavigatePath = open,
+                                onOpenCard = onOpenRailCard,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
+                    }
                 }
             }
-
-            item {
-                TierHero(
-                    state = state,
-                    onOpenAuth = onOpenAuth,
-                )
-            }
-
-            item {
-                DeskPulse(
-                    state = state,
-                    onContinue = onContinue,
-                    onOpenRoute = open,
-                )
-            }
         }
 
-        item { QuickLinksRail(access = access, onOpenRoute = open) }
+        // Scroll-linked collapsible teal hero header pinned to top of Home
+        HomeCollapsibleHeroHeader(
+            scrollState = homeScrollState,
+            fullName = state.user?.fullName,
+            email = state.user?.email,
+            avatarUrl = state.avatarUrl,
+            level = state.level,
+            sparks = state.sparks,
+            unreadCount = unreadCount,
+            isSignedIn = state.user != null,
+            onOpenProfile = onOpenProfile,
+            onOpenNotifications = onOpenNotifications,
+            onOpenAuth = onOpenAuth,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
 
-        item { SpotlightRow(spotlights = spotlightsFor(access), onOpenRoute = open) }
-
-        item { OpenSectionsRail(access = access, onOpenRoute = open) }
-
-        item {
-            SubjectsRail(
-                classes = state.classes,
-                loading = state.loading && state.classes.isEmpty(),
-                error = state.error,
-                fromCache = state.fromCache,
-                onRetry = viewModel::refresh,
-                onOpenLearn = onOpenLearn,
-                onOpenRoute = open,
-            )
-        }
-
-        // The website's six continuous subject rails (knowledge cards streamed
-        // per subject, with pause/play and swipe held exactly like the web).
-        // Owner-only, matching the web: only `/home/owner` renders them.
-        if (currentAccess == StudyAccessLevel.OWNER) {
-            item {
-                com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
-                    onNavigatePath = open,
-                    // A streamed card is a preview; the reader gets the whole card.
-                    onOpenCard = onOpenRailCard,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-        }
-    }
+        // Auto-hiding circular mascot FAB above bottom navigation bar
+        AutoHidingMascotFab(
+            visible = homeScrollState.fabVisible,
+            contentDescription = if (access == StudyAccessLevel.GUEST || access == StudyAccessLevel.MEMBER) {
+                "Ask Platform Guide"
+            } else {
+                "Open Veer AI"
+            },
+            onClick = {
+                if (access == StudyAccessLevel.GUEST || access == StudyAccessLevel.MEMBER) {
+                    coroutineScope.launch {
+                        listState.animateScrollToItem(1)
+                        guideFocusSignal += 1
+                    }
+                } else {
+                    onOpenAiTutor()
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomEnd),
+        )
     }
 }
 
 @Composable
-private fun PublicSimpleWelcome(onOpenAuth: () -> Unit) {
+private fun PublicSimpleWelcomeCard(onOpenAuth: () -> Unit) {
     val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
     val vibrant = palette.isHeroVibrant
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(24.dp)
     val fg = if (vibrant) Color.White else colors.onSurface
     val mutedFg = if (vibrant) Color.White.copy(alpha = 0.86f) else colors.onSurfaceVariant
     val border = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
 
-    Column(
+    Box(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 28.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
+                else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
+            )
+            .border(1.dp, border, shape)
+            .padding(22.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .background(
-                    if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
-                    else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
-                )
-                .border(1.dp, border, shape)
-                .padding(24.dp),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = "Welcome",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = fg,
-                )
-                Text(
-                    text = "Every great journey begins with a single step. Stay curious and keep growing.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = mutedFg,
-                )
-                Spacer(Modifier.height(4.dp))
-                Button(
-                    onClick = onOpenAuth,
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (vibrant) Color.White else colors.primary,
-                        contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
-                    ),
-                ) {
-                    Text("Sign in", fontWeight = FontWeight.Bold)
-                }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                text = "Welcome",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = fg,
+            )
+            Text(
+                text = "Every great journey begins with a single step. Stay curious and keep growing.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = mutedFg,
+            )
+            Spacer(Modifier.height(2.dp))
+            Button(
+                onClick = onOpenAuth,
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (vibrant) Color.White else colors.primary,
+                    contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
+                ),
+            ) {
+                Text("Sign in", fontWeight = FontWeight.Bold)
             }
         }
     }
 }
 
 @Composable
-private fun MemberSimpleWelcome(
+private fun MemberSimpleWelcomeCard(
     displayName: String?,
     onGoCommunity: () -> Unit,
 ) {
     val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
     val vibrant = palette.isHeroVibrant
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(24.dp)
     val fg = if (vibrant) Color.White else colors.onSurface
     val mutedFg = if (vibrant) Color.White.copy(alpha = 0.86f) else colors.onSurfaceVariant
     val border = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
     val greeting = displayName?.trim()?.takeIf { it.isNotEmpty() }?.let { "Welcome, $it" } ?: "Welcome"
 
-    Column(
+    Box(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 28.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
+                else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
+            )
+            .border(1.dp, border, shape)
+            .padding(22.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .background(
-                    if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
-                    else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
-                )
-                .border(1.dp, border, shape)
-                .padding(24.dp),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Text(
+                text = greeting,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = fg,
+            )
+            Text(
+                text = "Will be available here soon",
+                style = MaterialTheme.typography.bodyLarge,
+                color = mutedFg,
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Text(
-                    text = greeting,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = fg,
-                )
-                Text(
-                    text = "Will be available here soon",
-                    style = MaterialTheme.typography.bodyLarge,
+                    text = "Community",
+                    style = MaterialTheme.typography.bodyMedium,
                     color = mutedFg,
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                Button(
+                    onClick = onGoCommunity,
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (vibrant) Color.White else colors.primary,
+                        contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
+                    ),
                 ) {
-                    Text(
-                        text = "Community",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = mutedFg,
-                    )
-                    Button(
-                        onClick = onGoCommunity,
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (vibrant) Color.White else colors.primary,
-                            contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
-                        ),
-                    ) {
-                        Text("Go", fontWeight = FontWeight.Bold)
-                    }
+                    Text("Go", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1064,40 +1114,39 @@ private fun SubjectsRail(
         }
         Spacer(Modifier.height(12.dp))
 
-        when {
-            loading -> Row(
-                modifier = Modifier.fillMaxWidth().padding(24.dp),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                CircularProgressIndicator()
-            }
-            error != null && classes.isEmpty() -> ErrorCard(message = error, onRetry = onRetry)
-            else -> {
-                if (fromCache) {
-                    Spacer(Modifier.height(4.dp))
-                    OfflineLine()
-                    Spacer(Modifier.height(8.dp))
-                }
-                val rows = classes.flatMap { klass ->
-                    klass.subjects.map { subject -> klass to subject }
-                }
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items(rows, key = { (klass, subject) -> "${klass.id}-${subject.id}" }) { (klass, subject) ->
-                        SubjectCard(
-                            klass = klass,
-                            subject = subject,
-                            onOpenRoute = onOpenRoute,
-                        )
+        RnLoadingReveal(
+            loading = loading,
+            skeleton = { RnSubjectGridSkeleton(cardCount = 4) },
+        ) {
+            if (error != null && classes.isEmpty()) {
+                ErrorCard(message = error, onRetry = onRetry)
+            } else {
+                Column {
+                    if (fromCache) {
+                        Spacer(Modifier.height(4.dp))
+                        OfflineLine()
+                        Spacer(Modifier.height(8.dp))
                     }
-                    if (rows.isEmpty()) {
-                        item {
-                            Column {
-                                Text(
-                                    text = "No subjects are cached yet — sync the syllabus to fill this rail.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.onSurfaceVariant,
-                                )
-                                Spacer(Modifier.height(6.dp))
+                    val rows = classes.flatMap { klass ->
+                        klass.subjects.map { subject -> klass to subject }
+                    }
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        items(rows, key = { (klass, subject) -> "${klass.id}-${subject.id}" }) { (klass, subject) ->
+                            SubjectCard(
+                                klass = klass,
+                                subject = subject,
+                                onOpenRoute = onOpenRoute,
+                            )
+                        }
+                        if (rows.isEmpty()) {
+                            item {
+                                Column {
+                                    Text(
+                                        text = "No subjects are cached yet — sync the syllabus to fill this rail.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant,
+                                    )
+                                    Spacer(Modifier.height(6.dp))
                                 Text(
                                     text = "Open Learn →",
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
@@ -1110,6 +1159,7 @@ private fun SubjectsRail(
                             }
                         }
                     }
+                }
                 }
             }
         }

@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.core.logic.ResultKind
 import com.ravikisan.platform.compose.core.logic.SearchResult
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 
@@ -224,13 +225,27 @@ private fun SearchFeatureCard(title: String, subtitle: String, modifier: Modifie
 
 @Composable
 private fun SearchStatus(title: String, message: String, loading: Boolean = false) {
+    if (loading) {
+        Column(
+            Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            RnListCardSkeleton(count = 4, showBottomBar = false)
+        }
+        return
+    }
     Card(Modifier.fillMaxWidth(), shape = RnShapes.xl, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(
             Modifier.fillMaxWidth().padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            if (loading) CircularProgressIndicator()
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

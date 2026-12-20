@@ -1,5 +1,6 @@
 ﻿package com.ravikisan.platform.compose.ui.screens.pyqs
 
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -80,7 +81,7 @@ fun PyqSubjectScreen(
                     )
                 }
             }
-            state.loading -> CircularProgressIndicator()
+            state.loading -> RnListCardSkeleton(count = 5)
             state.error != null -> ProgressErrorCard(
                 "Bank unavailable",
                 state.error ?: "Unable to load this subject bank.",

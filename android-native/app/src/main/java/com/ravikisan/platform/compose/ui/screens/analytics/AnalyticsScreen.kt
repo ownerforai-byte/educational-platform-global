@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.analytics
 
+import com.ravikisan.platform.compose.ui.components.common.RnStatsAndChartSkeleton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -350,7 +351,7 @@ fun AnalyticsScreen(
         }
         if (state.fromCache) item { ProgressOfflineBanner() }
         state.error?.let { item { ProgressErrorCard("Analytics could not load", it, viewModel::refresh) } }
-        if (state.loading) item { CircularProgressIndicator(Modifier.padding(16.dp)) }
+        if (state.loading) item { RnStatsAndChartSkeleton() }
         if (!state.loading && state.error == null) {
             val daily = dailyStudyActivity(state.rows, state.entries, today = LocalDate.now(ZoneOffset.UTC))
             item {

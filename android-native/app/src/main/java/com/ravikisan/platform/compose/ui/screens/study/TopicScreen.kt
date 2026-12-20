@@ -75,6 +75,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.screens.ai.AiHistorySessions
 import com.ravikisan.platform.compose.ui.screens.study.ChapterPostPanel
@@ -91,6 +92,7 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.entranceQuestionsFor
 import com.ravikisan.platform.compose.ui.screens.journal.JournalSyncViewModel
 import com.ravikisan.platform.compose.ui.components.reader.MathText
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
 import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
@@ -414,12 +416,12 @@ private fun DetailsTab(
             )
         }
 
-        state.loading -> Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            CircularProgressIndicator()
-        }
+        state.loading -> RnHeroAndCardsSkeleton(
+            cardCount = 4,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+        )
 
         // The bundled corpus before the website: the web embed below is only a
         // last resort, and a missing web page shows as "Page not found".
@@ -885,11 +887,12 @@ private fun ResourcesTab(
     }
     val openResource: (TopicResource) -> Unit = { resource ->
         when {
-            resource.url.startsWith("/") && resource.kind.equals("docx", ignoreCase = true) ->
-                onNavigatePath(resource.url)
             resource.url.startsWith("/") ->
                 onNavigatePath(
-                    "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                    Routes.webPage(
+                        "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                        resource.title,
+                    ),
                 )
             else -> runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url)))

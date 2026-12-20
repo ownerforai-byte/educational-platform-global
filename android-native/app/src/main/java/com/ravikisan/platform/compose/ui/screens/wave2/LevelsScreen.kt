@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -57,7 +58,7 @@ fun LevelsScreen(viewModel: LevelsViewModel = androidx.hilt.navigation.compose.h
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnSubjectGridSkeleton(cardCount = 4) }
         }
         state.error?.let { err ->
             item {

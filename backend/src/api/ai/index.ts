@@ -12,6 +12,7 @@ export * from "./image-facts.controller.js";
 export * from "./image-history.controller.js";
 export * from "./image-search.controller.js";
 export * from "./math.controller.js";
+export * from "./home-guide.controller.js";
 export * from "./platform-guide.controller.js";
 export * from "./quiz-history.controller.js";
 export * from "./ai.routes.js";

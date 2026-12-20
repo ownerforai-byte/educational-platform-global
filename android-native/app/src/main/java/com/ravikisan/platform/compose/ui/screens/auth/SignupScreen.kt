@@ -2,6 +2,11 @@ package com.ravikisan.platform.compose.ui.screens.auth
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,6 +34,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Person
@@ -380,22 +386,65 @@ fun SignupScreen(
 
                 PasswordStrength(password)
 
-                if (referralOpen) {
-                    OutlinedTextField(
-                        value = referralCode,
-                        onValueChange = { referralCode = it.trim().uppercase().filter(Char::isLetterOrDigit).take(32) },
-                        placeholder = { Text("Referral code (optional)", color = mutedInk) },
-                        leadingIcon = { Icon(Icons.Filled.Gift, contentDescription = null, tint = mutedInk) },
-                        supportingText = { Text("You and your friend each get 100 sparks.") },
-                        singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
-                        colors = fieldColors,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                AnimatedVisibility(
+                    visible = referralOpen,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                    )
-                } else {
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = "Referral code (optional)",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = darkInk,
+                            )
+                            Text(
+                                text = "Hide",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = mutedInk,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { referralOpen = false }
+                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                            )
+                        }
+                        OutlinedTextField(
+                            value = referralCode,
+                            onValueChange = { referralCode = it.trim().uppercase().filter(Char::isLetterOrDigit).take(32) },
+                            placeholder = { Text("Enter your friend's code", color = mutedInk) },
+                            leadingIcon = { Icon(Icons.Filled.Gift, contentDescription = null, tint = mutedInk) },
+                            trailingIcon = if (referralCode.isNotEmpty()) {
+                                {
+                                    IconButton(onClick = { referralCode = "" }) {
+                                        Icon(Icons.Filled.Close, contentDescription = "Clear referral code", tint = mutedInk)
+                                    }
+                                }
+                            } else null,
+                            supportingText = { Text("You and your friend each get 100 sparks.") },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = fieldColors,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+                if (!referralOpen) {
                     Text(
-                        text = "Have a referral code?",
+                        text = if (referralCode.isNotBlank()) {
+                            "Referral code added ($referralCode) · Edit"
+                        } else {
+                            "Have a referral code?"
+                        },
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = brandTeal,

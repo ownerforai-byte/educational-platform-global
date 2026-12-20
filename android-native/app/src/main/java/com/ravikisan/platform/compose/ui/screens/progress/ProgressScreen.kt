@@ -43,6 +43,7 @@ import com.ravikisan.platform.compose.data.repository.ProgressGroupLite
 import com.ravikisan.platform.compose.data.repository.ProgressRepository
 import com.ravikisan.platform.compose.data.repository.ProgressSummaryLite
 import com.ravikisan.platform.compose.data.repository.groupProgress
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.data.repository.summarizeProgress
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -255,7 +256,7 @@ fun ProgressScreen(
         }
 
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnListCardSkeleton(count = 4) }
             return@LazyColumn
         }
         if (state.needsSignIn) {

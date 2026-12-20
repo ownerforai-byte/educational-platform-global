@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.knowledge
 
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -146,7 +147,7 @@ fun LessonsScreen(
                 if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open the Lessons Library.", onSignIn)
                 else ProgressLockedCard("Lessons Library", "Choose a plan with access to open full chapter lessons.", onGoHome)
             }
-            state.loading || state.detailLoading -> CircularProgressIndicator()
+            state.loading || state.detailLoading -> RnHeroAndCardsSkeleton(cardCount = 3)
             state.error != null -> ProgressErrorCard("Lessons unavailable", state.error.orEmpty()) { refreshKey++ }
             slug != null -> {
                 val lesson = state.lesson

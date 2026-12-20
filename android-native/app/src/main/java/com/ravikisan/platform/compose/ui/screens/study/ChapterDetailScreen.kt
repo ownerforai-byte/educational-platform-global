@@ -34,6 +34,7 @@ import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.data.local.JournalEntry
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
 
 private data class ChapterTopicItem(
@@ -158,14 +160,13 @@ fun ChapterDetailScreen(
         },
     ) { innerPadding ->
         when {
-            state.unitsLoading -> Box(
+            state.unitsLoading -> RnHeroAndCardsSkeleton(
+                cardCount = 4,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator()
-            }
+                    .padding(innerPadding)
+                    .padding(16.dp),
+            )
 
             unit == null -> Column(
                 modifier = Modifier
@@ -373,11 +374,17 @@ fun ChapterDetailScreen(
                                             onOpen = { url ->
                                                 // Site-relative documents open through the in-app web
                                                 // PDF viewer (the same route TopicScreen's Resources
-                                                // tab uses); external Drive links open in the system
-                                                // handler.
-                                                if (url.startsWith("/")) {
+                                                // tab uses) with the CHAPTER name above them;
+                                                // external links open in the system handler.
+                                                val route = Routes.documentViewer(url, displayTitle)
+                                                if (route != null) {
+                                                    onNavigatePath(route)
+                                                } else if (url.startsWith("/")) {
                                                     onNavigatePath(
-                                                        "/web-page?path=${Uri.encode("/pdfs/read?src=${Uri.encode(url)}&title=${Uri.encode(displayTitle)}")}",
+                                                        Routes.webPage(
+                                                            "/pdfs/read?src=${Uri.encode(url)}&title=${Uri.encode(displayTitle)}",
+                                                            displayTitle,
+                                                        ),
                                                     )
                                                 } else {
                                                     runCatching {

@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.components.common.RnStatsAndChartSkeleton
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.tabular
@@ -340,7 +341,7 @@ fun DashboardScreen(
         }
 
         if (state.loading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            item { RnStatsAndChartSkeleton() }
             return@LazyColumn
         }
 

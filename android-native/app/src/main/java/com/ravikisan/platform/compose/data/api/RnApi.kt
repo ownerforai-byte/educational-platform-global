@@ -77,6 +77,12 @@ interface RnApi {
     @POST("api/auth/reset-password")
     suspend fun resetPassword(@Body body: ResetPasswordRequest): Response<ResetPasswordResponse>
 
+    /** `POST /api/ai/home-guide` — NVIDIA NIM public & member home platform guide. */
+    @POST("api/ai/home-guide")
+    suspend fun askHomeGuide(@Body body: HomeGuideRequest): Response<HomeGuideResponse> {
+        throw UnsupportedOperationException("Retrofit proxy must implement askHomeGuide")
+    }
+
     /** `GET /api/mobile/syllabus` — class → subject tree (mobile-v1, CDN-cached). */
     @GET("api/mobile/syllabus")
     suspend fun mobileSyllabus(): Response<MobileSyllabusResponse>
@@ -489,6 +495,27 @@ data class UserStateRecordDto(
     val payload: kotlinx.serialization.json.JsonElement? = null,
     val version: Int? = null,
     val updatedAt: String? = null,
+)
+
+@kotlinx.serialization.Serializable
+data class HomeGuideTurnDto(
+    val role: String,
+    val content: String,
+)
+
+@kotlinx.serialization.Serializable
+data class HomeGuideRequest(
+    val message: String,
+    val audience: String? = null,
+    val history: List<HomeGuideTurnDto> = emptyList(),
+)
+
+@kotlinx.serialization.Serializable
+data class HomeGuideResponse(
+    val reply: String? = null,
+    val source: String? = null,
+    val error: String? = null,
+    val message: String? = null,
 )
 
 @kotlinx.serialization.Serializable

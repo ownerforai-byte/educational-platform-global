@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.bookmarks
 
 import androidx.compose.foundation.background
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -440,10 +441,7 @@ fun BookmarksScreen(
                 if (state.nextCursor != null) {
                     item(key = "load-more") {
                         if (state.loadingMore) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(12.dp),
-                                horizontalArrangement = Arrangement.Center,
-                            ) { CircularProgressIndicator(Modifier.size(20.dp)) }
+                            RnListCardSkeleton(count = 2, showBottomBar = false)
                         } else {
                             Button(
                                 onClick = viewModel::loadMore,

@@ -66,6 +66,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
+import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.web.DirectStreamWebBlock
 import com.ravikisan.platform.compose.ui.theme.subjectVisual
@@ -552,10 +555,16 @@ private fun SubjectHubSurface(
     val context = LocalContext.current
     val openBookFullScreen: (MobileBookEntry) -> Unit = { book ->
         if (book.url.startsWith("/")) {
-            val encodedSrc = android.net.Uri.encode(book.url)
-            val encodedTitle = android.net.Uri.encode(book.title)
-            val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
-            onNavigatePath("/web-page?path=" + android.net.Uri.encode(viewerPath))
+            // In-app web viewer with the document (chapter) name above it.
+            val route = Routes.documentViewer(book.url, book.title)
+            if (route != null) {
+                onNavigatePath(route)
+            } else {
+                val encodedSrc = android.net.Uri.encode(book.url)
+                val encodedTitle = android.net.Uri.encode(book.title)
+                val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
+                onNavigatePath(Routes.webPage(viewerPath, book.title))
+            }
         } else {
             runCatching {
                 context.startActivity(
@@ -809,6 +818,16 @@ private fun DirectStreamBookCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
+            // Chapter name above the reader, per the app's document-open rule.
+            if (unitTitle != SUBJECT_REFERENCE_GROUP && unitTitle.isNotBlank()) {
+                Text(
+                    text = unitTitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             val meta = listOfNotNull(
                 book.kind.ifBlank { null },
                 book.source.ifBlank { null },
@@ -1688,10 +1707,16 @@ private fun CurriculumCard(
 
 @Composable
 private fun LoadingMessage(message: String = "Loading curriculum…") {
-    Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        CircularProgressIndicator()
-        Spacer(Modifier.width(12.dp))
-        Text(message, style = MaterialTheme.typography.bodyMedium)
+    val isGrid = message.contains("subject", ignoreCase = true) || message.contains("curriculum", ignoreCase = true)
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (isGrid) {
+            RnSubjectGridSkeleton(cardCount = 4)
+        } else {
+            RnListCardSkeleton(count = 5)
+        }
     }
 }
 
