@@ -67,8 +67,8 @@ describe("NVIDIA NIM home platform guide", () => {
     expect(result.status).toBe(200);
     expect(result.body).toEqual({
       reply: "Open Profile then tap Settings to manage themes, goals, and your account.",
-      source: "nvidia-nim",
     });
+    expect(result.body).not.toHaveProperty("source");
     expect(upstream).toHaveBeenCalledTimes(1);
     const [calledUrl, init] = upstream.mock.calls[0];
     expect(calledUrl).toBe("https://integrate.api.nvidia.com/v1/chat/completions");
@@ -116,7 +116,7 @@ describe("NVIDIA NIM home platform guide", () => {
     const result = await post(url, { message: "Where are formula sheets?" });
 
     expect(result.status).toBe(200);
-    expect(result.body.source).toBe("nvidia-nim");
+    expect(result.body).not.toHaveProperty("source");
     expect(result.body.reply).toContain("Formula Sheets");
     expect(upstream).toHaveBeenCalledTimes(2);
     const secondBody = JSON.parse(String(upstream.mock.calls[1][1]?.body));
@@ -128,7 +128,8 @@ describe("NVIDIA NIM home platform guide", () => {
     const result = await post(url, { message: "Who created this platform?" });
 
     expect(result.status).toBe(200);
-    expect(result.body).toEqual({ reply: PLATFORM_GUIDE_CREATOR_REPLY, source: "static" });
+    expect(result.body).toEqual({ reply: PLATFORM_GUIDE_CREATOR_REPLY });
+    expect(result.body).not.toHaveProperty("source");
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -142,7 +143,8 @@ describe("NVIDIA NIM home platform guide", () => {
     const result = await post(url, { message: "Tell me about the app" });
 
     expect(result.status).toBe(200);
-    expect(result.body).toEqual({ reply: HOME_GUIDE_EMPTY_REPLY, source: "nvidia-nim" });
+    expect(result.body).toEqual({ reply: HOME_GUIDE_EMPTY_REPLY });
+    expect(result.body).not.toHaveProperty("source");
   });
 
   it("rejects blank or missing messages with 400", async () => {
@@ -176,7 +178,7 @@ describe("NVIDIA NIM home platform guide", () => {
     expect(result.status).toBe(200);
     expect(result.body).toEqual({
       reply: replyText,
-      source: "nvidia-nim",
     });
+    expect(result.body).not.toHaveProperty("source");
   });
 });

@@ -60,7 +60,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
   const { message, audience, history = [] } = parsed.data;
 
   if (isPlatformGuideCreatorQuestion(message)) {
-    res.json({ reply: PLATFORM_GUIDE_CREATOR_REPLY, source: "static" });
+    res.json({ reply: PLATFORM_GUIDE_CREATOR_REPLY });
     return;
   }
 
@@ -126,7 +126,6 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
 
       res.json({
         reply: sanitizeHomeGuideReply(raw),
-        source: "nvidia-nim",
       });
       return;
     } catch (err) {

@@ -521,7 +521,6 @@ data class HomeGuideRequest(
 @kotlinx.serialization.Serializable
 data class HomeGuideResponse(
     val reply: String? = null,
-    val source: String? = null,
     val error: String? = null,
     val message: String? = null,
 )
