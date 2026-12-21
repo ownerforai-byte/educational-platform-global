@@ -458,7 +458,7 @@ class SyllabusRepository(
 
     /** Sign-out / corrupt-cache recovery for one payload kind. */
     suspend fun clearCache(cacheKey: String = SYLLABUS_CACHE_KEY) {
-        RnFastCache.remove(cacheKey)
+        l1.remove(cacheKey)
         cache.delete(cacheKey)
     }
 }

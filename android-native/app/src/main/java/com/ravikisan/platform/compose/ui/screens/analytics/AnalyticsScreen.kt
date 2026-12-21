@@ -201,9 +201,7 @@ fun AnalyticsScreen(
             Box(Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
                 ProgressLockedCard(
                     title = "Analytics",
-                    description = "Study streaks, live activity graph, and your learning overview connected to Firebase.",
-                    current = state.access,
-                    required = StudyAccessLevel.PRO,
+                    description = "Study streaks, live activity graph, and your learning overview connected to Firebase. Available on Pro and Owner plans.",
                     onGoHome = onGoHome,
                 )
             }

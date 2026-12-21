@@ -361,9 +361,9 @@ class ProgressRepository @Inject constructor(
     }
 
     private suspend fun invalidatePersonalCache(vararg keys: String) {
-        val uid = session.getUser()?.id?.takeIf { it.isNotBlank() } ?: "anon"
+        val scopeKey = scope.current().ifBlank { "anon" }
         for (key in keys) {
-            RnFastCache.remove("prog:$uid:$key")
+            l1.remove("prog:$scopeKey:$key")
             try {
                 personalCache.delete(key)
             } catch (cancelled: CancellationException) {

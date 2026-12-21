@@ -2968,7 +2968,7 @@ fun RnNavHost() {
                 }
             }
         }
-        AnimatedVisibility(
+        androidx.compose.animation.AnimatedVisibility(
             visible = showOpeningSplash,
             exit = RnNavTransitions.splashExit(),
         ) {
