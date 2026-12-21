@@ -173,11 +173,12 @@ data class AiQuizState(
 }
 
 @HiltViewModel
-class AiQuizViewModel(
+class AiQuizViewModel private constructor(
     private val repository: AiChatRepository,
     private val sessionStore: SessionStore,
-    private val syllabusRepoOpt: SyllabusRepository? = null,
-    private val practiceLogOpt: PracticeLogStore? = null,
+    private val syllabusRepoOpt: SyllabusRepository?,
+    private val practiceLogOpt: PracticeLogStore?,
+    internal val scope: CoroutineScope,
 ) : ViewModel() {
 
     @Inject
@@ -191,6 +192,7 @@ class AiQuizViewModel(
         sessionStore = sessionStore,
         syllabusRepoOpt = syllabusRepository,
         practiceLogOpt = practiceLogStore,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler),
     )
 
     /** Test constructor preserving 3-arg compatibility with AiQuizViewModelTest. */
@@ -203,11 +205,8 @@ class AiQuizViewModel(
         sessionStore = sessionStore,
         syllabusRepoOpt = null,
         practiceLogOpt = null,
-    ) {
-        this.scope = scope
-    }
-
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
+        scope = scope,
+    )
 
     private val _state = MutableStateFlow(AiQuizState())
     val state: StateFlow<AiQuizState> = _state.asStateFlow()
