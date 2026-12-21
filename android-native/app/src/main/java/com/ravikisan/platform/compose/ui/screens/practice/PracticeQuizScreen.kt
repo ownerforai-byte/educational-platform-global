@@ -166,7 +166,7 @@ fun PracticeQuizScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                RnListCardSkeleton(rows = 4)
+                RnListCardSkeleton(count = 4)
             }
         }
         else -> Box(
@@ -243,7 +243,7 @@ fun PracticeQuizScreen(
                                 )
                             }
                             item {
-                                AnimatedVisibility(
+                                androidx.compose.animation.AnimatedVisibility(
                                     visible = checked,
                                     enter = fadeIn(tween(RnMotion.BASE_MS)) + expandVertically(),
                                     exit = fadeOut(tween(RnMotion.FAST_MS)) + shrinkVertically(),
