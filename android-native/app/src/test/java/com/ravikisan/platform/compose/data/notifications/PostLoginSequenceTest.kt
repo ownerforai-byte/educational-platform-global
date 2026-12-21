@@ -58,7 +58,7 @@ class PostLoginSequenceTest {
         val plus = memberSequence(1, null, "Plus", isOwner = false, isProOrAbove = false)?.body.orEmpty()
         val member = memberSequence(1, null, "Member", isOwner = false, isProOrAbove = false)?.body.orEmpty()
         assertTrue(owner.contains("owner console"))
-        assertTrue(pro.contains("50 Veer sparks"))
+        assertTrue(pro.contains("full exam suite"))
         assertTrue(plus.contains("mock exam"))
         assertTrue(member.contains("PYQ"))
         assertEquals(4, setOf(owner, pro, plus, member).size)
