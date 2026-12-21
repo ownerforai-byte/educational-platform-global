@@ -1,0 +1,11 @@
+[
+  {
+    "question": "Thermodynamics (5 marks)\n(a) State the first law of thermodynamics and define the standard enthalpy of formation. [2]\n(b) For the reaction N₂(g) + 3H₂(g) → 2NH₃(g) at 25 °C, ΔH° = −92.4 kJ mol⁻¹ and ΔS° = −198.7 J K⁻¹ mol⁻¹. Calculate ΔG° at 25 °C and state whether the reaction is spontaneous. [2]\n(c) At what temperature would the reaction be at equilibrium (ΔG° = 0)? Comment on its spontaneity above and below this temperature. [1]",
+    "answer": "(a) First law of thermodynamics: Energy can neither be created nor destroyed; it can only be changed from one form to another. For a closed system, ΔU = q + w (heat absorbed plus work done on the system).\nStandard enthalpy of formation (ΔH°f): the enthalpy change when one mole of a compound is formed from its constituent elements in their most stable standard states at 298 K and 1 bar pressure, e.g. ½H₂(g) + ½Cl₂(g) → HCl(g).\n\n(b) ΔG° = ΔH° − TΔS°, with T = 25 + 273 = 298 K\nΔH° = −92.4 kJ mol⁻¹ = −92,400 J mol⁻¹; ΔS° = −198.7 J K⁻¹ mol⁻¹\nTΔS° = 298 × (−198.7) = −59,213 J = −59.21 kJ\nΔG° = (−92.4) − (−59.21) = −33.19 kJ mol⁻¹\nSince ΔG° is negative, the reaction is spontaneous at 25 °C.\n\n(c) At equilibrium ΔG° = 0, so T = ΔH°/ΔS° = (−92,400 J)/(−198.7 J K⁻¹) = 465 K.\nBelow 465 K, ΔG° is negative → spontaneous; above 465 K, ΔG° becomes positive → non-spontaneous.",
+    "explanation": "First, part (a) tests the statement of the law: conservation of energy, ΔU = q + w, together with the exact definition of ΔH°f, which is always per mole of compound formed from elements in their standard states.Second, part (b) uses the Gibbs–Helmholtz relation ΔG° = ΔH° − TΔS°. The temperature must be in kelvin (298 K) and both terms must be in the same unit (J), so ΔH° = −92,400 J and TΔS° = 298 × (−198.7) = −59,213 J; hence ΔG° = −92,400 + 59,213 = −33,187 J ≈ −33.19 kJ. A negative ΔG° means the forward reaction is spontaneous.Third, part (c) sets ΔG° = 0 to get T = ΔH°/ΔS° = 465 K. Because both ΔH° and ΔS° are negative, the enthalpy term dominates at low temperature (ΔG° < 0, spontaneous) and the TΔS° term dominates at high temperature (ΔG° > 0, non-spontaneous) — which is why ammonia is synthesised at a moderate temperature with a catalyst.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-21T11:40:56Z"
+  }
+]
