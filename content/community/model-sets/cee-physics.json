@@ -1,0 +1,11 @@
+[
+  {
+    "question": "An object is placed 15 cm in front of a convex lens of focal length 10 cm. Which of the following correctly describes the image formed?\nA. 30 cm on the other side of the lens, real, inverted and magnified\nB. 30 cm on the same side of the lens, virtual, erect and magnified\nC. 6 cm on the other side of the lens, real, inverted and diminished\nD. 15 cm on the other side of the lens, real, erect and of the same size",
+    "answer": "A. 30 cm on the other side of the lens, real, inverted and magnified",
+    "explanation": "This is a ray-optics question on image formation by a convex lens. First, fix the signs by the Cartesian convention: the object distance u = -15 cm and the focal length f = +10 cm, since a convex lens is converging. Second, substitute into the lens formula 1/v - 1/u = 1/f, giving 1/v = 1/10 + 1/(-15) = (3 - 2)/30 = 1/30, so v = +30 cm; the positive sign means the image is real and is formed on the opposite side of the lens, 30 cm from it. Third, compute the magnification m = v/u = 30/(-15) = -2; the negative sign shows the image is inverted and the magnitude 2 shows it is twice as large as the object. This is consistent with the object-position rule as a check: the object lies between f (10 cm) and 2f (20 cm), so the image must lie beyond 2f, be real, inverted and magnified. Hence option A is correct, while B wrongly puts the image on the same side (that happens only when the object is inside f), C gives a wrong image distance, and D wrongly says the image is erect and of the same size.",
+    "kind": "cee",
+    "subject": "physics",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-21T11:41:40Z"
+  }
+]
