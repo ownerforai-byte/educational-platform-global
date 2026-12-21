@@ -64,6 +64,9 @@ fun SearchScreen(
     val indexError by viewModel.indexError.collectAsState()
     val indexedEntryCount by viewModel.indexedEntryCount.collectAsState()
     var activeKind by remember { mutableStateOf<ResultKind?>(null) }
+    androidx.activity.compose.BackHandler(enabled = activeKind != null || query.isNotEmpty()) {
+        if (activeKind != null) activeKind = null else viewModel.clear()
+    }
     val filtered = results.filter { activeKind == null || it.kind == activeKind }
     val groups = ResultKind.values().toList()
         .mapNotNull { kind -> filtered.filter { it.kind == kind }.takeIf { it.isNotEmpty() }?.let { kind to it } }

@@ -125,6 +125,7 @@ fun CommunityScreen(
     val ceeSets = remember { loadCeeSets(context) }
     val postsState by postsViewModel.state.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableStateOf("Posts") }
+    androidx.activity.compose.BackHandler(enabled = selectedTab != "Posts") { selectedTab = "Posts" }
 
     Column(Modifier.fillMaxSize()) {
         Row(

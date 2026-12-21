@@ -90,6 +90,7 @@ class ThemePreference(context: Context) {
                         }
                     _themeModeFlow.value = ThemeMode.from(saved)
                     _themesEnabledFlow.value = prefs.getBoolean(THEMES_ENABLED_KEY, true)
+                    reducedMotion.value = prefs.getBoolean(REDUCED_MOTION_KEY, false)
                     _themeIntensityFlow.value = ThemeIntensity.from(prefs.getString(THEME_INTENSITY_KEY, null))
                     initialized = true
                 }
@@ -124,6 +125,13 @@ class ThemePreference(context: Context) {
     fun isThemesEnabled(): Boolean = prefs.getBoolean(THEMES_ENABLED_KEY, true)
 
     fun observeThemesEnabled(): StateFlow<Boolean> = _themesEnabledFlow.asStateFlow()
+
+    fun observeReducedMotion(): StateFlow<Boolean> = reducedMotion.asStateFlow()
+
+    fun setReducedMotion(enabled: Boolean) {
+        prefs.edit().putBoolean(REDUCED_MOTION_KEY, enabled).apply()
+        reducedMotion.value = enabled
+    }
 
     fun setThemesEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(THEMES_ENABLED_KEY, enabled).apply()
@@ -176,6 +184,8 @@ class ThemePreference(context: Context) {
         private const val LEGACY_PREFS_NAME = "rn_theme_prefs"
         private const val THEME_MODE_KEY = "dark_mode_preference"
         private const val THEMES_ENABLED_KEY = "custom_themes_enabled"
+        private const val REDUCED_MOTION_KEY = "reduced_navigation_motion"
+        private val reducedMotion = MutableStateFlow(false)
         private const val THEME_INTENSITY_KEY = "theme_intensity_preference"
         private val LOCK = Any()
         @Volatile

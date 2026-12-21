@@ -52,6 +52,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import com.ravikisan.platform.compose.core.i18n.LocalStrings
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -107,7 +110,7 @@ fun AppHeader(
         (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
 
     Surface(
-        color = colors.surfaceContainerLowest.copy(alpha = if (palette.isDarkCanvas) 0.72f else 0.92f),
+        color = colors.surface,
         contentColor = colors.onBackground,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -116,24 +119,22 @@ fun AppHeader(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 50.dp)
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (canNavigateBack) {
-                    IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onNavigateBack)
-                    Spacer(Modifier.width(6.dp))
+                    IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, LocalStrings.current.back, onNavigateBack)
                 }
                 // Navigation lives in Settings now; the header keeps only the brand.
                 BrandMark(
                     onClick = onOpenHome,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
                 )
 
-                Spacer(Modifier.weight(1f))
-
-                // Universal clock - the exact time at the device's place.
-                HeaderClock()
-                Spacer(Modifier.width(6.dp))
+                if (LocalConfiguration.current.screenWidthDp >= 480 && LocalDensity.current.fontScale <= 1.2f) {
+                    HeaderClock()
+                    Spacer(Modifier.width(8.dp))
+                }
 
                 if (!showSearchRow) {
                     IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
@@ -149,17 +150,6 @@ fun AppHeader(
                     )
                     Spacer(Modifier.width(6.dp))
                 }
-                // Theme controls live in Settings (moved out of the header).
-                // Sparks stay a background process: the balance is still fetched
-                // (AppShellViewModel), but no spark pill is shown on screen.
-                Spacer(Modifier.width(6.dp))
-                Box(
-                    Modifier
-                        .width(1.dp)
-                        .height(16.dp)
-                        .background(colors.outline.copy(alpha = 0.6f)),
-                )
-                Spacer(Modifier.width(6.dp))
                 UserMenu(
                     state = state,
                     onOpenProfile = onOpenProfile,
@@ -224,7 +214,7 @@ private fun BrandMark(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "R",
+                text = "V",
                 style = MaterialTheme.typography.titleSmall.copy(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 14.sp,
@@ -234,15 +224,14 @@ private fun BrandMark(
         }
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "verner",
+            text = "Verner",
             style = MaterialTheme.typography.titleSmall.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 letterSpacing = (-0.25).sp,
             ),
             color = colors.onBackground,
-            // Lowercase and single-line: the brand must never break into a
-            // vertical letter stack when the header runs out of width.
+            overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             softWrap = false,
         )
@@ -251,23 +240,39 @@ private fun BrandMark(
 
 /** Web `h-8 w-8 rounded-xl border border-border/80 bg-card` icon button. */
 @Composable
+internal fun ReadingHeader(onBack: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.surface, shadowElevation = 1.dp) {
+        Row(
+            Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.TextButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, null)
+                Spacer(Modifier.width(8.dp))
+                Text(LocalStrings.current.back)
+            }
+        }
+    }
+}
+
+@Composable
 private fun IconActionButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val palette = LocalRnPalette.current
     Box(
         modifier = Modifier
-            .size(32.dp)
-            .clip(RnShapes.lg)
-            .background(palette.cardFill)
-            .border(1.dp, palette.cardBorder, RnShapes.lg)
-            .clickable(onClick = onClick),
+            .size(48.dp)
+            .clip(CircleShape)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(4.dp)
+            .background(colors.surfaceContainerHigh, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = label,
             tint = colors.onSurface,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(22.dp),
         )
     }
 }
@@ -283,7 +288,7 @@ private fun NotificationBell(unreadCount: Int, onClick: () -> Unit) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .offset(x = 4.dp, y = (-4).dp)
+                    .offset(x = (-2).dp, y = 2.dp)
                     .clip(CircleShape)
                     .background(colors.error)
                     .padding(horizontal = 4.dp, vertical = 1.dp),
@@ -401,7 +406,7 @@ private fun UserMenu(
     if (user == null) {
         Box(
             modifier = Modifier
-                .heightIn(min = 32.dp)
+                .heightIn(min = 48.dp)
                 .clip(RnShapes.lg)
                 .background(colors.primary)
                 .clickable(onClick = onSignIn)

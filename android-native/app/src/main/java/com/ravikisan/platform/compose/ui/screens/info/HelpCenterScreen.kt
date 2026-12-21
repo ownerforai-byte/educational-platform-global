@@ -75,6 +75,9 @@ fun HelpCenterScreen(
     val items = remember { loadHelpItems(context) }
     var query by remember { mutableStateOf("") }
     var expanded by remember { mutableStateOf<Set<String>>(emptySet()) }
+    androidx.activity.compose.BackHandler(enabled = query.isNotEmpty() || expanded.isNotEmpty()) {
+        if (expanded.isNotEmpty()) expanded = emptySet() else query = ""
+    }
 
     val results = remember(query, items) {
         val q = query.trim()

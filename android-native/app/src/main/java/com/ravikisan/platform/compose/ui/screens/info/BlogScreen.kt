@@ -83,7 +83,7 @@ private fun loadGuides(context: Context): List<Guide> = try {
 }
 
 @Composable
-fun BlogScreen(modifier: Modifier = Modifier) {
+fun BlogScreen(modifier: Modifier = Modifier, onBack: () -> Unit) {
     val context = LocalContext.current
     val guides = remember { loadGuides(context) }
     var openSlug by rememberSaveable { mutableStateOf<String?>(null) }
@@ -114,6 +114,11 @@ fun BlogScreen(modifier: Modifier = Modifier) {
             contentPadding = PaddingValues(RnDesign.ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(RnDesign.SectionSpacing),
         ) {
+            item(key = "back") {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                }
+            }
             item(key = "head") {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(

@@ -130,7 +130,6 @@ fun SettingsScreen(
 
     // Web study preferences ("Saved on this device only") — session-local
     // until the device preferences store lands (see report).
-    var largeText by rememberSaveable { mutableStateOf(false) }
     var language by rememberSaveable { mutableStateOf("en") }
     // Applied app-wide by MainActivity (see rn_appearance/font_scale).
     var appFontScale by rememberSaveable {
@@ -149,14 +148,14 @@ fun SettingsScreen(
     var notifyDailyReminder by rememberSaveable { mutableStateOf(savedNotificationPrefs.dailyReminder) }
     var notifyStudyAwareness by rememberSaveable { mutableStateOf(savedNotificationPrefs.studyAwareness) }
     var notifyStreakAlerts by rememberSaveable { mutableStateOf(savedNotificationPrefs.streakAlerts) }
-    var reduceMotion by rememberSaveable { mutableStateOf(false) }
-    var rated by rememberSaveable { mutableStateOf(false) }
+    val themePreferences = remember(context) { com.ravikisan.platform.compose.core.theme.ThemePreference(context) }
+    val reduceMotion by themePreferences.observeReducedMotion().collectAsStateWithLifecycle()
     var qrOpen by rememberSaveable { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    // Screenshot layout: a one-off header (back arrow + "Settings") and a search field.
-    val shows: (String) -> Boolean = { label ->
-        searchQuery.isBlank() || label.contains(searchQuery.trim(), ignoreCase = true)
-    }
+    val back: () -> Unit = { if (searchQuery.isNotEmpty()) searchQuery = "" else onBack() }
+    androidx.activity.compose.BackHandler(enabled = searchQuery.isNotEmpty(), onBack = back)
+    val shows: (String) -> Boolean = { label -> matchesSettings(searchQuery, label) }
+    val sections = settingsSections(searchQuery)
 
     if (qrOpen) {
         ProfileQrDialog(
@@ -170,22 +169,18 @@ fun SettingsScreen(
         com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
-    ) {
-        // Screenshot header: back arrow beside the page title.
+    val scroll = rememberScrollState()
+    androidx.compose.runtime.LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) scroll.scrollTo(0) }
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(onClick = back) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = com.ravikisan.platform.compose.core.i18n.LocalStrings.current.back,
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -221,10 +216,12 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.weight(1f).verticalScroll(scroll).padding(vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
             // ── Appearance ─────────────────────────────────────────────
-            if (shows("Appearance") || shows("Theme") || shows("Text") || shows("Language") || shows("Plain") || shows("Intensity"))
-            GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
+            if ("Appearance" in sections) GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
                 SettingsRow(
                     icon = Icons.Filled.Palette,
                     tint = RnAccent.violet,
@@ -330,7 +327,7 @@ fun SettingsScreen(
             }
 
             // ── Study goals ────────────────────────────────────────────
-            GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study goals") {
+            if ("Study goals" in sections) GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study goals") {
                 // Owner 2026-12-08: exam-date improvement — the date persists to
                 // the device goals record (and syncs to the account so the
                 // reminder cron can send exam-date notifications), instead of
@@ -409,7 +406,7 @@ fun SettingsScreen(
             }
 
             // ── Account ────────────────────────────────────────────────
-            GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
+            if ("Account" in sections) GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
                 SettingsRow(Icons.Filled.Share, RnAccent.sky, "Linked Accounts", "Google") {
                     Icon(
                         Icons.Filled.ChevronRight,
@@ -472,7 +469,7 @@ fun SettingsScreen(
             }
 
             // ── Notifications & accessibility ──────────────────────────
-            GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
+            if ("Notifications" in sections) GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
                 val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
                 var reminderHour by rememberSaveable {
                     mutableStateOf(notificationPrefs.dailyReminderHour)
@@ -533,8 +530,8 @@ fun SettingsScreen(
                         },
                     )
                 }
-                SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Calmer transitions and animations") {
-                    Switch(checked = reduceMotion, onCheckedChange = { reduceMotion = it })
+                SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Turn off transitions between screens") {
+                    Switch(checked = reduceMotion, onCheckedChange = themePreferences::setReducedMotion)
                 }
                 // Native-only: push permission + the notification feed.
                 SettingsRow(
@@ -564,7 +561,7 @@ fun SettingsScreen(
             }
 
             // ── For institutions ───────────────────────────────────────
-            GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
+            if ("For institutions" in sections) GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
                 SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
                 }
@@ -574,7 +571,7 @@ fun SettingsScreen(
             }
 
             // ── Sources & disclaimers ──────────────────────────────────
-            GroupCard(Icons.Filled.Landmark, RnAccent.amber, "Sources & disclaimers") {
+            if ("Sources & disclaimers" in sections) GroupCard(Icons.Filled.Landmark, RnAccent.amber, "Sources & disclaimers") {
                 SettingsLink(
                     Icons.Filled.Landmark,
                     RnAccent.rose,
@@ -588,7 +585,8 @@ fun SettingsScreen(
             // ── Owner & Controller (visible only to ravikisan1814@gmail.com / role:owner) ──
             val isOwner = com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor(state.user) ==
                 com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.OWNER
-            if (isOwner && (shows("Owner") || shows("Controller") || shows("Admin") || shows("User") || shows("Flag") || shows("Approval") || shows("Premium"))) {
+            val showOwner = isOwner && shows("Owner Controller Admin User Flag Approval Premium")
+            if (showOwner) {
                 GroupCard(Icons.Filled.Lock, RnAccent.violet, "Owner & Controller") {
                     SettingsLink(Icons.Filled.Smartphone, RnAccent.violet, "Controller", "Platform health, content stats and runtime switches") {
                         onNavigatePath("/controller")
@@ -640,10 +638,16 @@ fun SettingsScreen(
                     if (isOwner) Triple("Downloads", "Offline packs on this device", "/downloads") else null,
                 ),
             )
-            studyGroups.forEach { (heading, links) ->
+            val studyResults = studyGroups.map { (heading, links) ->
                 val matches = if (shows("Navigate") || shows(heading)) links else {
-                    links.filter { (label, detail, _) -> shows(label) || shows(detail) }
+                    links.filter { (label, detail, _) -> shows("$label $detail") }
                 }
+                heading to matches
+            }
+            if (sections.isEmpty() && !showOwner && studyResults.all { it.second.isEmpty() }) {
+                Text("No matching settings. Try another search.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            studyResults.forEach { (heading, matches) ->
                 if (matches.isNotEmpty()) {
                     GroupCard(Icons.Filled.Menu, RnAccent.teal, heading) {
                         matches.forEach { (title, detail, path) ->
@@ -656,7 +660,7 @@ fun SettingsScreen(
             }
 
             // ── About & legal (website footer registry) ───────────────
-            GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
+            if ("About & legal" in sections) GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
                 val legalPages = listOf(
                     Triple("Privacy", "How your data is handled", "/legal/privacy"),
                     Triple("Terms", "Terms of use", "/legal/terms"),
@@ -691,7 +695,7 @@ fun SettingsScreen(
             }
 
             // ── Find us on (website landing page social links) ────────
-            Column(
+            if ("Find us on" in sections) Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
@@ -747,7 +751,7 @@ fun SettingsScreen(
             }
 
             // ── App ────────────────────────────────────────────────────
-            GroupCard(Icons.Filled.Smartphone, RnAccent.violet, "App") {
+            if ("App" in sections) GroupCard(Icons.Filled.Smartphone, RnAccent.violet, "App") {
                 SettingsRow(Icons.Filled.Info, RnAccent.sky, "App version", "Current build") {
                     Box(
                         Modifier
@@ -763,29 +767,8 @@ fun SettingsScreen(
                         )
                     }
                 }
-                SettingsRow(Icons.Filled.Star, RnAccent.amber, "Rate this app", "Enjoying it? Leave a rating") {
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(MaterialTheme.colorScheme.primary)
-                            .clickable { rated = true }
-                            .padding(horizontal = 10.dp, vertical = 4.dp),
-                    ) {
-                        Text(
-                            "Rate",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    }
-                }
-                if (rated) {
-                    Text(
-                        "Thanks for rating Verner!",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 12.dp, bottom = 4.dp),
-                    )
+                SettingsLink(Icons.Filled.Star, RnAccent.amber, "Rate this app", "Open Verner in Google Play") {
+                    openUrl(context, "https://play.google.com/store/apps/details?id=${context.packageName}")
                 }
             }
         }

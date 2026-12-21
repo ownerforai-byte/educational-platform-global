@@ -53,6 +53,7 @@ else throw ConnectionError(code())
 @Composable
 fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute: (String) -> Unit) {
     var tab by rememberSaveable { mutableStateOf("Help") }
+    BackHandler(enabled = tab != "Help") { tab = "Help" }
     Column(Modifier.fillMaxSize()) {
         Text("Help & Support", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         val tabs = listOf("Help", "Contact us", "My tickets")
@@ -164,6 +165,7 @@ private fun ConnectionsContent(
             }
         }
     }
+    BackHandler(search.isNotEmpty() && active == null) { search = "" }
     BackHandler(active != null) { open(null) }
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (sending || list == null && error == null && account != null) LinearProgressIndicator(Modifier.fillMaxWidth())

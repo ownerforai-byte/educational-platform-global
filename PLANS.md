@@ -1,5 +1,9 @@
 # Ravikisan's Platform | App architecture plan
 
+## Android 1.0.012 (71) · 21 December 2026
+
+Codex completed the shared navigation, typography and settings changes. All 54 focused Android tests and both repository checks passed. Back closes the innermost active view first. Home anchors tab navigation after onboarding. Reading pages use a compact Back control, and Settings keeps its own controls visible during scrolling. The note editor asks before discarding unsaved edits.
+
 ## Android 1.0.011 (70) · 21 December 2026
 
 Codex completed the Android and API implementation. Release verification is in progress.

@@ -17,6 +17,16 @@ type Change = {
 
 const CHANGES: Change[] = [
   {
+    version: "2.12.1",
+    date: "Dec 21, 2026",
+    type: "fix",
+    entries: [
+      "Android uses larger controls and clearer labels in the header and bottom navigation.",
+      "Back now closes searches, chats and ticket details before leaving their section.",
+      "Settings search filters more sections, Reduce motion persists, and Rate this app opens Google Play.",
+    ],
+  },
+  {
     version: "2.12.0",
     date: "Dec 21, 2026",
     type: "feature",

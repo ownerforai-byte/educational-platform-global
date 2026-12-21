@@ -728,8 +728,19 @@ private fun NavHostController.navigateSafely(
 }
 
 private fun NavHostController.popBackSafely() {
+    // Ignore repeated taps while the destination underneath is still entering.
+    if (currentBackStackEntry?.lifecycle?.currentState != androidx.lifecycle.Lifecycle.State.RESUMED) return
     if (previousBackStackEntry != null) {
-        runCatching { popBackStack() }
+        popBackStack()
+    } else if (currentDestination?.route != Routes.HOME) {
+        resetToHome()
+    }
+}
+
+private fun NavHostController.resetToHome() {
+    navigateSafely(Routes.HOME) {
+        popUpTo(graph.id) { inclusive = false }
+        launchSingleTop = true
     }
 }
 
@@ -911,6 +922,7 @@ fun RnNavHost() {
     }
     val themeMode by themePref.observeThemeMode().collectAsStateWithLifecycle()
     val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
+    val reducedMotion by themePref.observeReducedMotion().collectAsStateWithLifecycle()
     val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
     val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
@@ -920,17 +932,20 @@ fun RnNavHost() {
         shellViewModel.refresh()
     }
     val goTopLevel: (String) -> Unit = { route ->
-        if (currentDestination?.route != route) {
+        if (route == Routes.HOME && currentDestination?.route != Routes.HOME) {
+            if (!navController.popBackStack(Routes.HOME, inclusive = false, saveState = true)) {
+                navController.resetToHome()
+            }
+        } else if (currentDestination?.route != route) {
             // Standard tab behaviour: save/restore each tab's stack + scroll
             // so Learn → Unit → Home → Learn returns to the unit, not the root.
             navController.navigateSafely(route) {
-                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                // The first-run graph starts at the welcome screen, which is
+                // removed after login. Home is the persistent tab anchor.
+                popUpTo(Routes.HOME) { saveState = true }
                 launchSingleTop = true
                 restoreState = true
             }
-        } else {
-            // Tapping the already-active tab pops back to that tab's root.
-            navController.popBackStack(route, inclusive = false)
         }
     }
 
@@ -1062,19 +1077,12 @@ fun RnNavHost() {
     }
 
     val topLevelRouteSet = remember { topDestinations.map { it.route }.toSet() }
-    val ownTopBarRoutes = remember {
+    val readingRoutes = remember {
         setOf(
-            Routes.AUTH,
-            Routes.AUTH_LOGIN,
-            Routes.AUTH_SIGNUP,
-            Routes.STUDY_UNIT,
-            "web-page?path={path}&title={title}",
-            Routes.MIND_STUDIO,
             Routes.ABOUT,
             Routes.WHAT_IT_HAS,
             Routes.FEATURES,
             Routes.HOW_IT_WORKS,
-            Routes.BLOG,
             Routes.NEB_UPDATES,
             Routes.CONTACT,
             Routes.HELP,
@@ -1088,11 +1096,26 @@ fun RnNavHost() {
             Routes.LEGAL_ATTRIBUTION,
             Routes.LEGAL_TAKEDOWN,
             Routes.LEGAL_DELETE_ACCOUNT,
-            Routes.FORGOT_PASSWORD,
-            Routes.RESET_PASSWORD,
             Routes.SCHOOL,
             Routes.TEACHERS,
             Routes.PARENTS,
+        )
+    }
+    val ownTopBarRoutes = remember {
+        setOf(
+            Routes.SETTINGS,
+            Routes.CHANGE_PASSWORD,
+            Routes.NOTIFICATIONS,
+            Routes.MY_NOTES,
+            Routes.AUTH,
+            Routes.AUTH_LOGIN,
+            Routes.AUTH_SIGNUP,
+            Routes.STUDY_UNIT,
+            "web-page?path={path}&title={title}",
+            Routes.MIND_STUDIO,
+            Routes.BLOG,
+            Routes.FORGOT_PASSWORD,
+            Routes.RESET_PASSWORD,
             Routes.PLANS,
             Routes.AI_QUAD,
             Routes.ADMIN,
@@ -1121,7 +1144,14 @@ fun RnNavHost() {
         Routes.AUTH, Routes.AUTH_LOGIN, Routes.AUTH_SIGNUP,
         Routes.FORGOT_PASSWORD, Routes.RESET_PASSWORD,
     )
-    val canNavigateBack = !onTopLevelTab && navController.previousBackStackEntry != null
+    val canNavigateBack = !onTopLevelTab && currentRoute != null
+    val dispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val navigateBack: () -> Unit = {
+        if (navController.currentBackStackEntry?.lifecycle?.currentState == androidx.lifecycle.Lifecycle.State.RESUMED) {
+            if (dispatcher != null && navController.previousBackStackEntry != null) dispatcher.onBackPressed()
+            else navController.popBackSafely()
+        }
+    }
     val activeBottomTabRoute = remember(currentRoute) {
         when {
             currentRoute == null -> Routes.HOME
@@ -1149,7 +1179,7 @@ fun RnNavHost() {
             currentRoute == Routes.AI_TUTOR ||
                 currentRoute.startsWith("ai") ||
                 currentRoute.startsWith("chat/") -> Routes.AI_TOOLS
-            currentRoute == Routes.COMMUNITY -> Routes.COMMUNITY
+            currentRoute == Routes.COMMUNITY || currentRoute == Routes.LOUNGE_CHAT -> Routes.COMMUNITY
             currentRoute == Routes.LEARN ||
                 currentRoute == Routes.OFFICIAL_SYLLABUS ||
                 currentRoute == Routes.NOTES_ARCHIVE ||
@@ -1188,7 +1218,9 @@ fun RnNavHost() {
         // The navigation drawer is gone: every destination lives in Settings now.
         Scaffold(
         topBar = {
-            if (showShellChrome) {
+            if (currentRoute in readingRoutes) {
+                com.ravikisan.platform.compose.ui.components.shell.ReadingHeader(navigateBack)
+            } else if (showShellChrome) {
                 AppHeader(
                     state = shellState,
                     onOpenHome = { goTopLevel(Routes.HOME) },
@@ -1205,7 +1237,7 @@ fun RnNavHost() {
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     canNavigateBack = canNavigateBack,
-                    onNavigateBack = { navController.popBackSafely() },
+                    onNavigateBack = navigateBack,
                     // Theme controls were moved to Settings (owner request).
                     showExpandedSearchRow = onTopLevelTab,
                 )
@@ -1217,7 +1249,21 @@ fun RnNavHost() {
                     tabs = topDestinations,
                     currentRoute = activeBottomTabRoute,
                     access = shellState.access,
-                    onNavigate = { tab -> goTopLevel(tab.route) },
+                    onNavigate = { tab ->
+                        when (tabAction(currentRoute, activeBottomTabRoute, tab.route)) {
+                            TabAction.Stay -> Unit
+                            TabAction.Switch -> goTopLevel(tab.route)
+                            TabAction.ReturnToRoot -> {
+                                // A deep link may have opened the detail without its parent.
+                                if (!navController.popBackStack(tab.route, inclusive = false)) {
+                                    navController.navigateSafely(tab.route) {
+                                        popUpTo(Routes.HOME) { inclusive = false }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
+                        }
+                    },
                 )
             }
         },
@@ -1244,10 +1290,22 @@ fun RnNavHost() {
             // still land on Home as before.
             startDestination = if (startOnWelcome) Routes.AUTH else Routes.HOME,
             modifier = Modifier.fillMaxSize(),
-            enterTransition = { RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet) },
-            exitTransition = { RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet) },
-            popEnterTransition = { RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet) },
-            popExitTransition = { RnNavTransitions.resolvePopExit(this, topLevelRouteSet, modalRouteSet) },
+            enterTransition = {
+                if (reducedMotion) androidx.compose.animation.EnterTransition.None
+                else RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet)
+            },
+            exitTransition = {
+                if (reducedMotion) androidx.compose.animation.ExitTransition.None
+                else RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet)
+            },
+            popEnterTransition = {
+                if (reducedMotion) androidx.compose.animation.EnterTransition.None
+                else RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet)
+            },
+            popExitTransition = {
+                if (reducedMotion) androidx.compose.animation.ExitTransition.None
+                else RnNavTransitions.resolvePopExit(this, topLevelRouteSet, modalRouteSet)
+            },
         ) {
             composable(
                 route = Routes.HOME,
@@ -1305,10 +1363,7 @@ fun RnNavHost() {
                     // land on the app's home feed.
                     onHome = {
                         com.ravikisan.platform.compose.data.local.WelcomeIntroStore.markSeen(appContext)
-                        navController.navigateSafely(Routes.HOME) {
-                            popUpTo(Routes.AUTH) { inclusive = true }
-                            launchSingleTop = true
-                        }
+                        navController.resetToHome()
                     },
                     onBack = if (navController.previousBackStackEntry != null) {
                         { navController.popBackSafely() }
@@ -1330,10 +1385,7 @@ fun RnNavHost() {
                         // Timed follow-ups (5 min potential, 10 min one-time upgrade;
                         // owners get 10-minute awareness recalls instead).
                         com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
-                        navController.navigateSafely(Routes.HOME) {
-                            popUpTo(Routes.AUTH) { inclusive = true }
-                            launchSingleTop = true
-                        }
+                        navController.resetToHome()
                     },
                     onSignup = {
                         navController.navigateSafely(Routes.AUTH_SIGNUP) {
@@ -1399,10 +1451,7 @@ fun RnNavHost() {
                             signedInUser?.fullName,
                         )
                         com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
-                        navController.navigateSafely(Routes.HOME) {
-                            popUpTo(Routes.AUTH) { inclusive = true }
-                            launchSingleTop = true
-                        }
+                        navController.resetToHome()
                     },
                     onLogin = {
                         navController.navigateSafely(Routes.AUTH_LOGIN) {
@@ -2686,7 +2735,7 @@ fun RnNavHost() {
             }
             composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
                 // Native journal: list + full article, generated from `guides`.
-                com.ravikisan.platform.compose.ui.screens.info.BlogScreen()
+                com.ravikisan.platform.compose.ui.screens.info.BlogScreen(onBack = navigateBack)
             }
             composable(route = Routes.NEB_UPDATES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/neb-updates" })) {
                 com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(

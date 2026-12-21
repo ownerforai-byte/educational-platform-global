@@ -120,7 +120,15 @@ fun MyNotesScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var showEditor by rememberSaveable { mutableStateOf(false) }
-    var editingNote by remember { mutableStateOf<PersonalNote?>(null) }
+    // Restore the original identity along with the draft after a rotation.
+    // A restored edit must never turn into an unrelated new note.
+    val noteSaver = remember {
+        androidx.compose.runtime.saveable.listSaver<PersonalNote?, String>(
+            save = { note -> note?.let { listOf(it.id, it.title, it.body, it.quote, it.subjectKey, it.createdAt, it.updatedAt) }.orEmpty() },
+            restore = { if (it.isEmpty()) null else PersonalNote(it[0], it[1], it[2], it[3], it[4], it[5], it[6]) },
+        )
+    }
+    var editingNote by rememberSaveable(stateSaver = noteSaver) { mutableStateOf<PersonalNote?>(null) }
 
     AnimatedContent(targetState = showEditor) { inEditor ->
         if (inEditor) {
@@ -431,6 +439,31 @@ private fun NoteEditorScreen(
     }
     var showPreview by rememberSaveable { mutableStateOf(false) }
     var showColorPicker by rememberSaveable { mutableStateOf(false) }
+    var discardPrompt by rememberSaveable { mutableStateOf(false) }
+    val leaveEditor: () -> Unit = {
+        val prefix = selectedColorIdx?.let { "__color:${noteColorHex(NOTE_COLORS[it])}\n" }.orEmpty()
+        when {
+            showColorPicker -> showColorPicker = false
+            showPreview -> showPreview = false
+            title != note?.title.orEmpty() || tag != note?.quote.orEmpty() ||
+                prefix + body != note?.body.orEmpty() -> discardPrompt = true
+            else -> onBack()
+        }
+    }
+    androidx.activity.compose.BackHandler(onBack = leaveEditor)
+    if (discardPrompt) {
+        AlertDialog(
+            onDismissRequest = { discardPrompt = false },
+            title = { Text("Discard unsaved changes?") },
+            text = { Text("Keep editing to save your note before leaving.") },
+            confirmButton = {
+                TextButton(onClick = { discardPrompt = false; onBack() }) {
+                    Text("Discard", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = { TextButton(onClick = { discardPrompt = false }) { Text("Keep editing") } },
+        )
+    }
     var error by remember { mutableStateOf<String?>(null) }
 
     // Voice input launcher
@@ -467,7 +500,7 @@ private fun NoteEditorScreen(
             TopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = leaveEditor) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
@@ -549,7 +582,7 @@ private fun NoteEditorScreen(
                         Icon(
                             imageVector = Icons.Filled.Check,
                             contentDescription = "Save",
-                            tint = Color(0xFF006A6A),
+                            tint = MaterialTheme.colorScheme.primary,
                         )
                     }
                 },

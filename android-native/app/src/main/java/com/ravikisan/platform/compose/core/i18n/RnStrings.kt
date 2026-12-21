@@ -67,6 +67,7 @@ class RnStrings(val language: RnLanguage) {
 
     /* ── Shell navigation ─────────────────────────────────────────────── */
     val home get() = t("Home", "गृहपृष्ठ")
+    val back get() = t("Back", "पछाडि")
     val learn get() = t("Learn", "अध्ययन")
     val aiTools get() = t("AI Tools", "एआई उपकरण")
     val community get() = t("Community", "समुदाय")

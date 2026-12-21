@@ -140,15 +140,15 @@ val RnProseHeading2Rule: androidx.compose.ui.unit.Dp = 4.dp
  *  headlineLarge  → .type-heading-4   (31)
  *  headlineMedium → .type-heading-5   (25 — the web page title, text-2xl)
  *  headlineSmall  → .type-heading-6   (20 — the web section h2, text-xl)
- *  titleLarge     → Inter 16 / 600    (web text-base font-semibold)
- *  titleMedium    → Inter 14 / 600    (web text-sm font-bold — card titles)
- *  titleSmall     → .type-body-sm 600 (12.8 — web text-xs font-bold)
+ *  titleLarge     → Inter 18 / 600
+ *  titleMedium    → Inter 16 / 600
+ *  titleSmall     → Inter 14 / 600
  *  bodyLarge      → .type-body-lg     (20, lh 1.6)
  *  bodyMedium     → .type-body-md     (16, lh 1.6 — web body)
- *  bodySmall      → .type-body-sm     (12.8, lh 1.55)
+ *  bodySmall      → Inter 14 / 400
  *  labelLarge     → Inter 14 / 600    (buttons, web text-sm font-semibold)
  *  labelMedium    → Inter 12 / 600    (chips, web text-xs font-semibold)
- *  labelSmall     → Inter 10 / 700    (tab labels, uppercase badges)
+ *  labelSmall     → Inter 11 / 600    (tab labels, uppercase badges)
  *
  * `.type-display-*` (76–149px) has no Material slot of that scale — use
  * [RnType] directly for hero/cover surfaces.
@@ -160,15 +160,13 @@ val RnTypography: Typography = Typography(
     headlineLarge = RnType.heading4,
     headlineMedium = RnType.heading5,
     headlineSmall = RnType.heading6,
-    titleLarge = body(16.0f, 22.0f, FontWeight.SemiBold),
-    titleMedium = body(14.0f, 20.0f, FontWeight.SemiBold),
-    titleSmall = body(12.8f, 18.0f, FontWeight.SemiBold),
+    titleLarge = body(18.0f, 24.0f, FontWeight.SemiBold),
+    titleMedium = body(16.0f, 22.0f, FontWeight.SemiBold),
+    titleSmall = body(14.0f, 20.0f, FontWeight.SemiBold),
     bodyLarge = RnType.bodyLg,
     bodyMedium = RnType.bodyMd,
-    bodySmall = RnType.bodySm,
+    bodySmall = body(14.0f, 20.0f),
     labelLarge = body(14.0f, 20.0f, FontWeight.SemiBold),
     labelMedium = body(12.0f, 16.0f, FontWeight.SemiBold),
-    // Web uppercase badges (`text-[10px] font-extrabold uppercase
-    // tracking-wider`) — 10px with the ~0.05em tracking those chips use.
-    labelSmall = body(10.0f, 14.0f, FontWeight.Bold).copy(letterSpacing = 0.5.sp),
+    labelSmall = body(11.0f, 16.0f, FontWeight.SemiBold).copy(letterSpacing = 0.2.sp),
 )

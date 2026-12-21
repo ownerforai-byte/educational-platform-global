@@ -132,6 +132,7 @@ fun ProfileScreen(
     val openEditor: () -> Unit = { onOpenRecord?.invoke() ?: onNavigatePath("/profile/edit") }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    androidx.activity.compose.BackHandler(enabled = tab != 0) { tab = 0 }
 
     if (state.loading && state.profileName == null && state.avatarUrl == null) {
         RnHeroAndCardsSkeleton(
