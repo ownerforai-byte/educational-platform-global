@@ -31,6 +31,34 @@ import org.junit.Test
  * synchronously inside runBlocking — no coroutines-test dependency needed.
  */
 class VeerChatViewModelTest {
+    @Test
+    fun `selected study format reaches the server and question is sent and saved once`() {
+        val repo = FakeAiChatRepository()
+        val session = FakeSessionStore().apply {
+            storedToken = "tok-a"
+            storedUser = UserDto(id = "user-a", role = "member", plan = "plus")
+        }
+        val vm = VeerChatViewModel(
+            stream = FakeChatStream(chunkDelayMs = 0),
+            repository = repo,
+            sessionStore = session,
+            prefs = FakeAiConsolePrefs(),
+            scope = CoroutineScope(Dispatchers.Unconfined),
+        )
+        val store = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore
+        val previous = store.current()
+        try {
+            store.select(com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidget.OBJECTIVE)
+            vm.send("Quiz me on inertia")
+            val turns = repo.streamCalls.single().turns
+            assertTrue(turns.first().content.contains("STUDY WIDGET MODE: OBJECTIVE"))
+            assertEquals(1, turns.count { it.role == "user" && it.content == "Quiz me on inertia" })
+            assertEquals(listOf("user", "assistant"), repo.savedTurns.single().second.map { it.role })
+        } finally {
+            store.select(previous)
+        }
+    }
+
 
     private fun vm() = VeerChatViewModel(
         stream = FakeChatStream(chunkDelayMs = 0),

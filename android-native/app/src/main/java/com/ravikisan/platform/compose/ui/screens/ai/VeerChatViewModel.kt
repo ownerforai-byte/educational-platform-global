@@ -366,8 +366,9 @@ class VeerChatViewModel private constructor(
             .filter { it.isNotBlank() }
             .joinToString("\n\n")
         val historyTurns = contextTurns(
-            messages = _messages.value,
-            dropStreamingPlaceholder = true,
+            // The current turn is appended once below with its image attachments.
+            messages = _messages.value.dropLast(2),
+            dropStreamingPlaceholder = false,
             dropGreeting = true,
         ).map { AiChatTurn(role = if (it.role == ChatRole.USER) "user" else "assistant", content = it.text) }
 
@@ -488,7 +489,7 @@ class VeerChatViewModel private constructor(
                     } catch (t: Throwable) {
                         val status = (t as? HttpException)?.status
                         val transient = status == null || status in 500..599
-                        if (attempt == 1 && transient) {
+                        if (attempt == 1 && transient && acc.isEmpty()) {
                             _messages.value = _messages.value
                                 .filterNot { it.isStreaming && it.text.isEmpty() } +
                                 ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true, studyWidget = activeWidget)

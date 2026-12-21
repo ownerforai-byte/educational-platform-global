@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -83,6 +82,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import kotlinx.coroutines.Job
+import com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore
+import androidx.compose.foundation.layout.heightIn
 import javax.inject.Inject
 
 data class AiToolsHubState(
@@ -110,13 +113,19 @@ class AiToolsHubViewModel @Inject constructor(
         refresh()
     }
 
+    private var refreshJob: Job? = null
+
     fun refresh() {
+        refreshJob?.cancel()
         val user = sessionStore.getUser()
-        _state.value = _state.value.copy(user = user)
-        scope.launch {
+        ChatStudyWidgetStore.syncForUser(user)
+        if (_state.value.user != user) _state.value = AiToolsHubState(user = user)
+        refreshJob = scope.launch {
+            val status = async { repository.status().online }
+            val quota = async { loadSparkStrip(repository, user) }
             _state.value = _state.value.copy(
-                online = repository.status().online,
-                spark = loadSparkStrip(repository, user),
+                online = status.await(),
+                spark = quota.await(),
             )
         }
     }
@@ -187,7 +196,8 @@ fun AiToolsHubScreen(
             minLevel = AccessLevel.PLUS,
         )
     }
-    val all = AI_DIRECTORY_TOOLS + classroomTools
+    val modes by ChatStudyWidgetStore.allowed.collectAsState()
+    val all = AI_DIRECTORY_TOOLS.filterNot { it.href == "/chat" } + classroomTools
     val visible = if (active == "All") all else all.filter { it.category == active }
 
     LazyVerticalGrid(
@@ -199,38 +209,57 @@ fun AiToolsHubScreen(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    "VEER AI STUDIO",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
                 AiToolShellHeader(
                     title = "AI Tools",
-                    description = "Choose an assistant or classroom for the way you want to study.",
+                    description = "Explore a concept, work through a problem or practise for exams.",
                     online = state.online,
                 )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                Card(
+                    onClick = { onNavigate(Routes.AI_TUTOR) },
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+                    shape = RoundedCornerShape(22.dp),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Button(onClick = { AiClusterNav.routeForWebHref("/ai/workspace")?.let(onNavigate) }) {
-                        Text("Open workspace")
-                    }
-                    OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/ai/subjects")?.let(onNavigate) }) {
-                        Text("Classrooms")
-                    }
-                    OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/practice")?.let(onNavigate) }) {
-                        Text("Practice")
-                    }
-                    OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/ai/community")?.let(onNavigate) }) {
-                        Text("Community")
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Filled.AutoAwesome, null)
+                            Text("Ask Veer", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f))
+                            Icon(Icons.Filled.ChevronRight, null)
+                        }
+                        Text("Choose how you want to learn", style = MaterialTheme.typography.bodyMedium)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            modes.forEach { mode ->
+                                Card(
+                                    onClick = {
+                                        ChatStudyWidgetStore.select(mode)
+                                        onNavigate(Routes.AI_TUTOR)
+                                    },
+                                    shape = RoundedCornerShape(24.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.onPrimary,
+                                        contentColor = MaterialTheme.colorScheme.primary,
+                                    ),
+                                ) {
+                                    Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                                        Text(mode.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 AiPlanStrip(
                     state = state.spark,
                     onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
                 )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("History" to "/ai/history", "Workspace" to "/ai/workspace", "Practice" to "/practice").forEach { (title, href) ->
+                        AiClusterNav.routeForWebHref(href)?.let { route ->
+                            OutlinedButton(onClick = { onNavigate(route) }) { Text(title) }
+                        }
+                    }
+                }
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -345,7 +374,7 @@ fun AiToolsHubScreen(
                             )
                         } else {
                             Text(
-                                if (state.user == null) "Please sign in" else "Coming soon",
+                                if (state.user == null) "Please sign in" else "Requires ${tool.minLevel.name.lowercase().replaceFirstChar { it.uppercase() }}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (state.user == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )

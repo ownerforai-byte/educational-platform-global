@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { serverError, ERROR_ID_HEADER } from "../../middleware/error-handler";
 import { createAIService, type AIChatMessage } from "../../ai/service";
+import { studyModeFor } from "../../ai/study-mode";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { consumeUserSlot, rollbackUserSlot, readUserSlot } from "../../utils/guestQuota";
 import { refundCredits, spendCredits } from "../../services/credit.service.js";
@@ -314,7 +315,12 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     const diagramRequest = !isDiagram && isDiagramRequest(lastUser);
     // A Diagram Hub turn is drawn in ONE pass: the academic upgrade rebuilds
     // the whole message list around a prose draft and would erase the drawing.
-    const upgrade = !isDiagram && !diagramRequest && shouldUpgradeAcademic(lastUser, conversationTail);
+    // Preserve the selected format. The generic rewrite replaces system
+    // instructions and adds a complete hidden generation before the first token.
+    messages = enforceStudyWidgetForTier(messages, tier);
+    const studyStream = stream && !isDiagram && !diagramRequest && !images.length
+      ? studyModeFor(messages) : null;
+    const upgrade = !studyStream && !isDiagram && !diagramRequest && shouldUpgradeAcademic(lastUser, conversationTail);
     // The end-of-answer graph links are the SAME real files the model draws
     // from, fetched alongside the context so they add no extra wait.
     const [contextBase, graphLinks, diagramKnowledge] = await Promise.all([
@@ -358,10 +364,10 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           appendConsoleRules(withFigureToolInstruction(baseContext, lastUser), consoleId),
           // Console-specific prose is untrusted with respect to the verified-tier
           // boundary; restate the server-selected limit last for every request.
+          studyStream ? `Keep the selected ${studyStream} study format throughout this answer.` : "",
           answerTierRules(tier),
         ].join("\n\n");
     if (consoleId) console.info(`[AI] console=${consoleId} authed`);
-    messages = enforceStudyWidgetForTier(messages, tier);
     messages = withProfessorContext(messages, professorContext) as AIChatMessage[];
 
     // Academic answers are rebuilt in a second pass; only that pass is visible.
@@ -372,7 +378,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     // never breaks an answer). Casual chat gets no citations.
     let citations: AnswerCitation[] = [];
     let verifiedPapers: WebSearchResult[] = [];
-    if (diagramRequest) {
+    if (diagramRequest || studyStream) {
       // Internal note links for the drawing too — the student asked for the
       // graph links "from internal note and web … at last".
       citations = buildCitations(lastUser);
@@ -412,7 +418,8 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         service: aiService,
         // A diagram request is pinned to the dedicated free Gemini lane; the
         // service degrades to the shared chain when that key is unset.
-        provider: isDiagram ? DIAGRAM_HUB_PROVIDER : provider,
+        provider: isDiagram ? DIAGRAM_HUB_PROVIDER : studyStream ? "" : provider,
+        objective: studyStream === "objective",
         messages,
         logLabel: "[AI stream]",
         doneExtras: { credits: creditsLeft ?? undefined },

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { AIService } from "../../../src/ai/service.js";
 import { FREE_LLM_NAMES } from "../../../src/ai/free-llm-providers.js";
 import { freeLlmRank } from "../../../src/ai/providers/free-llm-pool.js";
@@ -87,3 +87,33 @@ describe("AIService provider registration & chain wiring", () => {
   });
 });
 
+
+describe("Veer streaming", () => {
+  it("uses Flash then Lightning before the generic chain and never joins answers", async () => {
+    vi.stubEnv("AGNES_API_KEY", "test-key");
+    vi.stubEnv("AGNES_MODEL", "agnes-3.0-flash");
+    vi.stubEnv("NVIDIA_API_KEY", "test-key");
+    vi.stubEnv("NVIDIA_MODEL_2", "nvidia/nemotron-3.5-lightning-30b-a3b");
+    vi.stubEnv("AI_CHAIN_ORDER", "nvidia,agnes");
+    const models: string[] = [];
+    vi.stubGlobal("fetch", async (_: unknown, options: RequestInit) => {
+      const body = JSON.parse(String(options.body));
+      models.push(body.model);
+      if (models.length === 1) return new Response("", { status: 503 });
+      return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n');
+    });
+    try {
+      const service = new AIService();
+      let result = "";
+      for await (const token of service.chatStream("", [
+        { role: "system", content: "STUDY WIDGET MODE: OBJECTIVE" },
+        { role: "user", content: "Test me on force" },
+      ])) result += token;
+      expect(models).toEqual(["agnes-3.0-flash", "nvidia/nemotron-3.5-lightning-30b-a3b"]);
+      expect(result).toBe("Ready");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+});

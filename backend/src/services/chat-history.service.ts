@@ -170,24 +170,16 @@ export async function saveChatBatch(
     content: m.content,
   }));
 
-  let supabaseSaved = false;
-  let supabaseMissingTable = false;
-  let supabaseError: { code?: string; details?: unknown } | null = null;
-  try {
-    const result = await insertChatMessages(rows);
-    supabaseSaved = !result.error;
-    supabaseMissingTable = result.missingTable;
-    if (result.error) supabaseError = result.error;
-  } catch (error) {
-    supabaseError = error as { code?: string; details?: unknown };
-  }
-
-  let r2Saved = false;
-  try {
-    r2Saved = await appendChatHistoryToR2(userId, session, messages, userMeta);
-  } catch {
-    // Do not log storage errors or key material; the other store may have succeeded.
-  }
+  // Both writes are independent. Await the durable mirror before confirming
+  // the turn, even when the relational store is slow or unavailable.
+  const [db, mirror] = await Promise.allSettled([
+    insertChatMessages(rows),
+    appendChatHistoryToR2(userId, session, messages, userMeta),
+  ]);
+  const supabaseSaved = db.status === "fulfilled" && !db.value.error;
+  const supabaseMissingTable = db.status === "fulfilled" && db.value.missingTable;
+  const supabaseError = db.status === "fulfilled" ? db.value.error : db.reason;
+  const r2Saved = mirror.status === "fulfilled" && mirror.value;
 
   if (supabaseSaved || r2Saved) {
     return { migrated: true, saved: rows.length };

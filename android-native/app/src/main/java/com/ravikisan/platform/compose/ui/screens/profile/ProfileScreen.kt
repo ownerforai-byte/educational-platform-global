@@ -9,6 +9,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -93,6 +99,7 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
  * the answer when the app already has the surface. Sign out exists exactly
  * once, at the bottom of the page.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun ProfileScreen(
     onOpenAuth: () -> Unit = {},
@@ -113,7 +120,7 @@ fun ProfileScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(Unit) { viewModel.refresh() }
+
 
     val user = state.user
     val tier = accessLevelFor(user)
@@ -132,7 +139,13 @@ fun ProfileScreen(
     val openEditor: () -> Unit = { onOpenRecord?.invoke() ?: onNavigatePath("/profile/edit") }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    androidx.activity.compose.BackHandler(enabled = tab != 0) { tab = 0 }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    fun selectPage(index: Int) {
+        tab = index.coerceIn(0, 3)
+        if (listState.firstVisibleItemIndex > 0) scope.launch { listState.scrollToItem(1) }
+    }
+    androidx.activity.compose.BackHandler(enabled = tab != 0) { selectPage(0) }
 
     if (state.loading && state.profileName == null && state.avatarUrl == null) {
         RnHeroAndCardsSkeleton(
@@ -144,210 +157,223 @@ fun ProfileScreen(
         return
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 100.dp),
     ) {
-        // ── Identity hero ─────────────────────────────────────────────
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
-                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            // Uploaded banner image (owner 2026-12-08: profile photo banner image).
-            state.coverUrl?.let { cover ->
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(96.dp)
-                        .clip(RoundedCornerShape(12.dp)),
-                ) {
-                    coil.compose.AsyncImage(
-                        model = cover,
-                        contentDescription = "Cover image",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    )
-                }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(contentAlignment = Alignment.BottomEnd) {
+        item("identity") {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFF0B6986))
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Uploaded banner image (owner 2026-12-08: profile photo banner image).
+                state.coverUrl?.let { cover ->
                     Box(
                         Modifier
-                            .size(64.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                            .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
-                        contentAlignment = Alignment.Center,
+                            .fillMaxWidth()
+                            .height(96.dp)
+                            .clip(RoundedCornerShape(12.dp)),
                     ) {
-                        if (state.avatarUrl != null) {
-                            coil.compose.AsyncImage(
-                                model = state.avatarUrl,
-                                contentDescription = "Profile photo",
-                                modifier = Modifier.fillMaxSize().clip(CircleShape),
-                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                            )
-                        } else {
-                            Text(
-                                initials,
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
+                        coil.compose.AsyncImage(
+                            model = cover,
+                            contentDescription = "Cover image",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        )
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(contentAlignment = Alignment.BottomEnd) {
+                        Box(
+                            Modifier
+                                .size(64.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                                .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (state.avatarUrl != null) {
+                                coil.compose.AsyncImage(
+                                    model = state.avatarUrl,
+                                    contentDescription = "Profile photo",
+                                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                )
+                            } else {
+                                Text(
+                                    initials,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                )
+                            }
+                        }
+                        // The photo badge opens the record editor (avatar + cover).
+                        Box(
+                            Modifier
+                                .size(22.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surface)
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                                .clickable(onClick = openEditor),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.Filled.AccountCircle,
+                                contentDescription = "Change photo",
+                                modifier = Modifier.size(12.dp),
+                                tint = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
-                    // The photo badge opens the record editor (avatar + cover).
-                    Box(
-                        Modifier
-                            .size(22.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surface)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                            .clickable(onClick = openEditor),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            Icons.Filled.AccountCircle,
-                            contentDescription = "Change photo",
-                            modifier = Modifier.size(12.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                displayName,
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                color = Color.White,
+                            )
+                            TeacherVerifiedTick(
+                                assignedBadgeIds = user?.assignedBadgeIds.orEmpty(),
+                                isOwner = tier == AccessLevel.OWNER,
+                            )
+                        }
                     }
                 }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                // Scholar XP bar — the website's ladder (100 XP per completed topic).
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    LinearProgressIndicator(
+                        progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
+                        color = RnAccent.amber,
+                        trackColor = Color.White.copy(alpha = 0.24f),
+                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
-                            displayName,
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
+                            "Level ${state.level.level} · ${state.level.title}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.86f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        TeacherVerifiedTick(
-                            assignedBadgeIds = user?.assignedBadgeIds.orEmpty(),
-                            isOwner = tier == AccessLevel.OWNER,
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            if (state.level.level >= 6) {
+                                "${state.level.currentXp} XP · top level"
+                            } else {
+                                "${state.level.currentXp} XP · ${state.level.nextXp - state.level.currentXp} to next level"
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.86f),
                         )
                     }
                 }
             }
-            // Scholar XP bar — the website's ladder (100 XP per completed topic).
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                LinearProgressIndicator(
-                    progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
-                    color = RnAccent.amber,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                )
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        "Level ${state.level.level} · ${state.level.title}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        if (state.level.level >= 6) {
-                            "${state.level.currentXp} XP · top level"
-                        } else {
-                            "${state.level.currentXp} XP · ${state.level.nextXp - state.level.currentXp} to next level"
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
         }
-
-        // ── Pill tabs ─────────────────────────────────────────────────
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            listOf("Overview", "Progress", "Saved", "Week", "BS Calendar", "More").forEachIndexed { index, name ->
-                val active = tab == index
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(if (active) MaterialTheme.colorScheme.onSurface else Color.Transparent)
-                        .clickable { tab = index }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                ) {
-                    Text(
-                        name,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                        color = if (active) MaterialTheme.colorScheme.surface
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-
-        // A quiet refresh indicator — the record is already on screen.
-        if (state.refreshing) {
-            LinearProgressIndicator(
-                modifier = Modifier.fillMaxWidth().height(2.dp).clip(CircleShape),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-            )
-        }
-
-        // ── Tab content ───────────────────────────────────────────────
-        when (tab) {
-            0 -> OverviewTab(state, user?.email, onNavigatePath, openEditor, viewModel::refresh)
-            1 -> ProgressTab(state, onNavigatePath)
-            2 -> SavedTab(onNavigatePath)
-            3 -> WeekTab(state, onNavigatePath)
-            4 -> BsCalendarTab()
-            else -> MoreTab(
-                isOwner = studyAccessLevelFor(user) == StudyAccessLevel.OWNER,
-                onNavigatePath = onNavigatePath,
-                openEditor = openEditor,
-                canSignOut = user != null,
-                signingOut = state.signingOut,
-                onSignOut = { viewModel.signOut(onSignedOut) },
-                onGoToProfile = { tab = 0 },
-            )
-        }
-
-        if (user == null) {
-            // Signed out — the web redirects to /login; the app offers the path.
+        stickyHeader {
             Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(vertical = 8.dp)
+                    .clip(RoundedCornerShape(16.dp)).background(Color(0xFF084C64)).padding(4.dp),
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        "Account",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                listOf("Overview", "Progress", "Saved", "More").forEachIndexed { index, name ->
+                    val active = tab == index
+                    Box(
+                        Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                            .background(if (active) Color.White else Color.Transparent)
+                            .clickable { selectPage(index) }.padding(vertical = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(name, style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            color = if (active) Color(0xFF0B6986) else Color.White)
+                    }
+                }
+            }
+        }
+        item("profile-panel") {
+            Column(
+                Modifier.fillMaxWidth().pointerInput(tab) {
+                    var distance = 0f
+                    detectHorizontalDragGestures(
+                        onDragStart = { distance = 0f },
+                        onHorizontalDrag = { _, delta -> distance += delta },
+                        onDragEnd = {
+                            if (kotlin.math.abs(distance) > 60.dp.toPx()) {
+                                selectPage(tab + if (distance < 0) 1 else -1)
+                            }
+                        },
                     )
-                    Text(
-                        "Sign in to sync your progress, join the community and chat with Veer.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                },
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // A quiet refresh indicator — the record is already on screen.
+                if (state.refreshing) {
+                    LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth().height(2.dp).clip(CircleShape),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     )
                 }
-                Button(onClick = onOpenAuth) { Text("Sign in") }
+
+                // ── Tab content ───────────────────────────────────────────────
+                when (tab) {
+                    0 -> OverviewTab(state, user?.email, onNavigatePath, openEditor, viewModel::refresh)
+                    1 -> {
+                        ProgressTab(state, onNavigatePath)
+                        WeekTab(state, onNavigatePath)
+                        BsCalendarTab()
+                    }
+                    2 -> SavedTab(onNavigatePath)
+                    else -> MoreTab(
+                        isOwner = studyAccessLevelFor(user) == StudyAccessLevel.OWNER,
+                        onNavigatePath = onNavigatePath,
+                        openEditor = openEditor,
+                        canSignOut = user != null,
+                        signingOut = state.signingOut,
+                        onSignOut = { viewModel.signOut(onSignedOut) },
+                        onGoToProfile = { selectPage(0) },
+                    )
+                }
+
+                if (user == null) {
+                    // Signed out — the web redirects to /login; the app offers the path.
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.surface)
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "Account",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                "Sign in to sync your progress, join the community and chat with Veer.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Button(onClick = onOpenAuth) { Text("Sign in") }
+                    }
+                }
             }
         }
     }

@@ -226,6 +226,8 @@ fun HomeScreen(
                         item { SyllabusCoverageBar(summary) { open("/progress") } }
                     }
 
+                    item { StudyTools(currentAccess, open) }
+
                     item { SpotlightRow(spotlights = spotlightsFor(currentAccess), onOpenRoute = open) }
 
                     item { OpenSectionsRail(access = currentAccess, onOpenRoute = open) }
@@ -351,7 +353,7 @@ private fun MemberShortcuts(open: (String) -> Unit) {
             Triple("Learn", "Subjects, practice and revision", Icons.Filled.School) to "/subjects",
             Triple("My Notes", "Keep a personal study notebook", Icons.Filled.NoteAlt) to "/my-notes",
             Triple("Community", "Ask questions, add friends and chat", Icons.Filled.Groups) to "/ai/community",
-            Triple("My Space", "Your profile, progress and saved work", Icons.Filled.Person) to "/profile",
+            Triple("Profile", "Your profile, progress and saved work", Icons.Filled.Person) to "/profile",
             Triple("Help & Support", "Find answers and track tickets", Icons.Filled.Help) to "/help",
         ).forEach { (entry, path) ->
             val (title, subtitle, icon) = entry
@@ -1246,5 +1248,59 @@ private fun ErrorCard(message: String, onRetry: () -> Unit) {
         Text(message, color = MaterialTheme.colorScheme.onErrorContainer)
         Spacer(Modifier.height(8.dp))
         Button(onClick = onRetry) { Text("Retry") }
+    }
+}
+
+
+@Composable
+private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val pro = access.rank >= StudyAccessLevel.PRO.rank
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Study tools", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Button(
+            onClick = { open("/quiz") },
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+        ) {
+            Icon(Icons.Filled.PlayCircle, null, Modifier.size(32.dp))
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text("Start a quiz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Practise by subject and chapter", style = MaterialTheme.typography.bodySmall)
+            }
+            Text("›", style = MaterialTheme.typography.headlineSmall)
+        }
+        val tools = listOf(
+            Triple("Review with Veer", Icons.Filled.AutoAwesome, "/chat"),
+            Triple("Materials", Icons.Filled.School, "/resources"),
+            Triple("Flashcards", Icons.Filled.EventAvailable, "/srs"),
+            Triple("My Notes", Icons.Filled.NoteAlt, "/my-notes"),
+            Triple("Mistake Bank", Icons.Filled.Help, "/practice/mistakes"),
+            Triple(if (pro) "Analytics" else "Analytics · Pro", Icons.Filled.TrendingUp, if (pro) "/analytics" else "/plans"),
+        )
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(colors.surface)
+                .border(1.dp, colors.outlineVariant, RoundedCornerShape(18.dp)).padding(vertical = 8.dp),
+        ) {
+            tools.chunked(3).forEach { row ->
+                Row(Modifier.fillMaxWidth()) {
+                    row.forEach { (title, icon, path) ->
+                        Column(
+                            Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable { open(path) }
+                                .padding(horizontal = 3.dp, vertical = 10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Box(Modifier.size(44.dp).background(colors.primary.copy(alpha = 0.10f), CircleShape),
+                                contentAlignment = Alignment.Center) {
+                                Icon(icon, null, tint = colors.primary)
+                            }
+                            Text(title, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = colors.onSurface)
+                        }
+                    }
+                }
+            }
+        }
     }
 }

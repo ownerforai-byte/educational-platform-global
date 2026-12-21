@@ -137,7 +137,7 @@ class RnStrings(val language: RnLanguage) {
         route == "subjects" -> learn
         route == "ai" -> aiTools
         route == "community" -> community
-        route == "profile" -> t("My Space", "मेरो क्षेत्र")
+        route == "profile" -> t("Profile", "प्रोफाइल")
         else -> fallback
     }
 }

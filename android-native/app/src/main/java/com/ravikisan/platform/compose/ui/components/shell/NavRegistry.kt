@@ -90,7 +90,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
     NavSection("formula-sheets", "Legends & Key Facts", "Key facts and symbols by subject.", "/legend", PLUS, Icons.Filled.Functions),
     NavSection("resources-reference", "Resources & Reference", "Extra references and practical notebooks.", "/resources", PLUS, Icons.Filled.FolderOpen),
-    NavSection("progress-profile", "My Space", "Saved work, profile and account settings.", "/profile", MEMBER, Icons.Filled.TrendingUp),
+    NavSection("progress-profile", "Profile", "Saved work, profile and account settings.", "/profile", MEMBER, Icons.Filled.TrendingUp),
     NavSection("formula-sheets-library", "Formula Sheets", "Equations and formulas by subject.", "/formulas", PLUS, Icons.Filled.Functions),
     NavSection("practice-basics", "Practice basics", "Topic practice sets..", "/quiz", PLUS, Icons.Filled.Quiz),
     NavSection("notice-board", "Notice board", "Standing notices..", "/notice", PLUS, Icons.Filled.Campaign),
@@ -181,7 +181,7 @@ internal val learnResources = listOf(
 
 /**
  * `navigation.ts` APP_TABS — the website bottom tab bar: Home, Learn
- * (`/subjects`), AI Tools (`/ai`), Community (`/ai/community`), My Space
+ * (`/subjects`), AI Tools (`/ai`), Community (`/ai/community`), Profile
  * (`/profile`). [route] is the native destination, [minTier] the dimming rung.
  */
 data class AppTab(
@@ -204,7 +204,7 @@ val APP_TABS: List<AppTab> = listOf(
     AppTab("ai", "/ai", "AI Tools", Icons.Filled.SmartToy, PLUS),
     AppTab("community", "/ai/community", "Community", Icons.Filled.Groups, GUEST),
     // MEMBER rung matches the ungated profile destination + webTier("profile").
-    AppTab("profile", "/profile", "My Space", Icons.Filled.Person, MEMBER),
+    AppTab("profile", "/profile", "Profile", Icons.Filled.Person, MEMBER),
 )
 
 /** Website `ACCESS_LABELS` — the rung chip text on cards and menus. */

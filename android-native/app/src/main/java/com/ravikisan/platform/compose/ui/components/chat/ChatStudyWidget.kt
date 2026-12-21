@@ -61,7 +61,7 @@ Explain the answer as a rich, easy-to-follow classification tree in the SIMPLEST
     ),
     THEORY(
         id = "theory",
-        label = "Subjective",
+        label = "Theory",
         hint = "Full subject learning · concepts & derivations",
         instruction = """
 STUDY WIDGET MODE: THEORY (COMPLETE SUBJECT LEARNING).

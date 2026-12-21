@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "../db/supabase";
+import { studyModeFor } from "./study-mode";
 import { PUBLIC_SITE_URL } from "../config/env";
 import { getSearchService } from "./search-engine";
 import { ACADEMIC_SEARCH_ADDENDUM } from "./academic-intelligence";
@@ -137,7 +138,7 @@ interface AIProvider {
    * provider generates them. Every provider implements it; the internal
    * keyword engine yields its complete answer as a single chunk.
    */
-  chatStream(messages: AIChatMessage[]): AsyncGenerator<string>;
+  chatStream(messages: AIChatMessage[], signal?: AbortSignal): AsyncGenerator<string>;
   search(query: string): Promise<AISearchResponse>;
 }
 
@@ -612,7 +613,7 @@ class AgnesProvider implements AIProvider {
     return this.callAgnes(this.prepareMessages(messages));
   }
 
-  async *chatStream(messages: AIChatMessage[]): AsyncGenerator<string> {
+  async *chatStream(messages: AIChatMessage[], signal?: AbortSignal): AsyncGenerator<string> {
     if (!this.apiKey) throw new Error("Missing Agnes API key");
     this.lastFinishReason = "";
     const enriched = this.prepareMessages(messages);
@@ -633,7 +634,7 @@ class AgnesProvider implements AIProvider {
         stream: true,
       }),
       // Same envelope as the one-shot call: a streamed answer may run long.
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(this.timeoutMs)]) : AbortSignal.timeout(this.timeoutMs),
     });
     if (!res.ok) {
       const text = await res.text();
@@ -898,6 +899,9 @@ class OpenAICompatProvider implements AIProvider {
         content: toOpenAIContent(m.content, m.images),
       })),
       max_tokens: freeLlmMaxOutputTokens(),
+      ...(stream && this.name === "nvidia-2" && this.model.startsWith("nvidia/nemotron-3.5-lightning")
+        ? { chat_template_kwargs: { enable_thinking: false } }
+        : {}),
       temperature: REPLY_TEMPERATURE,
       stream,
     });
@@ -923,13 +927,13 @@ class OpenAICompatProvider implements AIProvider {
     return String(text);
   }
 
-  async *chatStream(messages: AIChatMessage[]): AsyncGenerator<string> {
+  async *chatStream(messages: AIChatMessage[], signal?: AbortSignal): AsyncGenerator<string> {
     this.lastFinishReason = "";
     const res = await fetch(this.apiUrl, {
       method: "POST",
       headers: this.headers(),
       body: this.requestPayload(this.prepareMessages(messages), true),
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(this.timeoutMs)]) : AbortSignal.timeout(this.timeoutMs),
     });
 
     if (!res.ok) {
@@ -2025,11 +2029,23 @@ export class AIService {
     }
 
     const chain = this.chainProviders();
-    const links = chain.length ? chain : [internal];
+    // Keep provider selection server-side. Only text study requests use the
+    // short first-token budget. A long answer can continue after it starts.
+    const study = (!requested || requested === "auto") && !messages.some(m => m.images?.length)
+      && studyModeFor(messages);
+    const preferred = study
+      ? ["agnes", "nvidia-2"].map(name => this.providers.get(name)).filter((p): p is AIProvider => !!p)
+      : [];
+    const links = [...preferred, ...chain.filter(p => !preferred.includes(p))];
+    if (!links.length) links.push(internal);
     for (const p of links) {
       let emitted = 0;
+      const start = preferred.includes(p) ? new AbortController() : undefined;
+      const timer = start ? setTimeout(() => start.abort(), 8000) : undefined;
       try {
-        for await (const chunk of p.chatStream(messages)) {
+        for await (const chunk of p.chatStream(messages, start?.signal)) {
+          if (!emitted && !chunk.trim()) continue;
+          if (!emitted) clearTimeout(timer);
           emitted += chunk.length;
           yield chunk;
         }
@@ -2045,6 +2061,8 @@ export class AIService {
           `[AI stream] link "${p.name}" failed${emitted ? " mid-stream (tokens kept)" : ""}:`,
           err instanceof Error ? err.message : err,
         );
+      } finally {
+        clearTimeout(timer);
       }
       if (emitted > 0) return;
     }

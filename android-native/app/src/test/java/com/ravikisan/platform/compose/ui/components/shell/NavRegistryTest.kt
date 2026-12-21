@@ -19,7 +19,7 @@ class NavRegistryTest {
     fun `the shell has five stable destinations and localized workspace labels`() {
         assertEquals(listOf("/home", "/subjects", "/ai", "/ai/community", "/profile"), APP_TABS.map { it.webHref })
         val strings = RnStrings(RnLanguage.EN)
-        assertEquals(listOf("Home", "Learn", "AI Tools", "Community", "My Space"), APP_TABS.map { it.label })
+        assertEquals(listOf("Home", "Learn", "AI Tools", "Community", "Profile"), APP_TABS.map { it.label })
         APP_TABS.forEach { assertEquals(it.label, strings.tabLabel(it.route, "")) }
         assertEquals(StudyAccessLevel.MEMBER, HOME_SECTIONS.single { it.href == "/profile" }.minTier)
         assertEquals(StudyAccessLevel.MEMBER, APP_TABS.last().minTier)

@@ -105,6 +105,8 @@ export interface StreamAnswerArgs {
   suffix?: string;
   /** Diagram Hub: one SVG + at most four bullets, no prose floor, no server figures. */
   diagram?: boolean;
+  /** Completed objective sets don't need a prose expansion pass. */
+  objective?: boolean;
 }
 
 /**
@@ -225,7 +227,7 @@ export async function streamAnswerToStudent(
 
     // A diagram is one SVG + at most four bullets: the academic word floor
     // must never expand it into an essay.
-    for (let fRound = 0; !diagram && fRound < 2 && wordCount(acc) < floor; fRound++) {
+    for (let fRound = 0; !diagram && !args.objective && fRound < 2 && wordCount(acc) < floor; fRound++) {
       const currentWords = wordCount(acc);
       console.info(
         `${logLabel} floor expansion pass ${fRound + 1}: ${currentWords}/${floor} words`,

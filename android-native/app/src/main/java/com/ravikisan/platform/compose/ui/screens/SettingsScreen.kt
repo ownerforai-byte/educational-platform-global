@@ -424,7 +424,7 @@ fun SettingsScreen(
                         modifier = Modifier.clickable { qrOpen = true },
                     )
                 }
-                SettingsLink(Icons.Filled.Person, RnAccent.violet, "My Space", "Profile, progress and saved work") {
+                SettingsLink(Icons.Filled.Person, RnAccent.violet, "Profile", "Profile, progress and saved work") {
                     onNavigatePath("/profile")
                 }
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {

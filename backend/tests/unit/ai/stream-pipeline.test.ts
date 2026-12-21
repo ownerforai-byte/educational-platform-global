@@ -92,6 +92,22 @@ function newState(): StreamState {
   return { streamedAny: false };
 }
 
+it("finishes a complete objective answer without requesting a prose expansion", async () => {
+  const { res } = fakeRes();
+  const channel = openSseChannel(res);
+  const fake = fakeService([{ deltas: ["Q1. Which is a force? A) Weight B) Mass. Answer: A."], finishReason: "stop" }]);
+  try {
+    await streamAnswerToStudent({
+      channel, service: fake.service, provider: "", objective: true,
+      messages: [{ role: "user", content: "Quiz me on mechanics" }],
+      logLabel: "[test]", state: newState(), doneExtras: {},
+    });
+    expect(fake.calls()).toBe(1);
+  } finally {
+    channel.end();
+  }
+});
+
 afterEach(() => {
   vi.useRealTimers();
 });
