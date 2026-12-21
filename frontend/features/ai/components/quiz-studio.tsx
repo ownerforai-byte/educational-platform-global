@@ -4,11 +4,9 @@ import { useState, useMemo, useEffect } from "react";
 import {
   Brain,
   Sparkles,
-  ArrowLeft,
   CheckCircle2,
   XCircle,
   Loader2,
-  RefreshCw,
   BookOpen,
   Zap,
   Target,
@@ -22,6 +20,13 @@ import {
   ScrollText,
   FileText,
 } from "lucide-react";
+import {
+  QuizHeaderBar,
+  QuizPauseOverlay,
+  QuizProgressStepper,
+  QuizResultsModal,
+  type QuizStepStatus,
+} from "@/features/practice/components/quiz-ui";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -451,21 +456,64 @@ function QuizScreen({
   const [selectedIndices, setSelectedIndices] = useState<Record<number, number>>({});
   const [textAnswers, setTextAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);
+  const [reviewMode, setReviewMode] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [activeQuestions, setActiveQuestions] = useState<GeneratedQuestion[]>(questions);
+  const [isMistakeDrill, setIsMistakeDrill] = useState(false);
   const [evaluation, setEvaluation] = useState<EvaluateAnswersResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const isChoice = isChoiceFormat(format);
 
-  const q = questions[currentIndex];
+  const q = activeQuestions[currentIndex];
   const meta = DIFF_META[difficulty];
-  const total = questions.length;
+  const total = activeQuestions.length;
+  const totalTimerSec = Math.max(0, total * (difficulty === "easy" ? 60 : difficulty === "hard" ? 120 : 90));
+  const remainingSec = Math.max(0, totalTimerSec - elapsedSec);
   const answered = isChoice
     ? Object.keys(selectedIndices).length
     : Object.values(textAnswers).filter((v) => v.trim().length > 0).length;
-  const score = questions.reduce(
+  const score = activeQuestions.reduce(
     (sum, question, i) =>
       sum + (selectedIndices[i] === question.correctIndex ? 1 : 0),
     0
   );
+
+  useEffect(() => {
+    if (paused || showResults || submitting || total === 0) return;
+    const id = window.setInterval(() => setElapsedSec((prev) => prev + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [paused, showResults, submitting, total]);
+
+  const stepperStatuses = useMemo<QuizStepStatus[]>(
+    () =>
+      activeQuestions.map((item, i) => {
+        if (isChoice) {
+          const picked = selectedIndices[i];
+          if (picked === undefined) return "unanswered";
+          return picked === item.correctIndex ? "correct" : "wrong";
+        }
+        return (textAnswers[i] ?? "").trim().length > 0 ? "answered" : "unanswered";
+      }),
+    [activeQuestions, isChoice, selectedIndices, textAnswers],
+  );
+
+  const handleFixMistakes = () => {
+    if (!isChoice) return;
+    const missed = activeQuestions.filter(
+      (item, i) => selectedIndices[i] !== undefined && selectedIndices[i] !== item.correctIndex,
+    );
+    if (missed.length === 0) return;
+    setActiveQuestions(missed);
+    setCurrentIndex(0);
+    setSelectedIndices({});
+    setTextAnswers({});
+    setShowResults(false);
+    setReviewMode(false);
+    setPaused(false);
+    setElapsedSec(0);
+    setIsMistakeDrill(true);
+  };
   // Writing formats are graded by the AI — the score comes from its report.
   const evaluatedScore = evaluation
     ? Math.round(
@@ -579,33 +627,31 @@ function QuizScreen({
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-6">
-      {/* Top bar */}
-      <div className="flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={onBack} className="gap-2">
-          <ArrowLeft className="h-4 w-4" /> Back
-        </Button>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className={`${meta.bg} ${meta.border} ${meta.color} font-medium`}>
-            {meta.icon} {meta.label}
-          </Badge>
-          <Button variant="ghost" size="sm" onClick={onRegenerate} className="gap-2">
-            <RefreshCw className="h-3 w-3" /> New
-          </Button>
-        </div>
+    <div className="mx-auto max-w-2xl space-y-5 py-4">
+      <div className="overflow-hidden rounded-2xl shadow-sm">
+        <QuizHeaderBar
+          title={isMistakeDrill ? "Fix Mistakes" : `${subjectSlug ? subjectSlug[0].toUpperCase() + subjectSlug.slice(1) : "AI"} Quiz`}
+          remainingSec={remainingSec}
+          totalSec={totalTimerSec}
+          paused={paused}
+          onClose={onBack}
+          onTogglePause={() => { if (!showResults) setPaused((p) => !p); }}
+        />
+        <QuizProgressStepper
+          currentIndex={currentIndex}
+          total={total}
+          statuses={stepperStatuses}
+          onSelect={goTo}
+        />
       </div>
-
-      {/* Progress */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>
-            Question {currentIndex + 1} of {total}
-          </span>
-          <span>
-            {answered}/{total} answered
-          </span>
-        </div>
-        <Progress value={(answered / total) * 100} className="h-2" accentColor="#3b82f6" />
+      {paused && !showResults && (
+        <QuizPauseOverlay onResume={() => setPaused(false)} onExit={onBack} />
+      )}
+      <div className="flex items-center justify-between px-1 text-[11px] text-muted-foreground">
+        <Badge variant="outline" className={`${meta.bg} ${meta.border} ${meta.color} font-medium`}>
+          {meta.icon} {meta.label}
+        </Badge>
+        <span className="type-numerical">{answered}/{total} answered</span>
       </div>
 
       {/* Question card */}
@@ -783,7 +829,7 @@ function QuizScreen({
 
         {/* Question dots */}
         <div className="flex gap-1 flex-wrap justify-center max-w-[60%]">
-          {questions.map((_, i) => (
+          {activeQuestions.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
@@ -814,13 +860,17 @@ function QuizScreen({
             onClick={() => {
               if (answered < total) return;
               if (isChoice) {
-                onFinishQuiz({
-                  format,
-                  answered,
-                  correct: score,
-                  scorePct: pct,
-                  responses: questions.map((_, i) => ({ selectedIndex: selectedIndices[i] })),
-                });
+                if (!isMistakeDrill) {
+                  onFinishQuiz({
+                    format,
+                    answered,
+                    correct: score,
+                    scorePct: pct,
+                    responses: activeQuestions.map((_, i) => ({ selectedIndex: selectedIndices[i] })),
+                  });
+                }
+                setReviewMode(false);
+                setPaused(false);
                 setShowResults(true);
               } else {
                 void submitWriting();
@@ -941,8 +991,22 @@ function QuizScreen({
         </Card>
       )}
 
-      {/* Results (choice formats) */}
-      {showResults && isChoice && (
+      {/* Frosted-Glass Score & Analytics Modal (choice formats) */}
+      {showResults && isChoice && !reviewMode && (
+        <QuizResultsModal
+          quizTitle={isMistakeDrill ? "Fix Mistakes" : `${subjectSlug ? subjectSlug[0].toUpperCase() + subjectSlug.slice(1) : "AI"} Quiz`}
+          correct={score}
+          total={total}
+          elapsedSec={elapsedSec}
+          difficulty={difficulty}
+          onFixMistakes={total - score > 0 ? handleFixMistakes : undefined}
+          onReviewAnswers={() => setReviewMode(true)}
+          onNewQuiz={onRegenerate}
+        />
+      )}
+
+      {/* Results (choice formats inline review) */}
+      {showResults && isChoice && reviewMode && (
         <Card className="overflow-hidden border-emerald-200 dark:border-emerald-800">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500" />
           <CardContent className="pt-8 pb-6 text-center space-y-4">

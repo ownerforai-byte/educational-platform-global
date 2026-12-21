@@ -121,7 +121,12 @@ footer.mt-auto.border-t-2,
 header.sticky.top-0.z-40 > div.mx-auto.flex.max-w-6xl{display:none!important}
 .pb-tabbar{padding-bottom:max(env(safe-area-inset-bottom,0px),16px)!important}
 #main-content{-webkit-overflow-scrolling:touch}
-html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+html,body{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+/*
+ * Global mobile-native CSS tokens & surface polish rendered on every embedded page.
+ */
+html.light{--background:210 40% 98%;--card:0 0% 100%;--border:214 32% 91%;--primary:194 85% 29%;--radius:1rem;background:#f7fafc;color:#0f172a}
+html.dark{--background:222 47% 7%;--card:222 47% 11%;--border:217 33% 19%;--primary:192 85% 48%;--radius:1rem;background:#090e1a;color:#f8fafc}
 /*
  * Scroll unlock. The app shell is a 100dvh flex column whose inner panel owns
  * the scrollbar; inside a WebView that lock makes the visible area unscrollable
@@ -131,12 +136,23 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;
 html,body{height:auto!important;min-height:100%!important;max-height:none!important;overflow-y:visible!important}
 #main-content{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:visible!important}
 [class*="h-screen"],[class*="h-dvh"],[class*="h-[100"],[class*="overflow-hidden"]{height:auto!important;max-height:none!important;overflow:visible!important}
-/* Study notes: plain white reading sheet with monochrome black highlighted key terms */
-body:has(article),main .prose{background:#ffffff!important;color:#09090b!important}
-article, .prose, .chat-reading{background:#ffffff!important;color:#09090b!important;border-radius:14px;padding:12px}
-article strong, article b, article mark, .prose strong, .prose b, .prose mark{background:#f1f5f9;color:#09090b;border:1px solid #e4e4e7;padding:1px 5px;border-radius:5px;font-weight:700}
+/* Reading sheets: light white paper in light mode, rich obsidian card in dark mode */
+html.light body:has(article),html.light main .prose{background:#f7fafc!important;color:#0f172a!important}
+html.light article,html.light .prose,html.light .chat-reading{background:#ffffff!important;color:#0f172a!important;border:1px solid #e2e8f0;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+html.light article strong,html.light article b,html.light article mark,html.light .prose strong,html.light .prose b,html.light .prose mark{background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0;padding:1px 5px;border-radius:6px;font-weight:700}
+html.dark body:has(article),html.dark main .prose{background:#090e1a!important;color:#f8fafc!important}
+html.dark article,html.dark .prose,html.dark .chat-reading{background:#111827!important;color:#f8fafc!important;border:1px solid #1f2937;border-radius:16px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+html.dark article strong,html.dark article b,html.dark article mark,html.dark .prose strong,html.dark .prose b,html.dark .prose mark{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:1px 5px;border-radius:6px;font-weight:700}
+/* Polished cards, inputs, buttons, tables & KaTeX blocks across every page */
+[class*="rounded-xl"],[class*="rounded-2xl"],.card{border-radius:16px}
+html.light [class*="border"].bg-card,html.light [class*="bg-white"]{box-shadow:0 2px 10px rgba(15,23,42,.04)}
+button,a[role="button"],[role="tab"]{min-height:40px;transition:transform .12s ease,opacity .12s ease}
+button:active,a[role="button"]:active{transform:scale(.985)}
+input,textarea,select{border-radius:14px!important}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 2px rgba(11,107,138,.28)!important}
+.katex-display,table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{display:block;border-collapse:collapse}
 img,svg,video,canvas,iframe{max-width:100%}
-table{max-width:100%}
 """.trimIndent().replace("\n", "")
 
 /** Theme class names the website's ThemeProvider may leave on `<html>`. */

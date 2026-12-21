@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   Flag,
   RotateCcw,
@@ -23,6 +21,13 @@ import { finishPracticeSet } from "@/features/practice/history";
 import { notifyLiveStatsChanged } from "@/lib/hooks/use-live-stats";
 import { McqQuestion as McqCard } from "./mcq-question";
 import { WritingQuestion as WritingCard, type SelfScore } from "./writing-question";
+import {
+  QuizHeaderBar,
+  QuizPauseOverlay,
+  QuizProgressStepper,
+  QuizResultsModal,
+  type QuizStepStatus,
+} from "./quiz-ui";
 
 export type PracticeQuestion = McqQuestion | WritingQuestion;
 
@@ -68,18 +73,31 @@ export function PracticeSession({
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
   const [selfScores, setSelfScores] = useState<Record<string, SelfScore>>({});
   const [finished, setFinished] = useState(false);
-  const startedAtRef = useRef<number>(Date.now());
+  const [reviewMode, setReviewMode] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [activeQuestions, setActiveQuestions] = useState<PracticeQuestion[]>(questions);
   const persistedRef = useRef(false);
 
-  const total = questions.length;
-  const question = questions[index];
+  const total = activeQuestions.length;
+  const question = activeQuestions[index];
+  const totalTimerSec = Math.max(0, total * 90);
+  const remainingSec = Math.max(0, totalTimerSec - elapsedSec);
+
+  useEffect(() => {
+    if (paused || finished || total === 0) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [paused, finished, total]);
 
   const summary = useMemo(() => {
-    const mcqIds = questions.filter(isMcq).map((q) => q.id);
-    const writtenIds = questions.filter((q) => !isMcq(q)).map((q) => q.id);
+    const mcqIds = activeQuestions.filter(isMcq).map((q) => q.id);
+    const writtenIds = activeQuestions.filter((q) => !isMcq(q)).map((q) => q.id);
     const answeredMcq = mcqIds.filter((id) => choices[id]).length;
     const correctMcq = mcqIds.filter(
-      (id) => choices[id] && (questions.find((q) => q.id === id) as McqQuestion).correctId === choices[id],
+      (id) => choices[id] && (activeQuestions.find((q) => q.id === id) as McqQuestion).correctId === choices[id],
     ).length;
     const markedWriting = writtenIds.filter((id) => selfScores[id]);
     const writingPct = markedWriting.length
@@ -103,16 +121,63 @@ export function PracticeSession({
     });
 
     return { answeredMcq, correctMcq, markedWriting: markedWriting.length, answered, accuracy, xp, writingPct };
-  }, [questions, choices, selfScores, mode]);
+  }, [activeQuestions, choices, selfScores, mode]);
+
+  const stepperStatuses = useMemo<QuizStepStatus[]>(
+    () =>
+      activeQuestions.map((q) => {
+        if (isMcq(q)) {
+          const picked = choices[q.id];
+          if (!picked) return "unanswered";
+          return picked === q.correctId ? "correct" : "wrong";
+        }
+        return selfScores[q.id] ? "answered" : "unanswered";
+      }),
+    [activeQuestions, choices, selfScores],
+  );
 
   function finish() {
     setFinished(true);
+    setReviewMode(false);
+    setPaused(false);
+  }
+
+  function handleRetryFull() {
+    setActiveQuestions(questions);
+    setIndex(0);
+    setChoices({});
+    setDrafts({});
+    setSubmitted({});
+    setSelfScores({});
+    setFinished(false);
+    setReviewMode(false);
+    setPaused(false);
+    setElapsedSec(0);
+    persistedRef.current = false;
+  }
+
+  function handleFixMistakes() {
+    const missed = activeQuestions.filter(
+      (q) => isMcq(q) && choices[q.id] && choices[q.id] !== q.correctId,
+    );
+    if (missed.length === 0) return;
+    setActiveQuestions(missed);
+    setIndex(0);
+    setChoices({});
+    setDrafts({});
+    setSubmitted({});
+    setSelfScores({});
+    setFinished(false);
+    setReviewMode(false);
+    setPaused(false);
+    setElapsedSec(0);
+    persistedRef.current = false;
   }
 
   useEffect(() => {
     if (!finished || persistedRef.current || summary.answered === 0) return;
     persistedRef.current = true;
-    const seconds = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
+    const seconds = Math.max(1, elapsedSec);
     void finishPracticeSet({
       mode,
       subjectSlug,
@@ -120,7 +185,7 @@ export function PracticeSession({
       classSlug,
       timed,
       seconds,
-      questions,
+      questions: activeQuestions,
       choices,
       drafts,
       selfScores,
@@ -139,7 +204,8 @@ export function PracticeSession({
     subjectLabel,
     classSlug,
     timed,
-    questions,
+    elapsedSec,
+    activeQuestions,
     choices,
     drafts,
     selfScores,
@@ -162,76 +228,58 @@ export function PracticeSession({
     );
   }
 
-  if (finished) {
+  if (finished && !reviewMode) {
+    const missedCount = activeQuestions.filter(
+      (q) => isMcq(q) && choices[q.id] && choices[q.id] !== q.correctId,
+    ).length;
     return (
-      <SessionResult
-        mode={mode}
-        subjectLabel={subjectLabel}
-        subjectHref={subjectHref}
-        summary={summary}
-        onRetry={() => {
-          setIndex(0);
-          setChoices({});
-          setDrafts({});
-          setSubmitted({});
-          setSelfScores({});
-          setFinished(false);
-          persistedRef.current = false;
-          startedAtRef.current = Date.now();
-        }}
-        onExit={onExit}
-      />
+      <>
+        <SessionResult
+          mode={mode}
+          subjectLabel={subjectLabel}
+          subjectHref={subjectHref}
+          summary={summary}
+          onRetry={handleRetryFull}
+          onExit={onExit}
+        />
+        <QuizResultsModal
+          quizTitle={`${subjectLabel} Quiz`}
+          correct={mode === "mcq" ? summary.correctMcq : summary.markedWriting}
+          total={total}
+          elapsedSec={elapsedSec}
+          difficulty="intermediate"
+          onFixMistakes={mode === "mcq" && missedCount > 0 ? handleFixMistakes : undefined}
+          onReviewAnswers={() => setReviewMode(true)}
+          onNewQuiz={handleRetryFull}
+        />
+      </>
     );
   }
 
   const isLast = index === total - 1;
-  const progress = Math.round(((index + 1) / total) * 100);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4">
-      <header className="sticky top-0 z-10 -mx-1 border-b border-border/70 bg-background/95 px-1 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onExit}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            End session
-          </button>
+    <div className="mx-auto w-full max-w-4xl space-y-4">
+      <div className="overflow-hidden rounded-2xl shadow-sm">
+        <QuizHeaderBar
+          title={`${subjectLabel} Quiz`}
+          remainingSec={remainingSec}
+          totalSec={totalTimerSec}
+          paused={paused}
+          onClose={onExit}
+          onTogglePause={() => setPaused((p) => !p)}
+        />
+        <QuizProgressStepper
+          currentIndex={index}
+          total={total}
+          statuses={stepperStatuses}
+          onSelect={setIndex}
+        />
+      </div>
 
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-foreground">
-              {subjectLabel} · {mode === "mcq" ? "Multiple choice" : "Writing"}
-            </p>
-            <div className="mt-1 flex items-center gap-2">
-              <div
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-                aria-label="Session progress"
-              >
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-              <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
-                {index + 1}/{total}
-              </span>
-            </div>
-          </div>
-
-          <div className="hidden shrink-0 text-right sm:block">
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Accuracy</p>
-            <p className={`text-sm font-bold tabular-nums ${accuracyTone(summary.accuracy)}`}>
-              {summary.accuracy}%
-            </p>
-          </div>
-        </div>
-      </header>
+      {paused && (
+        <QuizPauseOverlay onResume={() => setPaused(false)} onExit={onExit} />
+      )}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px]">
         <main className="min-w-0">
@@ -266,7 +314,7 @@ export function PracticeSession({
                 Questions
               </p>
               <div className="grid grid-cols-6 gap-1.5">
-                {questions.map((q, i) => {
+                {activeQuestions.map((q, i) => {
                   const done = isMcq(q) ? Boolean(choices[q.id]) : Boolean(selfScores[q.id]);
                   const correct =
                     isMcq(q) && choices[q.id] ? choices[q.id] === q.correctId : false;
@@ -312,23 +360,22 @@ export function PracticeSession({
           type="button"
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+          className="rn-tactile-btn inline-flex h-11 items-center gap-1.5 rounded-xl border border-[#0b6b8a]/40 px-4 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Previous
+          ← Previous
         </button>
 
-        <p className="hidden text-xs text-muted-foreground sm:block">
+        <p className="hidden text-xs text-muted-foreground sm:block type-numerical">
           {mode === "mcq"
-            ? `${summary.answeredMcq} of ${total} answered`
-            : `${summary.markedWriting} of ${total} marked`}
+            ? `${summary.answeredMcq} / ${total} answered`
+            : `${summary.markedWriting} / ${total} marked`}
         </p>
 
         {isLast ? (
           <button
             type="button"
             onClick={finish}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="rn-tactile-btn inline-flex h-11 items-center gap-1.5 rounded-xl bg-[#0b6b8a] px-5 text-xs font-bold text-white transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b6b8a]/40"
           >
             <Flag className="h-3.5 w-3.5" aria-hidden="true" />
             Finish session
@@ -337,10 +384,9 @@ export function PracticeSession({
           <button
             type="button"
             onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="rn-tactile-btn inline-flex h-11 items-center gap-1.5 rounded-xl bg-[#0b6b8a] px-5 text-xs font-bold text-white transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b6b8a]/40"
           >
-            Next
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            Next →
           </button>
         )}
       </nav>

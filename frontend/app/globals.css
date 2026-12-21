@@ -115,6 +115,48 @@
     font-feature-settings: "kern" on;
     letter-spacing: 0.005em;
   }
+  .rn-page-surface {
+    background-color: #f7fafc;
+    color: #0f172a;
+  }
+  .dark .rn-page-surface {
+    background-color: #090e1a;
+    color: #f8fafc;
+  }
+  .rn-card-elevated {
+    border-radius: 1rem;
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--card));
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  .dark .rn-card-elevated {
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  }
+  .rn-glass-modal {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  }
+  .dark .rn-glass-modal {
+    background: rgba(15, 23, 42, 0.86);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .rn-quiz-hero-bg {
+    background: linear-gradient(155deg, #095873 0%, #0b6b8a 52%, #0e8399 100%);
+  }
+  .rn-tactile-btn {
+    transition: transform 120ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  .rn-tactile-btn:active {
+    transform: scale(0.98);
+  }
+  .rn-tactile-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 107, 138, 0.35);
+  }
 }
 
 /* ─── MODERN NEB LIGHT THEME ─────────────────────────────────────────────── */
@@ -127,9 +169,17 @@
   --primary-foreground: 0 0% 100%;
   --muted: 214 32% 93%;
   --muted-foreground: 215 16% 40%;
-  --border: 214 24% 88%;
+  --border: 214 32% 90%;
   --ai-blue: 217 91% 56%;
-  --radius: 0.75rem;
+  --radius: 0.875rem;
+
+  /* App-wide interactive quiz & state tokens */
+  --quiz-teal: #0b6b8a;
+  --quiz-teal-dark: #095873;
+  --quiz-teal-bright: #0e8399;
+  --quiz-correct: #16a34a;
+  --quiz-wrong: #e53935;
+  --quiz-amber: #f59e0b;
 
   /* Subject accent palette (HSL) */
   --subject-physics: 38 92% 31%;      /* sunset amber */

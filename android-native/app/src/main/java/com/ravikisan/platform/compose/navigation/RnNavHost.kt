@@ -778,7 +778,13 @@ fun RnNavHost() {
     val pendingRoute by PendingRoute.route.collectAsState()
     // Declared before the splash block: the splash holds until identification ends.
     val shellViewModel: AppShellViewModel = hiltViewModel()
-    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
+    val accountState by shellViewModel.state.collectAsStateWithLifecycle()
+    val inboxRevision by com.ravikisan.platform.compose.data.fcm.DeviceInbox.revision.collectAsStateWithLifecycle()
+    val inboxContext = androidx.compose.ui.platform.LocalContext.current
+    val deviceAlerts = androidx.compose.runtime.remember(accountState.user?.id, inboxRevision) {
+        com.ravikisan.platform.compose.data.fcm.DeviceInbox.entries(inboxContext, accountState.user?.id)
+    }
+    val shellState = accountState.copy(unreadCount = accountState.unreadCount + deviceAlerts.count { it.unread })
     var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
     // Hold the splash until the account is identified (tier resolved), with a
     // minimum brand beat and a hard cap so a slow network never traps the splash.
@@ -1117,6 +1123,8 @@ fun RnNavHost() {
             Routes.RESET_PASSWORD,
             Routes.PLANS,
             Routes.AI_QUAD,
+            Routes.AI_QUIZ,
+            Routes.QUIZ,
             Routes.ADMIN,
             Routes.CONTROLLER,
         )
@@ -1238,7 +1246,7 @@ fun RnNavHost() {
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = navigateBack,
                     // Theme controls were moved to Settings (owner request).
-                    showExpandedSearchRow = onTopLevelTab,
+                    showExpandedSearchRow = onTopLevelTab && currentRoute != Routes.COMMUNITY,
                 )
             }
         },
@@ -1586,9 +1594,7 @@ fun RnNavHost() {
             composable(Routes.AI_TUTOR) { plusOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
             composable(Routes.COMMUNITY) {
                 CommunityScreen(
-                    unreadCount = shellState.unreadCount,
                     access = shellState.access,
-                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onOpenPath = openPath,
                     onOpenPlans = { navController.navigateSafely(Routes.PLANS) },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
@@ -1632,6 +1638,7 @@ fun RnNavHost() {
             }
             composable(Routes.NOTIFICATIONS) {
                 NotificationsScreen(
+                    onUnreadChanged = shellViewModel::setUnread,
                     onBack = { navController.popBackSafely() },
                     onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                 )
@@ -2557,7 +2564,7 @@ fun RnNavHost() {
             composable(
                 route = Routes.AI_QUIZ,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
-            ) { plusOnly { AiQuizScreen(onNavigate = navigateAiOrPath) } }
+            ) { plusOnly { AiQuizScreen(onNavigate = navigateAiOrPath, onBack = navigateBack) } }
 
             // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
             composable(

@@ -95,19 +95,19 @@ private val PlainLightColors = lightColorScheme(
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFEDE9FE),
     onTertiaryContainer = Color(0xFF4C1D95),
-    background = Color(0xFFF8FAFC),
+    background = Color(0xFFF7FAFC),
     onBackground = Color(0xFF0F172A),
     surface = Color(0xFFFFFFFF),
     onSurface = Color(0xFF0F172A),
-    surfaceVariant = Color(0xFFEFF4FA),
+    surfaceVariant = Color(0xFFF1F5F9),
     onSurfaceVariant = Color(0xFF475569),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF8FAFC),
+    surfaceContainerLow = Color(0xFFF7FAFC),
     surfaceContainer = Color(0xFFF1F5F9),
     surfaceContainerHigh = Color(0xFFE8EFF7),
     surfaceContainerHighest = Color(0xFFDCE6F2),
     outline = Color(0xFFCBD5E1),
-    outlineVariant = Color(0xFFD8E2EE),
+    outlineVariant = Color(0xFFE2E8F0),
     error = Color(0xFFDC2626),
     onError = Color.White,
     errorContainer = Color(0xFFFEE2E2),
@@ -207,12 +207,12 @@ private fun toneSpecFor(resolved: ThemeMode): ThemeToneSpec = when (resolved) {
         forceDarkInMid = true,
     )
     ThemeMode.AURORA_MIX -> ThemeToneSpec(
-        deep = Color(0xFF0B3B78),
-        mid = Color(0xFF0E7490),
-        bright = Color(0xFF10B981),
+        deep = Color(0xFF095873),
+        mid = Color(0xFF0B6B8A),
+        bright = Color(0xFF0E8399),
         mixA = Color(0xFF38BDF8),
-        mixB = Color(0xFF34D399),
-        softTint = Color(0xFFD6F7F5),
+        mixB = Color(0xFF16A34A),
+        softTint = Color(0xFFD6F4FA),
     )
     ThemeMode.SUNSET_MIX -> ThemeToneSpec(
         deep = Color(0xFF7C1D42),
@@ -239,9 +239,9 @@ private fun toneSpecFor(resolved: ThemeMode): ThemeToneSpec = when (resolved) {
         softTint = Color(0xFFDCEBFF),
     )
     ThemeMode.TEAL_LAGOON -> ThemeToneSpec(
-        deep = Color(0xFF074C63),
-        mid = Color(0xFF0A6C88),
-        bright = Color(0xFF0EA5B7),
+        deep = Color(0xFF095873),
+        mid = Color(0xFF0B6B8A),
+        bright = Color(0xFF0E8A9E),
         mixA = Color(0xFF2DD4BF),
         mixB = Color(0xFF38BDF8),
         softTint = Color(0xFFD6F4FA),
@@ -406,19 +406,19 @@ private fun buildTargetedLightScheme(
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFF4F4F5),
         onTertiaryContainer = Color(0xFF09090B),
-        background = Color.White,
-        onBackground = Color(0xFF09090B),
+        background = Color(0xFFF7FAFC),
+        onBackground = Color(0xFF0F172A),
         surface = Color.White,
-        onSurface = Color(0xFF09090B),
-        surfaceVariant = Color(0xFFF5F5F6),
-        onSurfaceVariant = Color(0xFF3F3F46),
+        onSurface = Color(0xFF0F172A),
+        surfaceVariant = Color(0xFFF1F5F9),
+        onSurfaceVariant = Color(0xFF475569),
         surfaceContainerLowest = Color.White,
-        surfaceContainerLow = Color.White,
-        surfaceContainer = Color(0xFFF8F8F8),
-        surfaceContainerHigh = Color(0xFFF1F1F3),
-        surfaceContainerHighest = Color(0xFFE4E4E7),
-        outline = Color(0xFFD4D4D8),
-        outlineVariant = Color(0xFFE4E4E7),
+        surfaceContainerLow = Color(0xFFF7FAFC),
+        surfaceContainer = Color(0xFFF1F5F9),
+        surfaceContainerHigh = Color(0xFFE2E8F0),
+        surfaceContainerHighest = Color(0xFFCBD5E1),
+        outline = Color(0xFFCBD5E1),
+        outlineVariant = Color(0xFFE2E8F0),
         error = Color(0xFFDC2626),
         onError = Color.White,
         errorContainer = Color(0xFFFEE2E2),
@@ -570,11 +570,11 @@ fun paletteForThemeMode(
         ThemeIntensity.DARK -> listOf(lerp(spec.deep, Color.Black, 0.25f), spec.deep, spec.mid)
     }
 
-    // Main canvas & regular cards are ALWAYS pure plain White or plain Black.
+    // Soft mist canvas in light mode, pure obsidian in dark mode; cards stay crisp.
     val canvasGrad = if (effectiveDarkCanvas) {
         listOf(Color.Black, Color.Black, Color.Black)
     } else {
-        listOf(Color.White, Color.White, Color.White)
+        listOf(Color(0xFFF7FAFC), Color(0xFFF7FAFC), Color(0xFFF7FAFC))
     }
 
     val scheme = if (effectiveDarkCanvas) {
@@ -584,7 +584,7 @@ fun paletteForThemeMode(
     }
 
     val cardFill = if (effectiveDarkCanvas) Color(0xFF0A0A0C) else Color.White
-    val cardBorder = if (effectiveDarkCanvas) Color(0xFF27272A) else Color(0xFFE4E4E7)
+    val cardBorder = if (effectiveDarkCanvas) Color(0xFF1F2937) else Color(0xFFE2E8F0)
 
     return RnGlobalPalette(
         mode = mode,

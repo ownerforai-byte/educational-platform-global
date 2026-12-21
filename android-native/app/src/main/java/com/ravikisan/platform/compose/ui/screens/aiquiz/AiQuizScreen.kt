@@ -1,56 +1,93 @@
 package com.ravikisan.platform.compose.ui.screens.aiquiz
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.AiQuizQuestionDto
-import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.core.contract.EvaluateAnswersRequestDto
 import com.ravikisan.platform.compose.core.contract.EvaluateAnswersResponseDto
 import com.ravikisan.platform.compose.core.contract.EvaluateItemDto
 import com.ravikisan.platform.compose.core.contract.GenerateQuestionsRequestDto
+import com.ravikisan.platform.compose.core.contract.MobileUnitDto
 import com.ravikisan.platform.compose.core.contract.QuizItemResponseDto
 import com.ravikisan.platform.compose.core.contract.SaveQuizHistoryRequestDto
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
+import com.ravikisan.platform.compose.data.local.BookmarkStore
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.quiz.QuizBottomNavBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizChapterScopeSection
+import com.ravikisan.platform.compose.ui.components.quiz.QuizClassSelectorRow
+import com.ravikisan.platform.compose.ui.components.quiz.QuizCollapsibleHero
+import com.ravikisan.platform.compose.ui.components.quiz.QuizExplanationCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizHubKpis
+import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionState
+import com.ravikisan.platform.compose.ui.components.quiz.QuizPauseOverlay
+import com.ravikisan.platform.compose.ui.components.quiz.QuizProgressStepper
+import com.ravikisan.platform.compose.ui.components.quiz.QuizQuestionCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizResultsModal
+import com.ravikisan.platform.compose.ui.components.quiz.QuizRevisionActionRow
+import com.ravikisan.platform.compose.ui.components.quiz.QuizRunnerHeaderBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizSettingsCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizStepStatus
+import com.ravikisan.platform.compose.ui.components.quiz.QuizStickyStartBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizSubjectFlowGrid
+import com.ravikisan.platform.compose.ui.components.quiz.QuizThemeTokens
+import com.ravikisan.platform.compose.ui.components.quiz.computeHubKpis
+import com.ravikisan.platform.compose.ui.components.quiz.computeQuizAnalytics
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
 import com.ravikisan.platform.compose.ui.screens.ai.AiDraftHandoff
 import com.ravikisan.platform.compose.ui.screens.ai.AiErrorState
-import com.ravikisan.platform.compose.ui.screens.ai.AiPlanStrip
-import com.ravikisan.platform.compose.ui.screens.ai.AiToolShellHeader
 import com.ravikisan.platform.compose.ui.screens.ai.SparkStripState
 import com.ravikisan.platform.compose.ui.screens.ai.loadSparkStrip
+import com.ravikisan.platform.compose.ui.screens.practicehistory.buildMistakeEntries
+import com.ravikisan.platform.compose.ui.screens.practicehistory.local.PracticeLogStore
+import com.ravikisan.platform.compose.ui.screens.practicehistory.local.parsePracticeLog
+import com.ravikisan.platform.compose.ui.theme.RnDirectionalContent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -59,15 +96,11 @@ import javax.inject.Inject
 import kotlin.math.roundToInt
 
 /**
- * /ai-quiz — the Veer Quiz Generator (QuizStudio port). Config → generate via
- * the live `POST /api/ai/generate-questions` (five formats, three
- * difficulties, 5/10/15/20 questions, syllabus class + subject + optional
- * topic) → answer one item at a time → choice formats score locally, writing
- * formats go to `POST /api/ai/evaluate-answers` → the completed set persists
- * to `/api/ai-quiz-history` with the issued attemptId so the server can
- * verify the grade. Copy and flow follow quiz-studio.tsx.
+ * /ai-quiz — Upgraded Interactive Quiz Hub & Veer Quiz Generator.
+ * Uses the shared Quiz UI Kit matching the collapsible deep-teal hub,
+ * active countdown runner, stepper pills, and frosted-glass results modal
+ * with "Fix N mistakes" drill.
  */
-
 val QUIZ_FORMATS = listOf(
     Triple("mcq", "Multiple Choice", "4 options, one correct"),
     Triple("true-false", "True / False", "Judge the statement"),
@@ -79,7 +112,6 @@ val QUIZ_FORMATS = listOf(
 val QUIZ_DIFFICULTIES = listOf("easy" to "Easy", "intermediate" to "Intermediate", "hard" to "Hard")
 val QUIZ_COUNTS = listOf(5, 10, 15, 20)
 
-/** NEB subjects per class track — the syllabus slugs the website offers. */
 val QUIZ_SUBJECTS = listOf(
     "physics" to "Physics",
     "chemistry" to "Chemistry",
@@ -110,12 +142,26 @@ data class AiQuizState(
     val textAnswers: Map<Int, String> = emptyMap(),
     val submitting: Boolean = false,
     val showResults: Boolean = false,
+    val reviewMode: Boolean = false,
     val evaluation: EvaluateAnswersResponseDto? = null,
     val error: String? = null,
     val notice: String? = null,
     val spark: SparkStripState = SparkStripState(),
     val user: UserDto? = null,
     val online: Boolean? = null,
+    // Hub & runner upgrade state
+    val kpis: QuizHubKpis = QuizHubKpis(),
+    val chapterScope: String = "all",
+    val units: List<MobileUnitDto> = emptyList(),
+    val unitsLoading: Boolean = false,
+    val selectedChapterSlugs: Set<String> = emptySet(),
+    val settingsExpanded: Boolean = true,
+    val paused: Boolean = false,
+    val elapsedSec: Int = 0,
+    val totalTimerSec: Int = 0,
+    val bookmarkedIndices: Set<Int> = emptySet(),
+    val isMistakeDrill: Boolean = false,
+    val mistakeCountInLog: Int = 0,
 ) {
     val answered: Int
         get() = if (isChoiceFormat(format)) selectedIndices.size
@@ -127,12 +173,37 @@ data class AiQuizState(
 }
 
 @HiltViewModel
-class AiQuizViewModel @Inject constructor(
+class AiQuizViewModel(
     private val repository: AiChatRepository,
     private val sessionStore: SessionStore,
+    private val syllabusRepoOpt: SyllabusRepository? = null,
+    private val practiceLogOpt: PracticeLogStore? = null,
 ) : ViewModel() {
 
-    constructor(repository: AiChatRepository, sessionStore: SessionStore, scope: CoroutineScope) : this(repository, sessionStore) {
+    @Inject
+    constructor(
+        repository: AiChatRepository,
+        sessionStore: SessionStore,
+        syllabusRepository: SyllabusRepository,
+        practiceLogStore: PracticeLogStore,
+    ) : this(
+        repository = repository,
+        sessionStore = sessionStore,
+        syllabusRepoOpt = syllabusRepository,
+        practiceLogOpt = practiceLogStore,
+    )
+
+    /** Test constructor preserving 3-arg compatibility with AiQuizViewModelTest. */
+    constructor(
+        repository: AiChatRepository,
+        sessionStore: SessionStore,
+        scope: CoroutineScope,
+    ) : this(
+        repository = repository,
+        sessionStore = sessionStore,
+        syllabusRepoOpt = null,
+        practiceLogOpt = null,
+    ) {
         this.scope = scope
     }
 
@@ -149,9 +220,17 @@ class AiQuizViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
+            val online = runCatching { repository.status().online }.getOrNull()
+            val spark = runCatching { loadSparkStrip(repository, user) }.getOrDefault(SparkStripState())
+            val kpis = repository.quizHistory(30).getOrNull()?.rows?.let(::computeHubKpis) ?: _state.value.kpis
+            val logCount = runCatching {
+                practiceLogOpt?.readRaw()?.let { buildMistakeEntries(parsePracticeLog(it)).size } ?: 0
+            }.getOrDefault(0)
             _state.value = _state.value.copy(
-                online = repository.status().online,
-                spark = loadSparkStrip(repository, user),
+                online = online,
+                spark = spark,
+                kpis = kpis,
+                mistakeCountInLog = logCount,
             )
         }
     }
@@ -162,14 +241,67 @@ class AiQuizViewModel @Inject constructor(
             subjectSlug = subjectSlug,
             topic = topic,
         )
+        loadUnitsFor(subjectSlug, _state.value.classSlug)
     }
 
     fun selectClass(slug: String) {
-        _state.value = _state.value.copy(classSlug = slug, subjectSlug = "")
+        _state.value = _state.value.copy(
+            classSlug = slug,
+            subjectSlug = "",
+            units = emptyList(),
+            selectedChapterSlugs = emptySet(),
+        )
     }
 
     fun selectSubject(slug: String) {
-        _state.value = _state.value.copy(subjectSlug = slug)
+        _state.value = _state.value.copy(
+            subjectSlug = slug,
+            selectedChapterSlugs = emptySet(),
+        )
+        loadUnitsFor(slug, _state.value.classSlug)
+    }
+
+    private fun loadUnitsFor(subjectSlug: String, classSlug: String) {
+        val repo = syllabusRepoOpt ?: return
+        if (subjectSlug.isBlank()) return
+        _state.value = _state.value.copy(unitsLoading = true)
+        scope.launch {
+            val loaded = when (val res = repo.loadUnits(subjectSlug, classSlug)) {
+                is SyllabusRepository.Result.Fresh -> (res.payload as? SyllabusRepository.Payload.Units)?.units.orEmpty()
+                is SyllabusRepository.Result.Cached -> (res.payload as? SyllabusRepository.Payload.Units)?.units.orEmpty()
+                is SyllabusRepository.Result.Unavailable -> emptyList()
+            }
+            _state.value = _state.value.copy(
+                units = loaded,
+                unitsLoading = false,
+                selectedChapterSlugs = if (_state.value.chapterScope == "all") loaded.map { it.slug }.toSet() else emptySet(),
+            )
+        }
+    }
+
+    fun selectChapterScope(mode: String) {
+        val current = _state.value
+        val nextSlugs = when (mode) {
+            "all" -> current.units.map { it.slug }.toSet()
+            "completed" -> emptySet()
+            else -> current.selectedChapterSlugs.ifEmpty {
+                current.units.firstOrNull()?.let { setOf(it.slug) } ?: emptySet()
+            }
+        }
+        _state.value = current.copy(chapterScope = mode, selectedChapterSlugs = nextSlugs)
+    }
+
+    fun toggleChapter(slug: String) {
+        val set = _state.value.selectedChapterSlugs.toMutableSet()
+        if (!set.add(slug)) set.remove(slug)
+        _state.value = _state.value.copy(
+            chapterScope = if (set.size == _state.value.units.size && set.isNotEmpty()) "all" else "specific",
+            selectedChapterSlugs = set,
+        )
+    }
+
+    fun toggleSettingsExpanded() {
+        _state.value = _state.value.copy(settingsExpanded = !_state.value.settingsExpanded)
     }
 
     fun updateTopic(value: String) {
@@ -188,16 +320,60 @@ class AiQuizViewModel @Inject constructor(
         _state.value = _state.value.copy(format = value)
     }
 
+    fun togglePause() {
+        _state.value = _state.value.copy(paused = !_state.value.paused)
+    }
+
+    fun tickSecond() {
+        val s = _state.value
+        if (s.phase == "quiz" && !s.paused && !s.showResults && !s.submitting) {
+            _state.value = s.copy(elapsedSec = s.elapsedSec + 1)
+        }
+    }
+
+    fun toggleBookmark(index: Int) {
+        val next = _state.value.bookmarkedIndices.toMutableSet()
+        if (!next.add(index)) next.remove(index)
+        _state.value = _state.value.copy(bookmarkedIndices = next)
+    }
+
+    fun startMixedSprint() {
+        val subject = _state.value.subjectSlug.ifBlank { QUIZ_SUBJECTS.random().first }
+        _state.value = _state.value.copy(
+            subjectSlug = subject,
+            count = 10,
+            format = "mcq",
+            difficulty = "intermediate",
+            topic = "",
+        )
+        generate()
+    }
+
     fun generate() {
         val current = _state.value
         if (current.subjectSlug.isEmpty() || current.generating) return
+        val selectedUnitNames = current.units
+            .filter { it.slug in current.selectedChapterSlugs }
+            .map { it.title }
+        val resolvedTopic = current.topic.trim().ifEmpty {
+            if (current.chapterScope == "specific" && selectedUnitNames.isNotEmpty()) {
+                selectedUnitNames.take(3).joinToString(", ")
+            } else {
+                ""
+            }
+        }
+        val secPerQ = when (current.difficulty) {
+            "easy" -> 60
+            "hard" -> 120
+            else -> 90
+        }
         _state.value = current.copy(generating = true, error = null)
         scope.launch {
             repository.generateQuestions(
                 GenerateQuestionsRequestDto(
                     classSlug = current.classSlug,
                     subjectSlug = current.subjectSlug,
-                    topic = current.topic.trim().ifEmpty { null },
+                    topic = resolvedTopic.ifEmpty { null },
                     difficulty = current.difficulty,
                     count = current.count,
                     format = current.format,
@@ -213,7 +389,13 @@ class AiQuizViewModel @Inject constructor(
                         selectedIndices = emptyMap(),
                         textAnswers = emptyMap(),
                         showResults = false,
+                        reviewMode = false,
                         evaluation = null,
+                        paused = false,
+                        elapsedSec = 0,
+                        totalTimerSec = res.questions.size * secPerQ,
+                        bookmarkedIndices = emptySet(),
+                        isMistakeDrill = false,
                     )
                 },
                 onFailure = { err ->
@@ -240,6 +422,35 @@ class AiQuizViewModel @Inject constructor(
         _state.value = _state.value.copy(currentIndex = index.coerceIn(0, maxOf(0, total - 1)))
     }
 
+    fun openReview() {
+        _state.value = _state.value.copy(reviewMode = true)
+    }
+
+    fun startMistakeDrill() {
+        val current = _state.value
+        if (!isChoiceFormat(current.format)) return
+        val wrong = current.questions.filterIndexed { i, q ->
+            val picked = current.selectedIndices[i]
+            picked != null && picked != q.correctIndex
+        }
+        if (wrong.isEmpty()) return
+        _state.value = current.copy(
+            phase = "quiz",
+            questions = wrong,
+            attemptId = null,
+            currentIndex = 0,
+            selectedIndices = emptyMap(),
+            textAnswers = emptyMap(),
+            showResults = false,
+            reviewMode = false,
+            evaluation = null,
+            paused = false,
+            elapsedSec = 0,
+            totalTimerSec = wrong.size * 90,
+            isMistakeDrill = true,
+        )
+    }
+
     /** Finish (choice) or submit for AI evaluation (writing) — website flow. */
     fun finish() {
         val current = _state.value
@@ -248,8 +459,10 @@ class AiQuizViewModel @Inject constructor(
             val responses = current.questions.indices.map { i ->
                 QuizItemResponseDto(selectedIndex = current.selectedIndices[i])
             }
-            persistResult(current.correct, current.scorePct, responses, null)
-            _state.value = _state.value.copy(showResults = true)
+            if (!current.isMistakeDrill) {
+                persistResult(current.correct, current.scorePct, responses, null)
+            }
+            _state.value = _state.value.copy(showResults = true, reviewMode = false, paused = false)
         } else {
             submitWriting()
         }
@@ -285,7 +498,13 @@ class AiQuizViewModel @Inject constructor(
                     val responses = current.questions.indices.map { i ->
                         QuizItemResponseDto(answer = current.textAnswers[i] ?: "")
                     }
-                    _state.value = _state.value.copy(submitting = false, evaluation = res, showResults = true)
+                    _state.value = _state.value.copy(
+                        submitting = false,
+                        evaluation = res,
+                        showResults = true,
+                        reviewMode = false,
+                        paused = false,
+                    )
                     persistResult(correct, pct, responses, res)
                 },
                 onFailure = { err ->
@@ -338,325 +557,389 @@ class AiQuizViewModel @Inject constructor(
             attemptId = null,
             error = null,
             showResults = false,
+            reviewMode = false,
             evaluation = null,
             questions = emptyList(),
             selectedIndices = emptyMap(),
             textAnswers = emptyMap(),
+            paused = false,
+            elapsedSec = 0,
+            isMistakeDrill = false,
         )
+        refresh()
     }
 }
 
 @Composable
 fun AiQuizScreen(
     onNavigate: (String) -> Unit,
+    onBack: () -> Unit = {},
     viewModel: AiQuizViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
     val state by viewModel.state.collectAsState()
-    androidx.compose.runtime.LaunchedEffect(Unit) {
+    var showExitConfirm by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
         viewModel.refresh()
         AiDraftHandoff.consumeQuizSeed()?.let { seed ->
             viewModel.applySeed(seed.subjectSlug, seed.topic)
         }
     }
 
-    Column(
-        Modifier
+    LaunchedEffect(state.phase, state.paused, state.showResults, state.submitting) {
+        while (state.phase == "quiz" && !state.paused && !state.showResults && !state.submitting) {
+            delay(1_000L)
+            viewModel.tickSecond()
+        }
+    }
+
+    if (showExitConfirm) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("Leave active quiz?") },
+            text = { Text("Your current answers in this quiz will be discarded.") },
+            confirmButton = {
+                TextButton(onClick = { showExitConfirm = false; viewModel.regenerate() }) {
+                    Text("Leave", color = QuizThemeTokens.Coral)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitConfirm = false }) { Text("Continue") }
+            },
+        )
+    }
+
+    // ── Config Hub phase (6-screenshot Interactive Quizzes Hub) ─────────────
+    if (state.phase == "config") {
+        val listState = rememberLazyListState()
+        val collapseFraction by remember {
+            derivedStateOf {
+                if (listState.firstVisibleItemIndex > 0) 1f
+                else (listState.firstVisibleItemScrollOffset / 220f).coerceIn(0f, 1f)
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+        ) {
+            QuizCollapsibleHero(
+                kpis = state.kpis,
+                collapseFraction = collapseFraction,
+                onBack = onBack,
+                onOpenAnalytics = { AiClusterNav.routeForWebHref("/analytics")?.let(onNavigate) },
+            )
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                state.error?.let { err ->
+                    item { AiErrorState(message = err) }
+                }
+                item {
+                    QuizClassSelectorRow(
+                        selectedClassSlug = state.classSlug,
+                        onSelectClass = viewModel::selectClass,
+                    )
+                }
+                item {
+                    QuizRevisionActionRow(
+                        mistakeCount = state.mistakeCountInLog,
+                        onMistakeBank = { onNavigate("practice/mistakes") },
+                        onMistakeRetry = { onNavigate("practice/mistakes") },
+                        onMixedSprint = viewModel::startMixedSprint,
+                        onHistory = { AiClusterNav.routeForWebHref("/ai-quiz/history")?.let(onNavigate) },
+                    )
+                }
+                item {
+                    QuizSubjectFlowGrid(
+                        subjects = QUIZ_SUBJECTS,
+                        selectedSlug = state.subjectSlug,
+                        onSelectSubject = viewModel::selectSubject,
+                    )
+                }
+                if (state.subjectSlug.isNotEmpty()) {
+                    item {
+                        QuizChapterScopeSection(
+                            scopeMode = state.chapterScope,
+                            units = state.units,
+                            unitsLoading = state.unitsLoading,
+                            selectedChapterSlugs = state.selectedChapterSlugs,
+                            onSelectScope = viewModel::selectChapterScope,
+                            onToggleChapter = viewModel::toggleChapter,
+                        )
+                    }
+                    item {
+                        OutlinedTextField(
+                            value = state.topic,
+                            onValueChange = viewModel::updateTopic,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp),
+                            placeholder = { Text("Optional focus topic (e.g. Kinematics, Photosynthesis)…") },
+                            label = { Text("Focus topic (optional)") },
+                            singleLine = true,
+                        )
+                    }
+                }
+                item {
+                    QuizSettingsCard(
+                        difficulty = state.difficulty,
+                        count = state.count,
+                        format = state.format,
+                        expanded = state.settingsExpanded,
+                        onToggleExpand = viewModel::toggleSettingsExpanded,
+                        onSelectDifficulty = viewModel::selectDifficulty,
+                        onSelectCount = viewModel::selectCount,
+                        onSelectFormat = viewModel::selectFormat,
+                    )
+                }
+                item { Spacer(Modifier.height(12.dp)) }
+            }
+            QuizStickyStartBar(
+                questionCount = state.count,
+                generating = state.generating,
+                enabled = state.subjectSlug.isNotEmpty(),
+                onStart = viewModel::generate,
+            )
+        }
+        return
+    }
+
+    // ── Active Quiz Runner & Frosted Results Modal phase ───────────────────
+    val total = state.questions.size
+    val index = state.currentIndex
+    val question = state.questions.getOrNull(index)
+    val subjectTitle = QUIZ_SUBJECTS.find { it.first == state.subjectSlug }?.second ?: "Study"
+    val quizHeaderTitle = if (state.isMistakeDrill) "Fix Mistakes" else "$subjectTitle Quiz"
+    val remainingSec = (state.totalTimerSec - state.elapsedSec).coerceAtLeast(0)
+
+    val statuses = remember(state.questions, state.selectedIndices, state.textAnswers, state.format) {
+        state.questions.mapIndexed { i, q ->
+            if (isChoiceFormat(state.format)) {
+                val chosen = state.selectedIndices[i]
+                when {
+                    chosen == null -> QuizStepStatus.UNANSWERED
+                    chosen == q.correctIndex -> QuizStepStatus.CORRECT
+                    else -> QuizStepStatus.WRONG
+                }
+            } else {
+                if (state.textAnswers[i].isNullOrBlank()) QuizStepStatus.UNANSWERED
+                else QuizStepStatus.ANSWERED_NEUTRAL
+            }
+        }
+    }
+
+    Box(
+        modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .background(MaterialTheme.colorScheme.background),
     ) {
-        AiToolShellHeader(
-            title = "Veer Quiz Generator",
-            description = "Generate a practice set in any format, answer it, and get it graded with worked feedback.",
-            online = state.online,
-        )
-        AiPlanStrip(
-            state = state.spark,
-            onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-        )
-        state.error?.let { AiErrorState(message = it) }
-        state.notice?.let {
-            Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        Column(modifier = Modifier.fillMaxSize()) {
+            QuizRunnerHeaderBar(
+                title = quizHeaderTitle,
+                remainingSec = remainingSec,
+                totalSec = state.totalTimerSec,
+                paused = state.paused,
+                onCloseRequest = { if (state.showResults) viewModel.regenerate() else showExitConfirm = true },
+                onTogglePause = { if (!state.showResults) viewModel.togglePause() },
+            )
+            QuizProgressStepper(
+                currentIndex = index,
+                total = total,
+                statuses = statuses,
+                bookmarkedIndices = state.bookmarkedIndices,
+                onSelectQuestion = viewModel::goTo,
+            )
 
-        if (state.phase == "config") {
-            Text("Class", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("class-11-notes" to "Class 11", "class-12-notes" to "Class 12").forEach { (slug, label) ->
-                    FilterChip(selected = state.classSlug == slug, onClick = { viewModel.selectClass(slug) }, label = { Text(label) })
-                }
-            }
-            Text("Subject", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                QUIZ_SUBJECTS.forEach { (slug, name) ->
-                    FilterChip(selected = state.subjectSlug == slug, onClick = { viewModel.selectSubject(slug) }, label = { Text(name) })
-                }
-            }
-            if (state.subjectSlug.isNotEmpty()) {
-                OutlinedTextField(
-                    value = state.topic,
-                    onValueChange = viewModel::updateTopic,
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("e.g. Newton's second law, Photosynthesis, Organic nomenclature…") },
-                    label = { Text("Topic (optional)") },
-                    singleLine = true,
-                )
-                Text("Quiz format", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                QUIZ_FORMATS.forEach { (id, label, description) ->
-                    FilterChip(
-                        selected = state.format == id,
-                        onClick = { viewModel.selectFormat(id) },
-                        label = { Text("$label — $description") },
-                    )
-                }
-                Text("Difficulty", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    QUIZ_DIFFICULTIES.forEach { (id, label) ->
-                        FilterChip(selected = state.difficulty == id, onClick = { viewModel.selectDifficulty(id) }, label = { Text(label) })
-                    }
-                }
-                Text("Number of questions", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    QUIZ_COUNTS.forEach { n ->
-                        FilterChip(selected = state.count == n, onClick = { viewModel.selectCount(n) }, label = { Text("$n") })
-                    }
-                }
-                Button(
-                    onClick = viewModel::generate,
-                    enabled = !state.generating,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(if (state.generating) "Generating questions…" else "Generate ${state.count} Questions") }
-            }
-            OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/ai-quiz/history")?.let(onNavigate) }) {
-                Text("Quiz History")
-            }
-            return@Column
-        }
-
-        // ── Quiz phase ──
-        val total = state.questions.size
-        val index = state.currentIndex
-        val question = state.questions.getOrNull(index)
-        if (question == null) {
-            AiErrorState(message = "No questions in this set.")
-            return@Column
-        }
-        Text(
-            "Question ${index + 1} of $total · ${question.topic}",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        LinearProgressIndicator(
-            progress = { if (total == 0) 0f else state.answered.toFloat() / total },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            "${state.answered}/$total answered",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        MathText(
-            text = question.prompt,
-            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-
-        if (isChoiceFormat(state.format)) {
-            val chosen = state.selectedIndices[index]
-            question.options.forEachIndexed { optionIndex, option ->
-                val selected = chosen == optionIndex
-                val revealed = state.showResults || chosen != null
-                Card(
-                    onClick = { if (chosen == null && !state.showResults) viewModel.selectOption(index, optionIndex) },
-                    enabled = !revealed,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = when {
-                            revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                            revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.errorContainer
-                            selected -> MaterialTheme.colorScheme.secondaryContainer
-                            else -> MaterialTheme.colorScheme.surface
-                        },
-                    ),
-                ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                "${('A' + optionIndex)}",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = when {
-                                    revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.onPrimary
-                                    revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.onError
-                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                modifier = Modifier
-                                    .background(
-                                        when {
-                                            revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.primary
-                                            revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.error
-                                            selected -> MaterialTheme.colorScheme.primaryContainer
-                                            else -> MaterialTheme.colorScheme.surfaceVariant
-                                        },
-                                        MaterialTheme.shapes.small,
-                                    )
-                                    .padding(horizontal = 8.dp, vertical = 5.dp),
-                            )
-                            MathText(
-                                text = option,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        if (revealed) {
-                            val analysis = when ('A' + optionIndex) {
-                                'A' -> question.optionAnalysis?.A
-                                'B' -> question.optionAnalysis?.B
-                                'C' -> question.optionAnalysis?.C
-                                'D' -> question.optionAnalysis?.D
-                                else -> null
+            Box(modifier = Modifier.weight(1f)) {
+                if (question == null) {
+                    AiErrorState(message = "No questions in this set.")
+                } else {
+                    RnDirectionalContent(
+                        targetState = index,
+                        isForward = { prev, next -> next >= prev },
+                        label = "aiQuizSlide",
+                    ) { qIdx ->
+                        val q = state.questions.getOrNull(qIdx) ?: return@RnDirectionalContent
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            state.error?.let { err -> item { AiErrorState(message = err) } }
+                            item {
+                                QuizQuestionCard(
+                                    position = qIdx + 1,
+                                    total = total,
+                                    difficulty = q.difficulty.ifBlank { state.difficulty },
+                                    prompt = q.prompt,
+                                    isBookmarked = state.bookmarkedIndices.contains(qIdx),
+                                    onToggleBookmark = {
+                                        viewModel.toggleBookmark(qIdx)
+                                        BookmarkStore.toggle(
+                                            context = context,
+                                            id = "aiquiz:${state.subjectSlug}:${q.prompt.hashCode()}",
+                                            title = q.prompt.take(120),
+                                            subtitle = "$subjectTitle · ${q.topic}",
+                                            href = "/ai-quiz",
+                                            kind = "quiz-question",
+                                        )
+                                    },
+                                )
                             }
-                            MathText(
-                                text = analysis ?: question.explanation,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                            if (isChoiceFormat(state.format)) {
+                                val chosen = state.selectedIndices[qIdx]
+                                val revealed = state.showResults || chosen != null
+                                items(q.options.size) { optIdx ->
+                                    val isSelected = chosen == optIdx
+                                    val optState = when {
+                                        revealed && optIdx == q.correctIndex -> QuizOptionState.CORRECT
+                                        revealed && isSelected && !isCorrectOption(q, optIdx) -> QuizOptionState.WRONG
+                                        isSelected -> QuizOptionState.SELECTED
+                                        else -> QuizOptionState.NEUTRAL
+                                    }
+                                    val analysis = if (revealed) when ('A' + optIdx) {
+                                        'A' -> q.optionAnalysis?.A
+                                        'B' -> q.optionAnalysis?.B
+                                        'C' -> q.optionAnalysis?.C
+                                        'D' -> q.optionAnalysis?.D
+                                        else -> null
+                                    } else null
+                                    QuizOptionCard(
+                                        text = q.options[optIdx],
+                                        state = optState,
+                                        enabled = !revealed,
+                                        analysis = analysis,
+                                        onClick = { viewModel.selectOption(qIdx, optIdx) },
+                                    )
+                                }
+                                if (revealed) {
+                                    item {
+                                        QuizExplanationCard(
+                                            title = if (chosen == q.correctIndex) "Correct Answer!" else "Explanation",
+                                            explanation = q.explanation.ifBlank {
+                                                "Review the highlighted option above."
+                                            },
+                                        )
+                                    }
+                                }
+                            } else {
+                                item {
+                                    OutlinedTextField(
+                                        value = state.textAnswers[qIdx] ?: "",
+                                        onValueChange = { viewModel.updateTextAnswer(qIdx, it) },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        enabled = !state.showResults,
+                                        shape = RoundedCornerShape(16.dp),
+                                        placeholder = {
+                                            Text(
+                                                when (state.format) {
+                                                    "fill-blank" -> "Type the missing word…"
+                                                    "short-answer" -> "Write 2–6 sentences…"
+                                                    else -> "Write your full answer with working…"
+                                                },
+                                            )
+                                        },
+                                        minLines = if (state.format == "long-answer") 8 else 4,
+                                    )
+                                }
+                            }
+
+                            if (state.showResults && state.reviewMode && state.evaluation != null) {
+                                item {
+                                    val eval = state.evaluation!!
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                    ) {
+                                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("AI Submission Report", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                            MathText(text = eval.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+                                            eval.results.forEachIndexed { i, r ->
+                                                Text(
+                                                    "Q${i + 1} — ${r.score}/100 · ${r.verdict}",
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                                MathText(text = r.feedback, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
-            if (chosen != null) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)),
-                ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            if (chosen == question.correctIndex) "Correct — you chose the right option" else "Not quite — review the correct option",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        MathText(
-                            text = question.explanation,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        } else {
-            OutlinedTextField(
-                value = state.textAnswers[index] ?: "",
-                onValueChange = { viewModel.updateTextAnswer(index, it) },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !state.showResults,
-                placeholder = {
-                    Text(
-                        when (state.format) {
-                            "fill-blank" -> "Type the missing word…"
-                            "short-answer" -> "Write 2–6 sentences…"
-                            else -> "Write your full answer with working…"
-                        },
-                    )
+
+            QuizBottomNavBar(
+                answered = state.answered,
+                total = total,
+                canGoBack = index > 0,
+                primaryLabel = when {
+                    state.submitting -> "Evaluating…"
+                    state.showResults -> "New Quiz"
+                    index < total - 1 -> "Next"
+                    isChoiceFormat(state.format) -> "Finish"
+                    else -> "Submit"
                 },
-                minLines = if (state.format == "long-answer") 8 else 4,
+                primaryEnabled = when {
+                    state.showResults -> true
+                    index < total - 1 -> true
+                    else -> state.answered >= total && !state.submitting
+                },
+                onBack = { viewModel.goTo(index - 1) },
+                onPrimary = {
+                    when {
+                        state.showResults -> viewModel.regenerate()
+                        index < total - 1 -> viewModel.goTo(index + 1)
+                        else -> viewModel.finish()
+                    }
+                },
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
+        AnimatedVisibility(
+            visible = state.paused && !state.showResults,
+            enter = fadeIn(),
+            exit = fadeOut(),
         ) {
-            state.questions.indices.forEach { questionIndex ->
-                TextButton(onClick = { viewModel.goTo(questionIndex) }) {
-                    Text(
-                        if (questionIndex == index) "●" else if (
-                            state.selectedIndices.containsKey(questionIndex) ||
-                            !state.textAnswers[questionIndex].isNullOrBlank()
-                        ) "•" else "○",
-                        color = if (questionIndex == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (index > 0) {
-                OutlinedButton(onClick = { viewModel.goTo(index - 1) }) { Text("Back") }
-            }
-            if (index < total - 1) {
-                Button(onClick = { viewModel.goTo(index + 1) }) { Text("Next") }
-            } else if (!state.showResults) {
-                Button(
-                    onClick = viewModel::finish,
-                    enabled = state.answered >= total && !state.submitting,
-                ) {
-                    Text(
-                        when {
-                            state.submitting -> "Evaluating…"
-                            isChoiceFormat(state.format) -> "Finish Quiz"
-                            else -> "Submit for AI Evaluation"
-                        },
-                    )
-                }
-            }
+            QuizPauseOverlay(
+                onResume = viewModel::togglePause,
+                onExit = { showExitConfirm = true },
+            )
         }
 
-        // ── Results ──
-        if (state.showResults) {
-            if (isChoiceFormat(state.format)) {
-                Text(
-                    "Score: ${state.correct}/${state.answered} (${state.scorePct}%)",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            state.evaluation?.let { evaluation ->
-                Text("AI Submission Report", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                MathText(
-                    text = evaluation.summary,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                evaluation.results.forEachIndexed { i, result ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                "Q${i + 1} — ${result.score}/100 · ${result.verdict}",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            MathText(
-                                text = result.feedback,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            if (result.modelAnswer.isNotEmpty()) {
-                                MathText(
-                                    text = "Model answer: ${result.modelAnswer}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                            result.improvements.forEach {
-                                MathText(
-                                    text = "• $it",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
+        AnimatedVisibility(
+            visible = state.showResults && !state.reviewMode,
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
+            val summary = remember(state.correct, total, state.elapsedSec, state.difficulty, state.evaluation) {
+                val correctCount = if (isChoiceFormat(state.format)) {
+                    state.correct
+                } else {
+                    state.evaluation?.results?.count { it.verdict == "correct" } ?: 0
                 }
+                computeQuizAnalytics(
+                    correct = correctCount,
+                    total = total,
+                    elapsedSec = state.elapsedSec,
+                    difficulty = state.difficulty,
+                )
             }
-            Button(onClick = viewModel::regenerate, modifier = Modifier.fillMaxWidth()) {
-                Text("Generate Another Set")
-            }
-            OutlinedButton(
-                onClick = { AiClusterNav.routeForWebHref("/ai-quiz/history")?.let(onNavigate) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text("Review answers in Quiz History") }
+            QuizResultsModal(
+                quizTitle = quizHeaderTitle,
+                summary = summary,
+                onFixMistakes = if (isChoiceFormat(state.format) && summary.wrong > 0) {
+                    viewModel::startMistakeDrill
+                } else null,
+                onReviewAnswers = viewModel::openReview,
+                onNewQuiz = viewModel::regenerate,
+            )
         }
     }
 }

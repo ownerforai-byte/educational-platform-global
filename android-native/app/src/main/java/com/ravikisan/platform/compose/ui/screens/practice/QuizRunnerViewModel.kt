@@ -79,6 +79,15 @@ class QuizRunnerViewModel @Inject constructor(
     private val _finished = MutableStateFlow(false)
     val finished: StateFlow<Boolean> = _finished.asStateFlow()
 
+    private val _answersMap = MutableStateFlow<Map<Int, Int>>(emptyMap())
+    val answersMap: StateFlow<Map<Int, Int>> = _answersMap.asStateFlow()
+
+    private val _paused = MutableStateFlow(false)
+    val paused: StateFlow<Boolean> = _paused.asStateFlow()
+
+    private val _elapsedSec = MutableStateFlow(0)
+    val elapsedSec: StateFlow<Int> = _elapsedSec.asStateFlow()
+
     val current: PracticeQuestion? get() = _questions.value.getOrNull(_index.value)
 
     init {
@@ -92,6 +101,9 @@ class QuizRunnerViewModel @Inject constructor(
         _selected.value = null
         _checked.value = false
         _correctCount.value = 0
+        _answersMap.value = emptyMap()
+        _paused.value = false
+        _elapsedSec.value = 0
         answers.clear()
         persisted = false
         startedAt = now()
@@ -132,6 +144,7 @@ class QuizRunnerViewModel @Inject constructor(
         if (_checked.value) return
         _checked.value = true
         answers[q.id] = sel
+        _answersMap.value = _answersMap.value + (_index.value to sel)
         if (sel == q.answerIndex) _correctCount.value += 1
     }
 
@@ -140,10 +153,61 @@ class QuizRunnerViewModel @Inject constructor(
         if (_index.value + 1 >= _questions.value.size) {
             finish()
         } else {
-            _index.value += 1
-            _selected.value = null
-            _checked.value = false
+            val nextIdx = _index.value + 1
+            _index.value = nextIdx
+            val prevSel = _answersMap.value[nextIdx]
+            _selected.value = prevSel
+            _checked.value = prevSel != null
         }
+    }
+
+    fun goBack() {
+        if (_index.value <= 0) return
+        val prevIdx = _index.value - 1
+        _index.value = prevIdx
+        val prevSel = _answersMap.value[prevIdx]
+        _selected.value = prevSel
+        _checked.value = prevSel != null
+    }
+
+    fun jumpTo(targetIndex: Int) {
+        val maxIdx = _questions.value.lastIndex
+        if (maxIdx < 0) return
+        val safe = targetIndex.coerceIn(0, maxIdx)
+        _index.value = safe
+        val prevSel = _answersMap.value[safe]
+        _selected.value = prevSel
+        _checked.value = prevSel != null
+    }
+
+    fun togglePause() {
+        _paused.value = !_paused.value
+    }
+
+    fun tickSecond() {
+        if (!_paused.value && !_finished.value && !_loading.value && _questions.value.isNotEmpty()) {
+            _elapsedSec.value += 1
+        }
+    }
+
+    fun startMistakeDrill() {
+        val wrongQuestions = _questions.value.filterIndexed { idx, q ->
+            val picked = _answersMap.value[idx] ?: answers[q.id]
+            picked != null && picked != q.answerIndex
+        }
+        if (wrongQuestions.isEmpty()) return
+        _questions.value = wrongQuestions
+        _index.value = 0
+        _selected.value = null
+        _checked.value = false
+        _correctCount.value = 0
+        _answersMap.value = emptyMap()
+        _paused.value = false
+        _elapsedSec.value = 0
+        _finished.value = false
+        answers.clear()
+        persisted = false
+        startedAt = now()
     }
 
     private fun finish() {

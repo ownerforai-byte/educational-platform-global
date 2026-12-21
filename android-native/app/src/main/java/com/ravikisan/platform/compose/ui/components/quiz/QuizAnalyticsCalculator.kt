@@ -1,144 +1,122 @@
 package com.ravikisan.platform.compose.ui.components.quiz
 
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToLong
+import com.ravikisan.platform.compose.core.contract.QuizHistoryRowDto
+import java.util.Locale
+import kotlin.math.roundToInt
 
-/**
- * Pure analytics for the quiz results modal — plans/quiz-pro-upgrade-plan.md
- * Aspect 5 (scoring) + Aspect 1 (score tiers).
- *
- * Deterministic and UI-free so it is unit-testable on the JVM
- * (`QuizAnalyticsCalculatorTest.kt`) and so web + Android compute identical
- * numbers. All inputs are plain values; no Android types leak in.
- */
-object QuizAnalyticsCalculator {
+enum class QuizScoreTier {
+    KEEP_LEARNING,
+    GOOD_PROGRESS,
+    MASTERED,
+}
 
-    /** Score tiers for the hero header. */
-    enum class ScoreTier(val headline: String) {
-        LOW("Keep Learning!"),
-        MID("Good Progress!"),
-        HIGH("Mastered!"),
-        ;
+data class QuizAnalyticsSummary(
+    val correct: Int,
+    val wrong: Int,
+    val total: Int,
+    val accuracyPct: Int,
+    val tier: QuizScoreTier,
+    val headline: String,
+    val elapsedSec: Int,
+    val avgSecPerQuestion: Double,
+    val pointsEarned: Int,
+    val maxPoints: Int,
+    val difficultyLabel: String,
+)
 
-        companion object {
-            /** <50% LOW · 50–79% MID · 80–100% HIGH. */
-            fun of(percent: Double): ScoreTier = when {
-                percent < 50.0 -> LOW
-                percent < 80.0 -> MID
-                else -> HIGH
-            }
-        }
+data class QuizHubKpis(
+    val completed: Int = 0,
+    val avgScorePct: Int = 0,
+    val bestSubject: String = "—",
+)
+
+fun computeQuizAnalytics(
+    correct: Int,
+    total: Int,
+    elapsedSec: Int,
+    difficulty: String,
+): QuizAnalyticsSummary {
+    val safeTotal = total.coerceAtLeast(0)
+    val safeCorrect = correct.coerceIn(0, safeTotal)
+    val wrong = (safeTotal - safeCorrect).coerceAtLeast(0)
+    val pct = if (safeTotal > 0) ((safeCorrect.toDouble() / safeTotal) * 100.0).roundToInt() else 0
+    val tier = when {
+        pct >= 80 -> QuizScoreTier.MASTERED
+        pct >= 50 -> QuizScoreTier.GOOD_PROGRESS
+        else -> QuizScoreTier.KEEP_LEARNING
     }
-
-    /** Difficulty buckets used by the points formula. */
-    enum class Difficulty(val label: String, val pointsPerCorrect: Int) {
-        EASY("Easy", 5),
-        INTERMEDIATE("Intermediate", 5),
-        HARD("Hard", 10),
-        ;
-
-        companion object {
-            /** Tolerant parse: unknown → INTERMEDIATE (the middle tier). */
-            fun of(value: String?): Difficulty = when (value?.lowercase()) {
-                "easy" -> EASY
-                "hard" -> HARD
-                else -> INTERMEDIATE
-            }
-        }
+    val headline = when (tier) {
+        QuizScoreTier.KEEP_LEARNING -> "Keep Learning!"
+        QuizScoreTier.GOOD_PROGRESS -> "Good Progress!"
+        QuizScoreTier.MASTERED -> "Mastered!"
     }
-
-    /** Quiz mode: study gives instant feedback, exam defers, drill follows a parent. */
-    enum class Mode { STUDY, EXAM, MISTAKE_DRILL }
-
-    /** One answered question's contribution to the run. */
-    data class QuestionResult(
-        val correct: Boolean,
-        val difficulty: Difficulty,
-        val elapsedMs: Long,
-        val answered: Boolean = true,
+    val safeElapsed = elapsedSec.coerceAtLeast(0)
+    val avgSec = if (safeTotal > 0) safeElapsed.toDouble() / safeTotal else 0.0
+    val diffNorm = difficulty.trim().lowercase(Locale.US)
+    val ptsPerQ = if (diffNorm == "hard") 10 else 5
+    val diffLabel = when (diffNorm) {
+        "easy" -> "Easy"
+        "hard" -> "Hard"
+        else -> "Intermediate"
+    }
+    return QuizAnalyticsSummary(
+        correct = safeCorrect,
+        wrong = wrong,
+        total = safeTotal,
+        accuracyPct = pct,
+        tier = tier,
+        headline = headline,
+        elapsedSec = safeElapsed,
+        avgSecPerQuestion = avgSec,
+        pointsEarned = safeCorrect * ptsPerQ,
+        maxPoints = safeTotal * ptsPerQ,
+        difficultyLabel = diffLabel,
     )
+}
 
-    /** The full computed summary shown in the modal. */
-    data class Summary(
-        val total: Int,
-        val answered: Int,
-        val correctCount: Int,
-        val wrongCount: Int,
-        val skippedCount: Int,
-        val percent: Double,
-        val tier: ScoreTier,
-        val pointsEarned: Int,
-        val maxPoints: Int,
-        val totalSeconds: Long,
-        val avgSecondsPerQuestion: Double,
-        val mistakeIndices: List<Int>,
+fun formatClock(totalSeconds: Int): String {
+    val s = totalSeconds.coerceAtLeast(0)
+    val mins = s / 60
+    val secs = s % 60
+    return String.format(Locale.US, "%02d:%02d", mins, secs)
+}
+
+fun formatAvgSeconds(sec: Double): String {
+    val safe = if (sec.isNaN() || sec < 0.0) 0.0 else sec
+    return String.format(Locale.US, "%.1fs", safe)
+}
+
+fun isUrgentTime(remainingSec: Int, totalSec: Int): Boolean {
+    if (remainingSec <= 0) return false
+    if (remainingSec <= 59) return true
+    return totalSec > 0 && (remainingSec.toFloat() / totalSec.toFloat()) < 0.15f
+}
+
+fun computeHubKpis(rows: List<QuizHistoryRowDto>): QuizHubKpis {
+    if (rows.isEmpty()) return QuizHubKpis()
+    val completed = rows.size
+    val scores = rows.map { row ->
+        row.scorePct ?: if (row.answered > 0) ((row.correct.toDouble() / row.answered) * 100.0).roundToInt() else 0
+    }
+    val avgScore = scores.average().roundToInt()
+    val best = rows
+        .groupBy { row ->
+            row.subjectSlug?.trim()?.takeIf { it.isNotEmpty() }
+                ?: row.title.substringBefore("—").trim().takeIf { it.isNotEmpty() }
+                ?: "Quiz"
+        }
+        .mapValues { (_, group) ->
+            group.map { r ->
+                r.scorePct ?: if (r.answered > 0) ((r.correct.toDouble() / r.answered) * 100.0).roundToInt() else 0
+            }.average()
+        }
+        .maxByOrNull { it.value }
+        ?.key
+        ?.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.US) else it.toString() }
+        ?: "—"
+    return QuizHubKpis(
+        completed = completed,
+        avgScorePct = avgScore,
+        bestSubject = best,
     )
-
-    /**
-     * Compute the results summary.
-     *
-     * Zero-division safe: `percent` is 0 when [results] is empty, and
-     * `avgSecondsPerQuestion` is 0 when nothing was attempted. Points follow
-     * the plan's deterministic formula (Easy 5 · Intermediate 5 · Hard 10 per
-     * correct); max is the same formula applied to every item as if correct.
-     */
-    fun summarize(results: List<QuestionResult>): Summary {
-        val total = results.size
-        val answered = results.count { it.answered }
-        val correctCount = results.count { it.correct && it.answered }
-        val wrongCount = results.count { !it.correct && it.answered }
-        val skippedCount = total - answered
-        val percent = if (total == 0) 0.0 else (correctCount * 100.0) / total
-        val pointsEarned = results.sumOf { if (it.correct && it.answered) it.difficulty.pointsPerCorrect else 0 }
-        val maxPoints = results.sumOf { it.difficulty.pointsPerCorrect }
-        val totalMs = results.sumOf { max(0L, it.elapsedMs) }
-        val avgSeconds = if (total == 0) 0.0 else (totalMs / 1000.0) / total
-        val mistakes = results.indices.filter { i -> !results[i].correct || !results[i].answered }
-        return Summary(
-            total = total,
-            answered = answered,
-            correctCount = correctCount,
-            wrongCount = wrongCount,
-            skippedCount = skippedCount,
-            percent = percent,
-            tier = ScoreTier.of(percent),
-            pointsEarned = pointsEarned,
-            maxPoints = maxPoints,
-            totalSeconds = totalMs / 1000,
-            avgSecondsPerQuestion = avgSeconds,
-            mistakeIndices = mistakes,
-        )
-    }
-
-    /** `MM:SS` (or `H:MM:SS` past an hour) for the time-taken metric. */
-    fun formatDuration(totalSeconds: Long): String {
-        val s = max(0L, totalSeconds)
-        val hours = s / 3600
-        val minutes = (s % 3600) / 60
-        val seconds = s % 60
-        return if (hours > 0) "%d:%02d:%02d".format(hours, minutes, seconds)
-        else "%02d:%02d".format(minutes, seconds)
-    }
-
-    /** `M:SS` or `SS.Ss` for the per-question average (one decimal under a minute). */
-    fun formatAvg(seconds: Double): String {
-        val safe = if (seconds.isNaN() || seconds < 0) 0.0 else seconds
-        return if (safe < 60.0) "%.1fs".format(safe) else formatDuration(safe.roundToLong())
-    }
-
-    /**
-     * Progress percentage clamped to 0..100 and rounded for display.
-     * All arithmetic stays in Long — mixing Int/Long here is what the
-     * 2026-12-20 compile caught (`max(0, …)` type mismatch).
-     */
-    fun progressPercent(answered: Int, total: Int): Int =
-        if (total <= 0) 0 else min(100L, max(0L, (answered * 100L) / total)).toInt()
-
-    /** Timer urgency: coral-red when under 60s left or under 15% of the budget. */
-    fun isUrgent(remainingMs: Long, totalMs: Long): Boolean {
-        if (remainingMs <= 0) return true
-        val fraction = if (totalMs <= 0) 1.0 else remainingMs.toDouble() / totalMs
-        return remainingMs < 60_000 || fraction < 0.15
-    }
 }
