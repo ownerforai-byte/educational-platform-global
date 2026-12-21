@@ -345,18 +345,23 @@ class SyllabusRepository(
         notFoundMessage: String? = null,
         cacheWrite: Boolean = true,
     ): Result {
-        // 0. Zero-latency L1 in-memory cache hit → instant 0ms return, background revalidate.
-        val l1Payload = l1.get<Payload>(cacheKey, FRESH_WINDOW_MS)
-        if (l1Payload != null) {
-            revalidate(cacheKey, fetch, extract, encode, cacheWrite)
-            return Result.Cached(l1Payload, 0L)
+        // 0. Check backing Room cache timestamp so deleted/evicted rows never linger in L1.
+        val cachedEntry = runCatching { cache.get(cacheKey) }.getOrNull()
+        if (cachedEntry == null) {
+            l1.remove(cacheKey)
+        }
+        val cachedAt = cachedEntry?.updatedAt ?: 0L
+        if (cachedEntry != null && System.currentTimeMillis() - cachedAt < FRESH_WINDOW_MS) {
+            val l1Payload = l1.get<Payload>(cacheKey, FRESH_WINDOW_MS)
+            if (l1Payload != null) {
+                revalidate(cacheKey, fetch, extract, encode, cacheWrite)
+                return Result.Cached(l1Payload, System.currentTimeMillis() - cachedAt)
+            }
         }
         // 1. Fresh Room disk cache hit → populate L1, serve now, revalidate in the background.
-        val cachedEntry = runCatching { cache.get(cacheKey) }.getOrNull()
         val cachedPayload = cachedEntry?.json?.takeIf { it.isNotBlank() }?.let { raw ->
             runCatching { decodeAny(cacheKey, raw) }.getOrNull()
         }
-        val cachedAt = cachedEntry?.updatedAt ?: 0L
         if (cachedPayload != null && System.currentTimeMillis() - cachedAt < FRESH_WINDOW_MS) {
             l1.put(cacheKey, cachedPayload)
             revalidate(cacheKey, fetch, extract, encode, cacheWrite)

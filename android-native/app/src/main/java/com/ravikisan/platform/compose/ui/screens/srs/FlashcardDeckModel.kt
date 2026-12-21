@@ -195,8 +195,8 @@ fun extractLocalFallbackCards(
         }
     }
 
-    // Second pass: meaningful sentences if we still need more cards.
-    if (cards.size < safeCount) {
+    // Second pass: meaningful sentences only when no explicit term-definition pairs matched.
+    if (cards.isEmpty()) {
         val sentences = notesText
             .replace("\n", " ")
             .split(Regex("(?<=[.!?])\\s+"))
