@@ -18,11 +18,17 @@ const rows = [
 
 let missingTable = false;
 
+const searchPatterns: string[] = [];
+
 function queryChain() {
   const chain: Record<string, unknown> = {};
   for (const m of ["select", "eq", "neq", "in", "ilike", "like", "order", "limit", "maybeSingle", "single"]) {
     chain[m] = () => chain;
   }
+  chain.ilike = (field: string, pattern: string) => {
+    if (field === "username") searchPatterns.push(pattern);
+    return chain;
+  };
   chain.then = (onF?: (v: unknown) => unknown, onR?: (e: unknown) => unknown) =>
     Promise.resolve(
       missingTable
@@ -76,6 +82,12 @@ beforeEach(() => {
 });
 
 describe("GET /api/mobile/users", () => {
+  test("normalizes @username before querying public profiles", async () => {
+    const res = await fetch(baseUrl + "/api/mobile/users?q=%40Bibek");
+    expect(res.status).toBe(200);
+    expect(searchPatterns.at(-1)).toBe("%bibek%");
+  });
+
   test("rejects queries shorter than 2 characters", async () => {
     const res = await fetch(`${baseUrl}/api/mobile/users?q=a`);
     expect(res.status).toBe(400);

@@ -23,13 +23,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 
 /**
  * /users — "Find students" screen (Wave 3 cluster E), mirroring
- * app/(app)/users/page.tsx. Search by name or username; each result opens the
+ * app/(app)/users/page.tsx. Search by name or @username; each result opens the
  * public profile path (resolved by the navigation callback).
  */
 @Composable
@@ -56,8 +61,10 @@ fun UsersScreen(
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = { viewModel.onQueryChange(it) },
-                    placeholder = { Text("Search by name or username") },
+                    placeholder = { Text("Search by name or @username") },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { if (!state.loading) viewModel.search() }),
                     modifier = Modifier.weight(1f),
                 )
                 Button(onClick = { viewModel.search() }, enabled = !state.loading) { Text("Search") }
@@ -77,16 +84,26 @@ fun UsersScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
                 items(state.results) { u ->
                     val path = UsersViewModel.profilePath(u.username, u.id)
-                    // Web: plain underlined primary link "Full name @username".
-                    Text(
-                        u.fullName + (u.username?.let { " @$it" } ?: ""),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        textDecoration = TextDecoration.Underline,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onNavigatePath(path) },
-                    )
+                    Card(Modifier.fillMaxWidth()) {
+                        Row(
+                            Modifier.fillMaxWidth().clickable { onNavigatePath(path) }.padding(14.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.size(42.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                                contentAlignment = Alignment.Center) {
+                                Text(u.fullName.trim().take(1).uppercase(), fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(u.fullName, fontWeight = FontWeight.SemiBold)
+                                u.username?.takeIf { it.isNotBlank() }?.let {
+                                    Text("@$it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                            Text("›", style = MaterialTheme.typography.titleLarge)
+                        }
+                    }
                 }
                 if (state.searched && !state.loading && state.results.isEmpty() && state.error == null) {
                     item { Text("No students found.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }

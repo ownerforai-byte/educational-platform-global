@@ -60,8 +60,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 72
-        versionName = "1.0.013"
+        versionCode = 73
+        versionName = "1.0.014"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }

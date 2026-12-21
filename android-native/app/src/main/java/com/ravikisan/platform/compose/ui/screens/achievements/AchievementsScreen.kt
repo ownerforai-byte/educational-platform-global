@@ -70,7 +70,7 @@ import javax.inject.Inject
 /**
  * /achievements — the recognition hub, port of
  * `frontend/app/(app)/achievements/page.tsx`: scholar rank (XP), streak,
- * certificate counts, leaderboard rank and the eight milestones — each tile
+ * certificate counts and the seven milestones — each tile
  * derived from the same stores the dedicated pages use, each linking to its
  * full page.
  *
@@ -91,19 +91,16 @@ data class AchievementsUiState(
     val level: ScholarLevelInfo = calculateScholarLevel(0),
     val unitCerts: Int = 0,
     val subjectCerts: Int = 0,
-    val rank: Int? = null,
-    val students: Int = 0,
     val milestones: List<Milestone> = emptyList(),
 )
 
 /** Website milestone list, in order. */
-internal fun buildMilestones(completed: Int, level: Int, streak: Int, units: Int, subjects: Int, ranked: Boolean): List<Milestone> = listOf(
+internal fun buildMilestones(completed: Int, level: Int, streak: Int, units: Int, subjects: Int): List<Milestone> = listOf(
     Milestone("First topic completed", completed >= 1, "/progress"),
     Milestone("5 topics mastered", completed >= 5, "/progress"),
     Milestone("Level 2 — Curious Explorer", level >= 2, "/profile"),
     Milestone("3-day study streak", streak >= 3, "/streaks"),
     Milestone("First unit certificate", units >= 1, "/certificates"),
-    Milestone("Ranked on the leaderboard", ranked, "/leaderboard"),
     Milestone("20 topics mastered", completed >= 20, "/progress"),
     Milestone("Subject certificate", subjects >= 1, "/certificates"),
 )
@@ -165,23 +162,6 @@ class AchievementsViewModel @Inject constructor(
                 is ProgressRepository.Result.Unavailable -> { /* website catch → entries [] */ }
             }
 
-            // Leaderboard rank is optional on this page (website catch → null).
-            var rank: Int? = null
-            var students = 0
-            when (val board = repository.loadLeaderboard("all")) {
-                is ProgressRepository.Result.Fresh -> {
-                    val data = (board.payload as ProgressRepository.Payload.Leaderboard).data
-                    rank = data.you?.rank
-                    students = data.cohort.students
-                }
-                is ProgressRepository.Result.Cached -> {
-                    val data = (board.payload as ProgressRepository.Payload.Leaderboard).data
-                    rank = data.you?.rank
-                    students = data.cohort.students
-                }
-                is ProgressRepository.Result.Unavailable -> {}
-            }
-
             val level = calculateScholarLevel(completed)
             _state.value = AchievementsUiState(
                 loading = false,
@@ -192,9 +172,7 @@ class AchievementsViewModel @Inject constructor(
                 level = level,
                 unitCerts = units,
                 subjectCerts = subjects,
-                rank = rank,
-                students = students,
-                milestones = buildMilestones(completed, level.level, streakState.count, units, subjects, rank != null),
+                milestones = buildMilestones(completed, level.level, streakState.count, units, subjects),
             )
         }
     }
@@ -299,7 +277,7 @@ fun AchievementsScreen(
             }
         }
 
-        // Award tiles (web: amber certificates tile + plain rank tile)
+        // Certificates
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Card(
@@ -312,18 +290,6 @@ fun AchievementsScreen(
                         Text("${state.unitCerts + state.subjectCerts}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black)
                         Text("${state.unitCerts} unit · ${state.subjectCerts} subject certificates earned", style = MaterialTheme.typography.labelSmall)
                         TextButton(onClick = { onNavigate("/certificates") }) { Text("Open the award shelf →") }
-                    }
-                }
-                Card(Modifier.weight(1f)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Leaderboard rank", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                        if (state.rank != null) {
-                            Text("#${state.rank}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black)
-                            Text("of ${state.students} · Ranked by XP earned from scored practice sets.", style = MaterialTheme.typography.labelSmall)
-                        } else {
-                            Text("Not ranked yet — finish one scored practice set and your rank appears.", style = MaterialTheme.typography.labelSmall)
-                        }
-                        TextButton(onClick = { onNavigate("/leaderboard") }) { Text("See the board →") }
                     }
                 }
             }

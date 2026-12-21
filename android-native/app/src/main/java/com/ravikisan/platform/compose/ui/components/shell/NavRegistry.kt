@@ -120,7 +120,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("my-notes", "My Notes", "Your own notes, kept on the device.", "/my-notes", MEMBER, Icons.Filled.NoteAlt),
     NavSection("downloads", "Offline Study", "Offline packs for airplane mode.", "/downloads", OWNER, Icons.Filled.Download),
     NavSection("billing", "Billing", "Plan, receipts and the spark wallet.", "/billing", MEMBER, Icons.Filled.Payments),
-    NavSection("referrals", "Referrals", "Invite friends and earn sparks.", "/referrals", MEMBER, Icons.Filled.Share),
+    NavSection("referrals", "Refer and Earn", "Invite friends and earn sparks.", "/referrals", MEMBER, Icons.Filled.Share),
     // sections.ts "owner-console" row (owner rung) — the owner rail entry.
     NavSection("owner-console", "Owner Console & Control", "Users, tiers, grants, content control and platform settings.", "/owner", OWNER, Icons.Filled.AdminPanelSettings),
     // sections.ts "diagram-hub" row (plus) — /mind-studio opens the native WebView structure route.

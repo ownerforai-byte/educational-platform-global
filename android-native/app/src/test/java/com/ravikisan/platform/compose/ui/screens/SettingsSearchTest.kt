@@ -9,6 +9,8 @@ class SettingsSearchTest {
         assertEquals(setOf("Account"), settingsSections("  SUPPORT  tickets "))
         assertEquals(setOf("Notifications"), settingsSections("motion reduce"))
         assertEquals(setOf("Appearance"), settingsSections("text size"))
+        assertEquals(setOf("Follow Us"), settingsSections("follow facebook"))
+        assertEquals(setOf("Follow Us"), settingsSections("tiktok"))
         assertEquals(setOf("App"), settingsSections("rate this app"))
     }
 

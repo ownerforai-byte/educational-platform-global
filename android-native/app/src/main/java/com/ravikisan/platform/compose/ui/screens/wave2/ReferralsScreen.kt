@@ -78,7 +78,7 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
         item {
             Wave2PageHeader(
                 Icons.Filled.Gift,
-                "Referrals",
+                "Refer and Earn",
                 "Refer a friend and get 100 sparks each for Veer AI and tier content.",
             )
             Spacer(Modifier.height(8.dp))

@@ -247,6 +247,7 @@ interface RnApi {
      */
     @GET("api/community/feed")
     suspend fun communityFeed(
+        @Query("channel") channel: String? = null,
         @Header("Authorization") authorization: String? = null,
         @Query("cursor") cursor: Int? = null,
         @Query("limit") limit: Int? = null,

@@ -99,7 +99,6 @@ import com.ravikisan.platform.compose.ui.screens.analytics.AnalyticsScreen
 import com.ravikisan.platform.compose.ui.screens.bookmarks.BookmarksScreen
 import com.ravikisan.platform.compose.ui.screens.certificates.CertificatesScreen
 import com.ravikisan.platform.compose.ui.screens.dashboard.DashboardScreen
-import com.ravikisan.platform.compose.ui.screens.leaderboard.LeaderboardScreen
 import com.ravikisan.platform.compose.ui.screens.practicehistory.PracticeHistoryScreen
 import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankScreen
 import com.ravikisan.platform.compose.ui.screens.lounge.LoungeChatScreen
@@ -1805,7 +1804,7 @@ fun RnNavHost() {
             composable(
                 route = Routes.REFERRALS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/referrals" }),
-            ) { tierGate(Routes.REFERRALS, "Referrals") { ReferralsScreen() } }
+            ) { tierGate(Routes.REFERRALS, "Refer and Earn") { ReferralsScreen() } }
             composable(
                 route = Routes.SITE_INDEX,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/site-index" }),
@@ -2073,11 +2072,12 @@ fun RnNavHost() {
                 route = Routes.LEADERBOARD,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/leaderboard" }),
             ) {
-                tierGate(Routes.LEADERBOARD, "Leaderboard") {
-                    LeaderboardScreen(
-                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
-                        onPractice = { navController.navigateSafely(Routes.PRACTICE) },
-                    )
+                // Old shared links lead to personal progress.
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    navController.navigateSafely(Routes.PROFILE) {
+                        popUpTo(Routes.LEADERBOARD) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             }
             composable(

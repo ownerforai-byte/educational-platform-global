@@ -9,7 +9,7 @@ private val sectionKeywords = mapOf(
     "Sources & disclaimers" to "official sources",
     "About & legal" to "privacy terms cookies purchases refunds takedown safety content rating attribution website what's new changelog status",
     "App" to "app version rate this app google play",
-    "Find us on" to "social links facebook youtube instagram tiktok",
+    "Follow Us" to "find us on social links facebook tiktok",
 )
 
 internal fun matchesSettings(query: String, text: String): Boolean =

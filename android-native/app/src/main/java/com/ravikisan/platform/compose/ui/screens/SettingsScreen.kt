@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -170,6 +172,9 @@ fun SettingsScreen(
     }
 
     val scroll = rememberScrollState()
+    // A new Settings visit starts with the links available again.
+    var firstVisibleScroll by remember { mutableStateOf<Int?>(null) }
+    var followHidden by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) scroll.scrollTo(0) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
@@ -695,7 +700,7 @@ fun SettingsScreen(
             }
 
             // ── Find us on (website landing page social links) ────────
-            if ("Find us on" in sections) Column(
+            if ("Follow Us" in sections) Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
@@ -703,21 +708,31 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    text = "Find us on",
+                    text = "Follow Us",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
+                if (followHidden) {
+                    Text("Content unavailable", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else Row(
+                    modifier = Modifier.fillMaxWidth().onGloballyPositioned { coordinates ->
+                        val visibleHeight = coordinates.boundsInWindow().height
+                        if (firstVisibleScroll == null && visibleHeight >= coordinates.size.height * 0.8f) {
+                            firstVisibleScroll = scroll.value
+                        }
+                        firstVisibleScroll?.let { initial ->
+                            if (scroll.isScrollInProgress && kotlin.math.abs(scroll.value - initial) > coordinates.size.height) {
+                                followHidden = true
+                            }
+                        }
+                    },
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val socials = listOf(
                         Triple("Facebook", "https://www.facebook.com/Ravikishan.Shah.777", Icons.Filled.Public),
-                        Triple("Instagram", "https://www.instagram.com/___unxknown___player", Icons.Filled.CameraAlt),
                         Triple("TikTok", "https://www.tiktok.com/@wx___unknown", Icons.Filled.MusicNote),
-                        Triple("Telegram", "https://t.me/ravikisan01", Icons.AutoMirrored.Filled.Send),
                     )
                     socials.forEach { (label, url, icon) ->
                         Column(

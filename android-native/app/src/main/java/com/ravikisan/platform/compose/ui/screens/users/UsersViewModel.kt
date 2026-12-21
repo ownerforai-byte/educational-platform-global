@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.users
 
+import kotlinx.coroutines.ensureActive
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.UserSearchItemDto
@@ -35,12 +36,15 @@ class UsersViewModel @Inject constructor(
     private val _state = MutableStateFlow(UsersUiState(signedIn = session.isSignedIn))
     val state: StateFlow<UsersUiState> = _state.asStateFlow()
 
+    private var searchJob: kotlinx.coroutines.Job? = null
+
     fun onQueryChange(value: String) {
-        _state.value = _state.value.copy(query = value)
+        searchJob?.cancel()
+        _state.value = _state.value.copy(query = value, results = emptyList(), error = null, searched = false, loading = false)
     }
 
     fun search() {
-        val q = _state.value.query.trim()
+        val q = _state.value.query.trim().removePrefix("@").trim()
         if (q.length < 2) {
             _state.value = _state.value.copy(error = "Enter at least 2 characters to search")
             return
@@ -50,8 +54,11 @@ class UsersViewModel @Inject constructor(
             return
         }
         _state.value = _state.value.copy(loading = true, error = null, signedIn = true)
-        viewModelScope.launch {
-            repository.search(q).fold(
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            val result = repository.search(q)
+            kotlin.coroutines.coroutineContext.ensureActive()
+            result.fold(
                 onSuccess = { data ->
                     _state.value = _state.value.copy(loading = false, results = data.users, searched = true)
                 },

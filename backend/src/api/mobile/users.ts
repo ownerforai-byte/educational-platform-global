@@ -44,7 +44,7 @@ function canView(row: ProfileSearchRow, viewerId: string): boolean {
 
 router.get("/", requireAuth, async (req: Request, res: Response) => {
   const viewer = (req as AuthedRequest).user;
-  const q = (typeof req.query.q === "string" ? req.query.q : "").trim().toLowerCase();
+  const q = (typeof req.query.q === "string" ? req.query.q : "").trim().replace(/^@/, "").trim().toLowerCase();
   if (q.length < 2) {
     res.status(400).json({ ok: false, error: { code: "BAD_QUERY", message: "Enter at least 2 characters to search" } });
     return;

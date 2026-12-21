@@ -33,7 +33,7 @@ import javax.inject.Inject
  * counters and the public fields come from the profile hub
  * (`GET /api/profile/me`, the same call the website's `getMyProfile()` makes),
  * the study figures come from the progress catalogue, the streak from the same
- * device-local store `/streaks` reads, the board rank from the leaderboard and
+ * device-local store `/streaks` reads and
  * the spark balance from the credits hub.
  *
  * Every read is best-effort and offline-tolerant (the underlying repositories
@@ -60,8 +60,6 @@ data class ProfileUiState(
     val topicsCompleted: Int = 0,
     /** Catalogue size — the denominator for the completion share. */
     val topicsTotal: Int = 0,
-    /** Board rank; null = not ranked (or the board is unreachable). */
-    val rank: Int? = null,
     /** Content-spark balance from the credits hub. */
     val sparks: Int? = null,
     /** Scholar ladder (website `calculateScholarLevel`). */
@@ -191,25 +189,7 @@ class ProfileViewModel @Inject constructor(
                 refreshing = false,
             )
         }
-        // Two cheaper sources fill their own figure when they answer.
-        loadRank()
         loadSparks()
-    }
-
-    /** Board rank (own entry); null while the board is unreachable. */
-    private fun loadRank() {
-        viewModelScope.launch {
-            val board = runCatching { progressRepository.loadLeaderboard() }.getOrNull()
-            val you = when (board) {
-                is ProgressRepository.Result.Fresh ->
-                    (board.payload as ProgressRepository.Payload.Leaderboard).data.you
-                is ProgressRepository.Result.Cached ->
-                    (board.payload as ProgressRepository.Payload.Leaderboard).data.you
-                else -> null
-            }
-            val rank = you?.rank?.takeIf { it > 0 }
-            _state.value = _state.value.copy(rank = rank)
-        }
     }
 
     /** Content-spark balance (the wallet figure the website shows). */

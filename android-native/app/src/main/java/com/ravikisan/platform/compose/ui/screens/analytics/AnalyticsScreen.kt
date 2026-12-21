@@ -309,7 +309,6 @@ private fun CohortCard(cohort: MobileCohortSummary?, you: MobileLeaderboardYou?,
             else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricRow("Students with scored sets", cohort.students.toString())
                 if (you != null) {
-                    MetricRow("Your rank", "#${you.rank} of ${cohort.students}" + (cohort.yourXpPercentile?.let { "  (outscored $it%)" } ?: ""))
                     MetricRow("Your XP vs cohort median", "${you.xp} vs ${cohort.medianXp}")
                     MetricRow("Your accuracy vs cohort median", "${you.accuracy}% vs ${cohort.medianAccuracy}%")
                 } else {

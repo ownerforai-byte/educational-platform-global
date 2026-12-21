@@ -832,6 +832,7 @@ async function loadRecent(authorId?: string, limit = SCAN_LIMIT): Promise<{ rows
 }
 
 async function loadFeedPage(opts: {
+  channel?: "doubt" | "nature";
   authorId?: string;
   category?: string;
   kind?: string;
@@ -846,6 +847,10 @@ async function loadFeedPage(opts: {
   let query = opts.authorId
     ? base.eq("author_id", opts.authorId).order("created_at", { ascending: false })
     : base.eq("visibility", "public").order("created_at", { ascending: false });
+  // The Veer publisher only creates daily nature posts. Replies live in
+  // the comments table, so a Veer reply never moves a student's question.
+  if (opts.channel === "nature") query = query.eq("author_id", COMMUNITY_BOT_ID);
+  if (opts.channel === "doubt") query = query.neq("author_id", COMMUNITY_BOT_ID);
   if (opts.category) query = query.eq("category", opts.category);
   if (opts.kind) query = query.eq("kind", opts.kind);
   if (opts.solvedOnly) {
@@ -1039,6 +1044,15 @@ async function sendList(
     bad(res, parsed.error);
     return;
   }
+  const channel = queryOne(req.query.channel) || undefined;
+  if (channel !== undefined && channel !== "doubt" && channel !== "nature") {
+    bad(res, "Unknown community channel.");
+    return;
+  }
+  if (channel && (scopedAuthorId || parsed.authorId || parsed.ids || parsed.q || parsed.filter !== "latest")) {
+    bad(res, "Choose a public Doubt or Nature feed without other search filters.");
+    return;
+  }
   const blocked = await blockedAuthorIds(viewerId);
   let page: PostRow[];
   let nextCursor: number | null;
@@ -1113,6 +1127,7 @@ async function sendList(
   const needsScan = Boolean(parsed.q?.trim() || parsed.authorId);
   if (!needsScan) {
     const loaded = await loadFeedPage({
+      channel,
       authorId: scopedAuthorId ?? parsed.authorId,
       category: parsed.category,
       kind: parsed.kind,

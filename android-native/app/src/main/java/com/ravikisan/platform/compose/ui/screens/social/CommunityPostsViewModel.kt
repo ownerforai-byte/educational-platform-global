@@ -19,7 +19,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** The three post views the community board offers. */
-enum class PostsTab(val label: String) { FEED("Feed"), MINE("My posts"), SAVED("Saved") }
+enum class PostsTab(val label: String, val channel: String? = null) {
+    FEED("Doubt", "doubt"), NATURE("Nature", "nature"), MINE("My posts"), SAVED("Saved");
+
+    fun visible(posts: List<CommunityFeedPostDto>) = when (this) {
+        FEED -> posts.filterNot { it.author?.id == "rn-study-assistant" }
+        NATURE -> posts.filter { it.author?.id == "rn-study-assistant" }
+        else -> posts
+    }
+}
 
 private data class CachedPostsPage(
     val posts: List<CommunityFeedPostDto>,
@@ -116,10 +124,10 @@ class CommunityPostsViewModel @Inject constructor(
             )
         }
         viewModelScope.launch {
-            val auth = resolveAuthHeader(required = tab != PostsTab.FEED)
+            val auth = resolveAuthHeader(required = tab.channel == null)
             val result = runCatching {
                 when (tab) {
-                    PostsTab.FEED -> api.communityFeed(authorization = auth)
+                    PostsTab.FEED, PostsTab.NATURE -> api.communityFeed(channel = tab.channel, authorization = auth)
                     PostsTab.MINE -> api.communityFeedMine(authorization = auth)
                     PostsTab.SAVED -> api.communityFeedSaved(authorization = auth)
                 }
@@ -127,7 +135,7 @@ class CommunityPostsViewModel @Inject constructor(
             val response = result.getOrNull()
             if (response != null && response.isSuccessful) {
                 val page = response.body()
-                val posts = page?.posts.orEmpty()
+                val posts = tab.visible(page?.posts.orEmpty())
                 val nextCursor = page?.nextCursor
                 val migrated = page?.migrated != false
                 cache[tab] = CachedPostsPage(posts = posts, nextCursor = nextCursor, migrated = migrated)
@@ -165,16 +173,21 @@ class CommunityPostsViewModel @Inject constructor(
         if (current.loading || current.refreshing) return
         _state.update { it.copy(refreshing = true) }
         viewModelScope.launch {
-            val auth = resolveAuthHeader(required = current.tab != PostsTab.FEED)
+            val auth = resolveAuthHeader(required = current.tab.channel == null)
             val result = runCatching {
                 when (current.tab) {
-                    PostsTab.FEED -> api.communityFeed(authorization = auth, cursor = cursor)
+                    PostsTab.FEED, PostsTab.NATURE -> api.communityFeed(channel = current.tab.channel, authorization = auth, cursor = cursor)
                     PostsTab.MINE -> api.communityFeedMine(authorization = auth, cursor = cursor)
                     PostsTab.SAVED -> api.communityFeedSaved(authorization = auth, cursor = cursor)
                 }
             }
             val page = result.getOrNull()?.takeIf { it.isSuccessful }?.body()
-            val merged = current.posts + page?.posts.orEmpty()
+            if (_state.value.tab != current.tab) return@launch
+            if (page == null) {
+                _state.update { it.copy(refreshing = false, actionMessage = "Could not load more posts. Try again.") }
+                return@launch
+            }
+            val merged = (_state.value.posts + current.tab.visible(page.posts.orEmpty())).distinctBy { it.id }
             cache[current.tab] = CachedPostsPage(merged, page?.nextCursor, page?.migrated != false)
             _state.update {
                 it.copy(
@@ -314,7 +327,7 @@ class CommunityPostsViewModel @Inject constructor(
             _state.update { s ->
                 s.copy(
                     creatingPost = false,
-                    posts = if (s.tab == PostsTab.SAVED) s.posts else listOf(created) + s.posts.filterNot { it.id == created.id },
+                    posts = if (s.tab == PostsTab.SAVED || s.tab == PostsTab.NATURE) s.posts else listOf(created) + s.posts.filterNot { it.id == created.id },
                     actionMessage = if (expectVeerReply) "Posted! Veer AI is replying shortly…" else "Post published!",
                 )
             }

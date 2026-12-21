@@ -518,8 +518,6 @@ private fun OverviewTab(
             StatDivider()
             MiniStat("${state.topicsCompleted}", "Topics", Modifier.weight(1f))
             StatDivider()
-            MiniStat(state.rank?.let { "#$it" } ?: "—", "Rank", Modifier.weight(1f))
-            StatDivider()
             MiniStat(state.sparks?.toString() ?: "—", "Sparks", Modifier.weight(1f))
         }
 
@@ -532,6 +530,12 @@ private fun OverviewTab(
             onOpenProgress = { onNavigatePath("/progress") },
             onOpenSubjects = { onNavigatePath("/subjects") },
         )
+        MenuList {
+            MenuRow(Icons.Filled.BarChart3, "Analytics", "Scores and study trends") { onNavigatePath("/analytics") }
+            MenuRow(Icons.Filled.Gift, "Refer and Earn", "Invite a friend and earn sparks") { onNavigatePath("/referrals") }
+            MenuRow(Icons.Filled.Person, "Find students", "Search profiles by @username") { onNavigatePath("/users") }
+            MenuRow(Icons.Filled.Bookmark, "Bookmarks", "Saved pages and questions") { onNavigatePath("/bookmarks") }
+        }
     }
 }
 
@@ -964,7 +968,6 @@ private fun MoreTab(
         }
         MoreGroup("Account") {
             MenuRow(Icons.Filled.Payments, "Plan & receipts", "Your plan, billing and receipts") { onNavigatePath("/billing") }
-            MenuRow(Icons.Filled.Gift, "Referrals", "Invite a friend, earn sparks") { onNavigatePath("/referrals") }
             if (canSignOut) {
                 MenuRow(
                     Icons.AutoMirrored.Filled.Logout,

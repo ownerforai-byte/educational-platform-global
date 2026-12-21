@@ -78,6 +78,11 @@ const memory = vi.hoisted(() => {
       return this;
     }
 
+    neq(field: string, value: unknown) {
+      this.filters.push((row) => row[field] !== value);
+      return this;
+    }
+
     in(field: string, values: unknown[]) {
       this.filters.push((row) => values.includes(row[field]));
       return this;
@@ -516,6 +521,24 @@ async function waitForComments(
 }
 
 describe("community feed", () => {
+  it("separates human posts and Veer's daily nature posts before pagination", async () => {
+    const make = (id: string, author_id: string, visibility = "public") => ({
+      id, author_id, visibility, title: "Nature", body: "A student can also write about nature.",
+      category: "general", kind: "discussion", created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(), accepted_comment_id: null, share_count: 0,
+    });
+    memory.tables.community_feed_posts = [
+      make("a", USER_ID), make("b", "rn-study-assistant"), make("c", OTHER_ID, "private"),
+    ];
+    for (const [channel, expected] of [["doubt", "a"], ["nature", "b"]]) {
+      const res = await fetch(base + "/feed?channel=" + channel);
+      expect(res.status).toBe(200);
+      const data = await res.json() as { posts: { id: string }[] };
+      expect(data.posts.map(post => post.id)).toEqual([expected]);
+    }
+    expect((await fetch(base + "/feed?channel=unknown")).status).toBe(400);
+  });
+
   it("lets a guest list the feed and rejects a guest post", async () => {
     const listed = await fetch(`${base}/feed`);
     expect(listed.status).toBe(200);
