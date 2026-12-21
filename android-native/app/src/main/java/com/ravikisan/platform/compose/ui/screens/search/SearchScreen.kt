@@ -1,9 +1,12 @@
 package com.ravikisan.platform.compose.ui.screens.search
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,26 +15,31 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,262 +47,328 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.ravikisan.platform.compose.core.logic.ResultKind
-import com.ravikisan.platform.compose.core.logic.SearchResult
-import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
-import com.ravikisan.platform.compose.ui.theme.RnAccent
-import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.data.search.InstantItemKind
+import com.ravikisan.platform.compose.data.search.InstantSearchEngine
+import com.ravikisan.platform.compose.data.search.InstantSearchHit
+import com.ravikisan.platform.compose.ui.components.common.RnErrorStateCard
 
-private val searchExamples = listOf(
-    "projectile motion", "atomic structure", "cell division", "integration",
+private val searchExamples = listOf("Bi", "Newton", "Cell", "Organic", "Integration", "Optics")
+
+private data class KindStyle(
+    val icon: ImageVector,
+    val circleBg: Color,
+    val iconTint: Color,
+    val pillBg: Color,
+    val pillFg: Color,
 )
 
+private fun styleForKind(kind: InstantItemKind): KindStyle = when (kind) {
+    InstantItemKind.CHAPTER -> KindStyle(
+        icon = Icons.Rounded.BookmarkBorder,
+        circleBg = Color(0xFFFEF3C7),
+        iconTint = Color(0xFFD97706),
+        pillBg = Color(0xFFFEF3C7),
+        pillFg = Color(0xFFB45309),
+    )
+    InstantItemKind.TOPIC -> KindStyle(
+        icon = Icons.Rounded.Description,
+        circleBg = Color(0xFFDCFCE7),
+        iconTint = Color(0xFF16A34A),
+        pillBg = Color(0xFFDCFCE7),
+        pillFg = Color(0xFF15803D),
+    )
+    InstantItemKind.CONCEPT -> KindStyle(
+        icon = Icons.Rounded.AutoAwesome,
+        circleBg = Color(0xFFE0F2FE),
+        iconTint = Color(0xFF0284C7),
+        pillBg = Color(0xFFE0F2FE),
+        pillFg = Color(0xFF0369A1),
+    )
+    InstantItemKind.SUBJECT -> KindStyle(
+        icon = Icons.Rounded.MenuBook,
+        circleBg = Color(0xFFCCFBF1),
+        iconTint = Color(0xFF0F766E),
+        pillBg = Color(0xFFCCFBF1),
+        pillFg = Color(0xFF0F766E),
+    )
+}
+
+/**
+ * Instant curriculum search powered by [InstantSearchEngine] (pre-warmed from
+ * bundled `syllabus-tree.json` for < 2ms offline & online results from 1–2 chars)
+ * plus live backend fallback via [SearchViewModel].
+ */
 @Composable
 fun SearchScreen(
     onOpenUnit: (unitId: String) -> Unit = {},
     onOpenChapter: (classSlug: String, subjectSlug: String, unitSlug: String) -> Unit = { _, _, _ -> },
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
     val query by viewModel.query.collectAsState()
-    val results by viewModel.results.collectAsState()
-    val indexLoading by viewModel.indexLoading.collectAsState()
+    val indexReady by InstantSearchEngine.ready.collectAsState()
     val indexError by viewModel.indexError.collectAsState()
-    val indexedEntryCount by viewModel.indexedEntryCount.collectAsState()
-    var activeKind by remember { mutableStateOf<ResultKind?>(null) }
-    androidx.activity.compose.BackHandler(enabled = activeKind != null || query.isNotEmpty()) {
+    var activeKind by remember { mutableStateOf<InstantItemKind?>(null) }
+
+    LaunchedEffect(Unit) {
+        InstantSearchEngine.warmUp(context)
+    }
+
+    BackHandler(enabled = activeKind != null || query.isNotEmpty()) {
         if (activeKind != null) activeKind = null else viewModel.clear()
     }
-    val filtered = results.filter { activeKind == null || it.kind == activeKind }
-    val groups = ResultKind.values().toList()
-        .mapNotNull { kind -> filtered.filter { it.kind == kind }.takeIf { it.isNotEmpty() }?.let { kind to it } }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+    val instantHits = remember(query, indexReady, activeKind) {
+        if (query.trim().isEmpty()) emptyList()
+        else {
+            val raw = InstantSearchEngine.search(query, limit = 40)
+            if (activeKind == null) raw else raw.filter { it.kind == activeKind }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(horizontal = 16.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Card(shape = RnShapes.lg, colors = CardDefaults.cardColors(containerColor = RnAccent.emerald.copy(alpha = 0.12f))) {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = RnAccent.emerald, modifier = Modifier.padding(12.dp))
-                    }
-                    Column {
-                        Text("Search the curriculum", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                        Text("Find units, topics and notes across your syllabus.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SearchFeatureCard("Syllabus", "Search curriculum units", Modifier.weight(1f))
-                    SearchFeatureCard("Topics", "Find syllabus topics", Modifier.weight(1f))
-                    SearchFeatureCard("Notes", "Search saved study text", Modifier.weight(1f))
-                }
-            }
-        }
+        Spacer(Modifier.height(14.dp))
 
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Curriculum Search", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Search the available syllabus index and open a matching unit.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = viewModel::onQueryChanged,
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Search notes, topics, units…") },
-                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                    trailingIcon = {
-                        if (query.isNotEmpty()) {
-                            IconButton(onClick = { activeKind = null; viewModel.clear() }) {
-                                Icon(Icons.Filled.Clear, contentDescription = "Clear search")
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = RnShapes.xl,
+        // Crisp focused instant search box matching the reference screenshot
+        OutlinedTextField(
+            value = query,
+            onValueChange = {
+                viewModel.onQueryChanged(it)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Search chapters, topics, concepts…") },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = null,
+                    tint = Color(0xFF0E6F95),
                 )
-                if (viewModel.hasSearched) {
-                    Button(onClick = { viewModel.onQueryChanged(query.trim()) }, enabled = !indexLoading) {
-                        if (indexLoading) CircularProgressIndicator()
-                        else {
-                            Icon(Icons.Filled.Search, contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text("Search")
-                        }
+            },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { activeKind = null; viewModel.clear() }) {
+                        Icon(Icons.Rounded.Clear, contentDescription = "Clear search")
                     }
                 }
-            }
-        }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = Color(0xFF2563EB),
+                unfocusedBorderColor = Color(0xFFCBD5E1),
+            ),
+        )
 
-        if (!viewModel.hasSearched && !indexLoading && indexError == null) {
-            item {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    Text("Try a search", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Choose an example or enter at least two characters.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.Center) {
-                        searchExamples.forEach { example ->
-                            FilterChip(
-                                selected = false,
-                                onClick = { activeKind = null; viewModel.onQueryChanged(example) },
-                                label = { Text(example) },
-                                modifier = Modifier.padding(horizontal = 3.dp),
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        Spacer(Modifier.height(10.dp))
 
-        if (indexLoading) {
-            item { SearchStatus(title = "Loading curriculum index…", message = "Preparing the available syllabus entries.", loading = true) }
-        } else if (indexError != null) {
-            item {
-                SearchStatus(title = "Search unavailable", message = indexError.orEmpty())
-                TextButton(onClick = viewModel::refreshIndex) { Text("Retry") }
-            }
-        } else if (viewModel.hasSearched) {
-            if (results.isNotEmpty()) {
-                item {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("${results.size} results", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("$indexedEntryCount indexed", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                item {
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (listOf<ResultKind?>(null) + ResultKind.values().toList()).forEach { kind ->
-                            FilterChip(
-                                selected = activeKind == kind,
-                                onClick = { activeKind = kind },
-                                label = { Text(kind?.label() ?: "All") },
-                            )
-                        }
-                    }
-                }
-                if (filtered.isEmpty()) {
-                    item { SearchStatus("No results in this group", "Choose another result type or select All.") }
-                } else {
-                    groups.forEach { (kind, entries) ->
-                        item(key = "group-${kind.name}") {
-                            Text(kind.label(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        }
-                        items(entries, key = { "${it.kind}:${it.unitId}:${it.matchText}" }) { result ->
-                            SearchResultCard(
-                                result = result,
-                                onClick = {
-                                    // "<class>:<subject>:<unit>" -> the chapter screen
-                                    // (a unit result used to navigate to a dead id).
-                                    val parts = result.unitId.split(":")
-                                    if (parts.size == 3) onOpenChapter(parts[0], parts[1], parts[2])
-                                    else onOpenUnit(result.unitId)
-                                },
-                            )
-                        }
-                    }
-                }
-            } else {
-                item {
-                    SearchStatus(
-                        title = "No matches",
-                        message = "Try a shorter or different phrase — for example ‘vectors’, ‘cell division’ or ‘projectile’.",
+        // Quick type filter pills
+        if (query.trim().isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = activeKind == null,
+                    onClick = { activeKind = null },
+                    label = { Text("All") },
+                )
+                InstantItemKind.values().forEach { kind ->
+                    FilterChip(
+                        selected = activeKind == kind,
+                        onClick = { activeKind = if (activeKind == kind) null else kind },
+                        label = { Text(kind.label) },
                     )
                 }
             }
+            Spacer(Modifier.height(8.dp))
         }
-    }
-}
 
-private fun ResultKind.label(): String = when (this) {
-    ResultKind.UNIT -> "Units"
-    ResultKind.CHAPTER -> "Chapters"
-    ResultKind.TOPIC -> "Topics"
-    ResultKind.CONCEPT -> "Concepts"
-    ResultKind.EXAMPLE -> "Examples"
-    ResultKind.PRACTICAL -> "Practicals"
-    ResultKind.NOTE -> "Notes"
-}
-
-@Composable
-private fun SearchFeatureCard(title: String, subtitle: String, modifier: Modifier = Modifier) {
-    Card(modifier, shape = RnShapes.lg, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text(subtitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-private fun SearchStatus(title: String, message: String, loading: Boolean = false) {
-    if (loading) {
-        Column(
-            Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            RnListCardSkeleton(count = 4, showBottomBar = false)
-        }
-        return
-    }
-    Card(Modifier.fillMaxWidth(), shape = RnShapes.xl, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-        Column(
-            Modifier.fillMaxWidth().padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-private fun SearchResultCard(result: SearchResult, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RnShapes.xl,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                KindBadge(result.kind)
-                Spacer(Modifier.width(8.dp))
+        if (query.trim().isEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 Text(
-                    "${result.kind.label().removeSuffix("s")} · ${result.className} · ${result.subjectName} · ${result.unitTitle}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    text = "Instant Search",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
+                Text(
+                    text = "Type even 2 letters (e.g. \"Bi\") to jump straight to any chapter, topic, or concept — works offline too.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    searchExamples.forEach { example ->
+                        FilterChip(
+                            selected = false,
+                            onClick = {
+                                activeKind = null
+                                viewModel.onQueryChanged(example)
+                            },
+                            label = { Text(example) },
+                        )
+                    }
+                }
+                if (indexError != null && !indexReady) {
+                    RnErrorStateCard(
+                        title = "Search index unavailable",
+                        message = indexError.orEmpty(),
+                        onRetry = viewModel::refreshIndex,
+                    )
+                }
+            }
+        } else if (instantHits.isEmpty()) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+            ) {
+                Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("No matches for \"$query\"", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Try a shorter keyword or switch the filter above to All.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        } else {
+            // Instant elevated dropdown card list matching reference screenshot 5
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                shadowElevation = 4.dp,
+            ) {
+                LazyColumn(
+                    contentPadding = PaddingValues(vertical = 4.dp),
+                ) {
+                    items(instantHits, key = { it.id }) { hit ->
+                        InstantSearchRow(
+                            hit = hit,
+                            onClick = {
+                                if (hit.unitSlug.isNotBlank()) {
+                                    onOpenChapter(hit.classSlug, hit.subjectSlug, hit.unitSlug)
+                                } else {
+                                    onOpenUnit("${hit.classSlug}:${hit.subjectSlug}")
+                                }
+                            },
+                        )
+                        HorizontalDivider(
+                            color = Color(0xFFF1F5F9),
+                            modifier = Modifier.padding(start = 64.dp, end = 14.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InstantSearchRow(
+    hit: InstantSearchHit,
+    onClick: () -> Unit,
+) {
+    val style = styleForKind(hit.kind)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(style.circleBg),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = style.icon,
+                contentDescription = null,
+                tint = style.iconTint,
+                modifier = Modifier.size(19.dp),
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = hit.title,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 14.5.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = style.pillBg,
+                ) {
+                    Text(
+                        text = hit.kind.label,
+                        color = style.pillFg,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                }
             }
             Text(
-                result.matchText,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                text = hit.breadcrumb,
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            Text(result.snippet, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
         }
     }
-}
-
-@Composable
-private fun KindBadge(kind: ResultKind) {
-    Text(
-        kind.label().removeSuffix("s"),
-        modifier = Modifier
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), CircleShape)
-            .padding(horizontal = 9.dp, vertical = 4.dp),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.primary,
-        fontWeight = FontWeight.Bold,
-    )
 }

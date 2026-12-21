@@ -3,7 +3,7 @@
 import { useEffect, useState, Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { PanelLeftClose, PanelLeftOpen, Atom, Inbox } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Atom, Bell, Inbox } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { navigationAccess, STUDY_NAV_ENABLED } from "@/lib/core/study-navigation";
 import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
@@ -21,6 +21,7 @@ import { PlatformGuideWidget } from "@/components/home/platform-guide-widget";
 import { AIWidget } from "./ai-widget";
 import { PageAgentOverlay } from "@/features/page-agent";
 import { QuickToolsLauncher } from "@/features/shell/quick-tools-launcher";
+import { EnableNotificationsModal } from "@/components/common/enable-notifications-modal";
 import { Footer } from "./footer";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { key } from "@/lib/scoped-storage";
@@ -47,6 +48,8 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
   const inbox = navigationAccess("/notifications", user, overrides);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [notifModalOpen, setNotifModalOpen] = useState(false);
+  const [notifPermission, setNotifPermission] = useState<NotificationPermission | "unsupported">("unsupported");
   const [inNativeApp, setInNativeApp] = useState(
     () => typeof window !== "undefined" && isAndroidNativeShell(),
   );
@@ -64,6 +67,9 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
   useEffect(() => {
     const sync = () => setInNativeApp(isAndroidNativeShell());
     sync();
+    if (typeof window !== "undefined" && "Notification" in window) {
+      setNotifPermission(Notification.permission);
+    }
     window.addEventListener("rn-native-ready", sync);
     return () => window.removeEventListener("rn-native-ready", sync);
   }, []);
@@ -161,6 +167,18 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
           <div className="col-start-2 row-start-1 flex items-center justify-end gap-1.5 shrink-0 lg:col-start-3">
 
             <HeaderClock className="!flex" />
+            {!inNativeApp && user && (notifPermission === "default" || notifPermission === "denied") && (
+              <button
+                type="button"
+                onClick={() => setNotifModalOpen(true)}
+                aria-label="Enable notifications"
+                title="Enable notifications"
+                className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Bell className="h-5 w-5" />
+                <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+              </button>
+            )}
             {STUDY_NAV_ENABLED && !inNativeApp && user && inbox.visible && !inbox.locked && (
               <Link
                 href="/notifications"
@@ -265,6 +283,11 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
       {!inNativeApp && <AIWidget />}
       {!inNativeApp && <QuickToolsLauncher />}
       <RevisionNoticePopup />
+      <EnableNotificationsModal
+        open={notifModalOpen}
+        onClose={() => setNotifModalOpen(false)}
+        onPermissionChange={(p) => setNotifPermission(p)}
+      />
     </div>
   );
 }

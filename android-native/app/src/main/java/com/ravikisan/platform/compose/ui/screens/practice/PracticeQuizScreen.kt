@@ -78,6 +78,9 @@ fun PracticeQuizScreen(
     val elapsedSec by viewModel.elapsedSec.collectAsState()
 
     var showExitConfirm by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.attachContext(context)
+    }
     var reviewMode by remember { mutableStateOf(false) }
     var bookmarkedIndices by remember { mutableStateOf<Set<Int>>(emptySet()) }
 

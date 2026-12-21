@@ -20,6 +20,8 @@ class PracticeRepository(
     private val cache: StudyCache,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
+    private val l1 = RnFastCache.create()
+
     sealed class Result {
         data class Fresh(val sets: List<MobilePracticeSetDto>, val nextCursor: String?) : Result()
         data class Cached(val sets: List<MobilePracticeSetDto>, val nextCursor: String?, val ageMs: Long) : Result()
@@ -27,11 +29,15 @@ class PracticeRepository(
     }
 
     suspend fun loadCatalog(cursor: String? = null): Result {
+        if (cursor == null) {
+            l1.get<Result.Cached>(CATALOG_KEY, 15 * 60_000L)?.let { return it }
+        }
         val network = runCatching { api.mobilePractice(cursor = cursor) }
         val body = network.getOrNull()?.body()
         val page = body?.data
         if (body != null && body.ok == true && page != null) {
             if (cursor == null) {
+                l1.put(CATALOG_KEY, Result.Cached(page.items, page.nextCursor, 0L))
                 cache.put(CATALOG_KEY, json.encodeToString(MobilePracticeResponse.serializer(), body), System.currentTimeMillis())
             }
             return Result.Fresh(page.items, page.nextCursor)
@@ -53,20 +59,27 @@ class PracticeRepository(
 
     /** Full exam with questions for the scored runner. 404 → [Result.Unavailable]. */
     suspend fun loadExam(slug: String): ExamResult {
+        val l1Key = "exam:v1:$slug"
+        // Network-first so retry() fetches fresh attempts; offline falls back to L1 / Room.
         val network = runCatching { api.practiceExam(slug) }
         val response = network.getOrNull()
         if (response != null) {
             if (response.code() == 404) return ExamResult.Unavailable("Exam not found")
             val exam = response.body()
             if (response.isSuccessful && exam != null) {
-                cache.put("exam:v1:$slug", json.encodeToString(ExamDto.serializer(), exam), System.currentTimeMillis())
+                l1.put(l1Key, exam)
+                cache.put(l1Key, json.encodeToString(ExamDto.serializer(), exam), System.currentTimeMillis())
                 return ExamResult.Fresh(exam)
             }
         }
+        l1.get<ExamDto>(l1Key, 15 * 60_000L)?.let { return ExamResult.Cached(it) }
         // Offline fallback: cached exam copy.
-        val entry = runCatching { cache.get("exam:v1:$slug") }.getOrNull()
+        val entry = runCatching { cache.get(l1Key) }.getOrNull()
         val exam = entry?.json?.let { raw -> runCatching { json.decodeFromString<ExamDto>(raw) }.getOrNull() }
-        return if (exam != null) ExamResult.Cached(exam) else ExamResult.Unavailable("Couldn't load the exam — check your connection")
+        return if (exam != null) {
+            l1.put(l1Key, exam)
+            ExamResult.Cached(exam)
+        } else ExamResult.Unavailable("Couldn't load the exam — check your connection")
     }
 
     sealed class ExamResult {
@@ -85,6 +98,8 @@ class CommunityRepository(
     private val cache: StudyCache,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
+    private val l1 = RnFastCache.create()
+
     sealed class Result {
         data class Fresh(val posts: List<MobileCommunityPostDto>, val nextCursor: String?) : Result()
         data class Cached(val posts: List<MobileCommunityPostDto>, val nextCursor: String?, val ageMs: Long) : Result()
@@ -92,11 +107,16 @@ class CommunityRepository(
     }
 
     suspend fun loadFeed(category: String? = null, cursor: String? = null): Result {
+        val l1Key = "$FEED_KEY:${category ?: "all"}"
+        if (cursor == null) {
+            l1.get<Result.Cached>(l1Key, 3 * 60_000L)?.let { return it }
+        }
         val network = runCatching { api.mobileCommunity(category, cursor = cursor) }
         val body = network.getOrNull()?.body()
         val page = body?.data
         if (body != null && body.ok == true && page != null) {
             if (cursor == null) {
+                l1.put(l1Key, Result.Cached(page.items, page.nextCursor, 0L))
                 cache.put(FEED_KEY, json.encodeToString(MobileCommunityResponse.serializer(), body), System.currentTimeMillis())
             }
             return Result.Fresh(page.items, page.nextCursor)

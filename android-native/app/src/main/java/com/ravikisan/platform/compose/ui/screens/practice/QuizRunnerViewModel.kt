@@ -4,6 +4,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.MobileQuizQuestion
+import android.content.Context
+import com.ravikisan.platform.compose.data.analytics.StudyActivityTracker
+import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankStore
+import com.ravikisan.platform.compose.ui.screens.practicehistory.StoredMistakeItem
 import com.ravikisan.platform.compose.data.repository.PracticeHistoryRecorder
 import com.ravikisan.platform.compose.data.repository.PracticeRepository
 import com.ravikisan.platform.compose.ui.screens.leaderboard.local.mcqSetXp
@@ -41,6 +45,12 @@ class QuizRunnerViewModel @Inject constructor(
     ) : this(repository, historyRecorder, SavedStateHandle(mapOf("quizId" to setId))) {
         this.scope = scope
         this.now = now
+    }
+
+    private var trackerContext: Context? = null
+
+    fun attachContext(context: Context) {
+        trackerContext = context.applicationContext
     }
 
     val setId: String = savedStateHandle.get<String>("quizId").orEmpty()
@@ -250,6 +260,30 @@ class QuizRunnerViewModel @Inject constructor(
                 explanation = question.explanation,
                 format = "mcq",
             )
+        }
+        trackerContext?.let { ctx ->
+            StudyActivityTracker.recordQuiz(
+                context = ctx,
+                uid = null,
+                durationSec = attempt.seconds,
+                accuracyPct = attempt.scorePct,
+                subject = attempt.subjectLabel,
+            )
+            val wrong = _questions.value.mapNotNull { q ->
+                val picked = answers[q.id] ?: return@mapNotNull null
+                if (picked == q.answerIndex) null
+                else StoredMistakeItem(
+                    id = MistakeBankStore.mistakeIdFor(q.stem),
+                    prompt = q.stem,
+                    options = q.options,
+                    chosen = optionLabel(q, picked),
+                    correctAnswer = optionLabel(q, q.answerIndex),
+                    explanation = q.explanation.orEmpty(),
+                    subject = attempt.subjectLabel.ifBlank { "General" },
+                    source = "Practice",
+                )
+            }
+            MistakeBankStore.recordMistakes(ctx, null, wrong)
         }
         scope.launch {
             runCatching { historyRecorder.record(attempt, quizQuestions) }

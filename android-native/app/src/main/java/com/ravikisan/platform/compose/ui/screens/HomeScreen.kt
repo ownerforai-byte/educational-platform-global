@@ -124,6 +124,7 @@ fun HomeScreen(
     unreadCount: Int = 0,
     onOpenNotifications: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
+    onChromeVisibilityChanged: (Boolean) -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -132,6 +133,16 @@ fun HomeScreen(
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
     var guideFocusSignal by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(homeScrollState.chromeVisible) {
+        onChromeVisibilityChanged(homeScrollState.chromeVisible)
+    }
+
+    LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
+        if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) {
+            homeScrollState.ensureTopVisible()
+        }
+    }
 
     // Dedicated callbacks stay wired for the destinations they own; every other
     // registry href falls through to the shell's href resolver.
@@ -153,7 +164,21 @@ fun HomeScreen(
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val connectionState by com.ravikisan.platform.compose.core.network.LiveConnectionObserver.state.collectAsStateWithLifecycle()
+    var showEnableNotificationsSheet by remember {
+        mutableStateOf(
+            !com.ravikisan.platform.compose.ui.components.common.areAppNotificationsEnabled(context),
+        )
+    }
+
     LaunchedEffect(Unit) { viewModel.refresh() }
+
+    LaunchedEffect(connectionState.reconnectEpoch) {
+        if (connectionState.reconnectEpoch > 0) {
+            viewModel.refresh()
+        }
+    }
 
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
@@ -182,11 +207,39 @@ fun HomeScreen(
                 contentPadding = PaddingValues(
                     start = 16.dp,
                     end = 16.dp,
-                    top = HOME_HERO_EXPANDED_HEIGHT + statusBarTop + 16.dp,
-                    bottom = 104.dp,
+                    top = HOME_HERO_EXPANDED_HEIGHT + statusBarTop + 14.dp,
+                    bottom = 148.dp,
                 ),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                if (!connectionState.isOnline) {
+                    item {
+                        androidx.compose.material3.Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color(0xFFFEF3C7),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFCD34D)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.CloudOff,
+                                    contentDescription = null,
+                                    tint = Color(0xFFB45309),
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Text(
+                                    text = "Offline — showing cached copy. Auto-syncs on reconnect.",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = Color(0xFF92400E),
+                                )
+                            }
+                        }
+                    }
+                }
                 if (currentAccess == StudyAccessLevel.GUEST) {
                     item {
                         PublicSimpleWelcomeCard(onOpenAuth = onOpenAuth)
@@ -269,12 +322,18 @@ fun HomeScreen(
             unreadCount = unreadCount,
             isSignedIn = state.user != null,
             onOpenProfile = onOpenProfile,
-            onOpenNotifications = onOpenNotifications,
+            onOpenNotifications = {
+                if (!com.ravikisan.platform.compose.ui.components.common.areAppNotificationsEnabled(context)) {
+                    showEnableNotificationsSheet = true
+                } else {
+                    onOpenNotifications()
+                }
+            },
             onOpenAuth = onOpenAuth,
             modifier = Modifier.align(Alignment.TopCenter),
         )
 
-        // Auto-hiding circular mascot FAB above bottom navigation bar
+        // Auto-hiding circular mascot FAB synced with bottom nav bar
         AutoHidingMascotFab(
             visible = homeScrollState.fabVisible,
             contentDescription = if (access == StudyAccessLevel.GUEST || access == StudyAccessLevel.MEMBER) {
@@ -292,7 +351,20 @@ fun HomeScreen(
                     onOpenAiTutor()
                 }
             },
-            modifier = Modifier.align(Alignment.BottomEnd),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 78.dp),
+        )
+    }
+
+    if (showEnableNotificationsSheet) {
+        com.ravikisan.platform.compose.ui.components.common.EnableNotificationsSheet(
+            appName = "Verner",
+            onDismiss = { showEnableNotificationsSheet = false },
+            onEnabled = {
+                showEnableNotificationsSheet = false
+                onOpenNotifications()
+            },
         )
     }
 }
@@ -564,46 +636,61 @@ private fun GuestHeader(
 
 @Composable
 private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onOpenProgress: () -> Unit) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth(),
+    androidx.compose.material3.Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = palette.cardFill,
+        shadowElevation = 1.5.dp,
+        border = androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpenProgress),
     ) {
-        Text(
-            text = "Syllabus",
-            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-            color = colors.onSurface,
-        )
-        Box(
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
-                .weight(1f)
-                .height(6.dp)
-                .clip(CircleShape)
-                .background(colors.surfaceVariant),
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
+            Text(
+                text = "Syllabus",
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                color = colors.onSurface,
+                maxLines = 1,
+                softWrap = false,
+            )
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(summary.percent.coerceIn(0, 100) / 100f)
-                    .height(6.dp)
+                    .weight(1f)
+                    .height(7.dp)
                     .clip(CircleShape)
-                    .background(colors.primary),
+                    .background(colors.surfaceVariant),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth((summary.percent.coerceIn(0, 100) / 100f).coerceAtLeast(0.02f))
+                        .height(7.dp)
+                        .clip(CircleShape)
+                        .background(colors.primary),
+                )
+            }
+            Text(
+                text = "${summary.percent}%",
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
+                color = colors.primary,
+                maxLines = 1,
+                softWrap = false,
+            )
+            Text(
+                text = "Progress →",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.sp),
+                color = colors.primary,
+                maxLines = 1,
+                softWrap = false,
             )
         }
-        Text(
-            text = "${summary.percent}%",
-            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
-            color = colors.primary,
-        )
-        Text(
-            text = "Progress",
-            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-            color = colors.primary,
-            modifier = Modifier
-                .clip(RnShapes.sm)
-                .clickable(onClick = onOpenProgress)
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-        )
     }
 }
 
@@ -839,57 +926,93 @@ private fun DeskPulse(
 
     val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         tiles.forEach { tile ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            val isContinue = tile.href == null
+            androidx.compose.material3.Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = if (isContinue) colors.primaryContainer else palette.cardFill,
+                shadowElevation = if (isContinue) 2.dp else 1.5.dp,
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    if (isContinue) colors.primary.copy(alpha = 0.22f) else palette.cardBorder,
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RnShapes.xl)
-                    .background(if (tile.href == null) colors.primaryContainer else palette.cardFill)
-                    .border(1.dp, palette.cardBorder, RnShapes.xl)
                     .clickable {
-                        if (tile.href == null) onContinue() else onOpenRoute(tile.href)
-                    }
-                    .padding(16.dp),
+                        if (isContinue) onContinue() else onOpenRoute(tile.href!!)
+                    },
             ) {
-                Column(Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = if (isContinue) 15.dp else 13.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(if (isContinue) 42.dp else 38.dp)
+                            .clip(if (isContinue) RoundedCornerShape(12.dp) else CircleShape)
+                            .background(
+                                if (isContinue) colors.primary.copy(alpha = 0.14f)
+                                else tile.accent.copy(alpha = 0.12f),
+                            ),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = tile.icon,
                             contentDescription = null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Text(
-                            text = tile.label.uppercase(),
-                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
-                            color = colors.onSurfaceVariant,
+                            tint = if (isContinue) colors.primary else tile.accent,
+                            modifier = Modifier.size(if (isContinue) 22.dp else 19.dp),
                         )
                     }
-                    Spacer(Modifier.height(6.dp))
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = tile.label.uppercase(),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 0.6.sp,
+                            ),
+                            color = if (isContinue) colors.onPrimaryContainer.copy(alpha = 0.78f) else colors.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = tile.value,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontSize = if (isContinue) 17.sp else 16.sp,
+                                lineHeight = 20.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                            ).tabular(),
+                            color = if (isContinue) colors.onPrimaryContainer else colors.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = tile.hint,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 12.sp,
+                                letterSpacing = 0.sp,
+                            ),
+                            color = if (isContinue) colors.onPrimaryContainer.copy(alpha = 0.78f) else colors.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
                     Text(
-                        text = tile.value,
-                        style = if (tile.href == null) MaterialTheme.typography.titleMedium
-                            else MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
-                        color = if (tile.href == null) colors.onPrimaryContainer else colors.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = tile.hint,
-                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        text = "›",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = if (isContinue) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.7f),
                     )
                 }
             }
-            if (tile.href == null) QuickLinksRail(state.access, track, onOpenRoute)
+            if (isContinue) QuickLinksRail(state.access, track, onOpenRoute)
         }
     }
 }
@@ -897,9 +1020,37 @@ private fun DeskPulse(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuickLinksRail(access: StudyAccessLevel, track: String?, onOpenRoute: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         homeStudyLinks(access, track).forEach { link ->
-            OutlinedButton(onClick = { onOpenRoute(link.href) }) { Text(link.label) }
+            androidx.compose.material3.Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = palette.cardFill,
+                border = androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder),
+                shadowElevation = 0.5.dp,
+                modifier = Modifier
+                    .height(38.dp)
+                    .clickable { onOpenRoute(link.href) },
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.padding(horizontal = 14.dp),
+                ) {
+                    Text(
+                        text = link.label,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        color = colors.onSurface,
+                        maxLines = 1,
+                    )
+                }
+            }
         }
     }
 }
@@ -910,55 +1061,68 @@ private fun QuickLinksRail(access: StudyAccessLevel, track: String?, onOpenRoute
 private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> Unit) {
     val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         spotlights.forEach { spotlight ->
-            Column(
+            androidx.compose.material3.Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = palette.cardFill,
+                shadowElevation = 1.5.dp,
+                border = androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 88.dp)
-                    .clip(RnShapes.xl)
-                    .background(palette.cardFill)
-                    .border(1.dp, palette.cardBorder, RnShapes.xl)
-                    .clickable { onOpenRoute(spotlight.href) }
-                    .padding(16.dp),
+                    .heightIn(min = 84.dp)
+                    .clickable { onOpenRoute(spotlight.href) },
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RnShapes.lg)
-                            .background(colors.primaryContainer)
-                            .padding(8.dp),
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Icon(
-                            imageVector = spotlight.icon,
-                            contentDescription = null,
-                            tint = colors.onPrimaryContainer,
-                            modifier = Modifier.size(16.dp),
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.primaryContainer),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = spotlight.icon,
+                                contentDescription = null,
+                                tint = colors.onPrimaryContainer,
+                                modifier = Modifier.size(19.dp),
+                            )
+                        }
+                        Text(
+                            text = spotlight.title,
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                            color = colors.onSurface,
                         )
                     }
                     Text(
-                        text = spotlight.title,
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = colors.onSurface,
+                        text = spotlight.desc,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                        ),
+                        color = colors.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "Open →",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            letterSpacing = 0.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        color = colors.primary,
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = spotlight.desc,
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                    color = colors.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = "Open →",
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
-                    color = colors.primary,
-                )
             }
         }
     }
@@ -1254,21 +1418,75 @@ private fun ErrorCard(message: String, onRetry: () -> Unit) {
 
 @Composable
 private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
     val pro = access.rank >= StudyAccessLevel.PRO.rank
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Study tools", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Button(
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = "Study tools",
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
+            ),
+            color = colors.onSurface,
+        )
+        // Deep-teal "Start a quiz" banner with balanced icon/text alignment
+        androidx.compose.material3.Surface(
             onClick = { open("/quiz") },
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+            shape = RoundedCornerShape(16.dp),
+            color = Color.Transparent,
+            shadowElevation = 2.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 76.dp),
         ) {
-            Icon(Icons.Filled.PlayCircle, null, Modifier.size(32.dp))
-            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                Text("Start a quiz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Practise by subject and chapter", style = MaterialTheme.typography.bodySmall)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(Color(0xFF0F766E), Color(0xFF0D9488)),
+                        ),
+                    )
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.20f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.PlayCircle,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(26.dp),
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = "Start a quiz",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White,
+                    )
+                    Text(
+                        text = "Practise by subject and chapter",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.White.copy(alpha = 0.88f),
+                    )
+                }
+                Text(
+                    text = "›",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
+                )
             }
-            Text("›", style = MaterialTheme.typography.headlineSmall)
         }
         val tools = listOf(
             Triple("Review with Veer", Icons.Filled.AutoAwesome, "/chat"),
@@ -1278,25 +1496,61 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
             Triple("Mistake Bank", Icons.Filled.Help, "/practice/mistakes"),
             Triple(if (pro) "Analytics" else "Analytics · Pro", Icons.Filled.TrendingUp, if (pro) "/analytics" else "/plans"),
         )
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(colors.surface)
-                .border(1.dp, colors.outlineVariant, RoundedCornerShape(18.dp)).padding(vertical = 8.dp),
+        androidx.compose.material3.Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = palette.cardFill,
+            shadowElevation = 1.5.dp,
+            border = androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            tools.chunked(3).forEach { row ->
-                Row(Modifier.fillMaxWidth()) {
-                    row.forEach { (title, icon, path) ->
-                        Column(
-                            Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable { open(path) }
-                                .padding(horizontal = 3.dp, vertical = 10.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Box(Modifier.size(44.dp).background(colors.primary.copy(alpha = 0.10f), CircleShape),
-                                contentAlignment = Alignment.Center) {
-                                Icon(icon, null, tint = colors.primary)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                tools.chunked(3).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        row.forEach { (title, icon, path) ->
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable { open(path) }
+                                    .padding(horizontal = 4.dp, vertical = 10.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(7.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(46.dp)
+                                        .clip(CircleShape)
+                                        .background(colors.primary.copy(alpha = 0.11f)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = null,
+                                        tint = colors.primary,
+                                        modifier = Modifier.size(22.dp),
+                                    )
+                                }
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        fontSize = 12.sp,
+                                        lineHeight = 15.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    color = colors.onSurface,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
-                            Text(title, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = colors.onSurface)
                         }
                     }
                 }

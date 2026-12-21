@@ -17,6 +17,8 @@ class Wave2Repository @Inject constructor(
     private val cache: StudyCache,
     private val json: Json,
 ) {
+    private val l1 = RnFastCache.create()
+
     // ── Thin Surfaces (simple, no cache needed — static data) ───────────
 
     suspend fun loadAnnouncements(): Result<AnnouncementsData> = fetchSimple("wave2:announcements") {
@@ -79,6 +81,10 @@ class Wave2Repository @Inject constructor(
         cacheKey: String,
         crossinline apiCall: suspend () -> retrofit2.Response<out Any>,
     ): Result<D> {
+        l1.get<Any>(cacheKey, 30 * 60_000L)?.let { cached ->
+            @Suppress("UNCHECKED_CAST")
+            (cached as? D)?.let { return Result.success(it) }
+        }
         return try {
             val response = apiCall()
             if (response.isSuccessful) {
@@ -86,6 +92,7 @@ class Wave2Repository @Inject constructor(
                 @Suppress("UNCHECKED_CAST")
                 val data = extractData(body) as? D
                 if (data != null) {
+                    l1.put(cacheKey, data as Any)
                     // Write to cache
                     try {
                         cache.put(cacheKey, json.encodeToString(kotlinx.serialization.serializer<D>(), data), System.currentTimeMillis())

@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.components.shell
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -28,6 +29,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.invisibleToUser
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,7 +41,7 @@ import com.ravikisan.platform.compose.ui.theme.RnMotion
 
 /**
  * Keep all five tabs readable, including destinations with an access gate.
- * The selected icon and label share a filled, rounded background.
+ * Supports synchronized scroll-linked slide-down/fade-out auto-hide (`250ms ease-out`).
  */
 @Composable
 fun AppBottomBar(
@@ -46,19 +50,39 @@ fun AppBottomBar(
     access: StudyAccessLevel,
     onNavigate: (AppTab) -> Unit,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
 ) {
+    val visibilityProgress by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
+        label = "bottomBarVisibility",
+    )
+    if (visibilityProgress <= 0.02f) return
+
     val colors = MaterialTheme.colorScheme
     val palette = LocalRnPalette.current
     Surface(
         color = colors.surface,
-        shadowElevation = 6.dp,
+        shadowElevation = (6f * visibilityProgress).dp,
         contentColor = colors.onBackground,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = visibilityProgress
+                translationY = (1f - visibilityProgress) * size.height
+            }
+            .then(
+                if (visibilityProgress <= 0.05f) Modifier.semantics { invisibleToUser() }
+                else Modifier,
+            ),
     ) {
         Column(Modifier.navigationBarsPadding()) {
-            HorizontalDivider(color = palette.cardBorder)
+            HorizontalDivider(color = palette.cardBorder.copy(alpha = 0.75f))
             Row(
-                modifier = Modifier.fillMaxWidth().selectableGroup().padding(6.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
@@ -76,39 +100,32 @@ fun AppBottomBar(
                         label = "tabTint",
                     )
                     val pillColor by animateColorAsState(
-                        targetValue = if (active) {
-                            colors.primary
-                        } else {
-                            Color.Transparent
-                        },
+                        targetValue = if (active) colors.primary else Color.Transparent,
                         animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
                         label = "tabPillColor",
                     )
                     val iconScale by animateFloatAsState(
-                        targetValue = if (active) 1.08f else 1f,
+                        targetValue = if (active) 1.06f else 1f,
                         animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
                         label = "tabIconScale",
                     )
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
+                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 60.dp)
+                            .heightIn(min = 56.dp)
                             .clip(MaterialTheme.shapes.large)
                             .background(pillColor)
-                            // selectable: TalkBack announces "tab, selected" and a
-                            // screen reader can tell which of the five is current.
                             .selectable(
                                 selected = active,
                                 role = Role.Tab,
                                 onClick = { onNavigate(tab) },
                             )
-                            .padding(start = 1.dp, end = 1.dp, top = 6.dp, bottom = 4.dp),
+                            .padding(horizontal = 2.dp, vertical = 6.dp),
                     ) {
                         Box(
-                            modifier = Modifier
-                                .size(width = 44.dp, height = 30.dp),
+                            modifier = Modifier.size(width = 40.dp, height = 26.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
@@ -124,17 +141,17 @@ fun AppBottomBar(
                             )
                         }
                         Text(
-                            // Nepali/English via the shell string table; the APP_TABS
-                            // label stays as the fallback for tabs added later.
                             text = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
                                 .tabLabel(tab.route, tab.label),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 11.sp,
+                                lineHeight = 13.sp,
                                 letterSpacing = 0.sp,
+                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                             ),
                             color = tint,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            maxLines = 2,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }

@@ -1119,6 +1119,9 @@ fun RnNavHost() {
             Routes.AI_QUAD,
             Routes.AI_QUIZ,
             Routes.QUIZ,
+            Routes.SRS,
+            Routes.ANALYTICS,
+            Routes.MISTAKE_BANK,
             Routes.ADMIN,
             Routes.CONTROLLER,
         )
@@ -1138,6 +1141,10 @@ fun RnNavHost() {
 
     val currentRoute = currentDestination?.route
     val isHomeRoute = currentRoute == Routes.HOME
+    var homeChromeVisible by remember { mutableStateOf(true) }
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != Routes.HOME) homeChromeVisible = true
+    }
     val showShellChrome = (currentRoute == null || currentRoute !in ownTopBarRoutes) && !isHomeRoute
     // Bottom bar stays one tap away on deep screens (study unit, web, legal);
     // only the auth flow hides it (own full-screen intro/forms).
@@ -1216,8 +1223,16 @@ fun RnNavHost() {
     com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
         modifier = Modifier.fillMaxSize(),
     ) {
-        // The navigation drawer is gone: every destination lives in Settings now.
-        Scaffold(
+        androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxSize()) {
+            // Sticky global red error banner rendered automatically across EVERY screen.
+            com.ravikisan.platform.compose.ui.components.common.GlobalErrorBanner(
+                onOpenDownloads = { navController.navigateSafely(Routes.DOWNLOADS) },
+                onRetry = { shellViewModel.refresh() },
+                onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+            )
+            // The navigation drawer is gone: every destination lives in Settings now.
+            Scaffold(
+            modifier = Modifier.weight(1f),
         topBar = {
             if (currentRoute in readingRoutes) {
                 com.ravikisan.platform.compose.ui.components.shell.ReadingHeader(navigateBack)
@@ -1250,6 +1265,7 @@ fun RnNavHost() {
                     tabs = topDestinations,
                     currentRoute = activeBottomTabRoute,
                     access = shellState.access,
+                    visible = !isHomeRoute || homeChromeVisible,
                     onNavigate = { tab ->
                         when (tabAction(currentRoute, activeBottomTabRoute, tab.route)) {
                             TabAction.Stay -> Unit
@@ -1276,7 +1292,7 @@ fun RnNavHost() {
                 .fillMaxSize()
                 .then(
                     if (isHomeRoute) {
-                        Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+                        Modifier
                     } else {
                         Modifier
                             .padding(innerPadding)
@@ -1332,6 +1348,7 @@ fun RnNavHost() {
                     unreadCount = shellState.unreadCount,
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     onOpenProfile = { goTopLevel(Routes.PROFILE) },
+                    onChromeVisibilityChanged = { homeChromeVisible = it },
                 )
             }
             composable(
@@ -1860,7 +1877,10 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/srs" }),
             ) {
                 tierGate(Routes.SRS, "Spaced Repetition") {
-                    SrsScreen(onOpenPyqs = { navController.navigateSafely(Routes.PYQS) })
+                    SrsScreen(
+                        onOpenPyqs = { navController.navigateSafely(Routes.PYQS) },
+                        onBack = navigateBack,
+                    )
                 }
             }
             composable(
@@ -2101,7 +2121,10 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/analytics" }),
             ) {
                 tierGate(Routes.ANALYTICS, "Analytics") {
-                    AnalyticsScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                    AnalyticsScreen(
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onBack = navigateBack,
+                    )
                 }
             }
             composable(
@@ -2140,6 +2163,8 @@ fun RnNavHost() {
                 MistakeBankScreen(
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onStartPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                    onBack = navigateBack,
+                    onOpenFlashcards = { navController.navigateSafely(Routes.SRS) },
                 )
             }
             composable(
@@ -3013,6 +3038,7 @@ fun RnNavHost() {
             onSelectTheme = { mode -> themePref.setThemeMode(mode) },
             onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
         )
+        }
         }
     }
 }

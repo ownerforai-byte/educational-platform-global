@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.components.home
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -10,14 +11,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -55,24 +54,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.ravikisan.platform.compose.ui.screens.achievements.local.ScholarLevelInfo
-import com.ravikisan.platform.compose.ui.theme.RnMotion
 import com.ravikisan.platform.compose.ui.theme.tabular
 import java.time.LocalTime
 
-val HOME_HERO_EXPANDED_HEIGHT: Dp = 192.dp
-val HOME_HERO_COLLAPSED_HEIGHT: Dp = 58.dp
+val HOME_HERO_EXPANDED_HEIGHT: Dp = 148.dp
+val HOME_HERO_COLLAPSED_HEIGHT: Dp = 64.dp
 
 /**
- * Scroll-linked state coordinating the collapsible teal hero header and the
- * auto-hiding circular mascot FAB at 60fps.
+ * Scroll-linked state coordinating the collapsible teal hero header, the
+ * bottom navigation bar, and the auto-hiding floating AI button at 60fps.
  */
 @Stable
-class HomeScrollState(val maxCollapsePx: Float) {
+class HomeScrollState(
+    val maxCollapsePx: Float,
+    private val hideThresholdPx: Float = 24f,
+    private val showThresholdPx: Float = 16f,
+) {
     var collapseOffsetPx by mutableFloatStateOf(0f)
         private set
 
-    var fabVisible by mutableStateOf(true)
+    var chromeVisible by mutableStateOf(true)
         private set
+
+    val fabVisible: Boolean
+        get() = chromeVisible
+
+    private var accumulatedDeltaPx: Float = 0f
 
     val collapseProgress: Float
         get() = if (maxCollapsePx <= 0f) 0f else (collapseOffsetPx / maxCollapsePx).coerceIn(0f, 1f)
@@ -80,11 +87,7 @@ class HomeScrollState(val maxCollapsePx: Float) {
     val nestedScrollConnection: NestedScrollConnection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
             val deltaY = available.y
-            if (deltaY < -3f) {
-                fabVisible = false
-            } else if (deltaY > 3f) {
-                fabVisible = true
-            }
+            updateChromeVisibility(deltaY)
 
             if (deltaY < 0f && collapseOffsetPx < maxCollapsePx) {
                 val previous = collapseOffsetPx
@@ -105,8 +108,9 @@ class HomeScrollState(val maxCollapsePx: Float) {
                 val previous = collapseOffsetPx
                 val next = (previous - deltaY).coerceIn(0f, maxCollapsePx)
                 collapseOffsetPx = next
-                if (next < maxCollapsePx * 0.2f) {
-                    fabVisible = true
+                if (next <= 4f) {
+                    chromeVisible = true
+                    accumulatedDeltaPx = 0f
                 }
                 return Offset(0f, previous - next)
             }
@@ -114,9 +118,31 @@ class HomeScrollState(val maxCollapsePx: Float) {
         }
     }
 
+    private fun updateChromeVisibility(deltaY: Float) {
+        if (deltaY < 0f) {
+            if (accumulatedDeltaPx > 0f) accumulatedDeltaPx = 0f
+            accumulatedDeltaPx += deltaY
+            if (accumulatedDeltaPx <= -hideThresholdPx && collapseOffsetPx > 4f) {
+                chromeVisible = false
+            }
+        } else if (deltaY > 0f) {
+            if (accumulatedDeltaPx < 0f) accumulatedDeltaPx = 0f
+            accumulatedDeltaPx += deltaY
+            if (accumulatedDeltaPx >= showThresholdPx || collapseOffsetPx <= 4f) {
+                chromeVisible = true
+            }
+        }
+    }
+
     fun expand() {
         collapseOffsetPx = 0f
-        fabVisible = true
+        accumulatedDeltaPx = 0f
+        chromeVisible = true
+    }
+
+    fun ensureTopVisible() {
+        chromeVisible = true
+        accumulatedDeltaPx = 0f
     }
 }
 
@@ -125,8 +151,17 @@ fun rememberHomeScrollState(
     expandedHeight: Dp = HOME_HERO_EXPANDED_HEIGHT,
     collapsedHeight: Dp = HOME_HERO_COLLAPSED_HEIGHT,
 ): HomeScrollState {
-    val maxCollapsePx = with(LocalDensity.current) { (expandedHeight - collapsedHeight).toPx() }
-    return remember(maxCollapsePx) { HomeScrollState(maxCollapsePx) }
+    val density = LocalDensity.current
+    val maxCollapsePx = with(density) { (expandedHeight - collapsedHeight).toPx() }
+    val hideThresholdPx = with(density) { 12.dp.toPx() }
+    val showThresholdPx = with(density) { 8.dp.toPx() }
+    return remember(maxCollapsePx, hideThresholdPx, showThresholdPx) {
+        HomeScrollState(
+            maxCollapsePx = maxCollapsePx,
+            hideThresholdPx = hideThresholdPx,
+            showThresholdPx = showThresholdPx,
+        )
+    }
 }
 
 private fun homeGreeting(hour: Int): String = when {
@@ -138,12 +173,11 @@ private fun homeGreeting(hour: Int): String = when {
 
 /**
  * Scroll-linked collapsible teal hero header for the Home screen:
- * - Expanded (`progress = 0f`): Greeting + User Name, circular avatar,
- *   notification bell, XP progress bar, level badge (`LV X`), and points pill (`SP`).
- * - Scrolling down: Smoothly shrinks header height and fades/slides out lower details
- *   using GPU `graphicsLayer` transforms.
- * - Collapsed (`progress = 1f`): Pinned compact sticky top bar displaying only
- *   `"Hi, [User Name]!"` and the notification bell icon.
+ * - Expanded (`148dp`, `progress = 0f`): Greeting + User Name, compact `42dp` avatar,
+ *   notification bell, `LV X · title` / `SP` pill row, and compact `6dp` XP progress bar.
+ * - Scrolling down: Smoothly shrinks height and fades/slides lower details out via GPU transforms.
+ * - Collapsed (`64dp`, `progress = 1f`): Compact pinned single-row bar displaying
+ *   `"Hi, [User Name]!"` and the notification bell icon with zero abrupt snapping.
  */
 @Composable
 fun HomeCollapsibleHeroHeader(
@@ -162,26 +196,31 @@ fun HomeCollapsibleHeroHeader(
 ) {
     val progress = scrollState.collapseProgress
     val expandedAlpha = (1f - progress * 1.45f).coerceIn(0f, 1f)
-    val collapsedAlpha = ((progress - 0.52f) / 0.48f).coerceIn(0f, 1f)
+    val collapsedAlpha = ((progress - 0.50f) / 0.50f).coerceIn(0f, 1f)
     val expandedDetailsInteractive = expandedAlpha > 0.05f
     val collapsedVisible = collapsedAlpha > 0.05f
 
     val density = LocalDensity.current
     val currentHeight = HOME_HERO_EXPANDED_HEIGHT - (HOME_HERO_EXPANDED_HEIGHT - HOME_HERO_COLLAPSED_HEIGHT) * progress
-    val displayName = remember(fullName, email) {
-        fullName?.trim()?.takeIf { it.isNotEmpty() }
-            ?: email?.substringBefore('@')?.takeIf { it.isNotBlank() }
-            ?: "Learner"
+    val displayName = remember(fullName, email, isSignedIn) {
+        if (!isSignedIn) {
+            "Hello"
+        } else {
+            fullName?.trim()?.takeIf { it.isNotEmpty() }
+                ?: email?.substringBefore('@')?.takeIf { it.isNotBlank() }
+                ?: "Hello"
+        }
     }
     val firstName = remember(displayName) {
         displayName.substringBefore(' ').ifBlank { displayName }
     }
-    val initials = remember(displayName) {
-        displayName.split(' ')
+    val initials = remember(displayName, isSignedIn) {
+        if (!isSignedIn) "H"
+        else displayName.split(' ')
             .filter { it.isNotBlank() }
             .take(2)
             .joinToString("") { it.first().uppercase() }
-            .ifBlank { "L" }
+            .ifBlank { "H" }
     }
     val greeting = remember { homeGreeting(LocalTime.now().hour) }
 
@@ -200,8 +239,8 @@ fun HomeCollapsibleHeroHeader(
         color = Color.Transparent,
         shadowElevation = (progress * 6f).dp,
         shape = RoundedCornerShape(
-            bottomStart = ((1f - progress) * 24f).dp,
-            bottomEnd = ((1f - progress) * 24f).dp,
+            bottomStart = ((1f - progress) * 20f).dp,
+            bottomEnd = ((1f - progress) * 20f).dp,
         ),
     ) {
         Box(
@@ -212,14 +251,14 @@ fun HomeCollapsibleHeroHeader(
                 .height(currentHeight)
                 .padding(horizontal = 16.dp),
         ) {
-            // ── Expanded Layer (fades & slides up out of view) ───────────
+            // ── Expanded Layer (148dp compact layout; smoothly slides/fades out) ─
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = 14.dp, bottom = 16.dp)
+                    .padding(top = 10.dp, bottom = 10.dp)
                     .graphicsLayer {
                         alpha = expandedAlpha
-                        translationY = with(density) { (-22.dp).toPx() } * progress
+                        translationY = with(density) { (-18.dp).toPx() } * progress
                     }
                     .then(
                         if (!expandedDetailsInteractive) Modifier.semantics { invisibleToUser() }
@@ -232,14 +271,14 @@ fun HomeCollapsibleHeroHeader(
                         .fillMaxWidth()
                         .padding(end = 48.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(50.dp)
+                            .size(42.dp)
                             .clip(CircleShape)
                             .background(Color.White.copy(alpha = 0.22f))
-                            .border(2.dp, Color.White.copy(alpha = 0.55f), CircleShape)
+                            .border(1.75.dp, Color.White.copy(alpha = 0.55f), CircleShape)
                             .clickable(
                                 enabled = expandedDetailsInteractive,
                                 onClick = { if (isSignedIn) onOpenProfile() else onOpenAuth() },
@@ -256,23 +295,31 @@ fun HomeCollapsibleHeroHeader(
                         } else {
                             Text(
                                 text = initials,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White,
                             )
                         }
                     }
 
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
+                    ) {
+                        if (isSignedIn) {
+                            Text(
+                                text = greeting,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
+                                color = Color.White.copy(alpha = 0.86f),
+                                maxLines = 1,
+                            )
+                        }
                         Text(
-                            text = if (isSignedIn) greeting else "Welcome to Verner",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.85f),
-                            maxLines = 1,
-                        )
-                        Text(
-                            text = displayName,
-                            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp),
+                            text = if (isSignedIn) displayName else "Hello",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontSize = 19.sp,
+                                lineHeight = 22.sp,
+                            ),
                             fontWeight = FontWeight.ExtraBold,
                             color = Color.White,
                             maxLines = 1,
@@ -281,8 +328,8 @@ fun HomeCollapsibleHeroHeader(
                     }
                 }
 
-                // Lower details: Level badge, SP points pill, XP progress bar
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // Compact lower details: LV badge + title / SP pill + 6dp XP bar
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -290,7 +337,8 @@ fun HomeCollapsibleHeroHeader(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            modifier = Modifier.weight(1f, fill = false),
                         ) {
                             Surface(
                                 shape = CircleShape,
@@ -299,15 +347,16 @@ fun HomeCollapsibleHeroHeader(
                             ) {
                                 Text(
                                     text = "LV ${level.level}",
-                                    style = MaterialTheme.typography.labelMedium.tabular(),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
                                     fontWeight = FontWeight.ExtraBold,
                                     color = Color.White,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    maxLines = 1,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                 )
                             }
                             Text(
                                 text = level.title,
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color.White.copy(alpha = 0.90f),
                                 maxLines = 1,
@@ -327,27 +376,28 @@ fun HomeCollapsibleHeroHeader(
                         ) {
                             Text(
                                 text = if (isSignedIn) "$sparks SP" else "Sign in",
-                                style = MaterialTheme.typography.labelMedium.tabular(),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White,
-                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 4.dp),
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                             )
                         }
                     }
 
-                    // XP progress bar
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    // Compact XP progress bar
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(8.dp)
+                                .height(6.dp)
                                 .clip(CircleShape)
                                 .background(Color.White.copy(alpha = 0.22f)),
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth((level.progressPercent / 100f).coerceIn(0.03f, 1f))
-                                    .height(8.dp)
+                                    .height(6.dp)
                                     .clip(CircleShape)
                                     .background(Color(0xFFFDE68A)),
                             )
@@ -358,13 +408,13 @@ fun HomeCollapsibleHeroHeader(
                         ) {
                             Text(
                                 text = "${level.currentXp} XP",
-                                style = MaterialTheme.typography.labelSmall.tabular(),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp).tabular(),
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color.White.copy(alpha = 0.88f),
+                                color = Color.White.copy(alpha = 0.90f),
                             )
                             Text(
                                 text = if (level.level >= 6) "Max level" else "${level.nextXp} XP next",
-                                style = MaterialTheme.typography.labelSmall.tabular(),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp).tabular(),
                                 color = Color.White.copy(alpha = 0.80f),
                             )
                         }
@@ -372,7 +422,7 @@ fun HomeCollapsibleHeroHeader(
                 }
             }
 
-            // ── Collapsed Sticky Bar Greeting (fades in on scroll down) ──
+            // ── Collapsed Sticky Bar (64dp pinned single row) ─────────────
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -390,8 +440,8 @@ fun HomeCollapsibleHeroHeader(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Hi, $firstName!",
-                    style = MaterialTheme.typography.titleMedium,
+                    text = if (isSignedIn) "Hi, $firstName!" else "Hello",
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
                     maxLines = 1,
@@ -399,11 +449,11 @@ fun HomeCollapsibleHeroHeader(
                 )
             }
 
-            // ── Pinned Notification Bell (always accessible top-right) ───
+            // ── Pinned Notification Bell (always accessible top-right) ────
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 7.dp),
+                    .padding(top = 11.dp),
             ) {
                 IconButton(
                     onClick = onOpenNotifications,
@@ -444,9 +494,9 @@ fun HomeCollapsibleHeroHeader(
 }
 
 /**
- * Circular mascot FAB in the bottom-right corner above the bottom nav bar.
- * Smoothly fades, scales, and slides downward out of view while scrolling down,
- * and removes itself from hit-testing completely once opacity reaches 0.
+ * Circular floating AI assistant button positioned cleanly above the bottom nav bar.
+ * Slides down and fades out smoothly (250ms ease-out) in sync with the bottom bar
+ * when scrolling down, and removes itself from hit-testing when hidden.
  */
 @Composable
 fun AutoHidingMascotFab(
@@ -457,7 +507,7 @@ fun AutoHidingMascotFab(
 ) {
     val anim by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 220, easing = RnMotion.StandardEasing),
+        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
         label = "mascotFabVisibility",
     )
     if (anim <= 0.02f) return
@@ -470,13 +520,13 @@ fun AutoHidingMascotFab(
         shadowElevation = (8f * anim).dp,
         border = BorderStroke(2.dp, Color.White.copy(alpha = 0.72f)),
         modifier = modifier
-            .padding(end = 16.dp, bottom = 16.dp)
-            .size(58.dp)
+            .padding(end = 16.dp, bottom = 18.dp)
+            .size(56.dp)
             .graphicsLayer {
                 alpha = anim
-                scaleX = 0.72f + 0.28f * anim
-                scaleY = 0.72f + 0.28f * anim
-                translationY = (1f - anim) * with(density) { 44.dp.toPx() }
+                scaleX = 0.80f + 0.20f * anim
+                scaleY = 0.80f + 0.20f * anim
+                translationY = (1f - anim) * with(density) { 48.dp.toPx() }
             },
     ) {
         Box(
@@ -493,12 +543,12 @@ fun AutoHidingMascotFab(
                 imageVector = Icons.Filled.AutoAwesome,
                 contentDescription = contentDescription,
                 tint = Color.White,
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier.size(24.dp),
             )
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 11.dp, end = 11.dp)
+                    .padding(top = 10.dp, end = 10.dp)
                     .size(8.dp)
                     .clip(CircleShape)
                     .background(Color(0xFFFDE68A)),

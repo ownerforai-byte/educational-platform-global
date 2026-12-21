@@ -35,6 +35,8 @@ import { toast } from "sonner";
 import { SYLLABUS } from "@/lib/core/syllabus";
 import { generateQuestions, evaluateAnswers } from "@/lib/api/ai";
 import { recordAiSparkUse } from "@/components/ai/ai-spark-badge";
+import { recordWebActivity } from "@/lib/firebase/activity-tracker";
+import { recordWebMistakes } from "@/lib/firebase/mistake-bank-sync";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { saveQuizHistory } from "@/lib/api/ai-quiz-history";
 import { pushNotification } from "@/lib/notifications";
@@ -234,7 +236,7 @@ function ConfigScreen({
             ))}
           </div>
 
-          {/* Subject grid */}
+          {/* Subject grid (+ Physics, Chemistry, Biology Practicals) */}
           <div className="grid grid-cols-3 gap-2">
             {classData?.subjects.map((subj) => (
               <Button
@@ -244,6 +246,20 @@ function ConfigScreen({
                 className="rounded-xl h-11 text-[13px]"
               >
                 {subj.name}
+              </Button>
+            ))}
+            {[
+              { slug: "physics-practical", name: "Physics Practical" },
+              { slug: "chemistry-practical", name: "Chemistry Practical" },
+              { slug: "biology-practical", name: "Biology Practical" },
+            ].map((p) => (
+              <Button
+                key={p.slug}
+                variant={subjectSlug === p.slug ? "default" : "outline"}
+                onClick={() => setSubjectSlug(p.slug)}
+                className="rounded-xl h-11 text-[12px] border-teal-300"
+              >
+                {p.name}
               </Button>
             ))}
           </div>
@@ -1083,10 +1099,20 @@ export function QuizStudio() {
     setGenerating(true);
     setError(null);
     try {
+      const practicalBase: Record<string, { slug: string; label: string }> = {
+        "physics-practical": { slug: "physics", label: "Physics Practical" },
+        "chemistry-practical": { slug: "chemistry", label: "Chemistry Practical" },
+        "biology-practical": { slug: "biology", label: "Biology Practical" },
+      };
+      const practical = practicalBase[params.subjectSlug];
+      const apiSubjectSlug = practical ? practical.slug : params.subjectSlug;
+      const apiTopic = practical
+        ? `NEB Practical & Viva Voce (${practical.label}): ${params.topic || "apparatus, principle, procedure, observations, calculations, precautions, and error analysis"}`
+        : params.topic || undefined;
       const res = await generateQuestions({
         classSlug: params.classSlug,
-        subjectSlug: params.subjectSlug,
-        topic: params.topic || undefined,
+        subjectSlug: apiSubjectSlug,
+        topic: apiTopic,
         difficulty: params.difficulty,
         count: params.count,
         format: params.format,
@@ -1142,9 +1168,41 @@ export function QuizStudio() {
   }) => {
     if (questions.length === 0) return;
     const { answered, correct, scorePct } = summary;
+    const practicalLabelMap: Record<string, string> = {
+      "physics-practical": "Physics Practical",
+      "chemistry-practical": "Chemistry Practical",
+      "biology-practical": "Biology Practical",
+    };
     const subjectName =
+      practicalLabelMap[subjectSlug] ??
       SYLLABUS.flatMap((c) => c.subjects).find((s) => s.slug === subjectSlug)?.name ??
       "Quiz";
+    const pctVal = scorePct ?? (answered > 0 ? Math.round((correct / answered) * 100) : 0);
+    void recordWebActivity(null, {
+      minutes: Math.max(1, Math.round(questions.length * 1.2)),
+      sessions: 1,
+      quizzes: 1,
+      accuracyPct: pctVal,
+    });
+    if (summary.format === "mcq" || summary.format === "true-false") {
+      const wrongItems = questions
+        .map((q, i) => {
+          const pickedIdx = summary.responses[i]?.selectedIndex;
+          if (pickedIdx === q.correctIndex) return null;
+          return {
+            prompt: q.prompt,
+            options: q.options,
+            chosen: typeof pickedIdx === "number" ? (q.options[pickedIdx] ?? "") : "",
+            correctAnswer: q.options[q.correctIndex] ?? "",
+            explanation: q.explanation ?? "",
+            subject: subjectName,
+            source: practicalLabelMap[subjectSlug] ? "Practical" : "Quiz",
+            topic: q.topic ?? "",
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+      recordWebMistakes(null, wrongItems);
+    }
     const ok = await saveQuizHistory({
       title: `${subjectName} — ${questions.length} questions`,
       classSlug,

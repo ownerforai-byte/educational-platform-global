@@ -27,6 +27,8 @@ import com.ravikisan.platform.compose.data.api.ProgressApi
 import com.ravikisan.platform.compose.data.session.AccountScope
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -63,6 +65,7 @@ class ProgressRepository @Inject constructor(
 ) {
 
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+    private val l1 = RnFastCache.create()
 
     sealed class Result {
         data class Fresh(val payload: Payload) : Result()
@@ -122,14 +125,17 @@ class ProgressRepository @Inject constructor(
      * unavailable the whole call is Unavailable (never an invented catalogue).
      * A missing catalogue degrades to rows-only with fallback labels.
      */
-    suspend fun loadProgress(): Result {
-        val journey = loadJourney()
+    suspend fun loadProgress(): Result = coroutineScope {
+        // Fetch journey & catalog in parallel to halve cold-start latency.
+        val journeyDeferred = async { loadJourney() }
+        val catalogDeferred = async { loadCatalog() }
+        val journey = journeyDeferred.await()
         val rows = when (journey) {
-            is Result.Unavailable -> return journey
+            is Result.Unavailable -> return@coroutineScope journey
             is Result.Fresh -> (journey.payload as Payload.Journey).rows
             is Result.Cached -> (journey.payload as Payload.Journey).rows
         }
-        val catalog = loadCatalog()
+        val catalog = catalogDeferred.await()
         val classes = when (catalog) {
             is Result.Fresh -> (catalog.payload as Payload.Catalog).classes
             is Result.Cached -> (catalog.payload as Payload.Catalog).classes
@@ -140,7 +146,7 @@ class ProgressRepository @Inject constructor(
             catalogComplete = classes != null,
             names = classes?.let { catalogNames(it) } ?: emptyMap(),
         )
-        return when (journey) {
+        when (journey) {
             is Result.Cached -> Result.Cached(payload, journey.ageMs)
             else -> Result.Fresh(payload)
         }
@@ -306,9 +312,18 @@ class ProgressRepository @Inject constructor(
         cacheWrite: Boolean = true,
     ): Result {
         if (bearer() == null) return Result.Unavailable(signedOutMessage)
+        val isPublic = cacheKey == KEY_CATALOG
+        val scopeKey = scope.current().ifBlank { "anon" }
+        val l1Key = if (isPublic) "prog:pub:$cacheKey" else "prog:$scopeKey:$cacheKey"
+        // Public catalog can serve instantly from L1; personal endpoints stay network-first
+        // so 401/403 revocations take effect immediately and caches remain strictly account-scoped.
+        if (isPublic && cacheWrite) {
+            l1.get<Payload>(l1Key, 30 * 60_000L)?.let { return Result.Cached(it, 0L) }
+        }
         val response = callOrNull { fetch() }
         if (response != null) {
             if (response.code() == 401 || response.code() == 403) {
+                if (isPublic) l1.remove(l1Key)
                 return Result.Unavailable(signedOutMessage)
             }
             if (response.code() == 404 && notFoundMessage != null) {
@@ -318,6 +333,7 @@ class ProgressRepository @Inject constructor(
                 val payload = response.body()?.let(extract)
                 if (payload != null) {
                     if (cacheWrite) {
+                        if (isPublic) l1.put(l1Key, payload)
                         callOrNull { store.put(cacheKey, encode(payload), System.currentTimeMillis()) }
                     }
                     return Result.Fresh(payload)
@@ -329,6 +345,7 @@ class ProgressRepository @Inject constructor(
             runCatching { decodeCache(raw) }.getOrNull()
         }
         return if (payload != null) {
+            if (isPublic && cacheWrite) l1.put(l1Key, payload)
             Result.Cached(payload, ageMs = System.currentTimeMillis() - (entry?.updatedAt ?: 0))
         } else {
             Result.Unavailable("Couldn't reach the server")
@@ -344,7 +361,9 @@ class ProgressRepository @Inject constructor(
     }
 
     private suspend fun invalidatePersonalCache(vararg keys: String) {
+        val uid = session.getUser()?.id?.takeIf { it.isNotBlank() } ?: "anon"
         for (key in keys) {
+            RnFastCache.remove("prog:$uid:$key")
             try {
                 personalCache.delete(key)
             } catch (cancelled: CancellationException) {
@@ -356,6 +375,7 @@ class ProgressRepository @Inject constructor(
     }
 
     private suspend fun invalidateBookmarkCaches() {
+        RnFastCache.clear()
         try {
             personalCache.deletePrefix("$KEY_BOOKMARKS:")
         } catch (cancelled: CancellationException) {

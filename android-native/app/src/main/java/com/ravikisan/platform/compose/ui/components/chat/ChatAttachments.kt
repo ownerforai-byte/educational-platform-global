@@ -81,6 +81,7 @@ fun rememberChatAttachments(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var sheetVisible by remember { mutableStateOf(false) }
+    var gallerySheetVisible by remember { mutableStateOf(false) }
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     fun encodeImage(uri: Uri): String? =
@@ -193,11 +194,7 @@ fun rememberChatAttachments(
                     }
                     SourceRow(Icons.Filled.PhotoLibrary, "Gallery") {
                         sheetVisible = false
-                        galleryLauncher.launch(
-                            androidx.activity.result.PickVisualMediaRequest(
-                                ActivityResultContracts.PickVisualMedia.ImageOnly,
-                            ),
-                        )
+                        gallerySheetVisible = true
                     }
                     SourceRow(Icons.Filled.InsertDriveFile, "Files — PDF, photos, text") {
                         sheetVisible = false
@@ -212,6 +209,17 @@ fun rememberChatAttachments(
             confirmButton = {},
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { sheetVisible = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    if (gallerySheetVisible) {
+        com.ravikisan.platform.compose.ui.components.common.RecentsGallerySheet(
+            onDismiss = { gallerySheetVisible = false },
+            onImageSelected = { uri ->
+                val dataUrl = encodeImage(uri)
+                if (dataUrl != null) onImages(listOf(dataUrl))
+                else onError("Couldn't read that image.")
             },
         )
     }

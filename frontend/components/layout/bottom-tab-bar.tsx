@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { APP_TABS } from "@/lib/core/navigation";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
  * A dashed outline identifies restricted destinations. Tapping opens the page (which
  * shows its own access requirements).
  * Hidden on lg+ (desktop sidebar). Phones and tablets share the same tab bar.
+ * Smoothly auto-hides on scroll down (250ms ease-out) and reappears on scroll up.
  */
 export function BottomTabBar() {
   const pathname = usePathname();
@@ -24,15 +26,38 @@ export function BottomTabBar() {
   const tabs = APP_TABS.map((tab) => ({ ...tab, ...navigationAccess(tab.href, user, overrides) }))
     .filter((tab) => tab.visible);
 
+  const [hidden, setHidden] = useState(false);
+  const lastYRef = useRef(0);
+
+  useEffect(() => {
+    lastYRef.current = typeof window !== "undefined" ? window.scrollY : 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastYRef.current;
+      if (y < 24) {
+        setHidden(false);
+      } else if (delta > 12) {
+        setHidden(true);
+      } else if (delta < -12) {
+        setHidden(false);
+      }
+      lastYRef.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <nav
       data-rn-web-chrome=""
       aria-label="App tabs"
+      aria-hidden={hidden || undefined}
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 lg:hidden",
         "border-t border-border/60 bg-background/95 backdrop-blur-xl",
         "supports-[backdrop-filter]:bg-background/80",
-        "pb-safe-bottom select-none",
+        "pb-safe-bottom select-none transition-all duration-[250ms] ease-out will-change-transform",
+        hidden ? "translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100",
       )}
     >
       <ul className="flex items-stretch justify-around">

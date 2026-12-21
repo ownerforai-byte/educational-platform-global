@@ -4,15 +4,43 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
+import coil.ImageLoader
+import coil.ImageLoaderFactory
+import coil.disk.DiskCache
+import coil.memory.MemoryCache
+import com.ravikisan.platform.compose.core.network.LiveConnectionObserver
 import dagger.hilt.android.HiltAndroidApp
+import java.io.File
 
 @HiltAndroidApp
-class RnApp : Application() {
+class RnApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
+        com.ravikisan.platform.compose.core.AppServiceCoordinator.registerDefaults(this)
         runCatching { ru.noties.jlatexmath.JLatexMathAndroid.init(this) }
         createNotificationChannels()
     }
+
+    /**
+     * One-time fast global image cache (25% RAM + 100 MB disk) so avatars,
+     * thumbnails, and community/feed photos load once and render instantaneously.
+     */
+    override fun newImageLoader(): ImageLoader =
+        ImageLoader.Builder(this)
+            .memoryCache {
+                MemoryCache.Builder(this)
+                    .maxSizePercent(0.25)
+                    .build()
+            }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(File(cacheDir, "rn_image_cache"))
+                    .maxSizeBytes(100L * 1024L * 1024L)
+                    .build()
+            }
+            .crossfade(180)
+            .respectCacheHeaders(false)
+            .build()
 
     /**
      * Create all notification channels required by local and FCM push payloads.

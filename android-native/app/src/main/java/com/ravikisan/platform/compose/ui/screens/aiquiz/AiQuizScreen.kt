@@ -48,7 +48,11 @@ import com.ravikisan.platform.compose.core.contract.QuizItemResponseDto
 import com.ravikisan.platform.compose.core.contract.SaveQuizHistoryRequestDto
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
+import android.content.Context
+import com.ravikisan.platform.compose.data.analytics.StudyActivityTracker
 import com.ravikisan.platform.compose.data.local.BookmarkStore
+import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankStore
+import com.ravikisan.platform.compose.ui.screens.practicehistory.StoredMistakeItem
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
@@ -114,12 +118,63 @@ val QUIZ_COUNTS = listOf(5, 10, 15, 20)
 
 val QUIZ_SUBJECTS = listOf(
     "physics" to "Physics",
+    "physics-practical" to "Physics Practical",
     "chemistry" to "Chemistry",
+    "chemistry-practical" to "Chemistry Practical",
     "biology" to "Biology",
+    "biology-practical" to "Biology Practical",
     "mathematics" to "Mathematics",
     "english" to "English",
     "nepali" to "Nepali",
 )
+
+val PRACTICAL_EXPERIMENTS_BY_SUBJECT: Map<String, List<String>> = mapOf(
+    "physics-practical" to listOf(
+        "Vernier Calipers & Measurement",
+        "Screw Gauge & Wire Diameter",
+        "Simple Pendulum & g",
+        "Parallelogram Law of Vectors",
+        "Meter Bridge & Resistance",
+        "Potentiometer & Internal Resistance",
+        "Prism & Refractive Index",
+        "Convex Lens Focal Length",
+        "Sonometer & Frequency",
+        "Ohm's Law & Circuit Analysis",
+    ),
+    "chemistry-practical" to listOf(
+        "Volumetric Acid-Base Titration",
+        "Redox Titration (KMnO4)",
+        "Qualitative Salt Analysis (Cations)",
+        "Qualitative Salt Analysis (Anions)",
+        "Functional Group Tests (Organic)",
+        "Standard Solution Preparation",
+        "pH & Indicator Color Changes",
+        "Crystallization & Purification",
+        "Rate of Reaction Experiment",
+        "Qualitative Viva & Precautions",
+    ),
+    "biology-practical" to listOf(
+        "Compound Microscope Handling",
+        "Onion Peel & Cheek Cell Slide",
+        "Mitosis in Onion Root Tip",
+        "Plasmolysis & Osmosis",
+        "Transpiration (Potometer)",
+        "Photosynthesis & Starch Test",
+        "Floral Dissection & Formula",
+        "Taxonomy Specimens (Monera-Animalia)",
+        "Physiological Tests (Enzyme/Starch)",
+        "Spotting, Diagrams & Viva Voce",
+    ),
+)
+
+private fun isPracticalSubject(slug: String): Boolean = PRACTICAL_EXPERIMENTS_BY_SUBJECT.containsKey(slug)
+
+private fun baseSubjectForPractical(slug: String): String = when (slug) {
+    "physics-practical" -> "physics"
+    "chemistry-practical" -> "chemistry"
+    "biology-practical" -> "biology"
+    else -> slug
+}
 
 fun isChoiceFormat(format: String): Boolean = format == "mcq" || format == "true-false"
 
@@ -260,9 +315,33 @@ class AiQuizViewModel private constructor(
         loadUnitsFor(slug, _state.value.classSlug)
     }
 
+    private var trackerContext: Context? = null
+
+    fun attachContext(context: Context) {
+        trackerContext = context.applicationContext
+    }
+
     private fun loadUnitsFor(subjectSlug: String, classSlug: String) {
-        val repo = syllabusRepoOpt ?: return
         if (subjectSlug.isBlank()) return
+        val practicalList = PRACTICAL_EXPERIMENTS_BY_SUBJECT[subjectSlug]
+        if (practicalList != null) {
+            val units = practicalList.mapIndexed { idx, title ->
+                MobileUnitDto(
+                    id = "$subjectSlug-${idx + 1}",
+                    slug = "$subjectSlug-${idx + 1}",
+                    title = title,
+                    order = idx + 1,
+                    topicCount = 1,
+                )
+            }
+            _state.value = _state.value.copy(
+                units = units,
+                unitsLoading = false,
+                selectedChapterSlugs = if (_state.value.chapterScope == "all") units.map { it.slug }.toSet() else emptySet(),
+            )
+            return
+        }
+        val repo = syllabusRepoOpt ?: return
         _state.value = _state.value.copy(unitsLoading = true)
         scope.launch {
             val loaded = when (val res = repo.loadUnits(subjectSlug, classSlug)) {
@@ -354,11 +433,23 @@ class AiQuizViewModel private constructor(
         val selectedUnitNames = current.units
             .filter { it.slug in current.selectedChapterSlugs }
             .map { it.title }
-        val resolvedTopic = current.topic.trim().ifEmpty {
-            if (current.chapterScope == "specific" && selectedUnitNames.isNotEmpty()) {
-                selectedUnitNames.take(3).joinToString(", ")
-            } else {
-                ""
+        val isPractical = isPracticalSubject(current.subjectSlug)
+        val subjectLabel = QUIZ_SUBJECTS.find { it.first == current.subjectSlug }?.second ?: current.subjectSlug
+        val apiSubjectSlug = baseSubjectForPractical(current.subjectSlug)
+        val resolvedTopic = if (isPractical) {
+            val expFocus = current.topic.trim().ifEmpty {
+                selectedUnitNames.take(4).joinToString(", ").ifBlank {
+                    PRACTICAL_EXPERIMENTS_BY_SUBJECT[current.subjectSlug].orEmpty().take(4).joinToString(", ")
+                }
+            }
+            "NEB Practical & Viva Voce ($subjectLabel): $expFocus — apparatus, principle, procedure, observations, calculations, precautions, and error analysis"
+        } else {
+            current.topic.trim().ifEmpty {
+                if (current.chapterScope == "specific" && selectedUnitNames.isNotEmpty()) {
+                    selectedUnitNames.take(3).joinToString(", ")
+                } else {
+                    ""
+                }
             }
         }
         val secPerQ = when (current.difficulty) {
@@ -371,7 +462,7 @@ class AiQuizViewModel private constructor(
             repository.generateQuestions(
                 GenerateQuestionsRequestDto(
                     classSlug = current.classSlug,
-                    subjectSlug = current.subjectSlug,
+                    subjectSlug = apiSubjectSlug,
                     topic = resolvedTopic.ifEmpty { null },
                     difficulty = current.difficulty,
                     count = current.count,
@@ -525,6 +616,36 @@ class AiQuizViewModel private constructor(
     ) {
         val current = _state.value
         val subjectName = QUIZ_SUBJECTS.find { it.first == current.subjectSlug }?.second ?: "Quiz"
+        val sourceLabel = if (isPracticalSubject(current.subjectSlug)) "Practical" else "Quiz"
+        // Live Firebase Analytics + All-Subject Mistake Bank auto-recording.
+        trackerContext?.let { ctx ->
+            val uid = sessionStore.getUser()?.id
+            StudyActivityTracker.recordQuiz(
+                context = ctx,
+                uid = uid,
+                durationSec = current.elapsedSec.coerceAtLeast(60),
+                accuracyPct = scorePct,
+                subject = subjectName,
+            )
+            if (isChoiceFormat(current.format)) {
+                val wrongItems = current.questions.mapIndexedNotNull { idx, q ->
+                    val picked = current.selectedIndices[idx]
+                    if (picked == q.correctIndex) null
+                    else StoredMistakeItem(
+                        id = MistakeBankStore.mistakeIdFor(q.prompt),
+                        prompt = q.prompt,
+                        options = q.options,
+                        chosen = picked?.let { q.options.getOrNull(it) }.orEmpty(),
+                        correctAnswer = q.options.getOrNull(q.correctIndex).orEmpty(),
+                        explanation = q.explanation,
+                        subject = subjectName,
+                        source = sourceLabel,
+                        topic = q.topic,
+                    )
+                }
+                MistakeBankStore.recordMistakes(ctx, uid, wrongItems)
+            }
+        }
         scope.launch {
             val saved = repository.saveQuizHistory(
                 SaveQuizHistoryRequestDto(
@@ -580,6 +701,7 @@ fun AiQuizScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
+        viewModel.attachContext(context)
         viewModel.refresh()
         AiDraftHandoff.consumeQuizSeed()?.let { seed ->
             viewModel.applySeed(seed.subjectSlug, seed.topic)

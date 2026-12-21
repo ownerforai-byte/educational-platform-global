@@ -46,9 +46,11 @@ class SyllabusRepository(
         kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO,
     )
 
+    private val l1 = RnFastCache.create()
+
     companion object {
-        /** A cached copy younger than this is served instantly + revalidated. */
-        const val FRESH_WINDOW_MS: Long = 5 * 60_000L
+        /** A cached copy younger than this is served instantly + revalidated (30 min session window). */
+        const val FRESH_WINDOW_MS: Long = 30 * 60_000L
 
         const val SYLLABUS_CACHE_KEY: String = "mobile-syllabus:v1"
     }
@@ -343,13 +345,20 @@ class SyllabusRepository(
         notFoundMessage: String? = null,
         cacheWrite: Boolean = true,
     ): Result {
-        // 1. Fresh cache hit → serve now, revalidate in the background.
+        // 0. Zero-latency L1 in-memory cache hit → instant 0ms return, background revalidate.
+        val l1Payload = l1.get<Payload>(cacheKey, FRESH_WINDOW_MS)
+        if (l1Payload != null) {
+            revalidate(cacheKey, fetch, extract, encode, cacheWrite)
+            return Result.Cached(l1Payload, 0L)
+        }
+        // 1. Fresh Room disk cache hit → populate L1, serve now, revalidate in the background.
         val cachedEntry = runCatching { cache.get(cacheKey) }.getOrNull()
         val cachedPayload = cachedEntry?.json?.takeIf { it.isNotBlank() }?.let { raw ->
             runCatching { decodeAny(cacheKey, raw) }.getOrNull()
         }
         val cachedAt = cachedEntry?.updatedAt ?: 0L
         if (cachedPayload != null && System.currentTimeMillis() - cachedAt < FRESH_WINDOW_MS) {
+            l1.put(cacheKey, cachedPayload)
             revalidate(cacheKey, fetch, extract, encode, cacheWrite)
             return Result.Cached(cachedPayload, System.currentTimeMillis() - cachedAt)
         }
@@ -364,6 +373,7 @@ class SyllabusRepository(
                 val payload = response.body()?.let(extract)
                 if (payload != null) {
                     if (cacheWrite) {
+                        l1.put(cacheKey, payload)
                         // Re-serialize the typed payload — raw bodies are unavailable
                         // on some transports and the typed form is exactly what
                         // decodeCache reads back.
@@ -375,6 +385,7 @@ class SyllabusRepository(
         }
         // 3. Network failed → serve whatever copy we have (however stale).
         if (cachedPayload != null) {
+            l1.put(cacheKey, cachedPayload)
             return Result.Cached(cachedPayload, System.currentTimeMillis() - cachedAt)
         }
         return Result.Unavailable("Couldn't reach the server")
@@ -395,7 +406,10 @@ class SyllabusRepository(
             val response = runCatching { fetch() }.getOrNull() ?: return@launch
             if (!response.isSuccessful) return@launch
             val payload = response.body()?.let(extract) ?: return@launch
-            if (cacheWrite) cache.put(cacheKey, encode(payload), System.currentTimeMillis())
+            if (cacheWrite) {
+                l1.put(cacheKey, payload)
+                cache.put(cacheKey, encode(payload), System.currentTimeMillis())
+            }
         }
     }
 
@@ -444,6 +458,7 @@ class SyllabusRepository(
 
     /** Sign-out / corrupt-cache recovery for one payload kind. */
     suspend fun clearCache(cacheKey: String = SYLLABUS_CACHE_KEY) {
+        RnFastCache.remove(cacheKey)
         cache.delete(cacheKey)
     }
 }

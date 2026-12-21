@@ -1,7 +1,7 @@
 package com.ravikisan.platform.compose.ui.components.common
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -50,38 +50,39 @@ import kotlinx.coroutines.delay
 
 /**
  * Unified shimmer brush matching the clean cool slate-gray card skeletons.
- * Runs a single smooth diagonal highlight sweep every 1250ms.
+ * Uses a calm, softened diagonal sweep (2200ms ease-in-out) so reloading
+ * never flashes harshly.
  */
 @Composable
 fun rememberRnShimmerBrush(
     label: String = "rnShimmer",
-    periodMs: Int = 1250,
+    periodMs: Int = 2200,
 ): Brush {
     val isDark = isSystemInDarkTheme()
     val base = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.50f)
     } else {
         Color(0xFFDCE3EC)
     }
     val highlight = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.24f)
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.16f)
     } else {
-        Color(0xFFEEF2F7)
+        Color(0xFFE6ECF3)
     }
     val transition = rememberInfiniteTransition(label = label)
     val shift by transition.animateFloat(
         initialValue = -350f,
         targetValue = 1100f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = periodMs, easing = LinearEasing),
+            animation = tween(durationMillis = periodMs, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Restart,
         ),
         label = "${label}Shift",
     )
     return Brush.linearGradient(
         colors = listOf(base, highlight, base),
-        start = Offset(shift - 260f, 0f),
-        end = Offset(shift + 120f, 220f),
+        start = Offset(shift - 360f, 0f),
+        end = Offset(shift + 240f, 220f),
     )
 }
 
@@ -355,11 +356,11 @@ fun RnLoadingReveal(
         targetState = loading,
         modifier = modifier,
         transitionSpec = {
-            (fadeIn(animationSpec = tween(300, easing = RnMotion.EnterEasing)) +
+            (fadeIn(animationSpec = tween(400, easing = RnMotion.EnterEasing)) +
                 scaleIn(
-                    initialScale = 0.985f,
-                    animationSpec = tween(300, easing = RnMotion.EnterEasing),
-                )) togetherWith fadeOut(animationSpec = tween(180, easing = RnMotion.ExitEasing))
+                    initialScale = 0.99f,
+                    animationSpec = tween(400, easing = RnMotion.EnterEasing),
+                )) togetherWith fadeOut(animationSpec = tween(280, easing = RnMotion.ExitEasing))
         },
         label = "rnLoadingReveal",
     ) { isLoading ->

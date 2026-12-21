@@ -213,14 +213,14 @@ export function GlobalSearch() {
       )}
 
       {showDropdown && query.trim().length >= 2 && (
-        <div className="absolute top-full mt-2 left-0 w-full rounded-xl border border-border bg-card shadow-xl overflow-hidden z-50 max-h-[460px] overflow-y-auto">
+        <div className="absolute top-full mt-2 left-0 w-full rounded-2xl border border-border/80 bg-card shadow-2xl overflow-hidden z-50 max-h-[460px] overflow-y-auto">
           {results.length > 0 && (
             <div className="py-1">
-              <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground bg-muted/30 flex items-center justify-between">
+              <div className="px-3.5 py-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-muted/40 flex items-center justify-between border-b border-border/40">
                 <span>{results.length} results</span>
-                <span className="text-[9px] text-muted-foreground/70 lowercase font-normal">Use ↑↓ arrows to navigate, Enter to open</span>
+                <span className="text-[9px] text-muted-foreground/75 lowercase font-medium">Use ↑↓ arrows to navigate, Enter to open</span>
               </div>
-              <div ref={listRef}>
+              <div ref={listRef} className="divide-y divide-border/25">
                 {results.map((r, i) => {
                   const cfg = KIND_CONFIG[r.kind] ?? KIND_CONFIG.Topic;
                   const Icon = cfg.icon;
@@ -230,19 +230,19 @@ export function GlobalSearch() {
                       type="button"
                       onClick={() => handleSelect(r.href)}
                       data-active={i === activeIndex || undefined}
-                      className="w-full text-left px-3 py-2.5 hover:bg-muted/60 data-[active]:bg-muted/60 flex items-center gap-3 transition-colors border-b border-border/20 last:border-0"
+                      className="rn-search-card w-full text-left px-3.5 py-2.5 hover:bg-muted/60 data-[active]:bg-muted/60 flex items-center gap-3 transition-colors"
                     >
-                      <div className={`w-7 h-7 rounded-lg ${cfg.bg} flex items-center justify-center shrink-0`}>
-                        <Icon className={`h-3.5 w-3.5 ${cfg.color}`} />
+                      <div className={`w-9 h-9 rounded-full ${cfg.bg} flex items-center justify-center shrink-0`}>
+                        <Icon className={`h-4 w-4 ${cfg.color}`} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <p className="text-sm font-medium truncate">{r.title}</p>
-                          <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold ${cfg.bg} ${cfg.color}`}>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-sm font-semibold truncate">{r.title}</p>
+                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${cfg.bg} ${cfg.color}`}>
                             {cfg.badge}
                           </span>
                         </div>
-                        <p className="text-[10px] text-muted-foreground truncate">{r.breadcrumb}</p>
+                        <p className="text-[11px] text-muted-foreground truncate mt-0.5">{r.breadcrumb}</p>
                       </div>
                     </button>
                   );

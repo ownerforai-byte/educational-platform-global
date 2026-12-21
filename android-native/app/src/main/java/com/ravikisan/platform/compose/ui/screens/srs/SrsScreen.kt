@@ -1,6 +1,5 @@
 package com.ravikisan.platform.compose.ui.screens.srs
 
-import com.ravikisan.platform.compose.ui.components.common.RnFlashcardSkeleton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -8,28 +7,42 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,9 +53,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.ravikisan.platform.compose.ui.components.common.RnFlashcardSkeleton
+import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.theme.RnDirectionalContent
 import com.ravikisan.platform.compose.ui.theme.RnElevation
 import com.ravikisan.platform.compose.ui.theme.RnFlipCard
@@ -51,21 +67,224 @@ import com.ravikisan.platform.compose.ui.theme.RnShapes
 import java.time.LocalDate
 
 /**
- * /srs — Spaced Repetition (`SrsView`, parity plan §2 P3): SM-2 flashcards
- * from concept notes + past questions. Review state stays on this device.
- * Same flow as the website: subject select → card front → reveal → grade
- * (Again/Hard/Good/Easy) with due/new/deck counts, and the same ComingSoon
- * empty state ("Cards for this subject", back to the PYQ bank) when no cards
- * are indexed for the subject yet.
+ * `/srs` — My Flashcard Decks, Create Deck Bottom Sheet, AI Flashcard Generator,
+ * Custom Deck Study (SM-2), and curriculum Subject Bank SM-2 queue.
  */
 @Composable
 fun SrsScreen(
     onOpenPyqs: () -> Unit = {},
+    onBack: () -> Unit = {},
     viewModel: SrsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     val today = remember { LocalDate.now() }
 
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            when (state.screenMode) {
+                "generator" -> FlashcardTopBar(
+                    title = "Flashcard Generator",
+                    subtitle = "Turn notes into study cards",
+                    onBack = viewModel::openDecksHub,
+                )
+                "deck_study" -> {
+                    val active = state.activeDeck
+                    FlashcardTopBar(
+                        title = active?.title ?: "Flashcards",
+                        subtitle = active?.subject ?: "Study deck",
+                        onBack = viewModel::openDecksHub,
+                        actions = {
+                            IconButton(onClick = viewModel::openAddCardSheet) {
+                                Icon(Icons.Rounded.Add, contentDescription = "Add card", tint = Color.White)
+                            }
+                        },
+                    )
+                }
+                "subject_bank" -> FlashcardTopBar(
+                    title = "Subject Bank Cards",
+                    subtitle = "Spaced repetition from notes & PYQs",
+                    onBack = viewModel::openDecksHub,
+                )
+                else -> FlashcardTopBar(
+                    title = "My Flashcard Decks",
+                    subtitle = "Review cards before you forget them",
+                    onBack = onBack,
+                    actions = {
+                        IconButton(onClick = viewModel::openGenerator) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = "Generate with AI", tint = Color.White)
+                        }
+                        IconButton(onClick = viewModel::openCreateSheet) {
+                            Icon(Icons.Rounded.Add, contentDescription = "Create deck", tint = Color.White)
+                        }
+                    },
+                )
+            }
+        },
+        floatingActionButton = {
+            if (state.screenMode == "decks") {
+                ExtendedFloatingActionButton(
+                    onClick = viewModel::openCreateSheet,
+                    containerColor = FlashcardTokens.tealPrimary,
+                    contentColor = Color.White,
+                    shape = RoundedCornerShape(16.dp),
+                    icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+                    text = { Text("New Deck", fontWeight = FontWeight.Bold) },
+                )
+            }
+        },
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.background),
+        ) {
+            when (state.screenMode) {
+                "generator" -> FlashcardGeneratorView(
+                    state = state,
+                    onNotesChange = viewModel::updateGeneratorNotes,
+                    onSubjectChange = viewModel::selectGeneratorSubject,
+                    onCountChange = viewModel::selectGeneratorCount,
+                    onToggleCustomize = viewModel::toggleGeneratorCustomize,
+                    onOpenChapterPicker = { viewModel.loadChapterOptions() },
+                    onOpenDownloadsPicker = { viewModel.loadDownloadedSources() },
+                    onPickSource = viewModel::applyPickedSource,
+                    onGenerate = { viewModel.generateFlashcardsWithAi(today) },
+                )
+
+                "deck_study" -> {
+                    val active = state.activeDeck
+                    if (active == null) {
+                        FlashcardEmptyState(
+                            onCreateDeck = viewModel::openCreateSheet,
+                            onGenerateWithAi = viewModel::openGenerator,
+                            onOpenSubjectBank = viewModel::openSubjectBank,
+                        )
+                    } else {
+                        FlashcardDeckStudyView(
+                            deck = active,
+                            currentCard = state.activeDeckCard,
+                            dueCount = state.activeDeckDueCount,
+                            freshCount = state.activeDeckFreshCount,
+                            revealed = state.activeDeckRevealed,
+                            notice = state.notice,
+                            onReveal = viewModel::revealActiveDeckCard,
+                            onGrade = { q -> viewModel.gradeActiveDeckCard(q, today) },
+                            onAddCard = viewModel::openAddCardSheet,
+                            onDeleteCard = { cid -> viewModel.deleteCardFromActiveDeck(cid, today) },
+                        )
+                    }
+                }
+
+                "subject_bank" -> SubjectBankView(
+                    state = state,
+                    onPickSubject = { viewModel.pickSubject(it, today) },
+                    onReveal = viewModel::reveal,
+                    onGrade = { q -> viewModel.grade(q, today) },
+                    onOpenPyqs = onOpenPyqs,
+                )
+
+                else -> {
+                    if (state.decks.isEmpty()) {
+                        FlashcardEmptyState(
+                            onCreateDeck = viewModel::openCreateSheet,
+                            onGenerateWithAi = viewModel::openGenerator,
+                            onOpenSubjectBank = viewModel::openSubjectBank,
+                        )
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 92.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            item {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    OutlinedButton(
+                                        onClick = viewModel::openGenerator,
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(1.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.5f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(
+                                            containerColor = FlashcardTokens.tealSoftBg,
+                                            contentColor = FlashcardTokens.tealPrimary,
+                                        ),
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("AI Generator", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                    }
+                                    OutlinedButton(
+                                        onClick = viewModel::openSubjectBank,
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
+                                        colors = ButtonDefaults.outlinedButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.surface,
+                                            contentColor = MaterialTheme.colorScheme.onSurface,
+                                        ),
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Icon(Icons.Rounded.Layers, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Subject Bank", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                    }
+                                }
+                            }
+                            items(state.decks, key = { it.id }) { deck ->
+                                val (due, fresh) = remember(deck, state.reviewSnapshot, today) {
+                                    viewModel.dueCountsFor(deck, today)
+                                }
+                                FlashcardDeckRowCard(
+                                    deck = deck,
+                                    dueCount = due,
+                                    freshCount = fresh,
+                                    onOpen = { viewModel.openDeck(deck.id, today) },
+                                    onAddCard = {
+                                        viewModel.openDeck(deck.id, today)
+                                        viewModel.openAddCardSheet()
+                                    },
+                                    onDelete = { viewModel.deleteDeck(deck.id) },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (state.showCreateSheet) {
+        CreateFlashcardDeckSheet(
+            onDismiss = viewModel::dismissCreateSheet,
+            onCreate = { title, subject ->
+                viewModel.createDeck(title = title, subject = subject, openAddCard = true, today = today)
+            },
+        )
+    }
+
+    val activeDeck = state.activeDeck
+    if (state.showAddCardSheet && activeDeck != null) {
+        AddFlashcardCardSheet(
+            deckTitle = activeDeck.title,
+            onDismiss = viewModel::dismissAddCardSheet,
+            onSave = { front, back ->
+                viewModel.addCardToActiveDeck(front = front, back = back, today = today)
+            },
+        )
+    }
+}
+
+@Composable
+private fun SubjectBankView(
+    state: SrsUiState,
+    onPickSubject: (String) -> Unit,
+    onReveal: () -> Unit,
+    onGrade: (Int) -> Unit,
+    onOpenPyqs: () -> Unit,
+) {
     Column(
         Modifier
             .fillMaxSize()
@@ -73,29 +292,21 @@ fun SrsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Layers, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.padding(horizontal = 4.dp))
-                Text("Spaced repetition", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            }
-            Text(
-                "Cards come from concept notes and past questions. Review state stays on this device.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        Text(
+            "Cards come from concept notes and past questions. Review state stays on this device.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
-        // Subject picker (chosen-first, website SubjectSelect semantics)
-        SubjectSelectRow(state, onPick = { viewModel.pickSubject(it, today) })
+        SubjectSelectRow(state, onPick = onPickSubject)
 
         when {
-            state.loadingCards -> Row(verticalAlignment = Alignment.CenterVertically) {
+            state.loadingCards -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 RnFlashcardSkeleton()
                 Text("Loading cards…", style = MaterialTheme.typography.bodySmall)
             }
             state.bankUnavailable || state.deckSize == 0 -> EmptyDeckCard(onOpenPyqs)
-            else -> DeckCard(state, onReveal = viewModel::reveal, onGrade = { q -> viewModel.grade(q, today) })
+            else -> DeckCard(state, onReveal = onReveal, onGrade = onGrade)
         }
     }
 }
@@ -104,8 +315,17 @@ fun SrsScreen(
 @Composable
 private fun GradeChoices(onGrade: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        listOf(1 to "Again", 3 to "Hard", 4 to "Good", 5 to "Easy").forEach { (quality, label) ->
-            OutlinedButton(onClick = { onGrade(quality) }) { Text(label) }
+        listOf(
+            Triple(1, "Again", FlashcardTokens.gradeAgain),
+            Triple(3, "Hard", FlashcardTokens.gradeHard),
+            Triple(4, "Good", FlashcardTokens.gradeGood),
+            Triple(5, "Easy", FlashcardTokens.gradeEasy),
+        ).forEach { (quality, label, tint) ->
+            OutlinedButton(
+                onClick = { onGrade(quality) },
+                border = BorderStroke(1.dp, tint.copy(alpha = 0.55f)),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = tint),
+            ) { Text(label, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
@@ -142,7 +362,7 @@ private fun EmptyDeckCard(onOpenPyqs: () -> Unit) {
                 "Notes — Under Progress",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = FlashcardTokens.tealPrimary,
             )
             Text(
                 "No concept notes or past questions are indexed for this subject yet. Cards appear here as the pyq-bank grows.",
@@ -202,15 +422,15 @@ private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> 
                                     Modifier.fillMaxWidth().padding(14.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    Text(
-                                        current.front,
+                                    MathText(
+                                        text = current.front,
                                         style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                     )
                                     Text(
                                         "Tap card to flip",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = FlashcardTokens.tealPrimary,
                                     )
                                 }
                             }
@@ -220,9 +440,9 @@ private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> 
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RnShapes.md,
                                 colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                    containerColor = FlashcardTokens.tealSoftBg,
                                 ),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                                border = BorderStroke(1.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.35f)),
                             ) {
                                 Column(
                                     Modifier.fillMaxWidth().padding(14.dp),
@@ -233,9 +453,10 @@ private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> 
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
-                                    Text(
-                                        current.back,
+                                    MathText(
+                                        text = current.back,
                                         style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                     )
                                 }
                             }
@@ -246,7 +467,10 @@ private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> 
                         enter = fadeIn(tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing)),
                         exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
                     ) {
-                        Button(onClick = onReveal) { Text("Show answer") }
+                        Button(
+                            onClick = onReveal,
+                            colors = ButtonDefaults.buttonColors(containerColor = FlashcardTokens.tealPrimary),
+                        ) { Text("Show answer") }
                     }
                     AnimatedVisibility(
                         visible = state.revealed,

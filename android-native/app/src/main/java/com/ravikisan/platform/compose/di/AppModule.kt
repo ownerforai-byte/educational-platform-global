@@ -62,9 +62,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
+import okhttp3.Cache
+import okhttp3.ConnectionPool
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import java.io.File
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
@@ -90,12 +93,16 @@ object AppModule {
         @ApplicationContext context: Context,
         sessionStore: SessionStore,
     ): OkHttpClient {
+        val httpCache = Cache(File(context.cacheDir, "rn_http_cache"), 50L * 1024L * 1024L)
         val builder = OkHttpClient.Builder()
-            .connectTimeout(25, TimeUnit.SECONDS)
+            .cache(httpCache)
+            .connectionPool(ConnectionPool(8, 5, TimeUnit.MINUTES))
+            .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(90, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .followRedirects(false)
             .followSslRedirects(false)
+            .addInterceptor(com.ravikisan.platform.compose.core.network.GlobalErrorInterceptor())
             .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1_000, maxDelayMs = 16_000))
             .addInterceptor(SessionAuthInterceptor(sessionStore))
             .addInterceptor(AttestationInterceptor(context, BuildConfig.VERSION_NAME))

@@ -193,6 +193,13 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
     });
   } catch (err: any) {
     if (err?.name === "TypeError" && err?.message?.includes("fetch")) {
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("rn:app-error", {
+            detail: { message: "No internet connection", kind: "offline" },
+          }),
+        );
+      }
       throw Object.assign(new Error("service_unreachable"), { status: 503 });
     }
     throw err;
@@ -231,6 +238,13 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
       (typeof error.message === "string" && error.message.trim()) ||
       error.error ||
       `Request failed: ${response.status}`;
+    if (typeof window !== "undefined" && response.status >= 500) {
+      window.dispatchEvent(
+        new CustomEvent("rn:app-error", {
+          detail: { message: text, kind: "server" },
+        }),
+      );
+    }
     const err = new Error(text);
     (err as unknown as { status?: number }).status = response.status;
     if (error.errorId) (err as unknown as { errorId?: string }).errorId = error.errorId;

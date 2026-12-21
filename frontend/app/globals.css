@@ -2662,7 +2662,7 @@ pre {
 @media (prefers-reduced-motion: no-preference) {
   .merit-badge-flash::after,
   .community-bot-badge::after {
-    animation: community-shimmer-slide 3.2s ease-in-out infinite;
+    animation: community-shimmer-slide 4.2s ease-in-out infinite;
   }
   .merit-badge-flash[data-merit-tier="2"]::after,
   .community-bot-badge[data-merit-tier="2"]::after {
@@ -3102,4 +3102,75 @@ pre {
   margin-top: 0.65rem;
   margin-bottom: 2.25rem;
   border-color: hsl(var(--border) / 0.55);
+}
+
+/* Global Error Banner, Error Card & Instant Search Dropdown CSS (shared everywhere) */
+.rn-error-banner {
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.rn-error-card {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+  color: #991b1b;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.06);
+}
+.dark .rn-error-card {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+.rn-search-dropdown {
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+.dark .rn-search-dropdown {
+  border-color: #1f2937;
+  background: #111827;
+}
+.rn-search-badge-chapter {
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.rn-search-badge-topic {
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.rn-search-badge-concept {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+/* Soft, slowed skeleton shimmer sweep (2.2s ease-in-out, non-flashing) */
+@keyframes rn-skeleton-glide {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.rn-skeleton-shimmer {
+  background: linear-gradient(90deg, #dce3ec 20%, #e6ecf3 50%, #dce3ec 80%);
+  background-size: 200% 100%;
+  animation: rn-skeleton-glide 2.2s ease-in-out infinite;
+}
+.dark .rn-skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(51, 65, 85, 0.5) 20%, rgba(71, 85, 105, 0.25) 50%, rgba(51, 65, 85, 0.5) 80%);
+  background-size: 200% 100%;
 }
