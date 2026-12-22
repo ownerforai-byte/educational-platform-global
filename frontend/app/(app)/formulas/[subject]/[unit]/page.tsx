@@ -12,6 +12,7 @@ import {
 import { AnnotationBlock, AnnotationBlockLegend, ClassifiedNotes } from "@/components/formulas/classified-notes";
 import { PaperJsonBody } from "@/components/content/paper-json-body";
 import { getUnitDerivationLinks } from "@/features/formulas/derivation-links";
+import { classifyFormulaLine, type FormulaKind } from "@/features/formulas/formula-sheet";
 
 /**
  * Prerendered at build (see the subject page): every populate-able unit gets
@@ -48,6 +49,36 @@ export async function generateMetadata({
     description: `All ${u.formulaCount} ${sheet.name.toLowerCase()} formulas of ${u.title}, grouped by source note and rendered for revision.`,
   };
 }
+
+/**
+ * Border + chip treatment per classified formula kind, mirroring the web
+ * KaTeX formula cards (globals.css `.katex-display`) and the app's
+ * `DisplayMathBlock` card. Equations get the cyan accent; definitions, rules
+ * and notes get neutral classification borders.
+ */
+const KIND_CARD: Record<FormulaKind, string> = {
+  display: "border border-cyan-500/30 border-l-4 border-l-cyan-500/75 bg-gradient-to-br from-cyan-500/[0.09] to-violet-500/[0.045] px-3.5 py-2.5",
+  equation: "border border-cyan-500/25 border-l-4 border-l-cyan-500/60 bg-cyan-500/[0.05] px-3.5 py-2.5",
+  definition: "border border-emerald-500/30 border-l-4 border-l-emerald-500/60 bg-emerald-500/[0.05] px-3.5 py-2.5",
+  rule: "border border-amber-500/30 border-l-4 border-l-amber-500/60 bg-amber-500/[0.05] px-3.5 py-2.5",
+  note: "border border-border/50 bg-muted/15 px-3.5 py-2.5",
+};
+
+const KIND_LABEL: Record<FormulaKind, string> = {
+  display: "Formula",
+  equation: "Equation",
+  definition: "Definition",
+  rule: "Rule",
+  note: "Note",
+};
+
+const KIND_CHIP: Record<FormulaKind, string> = {
+  display: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  equation: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  definition: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  rule: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  note: "border-border/60 bg-muted/30 text-muted-foreground",
+};
 
 export default async function UnitFormulaPage({
   params,
@@ -143,26 +174,39 @@ export default async function UnitFormulaPage({
               formulaNo += 1;
               const annotations = topic.annotationsByFormula.get(formula);
               const shortcut = topic.shortcuts[fi];
+              const classified = classifyFormulaLine(formula);
+              const kind = classified.kind;
               return (
                 <article
                   key={`${topic.filename}-${formulaNo}`}
-                  className="flex gap-3 border-b border-neutral-200 py-3 last:border-b-0"
+                  className="flex flex-wrap gap-3 border-b border-neutral-200 py-3 last:border-b-0"
                 >
                   <span className="mt-0.5 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-primary/10 px-1.5 font-mono text-[10px] font-extrabold text-primary">
                     {String(formulaNo).padStart(2, "0")}
                   </span>
-                  <MathMarkdown content={formula} className="min-w-0 flex-1 text-sm" />
-                  {shortcut && (
-                    <div className="flex-1">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/10 px-2 py-0.5 text-[10px] font-bold text-violet-700 dark:text-violet-300">
-                        Shortcut
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1.5 flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${KIND_CHIP[kind]}`}
+                      >
+                        {KIND_LABEL[kind]}
                       </span>
-                      <MathMarkdown content={shortcut} className="mt-1 text-xs text-foreground/80" />
                     </div>
-                  )}
-                  {annotations && annotations.length > 0 && (
-                    <AnnotationBlock annotations={annotations} />
-                  )}
+                    <div className={KIND_CARD[kind]}>
+                      <MathMarkdown content={formula} className="min-w-0 flex-1 text-sm" />
+                    </div>
+                    {shortcut && (
+                      <div className="mt-2 flex-1">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/10 px-2 py-0.5 text-[10px] font-bold text-violet-700 dark:text-violet-300">
+                          Shortcut
+                        </span>
+                        <MathMarkdown content={shortcut} className="mt-1 text-xs text-foreground/80" />
+                      </div>
+                    )}
+                    {annotations && annotations.length > 0 && (
+                      <AnnotationBlock annotations={annotations} />
+                    )}
+                  </div>
                 </article>
               );
             })}

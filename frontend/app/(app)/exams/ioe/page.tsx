@@ -34,7 +34,7 @@ export default function IoePage() {
       resources={[
         {
           label: "Dedicated IOE Entrance Portal (Standalone App)",
-          description: "Opens in a separate window with full sidebar, live search, 140-mark practice drill, and Veer AI numerical solver.",
+          description: "Opens in a separate window with full sidebar, live search, 140-mark practice drill, and Verner AI numerical solver.",
           href: "/ioe.html",
           meta: "Standalone App",
         },

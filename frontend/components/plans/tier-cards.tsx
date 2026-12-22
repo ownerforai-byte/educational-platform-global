@@ -103,7 +103,7 @@ export const TIER_CARDS: TierCard[] = [
       "PDF library · Graph bank · Science graph bank",
       "World Knowledge, General Knowledge, Loksewa",
       "Engineering (IOE) & Loksewa entrance tracks",
-      "Veer AI chat — priority queue",
+      "Verner AI chat — priority queue",
     ],
     cta: null,
   },

@@ -122,13 +122,13 @@ function VeerReplyStatus({ postId }: { postId: string }) {
       )}
       {status === "replied" ? (
         <span>
-          Veer AI has replied. {" "}
+          Verner AI has replied. {" "}
           <Link href={postHref} className="underline underline-offset-2 hover:text-primary">
             Read the reply
           </Link>
         </span>
       ) : (
-        <span>Veer AI is writing a reply to your post…</span>
+        <span>Verner AI is writing a reply to your post…</span>
       )}
     </div>
   );

@@ -866,7 +866,7 @@ export function AIWidget() {
                     <div className="flex shrink-0 items-center gap-2">
                       <AiStatusDot className="h-2.5 w-2.5" />
                       <Leaf className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                      <h2 className="text-[13px] font-extrabold tracking-[0.08em]">VEER AI</h2>
+                      <h2 className="text-[13px] font-extrabold tracking-[0.08em]">Verner AI</h2>
                       <span className="text-[10px] text-muted-foreground">Class {classLevel} · {subjectSlug}</span>
                       {lines.length > 0 && (
                         <VeerChip label="Resume" onClick={() => setView("thread")} className="ml-auto" />

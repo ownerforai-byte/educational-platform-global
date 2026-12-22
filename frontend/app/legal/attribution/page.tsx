@@ -88,7 +88,7 @@ export default function AttributionPage() {
       <section>
         <h2>4. AI-generated answers</h2>
         <p>
-          Answers, explanations and figures produced by the Veer AI tutor are
+          Answers, explanations and figures produced by the Verner AI tutor are
           generated for the student who asked for them. They are study aids, not
           a licence grant over any source material they may summarise, and
           should be checked against the textbook and official syllabus before

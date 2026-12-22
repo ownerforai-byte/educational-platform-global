@@ -23,9 +23,9 @@ export type QuickTool = {
 export const QUICK_TOOLS: readonly QuickTool[] = [
   {
     id: "veer-ai",
-    label: "Veer AI",
+    label: "Verner AI",
     detail: "A short answer on this page",
-    openLabel: "Open Veer AI personal guide",
+    openLabel: "Open Verner AI personal guide",
     icon: Bot,
     visible: shouldShowPlatformGuideWidget,
   },

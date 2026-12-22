@@ -347,10 +347,10 @@ export function HomePublic() {
           </p>
           <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Refer a friend and get 100 sparks for Veer AI and content.
+            Refer a friend and get 100 sparks for Verner AI and content.
           </p>
           <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">
-            Every signed-in account can share a referral code — both you and your friend receive 100 sparks each to use directly on Veer AI and tier study content.
+            Every signed-in account can share a referral code — both you and your friend receive 100 sparks each to use directly on Verner AI and tier study content.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link

@@ -158,7 +158,7 @@ export function CommunityDiscoveryRail({ className }: { className?: string }) {
       >
         <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary">
           <Bot className="h-3.5 w-3.5" aria-hidden />
-          Veer AI
+          Verner AI
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
           Mention <span className="font-semibold text-foreground">@veer</span> under any post and

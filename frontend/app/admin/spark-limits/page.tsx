@@ -52,7 +52,7 @@ export default function SparkLimitsPage() {
           </Link>
           <h1 className="text-4xl font-bold text-white mb-2">Spark Limits</h1>
           <p className="text-slate-300">
-            Configure daily Veer AI spark allowances per tier
+            Configure daily Verner AI spark allowances per tier
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export default function SparkLimitsPage() {
           <h3 className="text-white font-semibold mb-4">About Spark Limits</h3>
           <div className="space-y-3 text-slate-300 text-sm">
             <p>
-              <strong>Sparks</strong> are daily allowances for Veer AI chat.
+              <strong>Sparks</strong> are daily allowances for Verner AI chat.
             </p>
             <p>
               Limits reset at <strong>00:00 UTC</strong> each day.

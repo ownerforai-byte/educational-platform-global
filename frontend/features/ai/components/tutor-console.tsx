@@ -1157,7 +1157,7 @@ export function TutorConsole({
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-dashed border-emerald-700/35 bg-card dark:border-emerald-400/30">
-      {/* ── Header: logo · glow dot · VEER AI · More ── */}
+      {/* ── Header: logo · glow dot · Verner AI · More ── */}
       <div className="shrink-0 border-b border-dashed border-emerald-700/30 bg-gradient-to-r from-emerald-500/5 via-transparent to-primary/5 dark:border-emerald-400/30">
         <div className="flex items-center justify-between gap-2 px-3 pt-2 pb-2 sm:px-4">
           <div className="flex min-w-0 items-center gap-2">
@@ -1167,7 +1167,7 @@ export function TutorConsole({
             </div>
             <AiStatusDot className="h-2.5 w-2.5" />
             <h2 className="truncate text-[13px] font-extrabold tracking-[0.08em] text-foreground">
-              VEER AI
+              Verner AI
             </h2>
           </div>
 

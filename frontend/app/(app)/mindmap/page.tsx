@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { TopicMindMap } from "@/components/lab/topic-mindmap";
-import { SYLLABUS } from "@/lib/core/syllabus";
+import { SYLLABUS, getUnitTopicEntries } from "@/lib/core/syllabus";
+import {
+  buildUnitClassificationTree,
+} from "@/features/mindmap/classification-tree";
 import {
   Atom, FlaskConical, Leaf, Sigma, BookOpen, Globe,
-  ChevronRight, Layers, Sparkles, BarChart3, Search,
+  ChevronRight, Layers, Sparkles, BarChart3, Search, GitBranch,
 } from "lucide-react";
 
 // ─── Subject config ───────────────────────────────────────────────────────────
@@ -92,6 +95,25 @@ function unitsForSubject(subjectSlug: string): UnitOption[] {
   return [...seen].map(([id, title]) => ({ id, title }));
 }
 
+/**
+ * The classification tree for one unit, built from the syllabus's own topic
+ * titles (both Class 11 and Class 12 resolve through SYLLABUS). Deterministic:
+ * every leaf is the unit's own topic, grouped by what it carries.
+ */
+function classificationForUnit(subjectSlug: string, unitId: string) {
+  for (const cls of SYLLABUS) {
+    const subj = cls.subjects.find((x) => x.slug === subjectSlug);
+    if (!subj) continue;
+    const unit = subj.units.find((u) => u.id === unitId);
+    if (!unit) continue;
+    return buildUnitClassificationTree(
+      unit.title,
+      getUnitTopicEntries(unit).map((t) => ({ slug: t.slug, title: t.title })),
+    );
+  }
+  return null;
+}
+
 const UNITS: Record<string, UnitOption[]> = Object.fromEntries(
   SUBJECTS.map((s) => [s.slug, unitsForSubject(s.slug)]),
 );
@@ -111,7 +133,85 @@ function StatPill({ icon: Icon, label, value, color }: { icon: React.ElementType
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+// ─── Classification tree strip (unit → chapter topics, classified) ─────────
+const BUCKET_COLOR: Record<string, string> = {
+  "Classification & types": "#f59e0b",
+  "Laws, rules & principles": "#3b82f6",
+  "Derivations & relations": "#8b5cf6",
+  "Definitions & concepts": "#10b981",
+  "Applications & phenomena": "#ec4899",
+  "Core concepts & study": "#64748b",
+};
+
+function ClassificationStrip({
+  subjectSlug,
+  unitId,
+}: {
+  subjectSlug: string;
+  unitId: string;
+}) {
+  const tree = useMemo(() => classificationForUnit(subjectSlug, unitId), [subjectSlug, unitId]);
+  const [openBucket, setOpenBucket] = useState<string | null>(null);
+  if (!tree?.children?.length) return null;
+
+  return (
+    <div className="rounded-2xl border border-slate-800/70 bg-slate-900/60 p-4">
+      <div className="mb-3 flex items-center gap-2">
+        <GitBranch className="h-4 w-4 text-cyan-400" />
+        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Classification tree — {tree.children.length} groups, all topics in curriculum order
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {tree.children.map((branch) => {
+          const bucketName = branch.label.replace(/ \(\d+\)$/, "");
+          const count = Number(branch.label.match(/\((\d+)\)$/)?.[1] ?? branch.children?.length ?? 0);
+          const color = BUCKET_COLOR[bucketName] ?? "#64748b";
+          const open = openBucket === branch.id;
+          return (
+            <div
+              key={branch.id}
+              className="overflow-hidden rounded-xl border"
+              style={{ borderColor: `${color}40`, backgroundColor: `${color}0d` }}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenBucket(open ? null : branch.id)}
+                className="flex items-center gap-2 px-3 py-2 text-left"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                <span className="text-[11px] font-bold" style={{ color }}>
+                  {bucketName}
+                </span>
+                <span
+                  className="rounded-full px-1.5 py-0.5 text-[9px] font-black"
+                  style={{ backgroundColor: `${color}25`, color }}
+                >
+                  {count}
+                </span>
+                <ChevronRight
+                  className={`h-3 w-3 text-slate-500 transition-transform ${open ? "rotate-90" : ""}`}
+                />
+              </button>
+              {open && (
+                <ul className="space-y-1 border-t px-3 py-2" style={{ borderColor: `${color}25` }}>
+                  {(branch.children ?? []).map((leaf) => (
+                    <li key={leaf.id} className="text-[11px] text-slate-300">
+                      <span className="mr-1.5 inline-block h-1 w-1 rounded-full align-middle" style={{ backgroundColor: `${color}80` }} />
+                      {leaf.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────────
 export default function MindMapHubPage() {
   const [activeSubject, setActiveSubject] = useState(SUBJECTS[0]);
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
@@ -298,6 +398,9 @@ export default function MindMapHubPage() {
             </span>
           </div>
         )}
+
+        {/* ── Classification tree: this unit's chapters, classified ─────── */}
+        {activeUnit && <ClassificationStrip subjectSlug={activeSubject.slug} unitId={activeUnit.id} />}
 
         {/* ── Main mindmap workspace ──────────────────────────────────── */}
         {activeUnit && (

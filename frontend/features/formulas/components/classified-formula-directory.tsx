@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import type { ClassifiedFormulaIndexItem } from "@/features/formulas/classified-catalog";
 import { cn } from "@/lib/utils";
+import { classifyFormulaLine, type FormulaKind } from "@/features/formulas/formula-sheet";
 
 const CLASS_FILTERS = [
   { value: "", label: "All classes" },
@@ -21,6 +22,22 @@ const SUBJECT_FILTERS = [
   { value: "english", label: "English" },
   { value: "nepali", label: "Nepali" },
 ] as const;
+
+const KIND_CHIP: Record<FormulaKind, string> = {
+  display: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  equation: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  definition: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  rule: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  note: "border-border/60 bg-muted/30 text-muted-foreground",
+};
+
+const KIND_SHORT: Record<FormulaKind, string> = {
+  display: "ƒ",
+  equation: "=",
+  definition: "def",
+  rule: "rule",
+  note: "note",
+};
 
 function classLabel(classDir: string): string {
   if (classDir === "class-11") return "Class 11";
@@ -65,6 +82,15 @@ export function ClassifiedFormulaDirectory({
   }
 
   const totalFormulas = filtered.reduce((sum, item) => sum + item.formulaCount, 0);
+  // Formula-kind census across every visible sheet: lets the directory show
+  // how many of the classified formulas are equations, definitions, rules.
+  const kindCensus = new Map<FormulaKind, number>();
+  for (const item of filtered) {
+    for (const line of item.formulaPreview ?? []) {
+      const kind = classifyFormulaLine(line).kind;
+      kindCensus.set(kind, (kindCensus.get(kind) ?? 0) + 1);
+    }
+  }
 
   return (
     <section aria-label="All subjects classified formula index" className="space-y-5">
@@ -135,6 +161,26 @@ export function ClassifiedFormulaDirectory({
         <p className="text-xs font-medium text-muted-foreground">
           {filtered.length} units · {totalFormulas.toLocaleString()} formulas
         </p>
+        {kindCensus.size > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-3">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              Classification
+            </span>
+            {(Object.keys(KIND_SHORT) as FormulaKind[]).map((kind) => {
+              const count = kindCensus.get(kind) ?? 0;
+              if (count === 0) return null;
+              return (
+                <span
+                  key={kind}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${KIND_CHIP[kind]}`}
+                >
+                  <span aria-hidden>{KIND_SHORT[kind]}</span>
+                  {count.toLocaleString()} {kind === "display" ? "formulas" : `${kind}s`}
+                </span>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {groups.size === 0 ? (
@@ -152,26 +198,50 @@ export function ClassifiedFormulaDirectory({
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {group.rows.map((row) => (
+                {group.rows.map((row) => {
+                  const rowKinds = new Map<FormulaKind, number>();
+                  for (const line of row.formulaPreview ?? []) {
+                    const kind = classifyFormulaLine(line).kind;
+                    rowKinds.set(kind, (rowKinds.get(kind) ?? 0) + 1);
+                  }
+                  const topKinds = (Object.keys(KIND_SHORT) as FormulaKind[])
+                    .filter((kind) => (rowKinds.get(kind) ?? 0) > 0)
+                    .slice(0, 3);
+                  return (
                   <Link
                     key={row.id}
                     href={row.href}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm"
+                    className="group flex flex-col gap-2 rounded-xl border border-border/70 bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm"
                   >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-foreground">
-                        {row.title}
-                      </p>
-                      <p className="text-xs font-medium text-primary">
-                        {row.formulaCount} formulas
-                      </p>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {row.title}
+                        </p>
+                        <p className="text-xs font-medium text-primary">
+                          {row.formulaCount} formulas
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                      aria-hidden="true"
-                    />
+                    {topKinds.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1">
+                        {topKinds.map((kind) => (
+                          <span
+                            key={kind}
+                            className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${KIND_CHIP[kind]}`}
+                          >
+                            {KIND_SHORT[kind]} {rowKinds.get(kind)}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}

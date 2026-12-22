@@ -325,7 +325,7 @@ const stemAndRigorItems: NavItem[] = [
 ];
 
 /**
- * AI & Practice — Veer AI chat, quiz tools, exam prep (Plus+ only for private Veer).
+ * AI & Practice — Verner AI chat, quiz tools, exam prep (Plus+ only for private Veer).
  */
 const toolsItems: NavItem[] = [
   { href: "/chat",         label: "Veer Study Assistant",    icon: Sparkles,   minLevel: "plus", hideWhenLocked: true },

@@ -49,7 +49,7 @@ import {
 } from "@/features/ai/study-widgets";
 
 /**
- * PRACTICAL ASSISTANT — per-experiment Veer AI tutor.
+ * PRACTICAL ASSISTANT — per-experiment Verner AI tutor.
  *
  * Every practical experiment gets its own private chat history so students can
  * ask questions about that specific experiment without mixing with subject or

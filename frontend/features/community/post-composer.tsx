@@ -543,7 +543,7 @@ export function PostComposer({
             rows={7}
             maxLength={20000}
             required
-            placeholder="Write anything. Type @ to tag Veer AI (@community-bot) for a reply."
+            placeholder="Write anything. Type @ to tag Verner AI (@community-bot) for a reply."
             aria-label="Body"
             className={cn(inputClass, "min-h-[10rem] resize-y text-base sm:text-sm")}
           />

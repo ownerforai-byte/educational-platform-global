@@ -34,7 +34,7 @@ type ChatLine = { role: "user" | "assistant"; content: string };
 type View = "home" | "thread";
 
 function buildOpening(planLabel: string): string {
-  return `Hi — I'm Veer AI, and I work here on this platform. You're on the ${planLabel} plan. Ask me anything — I'll keep it short and simple.`;
+  return `Hi — I'm Verner AI, and I work here on this platform. You're on the ${planLabel} plan. Ask me anything — I'll keep it short and simple.`;
 }
 
 /** Collect all available user context from localStorage. */
@@ -179,7 +179,7 @@ export function PlatformGuideWidget() {
               </div>
               <div className="min-w-0">
                 <p className="flex items-center gap-1.5 text-[13px] font-extrabold tracking-[0.06em] text-foreground">
-                  VEER AI
+                  Verner AI
                   <AiStatusDot className="h-2 w-2" />
                 </p>
                 <p className="text-[10px] text-muted-foreground">Personal study guide · habits · recap</p>

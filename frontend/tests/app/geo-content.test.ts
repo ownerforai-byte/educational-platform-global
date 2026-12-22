@@ -48,11 +48,11 @@ describe("public study journal (GEO content)", () => {
     expect(text).toContain("/rss.xml");
   });
 
-  it("highlights the 100-spark referral program for Veer AI and content in help FAQs", () => {
+  it("highlights the 100-spark referral program for Verner AI and content in help FAQs", () => {
     const referralFaq = helpItems.find((item) => /referral program/i.test(item.question));
     expect(referralFaq).toBeDefined();
     expect(referralFaq?.answer).toContain("100 sparks");
-    expect(referralFaq?.answer).toContain("Veer AI");
+    expect(referralFaq?.answer).toContain("Verner AI");
     expect(referralFaq?.answer).not.toMatch(/subjective|understanding|objective/i);
   });
 

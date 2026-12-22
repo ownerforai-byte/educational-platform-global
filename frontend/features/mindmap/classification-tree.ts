@@ -76,6 +76,93 @@ function typesFromTitle(topicTitle: string): string[] {
   return joined.length >= 2 ? joined.slice(0, MAX_TYPES) : [];
 }
 
+/**
+ * Unit-level classification tree: every chapter topic of the unit becomes a
+ * branch of the unit's classification, grouped by the kind of material it
+ * carries (classification / derivation / definition / law / application /
+ * concept) and ordered by curriculum position. Pure and deterministic — no
+ * facts are invented, every leaf is the unit's own syllabus topic title.
+ */
+export type TopicClassBucket =
+  | "classification"
+  | "derivation"
+  | "definition"
+  | "law"
+  | "application"
+  | "concept";
+
+const BUCKET_META: Record<TopicClassBucket, { label: string; hint: string }> = {
+  classification: { label: "Classification & types", hint: "Topics that classify a concept into kinds" },
+  derivation: { label: "Derivations & relations", hint: "Topics that derive or relate quantities" },
+  definition: { label: "Definitions & concepts", hint: "Topics that define what something is" },
+  law: { label: "Laws, rules & principles", hint: "Topics stating the governing law or rule" },
+  application: { label: "Applications & phenomena", hint: "Topics applying the concept to real phenomena" },
+  concept: { label: "Core concepts & study", hint: "Everything else, in curriculum order" },
+};
+
+const BUCKET_ORDER: TopicClassBucket[] = [
+  "classification",
+  "law",
+  "derivation",
+  "definition",
+  "application",
+  "concept",
+];
+
+/** Which bucket a topic title belongs to (curriculum order preserved inside). */
+export function classifyTopicTitle(title: string): TopicClassBucket {
+  const t = title.toLowerCase();
+  if (/classification|classifications|types of|kinds of|categories of|taxonomy|classification of/.test(t)) return "classification";
+  if (/\b(law|law of|rule|rule of|principle|principle of|theorem)\b/.test(t)) return "law";
+  if (/deriv|deduc|proof|prove|relation between|relationship between|depend/.test(t)) return "derivation";
+  if (/definition|meaning|what is|basic concept|concept of|fundamental|introduction/.test(t)) return "definition";
+  if (/application|applications|use of|uses of|effect|effects|phenomenon|phenomena|practice|experiment/.test(t)) return "application";
+  return "concept";
+}
+
+/**
+ * Unit → chapters classification tree. One branch per bucket that carries at
+ * least two topics; single-topic buckets stay as their own one-leaf branch so
+ * no topic silently disappears from the diagram.
+ */
+export function buildUnitClassificationTree(
+  unitTitle: string,
+  topics: Array<{ title: string; slug: string }>,
+): MindmapNode | null {
+  const cleaned = topics
+    .map((t) => ({ ...t, title: clean(t.title) }))
+    .filter((t) => t.title.length > 2);
+  if (cleaned.length < 2) return null;
+
+  const buckets = new Map<TopicClassBucket, MindmapNode[]>();
+  cleaned.forEach((topic, i) => {
+    const bucket = classifyTopicTitle(topic.title);
+    const arr = buckets.get(bucket) ?? [];
+    arr.push({
+      id: `uct-${bucket}-${i}-${topic.slug.slice(0, 24)}`,
+      label: shorten(topic.title),
+    });
+    buckets.set(bucket, arr);
+  });
+
+  const children = BUCKET_ORDER.flatMap((bucket) => {
+    const nodes = buckets.get(bucket);
+    if (!nodes || nodes.length === 0) return [];
+    return [{
+      id: `uct-branch-${bucket}`,
+      label: `${BUCKET_META[bucket].label} (${nodes.length})`,
+      children: nodes,
+    }];
+  });
+  if (children.length === 0) return null;
+
+  return {
+    id: "unit-classification-root",
+    label: shorten(unitTitle),
+    children,
+  };
+}
+
 export function buildClassificationTree(input: ClassificationTreeInput): MindmapNode | null {
   const nepali = input.subjectSlug === "nepali";
   const title = clean(input.topicTitle);

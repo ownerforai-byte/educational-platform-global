@@ -12,7 +12,7 @@ const ANNOUNCEMENTS = [
     date: "Nov 2026",
     tag: "Feature",
     title: "AI answer citations now live",
-    body: "Veer AI chat answers for academic questions now cite the source note or past-year question they were grounded in.",
+    body: "Verner AI chat answers for academic questions now cite the source note or past-year question they were grounded in.",
   },
   {
     date: "Nov 2026",

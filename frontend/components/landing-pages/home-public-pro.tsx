@@ -97,7 +97,7 @@ function ValuePropositionSection() {
       icon: Sparkles,
       title: 'AI Study Assistant',
       description:
-        'Veer AI tutors you in real-time. Answer any question, debug your math, explain complex topics.',
+        'Verner AI tutors you in real-time. Answer any question, debug your math, explain complex topics.',
       color: 'text-purple-600 dark:text-purple-400',
       bgColor: 'bg-purple-50 dark:bg-purple-950',
     },

@@ -114,7 +114,7 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "veer-chat",
-    title: "Veer AI Chat",
+    title: "Verner AI Chat",
     description: "Study, Nepali, and Grammar consoles. Opens at Plus.",
     minTier: "plus",
     icon: MessageCircle,

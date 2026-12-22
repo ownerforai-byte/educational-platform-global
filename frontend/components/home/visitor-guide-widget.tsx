@@ -8,7 +8,7 @@ type ChatLine = { role: "user" | "assistant"; content: string };
 type View = "home" | "thread";
 
 /** Greeting reply — shown only after the visitor asks their first question. */
-const GREETING = "Hi — I'm Veer AI, and this platform's guide. Ask me anything…";
+const GREETING = "Hi — I'm Verner AI, and this platform's guide. Ask me anything…";
 
 const SUGGESTIONS = [
   "What can I study here?",
@@ -95,7 +95,7 @@ export function VisitorGuideWidget() {
         <div
           id="visitor-guide-panel"
           role="dialog"
-          aria-label="Veer AI public guide"
+          aria-label="Verner AI public guide"
           className="flex max-h-[min(calc(100dvh-9rem),30rem)] w-[min(calc(100vw-1rem),24rem)] flex-col overflow-hidden rounded-2xl border border-dashed border-emerald-700/40 bg-card shadow-2xl shadow-emerald-950/20 dark:border-emerald-400/30"
         >
           {/* ── Header ── */}
@@ -109,7 +109,7 @@ export function VisitorGuideWidget() {
               </span>
               <div className="min-w-0">
                 <p className="flex items-center gap-1.5 text-[13px] font-extrabold tracking-[0.06em] text-foreground">
-                  VEER AI
+                  Verner AI
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
                 </p>
                 <p className="truncate text-[10px] text-muted-foreground">
@@ -277,7 +277,7 @@ export function VisitorGuideWidget() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Open Veer AI guide"
+        aria-label="Open Verner AI guide"
         aria-expanded={open}
         aria-controls="visitor-guide-panel"
         className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-950/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-105"

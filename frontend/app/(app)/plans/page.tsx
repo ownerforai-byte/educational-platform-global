@@ -21,9 +21,6 @@ export default function PlansPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">
           Plans &amp; Access
         </p>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Plans for every stage of learning.
-        </h1>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
           Each plan opens a different set of study sections. Choose the one that fits
           how you study.
@@ -40,7 +37,7 @@ export default function PlansPage() {
 
       {/* ── Referral callout ── */}
       <div className="mx-auto max-w-3xl rounded-2xl border border-primary/25 bg-primary/10 px-5 py-3.5 text-center text-sm font-medium text-foreground">
-        Refer a friend and get <span className="font-bold text-primary">100 sparks</span> each — available on every signed-in tier and usable directly on Veer AI tools (1 spark per message) and tier study content.
+        Refer a friend and get <span className="font-bold text-primary">100 sparks</span> each — available on every signed-in tier and usable directly on Verner AI tools (1 spark per message) and tier study content.
       </div>
 
       {/* ── Tier cards ── */}

@@ -87,7 +87,7 @@ export function ReferralsView() {
           <span className="font-semibold text-foreground">
             {data ? data.rewardPerReferral : 100} sparks
           </span>{" "}
-          each for Veer AI and tier content.
+          each for Verner AI and tier content.
         </p>
       </header>
 

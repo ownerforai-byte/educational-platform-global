@@ -25,7 +25,7 @@ const HELP_ARTICLES: Record<string, { title: string; sections: { heading: string
     sections: [
       {
         heading: "What are AI sparks?",
-        body: "AI sparks are the daily message budget for Veer AI chat. Each tier gets a different daily allowance: Members get 13 messages per day, Plus gets more, and Pro gets the highest allowance.",
+        body: "AI sparks are the daily message budget for Verner AI chat. Each tier gets a different daily allowance: Members get 13 messages per day, Plus gets more, and Pro gets the highest allowance.",
       },
       {
         heading: "When do sparks reset?",

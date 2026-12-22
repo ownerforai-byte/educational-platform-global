@@ -36,6 +36,8 @@ export interface ClassifiedFormulaIndexItem {
   title: string;
   formulaCount: number;
   href: string;
+  /** First lines of the sheet (capped), for the directory's kind census. */
+  formulaPreview: string[];
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -81,6 +83,9 @@ export async function getClassifiedFormulaIndex(): Promise<ClassifiedFormulaInde
       entry.class === "class-12"
         ? `/formulas/class-12/${entry.subject}/${entry.unit}`
         : `/formulas/${entry.subject}/${entry.unit}`,
+    // Cap the preview so the hub payload stays small; the census only needs a
+    // representative sample of the sheet's lines.
+    formulaPreview: entry.formulas.slice(0, 40),
   }));
 }
 

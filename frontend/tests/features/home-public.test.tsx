@@ -142,15 +142,15 @@ describe("public entry routing", () => {
 describe("visitor guide widget", () => {
   function openGuide() {
     render(<VisitorGuideWidget />);
-    fireEvent.click(screen.getByRole("button", { name: "Open Veer AI guide" }));
-    return within(screen.getByRole("dialog", { name: "Veer AI public guide" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Verner AI guide" }));
+    return within(screen.getByRole("dialog", { name: "Verner AI public guide" }));
   }
 
   it("greets only after the visitor asks, without volunteering the creator's name", async () => {
     postGuide.mockResolvedValue({ reply: "Notes, labs and PYQs live in the study sections." });
     const guide = openGuide();
     expect(guide.queryByText(/Ravikisan/)).toBeNull();
-    expect(guide.queryByText(/I'm Veer AI/)).toBeNull();
+    expect(guide.queryByText(/I'm Verner AI/)).toBeNull();
     expect(guide.getByText("Free public guide · quick answers")).toBeInTheDocument();
     expect(guide.getByPlaceholderText("Ask me anything")).toHaveAttribute("maxLength", "500");
     expect(guide.getByRole("button", { name: "Send" })).toBeDisabled();
@@ -158,7 +158,7 @@ describe("visitor guide widget", () => {
     fireEvent.change(guide.getByRole("textbox"), { target: { value: "What can I study here?" } });
     fireEvent.click(guide.getByRole("button", { name: "Send" }));
     expect(
-      await guide.findByText(/Hi — I'm Veer AI, and this platform's guide\. Ask me anything…/),
+      await guide.findByText(/Hi — I'm Verner AI, and this platform's guide\. Ask me anything…/),
     ).toBeInTheDocument();
     expect(guide.queryByText(/Ravikisan/)).toBeNull();
   });
@@ -219,22 +219,22 @@ describe("visitor guide widget", () => {
 
     fireEvent.click(guide.getByRole("button", { name: "Start a fresh conversation" }));
     expect(guide.queryByText("Short answer: force equals mass times acceleration.")).toBeNull();
-    expect(guide.queryByText(/I'm Veer AI/)).toBeNull();
+    expect(guide.queryByText(/I'm Verner AI/)).toBeNull();
     expect(guide.getByRole("button", { name: "What can I study here?" })).toBeInTheDocument();
   });
 
   it("toggles with the trigger button and closes on Escape", () => {
     render(<VisitorGuideWidget />);
-    const trigger = screen.getByRole("button", { name: "Open Veer AI guide" });
+    const trigger = screen.getByRole("button", { name: "Open Verner AI guide" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("dialog", { name: "Veer AI public guide" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Verner AI public guide" })).toBeNull();
 
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("dialog", { name: "Veer AI public guide" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Verner AI public guide" })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByRole("dialog", { name: "Veer AI public guide" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Verner AI public guide" })).toBeNull();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 });

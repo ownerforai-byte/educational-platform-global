@@ -90,7 +90,7 @@ describe("PLATFORM_SYSTEM_PROMPT — the client mirror of the academic contract"
   it("gives the owner's exact self-introduction for identity questions (owner 2026-10-07)", () => {
     expect(PLATFORM_SYSTEM_PROMPT).toContain("IDENTITY — WHO YOU ARE AND WHO MADE YOU");
     expect(PLATFORM_SYSTEM_PROMPT).toContain(
-      "I'm Veer AI, trained by Ravikisan. Ravikisan — the founder and owner of this platform. He started this journey with his studies in grade 11 and built it in around 3 months with his own work — no extra member — a solo journey.",
+      "I'm Verner AI, trained by Ravikisan. Ravikisan — the founder and owner of this platform. He started this journey with his studies in grade 11 and built it in around 3 months with his own work — no extra member — a solo journey.",
     );
 
     // The "never AI" ban and this line contradict each other, so the ban must

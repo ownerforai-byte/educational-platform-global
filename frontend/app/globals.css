@@ -2169,7 +2169,7 @@ body {
 .bottom-safe { bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 /* The back button shares the right edge with the Veer guide launcher; park it
    one launcher-height plus a small gap above the launcher. */
-/* Back button sits above the enlarged Veer AI launcher (h-14 + gap). */
+/* Back button sits above the enlarged Verner AI launcher (h-14 + gap). */
 .bottom-safe-above-guide { bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
 /* Chat panel docked above the launcher. */
 .bottom-safe-panel { bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px)); }

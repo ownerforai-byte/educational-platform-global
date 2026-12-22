@@ -151,7 +151,7 @@ export function CommentComposer({
                 ? "Sign in to reply"
                 : handle
                   ? `Reply to @${handle}`
-                  : "Post your reply — type @ for Veer AI"
+                  : "Post your reply — type @ for Verner AI"
             }
             aria-label="Post your reply"
             className="max-h-40 min-h-10 w-full resize-none border-0 bg-transparent py-2 text-[15px] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"

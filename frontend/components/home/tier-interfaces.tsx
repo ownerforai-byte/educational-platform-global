@@ -390,7 +390,7 @@ export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
           </Link>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-          <span>Refer a friend and get 100 sparks for Veer AI and content.</span>
+          <span>Refer a friend and get 100 sparks for Verner AI and content.</span>
           <Link
             href="/referrals"
             className="font-semibold text-primary underline-offset-4 hover:underline"

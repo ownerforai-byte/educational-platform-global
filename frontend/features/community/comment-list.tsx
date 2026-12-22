@@ -429,7 +429,7 @@ export function CommentList({
       {botTyping ? (
         <li
           role="status"
-          aria-label="Veer AI is writing a reply"
+          aria-label="Verner AI is writing a reply"
           className="flex items-center gap-2.5 rounded-xl border border-primary/30 bg-primary/[0.03] px-3 py-2.5"
         >
           <span

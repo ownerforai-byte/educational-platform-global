@@ -144,7 +144,7 @@ export function tierWelcomePathFor(
  * Minimum wallet spark balance that unlocks AI tools and non-owner tier
  * content. Strictly above the 4-spark daily starter pool so normal starter
  * balances stay Member-gated while referral rewards (100 sparks) work right
- * away on Veer AI and Plus/Pro study content.
+ * away on Verner AI and Plus/Pro study content.
  */
 export const SPARK_ACCESS_MIN_BALANCE = 5;
 

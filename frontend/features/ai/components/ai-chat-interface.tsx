@@ -114,7 +114,7 @@ const CAT_COLORS: Record<string, string> = {
   "Earth & Space": "text-indigo-500 bg-indigo-500/10 border-indigo-500/30",
 };
 
-export const IDENTITY_REPLY = "I'm Veer AI, trained by Ravikisan. Ravikisan — the founder and owner of this platform. He started this journey with his studies in grade 11 and built it in around 3 months with his own work — no extra member — a solo journey.";
+export const IDENTITY_REPLY = "I'm Verner AI, trained by Ravikisan. Ravikisan — the founder and owner of this platform. He started this journey with his studies in grade 11 and built it in around 3 months with his own work — no extra member — a solo journey.";
 
 function sug(
   category: string,

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { EmptyState } from "@/components/content/empty-state";
 import { getUnit } from "../queries";
 import { hasLanguageProTrack } from "../language-pro";
+import { buildClassificationTree, buildUnitClassificationTree } from "@/features/mindmap/classification-tree";
+import { MindmapInterface } from "@/features/mindmap/components/mindmap-interface";
 import { OfficialSyllabusPanel } from "./official-syllabus-panel";
 import { SubjectSectionNav } from "./subject-section-nav";
 import {
@@ -153,6 +155,38 @@ export async function ChapterDetailView({
           </div>
         )}
       </section>
+
+      {/* 2b. CLASSIFICATION TREE — the unit's chapters grouped by the kind of
+          material they carry (classification / laws / derivations /
+          definitions / applications / concepts), each topic a leaf in
+          curriculum order. Deterministic: built from the unit's own syllabus
+          topic titles, nothing invented. */}
+      {(() => {
+        const tree = buildUnitClassificationTree(
+          unit.title,
+          unit.topicEntries.map((entry) => ({ slug: entry.slug, title: entry.title })),
+        );
+        if (!tree) return null;
+        return (
+          <section aria-labelledby="unit-classification-heading" className="space-y-4">
+            <div>
+              <h2 id="unit-classification-heading" className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+                <Brain className="h-5 w-5 text-primary" />
+                <span>Classification Tree — this chapter's topics</span>
+              </h2>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Every topic of this chapter, classified by what it carries — groups and curriculum order straight from the syllabus.
+              </p>
+            </div>
+            <MindmapInterface
+              title={`${unit.title} — classification tree`}
+              root={tree}
+              source="syllabus"
+              initialDepth={2}
+            />
+          </section>
+        );
+      })()}
 
       {/* 3. CLASSIFIED UNIT MATERIAL — the authored guides, practice sets,
           worked examples, PYQs, formula sheets and graphs filed for this unit

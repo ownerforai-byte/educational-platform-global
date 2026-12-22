@@ -416,7 +416,7 @@ export const metadata = {
 ```typescript
 export const metadata = {
   title: 'Master Your Curriculum | Ravikishan\'s Platform',
-  description: 'AI-powered study platform for Classes 6-12. Learn with Veer AI, track your progress, ace board exams & entrance tests.',
+  description: 'AI-powered study platform for Classes 6-12. Learn with Verner AI, track your progress, ace board exams & entrance tests.',
   keywords: ['study platform', 'board exams', 'AI tutor', 'NEB syllabus'],
   robots: 'index, follow',
   canonical: 'https://platform.example.com/landing',

@@ -28,7 +28,7 @@ const PUBLIC_PAGES = [
   { path: "/teachers", desc: "Teaching from the same syllabus the notes and papers use." },
   { path: "/school", desc: "Running a class or school on the platform." },
   { path: "/contact", desc: "How to report a bug, a content error or a school enquiry." },
-  { path: "/plans", desc: "What each access tier unlocks, plus the 100-spark referral reward for Veer AI and study content." },
+  { path: "/plans", desc: "What each access tier unlocks, plus the 100-spark referral reward for Verner AI and study content." },
 ];
 
 function line(path: string, title: string, desc: string): string {
@@ -43,7 +43,7 @@ function buildLlmsTxt(): string {
   out.push("");
   out.push("This site is an independent educational study aid, not an official NEB publication. It does not set exam papers, marking schemes or dates. Public information pages are open to everyone; the full study library requires a signed-in account and the appropriate plan.");
   out.push("");
-  out.push("Every signed-in account across all tiers can refer a friend to earn 100 sparks each, usable directly on Veer AI tools (1 spark per message) and tier study content.");
+  out.push("Every signed-in account across all tiers can refer a friend to earn 100 sparks each, usable directly on Verner AI tools (1 spark per message) and tier study content.");
   out.push("");
   out.push("## Rules for crawlers");
   out.push("");

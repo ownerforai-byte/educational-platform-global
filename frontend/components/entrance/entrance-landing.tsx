@@ -214,7 +214,7 @@ export function EntranceLandingPage({
       </main>
 
       <EntranceFooter exam={exam} />
-      {/* Same free Veer AI public guide as the NEB Study Platform landing. */}
+      {/* Same free Verner AI public guide as the NEB Study Platform landing. */}
       <VisitorGuideWidget />
     </div>
   );
