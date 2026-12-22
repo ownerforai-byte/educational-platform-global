@@ -7,5 +7,14 @@
     "subject": "biology",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-16T15:16:46Z"
+  },
+  {
+    "question": "NEB Grade 12 Biology (6 marks): In garden pea, round seed shape (R) is dominant over wrinkled (r), and yellow cotyledon (Y) is dominant over green (y). A pure round-yellow plant is crossed with a pure wrinkled-green plant. (a) Give the genotypes and phenotypes of P, F1 and F2. (b) Show the F2 Punnett square and state the phenotypic ratio. (c) Name the law demonstrated by this cross.",
+    "answer": "(a) Parents: RRYY (round-yellow) × rryy (wrinkled-green). Gametes: RY and ry. F1: RrYy, all round-yellow. F1 gametes: RY, Ry, rY, ry. F2 phenotypes: 9 round-yellow (R_Y_), 3 round-green (R_yy), 3 wrinkled-yellow (rrY_), 1 wrinkled-green (rryy).\n\n(b) F2 Punnett square:\n        RY      Ry      rY      ry\nRY   RRYY   RRYy   RrYY   RrYy\nRy   RRYy   RRyy   RrYy   Rryy\nrY   RrYY   RrYy   rrYY   rrYy\nry   RrYy   Rryy   rrYy   rryy\n\nPhenotypic ratio = 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green = 9:3:3:1.\n\n(c) The cross demonstrates Mendel’s law of independent assortment (together with the law of segregation).",
+    "explanation": "First, identify the dominant alleles and the parental genotypes: round-yellow pure parent is RRYY and wrinkled-green pure parent is rryy. Second, determine the gametes and F1: RY × ry gives RrYy, which is round-yellow because R and Y are dominant. Third, during F1 meiosis the two gene pairs assort independently, producing four gametes RY, Ry, rY and ry in equal numbers; their 4 × 4 combination gives the F2 phenotypes in the ratio 9:3:3:1. This 9:3:3:1 ratio is the standard test for independent assortment of two gene pairs.",
+    "kind": "neb",
+    "subject": "biology",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-22T11:17:15Z"
   }
 ]

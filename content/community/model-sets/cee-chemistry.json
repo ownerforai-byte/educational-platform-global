@@ -1,0 +1,11 @@
+[
+  {
+    "question": "For the galvanic cell Zn(s) | Zn²⁺(1 M) || Cu²⁺(1 M) | Cu(s), the standard cell potential E°cell is 1.10 V. What is the standard Gibbs energy change, ΔG°, for the cell reaction? (F = 96500 C mol⁻¹) (A) −106.2 kJ mol⁻¹ (B) −212.3 kJ mol⁻¹ (C) +212.3 kJ mol⁻¹ (D) −424.6 kJ mol⁻¹",
+    "answer": "(B) −212.3 kJ mol⁻¹",
+    "explanation": "First, write the cell reaction and find the number of electrons transferred: Zn + Cu²⁺ → Zn²⁺ + Cu, in which Zn loses 2 electrons and Cu²⁺ gains 2, so n = 2. Second, use the relation ΔG° = −nFE°cell. Third, substitute: ΔG° = −(2)(96500 C mol⁻¹)(1.10 V) = −212300 J mol⁻¹ ≈ −212.3 kJ mol⁻¹. The negative sign shows the reaction is spontaneous, which matches the positive E°cell. Option (A) uses n = 1 by mistake, (C) has the wrong sign, and (D) uses n = 4.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-22T11:17:25Z"
+  }
+]
