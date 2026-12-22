@@ -27,7 +27,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     condition: (ctx) => ctx.accessStatus === "ACTIVE",
     buildPayload: () => ({
       title: "Welcome to Ravikisan's Platform!",
-      body: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
+      body: "Your account is ready. Explore NEB notes, PYQs, labs, and Verner AI.",
       deepLink: "/home",
       actionLabel: "Start Learning",
     }),
@@ -42,7 +42,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     // with the welcome instead of repeating "Signed in".
     buildPayload: () => ({
       title: "Verner",
-      body: "Welcome to Verner. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
+      body: "Welcome to Verner. Your study space is ready - notes, PYQs, labs and Verner AI are one tap away.",
       deepLink: "/home",
       actionLabel: "Open Home",
     }),
@@ -124,7 +124,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     condition: (ctx) => typeof ctx.credits === "number" && ctx.credits <= 3,
     buildPayload: (ctx) => ({
       title: "⚡ Spark Balance Running Low",
-      body: `You have ${ctx.credits ?? 0} spark${(ctx.credits ?? 0) === 1 ? "" : "s"} remaining for Veer AI questions.`,
+      body: `You have ${ctx.credits ?? 0} spark${(ctx.credits ?? 0) === 1 ? "" : "s"} remaining for Verner AI questions.`,
       deepLink: "/settings",
       actionLabel: "View Balance",
     }),
@@ -265,7 +265,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     category: "ai",
     condition: (ctx) => Boolean(ctx.metadata?.insightReady),
     buildPayload: () => ({
-      title: "💡 Veer AI Study Insights Ready",
+      title: "💡 Verner AI Study Insights Ready",
       body: "Veer analyzed your practice questions and identified recommended review topics.",
       deepLink: "/home",
       actionLabel: "See Insights",
@@ -332,7 +332,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     },
     buildPayload: () => ({
       title: "Upgrade your plan",
-      body: "Upgrade your plan and improve your access to notes, labs, and Veer AI.",
+      body: "Upgrade your plan and improve your access to notes, labs, and Verner AI.",
       deepLink: "/plans",
       actionLabel: "View Plans",
     }),
@@ -344,10 +344,10 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     cooldownMs: 24 * 60 * 60 * 1000,
     condition: () => true,
     buildPayload: () => ({
-      title: "Veer AI is ready",
-      body: "Ask doubts, solve math, and build diagrams with Veer AI.",
+      title: "Verner AI is ready",
+      body: "Ask doubts, solve math, and build diagrams with Verner AI.",
       deepLink: "/ai",
-      actionLabel: "Open Veer AI",
+      actionLabel: "Open Verner AI",
     }),
   },
 

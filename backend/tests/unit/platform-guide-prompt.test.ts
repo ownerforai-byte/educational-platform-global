@@ -23,7 +23,7 @@ describe("platform guide reply clamp", () => {
 
 /**
  * Owner changes 2026-11-03 → 2026-11-10 replaced the old platform-only guide
- * with "answer any question briefly, introduce yourself as Veer AI, and name
+ * with "answer any question briefly, introduce yourself as Verner AI, and name
  * the creator ONLY for a direct who-created/invented/founded question".
  * These assertions pin that contract rather than the retired wording.
  */
@@ -31,7 +31,7 @@ describe("platform guide scope and attribution", () => {
   it("answers any topic, credits the owner only when explicitly asked, and treats input as untrusted", () => {
     expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain("Answer questions on any topic");
     expect(PLATFORM_GUIDE_SYSTEM_PROMPT).not.toContain("Answer ONLY about this platform");
-    expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain("Introduce yourself simply as Veer AI");
+    expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain("Introduce yourself simply as Verner AI");
     expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain("Never volunteer the creator's name");
     expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain(PLATFORM_GUIDE_CREATOR_REPLY);
     expect(PLATFORM_GUIDE_SYSTEM_PROMPT).toContain("Do not append provider branding or credits to answers");
@@ -43,7 +43,7 @@ describe("platform guide scope and attribution", () => {
   it.each([
     "Who created you?",
     "Who built this platform?",
-    "Who invented Veer AI?",
+    "Who invented Verner AI?",
     "Your creator",
     "Founder of this platform",
     "creator",

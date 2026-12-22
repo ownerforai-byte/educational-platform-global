@@ -224,13 +224,13 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           return;
         }
         if (slot.status === "limited") {
-          const left = await spendCredits(user.id, 1, "Veer AI chat spark");
+          const left = await spendCredits(user.id, 1, "Verner AI chat spark");
           if (left === null) {
             res.status(402).json({
               error: "Daily AI sparks used",
               remaining: 0,
               limit,
-              message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Veer AI and content.`,
+              message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Verner AI and content.`,
             });
             return;
           }
@@ -240,13 +240,13 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           sparkRemaining = slot.remaining;
         }
       } else {
-        const left = await spendCredits(user.id, 1, "Veer AI chat spark");
+        const left = await spendCredits(user.id, 1, "Verner AI chat spark");
         if (left === null) {
           res.status(402).json({
             error: "No AI sparks available",
             remaining: 0,
             limit,
-            message: "Refer a friend to get 100 sparks for Veer AI and content, or upgrade to Plus.",
+            message: "Refer a friend to get 100 sparks for Verner AI and content, or upgrade to Plus.",
           });
           return;
         }
@@ -268,7 +268,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           : res.writableEnded && res.statusCode < 400;
         if (!delivered) {
           if (usedWalletSpark) {
-            refundCredits(user.id, 1, "Refund: Veer AI chat did not complete").catch(() => {});
+            refundCredits(user.id, 1, "Refund: Verner AI chat did not complete").catch(() => {});
           } else {
             rollbackUserSlot(user.id).catch(() => {});
           }

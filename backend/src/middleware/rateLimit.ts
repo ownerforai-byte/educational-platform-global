@@ -151,12 +151,11 @@ export function rateLimit(req: Request, res: Response, next: NextFunction) {
  * `req.user` is trusted server state — never a client-supplied id.
  */
 export function supportRequestLimit(req: Request, res: Response, next: NextFunction) {
+  // Guests may send support too (no sign-in wall on the contact form):
+  // a signed-in account is keyed by its id, a guest by its IP.
   const user = (req as AuthedRequest).user;
-  if (!user) {
-    res.status(401).json({ error: "Unauthorized" });
-    return;
-  }
-  void applyLimit(req, res, next, "support", user.id);
+  const identity = user?.id ?? `ip:${req.ip ?? "unknown"}`;
+  void applyLimit(req, res, next, "support", identity);
 }
 
 /**

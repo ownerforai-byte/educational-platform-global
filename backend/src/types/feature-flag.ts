@@ -113,7 +113,7 @@ export function canAccessFeature(userTier: FeatureTier, requiredTier: FeatureTie
 export const EXAMPLE_FLAGS = {
   VEER_CHAT_V2: {
     name: "veer_chat_v2",
-    description: "Veer AI chat with improved prompts",
+    description: "Verner AI chat with improved prompts",
     tierAccess: "plus" as FeatureTier,
   },
   AI_IMAGE_GENERATION: {

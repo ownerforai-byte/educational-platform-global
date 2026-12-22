@@ -13,6 +13,6 @@ describe("community bot identity", () => {
   });
 
   it("uses the canonical display name constant", () => {
-    expect(COMMUNITY_BOT_DISPLAY_NAME).toBe("Veer AI");
+    expect(COMMUNITY_BOT_DISPLAY_NAME).toBe("Verner AI");
   });
 });

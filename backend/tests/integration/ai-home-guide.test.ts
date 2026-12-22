@@ -155,15 +155,15 @@ describe("NVIDIA NIM home platform guide", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("instructs the helper to state it is not official VEER AI and answer normally", () => {
-    expect(HOME_GUIDE_SYSTEM_PROMPT).toContain("I am a helper, not the official VEER AI of this platform.");
+  it("instructs the helper to state it is not official Verner AI and answer normally", () => {
+    expect(HOME_GUIDE_SYSTEM_PROMPT).toContain("I am a helper, not the official Verner AI of this platform.");
     expect(HOME_GUIDE_SYSTEM_PROMPT).toMatch(/everyday questions|normal answers/i);
     expect(HOME_GUIDE_SYSTEM_PROMPT).toMatch(/Do NOT give deep conceptual/i);
   });
 
   it("preserves helper non-Veer disclaimer and normal general answers through sanitization", async () => {
     const replyText =
-      "I am a helper, not the official VEER AI of this platform. Photosynthesis is how plants use sunlight, water, and carbon dioxide to make food and release oxygen.";
+      "I am a helper, not the official Verner AI of this platform. Photosynthesis is how plants use sunlight, water, and carbon dioxide to make food and release oxygen.";
     vi.mocked(fetch).mockResolvedValue(
       Response.json({
         choices: [{ message: { content: replyText } }],

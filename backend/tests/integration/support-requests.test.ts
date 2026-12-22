@@ -3,14 +3,12 @@ import type { Server } from "node:http";
 import type { NextFunction, Request, Response } from "express";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../src/middleware/auth", () => ({
-  requireAuth: (req: Request, res: Response, next: NextFunction) => {
-    if (req.headers.authorization !== "Bearer test") {
-      res.sendStatus(401);
-      return;
-    }
-    Object.assign(req, { user: { id: req.header("x-test-user") || "account-123", email: "student@example.com" } });
-    next();
-  },
+  // Optional session: "Bearer test" is the signed-in account, anything else is
+  // an anonymous guest (the support form takes both).
+  getUserFromRequest: async (req: Request) =>
+    req.headers.authorization === "Bearer test"
+      ? { id: req.header("x-test-user") || "account-123", email: "student@example.com" }
+      : null,
 }));
 vi.mock("../../src/utils/mailer", () => ({ sendMail: vi.fn() }));
 const queue = vi.hoisted(() => {
@@ -65,9 +63,15 @@ const post = (body: unknown, auth = true) => fetch(base, {
   body: JSON.stringify(body),
 });
 describe("support delivery", () => {
-  it("requires authentication", async () => {
-    expect((await post({ kind: "ai_report", message: "Unsafe AI answer" }, false)).status).toBe(401);
+  it("lets a guest send with an email, and refuses a guest without one", async () => {
+    // No sign-in wall: a guest supplies the reply address instead.
+    expect((await post({ kind: "ai_report", message: "Unsafe AI answer" }, false)).status).toBe(400);
     expect(sendMail).not.toHaveBeenCalled();
+    vi.mocked(sendMail).mockResolvedValue({ sent: true } as never);
+    expect(
+      (await post({ kind: "ai_report", message: "Unsafe AI answer", email: "guest@example.com" }, false)).status,
+    ).toBe(202);
+    expect(vi.mocked(sendMail).mock.calls[0][0].text).toContain("Email: guest@example.com");
   });
   it.each(["account_deletion", "ai_report"])("delivers %s with trusted account identity and escaped content", async kind => {
     vi.mocked(sendMail).mockResolvedValue({ sent: true });
@@ -99,10 +103,15 @@ describe("support delivery", () => {
     });
     expect(response.status).toBe(202);
     const result = (await response.json()) as { message: string };
-    expect(result.message).toContain("under queue (No. 1)");
+    // Owner request 2026-12-14: the queue number is never shown to the sender.
+    expect(result.message).not.toContain("No.");
+    expect(result.message).not.toMatch(/queue/i);
     const payload = vi.mocked(sendMail).mock.calls[0][0];
     expect(payload.to).toBe("ravikisan1814@gmail.com");
+    // ...but the owner inbox mail carries it, with the received time.
     expect(payload.subject).toBe("Feedback #1: Suggest a topic");
+    expect(payload.text).toContain("Queue number: 1");
+    expect(payload.text).toMatch(/Received: .+\(Nepal time\)/);
     expect(payload.text).toContain("Rating: 4/5");
     expect(payload.text).toContain("Category: Suggest a topic");
     expect(payload.text).toContain("Account: account-123");
@@ -111,9 +120,13 @@ describe("support delivery", () => {
     vi.mocked(sendMail).mockResolvedValue({ sent: true });
     const first = await post({ kind: "feedback", message: "First feedback message", category: "Bug report", rating: 5 });
     expect(first.status).toBe(202);
-    expect(((await first.json()) as { message: string }).message).toContain("under queue (No. 1)");
+    expect(((await first.json()) as { message: string }).message).not.toContain("No.");
     const second = await post({ kind: "feedback", message: "Second feedback message" });
-    expect(((await second.json()) as { message: string }).message).toContain("under queue (No. 2)");
+    expect(((await second.json()) as { message: string }).message).not.toContain("No.");
+    // The running number is still allocated and delivered to the owner inbox.
+    const subjects = vi.mocked(sendMail).mock.calls.map((c) => c[0].subject);
+    expect(subjects[0]).toContain("#1");
+    expect(subjects[1]).toContain("#2");
 
     const queued = [...queue.store.entries()].filter(
       ([path]) => path.startsWith("feedback_queue/") && !path.includes("_counters"),
@@ -161,7 +174,12 @@ describe("support delivery", () => {
   });
   it("does not let anonymous traffic exhaust an account support budget", async () => {
     vi.mocked(sendMail).mockResolvedValue({ sent: true });
-    for (let i = 0; i < 5; i++) expect((await post({ kind: "ai_report", message: "Unsafe AI content" }, false)).status).toBe(401);
+    // Guests are rate-limited per IP, in their OWN bucket...
+    for (let i = 0; i < 5; i++) {
+      expect((await post({ kind: "ai_report", message: "Unsafe AI content", email: "guest@example.com" }, false)).status).toBe(202);
+    }
+    expect((await post({ kind: "ai_report", message: "Unsafe AI content", email: "guest@example.com" }, false)).status).toBe(429);
+    // ...so the signed-in account still has its full budget.
     expect((await post({ kind: "account_deletion", message: "Please delete my data" })).status).toBe(202);
   });
   it("limits support mail independently", async () => {

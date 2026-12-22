@@ -51,11 +51,11 @@ export type DailyPublicPostResult =
     };
 
 /**
- * Once per day (UTC): if today's Veer AI post already exists — either from an
+ * Once per day (UTC): if today's Verner AI post already exists — either from an
  * earlier run in this process or persisted in the feed — keep it untouched.
  * Otherwise wipe prior bot-authored feed posts and publish one public nature
  * vibe with a Google Custom Search photo (or local SVG fallback). Exactly ONE
- * Veer AI post is live at any time, so the feed never stacks duplicates.
+ * Verner AI post is live at any time, so the feed never stacks duplicates.
  */
 export async function runCommunityBotDailyPublicPost(now = new Date()): Promise<DailyPublicPostResult> {
   const today = Math.floor(now.getTime() / 86_400_000);

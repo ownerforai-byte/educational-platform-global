@@ -104,7 +104,7 @@ export const pyqAwareReminderCron = onSchedule(
 );
 
 export { sendChatPushNotification } from "./chat-notifications";
-export { sendFeedbackConfirmation } from "./feedback-notifications";
+export { sendFeedbackConfirmation, sendQuizReport, sendSignInReport } from "./feedback-notifications";
 export { translateChatMessage } from "./translate-message";
 // Re-export once Firebase Storage is initialized in the Firebase Console (Storage -> Get Started):
 // export { resizeProfileImage } from "./resize-image";

@@ -76,7 +76,7 @@ async function authOrGuestQuota(req: Request, res: Response, next: NextFunction)
 }
 
 
-const MATH_SOLVER_SYSTEM_PROMPT = `You are Veer AI Math & Derivation Studio — an elite academic mathematical reasoning and derivation engine for NEB Class 11 and 12 Science students.
+const MATH_SOLVER_SYSTEM_PROMPT = `You are Verner AI Math & Derivation Studio — an elite academic mathematical reasoning and derivation engine for NEB Class 11 and 12 Science students.
 
 Your role is to solve mathematical problems, numerical physics questions, physical chemistry derivations, calculus proofs, and algebraic questions with complete, step-by-step mathematical rigor.
 

@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { z } from "zod";
-import { requireAuth, type AuthedRequest } from "../../middleware/auth";
+import { getUserFromRequest, type AuthedRequest } from "../../middleware/auth";
 import { supportRequestLimit } from "../../middleware/rateLimit";
 import { getFirestore } from "../../storage/firebase-admin";
+import { OWNER_INBOX, escapeHtml, allocateQueueNumber } from "../../services/support-mail.js";
 import { sendMail } from "../../utils/mailer";
 
 /**
@@ -21,64 +22,42 @@ import { sendMail } from "../../utils/mailer";
  */
 const router = Router();
 
-const OWNER_INBOX = "ravikisan1814@gmail.com";
 const QUEUE_COLLECTION = "feedback_queue";
-const COUNTER_COLLECTION = "feedback_queue_counters";
+
 
 const schema = z
   .object({
     kind: z.enum(["account_deletion", "ai_report", "feedback"]),
     message: z.string().trim().min(10).max(4000),
     /** Feedback only: which feedback category the learner picked. */
-    category: z.string().trim().max(80).optional(),
+    category: z.string().trim().max(80).regex(/^[^\r\n]*$/).optional(),
     /** Feedback only: optional 1–5 experience rating. */
     rating: z.number().int().min(1).max(5).optional(),
+    /** Guest only: where support can reply. Ignored for signed-in senders. */
+    email: z.string().trim().email().max(200).optional(),
   })
   .strict();
 
-const escapeHtml = (text: string) =>
-  text.replace(/[&<>"']/g, (char) =>
-    ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    })[char] ?? char,
-  );
-
-/** Next queue number from the counter doc; null when Firestore is unavailable. */
-async function allocateQueueNumber(): Promise<number | null> {
-  const db = getFirestore();
-  if (!db) return null;
-  try {
-    const counter = db.collection(COUNTER_COLLECTION).doc("feedback");
-    return await db.runTransaction(async (tx) => {
-      const snap = await tx.get(counter);
-      const last = snap.data()?.last;
-      const next = (typeof last === "number" && Number.isFinite(last) ? last : 0) + 1;
-      tx.set(counter, { last: next }, { merge: true });
-      return next;
-    });
-  } catch (error) {
-    console.warn(
-      "[support] queue number allocation failed:",
-      error instanceof Error ? error.message : error,
-    );
-    return null;
-  }
-}
-
-// No premium/approval gate: every authenticated account may request deletion.
-// The account-scoped limiter follows auth; global IP limits still apply.
-router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
+// No premium/approval gate: every account may send. Guests need no account
+// (optional session); the session resolves FIRST so the limiter keys accounts
+// by id and only guests by IP.
+router.post("/", async (req, _res, next) => {
+  // Optional session: guests have no user, but the limiter needs a set one.
+  (req as AuthedRequest).user = (await getUserFromRequest(req)) as AuthedRequest["user"];
+  next();
+}, supportRequestLimit, async (req, res) => {
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Choose a request type and enter 10–4000 characters." });
     return;
   }
-  const user = (req as AuthedRequest).user;
+  const user = (req as AuthedRequest).user ?? null;
   const { kind, message, category, rating } = parsed.data;
+  const senderEmail = user?.email ?? parsed.data.email ?? null;
+  if (!senderEmail) {
+    res.status(400).json({ error: "Enter your email so support can reply." });
+    return;
+  }
   const extra =
     kind === "feedback"
       ? `Category: ${category ?? "(none)"}\nRating: ${rating ? `${rating}/5` : "(none)"}\n`
@@ -98,8 +77,8 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
           category: category ?? null,
           rating: rating ?? null,
           message,
-          accountId: user.id,
-          accountEmail: user.email,
+          accountId: user?.id ?? null,
+          accountEmail: senderEmail,
           status: "queued",
           confirmationSent: false,
           createdAt: new Date().toISOString(),
@@ -115,7 +94,12 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
     }
   }
 
-  const text = `Type: ${kind}\n${queueNumber ? `Queue number: ${queueNumber}\n` : ""}${extra}Account: ${user.id}\nEmail: ${user.email}\n\n${message}`;
+  // The queue number and timestamp go ONLY to the owner inbox; the sender's
+  // responses below never repeat them.
+  const receivedAt = new Date().toLocaleString("en-GB", {
+    timeZone: "Asia/Kathmandu", dateStyle: "medium", timeStyle: "short",
+  });
+  const text = `Type: ${kind}\n${queueNumber ? `Queue number: ${queueNumber}\n` : ""}${extra}Account: ${user?.id ?? "(guest)"}\nEmail: ${senderEmail}\nReceived: ${receivedAt} (Nepal time)\n\n${message}`;
   const result = await sendMail({
     to: OWNER_INBOX,
     subject:
@@ -144,9 +128,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
 
   if (!result.sent) {
     res.status(503).json({
-      error: queueNumber
-        ? `Your message is under queue (No. ${queueNumber}) but forwarding is unavailable right now. Please retry or contact ${OWNER_INBOX}.`
-        : "Request delivery is unavailable. Please retry or contact ravikisan1814@gmail.com.",
+      error: `Forwarding is unavailable right now. Please retry or contact ${OWNER_INBOX}.`,
     });
     return;
   }
@@ -155,7 +137,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
       ? "Your account deletion request was delivered to support for review. Identity verification is required before deletion."
       : kind === "ai_report"
         ? "Your AI content report was delivered to support for review."
-        : `Your message is under queue (No. ${queueNumber ?? "?"}). It has been forwarded; a confirmation will reach your account email.`;
+        : "Your message was delivered to support. A confirmation will reach your email.";
   res.status(202).json({ message: notice });
 });
 
@@ -182,11 +164,13 @@ router.post("/confirm", async (req, res) => {
     res.status(400).json({ error: "Invalid confirmation payload." });
     return;
   }
-  const { number, to } = parsed.data;
-  const text = `Your message (No. ${number}) is successfully received. Support will review it and reply if needed.`;
+  // The queue number stays internal (owner inbox only): the sender gets a
+  // plain confirmation, no number.
+  const { to } = parsed.data;
+  const text = "Your message is successfully received. Support will review it and reply if needed.";
   const result = await sendMail({
     to,
-    subject: `Your message is successfully received (No. ${number})`,
+    subject: "Your message is successfully received",
     text,
     html: `<p>${escapeHtml(text)}</p>`,
   });

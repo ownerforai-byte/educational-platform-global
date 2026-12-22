@@ -1,4 +1,4 @@
-import { onDocumentUpdated } from "firebase-functions/v2/firestore";
+import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/firestore";
 import { defineString } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 
@@ -13,6 +13,36 @@ import { logger } from "firebase-functions";
  */
 const feedbackApiBase = defineString("COMMUNITY_BOT_API_BASE", { default: "" });
 const feedbackCronKey = defineString("COMMUNITY_BOT_CRON_KEY", { default: "" });
+
+export const sendSignInReport = onDocumentCreated(
+  { document: "sign_in_reports/{id}", region: "asia-south1", retry: true },
+  async event => {
+    const base = feedbackApiBase.value().replace(/\/+$/, "");
+    const key = feedbackCronKey.value();
+    if (!base || !key) throw Error("Sign-in mail bridge unavailable");
+    const response = await fetch(base + "/api/auth/sign-in-report", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-community-bot-cron-key": key },
+      body: JSON.stringify({ id: event.params.id }),
+    });
+    if (!response.ok) throw Error("Sign-in report delivery failed " + response.status);
+  },
+);
+
+export const sendQuizReport = onDocumentCreated(
+  { document: "quiz_reports/{id}", region: "asia-south1", retry: true },
+  async event => {
+    const base = feedbackApiBase.value().replace(/\/+$/, "");
+    const key = feedbackCronKey.value();
+    if (!base || !key) throw Error("Quiz mail bridge unavailable");
+    const response = await fetch(base + "/api/quiz-path/report", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-community-bot-cron-key": key },
+      body: JSON.stringify({ id: event.params.id }),
+    });
+    if (!response.ok) throw Error("Quiz report delivery failed " + response.status);
+  },
+);
 
 export const sendFeedbackConfirmation = onDocumentUpdated(
   {

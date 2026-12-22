@@ -1,3 +1,4 @@
+import { allocateQueueNumber, forwardTicket } from "../../services/support-mail.js";
 import { createHash, randomBytes } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
@@ -16,12 +17,18 @@ const command = z.discriminatedUnion("action", [
   z.object({ action: z.literal("accept"), id }),
   z.object({ action: z.literal("decline"), id }),
   z.object({ action: z.literal("block"), id }),
-  z.object({ action: z.literal("ticket"), title: z.string().trim().min(1).max(80), text }),
+  z.object({ action: z.literal("ticket"), title: z.string().trim().min(1).max(80), text,
+    category: z.enum(["Bug", "Account", "Content", "Payment", "Other"]).default("Other"),
+    priority: z.enum(["Low", "Medium", "High"]).default("Medium"),
+    details: z.string().max(180).regex(/^[^\r\n]+$/).optional(),
+    image: z.string().max(700000).regex(/^\/9j\/[A-Za-z0-9+/]+={0,2}$/).optional(),
+  }),
   z.object({ action: z.literal("send"), id, text, challenge: z.boolean().default(false) }),
   z.object({ action: z.literal("close"), id }),
 ]);
 type Room = {
   members: string[]; names: string[]; state: "pending" | "friends" | "blocked" | "open" | "closed";
+  number?: number; category?: string; priority?: string;
   ticket: boolean; title: string; updated: number; revision?: Revision; page: number;
 };
 const hash = (parts: string[]) => createHash("sha256").update(JSON.stringify(parts)).digest("hex");
@@ -34,7 +41,7 @@ export function canRead(room: Room, uid: string, owner: boolean) {
 
 router.use(requireAuth, (_req, res, next) => {
   res.set("Cache-Control", "private, no-store");
-  if (!database() || !isR2StorageActive()) return res.sendStatus(503);
+  if (!database()) return res.sendStatus(503);
   next();
 });
 
@@ -65,6 +72,7 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.get("/:id", asyncHandler(async (req, res) => {
   const user = (req as AuthedRequest).user;
+  if (!isR2StorageActive()) return res.sendStatus(503);
   const key = id.safeParse(req.params.id);
   if (!key.success) return res.sendStatus(400);
   const ref = rooms(database()!).doc(key.data);
@@ -104,11 +112,15 @@ router.post("/", (req, res, next) => {
     return created ? res.json({ id: ref.id }) : res.sendStatus(409);
   }
 
+  // Invitations and friendship state live entirely in Firestore. Message
+  // bodies still require private object storage, with no local fallback.
+  if ((cmd.action === "send" || cmd.action === "ticket") && !isR2StorageActive()) return res.sendStatus(503);
   const fresh = cmd.action === "ticket";
   const ref = fresh ? rooms(db).doc() : rooms(db).doc(cmd.id);
   const snapshot = await ref.get();
   const room: Room | undefined = fresh ? { members: [user.id], names: [nameOf(user)], state: "open",
-    ticket: true, title: cmd.title, updated: now, page: 0 } : snapshot.data() as Room | undefined;
+    ticket: true, category: cmd.category, priority: cmd.priority,
+    number: (await allocateQueueNumber("support")) ?? now, title: cmd.title, updated: now, page: 0 } : snapshot.data() as Room | undefined;
   if (!room) return res.sendStatus(404);
   const updated = Math.max(now, room.updated + 1);
   let obsolete: Revision | undefined;
@@ -150,6 +162,13 @@ router.post("/", (req, res, next) => {
     throw error;
   }
   if (obsolete) await r2Delete(obsolete.path).catch(() => {});
+  // Only committed learner support messages belong in the owner inbox.
+  if (room.ticket && room.members[0] === user.id && (fresh || cmd.action === "send")) {
+    const forwarded = await forwardTicket(room, ref.id, user, cmd.text,
+      fresh ? cmd.details : undefined, fresh ? cmd.image : undefined).catch(() => false);
+    if (!forwarded) console.warn("[support] Saved ticket, mail delivery failed", ref.id);
+    return res.json({ id: ref.id, forwarded });
+  }
   res.json({ id: ref.id });
 }));
 export default router;

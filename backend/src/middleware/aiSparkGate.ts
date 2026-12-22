@@ -14,7 +14,7 @@ import { getUserFromRequest, type AuthedRequest } from "./auth";
  * Minimum wallet spark balance required to unlock AI tools and non-owner tier
  * contents. Strictly above the default DAILY_CREDIT_POOL (4), so normal
  * starter balances stay Member-gated while referral rewards (100 sparks)
- * unlock Veer AI and Plus/Pro content immediately.
+ * unlock Verner AI and Plus/Pro content immediately.
  */
 export const SPARK_ACCESS_MIN_BALANCE = 5;
 
@@ -28,7 +28,7 @@ export async function hasWalletSparksForAccess(userId: string): Promise<boolean>
 }
 
 /**
- * Veer AI spark gate — one AI spark per successful request for signed-in
+ * Verner AI spark gate — one AI spark per successful request for signed-in
  * users. When a tier's daily AI spark pool is 0 (Member with earned referral
  * sparks) or exhausted, falls back to spending 1 earned wallet spark from
  * `profiles.credits` (refunded automatically if the request fails/aborts).
@@ -62,26 +62,26 @@ export function requireAiSpark(): (
         return;
       }
       if (slot.status === "limited") {
-        const left = await spendCredits(user.id, 1, "Veer AI tool spark");
+        const left = await spendCredits(user.id, 1, "Verner AI tool spark");
         if (left === null) {
           res.status(402).json({
             error: "Daily AI sparks used",
             remaining: 0,
             limit,
-            message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Veer AI and content.`,
+            message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Verner AI and content.`,
           });
           return;
         }
         usedWalletSpark = true;
       }
     } else {
-      const left = await spendCredits(user.id, 1, "Veer AI tool spark");
+      const left = await spendCredits(user.id, 1, "Verner AI tool spark");
       if (left === null) {
         res.status(402).json({
           error: "No AI sparks available",
           remaining: 0,
           limit,
-          message: "Refer a friend to get 100 sparks for Veer AI and content, or upgrade to Plus.",
+          message: "Refer a friend to get 100 sparks for Verner AI and content, or upgrade to Plus.",
         });
         return;
       }
@@ -97,7 +97,7 @@ export function requireAiSpark(): (
       sparkSettled = true;
       if (res.statusCode >= 400 || !res.writableEnded) {
         if (usedWalletSpark) {
-          refundCredits(user.id, 1, "Refund: Veer AI tool request did not complete").catch(() => {});
+          refundCredits(user.id, 1, "Refund: Verner AI tool request did not complete").catch(() => {});
         } else {
           rollbackUserSlot(user.id).catch(() => {});
         }
@@ -117,7 +117,7 @@ const veerChatDenied = (res: Response) => {
   res.status(403).json({
     error: "Veer chat opens at Plus",
     message:
-      "Members can use Community and bot answers on posts. Private Veer Study, Nepali, and Grammar chats open on the Plus plan — or refer a friend to get 100 sparks for Veer AI and content.",
+      "Members can use Community and bot answers on posts. Private Veer Study, Nepali, and Grammar chats open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
   });
 };
 
@@ -156,7 +156,7 @@ export function requirePlusAiStudio(): (
       res.status(403).json({
         error: "Veer studio opens at Plus",
         message:
-          "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Veer AI and content.",
+          "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
       });
       return;
     }
@@ -164,7 +164,7 @@ export function requirePlusAiStudio(): (
       res.status(403).json({
         error: "Veer studio opens at Plus",
         message:
-          "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Veer AI and content.",
+          "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
       });
       return;
     }

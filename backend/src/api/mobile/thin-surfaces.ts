@@ -17,7 +17,7 @@ const ANNOUNCEMENTS = [
     date: "Nov 2026",
     tag: "Feature",
     title: "AI answer citations now live",
-    body: "Veer AI chat answers for academic questions now cite the source note or past-year question they were grounded in.",
+    body: "Verner AI chat answers for academic questions now cite the source note or past-year question they were grounded in.",
   },
   {
     date: "Nov 2026",
@@ -90,7 +90,7 @@ const CHANGES = [
     date: "Dec 2026",
     type: "feature",
     entries: [
-      "Referrals are now open to every signed-in tier — refer a friend to get 100 sparks each, usable directly on Veer AI tools and tier study content.",
+      "Referrals are now open to every signed-in tier — refer a friend to get 100 sparks each, usable directly on Verner AI tools and tier study content.",
     ],
   },
   {
@@ -106,7 +106,7 @@ const CHANGES = [
     date: "Dec 2026",
     type: "feature",
     entries: [
-      "Native app: a guided first look before you sign in — three quick pages introducing the study library, Veer AI help and studying together, shown once on a new device.",
+      "Native app: a guided first look before you sign in — three quick pages introducing the study library, Verner AI help and studying together, shown once on a new device.",
     ],
   },
   {
@@ -146,7 +146,7 @@ const CHANGES = [
     date: "Nov 2026",
     type: "feature",
     entries: [
-      "AI answer citations: Veer AI chat now cites the source note or PYQ behind each academic answer.",
+      "AI answer citations: Verner AI chat now cites the source note or PYQ behind each academic answer.",
       "Repo hygiene: untracked large build binaries and dead routes removed from the repository.",
     ],
   },

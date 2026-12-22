@@ -53,7 +53,7 @@ const server = app.listen(PORT, HOST, () => {
   console.log(`Backend server running on http://${HOST}:${PORT}`);
 });
 
-// Veer AI community post — exactly once per UTC day. The run is idempotent:
+// Verner AI community post — exactly once per UTC day. The run is idempotent:
 // it checks the feed (in-process guard + persisted post) before purging and
 // reposting, so restarts and multi-instance boots never stack duplicates.
 // Fire-and-forget: a failed post must never block or crash the server.

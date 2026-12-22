@@ -60,13 +60,13 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       ok: true as const,
       data: {
         title: "Referrals",
-        description: "Refer a friend and get 100 sparks each for Veer AI and tier content.",
+        description: "Refer a friend and get 100 sparks each for Verner AI and tier content.",
         enabled: true,
         code,
         codeDisplay: formatReferralCode(code),
         inviteLink: `${PUBLIC_SITE_URL}/signup?ref=${code}`,
         rewardPerReferral: REFERRAL_REWARD_SPARKS,
-        rewardDescription: `You and your friend each get ${REFERRAL_REWARD_SPARKS} sparks for Veer AI and tier content when they sign up with your code.`,
+        rewardDescription: `You and your friend each get ${REFERRAL_REWARD_SPARKS} sparks for Verner AI and tier content when they sign up with your code.`,
         totalReferrals: count,
         totalEarned: count * REFERRAL_REWARD_SPARKS,
         referrals: rows.map((row) => ({

@@ -1,3 +1,4 @@
+import { queueSignIn, deliverSignIn } from "../../services/sign-in-mail.js";
 import { Request, Response, Router } from "express";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
@@ -473,6 +474,26 @@ async function applyReferralForResponse(
   return { referral: { applied: false, reward: 0, status: outcome.status } };
 }
 
+async function recordSignIn(id: string, email: string | null | undefined, token: string) {
+  if (process.env.NODE_ENV === "test") return;
+  try {
+    await queueSignIn(id, email, token);
+  } catch {
+    console.warn("Unable to queue sign-in notification");
+  }
+}
+
+router.post("/sign-in-report", async (req: Request, res: Response) => {
+  const key = process.env.COMMUNITY_BOT_CRON_KEY?.trim();
+  if (!key || req.get("x-community-bot-cron-key") !== key) return res.sendStatus(401);
+  const id = req.body?.id;
+  if (typeof id !== "string" || !/^[a-f0-9]{64}$/.test(id)) return res.sendStatus(400);
+  try {
+    await deliverSignIn(id);
+    return res.sendStatus(204);
+  } catch { return res.sendStatus(503); }
+});
+
 router.post("/oauth/csrf", (req: Request, res: Response) => {
   const origin = resolveOAuthRequestOrigin(req);
   if (!origin || !isOriginAllowed(origin)) {
@@ -600,6 +621,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
         metadata: { plan: user.plan, role: user.role },
       }).catch(() => { });
     }
+    await recordSignIn(identity.id, identity.email, parsed.data.accessToken);
     res.json({ user, accessToken: parsed.data.accessToken, ...referral });
   } catch (err) {
     console.error("[auth] OAuth session validation failed:", err);
@@ -691,6 +713,7 @@ router.post("/login", async (req: Request, res: Response) => {
       }).catch(() => { });
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
+    await recordSignIn(verified.uid, verified.email, idToken);
     res.json({ ...body, ...referral });
     return;
   }
@@ -727,6 +750,7 @@ router.post("/login", async (req: Request, res: Response) => {
   setSessionCookie(res, data.session.access_token, data.session.expires_in);
   if (data.session.refresh_token) setRefreshCookie(res, data.session.refresh_token);
 
+  await recordSignIn(data.user.id, data.user.email, data.session.access_token);
   const body: LoginResponse = { user: extended, accessToken: data.session.access_token };
   // Referrals are applied at account creation only — never at sign-in.
   res.json(body);
@@ -857,7 +881,7 @@ router.post("/signup", async (req: Request, res: Response) => {
         kind: "welcome",
         category: "account",
         title: "Welcome to Ravikisan's Platform!",
-        body: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
+        body: "Your account is ready. Explore NEB notes, PYQs, labs, and Verner AI.",
         deepLink: "/home",
         actionLabel: "Start Learning",
       }).catch(() => { });
@@ -874,6 +898,7 @@ router.post("/signup", async (req: Request, res: Response) => {
       readReferralInput(req, parsed.data.referralCode),
       referralDeviceIds,
     );
+    await recordSignIn(uid, user.email, accessToken);
     res.json({ user: extended, accessToken, ...referral } satisfies SignupResponse);
     return;
   }
@@ -987,6 +1012,7 @@ router.post("/signup", async (req: Request, res: Response) => {
       referralDeviceIds,
     );
 
+    await recordSignIn(result.user.id, result.user.email, result.session.access_token);
     const body: SignupResponse = { user: extended, accessToken: result.session.access_token, ...referral };
     res.json(body);
   } catch (err) {

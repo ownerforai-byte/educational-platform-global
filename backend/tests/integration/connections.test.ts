@@ -2,6 +2,8 @@ import express, { type RequestHandler } from "express";
 import type { Server } from "node:http";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+const mail = vi.hoisted(() => vi.fn(async () => ({ sent: true })));
+vi.mock("../../src/utils/mailer.js", () => ({ sendMail: mail }));
 const store = vi.hoisted(() => {
   const docs = new Map<string, any>();
   const objects = new Map<string, Buffer>();
@@ -36,13 +38,13 @@ const store = vi.hoisted(() => {
       };
     },
   };
-  return { db, docs, objects, conflict: (value: boolean) => { conflict = value; } };
+  return { db, docs, objects, storage: true, conflict: (value: boolean) => { conflict = value; } };
 });
 vi.mock("../../src/middleware/auth.js", () => ({
   requireAuth: ((req, res, next) => {
     const id = req.headers.authorization;
     if (!id) return res.sendStatus(401);
-    Object.assign(req, { user: { id, fullName: id } });
+    Object.assign(req, { user: { id, fullName: id, email: id + "@example.org" } });
     next();
   }) as RequestHandler,
   isOwnerAccount: (user: any) => user.id === "owner",
@@ -50,7 +52,7 @@ vi.mock("../../src/middleware/auth.js", () => ({
 vi.mock("../../src/middleware/rateLimit.js", () => ({ supportRequestLimit: ((_r, _s, next) => next()) as RequestHandler }));
 vi.mock("../../src/storage/firebase-admin.js", () => ({ getFirestore: () => store.db }));
 vi.mock("../../src/storage/r2.js", () => ({
-  isR2StorageActive: () => true,
+  isR2StorageActive: () => store.storage,
   r2Upload: async (key: string, body: Buffer) => store.objects.set(key, body),
   r2Download: async (key: string) => ({ buffer: store.objects.get(key) }),
   r2Delete: async (key: string) => store.objects.delete(key),
@@ -67,12 +69,23 @@ beforeAll(async () => {
   base = "http://127.0.0.1:" + (server.address() as { port: number }).port + "/";
 });
 afterAll(() => new Promise<void>(resolve => server.close(() => resolve())));
-beforeEach(() => { store.docs.clear(); store.objects.clear(); store.conflict(false); });
+beforeEach(() => { mail.mockClear(); store.storage = true; store.docs.clear(); store.objects.clear(); store.conflict(false); });
 const call = (user: string, body?: object, path = "") => fetch(base + path, {
   headers: { authorization: user, "content-type": "application/json" },
   method: body ? "POST" : "GET", body: JSON.stringify(body),
 });
 describe("Verner connections", () => {
+  it("keeps study codes working during a storage outage without accepting messages", async () => {
+    store.storage = false;
+    const { code } = await (await call("B")).json();
+    expect(code).toMatch(/^[A-F0-9]{12}$/);
+    expect((await call("B", { action: "invite", code })).status).toBe(404);
+    const { id } = await (await call("A", { action: "invite", code: code.toLowerCase() })).json();
+    expect((await call("B", { action: "accept", id })).ok).toBe(true);
+    expect((await (await call("A")).json()).items[0].state).toBe("friends");
+    expect((await call("A", { action: "send", id, text: "test" })).status).toBe(503);
+    expect(store.objects.size).toBe(0);
+  });
   it("requires consent and keeps private messages out of other accounts and public storage", async () => {
     expect((await fetch(base)).status).toBe(401);
     const { code } = await (await call("B")).json();
@@ -94,9 +107,43 @@ describe("Verner connections", () => {
     expect((await call("B", { action: "block", id })).ok).toBe(true);
     expect((await call("A", send)).status).toBe(404);
     expect((await call("A", undefined, id)).status).toBe(404);
+    expect(mail).not.toHaveBeenCalled();
+  });
+  it("forwards only committed support messages using verified identity", async () => {
+    const ticket = { action: "ticket", title: "Quiz", text: "<help>", category: "Bug", priority: "High" };
+    store.conflict(true);
+    expect((await call("A", ticket)).status).toBe(409);
+    expect(mail).not.toHaveBeenCalled();
+    store.conflict(false);
+    const { id, forwarded } = await (await call("A", ticket)).json();
+    expect(forwarded).toBe(true);
+    expect(mail).toHaveBeenCalledWith(expect.objectContaining({
+      subject: "Support #2: Quiz", to: "ravikisan1814@gmail.com",
+      text: "Type: support\nQueue number: 2\nCategory: Bug\nPriority: High\nSubject: Quiz\nAccount: A\nEmail: A@example.org\n\n<help>",
+      html: expect.stringContaining("&lt;help&gt;"),
+    }));
+    await call("owner", { action: "send", id, text: "Hello" });
+    expect(mail).toHaveBeenCalledTimes(1);
+    mail.mockResolvedValueOnce({ sent: false });
+    expect(await (await call("A", { action: "send", id, text: "Reply" })).json()).toEqual({ id, forwarded: false });
+    expect(mail).toHaveBeenCalledTimes(2);
+  });
+  it("attaches only an opted-in device description and a bounded JPEG", async () => {
+    const ticket = { action: "ticket", title: "Help", text: "Please help", details: "Device · Android 15", image: "/9j/2Q==" };
+    expect((await call("A", { ...ticket, image: "bad" })).status).toBe(400);
+    expect(mail).not.toHaveBeenCalled();
+    expect((await call("A", ticket)).ok).toBe(true);
+    expect(mail).toHaveBeenCalledWith(expect.objectContaining({
+      text: expect.stringContaining("Device & app version: Device · Android 15"),
+      attachments: [{ filename: "support.jpg", contentType: "image/jpeg", content: Buffer.from(ticket.image, "base64") }],
+    }));
   });
   it("limits ticket replies to the requester and support until closed", async () => {
     const { id } = await (await call("A", { action: "ticket", title: "Quiz", text: "Please help" })).json();
+    const ticket = { id, title: "Quiz", state: "open", ticket: true };
+    expect((await (await call("A")).json()).items).toMatchObject([ticket]);
+    expect((await (await call("owner")).json()).items).toMatchObject([ticket]);
+    expect((await (await call("B")).json()).items).toEqual([]);
     const reply = { action: "send", id, text: "Try again" };
     expect((await call("B", reply)).status).toBe(404);
     expect((await call("B", undefined, id)).status).toBe(404);
@@ -105,5 +152,6 @@ describe("Verner connections", () => {
     expect((await (await call("A", undefined, id)).json()).messages).toHaveLength(2);
     expect((await call("A", { action: "close", id })).ok).toBe(true);
     expect((await call("owner", reply)).status).toBe(409);
+    expect((await (await call("A")).json()).items).toMatchObject([{ ...ticket, state: "closed" }]);
   });
 });
