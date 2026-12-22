@@ -1,139 +1,152 @@
 package com.ravikisan.platform.compose.ui.screens.profile
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.SocialNotificationDto
-import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
+import com.ravikisan.platform.compose.data.fcm.DeviceInbox
+import com.ravikisan.platform.compose.data.fcm.InboxEntry
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
-/**
- * Notifications screen — REAL feed (fake→real swap): likes, replies and
- * mentions from `GET /api/notifications` with mark-all-read. Signed-out
- * users see a sign-in path instead of demo content.
- */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotificationsScreen(
     onBack: () -> Unit = {},
     onOpenAuth: () -> Unit = {},
+    onUnreadChanged: (Int) -> Unit = {},
     viewModel: NotificationsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-
+    val context = LocalContext.current
+    val owner = viewModel.owner
+    val revision by DeviceInbox.revision.collectAsStateWithLifecycle()
+    val local = remember(owner, revision) { DeviceInbox.entries(context, owner) }
+    val unread = state.unreadCount + local.count { it.unread }
+    var filter by rememberSaveable { mutableStateOf("All") }
+    var showPermission by rememberSaveable { mutableStateOf(false) }
+    var enabled by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(Unit) {
+        enabled = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+        onPauseOrDispose {}
+    }
+    LaunchedEffect(state.unreadCount, state.loading, state.error) {
+        if (!state.loading && state.error == null) onUnreadChanged(state.unreadCount)
+    }
+    val alerts = remember(state.items, state.locallyRead, local) {
+        (local + state.items.map {
+            InboxEntry(it.id, it.title(), it.body(), "Social",
+                runCatching { Instant.parse(it.createdAt).toEpochMilli() }.getOrDefault(0L), viewModel.isUnread(it))
+        }).distinctBy { it.key }.sortedByDescending { it.time }
+    }
+    val visible = alerts.filter { filter == "All" || filter == it.group || filter == "Unread" && it.unread }
+    val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-            }
-            Spacer(Modifier.width(4.dp))
-            Column {
-                Text("Notifications", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                val unread = state.items.count { viewModel.isUnread(it) }
-                Text(
-                    when {
-                        state.needsAuth -> "Sign in to see your notifications"
-                        unread > 0 -> "$unread unread"
-                        else -> "All caught up"
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            if (!state.needsAuth && state.items.isNotEmpty() && state.items.any { viewModel.isUnread(it) }) {
-                Button(
-                    onClick = viewModel::markAllRead,
-                    modifier = Modifier.padding(end = 8.dp),
-                ) { Text("Mark all read") }
+        Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+            Text("Notifications", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            if (unread > 0) TextButton(onClick = {
+                if (owner != null) DeviceInbox.read(context, owner, local.map { it.key }.toSet())
+                if (state.unreadCount > 0) viewModel.markAllRead()
+            }) { Text("Read all") }
+            IconButton(onClick = viewModel::load) { Icon(Icons.Default.Refresh, "Refresh notifications") }
+        }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("All", "Unread", "Social", "Awards", "Reminders", "Updates").forEach { name ->
+                FilterChip(selected = name == filter, onClick = { filter = name }, shape = CircleShape,
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = colors.primary, selectedLabelColor = colors.onPrimary),
+                    label = { Text(if (name == "Unread") "Unread  $unread" else name) })
             }
         }
-
-        when {
-            state.needsAuth -> Column(Modifier.padding(24.dp)) {
-                Text(
-                    "Your notification feed lives with your account.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Spacer(Modifier.height(12.dp))
-                Button(onClick = onOpenAuth) { Text("Sign in") }
-            }
-            state.loading -> RnListCardSkeleton(
-                count = 4,
-                showBottomBar = false,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            )
-            state.error != null -> Column(Modifier.padding(24.dp)) {
-                Text(state.error.orEmpty(), color = MaterialTheme.colorScheme.error)
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = viewModel::load) { Text("Retry") }
-            }
-            state.items.isEmpty() -> Column(Modifier.padding(24.dp)) {
-                Text("No notifications yet.", style = MaterialTheme.typography.bodyMedium)
-            }
-            else -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(state.items, key = { it.id }) { notification ->
-                    NotificationCard(
-                        title = notification.title(),
-                        body = notification.body(),
-                        timeAgo = relativeTime(notification.createdAt),
-                        unread = viewModel.isUnread(notification),
-                    )
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (!enabled) item {
+                FilledTonalButton(onClick = { showPermission = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Enable device notifications")
                 }
-                if (!state.endReached) {
-                    item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            if (state.loadingMore) {
-                                androidx.compose.material3.CircularProgressIndicator()
-                            } else {
-                                Button(onClick = viewModel::loadMore) { Text("Load more") }
-                            }
-                        }
+            }
+            if (state.needsAuth) item { Button(onClick = onOpenAuth) { Text("Sign in to see notifications") } }
+            if (state.loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+            state.error?.let { message -> item {
+                Text(message, color = colors.error)
+                TextButton(onClick = viewModel::load) { Text("Retry") }
+            } }
+            if (visible.isEmpty() && !state.loading && !state.needsAuth && state.error == null) item {
+                Text(if (filter == "Unread" && unread == 0) "All caught up" else "No alerts in this view", color = colors.onSurfaceVariant)
+            }
+            val today = LocalDate.now()
+            visible.groupBy { Instant.ofEpochMilli(it.time).atZone(ZoneId.systemDefault()).toLocalDate() }.forEach { (date, rows) ->
+                item { Text(when (date) {
+                    today -> "Today"
+                    today.minusDays(1) -> "Yesterday"
+                    else -> date.toString()
+                }, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant) }
+                items(rows, key = { it.key }) { alert ->
+                    AlertCard(alert) {
+                        if (alert.key.startsWith("device-")) {
+                            if (owner != null) DeviceInbox.read(context, owner, setOf(alert.key))
+                        } else viewModel.markRead(alert.key)
                     }
                 }
             }
+            if (state.nextCursor != null) item {
+                TextButton(onClick = viewModel::loadMore, enabled = !state.loadingMore) { Text("Load older activity") }
+            }
+        }
+    }
+    if (showPermission) {
+        com.ravikisan.platform.compose.ui.components.common.EnableNotificationsSheet(
+            onDismiss = { showPermission = false },
+        )
+    }
+}
+
+@Composable
+private fun AlertCard(alert: InboxEntry, onRead: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(onClick = onRead, enabled = alert.unread, shape = RoundedCornerShape(18.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
+        color = if (alert.unread) colors.primaryContainer.copy(alpha = 0.42f) else colors.surface) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Surface(shape = CircleShape, color = colors.primary.copy(alpha = 0.1f)) {
+                Icon(when (alert.group) {
+                    "Social" -> Icons.Default.Groups
+                    "Awards" -> Icons.Default.Star
+                    "Reminders" -> Icons.Default.Schedule
+                    else -> Icons.Default.Notifications
+                }, null, Modifier.padding(10.dp).size(20.dp), tint = colors.primary)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(alert.title, fontWeight = if (alert.unread) FontWeight.Bold else FontWeight.Medium)
+                if (alert.body.isNotBlank()) Text(alert.body, style = MaterialTheme.typography.bodyMedium)
+                Text(alert.group + " · " + relativeTime(Instant.ofEpochMilli(alert.time).toString()),
+                    color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+            }
+            if (alert.unread) Surface(Modifier.size(9.dp), shape = CircleShape, color = colors.primary) {}
         }
     }
 }
 
-/** Human title: "Aarav liked your post '…'" style, kind-aware. */
 private fun SocialNotificationDto.title(): String {
     val who = actor?.fullName ?: actor?.username
     return when (kind) {
@@ -161,46 +174,5 @@ private fun relativeTime(createdAt: String?): String {
         minutes < 60 * 24 -> "${minutes / 60} h ago"
         minutes < 60 * 24 * 7 -> "${minutes / (60 * 24)} d ago"
         else -> "${minutes / (60 * 24 * 7)} w ago"
-    }
-}
-
-@Composable
-private fun NotificationCard(
-    title: String,
-    body: String,
-    timeAgo: String,
-    unread: Boolean,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (unread) MaterialTheme.colorScheme.primary.copy(alpha = 0.06f)
-            else MaterialTheme.colorScheme.surface,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (unread) {
-                    Text("●", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
-                    Spacer(Modifier.width(6.dp))
-                }
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.weight(1f))
-                Text(
-                    timeAgo,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (body.isNotBlank()) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    body,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
     }
 }

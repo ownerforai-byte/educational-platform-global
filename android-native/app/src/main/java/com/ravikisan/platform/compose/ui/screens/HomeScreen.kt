@@ -59,9 +59,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.microseconds
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,11 +91,9 @@ import com.ravikisan.platform.compose.ui.components.home.HOME_HERO_EXPANDED_HEIG
 import com.ravikisan.platform.compose.ui.components.home.HomeCollapsibleHeroHeader
 import com.ravikisan.platform.compose.ui.components.home.HomeGuideWidget
 import com.ravikisan.platform.compose.ui.components.home.rememberHomeScrollState
-import kotlinx.coroutines.launch
 import androidx.compose.material3.OutlinedButton
 import com.ravikisan.platform.compose.ui.components.shell.homeStudyLinks
 import com.ravikisan.platform.compose.ui.components.shell.Spotlight
-import com.ravikisan.platform.compose.ui.components.shell.openSectionsFor
 import com.ravikisan.platform.compose.ui.components.shell.spotlightsFor
 import com.ravikisan.platform.compose.ui.components.shell.tierBlurb
 import com.ravikisan.platform.compose.ui.components.shell.tierHeadline
@@ -110,6 +113,10 @@ import java.time.LocalTime
  * Home starts with the current study task, then shows progress and discovery.
  * Every colour/size comes from the theme; nothing here hard-codes a hex value.
  */
+/** Gap between the staged home reveals (owner request: 0.005 ms = 5 µs). */
+private const val HOME_STAGE_INTERVAL_MICROS = 5
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onOpenSearch: () -> Unit = {},
@@ -132,11 +139,44 @@ fun HomeScreen(
     val access = state.access
     val homeScrollState = rememberHomeScrollState()
     val listState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
-    var guideFocusSignal by remember { mutableIntStateOf(0) }
+    var quizOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val account = state.user?.id ?: state.user?.email ?: viewModel.cachedQuizAccount()
+    if (quizOpen && account != null) {
+        androidx.compose.runtime.key(account) {
+            com.ravikisan.platform.compose.ui.screens.practice.InteractiveQuiz(account, viewModel::requestQuiz) { quizOpen = false }
+        }
+    }
+    var guideOpen by remember(access) { mutableStateOf(false) }
+    if (guideOpen) {
+        ModalBottomSheet(
+            onDismissRequest = { guideOpen = false },
+            sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            HomeGuideWidget(
+                audience = if (access == StudyAccessLevel.GUEST) "public" else "member",
+                focusSignal = 1,
+                modifier = Modifier.imePadding().verticalScroll(rememberScrollState()).padding(12.dp),
+            )
+        }
+    }
 
     LaunchedEffect(homeScrollState.chromeVisible) {
         onChromeVisibilityChanged(homeScrollState.chromeVisible)
+    }
+
+    // Staged load (owner request): each part appears in order at its own
+    // interval of 0.005 ms (5 µs) apart, one per LazyColumn item group:
+    //   stage 0 = hero header, 1 = the desk/member items, 2 = the subject rails.
+    // (The microsecond interval is far below one frame, so visually all three
+    // appear in the first frame; the delay is still exact and per-part.)
+    var visibleStage by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        for (stage in 1..2) {
+            // kotlin.time.Duration keeps the 0.005 ms (5 µs) interval exact;
+            // delay(Long) alone would round it to 0 whole milliseconds.
+            delay((HOME_STAGE_INTERVAL_MICROS * stage).microseconds)
+            visibleStage = stage
+        }
     }
 
     LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
@@ -149,6 +189,7 @@ fun HomeScreen(
     // registry href falls through to the shell's href resolver.
     val open: (String) -> Unit = { href ->
         when (href) {
+            "/quiz" -> if (account == null) onOpenAuth() else quizOpen = true
             "/search" -> onOpenSearch()
             "/practice" -> onOpenPractice()
             "/chat", "/ask" -> onOpenAiTutor()
@@ -165,13 +206,7 @@ fun HomeScreen(
         }
     }
 
-    val context = androidx.compose.ui.platform.LocalContext.current
     val connectionState by com.ravikisan.platform.compose.core.network.LiveConnectionObserver.state.collectAsStateWithLifecycle()
-    var showEnableNotificationsSheet by remember {
-        mutableStateOf(
-            !com.ravikisan.platform.compose.ui.components.common.areAppNotificationsEnabled(context),
-        )
-    }
 
     LaunchedEffect(Unit) { viewModel.refresh() }
 
@@ -241,51 +276,47 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (currentAccess == StudyAccessLevel.GUEST) {
-                    item {
-                        PublicSimpleWelcomeCard(onOpenAuth = onOpenAuth)
-                    }
-                    // Public & Member ONLY: NVIDIA NIM Platform Guide assistant widget
-                    item {
-                        HomeGuideWidget(
-                            audience = "public",
-                            focusSignal = guideFocusSignal,
-                        )
-                    }
-                } else if (currentAccess == StudyAccessLevel.MEMBER) {
-                    item {
-                        MemberSimpleWelcomeCard(
-                            displayName = state.user?.fullName,
-                            onGoCommunity = onOpenCommunity,
-                        )
-                    }
-                    item { MemberShortcuts(open) }
-                    // Public & Member ONLY: NVIDIA NIM Platform Guide assistant widget
-                    item {
-                        HomeGuideWidget(
-                            audience = "member",
-                            focusSignal = guideFocusSignal,
-                        )
-                    }
-                } else {
-                    item {
-                        DeskPulse(
-                            state = state,
-                            onContinue = onContinue,
-                            onOpenRoute = open,
-                        )
-                    }
+                // Staged reveal (see visibleStage above): the desk items mount
+                // at stage 1, the subject rails at stage 2.
+                if (visibleStage >= 1) {
+                  if (currentAccess == StudyAccessLevel.GUEST || currentAccess == StudyAccessLevel.MEMBER) {
+                      item { QuizBanner(open) }
+                  }
+                  if (currentAccess == StudyAccessLevel.GUEST) {
+                      item {
+                          PublicSimpleWelcomeCard(onOpenAuth = onOpenAuth)
+                      }
+                  } else if (currentAccess == StudyAccessLevel.MEMBER) {
+                      item {
+                          MemberSimpleWelcomeCard(
+                              displayName = state.user?.fullName,
+                              onGoCommunity = onOpenCommunity,
+                          )
+                      }
+                      item { MemberShortcuts(open) }
+                  } else {
+                      item {
+                          DeskPulse(
+                              state = state,
+                              onContinue = onContinue,
+                              onOpenRoute = open,
+                          )
+                      }
 
-                    state.summary?.let { summary ->
-                        item { SyllabusCoverageBar(summary) { open("/progress") } }
-                    }
+                      state.summary?.let { summary ->
+                          item { SyllabusCoverageBar(summary) { open("/progress") } }
+                      }
 
-                    item { StudyTools(currentAccess, open) }
+                      item { StudyTools(currentAccess, open) }
 
-                    item { SpotlightRow(spotlights = spotlightsFor(currentAccess), onOpenRoute = open) }
+                      val spotlights = spotlightsFor(currentAccess)
+                      if (spotlights.isNotEmpty()) {
+                          item { SpotlightRow(spotlights = spotlights, onOpenRoute = open) }
+                      }
+                  }
+                }
 
-                    item { OpenSectionsRail(access = currentAccess, onOpenRoute = open) }
-
+                if (visibleStage >= 2) {
                     item {
                         SubjectsRail(
                             classes = state.classes,
@@ -323,13 +354,7 @@ fun HomeScreen(
             unreadCount = unreadCount,
             isSignedIn = state.user != null,
             onOpenProfile = onOpenProfile,
-            onOpenNotifications = {
-                if (!com.ravikisan.platform.compose.ui.components.common.areAppNotificationsEnabled(context)) {
-                    showEnableNotificationsSheet = true
-                } else {
-                    onOpenNotifications()
-                }
-            },
+            onOpenNotifications = onOpenNotifications,
             onOpenAuth = onOpenAuth,
             modifier = Modifier.align(Alignment.TopCenter),
         )
@@ -340,14 +365,11 @@ fun HomeScreen(
             contentDescription = if (access == StudyAccessLevel.GUEST || access == StudyAccessLevel.MEMBER) {
                 "Ask Platform Guide"
             } else {
-                "Open Veer AI"
+                "Open Verner AI"
             },
             onClick = {
                 if (access == StudyAccessLevel.GUEST || access == StudyAccessLevel.MEMBER) {
-                    coroutineScope.launch {
-                        listState.animateScrollToItem(1)
-                        guideFocusSignal += 1
-                    }
+                    guideOpen = true
                 } else {
                     onOpenAiTutor()
                 }
@@ -358,16 +380,7 @@ fun HomeScreen(
         )
     }
 
-    if (showEnableNotificationsSheet) {
-        com.ravikisan.platform.compose.ui.components.common.EnableNotificationsSheet(
-            appName = "Verner",
-            onDismiss = { showEnableNotificationsSheet = false },
-            onEnabled = {
-                showEnableNotificationsSheet = false
-                onOpenNotifications()
-            },
-        )
-    }
+
 }
 
 @Composable
@@ -581,7 +594,7 @@ private fun GuestHeader(
                             color = fg,
                         )
                         Text(
-                            text = "NEB notes, past papers & Veer AI",
+                            text = "NEB notes, past papers & Verner AI",
                             style = MaterialTheme.typography.labelSmall,
                             color = mutedFg,
                         )
@@ -1129,83 +1142,6 @@ private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> U
     }
 }
 
-// ── 6. Open for you ─────────────────────────────────────────────────────────
-
-@Composable
-private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
-    val palette = LocalRnPalette.current
-    val colors = MaterialTheme.colorScheme
-    val open = openSectionsFor(access)
-    Column {
-        RailHeading(
-            title = "Open for you",
-            subtitle = "Every section in your plan — ${open.size} open.",
-        )
-        Spacer(Modifier.height(12.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(open, key = { it.id }) { section ->
-                Column(
-                    modifier = Modifier
-                        .width(190.dp)
-                        .clip(RnShapes.xl)
-                        .background(palette.cardFill)
-                        .border(1.dp, palette.cardBorder, RnShapes.xl)
-                        .clickable { onOpenRoute(section.href) }
-                        .padding(14.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RnShapes.lg)
-                                .background(colors.primaryContainer)
-                                .padding(6.dp),
-                        ) {
-                            Icon(
-                                imageVector = section.icon,
-                                contentDescription = null,
-                                tint = colors.onPrimaryContainer,
-                                modifier = Modifier.size(14.dp),
-                            )
-                        }
-                        Icon(
-                            imageVector = Icons.Filled.Check,
-                            contentDescription = null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(12.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = section.title,
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = colors.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = section.description,
-                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                        color = colors.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = "Open →",
-                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
-                        color = colors.primary,
-                    )
-                }
-            }
-        }
-    }
-}
-
 // ── 7. Subject rail (home-sections.tsx card design) ─────────────────────────
 
 @Composable
@@ -1431,64 +1367,7 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
             ),
             color = colors.onSurface,
         )
-        // Deep-teal "Start a quiz" banner with balanced icon/text alignment
-        androidx.compose.material3.Surface(
-            onClick = { open("/quiz") },
-            shape = RoundedCornerShape(16.dp),
-            color = Color.Transparent,
-            shadowElevation = 2.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 76.dp),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(Color(0xFF0F766E), Color(0xFF0D9488)),
-                        ),
-                    )
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.20f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.PlayCircle,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(26.dp),
-                    )
-                }
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    Text(
-                        text = "Start a quiz",
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
-                    )
-                    Text(
-                        text = "Practise by subject and chapter",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.88f),
-                    )
-                }
-                Text(
-                    text = "›",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White,
-                )
-            }
-        }
+        QuizBanner(open)
         val tools = listOf(
             Triple("Review with Veer", Icons.Filled.AutoAwesome, "/chat"),
             Triple("Materials", Icons.Filled.School, "/resources"),
@@ -1556,6 +1435,68 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun QuizBanner(open: (String) -> Unit) {
+    // Deep-teal "Start a quiz" banner with balanced icon/text alignment
+    androidx.compose.material3.Surface(
+        onClick = { open("/quiz") },
+        shape = RoundedCornerShape(16.dp),
+        color = Color.Transparent,
+        shadowElevation = 2.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 76.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(Color(0xFF0F766E), Color(0xFF0D9488)),
+                    ),
+                )
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.20f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.PlayCircle,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = "Start a quiz",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = Color.White,
+                )
+                Text(
+                    text = "Practise by subject and chapter",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.88f),
+                )
+            }
+            Text(
+                text = "›",
+                style = MaterialTheme.typography.headlineSmall,
+                color = Color.White,
+            )
         }
     }
 }

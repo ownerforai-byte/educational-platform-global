@@ -107,7 +107,7 @@ object ExamHubContent {
             Step("Review the misses", "Log slow or wrong questions, then revisit those units in the planner."),
         ),
         resources = listOf(
-            Resource("Dedicated IOE Entrance Portal (Standalone App)", "Opens in a separate window with full sidebar, live search, 140-mark practice drill, and Veer AI numerical solver.", "/ioe.html", "Standalone App"),
+            Resource("Dedicated IOE Entrance Portal (Standalone App)", "Opens in a separate window with full sidebar, live search, 140-mark practice drill, and Verner AI numerical solver.", "/ioe.html", "Standalone App"),
             Resource("Engineering Disciplines & NEC License Portal", "Dedicated portal for BE Civil, Computer, Electrical, Mechanical disciplines and Nepal Engineering Council licensure prep.", "/engineering.html", "Standalone App"),
             Resource("Class 11 Mathematics", "The first-year mathematics hub and its chapter routes.", "/class-11-notes/mathematics", "Mathematics"),
             Resource("Class 12 Mathematics", "Second-year mathematics, organised by syllabus unit.", "/class-12-notes/mathematics", "Mathematics"),

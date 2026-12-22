@@ -1,16 +1,22 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -29,6 +35,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.ui.theme.RnShapes
@@ -278,6 +286,115 @@ private fun formatSubjectLabel(subject: String): String = when (subject.lowercas
     else -> subject.replace("-", " ").replaceFirstChar { it.uppercase() }
 }
 
+// ---------------------------------------------------------------------------
+// Formula classification + bordering (mirrors the website's formula-sheet
+// classification: equations cyan, definitions emerald, rules amber, notes
+// neutral). Pure helpers first, then the card composable.
+// ---------------------------------------------------------------------------
+
+private enum class FormulaKind { DISPLAY, EQUATION, DEFINITION, RULE, NOTE }
+
+private val MATH_COMMAND_HINT = Regex(
+    """\\(?:frac|dfrac|tfrac|sqrt|sum|int|prod|lim|ce|pu|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega|Delta|Omega|Sigma|Phi|Theta|Pi|Lambda|nabla|partial|hbar|ell|sin|cos|tan|cot|sec|csc|log|ln|exp|cdot|times|div|pm|mp|leq|geq|neq|approx|equiv|infty|rightarrow|leftarrow|Rightarrow|vec|hat|bar|dot|overline|underline|mathbb|mathrm|text|begin|end|left|right|binom|angle|perp|parallel|circ|degree|therefore)""",
+)
+private val MATH_SPAN_HINT = Regex("""\$\$[\s\S]+?\$\$|\$[^$\n]+?\$""")
+private val EQUATION_HINT = Regex("=[^=]")
+private val DEFINITION_HINT = Regex(
+    """\b(?:defined as|is defined|defined by|means|means that|refers to|called|defined to be)\b""",
+    RegexOption.IGNORE_CASE,
+)
+private val RULE_HINT = Regex(
+    """\b(?:law of|law is|rule is|rule:|condition|must|always|never|only if|if and only if|proportional to|varies (?:directly|inversely)|conservation|conserved|holds when|applies when|given by|is given by|states that)\b""",
+    RegexOption.IGNORE_CASE,
+)
+
+private fun classifyFormulaLine(line: String): FormulaKind {
+    if (line.startsWith("### ") || line.startsWith("## ") || line.startsWith("# ")) return FormulaKind.NOTE
+    val trimmed = line.trim()
+    if (trimmed.startsWith("$$") && trimmed.endsWith("$$") && trimmed.length > 4) return FormulaKind.DISPLAY
+    if (MATH_SPAN_HINT.containsMatchIn(line) || MATH_COMMAND_HINT.containsMatchIn(line)) return FormulaKind.EQUATION
+    if (DEFINITION_HINT.containsMatchIn(line)) return FormulaKind.DEFINITION
+    if (RULE_HINT.containsMatchIn(line) || EQUATION_HINT.containsMatchIn(line)) return FormulaKind.RULE
+    return FormulaKind.NOTE
+}
+
+/** Strip the cosmetic markdown that the plain-Text fallback would show raw. */
+private fun stripCosmeticMarkdown(line: String): String = line
+    .replace(Regex("""\*\*(.+?)\*\*""")) { it.groupValues[1] }
+    .replace(Regex("""(?<!\w)_(.+?)_(?!\w)""")) { it.groupValues[1] }
+    .replace(Regex("""^\s*[-*]\s+"""), "")
+    .trim()
+
+@Composable
+private fun FormulaBankLine(line: String) {
+    if (line.startsWith("### ") || line.startsWith("## ") || line.startsWith("# ")) {
+        Text(
+            text = line.removePrefix("### ").removePrefix("## ").removePrefix("# ").trim(),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        return
+    }
+    val kind = remember(line) { classifyFormulaLine(line) }
+    val accent: Color
+    val label: String
+    when (kind) {
+        FormulaKind.DISPLAY, FormulaKind.EQUATION -> {
+            accent = Color(0xFF0891B2) // cyan-600
+            label = if (kind == FormulaKind.DISPLAY) "FORMULA" else "EQUATION"
+        }
+        FormulaKind.DEFINITION -> {
+            accent = Color(0xFF059669) // emerald-600
+            label = "DEFINITION"
+        }
+        FormulaKind.RULE -> {
+            accent = Color(0xFFD97706) // amber-600
+            label = "RULE"
+        }
+        FormulaKind.NOTE -> {
+            accent = MaterialTheme.colorScheme.outline
+            label = "NOTE"
+        }
+    }
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, accent.copy(alpha = 0.35f), RnShapes.lg),
+        shape = RnShapes.lg,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.18f),
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(
+                    Modifier
+                        .width(4.dp)
+                        .height(14.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(accent),
+                )
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = accent,
+                )
+            }
+            if (kind == FormulaKind.NOTE) {
+                // Plain prose: strip bold/italic/bullet cosmetics the fallback
+                // would otherwise show as literal asterisks.
+                Text(
+                    text = stripCosmeticMarkdown(line),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            } else {
+                MathText(line, modifier = Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
 @Composable
 fun ManifestBankScreen(
     kind: BankKind,
@@ -316,17 +433,7 @@ fun ManifestBankScreen(
                 if (state.fromCache) ProgressOfflineBanner()
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.lines) { line ->
-                        if (line.startsWith("### ")) {
-                            Text(
-                                text = line.removePrefix("### ").trim(),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                        } else {
-                            MathText(line, modifier = Modifier.fillMaxWidth())
-                        }
+                        FormulaBankLine(line)
                     }
                     item { OutlinedButton(onClick = viewModel::closeDetail) { Text("Back to bank") } }
                 }

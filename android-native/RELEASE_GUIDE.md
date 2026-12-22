@@ -182,7 +182,7 @@ Recommended 2–5 screenshots per device type, highlighting:
 1. Login / onboarding flow
 2. Class notes reader (theory + formulas)
 3. Mock exam or practice quiz
-4. Veer AI tutor chat
+4. Verner AI tutor chat
 5. Offline capability / progress tracking
 
 #### 6.2 Graphics
@@ -208,7 +208,7 @@ Features:
 • 696 syllabus topics with theory, formulas, and worked examples
 • Past year questions (PYQs) from NEB entrance exams
 • Mock exams with real OMR and scoring
-• Veer AI tutor — instant help on any topic
+• Verner AI tutor — instant help on any topic
 • Study planner with smart recommendations
 • Offline access — download notes to study anywhere
 • Progress tracking and analytics

@@ -81,7 +81,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("ad-p-table", "Ad P Table", "The 118-element Ad P table and CEE entrance hub..", "/ad-p-table", PLUS, Icons.Filled.TableChart),
     NavSection("labs-3d", "3D Labs & Videos", "Interactive labs across physics, chemistry, biology and math..", "/lab", PLUS, Icons.Filled.Science),
     NavSection("ai-quiz", "AI Quiz", "Adaptive quizzes..", "/ai-quiz", PLUS, Icons.Filled.Quiz),
-    NavSection("veer-chat", "Veer AI Chat", "Study, Nepali, and Grammar consoles.", "/chat", PLUS, Icons.Filled.SmartToy),
+    NavSection("veer-chat", "Verner AI Chat", "Study, Nepali, and Grammar consoles.", "/chat", PLUS, Icons.Filled.SmartToy),
     NavSection("veer-studio", "Veer Studio", "Math, diagrams, deep-dive, search, and the tutor console..", "/ai", PLUS, Icons.Filled.AutoAwesome),
     NavSection("community-feed", "Community", "The public study board — ask, answer, and read bot replies.", "/ai/community", GUEST, Icons.Filled.Forum),
     NavSection("veer-math", "Veer Math Solver", "Step-by-step calculus, algebra and formula derivations solver.", "/ai/math", PLUS, Icons.Filled.Calculate),
@@ -261,11 +261,7 @@ fun spotlightsFor(level: StudyAccessLevel): List<Spotlight> = when (level) {
         Spotlight("CEE & Board exams", "CEE track and the board exam suite.", "/exam-countdown", Icons.Filled.Event),
         Spotlight("Derivations & Theorems", "Full step-by-step proofs with diagrams.", "/derivations", Icons.Filled.Functions),
     )
-    OWNER -> listOf(
-        Spotlight("Study overview", "Everything in one place.", "/dashboard", Icons.Filled.SpaceDashboard),
-        Spotlight("Account tools", "Manage plans and access.", "/profile", Icons.Filled.Groups),
-        Spotlight("Section settings", "What each plan includes.", "/settings", Icons.Filled.Settings),
-    )
+    OWNER -> emptyList()
 }
 
 /** Website `NEXT_RUNG` — the "Want more?" teaser target. */

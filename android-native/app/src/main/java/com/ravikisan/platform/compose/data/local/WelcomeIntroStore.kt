@@ -5,7 +5,7 @@ import android.content.Context
 /**
  * Device-local "has seen the welcome intro" flag for the native auth entry
  * (`WelcomeScreen`, route `auth`). The first time a student opens sign-in in
- * the app they get the short three-page intro (study library, Veer AI help,
+ * the app they get the short three-page intro (study library, Verner AI help,
  * studying together) before the sign-in card; after finishing or skipping
  * it once, later visits go straight to the sign-in choices. Same private
  * SharedPreferences pattern as [BookmarkStore] — no account data, no PII.

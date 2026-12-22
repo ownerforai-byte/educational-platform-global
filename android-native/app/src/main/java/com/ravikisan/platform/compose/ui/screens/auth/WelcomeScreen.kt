@@ -113,10 +113,10 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     ),
     WelcomeIntroPage(
         step = "02",
-        badge = "Ask Veer AI",
+        badge = "Ask Verner AI",
         title = "Get instant help mid-topic",
         subtitle = "Step-by-step explanations & writing aid",
-        body = "Open Veer AI from any chapter for step-by-step solutions, concept trees, and instant answers without leaving your notes.",
+        body = "Open Verner AI from any chapter for step-by-step solutions, concept trees, and instant answers without leaving your notes.",
         icon = Icons.Filled.Psychology,
         palette = WelcomePagePalette(
             bg = Color(0xFF0E2926),
@@ -137,7 +137,7 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         badge = "Built for learning",
         title = "Fix weak spots with peers",
         subtitle = "Mistake Bank, streaks & referral sparks",
-        body = "Track weak topics, stay consistent with streaks, and refer a friend to get 100 sparks each for Veer AI and tier content.",
+        body = "Track weak topics, stay consistent with streaks, and refer a friend to get 100 sparks each for Verner AI and tier content.",
         icon = Icons.Filled.Groups,
         palette = WelcomePagePalette(
             bg = Color(0xFF231736),
@@ -150,7 +150,7 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         highlights = listOf(
             WelcomeIntroHighlight(Icons.Filled.Replay, "Auto-saved weak spots & 5-minute sprints"),
             WelcomeIntroHighlight(Icons.Filled.CalendarMonth, "Exam countdowns & personal study goals"),
-            WelcomeIntroHighlight(Icons.Filled.LocalFireDepartment, "Refer a friend & get 100 sparks for Veer AI and content"),
+            WelcomeIntroHighlight(Icons.Filled.LocalFireDepartment, "Refer a friend & get 100 sparks for Verner AI and content"),
         ),
     ),
 )

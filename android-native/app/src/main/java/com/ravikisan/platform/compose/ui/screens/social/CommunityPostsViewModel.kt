@@ -60,7 +60,7 @@ private val VEER_MENTION_REGEX = Regex("""(?:^|[^\w@])@(?:community-bot|veer(?:[
 /**
  * Community post lists with stale-while-revalidate per-tab caching, full
  * Like / Comment / Share / Save interactions, threaded replies, @mentions,
- * all-tier posting, and automatic polling for @Veer AI's friendly reply.
+ * all-tier posting, and automatic polling for @Verner AI's friendly reply.
  */
 @HiltViewModel
 class CommunityPostsViewModel @Inject constructor(
@@ -328,7 +328,7 @@ class CommunityPostsViewModel @Inject constructor(
                 s.copy(
                     creatingPost = false,
                     posts = if (s.tab == PostsTab.SAVED || s.tab == PostsTab.NATURE) s.posts else listOf(created) + s.posts.filterNot { it.id == created.id },
-                    actionMessage = if (expectVeerReply) "Posted! Veer AI is replying shortly…" else "Post published!",
+                    actionMessage = if (expectVeerReply) "Posted! Verner AI is replying shortly…" else "Post published!",
                 )
             }
             onSuccess()

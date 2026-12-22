@@ -1,0 +1,70 @@
+package com.ravikisan.platform.compose.data.fcm
+
+import android.content.Context
+import com.ravikisan.platform.compose.data.session.SessionManager
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
+
+internal data class InboxEntry(
+    val key: String, val title: String, val body: String, val group: String,
+    val time: Long, val unread: Boolean,
+)
+
+internal fun alertGroup(kind: String): String = when {
+    "chat" in kind || "message" in kind || "social" in kind || "community_activity" in kind -> "Social"
+    "quiz" in kind || "achievement" in kind || "award" in kind -> "Awards"
+    "remind" in kind || "streak" in kind || "weekly" in kind -> "Reminders"
+    else -> "Updates"
+}
+
+// Use the existing encrypted account store. Sign-out clears the on-device history.
+internal object DeviceInbox {
+    private val changes = MutableStateFlow(0L)
+    val revision = changes.asStateFlow()
+
+    @Synchronized
+    fun entries(context: Context, owner: String?): List<InboxEntry> {
+        if (owner == null) return emptyList()
+        return runCatching {
+            val rows = JSONArray(SessionManager(context).inboxData(owner))
+            List(rows.length()) { index ->
+                val row = rows.getJSONObject(index)
+                InboxEntry(row.getString("id"), row.getString("title"), row.getString("body"),
+                    row.getString("group"), row.getLong("time"), row.getBoolean("unread"))
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    @Synchronized
+    fun record(context: Context, kind: String, title: String, body: String) {
+        runCatching {
+            val session = SessionManager(context)
+            val owner = session.getUser()?.id ?: return
+            if (!session.isSignedIn) return
+            val rows = entries(context, owner)
+            val now = System.currentTimeMillis()
+            val item = InboxEntry("device-" + java.util.UUID.randomUUID(), title.take(160), body.take(512),
+                alertGroup(kind), now, true)
+            if (rows.any { now - it.time in 0..30000L && it.title == item.title && it.body == item.body }) return
+            save(session, owner, listOf(item) + rows.take(99))
+        }
+    }
+
+    @Synchronized
+    fun read(context: Context, owner: String, keys: Set<String>) {
+        val rows = entries(context, owner)
+        save(SessionManager(context), owner, rows.map { if (it.key in keys) it.copy(unread = false) else it })
+    }
+
+    private fun save(session: SessionManager, owner: String, rows: List<InboxEntry>) {
+        val data = JSONArray()
+        rows.forEach {
+            data.put(JSONObject().put("id", it.key).put("title", it.title).put("body", it.body)
+                .put("group", it.group).put("time", it.time).put("unread", it.unread))
+        }
+        session.saveInbox(owner, data.toString())
+        changes.value++
+    }
+}

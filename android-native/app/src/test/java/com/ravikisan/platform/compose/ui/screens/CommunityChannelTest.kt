@@ -8,7 +8,7 @@ import org.junit.Test
 
 class CommunityChannelTest {
     @Test fun channelsUsePublisherIdentityAndPreserveSavedPosts() {
-        val student = CommunityFeedPostDto(id = "a", author = CommunityAuthorDto(id = "student", fullName = "Veer AI"))
+        val student = CommunityFeedPostDto(id = "a", author = CommunityAuthorDto(id = "student", fullName = "Verner AI"))
         val nature = CommunityFeedPostDto(id = "b", author = CommunityAuthorDto(id = "rn-study-assistant"))
         val page = listOf(student, nature)
         assertEquals(listOf(student), PostsTab.FEED.visible(page))

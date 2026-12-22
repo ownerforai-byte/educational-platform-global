@@ -112,6 +112,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun onFieldChange(field: String, value: String) {
+        if (_state.value.saving) return
         val form = _state.value.form
         val next = when (field) {
             "fullName" -> form.copy(fullName = value)
@@ -127,6 +128,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun onExtrasChange(key: String, value: String) {
+        if (_state.value.saving) return
         val e = _state.value.form.extras
         val next = when (key) {
             "occupation" -> e.copy(occupation = value)

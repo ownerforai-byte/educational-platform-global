@@ -7,8 +7,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -224,14 +221,6 @@ class HomeGuideViewModel @Inject constructor(
     }
 }
 
-private val HOME_GUIDE_CHIPS = listOf(
-    "Where are Settings & Themes?",
-    "How do I use Formula Sheets?",
-    "How do Referrals & Sparks work?",
-    "What resources & labs are here?",
-    "Where are My Notes & Calendar?",
-)
-
 /**
  * Platform Guide assistant widget shown ONLY on Home for Public (GUEST) and
  * Member tiers. Powered by NVIDIA NIM via `POST /api/ai/home-guide` without
@@ -305,7 +294,7 @@ fun HomeGuideWidget(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Helper (not official Veer AI) · Ask anything or find settings",
+                        text = "Helper (not official Verner AI) · Ask anything or find settings",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -376,32 +365,6 @@ fun HomeGuideWidget(
                                 }
                             }
                         }
-                    }
-                }
-            }
-
-            // Quick-ask chips
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                HOME_GUIDE_CHIPS.forEach { chip ->
-                    Surface(
-                        shape = CircleShape,
-                        color = tealStart.copy(alpha = 0.08f),
-                        border = BorderStroke(1.dp, tealStart.copy(alpha = 0.25f)),
-                        modifier = Modifier.clickable(enabled = !state.loading) {
-                            viewModel.ask(chip, audience = audience)
-                        },
-                    ) {
-                        Text(
-                            text = chip,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = tealEnd,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                        )
                     }
                 }
             }

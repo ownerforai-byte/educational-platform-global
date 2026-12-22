@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 
 /**
- * /users — "Find students" screen (Wave 3 cluster E), mirroring
- * app/(app)/users/page.tsx. Search by name or @username; each result opens the
+ * /users — "Community profiles" screen (Wave 3 cluster E), mirroring
+ * app/(app)/users/page.tsx. Name or /username; each result opens the
  * public profile path (resolved by the navigation callback).
  */
 @Composable
@@ -56,12 +56,12 @@ fun UsersScreen(
                 .widthIn(max = 512.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Find students", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            Text("Community profiles", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = { viewModel.onQueryChange(it) },
-                    placeholder = { Text("Search by name or @username") },
+                    placeholder = { Text("Name or /username") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { if (!state.loading) viewModel.search() }),
@@ -73,7 +73,7 @@ fun UsersScreen(
             if (!state.signedIn) {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Sign in to find students.", style = MaterialTheme.typography.bodyMedium)
+                        Text("Sign in to search profiles.", style = MaterialTheme.typography.bodyMedium)
                         Button(onClick = onOpenAuth) { Text("Sign In") }
                     }
                 }

@@ -44,13 +44,13 @@ class UsersViewModel @Inject constructor(
     }
 
     fun search() {
-        val q = _state.value.query.trim().removePrefix("@").trim()
+        val q = _state.value.query.trim().removePrefix("/").removePrefix("@").trim()
         if (q.length < 2) {
             _state.value = _state.value.copy(error = "Enter at least 2 characters to search")
             return
         }
         if (!session.isSignedIn) {
-            _state.value = _state.value.copy(signedIn = false, error = "Sign in to find students.")
+            _state.value = _state.value.copy(signedIn = false, error = "Sign in to search profiles.")
             return
         }
         _state.value = _state.value.copy(loading = true, error = null, signedIn = true)

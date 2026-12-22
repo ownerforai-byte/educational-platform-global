@@ -52,7 +52,25 @@ val devWebRoot: String? = run {
         ?.takeIf { it.isNotEmpty() }
 }
 
+// Mirror published files under their URL paths. Never package private backend data.
+val bundledLibrary = tasks.register<Sync>("bundleLocalStudyLibrary") {
+    into(layout.buildDirectory.dir("generated/studyAssets"))
+    from(rootProject.file("../frontend/public")) {
+        include("avatars/**", "brand/**", "community/**", "css/**", "docs/**",
+            "materials/**", "pdfs/**", "resources/**")
+        exclude("**/*.md", "**/*.csv")
+        into("site")
+    }
+    from(rootProject.file("../content/practice/exams")) {
+        include("*.json")
+        exclude("manifest.json")
+        into("mobile/practice/exams")
+    }
+}
+tasks.named("preBuild").configure { dependsOn(bundledLibrary) }
+
 android {
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/studyAssets"))
     namespace = "com.ravikisan.platform.compose"
     compileSdk = 36
 
@@ -60,8 +78,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 75
-        versionName = "1.0.016"
+        versionCode = 76
+        versionName = "1.0.017"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }

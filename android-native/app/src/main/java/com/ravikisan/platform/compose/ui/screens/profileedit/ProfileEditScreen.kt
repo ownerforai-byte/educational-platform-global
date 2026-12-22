@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,6 +31,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.ravikisan.platform.compose.ui.components.common.DiscardChangesDialog
+import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -71,9 +74,24 @@ fun ProfileEditScreen(
         viewModel.uploadImage(ProfileImageKind.COVER, uri, context.contentResolver)
     }
     val mediaBusy = state.uploadingKind != null || state.saving
+    var discard by remember { mutableStateOf<Boolean?>(null) }
+    androidx.activity.compose.BackHandler(enabled = state.dirty || mediaBusy) {
+        if (!mediaBusy) discard = true
+    }
+    discard?.let { leave ->
+        DiscardChangesDialog({ discard = null }) {
+            discard = null
+            viewModel.cancel()
+            context.showEditFeedback("Changes discarded")
+            if (leave) onBack()
+        }
+    }
+    androidx.compose.runtime.LaunchedEffect(state.message) {
+        state.message?.takeUnless { it == "Profile saved." }?.let { context.showEditFeedback(it) }
+    }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp),
         contentPadding = PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -180,13 +198,19 @@ fun ProfileEditScreen(
         }
 
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = { viewModel.save { path -> onNavigatePath(path) } },
-                    enabled = state.dirty && !state.saving && !mediaBusy,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { viewModel.save { path ->
+                        context.showEditFeedback("Profile saved")
+                        onNavigatePath(path)
+                    } },
+                    enabled = state.dirty && !mediaBusy,
                 ) { Text(if (state.saving) "Saving…" else "Save changes") }
-                OutlinedButton(onClick = { viewModel.cancel() }, enabled = state.dirty && !state.saving && !mediaBusy) { Text("Cancel") }
-                OutlinedButton(onClick = onBack) { Text("Back to Info hub") }
+                OutlinedButton(
+                    modifier = Modifier.fillMaxWidth(), enabled = !mediaBusy,
+                    onClick = { if (state.dirty) discard = false else onBack() },
+                ) { Text(if (state.dirty) "Discard changes" else "Back") }
             }
         }
         state.message?.let { msg -> item { Text(msg, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) } }

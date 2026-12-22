@@ -424,7 +424,7 @@ fun AiModeConsoleScreen(
         )
 
     Column(Modifier.fillMaxSize()) {
-        // Web TutorConsole header: gradient logo + "VEER AI" + console title.
+        // Web TutorConsole header: gradient logo + "Verner AI" + console title.
         Row(
             Modifier
                 .fillMaxWidth()
@@ -451,7 +451,7 @@ fun AiModeConsoleScreen(
                 )
             }
             Text(
-                "VEER AI",
+                "Verner AI",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
                 letterSpacing = 0.08.em,

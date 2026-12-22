@@ -24,7 +24,9 @@ data class StudyMessage(val mine: Boolean, val text: String, val at: Long, val c
 data class ConnectionAction(
     val action: String, val id: String? = null, val code: String? = null,
     val title: String? = null, val text: String? = null, val challenge: Boolean = false,
+    val category: String? = null, val priority: String? = null,
+    val details: String? = null, val image: String? = null,
 )
 
 @Serializable
-data class ConnectionResult(val id: String)
+data class ConnectionResult(val id: String, val forwarded: Boolean? = null)

@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +13,18 @@ data class LiveConnectionState(
     val transportLabel: String = "Online",
     /** Increments every time the device transitions Offline -> Online. */
     val reconnectEpoch: Int = 0,
-)
+    val awaitingValidation: Boolean = false,
+) {
+    fun update(available: Boolean, validated: Boolean, transport: String): LiveConnectionState {
+        val online = available && validated
+        return LiveConnectionState(
+            isOnline = online,
+            transportLabel = if (online) transport else "Offline",
+            reconnectEpoch = if (!isOnline && online) reconnectEpoch + 1 else reconnectEpoch,
+            awaitingValidation = available && !online,
+        )
+    }
+}
 
 /**
  * Real-time OS connectivity observer backed by `ConnectivityManager.NetworkCallback`.
@@ -32,55 +42,31 @@ object LiveConnectionObserver {
         val cm = context.applicationContext.getSystemService(ConnectivityManager::class.java) ?: return
         manager = cm
         started = true
-        _state.value = readCurrentState(cm, previousOnline = true, currentEpoch = 0)
-
-        val request = NetworkRequest.Builder()
-            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-            .build()
+        refresh()
 
         runCatching {
-            cm.registerNetworkCallback(
-                request,
-                object : ConnectivityManager.NetworkCallback() {
-                    override fun onAvailable(network: Network) {
-                        val prev = _state.value
-                        _state.value = readCurrentState(cm, prev.isOnline, prev.reconnectEpoch)
-                    }
-
-                    override fun onLost(network: Network) {
-                        val prev = _state.value
-                        _state.value = readCurrentState(cm, prev.isOnline, prev.reconnectEpoch)
-                    }
-
-                    override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-                        val prev = _state.value
-                        _state.value = readCurrentState(cm, prev.isOnline, prev.reconnectEpoch)
-                    }
-                },
-            )
-        }
+            cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) = refresh()
+                override fun onLost(network: Network) = refresh()
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) = refresh()
+            })
+        }.onFailure { started = false }
+        refresh()
     }
 
-    private fun readCurrentState(
-        cm: ConnectivityManager,
-        previousOnline: Boolean,
-        currentEpoch: Int,
-    ): LiveConnectionState {
+    @Synchronized
+    fun refresh() {
+        val cm = manager ?: return
         val active = cm.activeNetwork
         val caps = active?.let { cm.getNetworkCapabilities(it) }
-        val online = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        val available = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        val validated = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
         val label = when {
-            !online -> "Offline"
             caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "Wi-Fi"
             caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "Mobile"
             caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true -> "Ethernet"
             else -> "Online"
         }
-        val nextEpoch = if (!previousOnline && online) currentEpoch + 1 else currentEpoch
-        return LiveConnectionState(
-            isOnline = online,
-            transportLabel = label,
-            reconnectEpoch = nextEpoch,
-        )
+        _state.value = _state.value.update(available, validated, label)
     }
 }

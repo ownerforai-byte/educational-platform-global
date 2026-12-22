@@ -105,7 +105,7 @@ object AppNotificationHelper {
             notificationId = 4102,
             kind = "welcome",
             title = "Welcome to Verner!",
-            body = "Hi$nameSuffix, your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
+            body = "Hi$nameSuffix, your account is ready. Explore NEB notes, PYQs, labs, and Verner AI.",
         )
     }
 
@@ -165,7 +165,7 @@ object AppNotificationHelper {
                 id = 4103,
                 kind = "plan_upgrade",
                 title = "Upgrade your plan",
-                body = "Upgrade your plan and improve your access to notes, labs, and Veer AI.",
+                body = "Upgrade your plan and improve your access to notes, labs, and Verner AI.",
                 navigateTo = "/plans",
                 channelId = RnApp.CHANNEL_FEATURES,
                 highPriority = true,
@@ -204,6 +204,7 @@ object AppNotificationHelper {
         priority: Int,
     ) {
         val appContext = context.applicationContext
+        DeviceInbox.record(appContext, kind, title, body)
         val intent = Intent(appContext, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_KIND, kind)
@@ -241,8 +242,8 @@ object AppNotificationHelper {
         PostLoginNotificationSpec(
             id = 4104,
             kind = "feature_ai_veer",
-            title = "Veer AI is ready",
-            body = "Ask doubts, solve math, and build diagrams with Veer AI.",
+            title = "Verner AI is ready",
+            body = "Ask doubts, solve math, and build diagrams with Verner AI.",
             navigateTo = "/ai",
             channelId = RnApp.CHANNEL_FEATURES,
         ),

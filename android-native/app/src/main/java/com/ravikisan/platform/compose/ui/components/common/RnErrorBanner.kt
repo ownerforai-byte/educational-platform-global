@@ -33,14 +33,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.runtime.*
+import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -62,19 +59,63 @@ private val ErrorPillBorder = Color.White.copy(alpha = 0.34f)
 fun GlobalErrorBanner(
     onOpenDownloads: () -> Unit,
     onRetry: () -> Unit,
-    onSignIn: () -> Unit,
+
     modifier: Modifier = Modifier,
 ) {
     val conn by LiveConnectionObserver.state.collectAsState()
     val errorEvent by AppErrorBus.currentError.collectAsState()
-    val haptic = LocalHapticFeedback.current
-
+    var epoch by remember { mutableIntStateOf(conn.reconnectEpoch) }
+    var recovered by remember { mutableStateOf(false) }
+    var retrying by remember { mutableStateOf(false) }
+    LaunchedEffect(conn.isOnline, conn.reconnectEpoch) {
+        recovered = false
+        if (conn.isOnline && epoch != conn.reconnectEpoch) {
+            epoch = conn.reconnectEpoch
+            retrying = false
+            AppErrorBus.clearTransientOnSuccess()
+            recovered = true
+            onRetry()
+            delay(2500)
+            recovered = false
+        }
+    }
+    LaunchedEffect(conn.awaitingValidation) {
+        if (conn.awaitingValidation) retrying = true
+    }
+    LaunchedEffect(retrying) {
+        if (retrying) {
+            LiveConnectionObserver.refresh()
+            delay(1400)
+            LiveConnectionObserver.refresh()
+            retrying = false
+        }
+    }
     val showOffline = !conn.isOnline
-    val activeError = errorEvent
-    val visible = showOffline || activeError != null
-
-    val title = if (showOffline) "No internet connection" else activeError?.title.orEmpty()
-    val isAuthError = !showOffline && activeError?.kind == AppErrorKind.SESSION_EXPIRED
+    val rawError = errorEvent
+    // Owner request 2026-12-14: "Session expired" no longer uses the sticky
+    // red bar with buttons. It is a small toast that disappears after 2 s.
+    val sessionExpired = !showOffline && rawError?.kind == AppErrorKind.SESSION_EXPIRED
+    LaunchedEffect(rawError) {
+        if (sessionExpired) {
+            delay(2000)
+            if (AppErrorBus.currentError.value?.timestampMs == rawError?.timestampMs) AppErrorBus.clear()
+        }
+    }
+    val activeError = if (sessionExpired) null else rawError
+    val checking = retrying && showOffline
+    val restored = recovered && activeError == null && !showOffline && !sessionExpired
+    val visible = showOffline || activeError != null || checking || restored
+    val title = when {
+        restored -> "Back online"
+        checking -> "Reconnecting…"
+        showOffline -> "No internet connection"
+        else -> activeError?.title.orEmpty()
+    }
+    val color = when {
+        restored -> Color(0xFF087C50)
+        checking -> Color(0xFF096C88)
+        else -> ErrorBannerRed
+    }
 
     AnimatedVisibility(
         visible = visible,
@@ -85,7 +126,7 @@ fun GlobalErrorBanner(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(ErrorBannerRed)
+                .background(color)
                 .statusBarsPadding()
                 .padding(horizontal = 12.dp, vertical = 9.dp),
         ) {
@@ -95,7 +136,12 @@ fun GlobalErrorBanner(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = if (showOffline) Icons.Rounded.WifiOff else Icons.Rounded.ErrorOutline,
+                    imageVector = when {
+                        restored -> Icons.Rounded.Check
+                        checking -> Icons.Rounded.Refresh
+                        showOffline -> Icons.Rounded.WifiOff
+                        else -> Icons.Rounded.ErrorOutline
+                    },
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(18.dp),
@@ -113,13 +159,13 @@ fun GlobalErrorBanner(
                     modifier = Modifier.weight(1f),
                 )
 
+                if (restored || checking) return@Row
                 // Secondary action pill: "Downloads"
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = ErrorPillFill,
                     border = BorderStroke(1.dp, ErrorPillBorder),
                     modifier = Modifier.clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenDownloads()
                     },
                 ) {
@@ -144,16 +190,14 @@ fun GlobalErrorBanner(
                     }
                 }
 
-                // Primary action pill: "Retry" (or "Sign in" for 401)
+                // Primary action pill: "Retry"
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = ErrorPillFill,
                     border = BorderStroke(1.dp, ErrorPillBorder),
                     modifier = Modifier.clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        if (isAuthError) {
-                            AppErrorBus.clear()
-                            onSignIn()
+                        if (showOffline) {
+                            retrying = true
                         } else {
                             AppErrorBus.triggerRetry()
                             onRetry()
@@ -165,16 +209,14 @@ fun GlobalErrorBanner(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        if (!isAuthError) {
-                            Icon(
-                                imageVector = Icons.Rounded.Refresh,
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(14.dp),
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(14.dp),
+                        )
                         Text(
-                            text = if (isAuthError) "Sign in" else "Retry",
+                            text = "Retry",
                             color = Color.White,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
@@ -191,6 +233,50 @@ fun GlobalErrorBanner(
                         modifier = Modifier
                             .size(18.dp)
                             .clickable { AppErrorBus.clear() },
+                    )
+                }
+            }
+        }
+    }
+
+    // The session-expired notice: a quiet red toast over the content that
+    // leaves after 2 s (no buttons, no bar, nothing to dismiss).
+    AnimatedVisibility(
+        visible = sessionExpired,
+        enter = fadeIn(),
+        exit = fadeOut(),
+        modifier = modifier,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = ErrorBannerRed,
+                shadowElevation = 4.dp,
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.ErrorOutline,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = rawError?.title ?: "Session expired",
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
                     )
                 }
             }

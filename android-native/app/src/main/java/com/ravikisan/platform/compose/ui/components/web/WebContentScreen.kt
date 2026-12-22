@@ -10,6 +10,7 @@ import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import com.ravikisan.platform.compose.core.network.siteResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -370,6 +371,19 @@ fun WebContentScreen(
     val context = LocalContext.current
     val normalizedPath = if (path.startsWith("/")) path else "/$path"
     val fullUrl = "$WEB_ORIGIN$normalizedPath"
+    val localPdf = remember(fullUrl) {
+        val link = Uri.parse(fullUrl)
+        val src = if (link.path == "/pdfs/read") link.getQueryParameter("src") else normalizedPath
+        val relative = src?.removePrefix(WEB_ORIGIN)
+        relative?.takeIf {
+            it.startsWith("/") && it.substringBefore('?').endsWith(".pdf", true) &&
+                com.ravikisan.platform.compose.core.network.installedSitePath(it) != null
+        }
+    }
+    if (localPdf != null) {
+        BookPdfReader("$WEB_ORIGIN$localPdf", title, Modifier.fillMaxSize())
+        return
+    }
 
     val scope = rememberCoroutineScope()
     var progress by remember { mutableIntStateOf(0) }
@@ -774,6 +788,9 @@ private fun WebsiteWebView(
                     }
                 }
                 webViewClient = object : WebViewClient() {
+                    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                        ctx.assets.siteResponse(request)
+
                     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                         onPageStarted()
                     }
@@ -939,17 +956,15 @@ fun EmbeddedWebsiteContent(
     }
 }
 
-private val DRIVE_FILE_VIEW_REGEX =
-    Regex("""https?://drive\.google\.com/file/d/([A-Za-z0-9_-]+)/(?:view|edit)(?:\?.*)?$""")
-
-/** Normalizes Drive `/view` or `/edit` links into embeddable `/preview` URLs for direct streaming. */
 internal fun normalizeDirectStreamUrl(raw: String): String {
-    val trimmed = raw.trim()
-    val driveMatch = DRIVE_FILE_VIEW_REGEX.matchEntire(trimmed)
-    if (driveMatch != null) {
-        return "https://drive.google.com/file/d/${driveMatch.groupValues[1]}/preview"
-    }
-    return trimmed
+    val link = raw.trim()
+    val uri = runCatching { java.net.URI(link) }.getOrNull() ?: return link
+    if (uri.host?.lowercase() !in setOf("drive.google.com", "docs.google.com")) return link
+    val id = Regex("/file/(?:u/[0-9]+/)?d/([A-Za-z0-9_-]+)(?:/.*)?").matchEntire(uri.path)?.groupValues?.get(1)
+        ?: if (uri.path in setOf("/open", "/uc")) Regex("(?:^|&)id=([A-Za-z0-9_-]+)(?:&|$)")
+            .find(uri.rawQuery.orEmpty())?.groupValues?.get(1) else null
+    val key = uri.rawQuery?.split("&")?.firstOrNull { it.startsWith("resourcekey=") }
+    return if (id == null) link else "https://drive.google.com/file/d/$id/preview" + (key?.let { "?$it" } ?: "")
 }
 
 /**
@@ -964,12 +979,23 @@ fun DirectStreamWebBlock(
     title: String,
     modifier: Modifier = Modifier,
 ) {
-    val normalized = remember(url) { normalizeDirectStreamUrl(url) }
+    val normalized = remember(url) {
+        val link = url.trim()
+        normalizeDirectStreamUrl(if (link.startsWith("$WEB_ORIGIN/")) link.removePrefix(WEB_ORIGIN) else link)
+    }
+    if (normalized.startsWith("//") || (!normalized.startsWith("/") && !normalized.startsWith("https://"))) {
+        androidx.compose.material3.Text("This book needs a secure link.")
+        return
+    }
     if (normalized.startsWith("/")) {
-        val lower = normalized.lowercase()
+        val lower = normalized.substringBefore('?').lowercase()
+        if (lower.endsWith(".pdf")) {
+            BookPdfReader("$WEB_ORIGIN$normalized", title, modifier)
+            return
+        }
         val isSitePdf =
             !lower.startsWith("/pdfs/read") &&
-                !lower.endsWith(".docx") &&
+                !lower.endsWith(".docx") && !lower.endsWith(".html") &&
                 (lower.endsWith(".pdf") ||
                     lower.startsWith("/pdfs/") ||
                     lower.startsWith("/materials/") ||
@@ -987,7 +1013,11 @@ fun DirectStreamWebBlock(
         return
     }
 
-    val context = LocalContext.current
+    var pdf by remember(normalized) { mutableStateOf(normalized.takeIf { Uri.parse(it).path?.endsWith(".pdf", true) == true }) }
+    pdf?.let {
+        BookPdfReader(it, title, modifier)
+        return
+    }
     var progress by remember { mutableIntStateOf(0) }
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -1026,9 +1056,12 @@ fun DirectStreamWebBlock(
                         allowFileAccess = false
                         allowContentAccess = false
                     }
-                    setDownloadListener { downloadUrl, _, _, _, _ ->
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)))
+                    setDownloadListener { downloadUrl, _, _, mime, _ ->
+                        isLoading = false
+                        if (mime.equals("application/pdf", true) && downloadUrl.startsWith("https://")) {
+                            pdf = downloadUrl
+                        } else {
+                            errorMessage = "This source does not offer a preview. Use Open to view the original."
                         }
                     }
                     // Scroll hand-off. A WebView is an Android view: it swallows
@@ -1061,6 +1094,9 @@ fun DirectStreamWebBlock(
                         }
                     }
                     webViewClient = object : WebViewClient() {
+                        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                            ctx.assets.siteResponse(request)
+
                         override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                             isLoading = true
                             errorMessage = null

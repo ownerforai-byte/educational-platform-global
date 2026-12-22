@@ -52,8 +52,32 @@ fun areAppNotificationsEnabled(context: Context): Boolean {
     }
 }
 
+/**
+ * First open the OS permission prompt (Android 13+ allows it while it has not
+ * been answered twice); when the OS no longer shows it, fall back to the
+ * app's notification settings page.
+ */
+fun openAppNotificationSettings(activity: android.app.Activity) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(
+            activity,
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) != PackageManager.PERMISSION_GRANTED
+    ) {
+        runCatching {
+            androidx.core.app.ActivityCompat.requestPermissions(
+                activity,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                0,
+            )
+            return
+        }
+    }
+    openNotificationSettingsPage(activity)
+}
+
 /** Opens the real Android OS notification settings screen for this app. */
-fun openAppNotificationSettings(context: Context) {
+fun openNotificationSettingsPage(context: Context) {
     val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -156,7 +180,8 @@ fun EnableNotificationsSheet(
                 Button(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        openAppNotificationSettings(context)
+                        (context as? android.app.Activity)?.let { openAppNotificationSettings(it) }
+                            ?: openNotificationSettingsPage(context)
                     },
                     shape = RoundedCornerShape(14.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),

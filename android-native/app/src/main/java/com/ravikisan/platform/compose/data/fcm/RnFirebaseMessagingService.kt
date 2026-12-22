@@ -32,9 +32,12 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
+    private var receivedKind: String? = null
+
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
         val kind = data["kind"]
+        receivedKind = kind
 
         when (kind) {
             "welcome", "account_created" -> showWelcomeNotification(message, data)
@@ -44,7 +47,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
                 data = data,
                 kind = "plan_upgrade",
                 defaultTitle = "Upgrade your plan",
-                defaultBody = "Upgrade your plan and improve your access to notes, labs, and Veer AI.",
+                defaultBody = "Upgrade your plan and improve your access to notes, labs, and Verner AI.",
                 defaultRoute = "/plans",
                 priority = NotificationCompat.PRIORITY_HIGH,
             )
@@ -52,8 +55,8 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
                 message = message,
                 data = data,
                 kind = "feature_ai_veer",
-                defaultTitle = "Veer AI is ready",
-                defaultBody = "Ask doubts, solve math, and build diagrams with Veer AI.",
+                defaultTitle = "Verner AI is ready",
+                defaultBody = "Ask doubts, solve math, and build diagrams with Verner AI.",
                 defaultRoute = "/ai",
             )
             "feature_notes_streams" -> showFeatureOrPlanNotification(
@@ -105,7 +108,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Welcome to Ravikisan's Platform!"
         val body = message.notification?.body ?: data["body"]
-            ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
+            ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Verner AI."
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_NAVIGATE_TO, "welcome")
@@ -402,6 +405,10 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         priority: Int = NotificationCompat.PRIORITY_DEFAULT,
         groupKey: String? = null,
     ) {
+        // Community pushes already have a server inbox row.
+        if (channelId != RnApp.CHANNEL_COMMUNITY) {
+            DeviceInbox.record(this, receivedKind ?: channelId, title, body)
+        }
         val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
 

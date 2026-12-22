@@ -66,7 +66,7 @@ fun memberSequence(
             id = 5101,
             kind = "sequence_welcome",
             title = "Welcome to Verner",
-            body = "$tierLabel$hi - your study space is ready. NEB notes, PYQs, labs and Veer AI are one tap away.",
+            body = "$tierLabel$hi - your study space is ready. NEB notes, PYQs, labs and Verner AI are one tap away.",
             navigateTo = "/home",
         )
         1 -> SequenceNotification(

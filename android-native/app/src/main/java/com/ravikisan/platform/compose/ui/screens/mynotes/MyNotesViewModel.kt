@@ -49,6 +49,9 @@ data class MyNotesUiState(
     /** Viewer's access rung — the website gates /my-notes at member. */
     val access: AccessLevel = AccessLevel.GUEST,
     val enhancing: Boolean = false,
+    val saving: Boolean = false,
+    val saveConfirmed: Boolean = false,
+    val accountChanged: Boolean = false,
 ) {
     /** [filterNotes] output — what the screen renders. */
     val shown: List<PersonalNote> get() = filterNotes(notes, query, subjectFilter)
@@ -153,8 +156,13 @@ class MyNotesViewModel private constructor(
      * Validate → add/update → persist. Returns true when the note was saved
      * (false leaves the error message in state, exactly like the website).
      */
+    fun acknowledgeSave() {
+        _state.value = _state.value.copy(saveConfirmed = false, accountChanged = false, error = null)
+    }
+
     fun saveDraft(nowIso: String, nowMs: Long): Boolean {
         val current = _state.value
+        if (current.saving) return false
         val problem = validateNote(current.draft)
         if (problem != null) {
             _state.value = current.copy(error = problem)
@@ -166,15 +174,14 @@ class MyNotesViewModel private constructor(
         } else {
             addNote(current.notes, current.draft, newNoteId(nowMs, current.notes.size), nowIso)
         }
-        _state.value = current.copy(
-            notes = next,
-            editingId = null,
-            draft = com.ravikisan.platform.compose.core.logic.EMPTY_DRAFT,
-            error = null,
-        )
+        _state.value = current.copy(saving = true, saveConfirmed = false, error = null)
         scope.launch {
             when (store.writeRaw(encodeNotes(next))) {
                 WriteOutcome.STORED -> {
+                    _state.value = _state.value.copy(
+                        notes = next, editingId = null, saving = false, saveConfirmed = true,
+                        draft = com.ravikisan.platform.compose.core.logic.EMPTY_DRAFT,
+                    )
                     pushPersonalNotesToCloud(next)
                 }
                 WriteOutcome.REJECTED -> {
@@ -185,8 +192,10 @@ class MyNotesViewModel private constructor(
                     val reloaded = decodeNotes(store.readRaw())
                     _state.value = _state.value.copy(
                         notes = reloaded,
-                        editingId = null,
-                        draft = com.ravikisan.platform.compose.core.logic.EMPTY_DRAFT,
+                        saving = false,
+                        editingId = if (accountChanged) null else current.editingId,
+                        draft = if (accountChanged) com.ravikisan.platform.compose.core.logic.EMPTY_DRAFT else current.draft,
+                        accountChanged = accountChanged,
                         error = if (accountChanged) {
                             "Your account changed. Your notes were reloaded and this change was not saved."
                         } else {
@@ -236,7 +245,7 @@ class MyNotesViewModel private constructor(
         _state.value.catalog.firstOrNull { it.key == key }?.subjectName
 
     /**
-     * AI enhancer — structures and clarifies the note via Veer AI when signed in,
+     * AI enhancer — structures and clarifies the note via Verner AI when signed in,
      * falling back to clean local formatting if offline or signed out.
      */
     fun enhanceWithAi(title: String, body: String, onResult: (String) -> Unit) {

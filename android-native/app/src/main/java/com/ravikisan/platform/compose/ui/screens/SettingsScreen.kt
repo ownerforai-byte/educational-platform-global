@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Policy
@@ -172,9 +171,8 @@ fun SettingsScreen(
     }
 
     val scroll = rememberScrollState()
-    // A new Settings visit starts with the links available again.
-    var firstVisibleScroll by remember { mutableStateOf<Int?>(null) }
-    var followHidden by remember { mutableStateOf(false) }
+    val toolsVisit = remember { mutableStateOf(SectionVisit.NEW) }
+    val followVisit = remember { mutableStateOf(SectionVisit.NEW) }
     androidx.compose.runtime.LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) scroll.scrollTo(0) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
@@ -457,7 +455,6 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { onNavigatePath("/profile") },
                         )
                     }
                 } else {
@@ -478,16 +475,6 @@ fun SettingsScreen(
                 val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
                 var reminderHour by rememberSaveable {
                     mutableStateOf(notificationPrefs.dailyReminderHour)
-                }
-                SettingsRow(Icons.Filled.NotificationsActive, RnAccent.blue, "Enable Notifications") {
-                    Switch(
-                        checked = notifyDailyReminder,
-                        onCheckedChange = {
-                            notifyDailyReminder = it
-                            notificationPrefs.dailyReminder = it
-                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
-                        },
-                    )
                 }
                 SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Study Reminders", "Daily reminder if you haven't studied") {
                     Switch(
@@ -638,8 +625,6 @@ fun SettingsScreen(
                     Triple("Quick revision", "Open your revision list", "/revision"),
                 ),
                 "Personal library" to listOfNotNull(
-                    Triple("My notes", "Read or edit personal notes", "/my-notes"),
-                    Triple("Bookmarks", "Saved notes and questions", "/bookmarks"),
                     if (isOwner) Triple("Downloads", "Offline packs on this device", "/downloads") else null,
                 ),
             )
@@ -664,6 +649,73 @@ fun SettingsScreen(
                 }
             }
 
+            if ("Tools" in sections) FirstPassSection(toolsVisit, scroll, true) {
+                GroupCard(Icons.Filled.Menu, RnAccent.teal, "Tools") {
+                    SettingsLink(Icons.Filled.School, RnAccent.sky, "My notes", "Private notes and ideas") {
+                        onNavigatePath("/my-notes")
+                    }
+                    SettingsLink(Icons.Filled.Star, RnAccent.amber, "Bookmarks", "Revisit saved study material") {
+                        onNavigatePath("/bookmarks")
+                    }
+                }
+            }
+
+            // ── Find us on (website landing page social links) ────────
+            if ("Follow Us" in sections) FirstPassSection(followVisit, scroll, false) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        text = "Follow Us",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val socials = listOf(
+                            Triple("Facebook", "https://www.facebook.com/Ravikishan.Shah.777", Icons.Filled.Public),
+                            Triple("TikTok", "https://www.tiktok.com/@wx___unknown", Icons.Filled.MusicNote),
+                        )
+                        socials.forEach { (label, url, icon) ->
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.clickable { openUrl(context, url) },
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
+                                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = label,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(22.dp),
+                                    )
+                                }
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // ── About & legal (website footer registry) ───────────────
             if ("About & legal" in sections) GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
                 val legalPages = listOf(
@@ -675,7 +727,6 @@ fun SettingsScreen(
                     Triple("Content rating", "Age-appropriate content", "/legal/content-rating"),
                     Triple("Attribution", "Curriculum sources credited", "/legal/attribution"),
                     Triple("Takedown", "Report content", "/legal/takedown"),
-                    Triple("Delete account", "Account and data deletion", "/legal/delete-account"),
                 )
                 legalPages.forEachIndexed { index, (title, detail, path) ->
                     SettingsLink(
@@ -696,72 +747,6 @@ fun SettingsScreen(
                 }
                 SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {
                     onNavigatePath("/status")
-                }
-            }
-
-            // ── Find us on (website landing page social links) ────────
-            if ("Follow Us" in sections) Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(
-                    text = "Follow Us",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                if (followHidden) {
-                    Text("Content unavailable", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                } else Row(
-                    modifier = Modifier.fillMaxWidth().onGloballyPositioned { coordinates ->
-                        val visibleHeight = coordinates.boundsInWindow().height
-                        if (firstVisibleScroll == null && visibleHeight >= coordinates.size.height * 0.8f) {
-                            firstVisibleScroll = scroll.value
-                        }
-                        firstVisibleScroll?.let { initial ->
-                            if (scroll.isScrollInProgress && kotlin.math.abs(scroll.value - initial) > coordinates.size.height) {
-                                followHidden = true
-                            }
-                        }
-                    },
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val socials = listOf(
-                        Triple("Facebook", "https://www.facebook.com/Ravikishan.Shah.777", Icons.Filled.Public),
-                        Triple("TikTok", "https://www.tiktok.com/@wx___unknown", Icons.Filled.MusicNote),
-                    )
-                    socials.forEach { (label, url, icon) ->
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                            modifier = Modifier.clickable { openUrl(context, url) },
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
-                                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), CircleShape),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    imageVector = icon,
-                                    contentDescription = label,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(22.dp),
-                                )
-                            }
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
                 }
             }
 
@@ -1211,5 +1196,32 @@ private fun ConfidentialBadge() {
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@Composable
+private fun FirstPassSection(
+    visit: androidx.compose.runtime.MutableState<SectionVisit>,
+    scroll: androidx.compose.foundation.ScrollState,
+    card: Boolean,
+    content: @Composable () -> Unit,
+) {
+    if (visit.value == SectionVisit.PASSED) {
+        Row(
+            Modifier.fillMaxWidth()
+                .then(if (card) Modifier.background(MaterialTheme.colorScheme.surface, RoundedCornerShape(18.dp)) else Modifier)
+                .padding(vertical = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val tint = MaterialTheme.colorScheme.onSurfaceVariant
+            Icon(Icons.Filled.Info, null, Modifier.size(18.dp), tint = tint)
+            Text("Content unavailable", style = MaterialTheme.typography.bodySmall, color = tint)
+        }
+    } else {
+        Box(Modifier.fillMaxWidth().onGloballyPositioned { coordinates ->
+            val visible = coordinates.boundsInWindow().height
+            visit.value = visit.value.afterLayout(visible, coordinates.size.height, scroll.isScrollInProgress)
+        }) { content() }
     }
 }

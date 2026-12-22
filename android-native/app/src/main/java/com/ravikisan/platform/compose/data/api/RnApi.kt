@@ -44,6 +44,14 @@ import retrofit2.http.Query
 
 /** Retrofit surface over the backend auth + mobile content contracts. */
 interface RnApi {
+    @POST("api/quiz-path/generate")
+    suspend fun generateQuiz(@Body body: kotlinx.serialization.json.JsonObject): Response<kotlinx.serialization.json.JsonObject> =
+        error("Quiz API unavailable")
+
+    @POST("api/quiz-path/finish")
+    suspend fun finishQuiz(@Body body: kotlinx.serialization.json.JsonObject): Response<kotlinx.serialization.json.JsonObject> =
+        error("Quiz API unavailable")
+
     @GET("api/mobile/connections")
     suspend fun connections(@Header("Authorization") auth: String): Response<ConnectionList> =
         throw UnsupportedOperationException("Fake must override connections")

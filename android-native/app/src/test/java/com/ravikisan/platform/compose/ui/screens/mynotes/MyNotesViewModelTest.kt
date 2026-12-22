@@ -54,6 +54,10 @@ class MyNotesViewModelTest {
         assertTrue(vm.saveDraft(nowIso = "2026-03-10T10:00:00Z", nowMs = 1_000))
         assertEquals(1, vm.state.value.notes.size)
         assertEquals("Ohm's law", vm.state.value.notes.first().title)
+        assertFalse(vm.state.value.saving)
+        assertTrue(vm.state.value.saveConfirmed)
+        vm.acknowledgeSave()
+        assertFalse(vm.state.value.saveConfirmed)
         assertTrue(store.writes > 0)
         assertTrue(store.raw!!.contains("Ohm's law"))
         // Draft resets after save (website flow).
@@ -204,6 +208,9 @@ class MyNotesViewModelTest {
         store.rejectNextWith = com.ravikisan.platform.compose.ui.screens.mynotes.local.RejectionReason.STORAGE_REFUSED
         assertTrue(vm.saveDraft("2026-03-10T10:00:00Z", 1_000))
         assertEquals("Couldn't save — device storage refused the write.", vm.state.value.error)
+        assertFalse(vm.state.value.saving)
+        assertFalse(vm.state.value.saveConfirmed)
+        assertEquals("New", vm.state.value.draft.title)
         assertTrue(vm.state.value.notes.isEmpty())
     }
 }

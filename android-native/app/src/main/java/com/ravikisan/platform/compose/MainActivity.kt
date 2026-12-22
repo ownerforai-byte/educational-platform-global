@@ -117,6 +117,27 @@ class MainActivity : ComponentActivity() {
                             // this is where the prompt must be wired.
                             AppUpdatePrompt()
                             RnNavHost()
+                            // Branded "Enable Notifications" sheet instead of the
+                            // raw system allow/deny dialog. Shown once per install;
+                            // "Open Settings" triggers the OS prompt when it can
+                            // still be shown, else opens the app's settings page.
+                            var showNotificationsSheet by rememberSaveable { mutableStateOf(false) }
+                            LaunchedEffect(Unit) {
+                                val prefs = getSharedPreferences("rn_notification_prefs", MODE_PRIVATE)
+                                if (!prefs.getBoolean("enable_sheet_shown", false) &&
+                                    !com.ravikisan.platform.compose.ui.components.common.areAppNotificationsEnabled(applicationContext)
+                                ) {
+                                    prefs.edit().putBoolean("enable_sheet_shown", true).apply()
+                                    showNotificationsSheet = true
+                                }
+                            }
+                            if (showNotificationsSheet) {
+                                com.ravikisan.platform.compose.ui.components.common.EnableNotificationsSheet(
+                                    appName = "Verner",
+                                    onDismiss = { showNotificationsSheet = false },
+                                    onEnabled = { showNotificationsSheet = false },
+                                )
+                            }
                         }
                     }
                 }
@@ -136,13 +157,9 @@ class MainActivity : ComponentActivity() {
         if (!::fcmRegistrar.isInitialized) return
         fcmRegistrar.subscribeToDefaultTopics()
         fcmRegistrar.registerForSignedInUser()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            !fcmRegistrar.areNotificationsPermitted()
-        ) {
-            runCatching {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
+        // No raw allow/deny dialog at startup: the branded "Enable
+        // Notifications" sheet is shown from the composition instead, and its
+        // Open Settings button requests the OS permission when possible.
     }
 
     /**

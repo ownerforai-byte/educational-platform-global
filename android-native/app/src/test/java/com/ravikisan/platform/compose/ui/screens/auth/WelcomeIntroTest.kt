@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * Content contract for the native welcome intro shown before sign-in:
- * exactly three numbered steps (study library, Veer AI help, studying
+ * exactly three numbered steps (study library, Verner AI help, studying
  * together), each fully written with highlights. Guards against a page
  * being dropped or left blank during edits. Pure JVM — no Android needed
  * beyond the icon vectors already on the test classpath.
@@ -21,7 +21,7 @@ class WelcomeIntroTest {
             WELCOME_INTRO_PAGES.map { it.step },
         )
         assertEquals(
-            listOf("Every NEB Chapter", "Ask Veer AI", "Built for learning"),
+            listOf("Every NEB Chapter", "Ask Verner AI", "Built for learning"),
             WELCOME_INTRO_PAGES.map { it.badge },
         )
     }

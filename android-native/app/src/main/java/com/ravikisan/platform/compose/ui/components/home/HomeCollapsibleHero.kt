@@ -269,7 +269,7 @@ fun HomeCollapsibleHeroHeader(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(end = 48.dp),
+                        .padding(end = 52.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
@@ -427,7 +427,7 @@ fun HomeCollapsibleHeroHeader(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HOME_HERO_COLLAPSED_HEIGHT)
-                    .padding(end = 48.dp)
+                    .padding(end = 52.dp)
                     .align(Alignment.TopStart)
                     .graphicsLayer {
                         alpha = collapsedAlpha

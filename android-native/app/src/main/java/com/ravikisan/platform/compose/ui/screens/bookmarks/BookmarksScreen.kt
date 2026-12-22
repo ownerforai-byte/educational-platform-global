@@ -320,7 +320,7 @@ fun BookmarksScreen(
         if (localBookmarks.isNotEmpty()) {
             item {
                 Text(
-                    "Saved — synced with your account",
+                    "Saved on this device",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -388,7 +388,7 @@ fun BookmarksScreen(
             }
             else -> {
                 if (state.fromCache) item { ProgressOfflineBanner() }
-                state.error?.let { item { ProgressErrorCard("Bookmarks could not load", it, viewModel::refresh) } }
+                state.error?.let { item { ProgressErrorCard(if (localBookmarks.isEmpty()) "Bookmarks could not load" else "Account sync paused", it, viewModel::refresh) } }
                 if (state.loading) {
                     // Web loading: three h-24 skeleton cards.
                     items(3) {

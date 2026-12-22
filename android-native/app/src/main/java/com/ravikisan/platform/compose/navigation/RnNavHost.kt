@@ -778,7 +778,13 @@ fun RnNavHost() {
     val pendingRoute by PendingRoute.route.collectAsState()
     // Declared before the splash block: the splash holds until identification ends.
     val shellViewModel: AppShellViewModel = hiltViewModel()
-    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
+    val accountState by shellViewModel.state.collectAsStateWithLifecycle()
+    val inboxRevision by com.ravikisan.platform.compose.data.fcm.DeviceInbox.revision.collectAsStateWithLifecycle()
+    val inboxContext = androidx.compose.ui.platform.LocalContext.current
+    val deviceAlerts = androidx.compose.runtime.remember(accountState.user?.id, inboxRevision) {
+        com.ravikisan.platform.compose.data.fcm.DeviceInbox.entries(inboxContext, accountState.user?.id)
+    }
+    val shellState = accountState.copy(unreadCount = accountState.unreadCount + deviceAlerts.count { it.unread })
     var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
     // Hold the splash until the account is identified (tier resolved), with a
     // minimum brand beat and a hard cap so a slow network never traps the splash.
@@ -1228,7 +1234,6 @@ fun RnNavHost() {
             com.ravikisan.platform.compose.ui.components.common.GlobalErrorBanner(
                 onOpenDownloads = { navController.navigateSafely(Routes.DOWNLOADS) },
                 onRetry = { shellViewModel.refresh() },
-                onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
             )
             // The navigation drawer is gone: every destination lives in Settings now.
             Scaffold(
@@ -1246,7 +1251,6 @@ fun RnNavHost() {
                     onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
                     onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
                     onOpenDirectory = { openNativeRoute(Routes.SITEMAP_PAGE) },
-                    onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
                     onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
                     onOpenController = { openNativeRoute(Routes.CONTROLLER) },
                     onOpenOwner = { openNativeRoute(Routes.OWNER) },
@@ -1255,7 +1259,7 @@ fun RnNavHost() {
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = navigateBack,
                     // Theme controls were moved to Settings (owner request).
-                    showExpandedSearchRow = onTopLevelTab,
+                    showExpandedSearchRow = onTopLevelTab && currentRoute != Routes.COMMUNITY,
                 )
             }
         },
@@ -1605,9 +1609,7 @@ fun RnNavHost() {
             composable(Routes.AI_TUTOR) { plusOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
             composable(Routes.COMMUNITY) {
                 CommunityScreen(
-                    unreadCount = shellState.unreadCount,
                     access = shellState.access,
-                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onOpenPath = openPath,
                     onOpenPlans = { navController.navigateSafely(Routes.PLANS) },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
@@ -1651,6 +1653,7 @@ fun RnNavHost() {
             }
             composable(Routes.NOTIFICATIONS) {
                 NotificationsScreen(
+                    onUnreadChanged = shellViewModel::setUnread,
                     onBack = { navController.popBackSafely() },
                     onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                 )

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SpaceDashboard
 import androidx.compose.material.icons.filled.TrendingUp
@@ -248,6 +249,12 @@ fun ProfileScreen(
                                 isOwner = tier == AccessLevel.OWNER,
                             )
                         }
+                    }
+                    androidx.compose.material3.IconButton(
+                        onClick = { onNavigatePath("/settings") },
+                        modifier = Modifier.background(Color.White.copy(alpha = 0.16f), CircleShape),
+                    ) {
+                        Icon(Icons.Filled.Settings, "Settings", tint = Color.White)
                     }
                 }
                 // Scholar XP bar — the website's ladder (100 XP per completed topic).
@@ -499,11 +506,7 @@ private fun OverviewTab(
 
         // Details · Settings shortcuts
         MenuList {
-            MenuRow(Icons.Filled.Person, "Profile details", "Name, bio and public fields", onClick = openEditor)
-            MenuRow(Icons.Filled.Bell, "Notifications", "Everything new on your account") { onNavigatePath("/notifications") }
             MenuRow(Icons.Filled.Person, "Friends & chats", "Community and study partners") { onNavigatePath("/ai/community") }
-            MenuRow(Icons.Filled.Settings, "Help & Support", "Contact us and track tickets") { onNavigatePath("/help") }
-            MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
         }
 
         // Stat strip: streak · topics · rank · sparks
@@ -530,11 +533,21 @@ private fun OverviewTab(
             onOpenProgress = { onNavigatePath("/progress") },
             onOpenSubjects = { onNavigatePath("/subjects") },
         )
+        val inspiration by androidx.compose.runtime.produceState(dailyEncouragement(System.currentTimeMillis())) {
+            while (true) {
+                val now = System.currentTimeMillis()
+                value = dailyEncouragement(now)
+                kotlinx.coroutines.delay(minOf(60000L, 86400000L - now.mod(86400000L)))
+            }
+        }
+        MenuList {
+            MenuRow(Icons.Filled.Lightbulb, "Keep going!", inspiration, tint = RnAccent.amber) {
+                onNavigatePath("/progress")
+            }
+        }
         MenuList {
             MenuRow(Icons.Filled.BarChart3, "Analytics", "Scores and study trends") { onNavigatePath("/analytics") }
             MenuRow(Icons.Filled.Gift, "Refer and Earn", "Invite a friend and earn sparks") { onNavigatePath("/referrals") }
-            MenuRow(Icons.Filled.Person, "Find students", "Search profiles by @username") { onNavigatePath("/users") }
-            MenuRow(Icons.Filled.Bookmark, "Bookmarks", "Saved pages and questions") { onNavigatePath("/bookmarks") }
         }
     }
 }
@@ -964,7 +977,6 @@ private fun MoreTab(
         MoreGroup("Customise") {
             MenuRow(Icons.Filled.Person, "Profile details", "Name, bio, photo and links", onClick = openEditor)
             MenuRow(Icons.Filled.Coins, "Sparks wallet", "Your balance and spark history") { onNavigatePath("/credits") }
-            MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
         }
         MoreGroup("Account") {
             MenuRow(Icons.Filled.Payments, "Plan & receipts", "Your plan, billing and receipts") { onNavigatePath("/billing") }
@@ -1015,8 +1027,9 @@ private fun MenuList(content: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f), RoundedCornerShape(18.dp)),
     ) {
         content()
     }
@@ -1029,7 +1042,7 @@ private fun MenuRow(
     title: String,
     detail: String? = null,
     enabled: Boolean = true,
-    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    tint: Color = MaterialTheme.colorScheme.primary,
     onClick: () -> Unit,
 ) {
     Row(
@@ -1040,7 +1053,7 @@ private fun MenuRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = tint)
+        Icon(icon, contentDescription = null, modifier = Modifier.background(tint.copy(alpha = 0.10f), RoundedCornerShape(12.dp)).padding(9.dp).size(20.dp), tint = tint)
         Column(Modifier.weight(1f)) {
             Text(
                 title,

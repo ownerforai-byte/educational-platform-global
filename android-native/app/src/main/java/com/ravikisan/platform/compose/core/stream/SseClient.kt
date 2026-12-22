@@ -19,7 +19,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 
 /**
- * Minimal SSE client for the Veer AI chat stream (Agent 6 phase, transport owned here).
+ * Minimal SSE client for the Verner AI chat stream (Agent 6 phase, transport owned here).
  *
  * Implementations must emit [SseParser.Event]s as they arrive and complete the flow
  * when the server closes the stream. Auth errors (401/403) surface as [HttpException].

@@ -95,6 +95,13 @@ class HomeViewModel @Inject constructor(
     }
 
     /** Reload everything shown on the desk (retry). */
+    fun cachedQuizAccount() = authRepository.currentUser()?.let { it.id ?: it.email }
+
+    suspend fun requestQuiz(body: kotlinx.serialization.json.JsonObject, finish: Boolean): String {
+        val response = if (finish) api.finishQuiz(body) else api.generateQuiz(body)
+        return response.body()?.toString() ?: throw java.io.IOException("Quiz request failed (${response.code()})")
+    }
+
     fun refresh() {
         // Immediately reflect local session (sign-in / sign-out) in UI state before network validation.
         val cachedUser = authRepository.currentUser()

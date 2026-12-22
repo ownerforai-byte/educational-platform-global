@@ -80,6 +80,21 @@ class NotificationsViewModel @Inject constructor(
         }
     }
 
+    val owner get() = session.getUser()?.id
+
+    fun markRead(id: String) {
+        viewModelScope.launch {
+            val response = runCatching { api.markNotificationsRead(MarkNotificationsReadRequest(ids = listOf(id))) }.getOrNull()
+            val current = _state.value
+            if (response?.isSuccessful != true) {
+                _state.value = current.copy(error = "Couldn’t mark notification read")
+            } else if (id !in current.locallyRead) {
+                _state.value = current.copy(unreadCount = (current.unreadCount - 1).coerceAtLeast(0),
+                    locallyRead = current.locallyRead + id)
+            }
+        }
+    }
+
     fun isUnread(item: SocialNotificationDto): Boolean =
         item.readAt == null && item.id !in _state.value.locallyRead
 

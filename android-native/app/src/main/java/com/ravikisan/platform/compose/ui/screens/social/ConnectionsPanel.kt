@@ -1,6 +1,8 @@
 package com.ravikisan.platform.compose.ui.screens.social
 
 import android.content.Intent
+import com.ravikisan.platform.compose.ui.components.common.DiscardChangesDialog
+import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -53,17 +55,36 @@ else throw ConnectionError(code())
 @Composable
 fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute: (String) -> Unit) {
     var tab by rememberSaveable { mutableStateOf("Help") }
-    BackHandler(enabled = tab != "Help") { tab = "Help" }
+    var pendingTab by remember { mutableStateOf<String?>(null) }
+    var hasDraft by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    fun choose(next: String) {
+        if (busy || next == tab) return
+        if (tab == "Contact us" && hasDraft) pendingTab = next else tab = next
+    }
+    BackHandler(enabled = tab != "Help") { choose("Help") }
+    pendingTab?.let { next ->
+        DiscardChangesDialog({ pendingTab = null }) {
+            hasDraft = false
+            pendingTab = null
+            tab = next
+            context.showEditFeedback("Draft discarded")
+        }
+    }
     Column(Modifier.fillMaxSize()) {
         Text("Help & Support", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         val tabs = listOf("Help", "Contact us", "My tickets")
         TabRow(tabs.indexOf(tab)) {
             tabs.forEach { title ->
-                Tab(tab == title, { tab = title }, text = { Text(title) })
+                Tab(tab == title, { choose(title) }, text = { Text(title) })
             }
         }
         if (tab == "Help") HelpCenterScreen(onNavigateRoute = onNavigateRoute)
-        else ConnectionsPanel(tab, onSignIn, openPath, { tab = it })
+        else {
+            ConnectionsPanel(tab, onSignIn, openPath, { tab = it },
+                onTicketState = { dirty, sending -> hasDraft = dirty; busy = sending })
+        }
     }
 }
 
@@ -71,10 +92,11 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
 fun ConnectionsPanel(
     tab: String, onSignIn: () -> Unit, openPath: (String) -> Unit, select: (String) -> Unit,
     model: ConnectionsModel = hiltViewModel(),
+    onTicketState: (Boolean, Boolean) -> Unit = { _, _ -> },
 ) {
     val account = model.account
     key(account) {
-        ConnectionsContent(tab, onSignIn, openPath, select, model, account)
+        ConnectionsContent(tab, onSignIn, openPath, select, model, account, onTicketState)
     }
 }
 
@@ -82,6 +104,7 @@ fun ConnectionsPanel(
 private fun ConnectionsContent(
     tab: String, onSignIn: () -> Unit, openPath: (String) -> Unit, select: (String) -> Unit,
     model: ConnectionsModel, account: String?,
+    onTicketState: (Boolean, Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -95,8 +118,13 @@ private fun ConnectionsContent(
     var refresh by remember { mutableIntStateOf(0) }
     var search by remember(tab) { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
-    var title by remember { mutableStateOf("") }
-    var body by remember { mutableStateOf("") }
+    var sent by remember { mutableStateOf(false) }
+    var title by rememberSaveable(account, tab) { mutableStateOf("") }
+    var body by rememberSaveable(account, tab) { mutableStateOf("") }
+    var composing by rememberSaveable(account) { mutableStateOf(false) }
+    val retryEpoch by com.ravikisan.platform.compose.core.error.AppErrorBus.retryEpoch.collectAsState()
+    val connection by com.ravikisan.platform.compose.core.network.LiveConnectionObserver.state.collectAsState()
+    SideEffect { onTicketState(composing, sending) }
     var confirm by remember { mutableStateOf<ConnectionAction?>(null) }
     val tickets = tab == "My tickets" || tab == "Contact us"
     val room = list?.items?.find { it.id == active && (tab == "Chats" || tab == "My tickets") }
@@ -107,7 +135,7 @@ private fun ConnectionsContent(
         error = null
         refresh++
     }
-    suspend fun attempt(work: suspend () -> Unit) {
+    suspend fun attempt(submission: Boolean = false, work: suspend () -> Unit) {
         try {
             work()
             error = null
@@ -115,6 +143,11 @@ private fun ConnectionsContent(
             throw e
         } catch (e: Exception) {
             error = (e as? ConnectionError)?.status ?: 503
+            if (submission) context.showEditFeedback(when {
+                tab == "Contact us" -> "Ticket submission failed. Your draft is still here."
+                active != null -> "Could not confirm the change. Refresh and retry."
+                else -> "Could not update your connections."
+            })
             if (error == 401 || error == 404 && active != null) {
                 list = null
                 active = null
@@ -128,12 +161,17 @@ private fun ConnectionsContent(
         sending = true
         scope.launch {
             try {
-                attempt {
+                attempt(submission = true) {
                     val result = model.api.changeConnection(model.auth(account), action).requireResult()
                     done()
+                    if (result.forwarded == false) context.showEditFeedback("Saved in My tickets. Email delivery failed.")
                     when (action.action) {
                         "send" -> { page = null; refresh++ }
-                        "ticket" -> { select("My tickets"); open(result.id) }
+                        "ticket" -> {
+                            if (result.forwarded != false) context.showEditFeedback("Ticket submitted")
+                            select("My tickets")
+                            open(result.id)
+                        }
                         "block", "close" -> open(null)
                         else -> refresh++
                     }
@@ -141,9 +179,21 @@ private fun ConnectionsContent(
             } finally { sending = false }
         }
     }
-    LaunchedEffect(tab, active, refresh, page, lifecycle) {
+    if (composing && tab == "Contact us") {
+        TicketSheet(title, body, { title = it }, { body = it }, sending, connection.isOnline,
+            dismiss = { composing = false; title = ""; body = "" },
+            submit = { action ->
+                change(action) { composing = false; title = ""; body = "" }
+            })
+    }
+    LaunchedEffect(tab, active, refresh, page, lifecycle, connection.isOnline, retryEpoch) {
+        if (!connection.isOnline) return@LaunchedEffect
         if (active != null && (tab == "Friends" || tab == "Contact us")) {
             open(null)
+            return@LaunchedEffect
+        }
+        if (tab == "Contact us") {
+            error = null
             return@LaunchedEffect
         }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -166,19 +216,19 @@ private fun ConnectionsContent(
         }
     }
     BackHandler(search.isNotEmpty() && active == null) { search = "" }
-    BackHandler(active != null) { open(null) }
+    BackHandler(active != null) { if (!sending) open(null) }
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (sending || list == null && error == null && account != null) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (sending || tab != "Contact us" && connection.isOnline && list == null && error == null && account != null) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (account == null || error == 401) {
             Text("Sign in to access your private conversations.", Modifier.padding(top = 24.dp))
             Button(onClick = onSignIn) { Text("Sign in") }
-            if (tickets) TextButton(onClick = { openPath("/contact") }) { Text("Contact Verner") }
+            if (tickets) LazyColumn { item { SupportContact() } }
             return@Column
         }
         error?.let {
             Text(when (it) {
                 404 -> "Code or conversation unavailable."
-                409 -> "Something changed. Refresh before trying again."
+                409 -> if (tab == "Friends") "Check existing requests and friends before adding this code." else "Refresh before trying again."
                 429 -> "Too many requests. Try again later."
                 400 -> "Check your code or message and try again."
                 else -> "Couldn’t sync. Check your connection and retry."
@@ -194,22 +244,25 @@ private fun ConnectionsContent(
         } else LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 12.dp)) {
             if (tab == "Contact us") {
                 item {
-                    SupportForm(title, body, { title = it }, { body = it }, sending,
-                        { openPath("/contact") }) {
-                        change(ConnectionAction("ticket", title = title.trim(), text = body.trim())) {
-                            title = ""; body = ""
-                        }
+                    SupportContact()
+                    Button(onClick = { composing = true }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
+                        Icon(Icons.Default.Add, null)
+                        Text("New ticket")
                     }
                 }
             } else {
                 if (tab == "Friends") {
                     item {
-                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                        Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
                             Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                                Text("Your study code", style = MaterialTheme.typography.labelLarge)
+                                Text("Your study code", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                                 list?.code?.let { invite ->
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(invite, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                                        Text(invite.chunked(4).joinToString(" "), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                        IconButton(onClick = {
+                                            context.getSystemService(android.content.ClipboardManager::class.java)
+                                                .setPrimaryClip(android.content.ClipData.newPlainText("Verner study code", invite))
+                                        }) { Icon(Icons.Default.ContentCopy, "Copy code") }
                                         IconButton(onClick = {
                                             val intent = Intent(Intent.ACTION_SEND).setType("text/plain")
                                                 .putExtra(Intent.EXTRA_TEXT, "Study with me in Verner! Open Community → Friends and enter $invite")
@@ -222,21 +275,35 @@ private fun ConnectionsContent(
                         }
                     }
                     item {
-                        OutlinedTextField(code, { code = it.trim().uppercase().take(12) }, Modifier.fillMaxWidth(),
-                            singleLine = true, label = { Text("Friend’s 12-character code") },
-                            trailingIcon = { TextButton(enabled = !sending && code.length == 12, onClick = {
-                                change(ConnectionAction("invite", code = code)) { code = "" }
+                        val own = code == list?.code
+                        val valid = code.matches(Regex("[A-F0-9]{12}"))
+                        OutlinedTextField(code, {
+                            code = normalizeStudyCode(it)
+                            sent = false
+                            error = null
+                        }, Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+                            singleLine = true, label = { Text("Friend’s study code") },
+                            isError = own || code.isNotEmpty() && !valid,
+                            supportingText = { Text(when {
+                                sent -> "Request sent. You can chat once they accept."
+                                own -> "This is your own code."
+                                else -> "Paste the invitation or enter 12 characters (0–9, A–F)."
+                            }) },
+                            trailingIcon = { TextButton(enabled = !sending && valid && !own && list != null, onClick = {
+                                change(ConnectionAction("invite", code = code)) { code = ""; sent = true; search = "" }
                             }) { Text("Add") } })
                     }
                 } else item {
-                    if (tickets) Button(onClick = { select("Contact us") }) { Text("+  New ticket") }
+                    if (tickets) Button(onClick = { composing = true; select("Contact us") }) { Text("+  New ticket") }
                     else OutlinedCard(onClick = { openPath("/ai/community/chat") }, modifier = Modifier.fillMaxWidth()) {
-                        ListItem(headlineContent = { Text("Study lounge") }, supportingContent = { Text("Public group chat · visible to everyone") },
+                        ListItem(colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                            headlineContent = { Text("Study lounge", fontWeight = FontWeight.Bold) }, supportingContent = { Text("Public discussion · visible to everyone") },
                             leadingContent = { Icon(Icons.Default.Groups, null) })
                     }
                 }
                 item {
                     OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), singleLine = true,
+                        shape = RoundedCornerShape(28.dp),
                         leadingIcon = { Icon(Icons.Default.Search, null) },
                         placeholder = { Text("Search " + tab.lowercase()) })
                 }
@@ -254,13 +321,21 @@ private fun ConnectionsContent(
                             tab == "Chats" -> "No conversations yet"
                             else -> "Add your first study partner"
                         }, style = MaterialTheme.typography.titleMedium)
-                        if (tab == "Chats") TextButton(onClick = { select("Friends") }) { Text("Find friends") }
+                        if (tab == "Chats") FilledTonalButton(onClick = { select("Friends") }) { Text("Connect with a study code") }
                     }
                 }
                 items(filtered, key = { it.id }) { entry ->
-                    OutlinedCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(14.dp)) {
-                            Text(entry.title, style = MaterialTheme.typography.titleMedium)
+                    OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                                        if (entry.ticket) Icon(Icons.Default.Help, null)
+                                        else Text(entry.title.take(1).uppercase(), fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                                Text(entry.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            }
                             Text(when {
                                 entry.ticket -> listOf(entry.student, entry.state, stamp(entry.updated)).filter { it.isNotBlank() }.joinToString(" · ")
                                 entry.state == "pending" -> if (entry.incoming) "Friend request" else "Request sent"
@@ -299,14 +374,21 @@ private fun ColumnScope.ChatPane(
     room: Connection, thread: Conversation?, busy: Boolean, back: () -> Unit,
     go: (Int?) -> Unit, confirm: () -> Unit, send: (ConnectionAction, () -> Unit) -> Unit,
 ) {
-    var draft by remember { mutableStateOf("") }
-    var challenge by remember { mutableStateOf(false) }
+    var draft by rememberSaveable(room.id) { mutableStateOf("") }
+    var challenge by rememberSaveable(room.id) { mutableStateOf(false) }
+    var discard by remember { mutableStateOf(false) }
+    val leave = { if (!busy) { if (draft.isBlank()) back() else discard = true } }
+    BackHandler { leave() }
+    if (discard) DiscardChangesDialog({ discard = false }, back)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+        IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
         Text(room.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 2)
         if (thread?.state != "closed") TextButton(onClick = confirm) { Text(if (room.ticket) "Close" else "Block") }
     }
-    if (thread == null) return
+    if (thread == null) {
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+        return
+    }
     if (thread.latest > 0) Row {
         if (thread.page > 0) TextButton(onClick = { go(thread.page - 1) }) { Text("Older") }
         if (thread.page < thread.latest) TextButton(onClick = { go(if (thread.page + 1 == thread.latest) null else thread.page + 1) }) { Text("Newer") }
@@ -314,22 +396,25 @@ private fun ColumnScope.ChatPane(
     LazyColumn(Modifier.fillMaxWidth().weight(1f), reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(thread.messages.asReversed()) { message ->
             Box(Modifier.fillMaxWidth(), contentAlignment = if (message.mine) Alignment.CenterEnd else Alignment.CenterStart) {
-                Surface(shape = RoundedCornerShape(18.dp), color = if (message.mine) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant) {
+                Surface(
+                    shape = RoundedCornerShape(18.dp, 18.dp, if (message.mine) 4.dp else 18.dp, if (message.mine) 18.dp else 4.dp),
+                    color = if (message.mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                ) {
                     Column(Modifier.widthIn(max = 280.dp).padding(12.dp)) {
                         if (message.challenge) Text("Revision challenge", fontWeight = FontWeight.Bold)
                         Text(message.text)
-                        Text(stamp(message.at), style = MaterialTheme.typography.labelSmall)
+                        Text(stamp(message.at), style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.85f))
                         if (message.challenge && !message.mine) TextButton(onClick = { draft = "My answer: "; challenge = false }, enabled = draft.isBlank()) { Text("Answer") }
                     }
                 }
             }
         }
-        if (thread.messages.isEmpty()) item { Text("Start with a question or set a revision challenge.") }
+        if (thread.messages.isEmpty()) item { Text(if (room.ticket) "No replies yet." else "Start with a question or set a revision challenge.") }
     }
     if (thread.state == "closed") Text("Ticket closed")
     else if (thread.page == thread.latest) {
         if (!room.ticket) FilterChip(selected = challenge, onClick = { challenge = !challenge }, label = { Text("Revision challenge") })
-        OutlinedTextField(draft, { draft = it.take(2000) }, Modifier.fillMaxWidth().padding(bottom = 8.dp), enabled = !busy, maxLines = 4,
+        OutlinedTextField(draft, { draft = it.take(2000) }, Modifier.fillMaxWidth().padding(bottom = 8.dp), enabled = !busy, maxLines = 4, shape = RoundedCornerShape(22.dp),
             placeholder = { Text(if (challenge) "Ask a practice question" else "Message") },
             trailingIcon = { IconButton(enabled = !busy && draft.isNotBlank(), onClick = {
                 send(ConnectionAction("send", room.id, text = draft.trim(), challenge = challenge)) { draft = ""; challenge = false }
@@ -337,22 +422,8 @@ private fun ColumnScope.ChatPane(
     }
 }
 
-@Composable
-private fun SupportForm(
-    title: String, body: String, setTitle: (String) -> Unit, setBody: (String) -> Unit,
-    busy: Boolean, contact: () -> Unit, submit: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-            Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                Icon(Icons.Default.Help, null)
-                Text("How can we help?", style = MaterialTheme.typography.titleLarge)
-                Text("Track replies from Verner in My tickets. Leave out passwords and payment details.")
-                TextButton(onClick = contact) { Text("Other contact options") }
-            }
-        }
-        OutlinedTextField(title, { setTitle(it.take(80)) }, Modifier.fillMaxWidth(), enabled = !busy, singleLine = true, label = { Text("Subject") })
-        OutlinedTextField(body, { setBody(it.take(2000)) }, Modifier.fillMaxWidth(), enabled = !busy, minLines = 4, label = { Text("Describe the issue") })
-        Button(onClick = submit, enabled = !busy && title.isNotBlank() && body.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Submit ticket") }
-    }
+internal fun normalizeStudyCode(input: String): String {
+    val text = input.trim().uppercase()
+    val invitation = Regex("""(?:^|[^A-Z0-9])([0-9A-F]{12})(?![A-Z0-9])""").findAll(text).singleOrNull()
+    return invitation?.groupValues?.get(1) ?: text.filterNot { it.isWhitespace() || it == '-' }.take(13)
 }

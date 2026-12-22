@@ -18,6 +18,13 @@ class SessionManager(context: Context) : SessionStore {
 
     private val prefs: SharedPreferences = getOrCreatePrefs(context.applicationContext)
 
+    internal fun inboxData(owner: String): String =
+        if (getUser()?.id == owner) prefs.getString("inbox.$owner", null) ?: "[]" else "[]"
+
+    internal fun saveInbox(owner: String, data: String) {
+        if (getUser()?.id == owner) prefs.edit().putString("inbox.$owner", data).apply()
+    }
+
     override fun getAccessToken(): String? =
         runCatching { prefs.getString(KEY_ACCESS_TOKEN, null)?.takeIf { it.isNotBlank() } }.getOrNull()
 

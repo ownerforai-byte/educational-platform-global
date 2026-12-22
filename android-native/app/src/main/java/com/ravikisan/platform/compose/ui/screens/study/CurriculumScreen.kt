@@ -69,7 +69,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ravikisan.platform.compose.navigation.Routes
+import androidx.compose.material3.TextButton
 import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
 import com.ravikisan.platform.compose.ui.components.reader.MathText
@@ -555,24 +555,24 @@ private fun SubjectHubSurface(
             if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
         }
     }
-    val context = LocalContext.current
-    val openBookFullScreen: (MobileBookEntry) -> Unit = { book ->
-        if (book.url.startsWith("/")) {
-            // In-app web viewer with the document (chapter) name above it.
-            val route = Routes.documentViewer(book.url, book.title)
-            if (route != null) {
-                onNavigatePath(route)
-            } else {
-                val encodedSrc = android.net.Uri.encode(book.url)
-                val encodedTitle = android.net.Uri.encode(book.title)
-                val viewerPath = "/pdfs/read?src=$encodedSrc&title=$encodedTitle"
-                onNavigatePath(Routes.webPage(viewerPath, book.title))
-            }
-        } else {
-            runCatching {
-                context.startActivity(
-                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(book.url)),
-                )
+    var reading by remember(entry.classSlug, entry.subjectSlug, displayTab) { mutableStateOf<MobileBookEntry?>(null) }
+    if (displayTab == SubjectHubTab.BOOKS && isSubjectHubTabAvailable(state.access, SubjectHubTab.BOOKS)) {
+        reading?.let { book ->
+            androidx.compose.ui.window.Dialog(
+                onDismissRequest = { reading = null },
+                properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+            ) {
+                androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
+                    Column {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(book.title, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            OpenBookLink(book.url)
+                            TextButton(onClick = { reading = null }) { Text("Close") }
+                        }
+                        DirectStreamWebBlock(book.url, book.title, Modifier.fillMaxWidth().weight(1f))
+                    }
+                }
             }
         }
     }
@@ -650,7 +650,7 @@ private fun SubjectHubSurface(
                         val subj = entry.subjectSlug
                         if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
                     },
-                    onOpenFullScreen = openBookFullScreen,
+                    onOpenFullScreen = { reading = it },
                 )
             }
             else -> {
@@ -799,22 +799,18 @@ private fun DirectStreamBookCard(
             ) {
                 Text(
                     text = scopeLabel,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
+                        .weight(1f, fill = false)
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(100))
                         .padding(horizontal = 8.dp, vertical = 2.dp),
                 )
-                Text(
-                    text = "Full screen",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .clickable(onClick = onOpenFullScreen)
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                )
+                TextButton(onClick = onOpenFullScreen) { Text("Full screen", style = MaterialTheme.typography.labelMedium) }
+                OpenBookLink(book.url)
             }
             Text(
                 text = book.title,
@@ -1765,4 +1761,22 @@ private fun EmptyMessage(title: String, detail: String) {
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
+}
+@Composable
+private fun OpenBookLink(raw: String) {
+    val context = LocalContext.current
+    TextButton(onClick = {
+        val url = raw.trim()
+        val uri = android.net.Uri.parse(if (url.startsWith("/") && !url.startsWith("//")) {
+            com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN + url
+        } else url)
+        runCatching {
+            require(uri.scheme in setOf("https", "http") && !uri.host.isNullOrEmpty())
+            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                .addCategory(android.content.Intent.CATEGORY_BROWSABLE)
+            context.startActivity(android.content.Intent.createChooser(intent, "Open book with"))
+        }.onFailure {
+            android.widget.Toast.makeText(context, "Unable to open this book link", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }) { Text("Open ↗", style = MaterialTheme.typography.labelMedium) }
 }

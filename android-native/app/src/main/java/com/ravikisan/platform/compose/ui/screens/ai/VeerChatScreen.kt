@@ -8,9 +8,6 @@ import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -223,15 +220,6 @@ fun VeerChatScreen(
 
     val density = LocalDensity.current
     val imeVisible = WindowInsets.ime.getBottom(density) > 0
-    // Animated composer dock: a low-stiffness spring follows the IME height so
-    // the input glides up with the keyboard instead of snapping. When the
-    // keyboard opens the conversation scrolls back to the latest messages so
-    // they stay in view above the raised input.
-    val imeBottom by animateFloatAsState(
-        targetValue = WindowInsets.ime.getBottom(density).toFloat(),
-        animationSpec = spring(dampingRatio = 0.92f, stiffness = Spring.StiffnessLow),
-        label = "composer-ime",
-    )
     LaunchedEffect(imeVisible, messages.size) {
         if (imeVisible && messages.isNotEmpty()) {
             listState.scrollToItem(messages.lastIndex)
@@ -619,15 +607,8 @@ fun VeerChatScreen(
             }
         }
 
-        // ── Composer (animated dock; spring-lifted above the keyboard) ──
-        Box(
-            Modifier
-                .fillMaxWidth()
-                // Only this spring-driven offset lifts the input; the composer
-                // no longer applies its own imePadding (animatedImePadding =
-                // false), so the lift never double-counts the keyboard inset.
-                .padding(bottom = with(density) { imeBottom.toDp() }),
-        ) {
+        // Follow the system IME animation once, after the scaffold consumes its insets.
+        Box(Modifier.fillMaxWidth()) {
             ChatComposer(
                 value = input,
                 onValueChange = { input = it },
@@ -645,7 +626,6 @@ fun VeerChatScreen(
                 onRemoveAttachment = viewModel::removeAttachment,
                 onVoiceInput = voiceInput,
                 footerHint = "Each conversation is saved as its own chat history.",
-                animatedImePadding = false,
             )
         }
 

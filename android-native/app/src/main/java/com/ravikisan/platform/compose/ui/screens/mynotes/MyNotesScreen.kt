@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,6 +67,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.ravikisan.platform.compose.ui.components.common.DiscardChangesDialog
+import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -443,6 +446,7 @@ private fun NoteEditorScreen(
     val leaveEditor: () -> Unit = {
         val prefix = selectedColorIdx?.let { "__color:${noteColorHex(NOTE_COLORS[it])}\n" }.orEmpty()
         when {
+            state.saving -> Unit
             showColorPicker -> showColorPicker = false
             showPreview -> showPreview = false
             title != note?.title.orEmpty() || tag != note?.quote.orEmpty() ||
@@ -452,17 +456,25 @@ private fun NoteEditorScreen(
     }
     androidx.activity.compose.BackHandler(onBack = leaveEditor)
     if (discardPrompt) {
-        AlertDialog(
-            onDismissRequest = { discardPrompt = false },
-            title = { Text("Discard unsaved changes?") },
-            text = { Text("Keep editing to save your note before leaving.") },
-            confirmButton = {
-                TextButton(onClick = { discardPrompt = false; onBack() }) {
-                    Text("Discard", color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = { TextButton(onClick = { discardPrompt = false }) { Text("Keep editing") } },
-        )
+        DiscardChangesDialog({ discardPrompt = false }) {
+            discardPrompt = false
+            viewModel.cancelEditing()
+            context.showEditFeedback("Changes discarded")
+            onBack()
+        }
+    }
+    androidx.compose.runtime.LaunchedEffect(state.saveConfirmed, state.error) {
+        if (state.saveConfirmed) {
+            viewModel.acknowledgeSave()
+            context.showEditFeedback("Saved on this device")
+            onBack()
+        } else state.error?.let {
+            context.showEditFeedback(it)
+            if (state.accountChanged) {
+                viewModel.acknowledgeSave()
+                onBack()
+            }
+        }
     }
     var error by remember { mutableStateOf<String?>(null) }
 
@@ -543,13 +555,15 @@ private fun NoteEditorScreen(
                                 .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                         )
                     }
-                    // Save
-                    IconButton(onClick = {
+                    if (state.saving) Text("Saving…", style = MaterialTheme.typography.labelMedium)
+                    IconButton(enabled = !state.saving, onClick = {
+                        error = null
                         val effectiveTitle = title.trim().ifBlank {
                             body.trim().lineSequence().firstOrNull()?.take(60)?.trim().orEmpty()
                         }
                         if (effectiveTitle.isBlank() && body.isBlank()) {
                             error = "Write a title or note first"
+                            context.showEditFeedback("Write a title or note first")
                             return@IconButton
                         }
                         val colorPrefix = selectedColorIdx?.let { "__color:${noteColorHex(NOTE_COLORS[it])}\n" } ?: ""
@@ -575,9 +589,7 @@ private fun NoteEditorScreen(
                                 ),
                             )
                         }
-                        if (viewModel.saveDraft(now.toString(), now.toEpochMilli())) {
-                            onBack()
-                        }
+                        viewModel.saveDraft(now.toString(), now.toEpochMilli())
                     }) {
                         Icon(
                             imageVector = Icons.Filled.Check,
@@ -593,7 +605,7 @@ private fun NoteEditorScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(inner),
+                .padding(inner).imePadding(),
         ) {
             // Colour picker row (animated)
             AnimatedVisibility(visible = showColorPicker) {
@@ -716,6 +728,7 @@ private fun NoteEditorScreen(
             ) {
                 // Title field
                 OutlinedTextField(
+                    readOnly = state.saving,
                     value = title,
                     onValueChange = { title = it },
                     modifier = Modifier.fillMaxWidth(),
@@ -734,6 +747,7 @@ private fun NoteEditorScreen(
 
                 // Tag field (the "Add tag…" row in image)
                 OutlinedTextField(
+                    readOnly = state.saving,
                     value = tag,
                     onValueChange = { tag = it },
                     modifier = Modifier.fillMaxWidth(),
@@ -765,6 +779,7 @@ private fun NoteEditorScreen(
                     )
                 } else {
                     OutlinedTextField(
+                        readOnly = state.saving,
                         value = body,
                         onValueChange = { applyBodyEdit(it) },
                         modifier = Modifier

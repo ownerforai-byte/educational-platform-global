@@ -112,8 +112,6 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
  */
 @Composable
 fun CommunityScreen(
-    unreadCount: Int = 0,
-    onOpenNotifications: () -> Unit = {},
     onOpenCeeSet: (CeeSetEntry) -> Unit = {},
     onOpenResources: () -> Unit = {},
     access: StudyAccessLevel = StudyAccessLevel.GUEST,
@@ -133,20 +131,10 @@ fun CommunityScreen(
             modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).padding(start = 16.dp, end = 4.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f)) {
-                Text(if (selectedTab in listOf("Friends", "Chats")) selectedTab else "Community", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text(
-                    when (selectedTab) {
-                        "Friends" -> "Connect with a study partner"
-                        "Chats" -> "Study together in private"
-                        else -> "Questions from students and nature with Veer"
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimary,
-                )
-            }
-            IconButton(onClick = { if (access == StudyAccessLevel.GUEST) onSignIn() else onOpenPath("/users") }) {
-                Icon(Icons.Filled.Search, "Find students by username", tint = MaterialTheme.colorScheme.onPrimary)
+            Text(if (selectedTab == "Posts") "Community" else selectedTab, Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            IconButton(onClick = { selectedTab = if (selectedTab == "Search") "Posts" else "Search" }) {
+                Icon(Icons.Filled.Search, "Search community profiles", tint = MaterialTheme.colorScheme.onPrimary)
             }
             if (selectedTab == "Posts") {
                 IconButton(onClick = postsViewModel::refresh) {
@@ -155,31 +143,6 @@ fun CommunityScreen(
                         contentDescription = "Refresh feed",
                         tint = MaterialTheme.colorScheme.onPrimary,
                     )
-                }
-            }
-            IconButton(onClick = onOpenNotifications) {
-                Box(contentAlignment = Alignment.TopEnd) {
-                    Icon(
-                        Icons.Filled.Notifications,
-                        contentDescription = if (unreadCount > 0) "Notifications, $unreadCount new" else "Notifications",
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                    )
-                    if (unreadCount > 0) {
-                        Box(
-                            modifier = Modifier
-                                .offset(x = 6.dp, y = (-4).dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary)
-                                .padding(horizontal = 4.dp, vertical = 1.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = if (unreadCount > 99) "99+" else unreadCount.toString(),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimary,
-                            )
-                        }
-                    }
                 }
             }
         }
@@ -202,6 +165,9 @@ fun CommunityScreen(
             TextButton(onClick = { selectedTab = "Posts" }) { Text("Back to community posts") }
         }
         when (selectedTab) {
+            "Search" -> com.ravikisan.platform.compose.ui.screens.users.UsersScreen(
+                onNavigatePath = onOpenPath, onOpenAuth = onSignIn,
+            )
             "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
             "CEE sets" -> {
                 if (ceeSets.isNotEmpty()) {
@@ -228,6 +194,7 @@ fun CommunityScreen(
                 state = postsState,
                 access = access,
                 onSelectTab = postsViewModel::select,
+                onProfile = onOpenPath,
                 onSection = { selectedTab = it },
                 onRetry = postsViewModel::refresh,
                 onLoadMore = postsViewModel::loadMore,
@@ -276,6 +243,7 @@ private fun PostsBoard(
     state: CommunityPostsState,
     access: StudyAccessLevel,
     onSelectTab: (PostsTab) -> Unit,
+    onProfile: (String) -> Unit,
     onSection: (String) -> Unit,
     onRetry: () -> Unit,
     onLoadMore: () -> Unit,
@@ -297,19 +265,24 @@ private fun PostsBoard(
         Row(
             Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             PostsTab.entries.forEach { tab ->
-                FilterChip(selected = state.tab == tab, onClick = { onSelectTab(tab) }, label = { Text(tab.label) })
+                FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                ), selected = state.tab == tab, onClick = { onSelectTab(tab) }, label = { Text(tab.label) })
             }
             listOf("CEE sets", "Resources").forEach { section ->
-                FilterChip(selected = false, onClick = { onSection(section) }, label = { Text(section) })
+                FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                ), selected = false, onClick = { onSection(section) }, label = { Text(section) })
             }
         }
         Spacer(Modifier.height(6.dp))
         if (state.tab == PostsTab.NATURE) {
-            Text("Nature with Veer AI · Daily field notes", modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            Text("Nature with Verner AI · Daily field notes", modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         } else Surface(
             shape = RoundedCornerShape(14.dp),
@@ -395,7 +368,7 @@ private fun PostsBoard(
                 if (state.nextCursor != null) TextButton(onClick = onLoadMore) { Text("Load more") }
                 Text("Nothing here yet", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (state.tab == PostsTab.NATURE) "Veer AI’s next nature post will appear here." else "Posts from the community board appear here.",
+                    if (state.tab == PostsTab.NATURE) "Verner AI’s next nature post will appear here." else "Posts from the community board appear here.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -407,6 +380,7 @@ private fun PostsBoard(
             ) {
                 items(state.posts, key = { it.id }) { post ->
                     PostCard(
+                        onProfile = onProfile,
                         post = post,
                         onLike = { onLike(post.id) },
                         onComment = { onOpenComments(post) },
@@ -488,7 +462,7 @@ private fun NewCommunityPostDialog(
                     }
                 }
                 Text(
-                    "Open to everyone. Mention @Veer or keep Ask Veer AI on for a friendly reply highlighting your name.",
+                    "Open to everyone. Mention @Veer or keep Ask Verner AI on for a friendly reply highlighting your name.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -532,7 +506,7 @@ private fun NewCommunityPostDialog(
                         leadingIcon = {
                             Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
-                        label = { Text("Ask @Veer AI") },
+                        label = { Text("Ask @Verner AI") },
                     )
                     TextButton(
                         onClick = {
@@ -629,7 +603,7 @@ private fun CommentsBottomSheet(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = RnAccent.teal)
                         Text(
-                            "Veer AI is writing a friendly reply…",
+                            "Verner AI is writing a friendly reply…",
                             style = MaterialTheme.typography.labelMedium,
                             color = RnAccent.teal,
                         )
@@ -772,7 +746,7 @@ private fun CommentItemRow(
                 if (isVeerAi) {
                     Surface(shape = RoundedCornerShape(999.dp), color = RnAccent.teal.copy(alpha = 0.16f)) {
                         Text(
-                            "Veer AI",
+                            "Verner AI",
                             style = MaterialTheme.typography.labelSmall,
                             color = RnAccent.teal,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
@@ -1047,6 +1021,7 @@ private fun ResourcesTab(
 /** Elevated post card with highlighted asker name, real nature photography, and 4-option social bar (Like, Comment, Share, Save). */
 @Composable
 private fun PostCard(
+    onProfile: (String) -> Unit,
     post: CommunityFeedPostDto,
     onLike: () -> Unit,
     onComment: () -> Unit,
@@ -1073,7 +1048,11 @@ private fun PostCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().clickable(enabled = !isVeerAi && post.author != null) {
+                    post.author?.let { person ->
+                        person.id?.let { onProfile(com.ravikisan.platform.compose.ui.screens.users.UsersViewModel.profilePath(person.username, it)) }
+                    }
+                },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {

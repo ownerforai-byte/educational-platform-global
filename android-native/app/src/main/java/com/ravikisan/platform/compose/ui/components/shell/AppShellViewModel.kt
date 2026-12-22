@@ -92,6 +92,10 @@ class AppShellViewModel @Inject constructor(
     }
 
     /** Re-read session + badges; called on every top-level destination change. */
+    fun setUnread(count: Int) {
+        _state.value = _state.value.copy(unreadCount = count)
+    }
+
     fun refresh() {
         val user = session.getUser()
         ChatStudyWidgetStore.syncForUser(user)

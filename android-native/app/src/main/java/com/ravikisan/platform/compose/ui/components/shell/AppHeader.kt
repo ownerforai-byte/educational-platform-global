@@ -91,7 +91,6 @@ fun AppHeader(
     onOpenProgress: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenDirectory: () -> Unit = {},
-    onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
     onOpenController: () -> Unit = {},
     onOpenOwner: () -> Unit = {},
@@ -110,8 +109,8 @@ fun AppHeader(
         (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
 
     Surface(
-        color = colors.surface,
-        contentColor = colors.onBackground,
+        color = colors.surfaceContainerLowest,
+        contentColor = colors.onSurface,
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.statusBarsPadding()) {
@@ -125,7 +124,6 @@ fun AppHeader(
                 if (canNavigateBack) {
                     IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, LocalStrings.current.back, onNavigateBack)
                 }
-                // Navigation lives in Settings now; the header keeps only the brand.
                 BrandMark(
                     onClick = onOpenHome,
                     modifier = Modifier.weight(1f),
@@ -157,7 +155,6 @@ fun AppHeader(
                     onOpenProgress = onOpenProgress,
                     onOpenBookmarks = onOpenBookmarks,
                     onOpenDirectory = onOpenDirectory,
-                    onOpenSettings = onOpenSettings,
                     onSignIn = onSignIn,
                     onOpenController = onOpenController,
                     onOpenOwner = onOpenOwner,
@@ -394,7 +391,6 @@ private fun UserMenu(
     onOpenProgress: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenDirectory: () -> Unit = {},
-    onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
     onOpenController: () -> Unit = {},
     onOpenOwner: () -> Unit = {},
@@ -492,7 +488,6 @@ private fun UserMenu(
             MenuItem(Icons.Filled.School, "Learning Progress", RnAccent.emerald) { open = false; onOpenProgress() }
             MenuItem(Icons.Filled.Bookmark, "Saved Bookmarks", RnAccent.blue) { open = false; onOpenBookmarks() }
             MenuItem(Icons.Filled.Menu, "All Study Tools & Directory", RnAccent.teal) { open = false; onOpenDirectory() }
-            MenuItem(Icons.Filled.Settings, "Settings", colors.onSurfaceVariant) { open = false; onOpenSettings() }
             if (state.access == StudyAccessLevel.OWNER) {
                 HorizontalDivider(color = colors.outline.copy(alpha = 0.5f))
                 MenuItem(Icons.Filled.Settings, "Controller", RnAccent.violet) { open = false; onOpenController() }

@@ -314,7 +314,7 @@ fun SignupScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Sign up to sync notes, streaks, and Veer AI across devices",
+                text = "Sign up to sync notes, streaks, and Verner AI across devices",
                 style = MaterialTheme.typography.bodyMedium,
                 color = mutedInk,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,

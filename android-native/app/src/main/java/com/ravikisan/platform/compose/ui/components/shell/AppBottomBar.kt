@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -62,10 +62,14 @@ fun AppBottomBar(
     val colors = MaterialTheme.colorScheme
     val palette = LocalRnPalette.current
     Surface(
+        shape = RoundedCornerShape(32.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder.copy(alpha = 0.7f)),
         color = colors.surface,
         shadowElevation = (6f * visibilityProgress).dp,
         contentColor = colors.onBackground,
         modifier = modifier
+            .navigationBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 6.dp)
             .fillMaxWidth()
             .graphicsLayer {
                 alpha = visibilityProgress
@@ -76,13 +80,12 @@ fun AppBottomBar(
                 else Modifier,
             ),
     ) {
-        Column(Modifier.navigationBarsPadding()) {
-            HorizontalDivider(color = palette.cardBorder.copy(alpha = 0.75f))
+        Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .selectableGroup()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
@@ -91,7 +94,7 @@ fun AppBottomBar(
                     val unlocked = access.rank >= tab.minTier.rank
                     val targetTint = when {
                         active -> colors.onPrimary
-                        unlocked -> colors.onSurface
+                        unlocked -> colors.onSurfaceVariant
                         else -> colors.onSurfaceVariant
                     }
                     val tint by animateColorAsState(
@@ -113,9 +116,9 @@ fun AppBottomBar(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                         modifier = Modifier
-                            .weight(1f)
+                            .weight(if (tab.route == "/ai/community") 1.35f else 1f)
                             .heightIn(min = 56.dp)
-                            .clip(MaterialTheme.shapes.large)
+                            .clip(RoundedCornerShape(28.dp))
                             .background(pillColor)
                             .selectable(
                                 selected = active,
