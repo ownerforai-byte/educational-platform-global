@@ -3041,6 +3041,9 @@ fun RnNavHost() {
             onSelectTheme = { mode -> themePref.setThemeMode(mode) },
             onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
         )
+            // Docked AdMob banner: the bottom of the shell column, under the
+            // content and the bottom bar, above the navigation-bar inset.
+            com.ravikisan.platform.compose.ui.components.ads.BannerAd()
         }
         }
     }

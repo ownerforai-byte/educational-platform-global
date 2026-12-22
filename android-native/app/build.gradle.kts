@@ -78,8 +78,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 76
-        versionName = "1.0.017"
+        versionCode = 77
+        versionName = "1.0.018"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -111,11 +111,14 @@ android {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"$fpnvTestToken\"")
             buildConfigField("String", "WEB_ROOT", "\"${devWebRoot ?: prodWebRoot}\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "${devWebRoot != null}")
+            // AdMob: debug builds never request real ads (Google's test unit).
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
         }
         release {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"\"")
             buildConfigField("String", "WEB_ROOT", "\"$prodWebRoot\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "false")
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/7105807583\"")
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = false
@@ -198,6 +201,8 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("androidx.browser:browser:1.8.0")
+    // AdMob banner (docked above the bottom bar).
+    implementation("com.google.android.gms:play-services-ads:23.6.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

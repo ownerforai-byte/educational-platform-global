@@ -92,6 +92,11 @@
             </intent-filter>
         </service>
 
+        <!-- AdMob application id (the ~ form, never the / ad-unit form). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7796341640674810~7189568062" />
+
         <!-- Default FCM channel + monochrome icon for background/system-tray pushes -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
