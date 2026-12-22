@@ -46,7 +46,7 @@ The Ravikisan Platform native Android app (Kotlin + Jetpack Compose) is **100% c
 **Features:**
 - 📚 Notes with formulas & diagrams
 - 📝 Mock exams (OMR interface)
-- 🧠 Veer AI tutor
+- 🧠 Verner AI tutor
 - 📊 Progress dashboard
 - ❓ Past year questions
 - 💾 Offline access

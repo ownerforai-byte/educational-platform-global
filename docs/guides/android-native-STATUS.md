@@ -1058,7 +1058,7 @@ COMPLETED (behavior, not log fluff):
    wipes encrypted session AND cache (dead-token loop guard).
 4. Auth screens (welcome/login/signup) + AuthViewModel ready for route wiring.
 5. FCM registrar + service targeting POST /api/access-requests/fcm.
-6. SseClient (real + fake) ready for the Veer AI phase.
+6. SseClient (real + fake) ready for the Verner AI phase.
 
 VERIFIED: ./gradlew assembleDebug is currently RED — ONLY because the required
 dependencies are absent from app/build.gradle.kts (which I must not edit).
@@ -1514,7 +1514,7 @@ Progress baseline: foundation ~80% done (builds green, 75 unit tests, `/api/mobi
 
 #### Agent 4 — remaining feature UI (continuous, top to bottom)
 - [ ] Quiz runner UI (`practice/` route `quiz/{quizId}`): question flow, answer states, result screen — `local/Fake*` fakes.
-- [ ] Veer AI chat UI (`ai/`): streaming bubbles consuming a fake `SseClient` flow until I order the real swap.
+- [ ] Verner AI chat UI (`ai/`): streaming bubbles consuming a fake `SseClient` flow until I order the real swap.
 - [ ] Community UI (`social/`): feed list with the cursor-pagination contract, post detail.
 - [ ] Profile UI + notifications list (`profile/`).
 - [ ] `docs/guides/android-native-labs-decision.md` + labs/mindmaps go/no-go recommendation.

@@ -1,7 +1,7 @@
 # Quiz Pro Upgrade Plan — All Aspects (Android Native, Web & Backend)
 
 **Status:** Draft (ready to execute)  
-**Target Surfaces:** Practice Quiz Runner · Veer AI Quiz Studio · Timed Entrance Mock Exams  
+**Target Surfaces:** Practice Quiz Runner · Verner AI Quiz Studio · Timed Entrance Mock Exams  
 **Platforms:** Android Native (Kotlin + Jetpack Compose) · Frontend Web (Next.js + Tailwind) · Backend (Express + Firebase Cloud Functions + Supabase/Firestore/R2)
 
 ---
@@ -81,7 +81,7 @@ Create ONE reusable UI kit per platform and plug it into all three existing quiz
 
 **Plug into the 3 existing quiz surfaces (both platforms):**
 1. **Practice Quiz Runner:** `PracticeQuizScreen.kt` + `QuizRunnerViewModel.kt` (Android) and `practice-session.tsx` + `mcq-question.tsx` (Web).
-2. **Veer AI Quiz Studio (5 formats):** `AiQuizScreen.kt` (Android) and `quiz-studio.tsx` (Web).
+2. **Verner AI Quiz Studio (5 formats):** `AiQuizScreen.kt` (Android) and `quiz-studio.tsx` (Web).
 3. **Timed Entrance Mock Exams:** `MockExamScreen.kt` + `MockExamViewModel.kt` (Android) and `mock-exams-view.tsx` (Web).
 
 ---
@@ -299,7 +299,7 @@ All files below are classified as **[IMPORTANT CORE FILE]** unless explicitly ma
 - Wire matching Web components into `practice-session.tsx` + `mcq-question.tsx` (`sessionStorage` recovery, keyboard shortcuts `1–4` / `Enter` / `←` / `→`).
 - Implement `Fix N mistakes` drill loop + `"Ask Veer about this question"` handoff.
 
-### Phase 3 — Extend Veer AI Quiz Studio (All 5 Formats)
+### Phase 3 — Extend Verner AI Quiz Studio (All 5 Formats)
 - Plug the exact same shared header, stepper, question card, pause overlay, and frosted-glass results modal into `AiQuizScreen.kt` and `quiz-studio.tsx`.
 - Preserve all 5 formats (`mcq`, `true-false`, `fill-blank`, `short-answer`, `long-answer`) and server-verified `attemptId` grading.
 - Add adaptive weak-topic toggle feeding recent missed topics into `POST /api/ai/generate-questions`.

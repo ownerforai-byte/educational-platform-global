@@ -41,7 +41,7 @@ Then visit: **http://localhost:5173/test-landing**
 
 ### 2. **Value Proposition (3 Cards)**
 - **Complete Curriculum** – Full NEB syllabus coverage
-- **AI Study Assistant** – Veer AI tutoring
+- **AI Study Assistant** – Verner AI tutoring
 - **Master Exams** – Test prep & analytics
 - Cards cascade into view with hover lift effects
 - Color-coded icons (blue, purple, red/pink)

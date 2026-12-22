@@ -174,7 +174,7 @@ These open `EmbeddedWebsiteContent` (shared-session WebView) — same pattern as
 | Exercises (`/topics/{topic}/exercises`) | large authored dataset, needs separate pass |
 | Concepts, Legends & Facts (`/legend/...`) | `LegendScreen` exists; topic-scoped entry route needs its own pass |
 | Post tab | owner-only, AI-generated exam paper; not part of student flow |
-| Curated Notes tab | requires live Veer AI stream; deferred |
+| Curated Notes tab | requires live Verner AI stream; deferred |
 
 ---
 

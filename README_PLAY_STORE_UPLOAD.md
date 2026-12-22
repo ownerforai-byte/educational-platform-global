@@ -182,7 +182,7 @@ Once upload completes:
 - 696 syllabus topics with theory, formulas, examples
 - Past year questions (PYQs) from NEB entrance exams
 - Mock exams with OMR interface
-- Veer AI tutor for instant help
+- Verner AI tutor for instant help
 - Study planner with recommendations
 - Progress tracking and analytics
 

@@ -105,7 +105,7 @@ Wave 3 Completion — 128/128 Sections Now Native
 • Complete progress dashboard with analytics
 • Full past year question (PYQ) bank with formulas
 • Knowledge banks (numerical, diagrams, grammar)
-• Veer AI tutor (all subject classrooms)
+• Verner AI tutor (all subject classrooms)
 • Account management & billing
 • Offline-capable for all study materials
 
@@ -150,7 +150,7 @@ Wave 3 Completion — 128/128 Sections Now Native
 - ✅ Login with email/password
 - ✅ Load class notes (verify theory + formulas)
 - ✅ Create and run mock exam
-- ✅ Chat with Veer AI tutor
+- ✅ Chat with Verner AI tutor
 - ✅ Enable airplane mode → verify offline
 - ✅ Check Firebase Crashlytics (expect 0 crashes)
 

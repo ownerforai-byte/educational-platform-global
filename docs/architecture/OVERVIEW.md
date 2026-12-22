@@ -41,7 +41,7 @@ push links to them fall back to `/home/member`.
 
 ```
 visitor  → public home, blog, help only
-member   → signed in; 15 Veer AI chats/day; no notes yet
+member   → signed in; 15 Verner AI chats/day; no notes yet
 plus     → class notes, labs, formula sheets, Veer studio
 pro      → every index: derivations, PDF library, graph banks
 owner    → everything + admin console (allowlist emails only)
