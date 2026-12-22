@@ -137,7 +137,11 @@
     "native:rails:check": "node content-tools/native-rails-catalog.mjs --check",
     "notes:enrich": "node content-tools/apply-note-enrichment.mjs",
     "native:search-index": "node content-tools/native-search-index.mjs",
-    "native:search-index:check": "node content-tools/native-search-index.mjs --check"
+    "native:search-index:check": "node content-tools/native-search-index.mjs --check",
+    "contracts:generate": "tsx scripts/build/contracts-codegen.ts",
+    "contracts:check": "tsx scripts/build/contracts-codegen.ts --check",
+    "rag:embed": "tsx backend/scripts/embed-corpus.ts",
+    "worker": "npm run worker --workspace backend"
   },
   "overrides": {
     "body-parser": "1.20.9",

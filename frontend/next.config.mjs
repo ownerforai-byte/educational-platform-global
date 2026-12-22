@@ -165,10 +165,21 @@ const nextConfig = {
     const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "https://us-central1-rn01-af00b.cloudfunctions.net/api";
     const firebaseProjectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "rn01-af00b";
     const firebaseHostingOrigin = `https://${firebaseProjectId}.firebaseapp.com`;
+    const posthogIngestHost = process.env.POSTHOG_INGEST_HOST || "https://us.i.posthog.com";
+    const posthogAssetsHost = process.env.POSTHOG_ASSETS_HOST || "https://us-assets.i.posthog.com";
     return [
       {
         source: "/api/:path*",
         destination: `${apiBaseUrl}/api/:path*`,
+      },
+      // Same-origin PostHog ingest (AnalyticsProvider) — keeps CSP connect-src 'self'.
+      {
+        source: "/ingest/static/:path*",
+        destination: `${posthogAssetsHost}/static/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `${posthogIngestHost}/:path*`,
       },
       // Proxy Firebase Auth's reserved /__/auth/* and /__/firebase/* handlers
       // so custom authDomain (auth.harindrasah.com.np) serves Firebase's

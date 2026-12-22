@@ -1,7 +1,9 @@
 /**
- * Rate-limit store port (T14). Default in-memory; optional Upstash Redis REST
+ * Rate-limit store port (T14). Default in-memory; TCP Redis when REDIS_URL is
+ * set, otherwise optional Upstash Redis REST
  * when UPSTASH_REDIS_REST_URL (+ TOKEN) are set.
  */
+import { getRedis } from "../lib/redis.js";
 
 export interface RateLimitHit {
   count: number;
@@ -81,6 +83,35 @@ export class UpstashStore implements RateLimitStore {
   }
 }
 
+/**
+ * TCP Redis (ioredis, e.g. Upstash `rediss://`) — the production default when
+ * `REDIS_URL` is set. One MULTI round-trip: INCR, start the window on the first
+ * hit only (PEXPIRE NX), read the remaining TTL.
+ */
+export class RedisStore implements RateLimitStore {
+  async hit(key: string, windowMs: number): Promise<RateLimitHit> {
+    const redis = getRedis();
+    if (!redis) throw new Error("REDIS_URL not configured");
+    const redisKey = `rl:${key}`;
+    const res = await redis
+      .multi()
+      .incr(redisKey)
+      .pexpire(redisKey, windowMs, "NX")
+      .pttl(redisKey)
+      .exec();
+    if (!res) throw new Error("Redis MULTI aborted");
+    const failed = res.find(([err]) => err);
+    if (failed?.[0]) throw failed[0];
+    const count = Number(res[0]?.[1] ?? 1);
+    const pttl = Number(res[2]?.[1] ?? -1);
+    return { count, reset: Date.now() + (pttl > 0 ? pttl : windowMs) };
+  }
+
+  clear(): void {
+    // No-op for distributed store (tests use MemoryStore).
+  }
+}
+
 let activeStore: RateLimitStore = new MemoryStore();
 
 /** Whether store failure is fail-closed (429) in production. Set to false
@@ -92,11 +123,15 @@ export function getRateLimitStore(): RateLimitStore {
   return activeStore;
 }
 
-/** Select store from env; call once at boot or from tests. */
+/** Select store from env; call once at boot or from tests.
+ * Precedence: TCP Redis (`REDIS_URL`) → Upstash REST → in-memory. */
 export function configureRateLimitStore(env: NodeJS.ProcessEnv = process.env): RateLimitStore {
+  const redisUrl = env.REDIS_URL?.trim();
   const url = env.UPSTASH_REDIS_REST_URL?.trim();
   const token = env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (url && token) {
+  if (redisUrl && env.NODE_ENV !== "test") {
+    activeStore = new RedisStore();
+  } else if (url && token) {
     activeStore = new UpstashStore(url, token);
   } else {
     activeStore = new MemoryStore();

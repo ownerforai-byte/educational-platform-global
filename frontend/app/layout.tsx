@@ -9,6 +9,7 @@ import "katex/dist/katex.min.css";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { AuthProvider } from "@/providers/auth-provider";
 import { FirebaseTokenRefreshProvider } from "@/providers/firebase-token-refresh-provider";
+import { AnalyticsProvider } from "@/providers/analytics-provider";
 import { CreditProvider } from "@/features/credits";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 import { FcmNotificationListener } from "@/lib/fcm/notification-listener";
@@ -169,6 +170,7 @@ export default async function RootLayout({
               <CreditProvider>
               <RawEventRejectionGuard />
               <ServiceWorkerRegistrar />
+              <AnalyticsProvider />
               <FcmNotificationListener />
               {/* Every route change starts at the header, not the footer. */}
               <RouteScrollReset />

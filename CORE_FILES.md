@@ -232,6 +232,23 @@ Whenever you need to know how the platform works and where things route, refer O
 
 > Auth surfaces (`/login`, `/signup`, `/auth/callback`) are deliberately **not** listed in `navigation.ts` / `site-index.ts`; they are reached from public account actions. `/welcome` redirects to `/`, and `/welcome/no-account` redirects to `/welcome/join` for old links. `route-links.test.ts` still verifies every hardcoded href resolves.
 
+### F. Enterprise Architecture Layer (2026-12 upgrade — see `docs/architecture/ENTERPRISE_ARCHITECTURE.md`)
+| File | Role |
+|---|---|
+| `packages/shared/src/api/registry.ts` | Zod endpoint registry — single source for OpenAPI, TS client and Kotlin DTOs. |
+| `scripts/build/contracts-codegen.ts` | `npm run contracts:generate` / `contracts:check`; writes `packages/shared/openapi/openapi.json`, `packages/shared/src/generated/api-client.ts` (`@rn/shared/client`), Android `data/api/generated/ContractDtos.kt`. Generated files: never hand-edit. |
+| `frontend/lib/api/contract-client.ts` | Generated client bound to `apiFetch`. |
+| `backend/src/middleware/api-version.ts` | `/api/v1/*` → `/api/*` canonicalisation (runs first). |
+| `backend/src/middleware/validate.ts` | Zod request validation middleware. |
+| `backend/src/lib/redis.ts` | Shared ioredis client + BullMQ connection options (`REDIS_URL`). |
+| `backend/src/lib/distributed-cache.ts` | L1 LRU + L2 Redis hot cache (`cached`, `invalidate`). |
+| `backend/src/domains/*` + `domains/events.ts` | Domain façades (curriculum, ai-tutor, practice, gamification, users, notifications) and typed domain events. |
+| `backend/src/jobs/{queues,handlers}.ts`, `backend/src/worker.ts` | BullMQ queues (inline fallback) and the worker entrypoint. |
+| `backend/src/ai/vector-retrieval.ts`, `backend/src/db/migrations/044_curriculum_embeddings.sql`, `backend/scripts/embed-corpus.ts` | pgvector RAG store, semantic search, build-time embeddings generator. |
+| `backend/src/lib/logger.ts`, `backend/src/lib/metrics.ts`, `backend/src/telemetry.ts` | pino logs, Prometheus `/metrics`, opt-in OpenTelemetry. |
+| `frontend/providers/analytics-provider.tsx` | Opt-in PostHog via same-origin `/ingest` rewrite. |
+| `infra/cloudflare/main.tf`, `scripts/deploy/r2-sync.mjs` | Cloudflare WAF / edge rate limit / cache rules / R2 bucket; R2 CDN upload. |
+
 ---
 
 ## 4. How to Route or Create New Files (Step-by-Step)

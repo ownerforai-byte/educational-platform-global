@@ -13,3 +13,16 @@ export { default as userRoutes } from "../api/user/index.js";
 export { default as socialRoutes } from "../api/social/index.js";
 export { default as adminRoutes } from "../api/admin/index.js";
 export { default as platformRoutes } from "../api/platform/index.js";
+
+/**
+ * Modular domain services (architecture phase 3). Each namespace is a façade
+ * over the existing modules; import from here in new code, e.g.
+ *   import { users } from "../domains/index.js"; users.creditService…
+ */
+export * as curriculum from "./curriculum/index.js";
+export * as aiTutor from "./ai-tutor/index.js";
+export * as practice from "./practice/index.js";
+export * as gamification from "./gamification/index.js";
+export * as users from "./users/index.js";
+export * as notifications from "./notifications/index.js";
+export { publish, subscribe, type DomainEvent } from "./events.js";

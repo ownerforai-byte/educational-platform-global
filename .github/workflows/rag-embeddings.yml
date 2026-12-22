@@ -1,0 +1,33 @@
+name: RAG Embeddings
+
+# Build-time vector embeddings generator (architecture phase 5). Manual only:
+# each run calls the paid embeddings API for new/changed corpus chunks.
+# Requires repo secrets SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only (no embedding calls)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - name: Embed corpus
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npx tsx backend/scripts/embed-corpus.ts ${{ inputs.dry_run && '--dry-run' || '' }}

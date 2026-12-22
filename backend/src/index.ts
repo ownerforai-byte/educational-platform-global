@@ -41,6 +41,10 @@ if (!checkStartupEnv()) {
   process.exit(1);
 }
 
+// Opt-in OpenTelemetry tracing — must start before ./app loads its modules.
+const { startTelemetry } = await import("./telemetry.js");
+await startTelemetry();
+
 const { createApp } = await import("./app");
 
 const app = createApp();

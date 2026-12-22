@@ -1,3 +1,4 @@
+import pino, { type Logger as PinoLogger } from "pino";
 import { isProductionEnv } from "../config/env.js";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
@@ -6,49 +7,53 @@ export interface LogContext {
   [key: string]: unknown;
 }
 
+/**
+ * Structured logger (architecture phase 6), backed by pino.
+ *
+ * Production: one JSON line per entry on stdout (Cloud Logging / CloudWatch /
+ * Grafana Loki ingest it as-is). Development: same JSON, debug enabled.
+ * `LOG_LEVEL` overrides the level. Secrets are redacted by path.
+ * The public API (`logger.info(message, context)`) is unchanged, so every
+ * existing call site keeps working.
+ */
 class StructuredLogger {
-  private isProd: boolean;
+  private readonly pino: PinoLogger;
 
   constructor() {
-    this.isProd = isProductionEnv();
+    const isProd = isProductionEnv();
+    this.pino = pino({
+      level: process.env.LOG_LEVEL?.trim() || (isProd ? "info" : "debug"),
+      base: { service: process.env.OTEL_SERVICE_NAME || "rn-backend" },
+      timestamp: pino.stdTimeFunctions.isoTime,
+      messageKey: "message",
+      formatters: { level: (label) => ({ level: label }) },
+      redact: {
+        paths: [
+          "context.authorization",
+          "context.cookie",
+          "context.token",
+          "context.password",
+          "context.apiKey",
+          "context.headers.authorization",
+          "context.headers.cookie",
+        ],
+        censor: "[redacted]",
+      },
+    });
   }
 
   private log(level: LogLevel, message: string, context?: LogContext) {
-    const entry = {
-      level,
-      message,
-      timestamp: new Date().toISOString(),
-      ...(context ? { context } : {}),
-    };
+    if (context) this.pino[level]({ context }, message);
+    else this.pino[level](message);
+  }
 
-    if (this.isProd) {
-      const output = JSON.stringify(entry);
-      if (level === "error") {
-        console.error(output);
-      } else if (level === "warn") {
-        console.warn(output);
-      } else {
-        console.log(output);
-      }
-    } else {
-      const prefix = `[${entry.timestamp}] [${level.toUpperCase()}]`;
-      const contextStr = context ? `\n${JSON.stringify(context, null, 2)}` : "";
-      if (level === "error") {
-        console.error(`${prefix} ${message}${contextStr}`);
-      } else if (level === "warn") {
-        console.warn(`${prefix} ${message}${contextStr}`);
-      } else if (level === "debug") {
-        console.debug(`${prefix} ${message}${contextStr}`);
-      } else {
-        console.log(`${prefix} ${message}${contextStr}`);
-      }
-    }
+  /** Child logger carrying fixed bindings (e.g. requestId, queue name). */
+  child(bindings: LogContext): PinoLogger {
+    return this.pino.child(bindings);
   }
 
   debug(message: string, context?: LogContext) {
-    if (!this.isProd) {
-      this.log("debug", message, context);
-    }
+    this.log("debug", message, context);
   }
 
   info(message: string, context?: LogContext) {

@@ -1,0 +1,37 @@
+name: Contracts
+
+# Build-time contract gate (architecture phase 1): the OpenAPI 3.1 spec, the
+# generated TS client and the generated Kotlin DTOs must match the zod
+# endpoint registry in packages/shared. Fix drift with `npm run contracts:generate`.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/shared/**"
+      - "scripts/build/contracts-codegen.ts"
+      - "android-native/app/src/main/java/com/ravikisan/platform/compose/data/api/generated/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "packages/shared/**"
+      - "scripts/build/contracts-codegen.ts"
+      - "android-native/app/src/main/java/com/ravikisan/platform/compose/data/api/generated/**"
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install shared package deps
+        working-directory: packages/shared
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Contract drift check
+        run: npx --yes tsx@4.23.15 scripts/build/contracts-codegen.ts --check
+      - name: Shared package typecheck
+        working-directory: packages/shared
+        run: npx tsc --noEmit

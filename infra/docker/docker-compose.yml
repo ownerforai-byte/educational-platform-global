@@ -13,9 +13,34 @@ services:
       NODE_ENV: production
       PORT: "3000"
       HOST: "0.0.0.0"
+      REDIS_URL: redis://redis:6379
       # Supply secrets via env file / host env — never bake keys into the image.
     env_file:
       - ../../backend/.env
+    restart: unless-stopped
+    depends_on:
+      - redis
+
+  # BullMQ consumer (architecture phase 4) — same image, worker entrypoint.
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.backend
+    command: ["node", "dist/worker.js"]
+    environment:
+      NODE_ENV: production
+      REDIS_URL: redis://redis:6379
+    env_file:
+      - ../../backend/.env
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # Local stand-in for Upstash Redis (rate limits, hot cache, queues).
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
     restart: unless-stopped
 
   frontend:

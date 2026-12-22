@@ -12,6 +12,7 @@
     "./errors": "./src/errors/index.ts",
     "./utils": "./src/utils/index.ts",
     "./api": "./src/api/index.ts",
+    "./client": "./src/generated/api-client.ts",
     "./badges": "./src/badges/index.ts"
   },
   "scripts": {

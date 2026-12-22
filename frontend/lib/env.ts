@@ -26,6 +26,8 @@ export const publicEnvSchema = z.object({
   NEXT_PUBLIC_AUTH_DEBUG: optionalString,
   NEXT_PUBLIC_FCM_DEBUG: optionalString,
   NEXT_PUBLIC_ACCESS_APPROVAL_REQUIRED: optionalString,
+  NEXT_PUBLIC_POSTHOG_KEY: optionalString,
+  NEXT_PUBLIC_POSTHOG_HOST: optionalString,
 });
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>;
@@ -53,6 +55,8 @@ export function getPublicEnv(): PublicEnv {
     NEXT_PUBLIC_AUTH_DEBUG: process.env.NEXT_PUBLIC_AUTH_DEBUG,
     NEXT_PUBLIC_FCM_DEBUG: process.env.NEXT_PUBLIC_FCM_DEBUG,
     NEXT_PUBLIC_ACCESS_APPROVAL_REQUIRED: process.env.NEXT_PUBLIC_ACCESS_APPROVAL_REQUIRED,
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   });
   return cached;
 }

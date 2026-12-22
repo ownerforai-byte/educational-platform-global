@@ -57,6 +57,20 @@ export const backendEnvSchema = z.object({
   PASSWORD_RESET_RATE_LIMIT_WINDOW_MS: optionalString,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optionalString,
+  // TCP Redis (Upstash `rediss://…`): rate limits, hot cache, BullMQ queues.
+  REDIS_URL: optionalString,
+  CACHE_REDIS_TTL_SECONDS: optionalString,
+
+  // RAG embeddings (pgvector). Server-only; never exposed to the frontend.
+  OPENAI_API_KEY: optionalString,
+  EMBEDDING_MODEL: optionalString,
+  RAG_VECTOR_ENABLED: truthy.optional(),
+
+  // Observability.
+  LOG_LEVEL: optionalString,
+  METRICS_TOKEN: optionalString,
+  OTEL_EXPORTER_OTLP_ENDPOINT: optionalUrl,
+  OTEL_SERVICE_NAME: optionalString,
 
   SENTRY_DSN: optionalString,
   JOURNAL_LOCK_HOURS: optionalString,

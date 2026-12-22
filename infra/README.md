@@ -6,7 +6,10 @@ Optional Docker packaging. Production today is **Vercel (frontend)** + **Firebas
 |------|---------|
 | `docker/Dockerfile.frontend` | Multi-stage Next.js image |
 | `docker/Dockerfile.backend` | Multi-stage Express image |
-| `docker/docker-compose.yml` | Local frontend + backend |
+| `docker/docker-compose.yml` | Local frontend + backend + BullMQ worker + Redis |
+| `cloudflare/main.tf` | Cloudflare WAF, edge rate limit, cache rules, R2 bucket (Terraform) |
+
+See `docs/architecture/ENTERPRISE_ARCHITECTURE.md` for how these fit together.
 
 ```bash
 # from repo root

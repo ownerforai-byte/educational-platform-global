@@ -67,6 +67,10 @@ export class TtlLruCache {
     return value;
   }
 
+  delete(key: string): boolean {
+    return this.map.delete(key);
+  }
+
   clear(): void {
     this.map.clear();
   }

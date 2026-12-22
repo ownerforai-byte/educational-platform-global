@@ -18,11 +18,22 @@ import {
   TRUST_PROXY_HOPS,
 } from "./config/server";
 import { enforceNativeAndroidClient } from "./middleware/native-android-client.js";
+import { apiVersion } from "./middleware/api-version.js";
+import { metricsMiddleware, metricsHandler } from "./lib/metrics.js";
+import { registerAllJobHandlers } from "./jobs/handlers.js";
+import { wireDefaultSubscribers } from "./domains/events.js";
 
 export function createApp(): express.Express {
   const app = express();
 
+  // Async job handlers (inline fallback when REDIS_URL is unset) and default
+  // cross-domain event reactions. Both are idempotent.
+  registerAllJobHandlers();
+  wireDefaultSubscribers();
+
   app.set("trust proxy", TRUST_PROXY_HOPS);
+  // Must run first: canonicalises /api/v1/* → /api/* for every later layer.
+  app.use(apiVersion);
   app.use(requestId);
   app.use(securityHeaders);
   app.use(
@@ -49,6 +60,7 @@ export function createApp(): express.Express {
     }),
   );
   app.use(requestLogger);
+  app.use(metricsMiddleware);
   // gzip/deflate JSON responses (perf pass 2026-10-27): the curriculum
   // endpoints return large JSON bodies; compression shrinks them several-fold
   // on the wire for students on slow Nepali mobile networks. The middleware
@@ -85,6 +97,9 @@ export function createApp(): express.Express {
       commit: process.env.COMMIT_SHA ?? process.env.K_REVISION ?? null,
     });
   });
+
+  // Prometheus scrape endpoint (token-guarded in production; see lib/metrics.ts).
+  app.get("/metrics", metricsHandler);
 
   // Lightweight AI *configuration* probe for the chat status dot: a boolean
   // only, no key material. Registered before /api so it stays public. A
