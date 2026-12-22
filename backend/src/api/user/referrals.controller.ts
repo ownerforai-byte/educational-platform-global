@@ -3,6 +3,8 @@ import { requireAuth, requireRole, type AuthedRequest } from "../../middleware/a
 import { serverError } from "../../middleware/error-handler";
 import {
   countReferralsForUser,
+  indexReferralCode,
+  listConfirmedRewards,
   findProfileByDerivedEmailHash,
   findProfileByReferralCode,
   formatReferralCode,
@@ -98,6 +100,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       res.status(400).json({ error: "This account has no email address to derive a referral code from." });
       return;
     }
+    await indexReferralCode(user.id, user.email!);
     if (device.all.length > 0) {
       await Promise.all(device.all.map((id) => bindReferralDevice(id, user.id)));
     }
@@ -135,6 +138,17 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
   } catch (err: unknown) {
     console.error(err);
     serverError(res, err);
+  }
+});
+
+// Only participants can see the two addresses. Never accept a caller-supplied user ID.
+router.get("/rewards", requireAuth, async (req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  try {
+    const rewards = await listConfirmedRewards((req as AuthedRequest).user.id);
+    res.json({ rewards });
+  } catch (err) {
+    serverError(res, err, "referral-rewards");
   }
 });
 

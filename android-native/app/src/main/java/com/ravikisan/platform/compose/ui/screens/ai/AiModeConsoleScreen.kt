@@ -492,7 +492,12 @@ fun AiModeConsoleScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            error?.let { AiErrorState(message = it, onRetry = viewModel::clearError) }
+            error?.let { message ->
+                com.ravikisan.platform.compose.ui.components.common.StudyNotice(
+                    message, viewModel::clearError,
+                    if (message.startsWith("Reply shown here.")) viewModel::retryHistory else null,
+                )
+            }
         }
 
         LazyColumn(

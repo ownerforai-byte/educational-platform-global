@@ -18,6 +18,7 @@ import {
 import { signInForMoreAiSparkMessage } from "../../utils/aiSparkCopy";
 import { aiSparkTierFor } from "../../utils/aiSpark";
 import { getClientIp } from "../../utils/clientIp";
+import { captureEvent, runAsPostHogUser } from "../../lib/posthog.js";
 
 const router = Router();
 
@@ -39,7 +40,7 @@ async function authOrGuestQuota(req: Request, res: Response, next: NextFunction)
     const user = await getUserFromRequest(req);
     if (user) {
       (req as AuthedRequest).user = user;
-      next();
+      runAsPostHogUser(user.id, () => next());
       return;
     }
 
@@ -174,6 +175,16 @@ Format with clean KaTeX LaTeX syntax for all equations and expressions.`;
       if (user) await saveStudioAnswer(user.id, `studio:math:${randomUUID()}`, cleanProblem, solution);
 
       const guestSlot = (req as GuestGateRequest).guestSlot;
+
+      await captureEvent({
+        event: "math_problem_solved",
+        properties: {
+          subject,
+          class_level: classLevel,
+          image_count: validImages.length,
+          is_guest: !user,
+        },
+      });
 
       res.json({
         solution,

@@ -24,7 +24,12 @@ class GlobalErrorInterceptor : Interceptor {
             AppErrorBus.clearTransientOnSuccess()
         } else {
             val code = response.code
-            if (code == 401 || code == 402 || code == 429 || code in 500..599) {
+            // A provider/validation error has a feature-specific recovery action.
+            // Receiving an HTTP response is not a loss of connectivity.
+            val handledHere = request.url.encodedPath in setOf(
+                "/api/ai/generate-questions", "/api/ai/evaluate-answers", "/api/chat-history",
+            )
+            if (code == 401 || code == 402 || code == 429 || (code in 500..599 && !handledHere)) {
                 AppErrorBus.reportHttpStatus(code, request.url.encodedPath)
             }
         }

@@ -56,7 +56,7 @@ repository.
 
 ## Work Tracking
 - Every task must have an owner (agent or person).
-- Every task must have a status tracked in `SYSTEM_WORK_TRACKER.md` or `PLANS.md`.
+- Every task must have a status tracked in `SYSTEM_WORK_TRACKER.md` or `PLANS_MERGED.md`.
 - Completed work must be recorded.
 - Blocked work must be recorded as BLOCKED, with the reason.
 - Failed work must be recorded with the reason.
@@ -218,3 +218,21 @@ repository.
   fails the job because the app cannot boot — add the secrets and re-run).
 - Run locally: `cd frontend && npx playwright test` with the `SMOKE_*` vars
   exported (a running `npm run dev` on :5173 is reused automatically).
+
+## Voyage AI (`voyage-4-large`) $0 Embedding Backfill — Golden Rules
+Never break these rules when running or modifying the RAG embedding pipeline (`backend/src/ai/vector-retrieval.ts`, `backend/scripts/embed-corpus.ts`):
+
+1. **Standard endpoint ONLY — NEVER the Batch API or Files API:**
+   - Call the standard `/v1/embeddings` endpoint directly (`https://api.voyageai.com/v1/embeddings` or `https://ai.mongodb.com/v1/embeddings` for Atlas `al-` keys).
+   - NEVER use the Voyage Batch API or Files API — free token credits do not apply to Batch API usage.
+2. **Stay within the 200M free tokens & Tier 1 limits:**
+   - Track and log cumulative `usage.total_tokens` across batches during every run.
+   - Enforce a hard safety stop cap of `190_000_000` cumulative tokens (`MAX_FREE_TOKENS_CAP`) so a run aborts before spilling past the 200M free-tier limit.
+   - Keep `EMBED_BATCH` between `50` and `128` chunks per request (`64` default), pace requests cleanly between batches to stay well below Tier 1 limits (2,000 RPM / 3M TPM for `voyage-4-large`), and use exponential backoff on `429` / `5xx` honoring `Retry-After`.
+3. **Clean vector space & idempotency:**
+   - Never leave mixed-model vectors in `curriculum_embeddings`; remove/replace any prior-model rows before backfilling a new model.
+   - Keep `output_dimension: 1024`, `input_type: "document"` for indexing, and `input_type: "query"` for `searchCurriculum()`.
+   - Upsert every batch immediately to Supabase (`content_hash + model` idempotent) so interrupted runs resume safely.
+4. **Verification & secret hygiene:**
+   - Run a small `--limit 5` smoke test first, verify `searchCurriculum()` returns valid matches, and report `usage.total_tokens` consumed before running the full 40,358-chunk backfill.
+   - NEVER print, log, or commit `VOYAGE_API_KEY`.

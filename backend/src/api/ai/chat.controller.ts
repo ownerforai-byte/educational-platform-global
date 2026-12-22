@@ -47,6 +47,8 @@ import {
 import { detectRoughInput, ROUGH_REDFLAG_REPLY } from "../../ai/profanity-guard";
 import { buildCitations, formatCitations, type AnswerCitation } from "../../ai/citations";
 import { openSseChannel, streamAnswerToStudent, type SseChannel, type StreamState } from "./stream.controller";
+import { captureEvent } from "../../lib/posthog.js";
+import { setAiConversation } from "../../lib/ai-observability.js";
 
 const router = Router();
 
@@ -226,6 +228,10 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         if (slot.status === "limited") {
           const left = await spendCredits(user.id, 1, "Verner AI chat spark");
           if (left === null) {
+            await captureEvent({
+              event: "ai_spark_limit_reached",
+              properties: { tier, daily_limit: limit },
+            });
             res.status(402).json({
               error: "Daily AI sparks used",
               remaining: 0,
@@ -242,6 +248,10 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
       } else {
         const left = await spendCredits(user.id, 1, "Verner AI chat spark");
         if (left === null) {
+          await captureEvent({
+            event: "ai_spark_limit_reached",
+            properties: { tier, daily_limit: limit },
+          });
           res.status(402).json({
             error: "No AI sparks available",
             remaining: 0,
@@ -277,6 +287,20 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
       res.on("finish", settleSpark);
       res.on("close", settleSpark);
     }
+    setAiConversation(user.id, messages);
+
+    // Not awaited: the request stays open long enough for the send.
+    void captureEvent({
+      event: "ai_chat_message_sent",
+      properties: {
+        tier,
+        message_count: messages.length,
+        image_count: images.length,
+        is_stream: stream,
+        is_diagram: isDiagram,
+      },
+    });
+
     // `credits` stays undefined so older clients keep parsing; the AI spark
     // travels as `aiSpark` instead. Content sparks are spent exclusively on
     // actual note/content unlocks (api/user.ts).

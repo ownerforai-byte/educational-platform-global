@@ -162,7 +162,7 @@ jobs:
       # to the frontend workspace and prunes root devDeps (tsx) that the
       # audit:visuals / mindmaps:check scripts invoke via ../node_modules/tsx.
       - run: npx tsx frontend/scripts/content/validate.ts --strict
-      # Parity gate (PLANS.md §5.1): the built tree must match the corpus
+      # Parity gate: the built tree must match the corpus
       # byte-for-byte.
       - run: npx tsx frontend/scripts/content/build.ts --check
       # Visual audit: every syllabus unit's branch tree and every topic's

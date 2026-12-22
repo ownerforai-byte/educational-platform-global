@@ -24,6 +24,7 @@ fun encodeSrsStore(store: Map<String, SrsState>): String {
                     put("reps", JsonPrimitive(state.reps))
                     put("lapses", JsonPrimitive(state.lapses))
                     put("due", JsonPrimitive(state.due))
+                    state.lastQuality?.let { put("lastQuality", JsonPrimitive(it)) }
                 },
             )
         }

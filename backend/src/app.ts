@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import compression from "compression";
 import cookieParser from "cookie-parser";
+import { setupExpressRequestContext } from "posthog-node";
+import { getPostHog } from "./lib/posthog.js";
+import { runAiTurn } from "./lib/ai-observability.js";
 import apiRouter from "./api/index.js";
 import { rateLimit } from "./middleware/rateLimit";
 import { isOriginAllowed } from "./middleware/cors";
@@ -56,6 +59,8 @@ export function createApp(): express.Express {
         "X-Rn-Client",
         "X-Rn-Signing-Cert",
         "X-Rn-Device-Id",
+        "X-POSTHOG-DISTINCT-ID",
+        "X-POSTHOG-SESSION-ID",
       ],
     }),
   );
@@ -71,6 +76,14 @@ export function createApp(): express.Express {
   // Body limit rationale lives in config/server.ts (JSON_BODY_LIMIT).
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(cookieParser());
+
+  // Per-request PostHog context from the tracing headers. Registered after the
+  // body parsers so they cannot drop it; requireAuth and the other auth gates
+  // then override the distinct id with the verified user id.
+  const posthog = getPostHog();
+  if (posthog) setupExpressRequestContext(posthog, app);
+  // One AI Observability trace per request.
+  app.use((req, _res, next) => runAiTurn(next, req.get("x-posthog-session-id")));
 
   // Serve static assets from public directory
   for (const p of STATIC_PUBLIC_DIRS) {

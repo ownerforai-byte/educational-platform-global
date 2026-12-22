@@ -21,6 +21,7 @@ export interface SrsCard {
 }
 
 export interface SrsState {
+  lastQuality?: SrsQuality;
   /** SM-2 easiness factor (>= 1.3). */
   ease: number;
   /** Current interval in days. */

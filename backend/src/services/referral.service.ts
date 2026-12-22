@@ -15,7 +15,7 @@
  */
 
 import {
-  claimReferral,
+  registerReferral,
   findProfileByDerivedEmailHash,
   findProfileByReferralCode,
   normalizeReferralCode,
@@ -24,16 +24,14 @@ import {
   referralCodeFromEmail,
   referralCodeWithDevice,
   referralDeviceTag,
-  releaseReferralClaim,
 } from "../db/repositories/referral.repository.js";
 import { isAnyDeviceLinkedToReferrer } from "../utils/deviceSignup";
-import { refundCredits, spendCredits } from "../services/credit.service.js";
-import { updateProfileFields } from "../db/repositories/user.repository.js";
 
 /** Sparks granted to each side of a claimed referral. */
 export const REFERRAL_REWARD_SPARKS = 100;
 
 export type ReferralOutcome =
+  | { status: "pending" }
   /** Applied and both balances credited. */
   | { status: "rewarded"; referrerUserId: string; reward: number }
   /** Code was valid but this account was already credited. No balance moved. */
@@ -58,6 +56,7 @@ export interface ApplyReferralInput {
   code: string;
   /** Device identifiers reported by the redeeming request (header + cookie). */
   deviceIds?: string[];
+  deferUntilVerified?: boolean;
 }
 
 /**
@@ -123,52 +122,10 @@ export async function applyReferral(input: ApplyReferralInput): Promise<Referral
       return { status: "same_device" };
     }
 
-    const claim = await claimReferral({
-      referrerUserId,
-      referredUserId: input.userId,
-      code,
-      rewardSparks: REFERRAL_REWARD_SPARKS,
-    });
-
-    if (claim.error) return { status: "failed", message: claim.error.message };
-    if (!claim.claimed) return { status: "already_claimed", referrerUserId };
-
-    // The ledger now says this referral is ours to pay. Pay both sides.
-    // `refundCredits` is the existing additive, CAS-retried grant path (it logs a
-    // GRANT transaction with the reason we pass), so referral sparks land in the
-    // same wallet and ledger as every other grant.
-    //
-    // Sequential, not parallel: if the second leg fails we still know exactly
-    // which balance was credited and can unwind it.
-    const reason = `Referral reward (${code})`;
-    const referrerBalance = await refundCredits(
-      referrerUserId,
-      REFERRAL_REWARD_SPARKS,
-      `${reason} — friend joined`,
-    );
-    if (referrerBalance === null) {
-      return { status: "failed", message: "Referral reward could not be paid to the inviter." };
-    }
-
-    const referredBalance = await refundCredits(
-      input.userId,
-      REFERRAL_REWARD_SPARKS,
-      `${reason} — welcome bonus`,
-    );
-    if (referredBalance === null) {
-      // Paying half a referral is worse than paying none, so unwind the leg that
-      // landed and release the claim by deleting the ledger row. A retry can
-      // then re-claim cleanly.
-      console.error("[referral] second leg failed, unwinding referrer", referrerUserId, "for", input.userId);
-      await spendCredits(referrerUserId, REFERRAL_REWARD_SPARKS, `${reason} — rollback, invitee credit failed`);
-      await releaseReferralClaim(input.userId);
-      return { status: "failed", message: "Referral reward could not be paid in full." };
-    }
-
-    // Record the code on the new account's profile for support and history.
-    // Best-effort: the ledger row above is the source of truth.
-    updateProfileFields(input.userId, { referred_by_user_id: referrerUserId }).catch(() => undefined);
-
+    const status = await registerReferral(input.userId, referrerUserId, code, !input.deferUntilVerified);
+    if (status === "already_claimed") return { status, referrerUserId };
+    if (status === "pending") return { status };
+    if (status !== "rewarded") return { status: "failed", message: "Referral payment was not confirmed." };
     return { status: "rewarded", referrerUserId, reward: REFERRAL_REWARD_SPARKS };
   } catch (err) {
     console.error("[referral] apply failed:", err);

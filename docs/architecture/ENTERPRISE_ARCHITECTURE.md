@@ -43,7 +43,7 @@ flowchart TD
 | Domain modules + events | `backend/src/domains/*`, `domains/events.ts` | always on |
 | Hot cache | `backend/src/lib/distributed-cache.ts` (L1 LRU + L2 Redis) | `REDIS_URL` |
 | Async jobs | `backend/src/jobs/{queues,handlers}.ts`, `backend/src/worker.ts` (`npm run worker`) | `REDIS_URL` (inline fallback otherwise) |
-| Vector RAG | migration `044_curriculum_embeddings.sql`, `backend/src/ai/vector-retrieval.ts`, `npm run rag:embed`, workflow `rag-embeddings.yml` | `RAG_VECTOR_ENABLED=true` + `OPENAI_API_KEY` |
+| Vector RAG | migration `044_curriculum_embeddings.sql` (1024-dim), `backend/src/ai/vector-retrieval.ts`, `npm run rag:embed`, workflow `rag-embeddings.yml` | `RAG_VECTOR_ENABLED=true` + `VOYAGE_API_KEY` (`voyage-4-large`) |
 | Structured logs | `backend/src/lib/logger.ts` (pino JSON, redaction) | always on; `LOG_LEVEL` |
 | Metrics | `backend/src/lib/metrics.ts` → `GET /metrics` | `METRICS_TOKEN` in prod |
 | Tracing | `backend/src/telemetry.ts` (OTel auto-instrumentation) | `OTEL_EXPORTER_OTLP_ENDPOINT` |

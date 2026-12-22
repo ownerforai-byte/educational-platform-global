@@ -174,7 +174,7 @@ fun rememberChatAttachments(
     if (sheetVisible) {
         AlertDialog(
             onDismissRequest = { sheetVisible = false },
-            title = { Text("Add a source") },
+            title = { Text("Add a material") },
             text = {
                 Column {
                     SourceRow(Icons.Filled.PhotoCamera, "Camera") {

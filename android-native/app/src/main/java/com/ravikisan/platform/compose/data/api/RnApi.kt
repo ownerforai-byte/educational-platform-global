@@ -388,6 +388,9 @@ interface RnApi {
     @GET("api/mobile/status")
     suspend fun mobileStatus(): Response<com.ravikisan.platform.compose.core.contract.PlatformStatusResponse>
 
+    @GET("api/user/referrals/rewards")
+    suspend fun referralRewards(): Response<com.ravikisan.platform.compose.core.contract.ReferralRewardsResponse>
+
     @GET("api/mobile/referrals")
     suspend fun mobileReferrals(): Response<com.ravikisan.platform.compose.core.contract.ReferralsResponse>
 

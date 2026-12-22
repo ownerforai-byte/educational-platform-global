@@ -103,6 +103,7 @@ export async function signup(
       payload = {
         idToken,
         fullName: data.fullName,
+        referralCode: data.referralCode,
       };
     } catch (clientErr) {
       console.warn("[auth] client Firebase signup failed, attempting server-side registration:", clientErr);

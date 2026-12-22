@@ -804,7 +804,14 @@ fun RnNavHost() {
     }
     LaunchedEffect(pendingRoute) {
         pendingRoute?.let { target ->
-            navController.navigateSafely(target) { launchSingleTop = true }
+            if (target.startsWith(Routes.AUTH_SIGNUP + "?ref=")) {
+                if (shellState.user == null) {
+                    navController.navigateSafely(Routes.AUTH_SIGNUP) { launchSingleTop = true }
+                    navController.currentBackStackEntry?.savedStateHandle?.set("ref", target.substringAfter("?ref="))
+                }
+            } else {
+                navController.navigateSafely(target) { launchSingleTop = true }
+            }
             PendingRoute.consume()
         }
     }
@@ -1462,8 +1469,10 @@ fun RnNavHost() {
                     onBack = { navController.popBackSafely() },
                 )
             }
-            composable(Routes.AUTH_SIGNUP) {
+            composable(Routes.AUTH_SIGNUP) { entry ->
+                val invite by entry.savedStateHandle.getStateFlow("ref", "").collectAsStateWithLifecycle()
                 SignupScreen(
+                    initialReferralCode = invite,
                     onSignedUp = {
                         shellViewModel.refresh()
                         fcmRegistrar?.registerForSignedInUser()
@@ -2976,6 +2985,13 @@ fun RnNavHost() {
             exit = RnNavTransitions.splashExit(),
         ) {
             AppOpeningSplash()
+        }
+        if (!showOpeningSplash && !shellState.identifying) {
+            shellState.user?.id?.let { accountId ->
+                com.ravikisan.platform.compose.ui.components.shell.ReferralWelcome(
+                    accountId, reducedMotion, shellViewModel,
+                )
+            }
         }
         // Once per account: material is for revision, teacher first.
         // Signed-in members and above only (Member, Plus, Pro, Owner).

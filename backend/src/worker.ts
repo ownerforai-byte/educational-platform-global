@@ -25,6 +25,9 @@ const { QUEUE_NAMES, getJobHandler } = await import("./jobs/queues.js");
 const { registerAllJobHandlers } = await import("./jobs/handlers.js");
 const { logger } = await import("./lib/logger.js");
 const { jobsProcessed } = await import("./lib/metrics.js");
+const { getPostHog } = await import("./lib/posthog.js");
+const { runAiTurn } = await import("./lib/ai-observability.js");
+const { posthogLog, shutdownPostHogLogs } = await import("./lib/posthog-logs.js");
 
 const connection = redisConnectionOptions();
 if (!connection) {
@@ -32,6 +35,7 @@ if (!connection) {
   process.exit(1);
 }
 
+const posthog = getPostHog();
 registerAllJobHandlers();
 
 const concurrency = Math.max(1, Number(process.env.WORKER_CONCURRENCY) || 4);
@@ -41,7 +45,8 @@ const workers = QUEUE_NAMES.map((queue) => {
     async (job) => {
       const handler = getJobHandler(queue);
       if (!handler) throw new Error(`no handler for queue ${queue}`);
-      await handler({ name: job.name, data: job.data });
+      // One AI Observability trace per job.
+      await runAiTurn(() => handler({ name: job.name, data: job.data }));
     },
     { connection, concurrency },
   );
@@ -49,15 +54,20 @@ const workers = QUEUE_NAMES.map((queue) => {
   worker.on("failed", (job, err) => {
     jobsProcessed.inc({ queue, outcome: "error" });
     logger.warn("worker.job_failed", { queue, jobId: job?.id, name: job?.name, error: err.message });
+    // Error type only: messages can carry job data.
+    posthogLog("warn", "worker job failed", { queue, job_id: String(job?.id ?? ""), error_type: err.name });
   });
   return worker;
 });
 
 logger.info("worker.started", { queues: [...QUEUE_NAMES], concurrency });
+posthogLog("info", "worker started", { queue_count: QUEUE_NAMES.length, concurrency });
 
 async function shutdown(signal: string) {
   logger.info("worker.shutdown", { signal });
   await Promise.all(workers.map((w) => w.close()));
+  posthogLog("info", "worker shutting down", { signal });
+  await Promise.all([posthog?.shutdown(3000)?.catch(() => {}), shutdownPostHogLogs()]);
   process.exit(0);
 }
 process.on("SIGTERM", () => void shutdown("SIGTERM"));

@@ -4,6 +4,7 @@ import { supabaseAdmin } from "../../db/supabase";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { asyncHandler } from "../../middleware/asyncHandler";
 import { serverError } from "../../middleware/error-handler";
+import { captureEvent } from "../../lib/posthog.js";
 
 /**
  * Per-user practice attempt log for the textbook solution corpus
@@ -109,6 +110,17 @@ router.post(
       serverError(res, error);
       return;
     }
+
+    await captureEvent({
+      event: "practice_attempt_recorded",
+      properties: {
+        class_slug: d.classSlug ?? "class-11",
+        subject_slug: d.subjectSlug ?? "mathematics",
+        topic_slug: d.topicSlug,
+        is_correct: d.correct ?? null,
+        time_ms: d.timeMs ?? null,
+      },
+    });
 
     res.json({
       saved: true,

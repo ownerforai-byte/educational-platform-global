@@ -1,5 +1,9 @@
 "use client";
 
+import { QuizGenerating, useQuestionProgress } from "@/features/ai/components/quiz-generating";
+import { readNotes } from "@/features/personal-notes";
+import { key } from "@/lib/state/scoped-storage";
+import { ReviewSession, memoryPercent, type ReviewPlan } from "@/features/srs/review-session";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -76,13 +80,14 @@ interface FlashcardDeckItem {
   cards: FlashcardCardItem[];
   createdAt: string;
   updatedAt: string;
+  chapterKey?: string;
   source: "manual" | "ai" | "offline_notes";
 }
 
-function readDecks(): FlashcardDeckItem[] {
+function readDecks(storageKey: string): FlashcardDeckItem[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(DECKS_KEY);
+    const raw = window.localStorage.getItem(storageKey);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -91,10 +96,10 @@ function readDecks(): FlashcardDeckItem[] {
   }
 }
 
-function writeDecks(decks: FlashcardDeckItem[]) {
+function writeDecks(storageKey: string, decks: FlashcardDeckItem[]) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(DECKS_KEY, JSON.stringify(decks));
+    window.localStorage.setItem(storageKey, JSON.stringify(decks));
   } catch {
     // Ignore storage quota errors in private mode.
   }
@@ -105,7 +110,7 @@ function subjectSlug(label: string): string {
   if (["physics", "chemistry", "biology", "mathematics", "english", "nepali", "computer-science"].includes(clean)) {
     return clean;
   }
-  return "physics";
+  return clean || "general";
 }
 
 function extractFallbackCards(text: string, subject: string, count: number): FlashcardCardItem[] {
@@ -141,7 +146,21 @@ function extractFallbackCards(text: string, subject: string, count: number): Fla
 }
 
 /** /srs: My Flashcard Decks hub, Create Deck modal, AI Generator, and Subject Bank SM-2 queue. */
+function deckCards(deck: FlashcardDeckItem): SrsCard[] {
+  return deck.cards.map(c => ({
+    id: `deck:${deck.id}:${c.id}`, subjectKey: `deck/${deck.id}`, kind: "concept", front: c.front, back: c.back,
+  }));
+}
+
+type Chapter = { title: string; subject: string; slug: string; key: string; body: string; grade: number };
+
 export function SrsView() {
+  const { user } = useSession();
+  return <AccountCards key={user?.id ?? "guest"} />;
+}
+
+function AccountCards() {
+  const storageKey = key(DECKS_KEY);
   const { goals } = useStudyGoals();
   const fallback = listGoalSubjects()[0]?.key ?? "";
   const [picked, setPicked] = useState<string | null>(null);
@@ -169,15 +188,17 @@ export function SrsView() {
   const [genSubject, setGenSubject] = useState<string>("General");
   const [genCount, setGenCount] = useState<number>(10);
   const [genCustomizeOpen, setGenCustomizeOpen] = useState(false);
+  const generation = useQuestionProgress();
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState<string | null>(null);
+  const [sources, setSources] = useState<Array<{ title: string; body: string }> | null>(null);
   const [showChapterPicker, setShowChapterPicker] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     setStore(readSrsStore());
-    setDecks(readDecks());
-  }, []);
+    setDecks(readDecks(storageKey));
+  }, [storageKey]);
 
   const today = isoDay(new Date());
   const cards = useMemo(() => (bank ? buildCards(subjectKey, bank) : []), [bank, subjectKey]);
@@ -188,48 +209,57 @@ export function SrsView() {
     () => (activeDeckId ? decks.find((d) => d.id === activeDeckId) ?? null : null),
     [activeDeckId, decks],
   );
-  const activeDeckSrsCards = useMemo<SrsCard[]>(
-    () =>
-      activeDeck
-        ? activeDeck.cards.map((c) => ({
-            id: `deck:${activeDeck.id}:${c.id}`,
-            subjectKey: `deck/${activeDeck.id}`,
-            kind: "concept",
-            front: c.front,
-            back: c.back,
-          }))
-        : [],
-    [activeDeck],
-  );
-  const activeDeckQueue = useMemo(
-    () => dueQueue(activeDeckSrsCards, store, today),
-    [activeDeckSrsCards, store, today],
-  );
-  const activeDeckCurrent = activeDeckQueue.due[0] ?? activeDeckQueue.fresh[0] ?? null;
+  const [plan, setPlan] = useState<ReviewPlan | null>(null);
+  const [dueOnly, setDueOnly] = useState(false);
+  const [grade, setGrade] = useState(11);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("");
+  const [chapter, setChapter] = useState<Chapter | null>(null);
+  const [tip, setTip] = useState("");
+  useEffect(() => {
+    if (!tip) return;
+    const timer = setTimeout(() => setTip(""), 5500);
+    return () => clearTimeout(timer);
+  }, [tip]);
 
-  const chapterList = useMemo(() => {
-    const rows: Array<{ title: string; subject: string; body: string }> = [];
-    for (const cls of SYLLABUS.slice(0, 2)) {
-      for (const subj of cls.subjects.slice(0, 6)) {
-        for (const unit of subj.units) {
-          rows.push({
-            title: unit.title,
-            subject: subj.name,
-            body: `Chapter: ${unit.title} (${subj.name}, ${cls.name})\nTopics: ${unit.topics.join(", ")}`,
-          });
-        }
-      }
-    }
-    return rows;
-  }, []);
+  const allCards = useMemo(() => decks.flatMap(deckCards), [decks]);
+  const isHard = (c: SrsCard) => {
+    const r = store[c.id];
+    return !!r && (!r.reps || (r.lastQuality == null ? r.ease < 2.5 : r.lastQuality <= 3));
+  };
+  const dueCards = (items: SrsCard[]) => {
+    const q = dueQueue(items, store, today, items.length);
+    return [...q.due, ...q.fresh];
+  };
+  const activeDeckSrsCards = activeDeck ? deckCards(activeDeck) : [];
+  const activeDeckQueue = dueQueue(activeDeckSrsCards, store, today, activeDeckSrsCards.length);
+  const visibleDecks = dueOnly ? decks.filter(d => dueCards(deckCards(d)).length) : decks;
+  const chapterList = useMemo<Chapter[]>(() => {
+    const cls = SYLLABUS.find(c => c.slug === `class-${grade}-notes`);
+    return cls?.subjects.flatMap(subj => subj.units.map(unit => ({
+      grade, title: unit.title, subject: subj.name, slug: subj.slug,
+      key: `${grade}/${subj.slug}/${unit.title.trim().toLowerCase()}`,
+      body: `Chapter: ${unit.title} (${subj.name}, ${cls.name})\nTopics: ${unit.topics.join(", ")}`,
+    }))) ?? [];
+  }, [grade]);
+  const history = chapter ? decks.filter(d => d.chapterKey === chapter.key).flatMap(deckCards).filter(c => store[c.id]) : [];
+  const weak = history.filter(isHard);
+  const strong = history.filter(c => !isHard(c) && store[c.id].reps >= 2);
+  const level = history.length < 3 || weak.length * 2 >= history.length ? "easy" :
+    strong.length * 4 >= history.length * 3 ? "hard" : "intermediate";
+  const start = (title: string, selected: SrsCard[], scheduled: boolean) => {
+    if (selected.length) setPlan({ title, cards: selected, scheduled });
+    else setTip(scheduled ? "No cards are due right now. Try free practice or cram hard cards." :
+      "No hard cards yet. Rate a card Again or Hard during review.");
+  };
 
   const saveDecks = (next: FlashcardDeckItem[]) => {
     setDecks(next);
-    writeDecks(next);
+    writeDecks(storageKey, next);
   };
 
   const gradeCard = (cardId: string, q: SrsQuality) => {
-    const next = { ...store, [cardId]: sm2(store[cardId], q, today) };
+    const next = { ...store, [cardId]: { ...sm2(store[cardId], q, today), lastQuality: q } };
     setStore(next);
     writeSrsStore(next);
     void recordWebActivity(user?.id, { minutes: 2, sessions: 1, flashcards: 1 });
@@ -287,6 +317,7 @@ export function SrsView() {
   const handleGenerate = async () => {
     const notes = genNotes.trim();
     if (!notes || generating) return;
+    const run = generation.begin(genSubject, genCount);
     setGenerating(true);
     setGenError(null);
     setNotice(null);
@@ -295,32 +326,37 @@ export function SrsView() {
       let source: FlashcardDeckItem["source"] = "ai";
       try {
         const res = await generateQuestions({
-          classSlug: "class-11-notes",
-          subjectSlug: subjectSlug(genSubject),
-          topic: notes.slice(0, 1800),
-          difficulty: "intermediate",
+          ...run,
+          purpose: "flashcards",
+          classSlug: `class-${chapter?.grade ?? grade}-notes`,
+          subjectSlug: chapter?.slug ?? subjectSlug(genSubject),
+          topic: (chapter ? `Start at ${level}, then increase difficulty. Revisit these weak areas using new examples: ${weak.slice(0, 4).map(c => c.front.slice(0, 110)).join(" | ")}\n${notes}` : notes).slice(0, 1800),
+          difficulty: chapter ? level : "intermediate",
           count: genCount,
           format: "short-answer",
         });
         const now = new Date().toISOString();
+        if (run.signal.aborted) return;
         generatedCards = (res.questions ?? [])
-          .filter((q) => q.prompt?.trim())
+          .filter((q) => q.prompt?.trim() && (q.modelAnswer?.trim() || q.explanation?.trim()))
           .map((q, idx) => ({
             id: `fc-${Date.now()}-${idx}`,
             front: q.prompt.trim(),
             back: q.modelAnswer?.trim() || q.explanation?.trim() || "Review this concept in your notes.",
             createdAt: now,
           }));
-      } catch {
-        if (notes.length >= 60) {
+      } catch (error) {
+        if (run.signal.aborted) return;
+        if (!chapter && notes.length >= 60) {
           generatedCards = extractFallbackCards(notes, genSubject, genCount);
           source = "offline_notes";
           setNotice("Generated offline from your notes.");
         } else {
-          throw new Error("Could not generate flashcards right now. Add a little more note text and try again.");
+          throw error;
         }
       }
       if (generatedCards.length === 0) {
+        if (chapter || notes.length < 60) throw new Error("No usable cards returned. Retry with fewer cards.");
         generatedCards = extractFallbackCards(notes, genSubject, genCount);
         source = "offline_notes";
       }
@@ -328,7 +364,8 @@ export function SrsView() {
       const now = new Date().toISOString();
       const deck: FlashcardDeckItem = {
         id: `deck-${Date.now()}`,
-        title: firstLine.slice(0, 42) || `${genSubject} Flashcards`,
+        title: chapter?.title || firstLine.slice(0, 42) || `${genSubject} Flashcards`,
+        chapterKey: chapter?.key,
         subject: genSubject,
         cards: generatedCards,
         createdAt: now,
@@ -337,6 +374,7 @@ export function SrsView() {
       };
       saveDecks([deck, ...decks]);
       setActiveDeckId(deck.id);
+      setChapter(null);
       setGenNotes("");
       setScreenMode("deck_study");
       setRevealed(false);
@@ -358,6 +396,9 @@ export function SrsView() {
     }
   };
 
+  if (plan) return <ReviewSession plan={plan} store={store} onGrade={gradeCard}
+    onDone={() => { setPlan(null); setScreenMode("decks"); }} />;
+
   const headerTitle =
     screenMode === "generator"
       ? "Flashcard Generator"
@@ -378,6 +419,7 @@ export function SrsView() {
 
   return (
     <div className="min-h-[75vh] rn-page-surface pb-24">
+      {generating && <QuizGenerating flashcards {...generation.progress} onCancel={generation.cancel} />}
       {/* Branded deep-teal header matching the reference screenshots */}
       <div className="bg-gradient-to-b from-[#1A7EA8] to-[#0E6A92] text-white shadow-sm">
         <div className="container max-w-3xl flex items-center justify-between px-4 py-3.5">
@@ -485,15 +527,22 @@ export function SrsView() {
                   </Button>
                 </div>
 
-                {decks.map((d) => {
-                  const srsItems: SrsCard[] = d.cards.map((c) => ({
-                    id: `deck:${d.id}:${c.id}`,
-                    subjectKey: `deck/${d.id}`,
-                    kind: "concept",
-                    front: c.front,
-                    back: c.back,
-                  }));
-                  const q = dueQueue(srsItems, store, today);
+                {tip && <div role="status" className="fixed left-1/2 top-5 z-50 w-[92%] max-w-md -translate-x-1/2 rounded-3xl bg-slate-900 p-4 text-sm text-white shadow-lg">{tip}</div>}
+                <Button className="w-full rounded-xl bg-[#207fa8] py-6 text-white" onClick={() => start("Due cards", dueCards(allCards), true)}>Review due cards</Button>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="outline" aria-pressed={dueOnly} onClick={() => setDueOnly(!dueOnly)}>{dueOnly ? "Show all decks" : "Due decks only"}</Button>
+                  <Button variant="outline" onClick={() => start("Hard cards", allCards.filter(isHard), false)}>Cram hard cards</Button>
+                </div>
+                {!visibleDecks.length && <div className="space-y-3 py-16 text-center">
+                  <Check className="mx-auto size-16 rounded-full bg-emerald-100 p-3 text-emerald-600"/>
+                  <p className="text-xl font-bold">No cards due today!</p>
+                  <p>All decks are completely caught up.</p>
+                  <Button variant="outline" onClick={() => setDueOnly(false)}>View all decks</Button>
+                </div>}
+                {visibleDecks.map((d) => {
+                  const srsItems = deckCards(d);
+                  const q = dueQueue(srsItems, store, today, srsItems.length);
+                  const memory = memoryPercent(srsItems, store);
                   return (
                     <Card
                       key={d.id}
@@ -518,6 +567,16 @@ export function SrsView() {
                             {d.subject} · {d.cards.length} {d.cards.length === 1 ? "card" : "cards"}
                             {q.due.length > 0 ? ` · ${q.due.length} due` : ""}
                             {q.fresh.length > 0 ? ` · ${q.fresh.length} new` : ""}
+                            {!q.fresh.length && !q.due.length && !!d.cards.length && " / All caught up"}
+                          </div>
+                          <div className="mt-2 text-xs">
+                            Memory {memory}% <progress aria-label="Memory" className="h-1.5 w-full accent-amber-500" value={memory} max={100}/>
+                            <button className="mt-1 font-semibold text-sky-700 dark:text-sky-300" onClick={e => {
+                              e.stopPropagation(); setActiveDeckId(d.id); setScreenMode("deck_study");
+                            }}>Open deck</button>
+                            {!!srsItems.length && <button className="ml-3 font-semibold text-sky-700 dark:text-sky-300" onClick={e => {
+                              e.stopPropagation(); start(d.title, srsItems, false);
+                            }}>Free practice</button>}
                           </div>
                         </div>
                         <button
@@ -569,6 +628,7 @@ export function SrsView() {
                 <textarea
                   value={genNotes}
                   onChange={(e) => {
+                    if (chapter && !e.target.value.toLowerCase().includes(chapter.title.toLowerCase())) setChapter(null);
                     setGenNotes(e.target.value);
                     setGenError(null);
                   }}
@@ -580,7 +640,7 @@ export function SrsView() {
                 <div className="flex flex-wrap gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setShowChapterPicker((v) => !v)}
+                    onClick={() => { setSources(null); setShowChapterPicker((v) => !v); }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B7AA3]/25 bg-[#E6F1F6] px-3.5 py-2 text-xs font-semibold text-[#1B7AA3] hover:bg-[#d8eaf2] transition"
                   >
                     <BookOpen className="h-4 w-4" /> Pick App Chapter
@@ -588,33 +648,58 @@ export function SrsView() {
                   <button
                     type="button"
                     onClick={() => {
-                      const localNotes = window.localStorage.getItem("neb-my-notes:v1");
-                      if (localNotes) {
-                        setGenNotes((prev) => prev || localNotes.slice(0, 1500));
+                      setShowChapterPicker(false);
+                      const saved = readNotes().map(note => ({
+                        title: note.title || "Saved note", body: [note.title, note.body, note.quote].filter(Boolean).join("\n"),
+                      }));
+                      if (user?.role === "owner") {
+                        try {
+                          const packs = JSON.parse(localStorage.getItem("neb-offline-packs:v1") || "{}");
+                          for (const pack of Object.values(packs) as Array<{ title: string; markdown: string }>) {
+                            if (typeof pack?.markdown === "string" && pack.markdown.trim()) {
+                              saved.push({ title: pack.title || "Offline pack", body: pack.markdown });
+                            }
+                          }
+                        } catch { /* Saved notes remain available without offline packs. */ }
                       }
+                      setSources(sources ? null : saved);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-[#1B7AA3] hover:bg-slate-50 transition"
                   >
-                    <Check className="h-4 w-4" /> Downloads
+                    <Check className="h-4 w-4" /> {user?.role === "owner" ? "Downloads and notes" : "Saved notes"}
                   </button>
                 </div>
 
+                {sources && <div className="max-h-60 space-y-1 overflow-y-auto rounded-xl border p-2">
+                  {!sources.length && <p className="p-2 text-sm">No saved material yet. Paste notes or pick a chapter.</p>}
+                  {sources.map((source, index) => <button key={index} className="block w-full rounded-xl p-3 text-left hover:bg-muted" onClick={() => {
+                    setChapter(null); setGenNotes(source.body); setSources(null); setGenError(null);
+                  }}>{source.title}</button>)}
+                </div>}
                 {showChapterPicker && (
-                  <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2 space-y-1">
-                    {chapterList.slice(0, 24).map((ch) => (
+                  <div className="max-h-80 overflow-y-auto rounded-xl border bg-card p-2 space-y-1">
+                    <div className="flex gap-1">{[9, 10, 11, 12].map(n =>
+                      <button key={n} className="flex-1 rounded-lg p-2 text-xs aria-pressed:bg-sky-700 aria-pressed:text-white" aria-pressed={grade === n}
+                        onClick={() => { setGrade(n); setFilter(""); setSearch(""); }}>Class {n}</button>)}</div>
+                    <input className="w-full rounded-lg border bg-background p-2" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search chapters"/>
+                    <div className="flex gap-2 overflow-x-auto">{["", ...new Set(chapterList.map(c => c.subject))].map(subject =>
+                      <button key={subject} onClick={() => setFilter(subject)} aria-pressed={filter === subject}
+                        className="shrink-0 rounded-full border px-3 py-2 text-xs aria-pressed:bg-sky-700 aria-pressed:text-white">
+                        {subject || "All"} {chapterList.filter(c => !subject || c.subject === subject).length}</button>)}</div>
+                    {chapterList.filter(ch => (!filter || ch.subject === filter) && ch.body.toLowerCase().includes(search.trim().toLowerCase())).map((ch, i) => (
                       <button
                         key={`${ch.subject}-${ch.title}`}
                         type="button"
                         onClick={() => {
+                          setGenError(null);
                           setGenNotes(ch.body);
-                          if (FLASHCARD_SUBJECTS.includes(ch.subject as (typeof FLASHCARD_SUBJECTS)[number])) {
-                            setGenSubject(ch.subject);
-                          }
+                          setChapter(ch);
+                          setGenSubject(ch.subject);
                           setShowChapterPicker(false);
                         }}
                         className="w-full text-left rounded-lg px-3 py-2 hover:bg-white transition"
                       >
-                        <div className="text-xs font-semibold">{ch.title}</div>
+                        <div className="text-xs font-semibold">{i + 1}. {ch.title}</div>
                         <div className="text-[11px] text-[#1B7AA3]">{ch.subject}</div>
                       </button>
                     ))}
@@ -646,10 +731,10 @@ export function SrsView() {
                       <Label className="text-xs text-muted-foreground">Subject</Label>
                       <select
                         value={genSubject}
-                        onChange={(e) => setGenSubject(e.target.value)}
+                        onChange={(e) => { setChapter(null); setGenSubject(e.target.value); }}
                         className="w-full rounded-xl border border-[#1B7AA3] bg-background px-3 py-2 text-sm font-medium outline-none"
                       >
-                        {FLASHCARD_SUBJECTS.map((s) => (
+                        {[...new Set([...FLASHCARD_SUBJECTS, genSubject])].map((s) => (
                           <option key={s} value={s}>{s}</option>
                         ))}
                       </select>
@@ -671,9 +756,12 @@ export function SrsView() {
               </CardContent>
             </Card>
 
+            {chapter && <p className="text-sm">Class {chapter.grade} &middot; {level === "easy" ? "Foundations" : level === "hard" ? "Mastery" : "Application"} &middot; {history.length} reviewed &middot; {weak.length} to revisit</p>}
             {genError && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+              <div role="alert" className="fixed left-1/2 top-5 z-50 flex w-[92%] max-w-md -translate-x-1/2 items-center gap-3 rounded-3xl bg-slate-900 p-4 text-sm text-white shadow-lg">
                 {genError}
+                <button className="text-sky-300" onClick={handleGenerate}>Retry</button>
+                <button aria-label="Dismiss" onClick={() => setGenError(null)}><X size={18}/></button>
               </div>
             )}
 
@@ -720,50 +808,13 @@ export function SrsView() {
                   </Button>
                 </CardContent>
               </Card>
-            ) : activeDeckCurrent ? (
-              <Card className="rn-card-elevated rounded-2xl">
-                <CardHeader>
-                  <CardDescription className="text-[#1B7AA3] font-semibold">
-                    {revealed ? "Answer" : "Question"}
-                  </CardDescription>
-                  <CardTitle className="text-base whitespace-pre-wrap">{activeDeckCurrent.front}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {revealed ? (
-                    <>
-                      <div className="rounded-xl bg-[#E6F1F6] p-4 text-sm whitespace-pre-wrap">
-                        {activeDeckCurrent.back}
-                      </div>
-                      <div className="grid grid-cols-4 gap-2">
-                        {GRADES.map((g) => (
-                          <button
-                            key={g.label}
-                            type="button"
-                            onClick={() => gradeCard(activeDeckCurrent.id, g.q)}
-                            className={`rounded-xl border px-2 py-2 text-xs font-bold transition ${g.cls}`}
-                          >
-                            {g.label}
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  ) : (
-                    <Button
-                      onClick={() => setRevealed(true)}
-                      className="w-full rounded-xl bg-[#1B7AA3] hover:bg-[#14658A]"
-                    >
-                      Show Answer
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
             ) : (
-              <Card className="border-emerald-200 bg-emerald-50">
-                <CardContent className="p-6 text-center space-y-1">
-                  <p className="font-bold text-emerald-800">All caught up!</p>
-                  <p className="text-xs text-emerald-700">Come back tomorrow or add more cards to keep practicing.</p>
-                </CardContent>
-              </Card>
+              <div className="grid gap-3">
+                {dueCards(activeDeckSrsCards).length > 0 ?
+                  <Button onClick={() => start(activeDeck.title, dueCards(activeDeckSrsCards), true)}>Review due cards</Button> :
+                  <p className="text-center font-bold text-emerald-600">All caught up!</p>}
+                <Button variant="outline" onClick={() => start(activeDeck.title, activeDeckSrsCards, false)}>Free practice</Button>
+              </div>
             )}
           </div>
         )}

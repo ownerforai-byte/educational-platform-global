@@ -23,6 +23,7 @@ vi.mock("../../src/db/supabase", () => {
       admin: { updateUserById: vi.fn(), getUserById: vi.fn(), listUsers: vi.fn() },
     },
     from: vi.fn(),
+    rpc: vi.fn(),
   };
   return {
     supabaseAdmin: admin,
@@ -66,6 +67,8 @@ vi.mock("../../src/storage/firebase-store.js", async (importOriginal) => {
   };
 });
 
+import { ensureAuthProfile } from "../../src/services/auth-profile";
+import { referralCodeFromEmail } from "../../src/db/repositories/referral.repository";
 import { createApp } from "../../src/app";
 import { supabaseAdmin } from "../../src/db/supabase";
 import { resetRateLimits } from "../../src/middleware/rateLimit";
@@ -78,6 +81,7 @@ function makeQueryChain(result: { data: unknown; error: unknown }) {
     "select",
     "eq",
     "neq",
+    "not",
     "in",
     "like",
     "order",
@@ -161,6 +165,32 @@ afterAll(async () => {
 });
 
 describe("firebase phone login", () => {
+  test("reward inbox is private and scoped to the signed-in participant", async () => {
+    const url = baseUrl + "/api/user/referrals/rewards?userId=someone-else";
+    expect((await fetch(url)).status).toBe(401);
+    const queries: Mock[] = [];
+    mocked.from.mockImplementation((table: string) => {
+      if (table !== "referrals") return makeQueryChain({ data: { role: "member", access_status: "ACTIVE" }, error: null });
+      const data = queries.length ? [] : [{
+        id: "paid", referrer_user_id: PHONE_UID, referred_user_id: "other",
+        sender_email: PHONE_SYNTH_EMAIL, receiver_email: "phone+123@phone.signin.harindrasah.com.np",
+        reward_sparks: 100, created_at: "2026-12-22",
+      }];
+      const chain = makeQueryChain({ data, error: null });
+      queries.push(chain.eq as Mock);
+      return chain;
+    });
+    const response = await fetch(url, { headers: { Cookie: `sb-access-token=${PHONE_TOKEN}` } });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(await response.json()).toEqual({ rewards: [{
+      id: "paid", role: "sender", senderEmail: PHONE_SYNTH_EMAIL, receiverEmail: "Phone account", reward: 100,
+    }] });
+    expect(queries[0]).toHaveBeenCalledWith("referrer_user_id", PHONE_UID);
+    expect(queries[1]).toHaveBeenCalledWith("referred_user_id", PHONE_UID);
+    for (const eq of queries) expect(eq).toHaveBeenCalledWith("status", "REWARDED");
+  });
+
   test("anonymous Firebase identities cannot create a login or protected session", async () => {
     verifyFirebaseIdToken.mockResolvedValue({
       uid: "anonymous-user",
@@ -295,6 +325,38 @@ describe("firebase phone login", () => {
       expect.stringMatching(/\/login$/),
     );
     expect(setCookiesOf(res).some((cookie) => cookie.startsWith("sb-access-token="))).toBe(false);
+  });
+
+  test("an email invite is reserved at signup and completed only after verification", async () => {
+    const identity = {
+      uid: "invited-user", email: "invitee@example.com", phoneNumber: null,
+      displayName: "New Student", providerIds: ["password"],
+    };
+    const referralCode = referralCodeFromEmail("inviter@example.com");
+    mockProfiles({ id: "sender", email: "inviter@example.com", referral_code: referralCode,
+      role: "member", access_status: "ACTIVE", plan: "member", premium_status: false });
+    vi.mocked(ensureAuthProfile).mockResolvedValueOnce({ created: true });
+    verifyFirebaseIdToken.mockResolvedValueOnce({ ...identity, emailVerified: false });
+    const rpc = (supabaseAdmin as unknown as { rpc: Mock }).rpc;
+    rpc.mockResolvedValueOnce({ data: "pending", error: null });
+    const signup = await fetch(baseUrl + "/api/auth/signup", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: "pending-email-token", fullName: "New Student", referralCode }),
+    });
+    expect(signup.status).toBe(202);
+    expect(rpc).toHaveBeenCalledWith("register_referral", {
+      p_receiver: identity.uid, p_sender: "sender", p_code: referralCode, p_verified: false,
+    });
+    verifyFirebaseIdToken.mockResolvedValueOnce({ ...identity, emailVerified: true });
+    rpc.mockResolvedValueOnce({ data: "rewarded", error: null });
+    const login = await fetch(baseUrl + "/api/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: "verified-email-token" }),
+    });
+    expect(login.status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("register_referral", {
+      p_receiver: identity.uid, p_sender: null, p_code: null, p_verified: true,
+    });
   });
 
   test("server-side signup never marks a new Firebase email as verified", async () => {

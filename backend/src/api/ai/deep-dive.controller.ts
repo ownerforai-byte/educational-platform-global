@@ -19,6 +19,7 @@ import { signInForMoreAiSparkMessage } from "../../utils/aiSparkCopy";
 import { aiSparkTierFor } from "../../utils/aiSpark";
 import { getClientIp } from "../../utils/clientIp";
 import { sanitizeChatImages } from "../../ai/image-input";
+import { runAsPostHogUser } from "../../lib/posthog.js";
 
 const router = Router();
 
@@ -37,7 +38,7 @@ async function authOrGuestQuota(req: Request, res: Response, next: NextFunction)
     const user = await getUserFromRequest(req);
     if (user) {
       (req as AuthedRequest).user = user;
-      next();
+      runAsPostHogUser(user.id, () => next());
       return;
     }
 

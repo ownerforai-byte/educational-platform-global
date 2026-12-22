@@ -11,6 +11,7 @@ import {
   upsertProfileFields,
 } from "../../db/repositories/user.repository.js";
 import { ensureDailyCredits } from "../../services/credit.service.js";
+import { registerReferral } from "../../db/repositories/referral.repository.js";
 import { applyReferral } from "../../services/referral.service.js";
 import {
   DEVICE_SIGNUP_LIMIT_MESSAGE,
@@ -37,6 +38,7 @@ import {
   verifyFirebaseIdToken,
 } from "../../auth/firebase-admin-auth.js";
 import { verifyAccessToken } from "../../auth/token-verify.js";
+import { captureEvent, identifyPostHogUser } from "../../lib/posthog.js";
 import {
   signInWithPassword,
   signUp,
@@ -462,9 +464,10 @@ async function applyReferralForResponse(
   email: string | null,
   code: string,
   deviceIds: string[] = [],
+  deferUntilVerified = false,
 ): Promise<{ referral?: { applied: boolean; reward: number; status: string } }> {
   if (!code) return {};
-  const outcome = await applyReferral({ userId, email, code, deviceIds });
+  const outcome = await applyReferral({ userId, email, code, deviceIds, deferUntilVerified });
   if (outcome.status === "rewarded") {
     return { referral: { applied: true, reward: outcome.reward, status: outcome.status } };
   }
@@ -472,6 +475,15 @@ async function applyReferralForResponse(
     console.error("[auth] referral not applied for", userId, outcome.message);
   }
   return { referral: { applied: false, reward: 0, status: outcome.status } };
+}
+
+// A login may finish a reservation, but it cannot supply or change the inviter.
+async function finishVerifiedReferral(userId: string) {
+  try {
+    await registerReferral(userId, null, null, true);
+  } catch {
+    console.warn("[auth] Could not complete a pending referral. Will retry on next login.");
+  }
 }
 
 async function recordSignIn(id: string, email: string | null | undefined, token: string) {
@@ -585,12 +597,6 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
 
     await alignNonOwnerToMemberBaseline(identity.id, identity.email);
     const role = await loadProfileRole(identity.id);
-    const user = await buildExtendedUser(
-      identity.id,
-      identity.email,
-      role,
-      identity.fullName,
-    );
     const referral = created
       ? await applyReferralForResponse(
           identity.id,
@@ -599,6 +605,13 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
           getRequestDeviceIds(req, res).all,
         )
       : {};
+    if (!created) await finishVerifiedReferral(identity.id);
+    const user = await buildExtendedUser(
+      identity.id,
+      identity.email,
+      role,
+      identity.fullName,
+    );
     setSessionCookie(res, parsed.data.accessToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
     if (useFirebaseAuth()) {
       setDeviceAccountCookie(res, identity.id);
@@ -621,6 +634,12 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
         metadata: { plan: user.plan, role: user.role },
       }).catch(() => { });
     }
+    await identifyPostHogUser(user);
+    await captureEvent({
+      distinctId: identity.id,
+      event: created ? "user_signed_up" : "user_logged_in",
+      properties: { method: "oauth" },
+    });
     await recordSignIn(identity.id, identity.email, parsed.data.accessToken);
     res.json({ user, accessToken: parsed.data.accessToken, ...referral });
   } catch (err) {
@@ -683,7 +702,6 @@ router.post("/login", async (req: Request, res: Response) => {
     }
     await alignNonOwnerToMemberBaseline(verified.uid, accountEmail);
     const user = await resolveSessionUser(verified.uid, accountEmail);
-    const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
     const referral =
       created && verified.providerIds.includes("google.com")
         ? await applyReferralForResponse(
@@ -693,6 +711,8 @@ router.post("/login", async (req: Request, res: Response) => {
             getRequestDeviceIds(req, res).all,
           )
         : {};
+    if (!created) await finishVerifiedReferral(verified.uid);
+    const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
     // 30 days like the refresh cookie: the signed-in device should not be
     // asked to log in again just because an hour passed.
     setSessionCookie(res, idToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
@@ -713,6 +733,12 @@ router.post("/login", async (req: Request, res: Response) => {
       }).catch(() => { });
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
+    await identifyPostHogUser(extended);
+    await captureEvent({
+      distinctId: verified.uid,
+      event: created ? "user_signed_up" : "user_logged_in",
+      properties: { method: verified.providerIds.includes("google.com") ? "google" : "password" },
+    });
     await recordSignIn(verified.uid, verified.email, idToken);
     res.json({ ...body, ...referral });
     return;
@@ -745,11 +771,18 @@ router.post("/login", async (req: Request, res: Response) => {
 
   await alignNonOwnerToMemberBaseline(data.user.id, data.user.email ?? email);
   const user = await resolveSessionUser(data.user.id, data.user.email ?? email);
+  await finishVerifiedReferral(user.id);
   const extended = await buildExtendedUser(user.id, user.email, user.role);
 
   setSessionCookie(res, data.session.access_token, data.session.expires_in);
   if (data.session.refresh_token) setRefreshCookie(res, data.session.refresh_token);
 
+  await identifyPostHogUser(extended);
+  await captureEvent({
+    distinctId: data.user.id,
+    event: "user_logged_in",
+    properties: { method: "password" },
+  });
   await recordSignIn(data.user.id, data.user.email, data.session.access_token);
   const body: LoginResponse = { user: extended, accessToken: data.session.access_token };
   // Referrals are applied at account creation only — never at sign-in.
@@ -833,8 +866,18 @@ router.post("/signup", async (req: Request, res: Response) => {
       deviceId = device.deviceId;
     }
 
-    await ensureAuthProfile(uid, { email, fullName, isSignup: true });
+    const { created } = await ensureAuthProfile(uid, { email, fullName, isSignup: true });
     if (deviceId) await bindDeviceToAccount(deviceId, uid);
+    if (created) {
+      await captureEvent({
+        distinctId: uid,
+        event: "user_signed_up",
+        properties: {
+          method: idToken ? "firebase_token" : "password",
+          needs_email_verification: needsEmailVerification,
+        },
+      });
+    }
 
     const { error: profileErr } = await updateProfileFields(
       uid,
@@ -844,7 +887,13 @@ router.post("/signup", async (req: Request, res: Response) => {
     );
     if (profileErr) console.error("[auth] signup profile tier write failed:", profileErr.message);
 
+    const signupCode = created ? readReferralInput(req, parsed.data.referralCode) : "";
+    const referralDeviceIds = [
+      ...getRequestDeviceIds(req, res).all,
+      ...(deviceId ? [deviceId] : []),
+    ];
     if (needsEmailVerification) {
+      await applyReferralForResponse(uid, email, signupCode, referralDeviceIds, true);
       const base = (
         process.env.FRONTEND_URL ||
         process.env.NEXT_PUBLIC_SITE_URL ||
@@ -870,6 +919,7 @@ router.post("/signup", async (req: Request, res: Response) => {
 
     await alignNonOwnerToMemberBaseline(uid, email);
     const user = await resolveSessionUser(uid, email);
+    const referral = await applyReferralForResponse(uid, email, signupCode, referralDeviceIds);
     const extended = await buildExtendedUser(user.id, user.email, user.role, fullName);
     if (!accessToken) {
       res.status(400).json({ error: "Missing idToken for signup session" });
@@ -886,18 +936,7 @@ router.post("/signup", async (req: Request, res: Response) => {
         actionLabel: "Start Learning",
       }).catch(() => { });
     }
-    // Referral reward: both sides get sparks when the code resolves to a real,
-    // different account on another device. Never fails the signup.
-    const referralDeviceIds = [
-      ...getRequestDeviceIds(req, res).all,
-      ...(deviceId ? [deviceId] : []),
-    ];
-    const referral = await applyReferralForResponse(
-      uid,
-      email,
-      readReferralInput(req, parsed.data.referralCode),
-      referralDeviceIds,
-    );
+    await identifyPostHogUser(extended);
     await recordSignIn(uid, user.email, accessToken);
     res.json({ user: extended, accessToken, ...referral } satisfies SignupResponse);
     return;
@@ -932,15 +971,30 @@ router.post("/signup", async (req: Request, res: Response) => {
       await bindDeviceToAccount(deviceId, result.user.id);
     }
 
+    if (result.user) {
+      await captureEvent({
+        distinctId: result.user.id,
+        event: "user_signed_up",
+        properties: {
+          method: "password",
+          needs_email_verification: Boolean(result.needsEmailConfirmation),
+        },
+      });
+    }
+
     // Enforce email-verified signup: Supabase returns `needsEmailConfirmation`
     // when the user must confirm their email before the session can be used.
     // The unconfirmed account gets no session; the client flips to the
     // email-confirmation screen. This prevents unverified/phantom accounts
     // from being created against the platform.
     if (result.user && result.needsEmailConfirmation) {
+      await applyReferralForResponse(
+        result.user.id, result.user.email ?? null, readReferralInput(req, parsed.data.referralCode),
+        [...getRequestDeviceIds(req, res).all, ...(deviceId ? [deviceId] : [])], true,
+      );
       const { error: profileErr } = await updateProfileFields(
         result.user.id,
-        memberSignupProfileFields(parsed.data.fullName),
+        { ...memberSignupProfileFields(parsed.data.fullName), email: result.user.email ?? parsed.data.email },
       );
       if (profileErr) console.error("[auth] signup profile tier write failed:", profileErr.message);
 
@@ -962,7 +1016,7 @@ router.post("/signup", async (req: Request, res: Response) => {
         result.user.id,
         ownerSignup
           ? { access_status: "ACTIVE", role: "owner", plan: "pro", premium_status: true }
-          : memberSignupProfileFields(parsed.data.fullName),
+          : { ...memberSignupProfileFields(parsed.data.fullName), email: result.user.email ?? parsed.data.email },
       );
       if (profileErr) {
         console.error("[auth] signup profile tier write failed:", profileErr.message);
@@ -989,12 +1043,6 @@ router.post("/signup", async (req: Request, res: Response) => {
 
     await alignNonOwnerToMemberBaseline(result.user.id, result.user.email);
     const user = await resolveSessionUser(result.user.id, result.user.email);
-    const extended = await buildExtendedUser(
-      user.id,
-      user.email,
-      user.role,
-      parsed.data.fullName ?? null,
-    );
 
     setSessionCookie(res, result.session.access_token, result.session.expires_in);
     if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
@@ -1011,7 +1059,14 @@ router.post("/signup", async (req: Request, res: Response) => {
       readReferralInput(req, parsed.data.referralCode),
       referralDeviceIds,
     );
+    const extended = await buildExtendedUser(
+      user.id,
+      user.email,
+      user.role,
+      parsed.data.fullName ?? null,
+    );
 
+    await identifyPostHogUser(extended);
     await recordSignIn(result.user.id, result.user.email, result.session.access_token);
     const body: SignupResponse = { user: extended, accessToken: result.session.access_token, ...referral };
     res.json(body);
@@ -1176,6 +1231,9 @@ router.post("/logout", async (req: Request, res: Response) => {
   }
   clearSessionCookie(res);
   clearDeviceAccountCookie(res);
+  if (sessionUser?.id) {
+    await captureEvent({ distinctId: sessionUser.id, event: "user_logged_out" });
+  }
   const body: LogoutResponse = { ok: true };
   res.json(body);
 });

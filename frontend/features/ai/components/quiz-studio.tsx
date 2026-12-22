@@ -1,5 +1,6 @@
 "use client";
 
+import { QuizGenerating, useQuestionProgress } from "@/features/ai/components/quiz-generating";
 import { useState, useMemo, useEffect } from "react";
 import {
   Brain,
@@ -671,14 +672,13 @@ function QuizScreen({
       </div>
 
       {/* Question card */}
-      <Card className="overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary to-purple-500" />
+      <Card className="overflow-hidden border-sky-700/15 shadow-sm">
         <CardHeader className="pb-3">
           <div className="flex items-start gap-2">
             <BookOpen className="h-5 w-5 text-primary mt-0.5 shrink-0" />
             <div>
               <div className="text-[13px] font-semibold leading-relaxed tracking-tight">
-                <MathMarkdown content={q.prompt} className="[&_p]:my-0 [&_p]:text-[13px] [&_p]:font-semibold" />
+                <MathMarkdown content={q.prompt} className="[&_p]:my-0 [&_p]:text-base [&_p]:font-semibold" />
               </div>
               <CardDescription className="mt-1 text-[11px]">
                 Topic: {q.topic}
@@ -868,7 +868,7 @@ function QuizScreen({
             onClick={() => goTo(currentIndex + 1)}
             className="rounded-xl"
           >
-            Next
+            {stepperStatuses[currentIndex] === "unanswered" ? "Skip" : "Next"}
           </Button>
         ) : (
             <Button
@@ -1080,6 +1080,7 @@ export function QuizStudio() {
   const [difficulty, setDifficulty] = useState<"easy" | "intermediate" | "hard">(
     "intermediate"
   );
+  const generation = useQuestionProgress();
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [format, setFormat] = useState<QuizFormat>("mcq");
@@ -1096,6 +1097,8 @@ export function QuizStudio() {
     count: number;
     format: QuizFormat;
   }) => {
+    if (generating) return;
+    const run = generation.begin(params.subjectSlug.replace(/-/g, " "), params.count);
     setGenerating(true);
     setError(null);
     try {
@@ -1110,6 +1113,7 @@ export function QuizStudio() {
         ? `NEB Practical & Viva Voce (${practical.label}): ${params.topic || "apparatus, principle, procedure, observations, calculations, precautions, and error analysis"}`
         : params.topic || undefined;
       const res = await generateQuestions({
+        ...run,
         classSlug: params.classSlug,
         subjectSlug: apiSubjectSlug,
         topic: apiTopic,
@@ -1117,6 +1121,7 @@ export function QuizStudio() {
         count: params.count,
         format: params.format,
       });
+      if (run.signal.aborted) return;
       setQuestions(res.questions);
       setAttemptId(res.attemptId);
       // Server-attested guest pool: mirror the REAL remainder so a cleared
@@ -1131,6 +1136,7 @@ export function QuizStudio() {
       setFormat(params.format);
       setPhase("quiz");
     } catch (err: unknown) {
+      if (run.signal.aborted) return;
       // api-client throws Error(message) — message carries the server's
       // human text (quota/credits/AI failures); the old `"error" in err`
       // check never matched an Error, so everyone saw the generic fallback.
@@ -1243,11 +1249,11 @@ export function QuizStudio() {
 
   return (
     <>
+      {generating && <QuizGenerating {...generation.progress} onCancel={generation.cancel} />}
       {error && (
-        <div className="mx-auto max-w-2xl">
-          <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/20 px-4 py-3 text-[13px] text-rose-700 dark:text-rose-400">
-            <strong>Error:</strong> {error}
-          </div>
+        <div role="alert" className="mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-3xl bg-slate-900 px-5 py-3 text-sm text-white">
+          {error}
+          <button type="button" onClick={() => setError(null)} className="font-bold">Dismiss</button>
         </div>
       )}
       {phase === "config" ? (

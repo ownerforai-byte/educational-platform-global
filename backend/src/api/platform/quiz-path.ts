@@ -7,6 +7,8 @@ import { configuredFreeLlmProviders, chatCompletionsUrl } from "../../ai/provide
 import { advance, levels, parseQuiz, quizPrompt, selection } from "../../services/quiz-path.js";
 import { OWNER_INBOX, escapeHtml } from "../../services/support-mail.js";
 import { sendMail } from "../../utils/mailer.js";
+import { captureEvent } from "../../lib/posthog.js";
+import { flushAiEvents, llmFetch } from "../../lib/ai-observability.js";
 
 type Profile = { progress?: Record<string, number>, lastRequest?: number };
 type Session = { questions: ReturnType<typeof parseQuiz>, input: z.infer<typeof selection>,
@@ -46,7 +48,7 @@ router.post("/generate", requireAuth, async (req, res) => {
     let questions: ReturnType<typeof parseQuiz> | undefined;
     for (const model of models) {
       try {
-        const response = await fetch(chatCompletionsUrl(nim.spec), {
+        const response = await llmFetch("nvidia", chatCompletionsUrl(nim.spec), {
           method: "POST", signal: AbortSignal.timeout(35000),
           headers: { Authorization: "Bearer " + nim.apiKey, "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -62,6 +64,7 @@ router.post("/generate", requireAuth, async (req, res) => {
         break;
       } catch { /* Try the next NIM model for network failures or malformed output. */ }
     }
+    await flushAiEvents();
     if (!questions) return res.sendStatus(502);
     const id = randomBytes(10).toString("hex");
     const ref = db.collection("quiz_sessions").doc(id);
@@ -82,7 +85,10 @@ router.post("/finish", requireAuth, async (req, res) => {
   const ref = db.collection("quiz_sessions").doc(id);
   const counter = db.collection("feedback_queue_counters").doc("quiz");
   try {
+    // Set only when this call scores the quiz, so repeat submits are not counted.
+    let completed: Record<string, string | number> | null = null;
     const result = await db.runTransaction(async tx => {
+      completed = null;
       const session = (await tx.get(ref)).data() as Session | undefined;
       if (!session || session.owner !== owner || session.questions.length !== answers.length) return null;
       if (session.result) return session.result;
@@ -107,8 +113,10 @@ router.post("/finish", requireAuth, async (req, res) => {
         number, account: user.id, email: user.email ?? "", category: session.input.subject,
         grade: session.input.grade, score, total: answers.length, rows, status: "queued",
       });
+      completed = { subject: session.input.subject, grade: session.input.grade, score, question_count: answers.length };
       return result;
     });
+    if (completed) await captureEvent({ event: "quiz_path_completed", properties: completed });
     return result ? res.json(result) : res.sendStatus(404);
   } catch { return res.sendStatus(503); }
 });

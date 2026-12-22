@@ -230,7 +230,7 @@ fun ChatComposer(
                     ) {
                         Icon(
                             Icons.Filled.AttachFile,
-                            contentDescription = "Add a source",
+                            contentDescription = "Add a material",
                             modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

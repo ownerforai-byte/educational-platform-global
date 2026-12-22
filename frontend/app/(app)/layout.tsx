@@ -4,6 +4,7 @@ import { RequireAccount } from "@/features/auth/components/require-account";
 import { RouteErrorBoundary } from "@/components/perf/route-error-boundary";
 import { GlobalErrorBanner } from "@/components/common/global-error-banner";
 import { TopicNotesPrefetcher } from "@/components/perf/topic-notes-prefetcher";
+import { ReferralWelcome } from "@/features/credits/referral-welcome";
 import { SparkGate } from "@/features/credits/spark-gate";
 import { PreferenceEffects } from "@/components/study/preference-effects";
 
@@ -14,6 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <GlobalErrorBanner />
       <AppShell>
         <RequireAccount>
+          <ReferralWelcome />
           <SparkGate>
             <RouteErrorBoundary>
               <TopicNotesPrefetcher />

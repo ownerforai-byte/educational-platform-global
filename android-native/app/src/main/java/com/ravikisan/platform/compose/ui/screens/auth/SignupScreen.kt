@@ -430,7 +430,11 @@ fun SignupScreen(
                         }
                         OutlinedTextField(
                             value = referralCode,
-                            onValueChange = { referralCode = it.trim().uppercase().filter(Char::isLetterOrDigit).take(32) },
+                            onValueChange = { input ->
+                                val link = android.net.Uri.parse(input.trim())
+                                val code = if (link.isHierarchical) link.getQueryParameter("ref") else null
+                                referralCode = (code ?: input).uppercase().filter(Char::isLetterOrDigit).take(32)
+                            },
                             placeholder = { Text("Enter your friend's code", color = mutedInk) },
                             leadingIcon = { Icon(Icons.Filled.Gift, contentDescription = null, tint = mutedInk) },
                             trailingIcon = if (referralCode.isNotEmpty()) {
@@ -440,7 +444,7 @@ fun SignupScreen(
                                     }
                                 }
                             } else null,
-                            supportingText = { Text("You and your friend each get 100 sparks.") },
+                            supportingText = { Text("You each get 100 Sparks. Claiming shares your email addresses with each other.") },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             colors = fieldColors,

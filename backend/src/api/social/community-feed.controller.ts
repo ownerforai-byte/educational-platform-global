@@ -55,6 +55,7 @@ import {
 import { runTaggedBotReplyBackfill } from "../../services/community-bot-tag-backfill.js";
 import { ERROR_ID_HEADER, ERROR_NO_HEADER, logServerError, newErrorId } from "../../middleware/error-handler";
 import { resolveErrorNumber } from "../../lib/error-numbers.js";
+import { captureEvent } from "../../lib/posthog.js";
 import {
   BINARY_FILE_BY_EXTENSION,
   COMMUNITY_ATTACHMENT_MAX_BYTES,
@@ -1327,6 +1328,16 @@ router.post(
         postId: id,
       });
     }
+    await captureEvent({
+      event: "community_post_created",
+      properties: {
+        post_id: id,
+        category: parsed.data.category,
+        kind: parsed.data.kind,
+        is_quote: Boolean(parsed.data.quotedPostId),
+        asked_ai: parsed.data.askVeer === true,
+      },
+    });
     const presented = await presentMany([data as PostRow], user);
     if ("missing" in presented || "error" in presented || presented.posts.length === 0) {
       noStore(res);
@@ -2819,6 +2830,15 @@ router.post(
       actorId: user.id,
       postId,
       commentId: id,
+    });
+
+    await captureEvent({
+      event: "community_comment_created",
+      properties: {
+        post_id: postId,
+        is_reply: Boolean(parentComment),
+        wants_ai_reply: wantBotReply,
+      },
     });
 
     // Reserve before scheduling any paid generation. The human comment stays

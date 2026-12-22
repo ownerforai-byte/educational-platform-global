@@ -253,13 +253,14 @@ fun FlashcardDeckRowCard(
     deck: FlashcardDeck,
     dueCount: Int,
     freshCount: Int,
+    memory: Int,
+    onPractice: () -> Unit,
     onOpen: () -> Unit,
     onAddCard: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val total = deck.cards.size
-    val reviewed = (total - dueCount - freshCount).coerceAtLeast(0)
-    val mastery = if (total > 0) reviewed.toFloat() / total.toFloat() else 0f
+    val mastery = memory / 100f
 
     Surface(
         modifier = Modifier
@@ -342,6 +343,10 @@ fun FlashcardDeckRowCard(
             }
 
             if (total > 0) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Memory  $memory%", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onPractice) { Text("Free practice") }
+                }
                 LinearProgressIndicator(
                     progress = { mastery },
                     modifier = Modifier
@@ -621,7 +626,7 @@ fun FlashcardGeneratorView(
     onSubjectChange: (String) -> Unit,
     onCountChange: (Int) -> Unit,
     onToggleCustomize: () -> Unit,
-    onOpenChapterPicker: () -> Unit,
+    onOpenChapterPicker: (Int) -> Unit,
     onOpenDownloadsPicker: () -> Unit,
     onPickSource: (title: String, body: String, subjectHint: String?) -> Unit,
     onGenerate: () -> Unit,
@@ -736,7 +741,7 @@ fun FlashcardGeneratorView(
                         color = FlashcardTokens.tealSoftBg,
                         border = BorderStroke(1.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.25f)),
                         modifier = Modifier.clickable {
-                            onOpenChapterPicker()
+                            onOpenChapterPicker(state.chapterClass)
                             showChapterSheet = true
                         },
                     ) {
@@ -933,22 +938,12 @@ fun FlashcardGeneratorView(
             }
         }
 
-        state.generatorError?.let { err ->
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                color = Color(0xFFFEE2E2),
-                border = BorderStroke(1.dp, Color(0xFFFECACA)),
-            ) {
-                Text(
-                    text = err,
-                    color = Color(0xFF991B1B),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(12.dp),
-                )
-            }
-        }
 
+        state.selectedChapter?.let { chapter ->
+            val plan = chapterPlan(chapter, state.decks, state.reviewSnapshot)
+            Text("Class ${chapter.grade} \u00b7 ${plan.level} \u00b7 ${plan.reviewed} reviewed \u00b7 ${plan.weak} to revisit",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        }
         Button(
             onClick = onGenerate,
             enabled = canGenerate,
@@ -980,11 +975,9 @@ fun FlashcardGeneratorView(
     }
 
     if (showChapterSheet) {
-        SourcePickerBottomSheet(
-            title = "Pick App Chapter",
-            emptyMessage = "No syllabus chapters available offline yet.",
-            loading = state.chaptersLoading,
-            items = state.chapterOptions,
+        FlashcardChapterPicker(
+            state = state,
+            onLoad = onOpenChapterPicker,
             onDismiss = { showChapterSheet = false },
             onSelect = { (t, subj, body) ->
                 onPickSource(t, body, subj)
@@ -1078,245 +1071,6 @@ private fun SourcePickerBottomSheet(
                                     color = FlashcardTokens.tealPrimary,
                                 )
                             }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun FlashcardDeckStudyView(
-    deck: FlashcardDeck,
-    currentCard: SrsCard?,
-    dueCount: Int,
-    freshCount: Int,
-    revealed: Boolean,
-    notice: String?,
-    onReveal: () -> Unit,
-    onGrade: (Int) -> Unit,
-    onAddCard: () -> Unit,
-    onDeleteCard: (String) -> Unit,
-) {
-    var showCardList by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        if (!notice.isNullOrBlank()) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                color = FlashcardTokens.tealSoftBg,
-            ) {
-                Text(
-                    text = notice,
-                    color = FlashcardTokens.tealPrimary,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(12.dp),
-                )
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "$dueCount due · $freshCount new · ${deck.cards.size} total",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Medium,
-            )
-            if (deck.cards.isNotEmpty()) {
-                TextButton(onClick = { showCardList = !showCardList }) {
-                    Text(
-                        text = if (showCardList) "Hide cards" else "All cards (${deck.cards.size})",
-                        color = FlashcardTokens.tealPrimary,
-                    )
-                }
-            }
-        }
-
-        if (deck.cards.isEmpty()) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
-            ) {
-                Column(
-                    modifier = Modifier.padding(28.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text("No cards in this deck yet", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        "Tap below to add your first question & answer card.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                    Button(
-                        onClick = onAddCard,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = FlashcardTokens.tealPrimary),
-                    ) {
-                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Add First Card", fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        } else if (currentCard != null) {
-            RnFlipCard(
-                flipped = revealed,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = if (!revealed) onReveal else null,
-                front = {
-                    Card(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 210.dp),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                        border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(22.dp),
-                            verticalArrangement = Arrangement.spacedBy(14.dp),
-                        ) {
-                            DeckStatusPill("Question", FlashcardTokens.tealSoftBg, FlashcardTokens.tealPrimary)
-                            MathText(
-                                text = currentCard.front,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = "Tap card to flip",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = FlashcardTokens.tealPrimary,
-                                fontWeight = FontWeight.Medium,
-                            )
-                        }
-                    }
-                },
-                back = {
-                    Card(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 210.dp),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = FlashcardTokens.tealSoftBg),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                        border = BorderStroke(1.2.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.45f)),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(22.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            DeckStatusPill("Answer", Color.White, FlashcardTokens.tealPrimary)
-                            Text(
-                                text = currentCard.front,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            MathText(
-                                text = currentCard.back,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
-                    }
-                },
-            )
-
-            if (!revealed) {
-                Button(
-                    onClick = onReveal,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = FlashcardTokens.tealPrimary),
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
-                ) {
-                    Text("Show Answer", fontWeight = FontWeight.Bold)
-                }
-            } else {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    listOf(
-                        Triple(1, "Again", FlashcardTokens.gradeAgain),
-                        Triple(3, "Hard", FlashcardTokens.gradeHard),
-                        Triple(4, "Good", FlashcardTokens.gradeGood),
-                        Triple(5, "Easy", FlashcardTokens.gradeEasy),
-                    ).forEach { (q, label, tint) ->
-                        OutlinedButton(
-                            onClick = { onGrade(q) },
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.2.dp, tint.copy(alpha = 0.6f)),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = tint.copy(alpha = 0.08f),
-                                contentColor = tint,
-                            ),
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(label, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                }
-            }
-        } else {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = Color(0xFFF0FDF4),
-                border = BorderStroke(1.dp, Color(0xFFBBF7D0)),
-            ) {
-                Column(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text("All caught up!", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color(0xFF166534))
-                    Text(
-                        "You reviewed every due card in this deck. Come back tomorrow or add more cards.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF15803D),
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
-        }
-
-        if (showCardList && deck.cards.isNotEmpty()) {
-            Spacer(Modifier.height(6.dp))
-            Text("Cards in deck", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            deck.cards.forEach { card ->
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(14.dp),
-                        verticalAlignment = Alignment.Top,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(card.front, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                            Text(card.back, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        IconButton(onClick = { onDeleteCard(card.id) }, modifier = Modifier.size(32.dp)) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete card", modifier = Modifier.size(18.dp))
                         }
                     }
                 }

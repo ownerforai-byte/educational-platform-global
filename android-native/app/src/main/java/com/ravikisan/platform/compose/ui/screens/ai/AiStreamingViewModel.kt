@@ -59,6 +59,26 @@ abstract class AiStreamingViewModel(
 
     private var streamJob: Job? = null
 
+    private data class UnsavedTurn(val userId: String, val session: String, val messages: List<AiChatHistoryMessageDto>)
+    private var unsaved: UnsavedTurn? = null
+
+    private suspend fun saveTurn(turn: UnsavedTurn) {
+        if (sessionStore.getUser()?.id != turn.userId) return
+        val receipt = repository.saveChatTurns(turn.session, turn.messages).getOrNull()
+        if (receipt == null || !receipt.migrated || receipt.saved != turn.messages.size) {
+            unsaved = turn
+            _error.value = "Reply shown here. History could not be saved."
+        } else {
+            unsaved = null
+        }
+    }
+
+    fun retryHistory() {
+        val turn = unsaved ?: return
+        unsaved = null
+        scope.launch { saveTurn(turn) }
+    }
+
     fun clearError() {
         _error.value = null
     }
@@ -87,6 +107,8 @@ abstract class AiStreamingViewModel(
         onComplete: (finalText: String, remaining: Int?) -> Unit = { _, _ -> },
     ) {
         if (_isStreaming.value) return
+        val accountId = sessionStore.getUser()?.id
+        unsaved = null
         com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.syncForUser(sessionStore.getUser())
         val activeWidget = com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore.current()
         val outboundTurns = buildList {
@@ -178,17 +200,11 @@ abstract class AiStreamingViewModel(
                 if (finalText.isBlank()) {
                     throw IllegalStateException("No reply received from the AI. Please try again.")
                 }
-                if (persistSession != null && sessionStore.isSignedIn) {
-                    val saved = repository.saveChatTurns(
-                        persistSession,
-                        listOf(
-                            AiChatHistoryMessageDto(role = "user", content = userText),
-                            AiChatHistoryMessageDto(role = "assistant", content = finalText),
-                        ),
-                    )
-                    if (saved.isFailure || saved.getOrNull()?.migrated == false) {
-                        _error.value = "Your answer could not be saved to history."
-                    }
+                if (persistSession != null && accountId != null && sessionStore.isSignedIn) {
+                    saveTurn(UnsavedTurn(accountId, persistSession, listOf(
+                        AiChatHistoryMessageDto(role = "user", content = userText),
+                        AiChatHistoryMessageDto(role = "assistant", content = finalText),
+                    )))
                 }
                 onComplete(finalText, remaining)
             } catch (cancelled: CancellationException) {

@@ -34,6 +34,7 @@ data class FlashcardDeck(
     val createdAt: String = "",
     val updatedAt: String = "",
     val source: String = "manual",
+    val chapterKey: String = "",
 )
 
 val FLASHCARD_SUBJECTS: List<String> = listOf(
@@ -55,7 +56,7 @@ fun flashcardSubjectSlug(label: String): String {
         "physics", "chemistry", "biology", "mathematics", "english", "nepali", "computer-science" -> clean
         "maths", "math" -> "mathematics"
         "cs", "computer" -> "computer-science"
-        else -> "physics"
+        else -> clean.ifBlank { "general" }
     }
 }
 
@@ -70,6 +71,7 @@ fun encodeFlashcardDecks(decks: List<FlashcardDeck>): String {
                     put("createdAt", deck.createdAt)
                     put("updatedAt", deck.updatedAt)
                     put("source", deck.source)
+                    if (deck.chapterKey.isNotEmpty()) put("chapterKey", deck.chapterKey)
                     put(
                         "cards",
                         buildJsonArray {
@@ -133,6 +135,7 @@ fun decodeFlashcardDecksFromJsonArray(arr: JsonArray): List<FlashcardDeck> =
             createdAt = createdAt,
             updatedAt = updatedAt,
             source = source,
+            chapterKey = obj.str("chapterKey"),
         )
     }
 

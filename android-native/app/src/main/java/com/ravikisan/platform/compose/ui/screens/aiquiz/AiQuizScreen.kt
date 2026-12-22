@@ -190,6 +190,7 @@ data class AiQuizState(
     val count: Int = 10,
     val format: String = "mcq",
     val generating: Boolean = false,
+    val readyQuestions: Int = 0,
     val questions: List<AiQuizQuestionDto> = emptyList(),
     val attemptId: String? = null,
     val currentIndex: Int = 0,
@@ -427,6 +428,21 @@ class AiQuizViewModel private constructor(
         generate()
     }
 
+    fun clearQuizError() {
+        _state.value = _state.value.copy(error = null)
+    }
+
+    fun retryQuizRequest() {
+        if (_state.value.phase == "quiz") submitWriting() else generate()
+    }
+
+    private var generationJob: kotlinx.coroutines.Job? = null
+
+    fun cancelGeneration() {
+        generationJob?.cancel()
+        _state.value = _state.value.copy(generating = false, readyQuestions = 0)
+    }
+
     fun generate() {
         val current = _state.value
         if (current.subjectSlug.isEmpty() || current.generating) return
@@ -457,9 +473,9 @@ class AiQuizViewModel private constructor(
             "hard" -> 120
             else -> 90
         }
-        _state.value = current.copy(generating = true, error = null)
-        scope.launch {
-            repository.generateQuestions(
+        _state.value = current.copy(generating = true, readyQuestions = 0, error = null)
+        generationJob = scope.launch {
+            repository.generateWithProgress(
                 GenerateQuestionsRequestDto(
                     classSlug = current.classSlug,
                     subjectSlug = apiSubjectSlug,
@@ -468,8 +484,13 @@ class AiQuizViewModel private constructor(
                     count = current.count,
                     format = current.format,
                 ),
+                onReady = { count -> _state.value = _state.value.copy(readyQuestions = count) },
             ).fold(
                 onSuccess = { res ->
+                    if (res.questions.isEmpty()) {
+                        _state.value = _state.value.copy(generating = false, error = "No questions returned. Try a more specific topic.")
+                        return@fold
+                    }
                     _state.value = _state.value.copy(
                         generating = false,
                         phase = "quiz",
@@ -698,6 +719,13 @@ fun AiQuizScreen(
 ) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
+    state.error?.let { reason ->
+        val message = if (reason.equals("Internal server error", true))
+            "Quiz service is temporarily unavailable. Your selections are still here." else reason
+        com.ravikisan.platform.compose.ui.components.common.StudyNotice(
+            message, viewModel::clearQuizError, viewModel::retryQuizRequest,
+        )
+    }
     var showExitConfirm by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -732,6 +760,15 @@ fun AiQuizScreen(
     }
 
     // ── Config Hub phase (6-screenshot Interactive Quizzes Hub) ─────────────
+    if (state.generating) {
+        androidx.activity.compose.BackHandler(onBack = viewModel::cancelGeneration)
+        QuizGenerating(
+            subject = QUIZ_SUBJECTS.find { it.first == state.subjectSlug }?.second ?: "Study",
+            total = state.count, ready = state.readyQuestions, onClose = viewModel::cancelGeneration,
+        )
+        return
+    }
+
     if (state.phase == "config") {
         val listState = rememberLazyListState()
         val collapseFraction by remember {
@@ -757,9 +794,6 @@ fun AiQuizScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
-                state.error?.let { err ->
-                    item { AiErrorState(message = err) }
-                }
                 item {
                     QuizClassSelectorRow(
                         selectedClassSlug = state.classSlug,
@@ -830,6 +864,13 @@ fun AiQuizScreen(
     }
 
     // ── Active Quiz Runner & Frosted Results Modal phase ───────────────────
+    androidx.activity.compose.BackHandler {
+        when {
+            state.paused -> viewModel.togglePause()
+            state.showResults -> viewModel.regenerate()
+            else -> showExitConfirm = true
+        }
+    }
     val total = state.questions.size
     val index = state.currentIndex
     val question = state.questions.getOrNull(index)
@@ -890,7 +931,7 @@ fun AiQuizScreen(
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            state.error?.let { err -> item { AiErrorState(message = err) } }
+
                             item {
                                 QuizQuestionCard(
                                     position = qIdx + 1,
@@ -1003,6 +1044,7 @@ fun AiQuizScreen(
                 primaryLabel = when {
                     state.submitting -> "Evaluating…"
                     state.showResults -> "New Quiz"
+                    index < total - 1 && statuses[index] == QuizStepStatus.UNANSWERED -> "Skip"
                     index < total - 1 -> "Next"
                     isChoiceFormat(state.format) -> "Finish"
                     else -> "Submit"

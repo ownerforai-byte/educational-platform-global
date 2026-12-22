@@ -293,4 +293,19 @@ class AiChatRepositoryTest {
         assertEquals(AiStreamChunk.ImageStart(1, "heart", "Heart"), chunks[0])
         assertEquals(AiStreamChunk.ImageSuccess(1, null, "<svg></svg>", null), chunks[1])
     }
+
+    @Test
+    fun quizProgressKeepsAnswersUntilTheFinalFrame() = runBlocking {
+        val sse = FakeSseClient(scripted = listOf(
+            frame(buildJsonObject { put("ready", 1) }),
+            SseParser.Event(event = null, data = """{"questions":[{"prompt":"Q","options":["A","B"],"correctIndex":1}],"attemptId":"saved"}"""),
+        ))
+        val ready = mutableListOf<Int>()
+        val result = repo(sse = sse).generateWithProgress(
+            GenerateQuestionsRequestDto("class-11-notes", "biology"),
+        ) { ready.add(it) }.getOrThrow()
+        assertEquals(listOf(1), ready)
+        assertEquals("saved", result.attemptId)
+        assertEquals(1, result.questions.single().correctIndex)
+    }
 }

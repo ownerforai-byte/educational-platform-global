@@ -9,6 +9,7 @@ import {
   sanitizeHomeGuideReply,
 } from "../../ai/prompts/home-guide.js";
 import { rateLimit } from "../../middleware/rateLimit.js";
+import { flushAiEvents, llmFetch } from "../../lib/ai-observability.js";
 
 const router = Router();
 
@@ -99,7 +100,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
         payload.chat_template_kwargs = { enable_thinking: false };
       }
 
-      const upstream = await fetch(`${baseUrl}/chat/completions`, {
+      const upstream = await llmFetch("nvidia", `${baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -124,6 +125,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
         continue;
       }
 
+      await flushAiEvents();
       res.json({
         reply: sanitizeHomeGuideReply(raw),
       });
@@ -136,6 +138,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
     }
   }
 
+  await flushAiEvents();
   res.status(502).json({
     error: "Guide unavailable",
     message: "I could not reach the guide right now. Please try again in a moment.",

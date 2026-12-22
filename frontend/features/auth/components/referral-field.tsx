@@ -68,14 +68,17 @@ export function ReferralField({
         name="referralCode"
         label="Referral code (optional)"
         placeholder="RN XXXX XXXX XXXX XXXX"
-        activePlaceholder="Enter your friend's code"
+        activePlaceholder="Paste a code or invite link"
         value={value}
         onChange={(next) => onChange(readReferralParam(next))}
         icon={<Gift className="h-5 w-5" />}
         autoComplete="off"
-        maxLength={32}
+        maxLength={2048}
       />
 
+      <p className="px-1 text-xs text-muted-foreground">
+        If you earn the reward, you and your inviter will see each other's email addresses.
+      </p>
       {checking ? (
         <p className="px-1 text-[11px] text-muted-foreground">Checking code…</p>
       ) : resolved ? (

@@ -2,9 +2,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const referralMocks = vi.hoisted(() => ({
   profileRow: null as { id: string; email: string; referral_code: string; full_name?: string } | null,
-  claimInserted: null as Record<string, unknown> | null,
-  refundCredits: vi.fn(),
-  spendCredits: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock("../../src/db/supabase", () => ({
@@ -21,6 +19,7 @@ vi.mock("../../src/db/supabase", () => ({
 vi.mock("../../src/db/repositories/base.repository.js", () => ({
   isMissingTable: () => false,
   getAdminClient: () => ({
+    rpc: referralMocks.rpc,
     from: (table: string) => {
       if (table === "profiles") {
         return {
@@ -37,19 +36,6 @@ vi.mock("../../src/db/repositories/base.repository.js", () => ({
           }),
         };
       }
-      if (table === "referrals") {
-        return {
-          insert: (row: Record<string, unknown>) => {
-            referralMocks.claimInserted = row;
-            return {
-              select: () => ({
-                maybeSingle: async () => ({ data: { id: "ref-row-1" }, error: null }),
-              }),
-            };
-          },
-          delete: () => ({ eq: async () => ({ error: null }) }),
-        };
-      }
       return {
         select: () => ({
           eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
@@ -59,10 +45,6 @@ vi.mock("../../src/db/repositories/base.repository.js", () => ({
   }),
 }));
 
-vi.mock("../../src/services/credit.service.js", () => ({
-  refundCredits: referralMocks.refundCredits,
-  spendCredits: referralMocks.spendCredits,
-}));
 
 vi.mock("../../src/db/repositories/user.repository.js", () => ({
   getProfileAccessRow: async () => null,
@@ -258,9 +240,7 @@ describe("the code does not expose the email", () => {
 describe("device-tagged referral codes and cross-device enforcement", () => {
   beforeEach(() => {
     resetDeviceSignupMemory();
-    referralMocks.claimInserted = null;
-    referralMocks.refundCredits.mockReset().mockResolvedValue(100);
-    referralMocks.spendCredits.mockReset().mockResolvedValue(0);
+    referralMocks.rpc.mockReset().mockResolvedValue({ data: "rewarded", error: null });
     const referrerEmail = "inviter@example.com";
     referralMocks.profileRow = {
       id: "referrer-1",
@@ -303,8 +283,7 @@ describe("device-tagged referral codes and cross-device enforcement", () => {
     });
 
     expect(outcome).toEqual({ status: "same_device" });
-    expect(referralMocks.claimInserted).toBeNull();
-    expect(referralMocks.refundCredits).not.toHaveBeenCalled();
+    expect(referralMocks.rpc).not.toHaveBeenCalled();
   });
 
   test("rejects same_device even if 8-char device suffix is stripped when device is bound to referrer", async () => {
@@ -320,8 +299,7 @@ describe("device-tagged referral codes and cross-device enforcement", () => {
     });
 
     expect(outcome).toEqual({ status: "same_device" });
-    expect(referralMocks.claimInserted).toBeNull();
-    expect(referralMocks.refundCredits).not.toHaveBeenCalled();
+    expect(referralMocks.rpc).not.toHaveBeenCalled();
   });
 
   test("rewards both sides when redeemed from a different device", async () => {
@@ -342,7 +320,18 @@ describe("device-tagged referral codes and cross-device enforcement", () => {
       referrerUserId: "referrer-1",
       reward: REFERRAL_REWARD_SPARKS,
     });
-    expect(referralMocks.claimInserted?.code).toBe(fullCode);
-    expect(referralMocks.refundCredits).toHaveBeenCalledTimes(2);
+    expect(referralMocks.rpc).toHaveBeenCalledWith("register_referral", {
+      p_sender: "referrer-1", p_receiver: "friend-2", p_code: fullCode, p_verified: true,
+    });
+  });
+
+  test("reserves an unverified signup without reporting a payout", async () => {
+    referralMocks.rpc.mockResolvedValueOnce({ data: "pending", error: null });
+    const result = await applyReferral({
+      userId: "friend-2", email: "friend@example.com",
+      code: referralCodeFromEmail("inviter@example.com"), deferUntilVerified: true,
+    });
+    expect(result.status).toBe("pending");
+    expect(referralMocks.rpc).toHaveBeenCalledWith("register_referral", expect.objectContaining({ p_verified: false }));
   });
 });

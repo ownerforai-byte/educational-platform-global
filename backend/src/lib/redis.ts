@@ -9,10 +9,12 @@
  * BullMQ needs its own connections (`maxRetriesPerRequest: null`), so queues
  * use `redisConnectionOptions()` instead of this shared client.
  */
+import { Redis as UpstashRedis } from "@upstash/redis";
 import { Redis, type RedisOptions } from "ioredis";
 import { logger } from "./logger.js";
 
 let client: Redis | null | undefined;
+let upstashClient: UpstashRedis | null | undefined;
 
 export function redisUrl(env: NodeJS.ProcessEnv = process.env): string | null {
   const url = env.REDIS_URL?.trim();
@@ -62,4 +64,30 @@ export function getRedis(): Redis | null {
 export async function closeRedis(): Promise<void> {
   if (client) await client.quit().catch(() => undefined);
   client = undefined;
+}
+
+/**
+ * Upstash REST client (`@upstash/redis`), keyed off
+ * `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`.
+ * Returns `null` when either is unset, mirroring `getRedis()`.
+ */
+export function isUpstashConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  return Boolean(env.UPSTASH_REDIS_REST_URL?.trim() && env.UPSTASH_REDIS_REST_TOKEN?.trim());
+}
+
+export function getUpstashRedis(): UpstashRedis | null {
+  if (upstashClient !== undefined) return upstashClient;
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!url || !token) {
+    upstashClient = null;
+    return upstashClient;
+  }
+  upstashClient = new UpstashRedis({ url, token });
+  return upstashClient;
+}
+
+/** Test hook (REST client is stateless; no shutdown needed). */
+export function resetUpstashRedis(): void {
+  upstashClient = undefined;
 }

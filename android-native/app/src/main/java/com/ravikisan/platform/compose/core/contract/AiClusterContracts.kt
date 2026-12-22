@@ -139,14 +139,16 @@ data class AiQuizQuestionDto(
     val maxScore: Int? = null,
 )
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class GenerateQuestionsRequestDto(
     val classSlug: String,
     val subjectSlug: String,
     val topic: String? = null,
     val difficulty: String = "intermediate",
-    val count: Int = 5,
+    @EncodeDefault val count: Int = 5,
     val format: String = "mcq",
+    val purpose: String? = null,
 )
 
 @Serializable
@@ -231,10 +233,11 @@ data class HistorySearchResponseDto(
 
 // ── Account chat history (`/api/chat-history`, auth) ────────────────────────
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class AiChatHistoryMessageDto(
     val id: String? = null,
-    val role: String = "user",
+    @EncodeDefault val role: String = "user",
     val content: String = "",
     @SerialName("created_at") val createdAt: String? = null,
 )

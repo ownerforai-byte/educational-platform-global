@@ -4,6 +4,7 @@ import { PUBLIC_SITE_URL } from "../config/env";
 import { getSearchService } from "./search-engine";
 import { ACADEMIC_SEARCH_ADDENDUM } from "./academic-intelligence";
 import { toOpenAIContent, parseDataUrl } from "./image-input";
+import { flushAiEvents, llmFetch } from "../lib/ai-observability.js";
 
 /**
  * Public origin of the frontend, used for links embedded in AI replies and
@@ -563,7 +564,7 @@ class AgnesProvider implements AIProvider {
   }
 
   private async callAgnes(messages: Array<AIChatMessage>): Promise<string> {
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("agnes", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -617,7 +618,7 @@ class AgnesProvider implements AIProvider {
     if (!this.apiKey) throw new Error("Missing Agnes API key");
     this.lastFinishReason = "";
     const enriched = this.prepareMessages(messages);
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("agnes", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -734,7 +735,7 @@ class GroqProvider implements AIProvider {
   }
 
   private async callGroq(messages: AIChatMessage[]): Promise<string> {
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("groq", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -773,7 +774,7 @@ class GroqProvider implements AIProvider {
     if (!this.apiKey) throw new Error("Missing Groq API key");
     this.lastFinishReason = "";
     const enriched = this.prepareMessages(messages);
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("groq", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -908,7 +909,7 @@ class OpenAICompatProvider implements AIProvider {
   }
 
   async chat(messages: AIChatMessage[]): Promise<string> {
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch(this.name.replace(/-\d+$/, ""), this.apiUrl, {
       method: "POST",
       headers: this.headers(),
       body: this.requestPayload(this.prepareMessages(messages), false),
@@ -929,7 +930,7 @@ class OpenAICompatProvider implements AIProvider {
 
   async *chatStream(messages: AIChatMessage[], signal?: AbortSignal): AsyncGenerator<string> {
     this.lastFinishReason = "";
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch(this.name.replace(/-\d+$/, ""), this.apiUrl, {
       method: "POST",
       headers: this.headers(),
       body: this.requestPayload(this.prepareMessages(messages), true),
@@ -1026,7 +1027,7 @@ class CloudflareProvider implements AIProvider {
 
   async chat(messages: AIChatMessage[]): Promise<string> {
     if (!this.apiKey) throw new Error("Missing Cloudflare API key");
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("cloudflare", this.apiUrl, {
       method: "POST",
       headers: this.headers(),
       body: this.requestPayload(this.prepareMessages(messages), false),
@@ -1048,7 +1049,7 @@ class CloudflareProvider implements AIProvider {
   async *chatStream(messages: AIChatMessage[]): AsyncGenerator<string> {
     if (!this.apiKey) throw new Error("Missing Cloudflare API key");
     this.lastFinishReason = "";
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("cloudflare", this.apiUrl, {
       method: "POST",
       headers: this.headers(),
       body: this.requestPayload(this.prepareMessages(messages), true),
@@ -1113,7 +1114,7 @@ class CerebrasProvider implements AIProvider {
   }
 
   private async callCerebras(messages: AIChatMessage[]): Promise<string> {
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("cerebras", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1152,7 +1153,7 @@ class CerebrasProvider implements AIProvider {
     if (!this.apiKey) throw new Error("Missing Cerebras API key");
     this.lastFinishReason = "";
     const enriched = this.prepareMessages(messages);
-    const res = await fetch(this.apiUrl, {
+    const res = await llmFetch("cerebras", this.apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1255,12 +1256,12 @@ class GeminiProvider implements AIProvider {
   /** One generateContent attempt against ONE model id. */
   private async generateOnce(model: string, payload: unknown): Promise<string> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.apiKey}`;
-    const res = await fetch(url, {
+    const res = await llmFetch("gemini", url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(this.timeoutMs),
-    });
+    }, { model });
 
     if (!res.ok) {
       const text = await res.text();
@@ -1314,12 +1315,12 @@ class GeminiProvider implements AIProvider {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${this.apiKey}`;
       let res: Response;
       try {
-        res = await fetch(url, {
+        res = await llmFetch("gemini", url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(this.timeoutMs),
-        });
+        }, { model });
       } catch (err) {
         lastError = err;
         if (!GeminiProvider.isModelUnavailable(err)) throw err;
@@ -1502,15 +1503,26 @@ export class AIService {
    * the order with AI_CHAIN_ORDER (comma-separated provider names).
    */
   private chainProviders(): AIProvider[] {
-    // glm-5.3-flash sits right behind Agnes (owner 2026-11-21: "add here 5-3 and
-    // in veer chat"): a free reasoning model that answers chat properly, so it
-    // outranks the cloudflare/keyless links instead of queueing behind them.
-    const defaultOrder = "groq,gemini,cerebras,agnes,zai,cloudflare";
-    const configured = (process.env.AI_CHAIN_ORDER || defaultOrder)
+    // Primary: Agnes 3.0 Flash (`AGNES_API_KEY`, apihub.agnes-ai.com/v1).
+    // Automatic fallbacks on 429, timeout, or 5xx: NVIDIA NIM (`NVIDIA_API_KEY`),
+    // Google AI Studio (`GEMINI_API_KEY`), then remaining configured/free links.
+    const defaultOrder = "agnes,nvidia,gemini,groq,cerebras,zai,cloudflare";
+    const envOrder = process.env.AI_CHAIN_ORDER?.trim();
+    const configured = (envOrder || defaultOrder)
       .split(",")
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean);
     const ordered = configured.filter((n) => this.providers.has(n));
+    if (
+      !envOrder &&
+      process.env.AI_DEFAULT_PROVIDER &&
+      this.defaultProvider !== "internal" &&
+      this.providers.has(this.defaultProvider)
+    ) {
+      const idx = ordered.indexOf(this.defaultProvider);
+      if (idx > 0) ordered.splice(idx, 1);
+      if (idx !== 0) ordered.unshift(this.defaultProvider);
+    }
     if (ordered.length === 0 && this.defaultProvider && this.defaultProvider !== "internal" && this.providers.has(this.defaultProvider)) {
       ordered.push(this.defaultProvider);
     } else if (ordered.length === 0 && this.providers.has("agnes")) {
@@ -1628,14 +1640,16 @@ export class AIService {
 
     if (defaultProvider && this.providers.has(defaultProvider)) {
       this.defaultProvider = defaultProvider;
-    } else if (groqKey) {
-      this.defaultProvider = "groq";
-    } else if (geminiKey) {
-      this.defaultProvider = "gemini";
-    } else if (cerebrasKey) {
-      this.defaultProvider = "cerebras";
     } else if (agnesKey) {
       this.defaultProvider = "agnes";
+    } else if (this.providers.has("nvidia")) {
+      this.defaultProvider = "nvidia";
+    } else if (geminiKey) {
+      this.defaultProvider = "gemini";
+    } else if (groqKey) {
+      this.defaultProvider = "groq";
+    } else if (cerebrasKey) {
+      this.defaultProvider = "cerebras";
     } else if (cfKey && this.hasCfAccount()) {
       this.defaultProvider = "cloudflare";
     }
@@ -1692,6 +1706,14 @@ export class AIService {
    * rotation so a broken daily link does not consume the whole chain budget.
    */
   async tryChatProvider(providerName: string, messages: AIChatMessage[]): Promise<string | null> {
+    try {
+      return await this.runTryChatProvider(providerName, messages);
+    } finally {
+      await flushAiEvents();
+    }
+  }
+
+  private async runTryChatProvider(providerName: string, messages: AIChatMessage[]): Promise<string | null> {
     const requested = providerName?.toLowerCase();
     if (!requested || requested === "internal" || requested === "auto" || !this.providers.has(requested)) {
       return null;
@@ -1727,6 +1749,17 @@ export class AIService {
   async ensembleChat(
     messages: AIChatMessage[],
     opts: { timeoutMs?: number; synthesizer?: string; maxLanes?: number } = {},
+  ): Promise<string> {
+    try {
+      return await this.runEnsembleChat(messages, opts);
+    } finally {
+      await flushAiEvents();
+    }
+  }
+
+  private async runEnsembleChat(
+    messages: AIChatMessage[],
+    opts: { timeoutMs?: number; synthesizer?: string; maxLanes?: number },
   ): Promise<string> {
     // Left out because they cannot answer, or answer far too slowly to sit on a
     // student's critical path:
@@ -1875,6 +1908,14 @@ export class AIService {
   }
 
   async chat(providerName: string, messages: AIChatMessage[]): Promise<string> {
+    try {
+      return await this.runChat(providerName, messages);
+    } finally {
+      await flushAiEvents();
+    }
+  }
+
+  private async runChat(providerName: string, messages: AIChatMessage[]): Promise<string> {
     const internal = this.providers.get("internal")!;
 
     // Explicit provider selection wins (Greptile review 2026-09-25): the race
@@ -1997,6 +2038,17 @@ export class AIService {
     providerName: string,
     messages: AIChatMessage[],
   ): AsyncGenerator<string> {
+    try {
+      yield* this.runChatStream(providerName, messages);
+    } finally {
+      await flushAiEvents();
+    }
+  }
+
+  private async *runChatStream(
+    providerName: string,
+    messages: AIChatMessage[],
+  ): AsyncGenerator<string> {
     const internal = this.providers.get("internal")!;
     const requested = providerName?.toLowerCase();
 
@@ -2072,6 +2124,14 @@ export class AIService {
   }
 
   async search(providerName: string, query: string): Promise<AISearchResponse> {
+    try {
+      return await this.runSearch(providerName, query);
+    } finally {
+      await flushAiEvents();
+    }
+  }
+
+  private async runSearch(providerName: string, query: string): Promise<AISearchResponse> {
     const internal = this.providers.get("internal")!;
 
     const requested = providerName?.toLowerCase();
@@ -2139,7 +2199,11 @@ export async function agnesComplete(
   if (!key) {
     throw new Error("Agnes is not configured (AGNES_API_KEY is missing)");
   }
-  return new AgnesProvider(key).chat(messages);
+  try {
+    return await new AgnesProvider(key).chat(messages);
+  } finally {
+    await flushAiEvents();
+  }
 }
 
 

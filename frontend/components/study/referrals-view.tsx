@@ -113,6 +113,9 @@ export function ReferralsView() {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Your referral code
             </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              When someone earns a reward with your code, you will both see each other's email addresses.
+            </p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <code className="rounded-xl bg-muted px-3 py-2 font-mono text-lg font-bold tracking-[0.2em] text-foreground">
                 {data.codeDisplay || data.code}

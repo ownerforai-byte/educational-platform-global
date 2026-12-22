@@ -630,7 +630,7 @@ fun QuizPauseOverlay(
         modifier = modifier
             .fillMaxSize()
             .background(Color(0xFF0F172A).copy(alpha = 0.72f))
-            .clickable(enabled = true) {},
+            .clickable(onClick = onResume),
         contentAlignment = Alignment.Center,
     ) {
         Surface(
@@ -657,7 +657,7 @@ fun QuizPauseOverlay(
                 }
                 Text("Quiz Paused", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    "Timer is frozen and the question is hidden until you resume.",
+                    "Tap anywhere to resume",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

@@ -9,6 +9,7 @@ import {
   platformGuideReply,
 } from "../../ai/platform-guide-prompt";
 import { rateLimit } from "../../middleware/rateLimit";
+import { flushAiEvents, llmFetch } from "../../lib/ai-observability.js";
 
 const router = Router();
 
@@ -71,7 +72,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
     // public guide request. Two total attempts bound both quota use and wait.
     const requestGuide = async () => {
       for (let attempt = 0; attempt < 2; attempt += 1) {
-        const response = await fetch(`${AGNES_URL}/v1/chat/completions`, {
+        const response = await llmFetch("agnes", `${AGNES_URL}/v1/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -114,6 +115,8 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
       upstream = await requestGuide();
     }
 
+    await flushAiEvents();
+
     if (!upstream.ok) {
       const detail = await upstream.text().catch(() => "");
       console.error("[platform-guide] Agnes error:", upstream.status, detail.slice(0, 200));
@@ -130,6 +133,7 @@ router.post("/", rateLimit, async (req: Request, res: Response) => {
     const raw = data?.choices?.[0]?.message?.content?.trim() ?? "";
     res.json({ reply: platformGuideReply(raw) });
   } catch (err) {
+    await flushAiEvents();
     console.error("[platform-guide] failed:", err instanceof Error ? err.message : err);
     res.status(503).json({
       error: "Guide unavailable",

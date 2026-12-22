@@ -183,7 +183,7 @@ export function refreshSessionShared(body?: { idToken?: string }): Promise<Share
   return refreshFlight;
 }
 
-async function request<T>(path: string, init?: RequestInit, isRetry = false): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, isRetry = false, decode?: (response: Response) => Promise<T>): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
@@ -208,11 +208,11 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
   // Refresh-and-retry only for resource endpoints, and only once.
   if (response.status === 401 && !isRetry && !isAuthPath(path)) {
     if (isNativeAccountSignedIn() && (await requestNativeFreshToken())) {
-      return request<T>(path, init, true);
+      return request<T>(path, init, true, decode);
     }
     const refreshed = await refreshSessionShared();
     if (refreshed.ok) {
-      return request<T>(path, init, true);
+      return request<T>(path, init, true, decode);
     }
     throw unauthorizedError();
   }
@@ -257,6 +257,7 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
     throw err;
   }
 
+  if (decode && response.headers.get("content-type")?.includes("text/event-stream")) return decode(response);
   if (response.status === 204) return undefined as T;
   const body = (await response.json()) as unknown;
   // Unified envelope (T13): `{ ok: true, data }` unwraps to `data` so existing
@@ -272,8 +273,8 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
   return body as T;
 }
 
-export function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  return request<T>(path, init);
+export function apiFetch<T>(path: string, init?: RequestInit, decodeStream?: (response: Response) => Promise<T>): Promise<T> {
+  return request<T>(path, init, false, decodeStream);
 }
 
 /* ------------------------------------------------------------------ *

@@ -39,7 +39,7 @@ Canonical homes after the restructure. Many `@/lib/*` and `@/components/*` paths
 
 | Concern | Canonical path | Stable shim (keep) |
 |---|---|---|
-| Study navigation | `frontend/lib/core/study-navigation.ts` groups links and resolves the active tab and visible tiers. See `PLANS.md` for the hierarchy. | `frontend/components/layout/study-menu-list.tsx` |
+| Study navigation | `frontend/lib/core/study-navigation.ts` groups links and resolves the active tab and visible tiers. See `PLANS_MERGED.md` for the plan index. | `frontend/components/layout/study-menu-list.tsx` |
 | Topic continuation | `frontend/features/syllabus/next-topic.ts` follows official topic order within one subject. | `frontend/features/progress/catalog.ts` selects the latest eligible unfinished topic. |
 | Syllabus / navigation / access / site index | `frontend/lib/core/*` | `frontend/lib/syllabus.ts`, `navigation.ts`, `access-level.ts`, `site-index.ts`, … |
 | User state / scoped storage | `frontend/lib/state/*` | `frontend/lib/user-state.ts`, … |

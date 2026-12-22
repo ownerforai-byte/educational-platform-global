@@ -11,7 +11,17 @@ import {
 } from "../../src/middleware/rateLimitStore";
 import { publish, subscribe, resetSubscribersForTests } from "../../src/domains/events";
 import { enqueue, registerJobHandler } from "../../src/jobs/queues";
-import { chunkCorpusEntry, isVectorRagEnabled } from "../../src/ai/vector-retrieval";
+import {
+  chunkCorpusEntry,
+  EMBEDDING_DIMENSIONS,
+  embeddingModel,
+  embeddingQueryModel,
+  embedTexts,
+  embedTextsWithUsage,
+  isVectorRagEnabled,
+  MAX_FREE_TOKENS_CAP,
+} from "../../src/ai/vector-retrieval";
+import { AIService } from "../../src/ai/service";
 import { cached, invalidate } from "../../src/lib/distributed-cache";
 
 async function call(app: express.Express, path: string, init?: RequestInit) {
@@ -113,11 +123,98 @@ describe("architecture upgrade — events, jobs, cache", () => {
   });
 });
 
-describe("architecture upgrade — vector RAG", () => {
-  it("is disabled without flag + key", () => {
+describe("architecture upgrade — vector RAG (Voyage AI 1024-dim)", () => {
+  it("is disabled without flag + VOYAGE_API_KEY, and defaults to voyage-4-large (1024-dim)", () => {
     expect(isVectorRagEnabled({})).toBe(false);
     expect(isVectorRagEnabled({ RAG_VECTOR_ENABLED: "true" })).toBe(false);
-    expect(isVectorRagEnabled({ RAG_VECTOR_ENABLED: "true", OPENAI_API_KEY: "k" })).toBe(true);
+    expect(isVectorRagEnabled({ RAG_VECTOR_ENABLED: "true", VOYAGE_API_KEY: "pa-test" })).toBe(true);
+    expect(EMBEDDING_DIMENSIONS).toBe(1024);
+    expect(embeddingModel()).toBe("voyage-4-large");
+    expect(embeddingQueryModel()).toBe("voyage-4-large");
+    vi.stubEnv("EMBEDDING_QUERY_MODEL", "voyage-4-lite");
+    expect(embeddingQueryModel()).toBe("voyage-4-lite");
+    expect(MAX_FREE_TOKENS_CAP).toBe(190_000_000);
+    vi.unstubAllEnvs();
+  });
+
+  it("tracks cumulative usage.total_tokens and stops at safety cap", async () => {
+    vi.stubEnv("VOYAGE_API_KEY", "pa-test");
+    vi.stubEnv("EMBEDDING_MAX_TOKENS", "10");
+    vi.stubGlobal("fetch", async () =>
+      new Response(
+        JSON.stringify({
+          data: Array.from({ length: 64 }, (_, i) => ({ index: i, embedding: [0.1] })),
+          usage: { total_tokens: 15 },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    try {
+      const inputs = Array.from({ length: 65 }, (_, i) => `chunk ${i}`);
+      await expect(embedTextsWithUsage(inputs, "document")).rejects.toThrow(/Safety token cap reached/);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("calls Voyage AI /embeddings with output_dimension=1024 and retries on 429", async () => {
+    vi.stubEnv("VOYAGE_API_KEY", "pa-test");
+    const calls: Array<{ url: string; body: Record<string, unknown> }> = [];
+    vi.stubGlobal("fetch", async (url: unknown, init?: RequestInit) => {
+      calls.push({ url: String(url), body: JSON.parse(String(init?.body)) });
+      if (calls.length === 1) {
+        return new Response("rate limited", { status: 429, headers: { "Retry-After": "0" } });
+      }
+      return new Response(JSON.stringify({ data: [{ index: 0, embedding: [0.1, 0.2] }] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    try {
+      const vecs = await embedTexts(["hello world"], "query");
+      expect(vecs).toEqual([[0.1, 0.2]]);
+      expect(calls).toHaveLength(2);
+      expect(calls[0].url).toBe("https://api.voyageai.com/v1/embeddings");
+      expect(calls[0].body).toMatchObject({
+        model: "voyage-4-large",
+        input: ["hello world"],
+        input_type: "query",
+        output_dimension: 1024,
+      });
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("routes live chat to Agnes first and falls back to NVIDIA NIM on 429", async () => {
+    vi.stubEnv("AGNES_API_KEY", "agnes-test");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    vi.stubEnv("AI_CHAIN_ORDER", "");
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", async (url: unknown) => {
+      urls.push(String(url));
+      if (String(url).includes("apihub.agnes-ai.com")) {
+        return new Response("too many requests", { status: 429 });
+      }
+      return new Response(
+        JSON.stringify({ choices: [{ message: { content: "Fallback answer" }, finish_reason: "stop" }] }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    });
+    try {
+      const svc = new AIService();
+      expect(svc.getDefaultProvider()).toBe("agnes");
+      const reply = await svc.chat("auto", [{ role: "user", content: "Explain Ohm's law" }]);
+      expect(reply).toBe("Fallback answer");
+      expect(svc.getLastAnsweredBy()).toBe("nvidia");
+      expect(urls[0]).toBe("https://apihub.agnes-ai.com/v1/chat/completions");
+      expect(urls[1]).toBe("https://integrate.api.nvidia.com/v1/chat/completions");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
   });
 
   it("chunks a corpus entry per non-empty section with stable ids and hashes", () => {

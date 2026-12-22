@@ -353,12 +353,42 @@ export async function search(
  * formats (mcq, true-false, fill-blank, short-answer, long-answer).
  */
 export async function generateQuestions(
-  payload: GenerateQuestionsRequest
+  { onReady, signal, ...payload }: GenerateQuestionsRequest & {
+    onReady?: (count: number) => void;
+    signal?: AbortSignal;
+  }
 ): Promise<GenerateQuestionsResponse> {
-  return apiFetch<GenerateQuestionsResponse>("/api/ai/generate-questions", {
-    method: "POST",
+  const url = "/api/ai/generate-questions" + (onReady ? "?progress=1" : "");
+  return apiFetch<GenerateQuestionsResponse>(url, {
+    method: "POST", signal,
+    headers: onReady ? { Accept: "text/event-stream" } : undefined,
     body: JSON.stringify(payload),
-  });
+  }, onReady ? response => readQuizStream(response, onReady) : undefined);
+}
+
+export async function readQuizStream(response: Response, onReady: (count: number) => void): Promise<GenerateQuestionsResponse> {
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("The quiz response was empty. Please retry.");
+  const decoder = new TextDecoder();
+  let buffer = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      buffer += decoder.decode(value, { stream: !done });
+      const lines = buffer.split(/\r?\n/);
+      buffer = done ? "" : lines.pop() ?? "";
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        const frame = JSON.parse(line.slice(5));
+        if (frame.error) throw Object.assign(new Error(frame.error), { status: frame.status });
+        if (Number.isInteger(frame.ready)) onReady(frame.ready);
+        if (Array.isArray(frame.questions) && frame.questions.length) return frame;
+      }
+      if (done) throw new Error("Generation was interrupted. Please retry.");
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 /**

@@ -15,6 +15,9 @@ export function QuizPauseOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Quiz paused"
+      onClick={event => {
+        if (!(event.target as Element).closest("button")) onResume();
+      }}
     >
       <div className="rn-card-elevated w-full max-w-sm p-6 text-center">
         <div className="mx-auto mb-3 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0b6b8a]/15 text-[#0b6b8a]">
@@ -22,7 +25,7 @@ export function QuizPauseOverlay({
         </div>
         <h3 className="text-xl font-bold">Quiz Paused</h3>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Timer is frozen and the question is hidden until you resume.
+          The timer is paused. Tap anywhere to resume.
         </p>
         <button
           type="button"

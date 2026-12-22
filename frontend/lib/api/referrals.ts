@@ -31,6 +31,21 @@ export async function getMyReferrals(): Promise<MyReferrals> {
   return apiFetch<MyReferrals>("/api/user/referrals");
 }
 
+export interface ReferralReward {
+  id: string;
+  role: "sender" | "receiver";
+  senderEmail: string;
+  receiverEmail: string;
+  reward: number;
+}
+
+export function getReferralRewards(signal: AbortSignal) {
+  return apiFetch<{ rewards: ReferralReward[] }>("/api/user/referrals/rewards", {
+    signal,
+    cache: "no-store",
+  });
+}
+
 /** What a code resolves to, before anything is applied. */
 export interface ReferralPreview {
   valid: boolean;
@@ -57,7 +72,16 @@ export async function previewReferral(code: string): Promise<ReferralPreview> {
  */
 export function readReferralParam(value: string | null | undefined): string {
   if (!value) return "";
-  return value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 32);
+  let code = value.trim();
+  if (/[/?]/.test(code)) {
+    try {
+      const url = new URL(code, "https://example.invalid");
+      code = url.searchParams.get("ref") || url.pathname.split("/").filter(Boolean).pop() || "";
+    } catch {
+      return "";
+    }
+  }
+  return code.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 32);
 }
 
 /** Group a code for display: `RN7K9MP2QL4VB8NZ3X` → `RN 7K9M P2QL 4VB8 NZ3X`. */

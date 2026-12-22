@@ -9,6 +9,7 @@ import {
   type AiSparkTier,
 } from "../utils/aiSpark";
 import { getUserFromRequest, type AuthedRequest } from "./auth";
+import { runAsPostHogUser } from "../lib/posthog.js";
 
 /**
  * Minimum wallet spark balance required to unlock AI tools and non-owner tier
@@ -95,7 +96,7 @@ export function requireAiSpark(): (
     const settleSpark = () => {
       if (sparkSettled) return;
       sparkSettled = true;
-      if (res.statusCode >= 400 || !res.writableEnded) {
+      if (res.statusCode >= 400 || !res.writableEnded || res.locals?.generationFailed) {
         if (usedWalletSpark) {
           refundCredits(user.id, 1, "Refund: Verner AI tool request did not complete").catch(() => {});
         } else {
@@ -169,7 +170,7 @@ export function requirePlusAiStudio(): (
       return;
     }
     (req as AuthedRequest).user = user;
-    next();
+    runAsPostHogUser(user.id, () => next());
   };
 }
 

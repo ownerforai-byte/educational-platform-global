@@ -104,6 +104,7 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
                         Text(d.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Text(d.description, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
                         Spacer(Modifier.height(8.dp))
+                        Text("When a friend claims your invite, you each see the other person's email.", style = MaterialTheme.typography.bodySmall)
                         Text(d.rewardDescription, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }

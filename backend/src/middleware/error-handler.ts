@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { randomUUID } from "node:crypto";
 import { logger } from "../lib/logger.js";
+import { getPostHog } from "../lib/posthog.js";
+import { posthogLog } from "../lib/posthog-logs.js";
 import { getRequestId } from "./request-id.js";
 import { formatPublicErrorRef, resolveErrorNumber } from "../lib/error-numbers.js";
 
@@ -53,10 +55,29 @@ export function logServerError(
   errorId: string,
   context: string,
   errorNo?: number,
+  tracking: { distinctId?: string; skip?: boolean } = {},
 ): void {
   const detail = err instanceof Error ? (err.stack ?? err.message) : err;
   const ref = errorNo != null ? formatPublicErrorRef(errorNo, errorId) : errorId;
   logger.error(`[error #${ref}] ${context}`, { detail, errorId, errorNo });
+  // `context` is left out on purpose: it can hold a URL with a query string.
+  if (!tracking.skip) {
+    posthogLog("error", "server error", {
+      error_id: errorId,
+      error_type: err instanceof Error ? err.name : typeof err,
+      ...(errorNo != null ? { error_no: errorNo } : {}),
+      ...(tracking.distinctId ? { posthogDistinctId: tracking.distinctId } : {}),
+    });
+    getPostHog()?.captureException(err, {
+      distinctId: tracking.distinctId,
+      properties: { error_id: errorId, error_no: errorNo },
+    });
+  }
+}
+
+/** Signed-in user's id, when auth middleware has attached one to the request. */
+function requestUserId(req: Request | undefined): string | undefined {
+  return (req as (Request & { user?: { id?: string } }) | undefined)?.user?.id;
 }
 
 export function serverError(
@@ -67,7 +88,9 @@ export function serverError(
 ): void {
   const errorId = newErrorId();
   const errorNo = resolveErrorNumber({ context, status: 500 });
-  logServerError(err, errorId, describeContext(res, context), errorNo);
+  logServerError(err, errorId, describeContext(res, context), errorNo, {
+    distinctId: requestUserId(res.req),
+  });
 
   if (res.headersSent) return;
 
@@ -141,6 +164,11 @@ export function errorHandler(
     errorId,
     `${req.method} ${req.originalUrl ?? req.url}${requestId ? ` req=${requestId}` : ""}`,
     errorNo,
+    {
+      distinctId: requestUserId(req),
+      // Client errors (bad JSON, oversized body, …) are not application faults.
+      skip: typeof status === "number" && status >= 400 && status < 500,
+    },
   );
 
   res.setHeader(ERROR_ID_HEADER, errorId);

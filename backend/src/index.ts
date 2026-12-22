@@ -45,6 +45,10 @@ if (!checkStartupEnv()) {
 const { startTelemetry } = await import("./telemetry.js");
 await startTelemetry();
 
+const { getPostHog } = await import("./lib/posthog.js");
+const posthog = getPostHog();
+const { posthogLog, shutdownPostHogLogs } = await import("./lib/posthog-logs.js");
+
 const { createApp } = await import("./app");
 
 const app = createApp();
@@ -55,6 +59,7 @@ const app = createApp();
 
 const server = app.listen(PORT, HOST, () => {
   console.log(`Backend server running on http://${HOST}:${PORT}`);
+  posthogLog("info", "api server started", { port: Number(PORT) });
 });
 
 // Verner AI community post — exactly once per UTC day. The run is idempotent:
@@ -65,8 +70,9 @@ if (process.env.DISABLE_COMMUNITY_BOT_DAILY !== "1") {
   const { runCommunityBotDailyPublicPost } = await import(
     "./services/community-bot-scheduler.js"
   );
+  const { runAiTurn } = await import("./lib/ai-observability.js");
   setTimeout(() => {
-    runCommunityBotDailyPublicPost()
+    runAiTurn(() => runCommunityBotDailyPublicPost())
       .then((result) => {
         if (result.ok) {
           console.log(
@@ -81,7 +87,7 @@ if (process.env.DISABLE_COMMUNITY_BOT_DAILY !== "1") {
       });
     // 24 h cadence for the lifetime of the process (boots are guarded above).
     setInterval(() => {
-      runCommunityBotDailyPublicPost().catch(() => {});
+      runAiTurn(() => runCommunityBotDailyPublicPost()).catch(() => {});
     }, 24 * 60 * 60 * 1000).unref();
   }, 15_000).unref();
 }
@@ -91,8 +97,11 @@ function gracefulShutdown(signal: string) {
   if (isShuttingDown) return;
   isShuttingDown = true;
   console.log(`[Lifecycle] Received ${signal}. Draining connections and shutting down gracefully...`);
+  posthogLog("info", "api server shutting down", { signal });
 
-  server.close((err) => {
+  server.close(async (err) => {
+    // Flush queued PostHog events; bounded, and never blocks the exit on failure.
+    await Promise.all([posthog?.shutdown(3000)?.catch(() => {}), shutdownPostHogLogs()]);
     if (err) {
       console.error("[Lifecycle] Error during server close:", err);
       process.exit(1);

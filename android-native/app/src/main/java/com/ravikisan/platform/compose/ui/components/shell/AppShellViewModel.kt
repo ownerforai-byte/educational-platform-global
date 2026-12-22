@@ -57,6 +57,12 @@ class AppShellViewModel @Inject constructor(
     @Volatile
     private var lastProfileSyncAtMs: Long = 0L
 
+    suspend fun referralRewards(accountId: String): List<com.ravikisan.platform.compose.core.contract.ReferralReward> {
+        if (accountId != session.getUser()?.id) return emptyList()
+        val rewards = api.referralRewards().body()?.rewards.orEmpty()
+        return if (accountId == session.getUser()?.id) rewards else emptyList()
+    }
+
     init {
         identify()
     }

@@ -174,4 +174,75 @@ class FlashcardDeckViewModelTest {
         assertTrue(cards.first().front.contains("Momentum"))
         assertTrue(cards.first().back.contains("mass and velocity"))
     }
+
+    @Test
+    fun freePracticeRequeuesWithoutChangingSchedule() {
+        val storage = FakeSrsReviewStore()
+        val model = vm(srsStore = storage)
+        model.createDeck("Cells", "Biology", today = today)
+        model.addCardToActiveDeck("A", "1", today)
+        model.addCardToActiveDeck("B", "2", today)
+        model.startSession(ReviewMode.FREE, today = today)
+        val before = storage.raw
+        model.gradeActiveDeckCard(4, today)
+        assertEquals(2, model.state.value.session?.remaining)
+        for (quality in listOf(1, 4)) {
+            model.flipActiveDeckCard()
+            model.gradeActiveDeckCard(quality, today)
+        }
+        assertTrue(model.state.value.session!!.retry)
+        assertEquals("A", model.state.value.activeDeckCard?.front)
+        model.flipActiveDeckCard()
+        model.gradeActiveDeckCard(5, today)
+        assertTrue(model.state.value.session!!.complete)
+        assertEquals(3, model.state.value.session?.total)
+        assertEquals(before, storage.raw)
+        model.practiceAgain()
+        assertEquals(2, model.state.value.session?.remaining)
+    }
+
+    @Test
+    fun scheduledRetryDoesNotUndoLapseAndCramIsPractice() {
+        val storage = FakeSrsReviewStore()
+        val model = vm(srsStore = storage)
+        model.createDeck("Cells", "Biology", today = today)
+        model.addCardToActiveDeck("A", "1", today)
+        model.startSession(ReviewMode.DUE, today = today)
+        model.flipActiveDeckCard()
+        model.gradeActiveDeckCard(1, today)
+        val afterMiss = storage.raw
+        assertEquals(1, decodeSrsStore(afterMiss).values.single().lastQuality)
+        model.flipActiveDeckCard()
+        model.gradeActiveDeckCard(5, today)
+        assertEquals(afterMiss, storage.raw)
+        model.openDecksHub()
+        model.startSession(ReviewMode.DUE, today = today)
+        assertNull(model.state.value.session)
+        model.startSession(ReviewMode.CRAM, today = today)
+        model.flipActiveDeckCard()
+        model.gradeActiveDeckCard(4, today)
+        assertEquals(afterMiss, storage.raw)
+    }
+
+    @Test
+    fun chapterLevelUsesOnlyMatchingClassAndChapter() {
+        val chapter = ChapterSelection(11, "Cells", "Biology", "biology")
+        val cards = (1..4).map { FlashcardCard(it.toString(), "Q$it", "Answer", "") }
+        val deck = FlashcardDeck("deck", "Cells", cards = cards, chapterKey = chapter.key)
+        val reviews = flashcardDeckCardsAsSrs(deck).associate {
+            it.id to com.ravikisan.platform.compose.core.logic.SrsState(2.5, 6, 2, 0, today.toString(), 4)
+        }
+        assertEquals("hard", chapterPlan(chapter, listOf(deck), reviews).difficulty)
+        assertEquals("easy", chapterPlan(chapter.copy(grade = 12), listOf(deck), reviews).difficulty)
+        val missed = reviews.mapValues { it.value.copy(lastQuality = 1) }
+        assertTrue(chapterPlan(chapter, listOf(deck), missed).instructions.contains("Q1"))
+    }
+
+    @Test
+    fun userRoleIsAlwaysPresentInHistoryPayload() {
+        val dto = com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto(content = "Hello")
+        val raw = kotlinx.serialization.json.Json.encodeToString(
+            com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto.serializer(), dto)
+        assertTrue(raw.contains("\"role\":\"user\""))
+    }
 }

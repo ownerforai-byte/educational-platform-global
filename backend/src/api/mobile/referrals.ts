@@ -3,6 +3,7 @@ import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { serverError } from "../../middleware/error-handler";
 import {
   countReferralsForUser,
+  indexReferralCode,
   formatReferralCode,
   listReferralsForUser,
   referralCodeWithDevice,
@@ -38,6 +39,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       });
       return;
     }
+    await indexReferralCode(user.id, user.email!);
     if (device.all.length > 0) {
       await Promise.all(device.all.map((id) => bindReferralDevice(id, user.id)));
     }

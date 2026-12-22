@@ -1,5 +1,5 @@
 import { Router, Request, Response, NextFunction } from "express";
-import { serverError } from "../../middleware/error-handler";
+import { AppError, serverError } from "../../middleware/error-handler";
 import { createAIService, type AIChatMessage } from "../../ai/service";
 import { getWorkLaneProvider } from "../../ai/config";
 import { ANSWER_GUIDE_RULES } from "../../ai/answer-guide";
@@ -18,7 +18,8 @@ import {
 } from "../../utils/guestQuota";
 import { signInForMoreAiSparkMessage } from "../../utils/aiSparkCopy";
 import { getClientIp } from "../../utils/clientIp";
-import { issueQuizAttempt } from "./quiz-attempt.service";
+import { issueQuizAttempt, quizQuestionSchema } from "./quiz-attempt.service";
+import { captureEvent, runAsPostHogUser } from "../../lib/posthog.js";
 
 const router = Router();
 
@@ -50,7 +51,7 @@ export async function authOrGuestQuota(req: Request, res: Response, next: NextFu
     const user = await getUserFromRequest(req);
     if (user) {
       (req as AuthedRequest).user = user;
-      next();
+      runAsPostHogUser(user.id, () => next());
       return;
     }
 
@@ -78,8 +79,10 @@ export async function authOrGuestQuota(req: Request, res: Response, next: NextFu
     (req as GuestGateRequest).guestSlot = { ip, deviceId, remaining: slot.remaining };
     // Any failure response means no questions were delivered → give the
     // guest's slot back (best-effort) so a broken attempt never burns it.
-    res.on("finish", () => {
-      if (res.statusCode >= 400) rollbackGuestSlot(ip, deviceId).catch(() => {});
+    res.once("close", () => {
+      if (!res.writableEnded || res.statusCode >= 400 || res.locals.generationFailed) {
+        rollbackGuestSlot(ip, deviceId).catch(() => {});
+      }
     });
     next();
   } catch (err) {
@@ -320,6 +323,84 @@ export function extractJsonObject(text: string): string | null {
   return null;
 }
 
+/** Accept common model envelopes, but never infer a missing choice answer. */
+export function parseGeneratedItems(raw: string, format: QuizFormat): GeneratedQuestion[] {
+  const text = raw.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const arrayStart = text.indexOf("[");
+  const arrayEnd = text.lastIndexOf("]");
+  const candidates = [text, extractJsonObject(text)];
+  if (arrayStart >= 0 && arrayEnd > arrayStart && (text.indexOf("{") < 0 || arrayStart < text.indexOf("{"))) {
+    candidates.splice(1, 0, text.slice(arrayStart, arrayEnd + 1));
+  }
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    let data;
+    try { data = JSON.parse(candidate); } catch { continue; }
+    const rows = Array.isArray(data) ? data : data?.questions ?? data?.flashcards ?? data?.cards;
+    if (!Array.isArray(rows)) continue;
+    const items: GeneratedQuestion[] = [];
+    for (const row of rows) {
+      if (!row || typeof row !== "object") continue;
+      const prompt = row.prompt ?? row.question ?? row.front;
+      if (typeof prompt !== "string" || !prompt.trim()) continue;
+      const q = { ...row, prompt };
+      if (format === "short-answer" || format === "long-answer") {
+        const answer = [row.modelAnswer, row.answer, row.back, row.explanation]
+          .find(value => typeof value === "string" && value.trim());
+        if (!answer) continue;
+        q.modelAnswer = answer;
+      }
+      if (format === "fill-blank") {
+        const answers = Array.isArray(row.acceptedAnswers) ? row.acceptedAnswers : [row.answer];
+        q.acceptedAnswers = answers.filter((answer: unknown) => typeof answer === "string" && answer.trim());
+        if (!q.acceptedAnswers.length) continue;
+      }
+      if (format === "mcq" || format === "true-false") {
+        const options = format === "mcq" ? row.options : ["True", "False"];
+        if (!Array.isArray(options) || options.length < 2 ||
+            options.some(o => typeof o !== "string" || !o.trim())) continue;
+        const index = typeof row.correctIndex === "string" && /^[0-3]$/.test(row.correctIndex)
+          ? Number(row.correctIndex) : row.correctIndex;
+        if (!Number.isInteger(index) || index < 0 || index >= Math.min(options.length, 4)) continue;
+        q.correctIndex = index;
+      }
+      items.push(q);
+    }
+    if (items.length) return items;
+  }
+  return [];
+}
+
+/** Only counts leave the API before the final verified snapshot. */
+export async function collectQuestionStream(
+  chunks: AsyncIterable<string>, format: QuizFormat, limit: number,
+  onReady: (count: number) => void, cancelled: () => boolean,
+): Promise<string> {
+  let text = "";
+  let cursor = 0;
+  let inArray = false;
+  let ready = 0;
+  for await (const delta of chunks) {
+    if (cancelled()) break;
+    text += delta;
+    if (!inArray) {
+      const match = /(?:"(?:questions|flashcards|cards)"\s*:\s*|^\s*)\[/.exec(text);
+      if (!match) continue;
+      cursor = match.index + match[0].length;
+      inArray = true;
+    }
+    while (ready < limit) {
+      const start = text.indexOf("{", cursor);
+      if (start < 0) break;
+      const item = extractJsonObject(text.slice(start));
+      if (!item) break;
+      cursor = start + item.length;
+      if (parseGeneratedItems("[" + item + "]", format).length) onReady(++ready);
+    }
+  }
+  return text;
+}
+
 interface GenerateQuestionsResponse {
   questions: GeneratedQuestion[];
   topic?: string;
@@ -372,6 +453,12 @@ router.post(
         return;
       }
 
+      if (typeof subjectSlug !== "string" || typeof classSlug !== "string" ||
+          (topic != null && typeof topic !== "string") || !Number.isInteger(count)) {
+        res.status(400).json({ error: "Invalid quiz settings." });
+        return;
+      }
+      const flashcards = req.body.purpose === "flashcards" && format === "short-answer";
       const requestedCount = Math.min(Math.max(count, 1), 20);
       const aiService = getService();
 
@@ -379,58 +466,60 @@ router.post(
       let availableTopics: string[] = [];
       let keyTermsContext = ""; // Extract key vocabulary for each topic
 
-      try {
-        // Step 1: get subject to confirm it exists
-        const subjRes = await supabaseAdmin
-          .from("subjects")
-          .select("id, slug, name, description")
-          .eq("slug", subjectSlug)
-          .eq("is_active", true)
-          .single();
-        const subj = subjRes.data as DbSubject | null;
+      if (!flashcards || !topic) {
+        try {
+          // Step 1: get subject to confirm it exists
+          const subjRes = await supabaseAdmin
+            .from("subjects")
+            .select("id, slug, name, description")
+            .eq("slug", subjectSlug)
+            .eq("is_active", true)
+            .single();
+          const subj = subjRes.data as DbSubject | null;
 
-        // Step 2: get all chapters for this subject
-        const chRes = await supabaseAdmin
-          .from("chapters")
-          .select("id, slug, title, description")
-          .eq("subject_id", subj?.id ?? "")
-          .eq("is_active", true);
-        const chaptersList = (chRes.data ?? []) as DbChapter[];
-
-        // Step 3 (perf 2026-09-25): one batched topics query instead of one
-        // query per chapter (N+1 → 3 queries total for any subject size).
-        const chapterIds = chaptersList.map((c) => c.id);
-        let topicsList: DbTopic[] = [];
-        if (chapterIds.length > 0) {
-          const tpRes = await supabaseAdmin
-            .from("topics")
+          // Step 2: get all chapters for this subject
+          const chRes = await supabaseAdmin
+            .from("chapters")
             .select("id, slug, title, description")
-            .in("chapter_id", chapterIds)
+            .eq("subject_id", subj?.id ?? "")
             .eq("is_active", true);
-          topicsList = (tpRes.data ?? []) as DbTopic[];
-        }
+          const chaptersList = (chRes.data ?? []) as DbChapter[];
 
-        keyTermsContext = "Key terms and vocabulary by topic (for question generation):\n";
+          // Step 3 (perf 2026-09-25): one batched topics query instead of one
+          // query per chapter (N+1 → 3 queries total for any subject size).
+          const chapterIds = chaptersList.map((c) => c.id);
+          let topicsList: DbTopic[] = [];
+          if (chapterIds.length > 0) {
+            const tpRes = await supabaseAdmin
+              .from("topics")
+              .select("id, slug, title, description")
+              .in("chapter_id", chapterIds)
+              .eq("is_active", true);
+            topicsList = (tpRes.data ?? []) as DbTopic[];
+          }
 
-        for (const tp of topicsList) {
-            availableTopics.push(tp.title);
+          keyTermsContext = "Key terms and vocabulary by topic (for question generation):\n";
 
-            // Build key terms context: combine topic title and description into searchable terms
-            if (tp.description) {
-              const terms = tp.description
-                .split(/[,\s]+/)
-                .filter((w) => w.length > 3)
-                .map((w) => w.replace(/[^a-zA-Z0-9]/g, ""))
-                .slice(0, 15)
-                .join(", ");
-              if (terms) {
-                keyTermsContext += `\n📌 ${tp.title}: ${terms}`;
+          for (const tp of topicsList) {
+              availableTopics.push(tp.title);
+
+              // Build key terms context: combine topic title and description into searchable terms
+              if (tp.description) {
+                const terms = tp.description
+                  .split(/[,\s]+/)
+                  .filter((w) => w.length > 3)
+                  .map((w) => w.replace(/[^a-zA-Z0-9]/g, ""))
+                  .slice(0, 15)
+                  .join(", ");
+                if (terms) {
+                  keyTermsContext += `\n📌 ${tp.title}: ${terms}`;
+                }
               }
             }
-          }
-      } catch (dbErr) {
-        console.warn("DB fetch failed for generate-questions context:", dbErr);
-        // Continue without DB context — AI will use general knowledge
+        } catch (dbErr) {
+          console.warn("DB fetch failed for generate-questions context:", dbErr);
+          // Continue without DB context — AI will use general knowledge
+        }
       }
 
       // If Supabase has no data, fall back to a hard-coded NEB syllabus hint
@@ -483,7 +572,7 @@ router.post(
 - Type E: Problem-solving (Given..., find...)
 - Type F: True/False with reasoning
 
-Randomly mix these types. Do NOT use the same style twice in a row.
+For intermediate and hard sets, open with a realistic case that describes observations and asks the student to infer or classify something. Use plausible distractors based on misconceptions, with similar length and specificity to the correct answer. Then vary the styles and increase the reasoning required.
 
 OUTPUT FORMAT — Return ONLY valid JSON, no markdown:
 {
@@ -507,6 +596,7 @@ OUTPUT FORMAT — Return ONLY valid JSON, no markdown:
 
 RULES:
 - 4 options per question, correctIndex is 0-based
+- At intermediate and hard levels use concrete observations or experiments. Ask the learner to classify, infer or explain using the evidence. Give four plausible, parallel answers and explain the decisive evidence in the correct answer. Order questions from basic recognition to multi-step reasoning.
 - Each question MUST have one, and only one, definitively correct answer (no ambiguity).
 - Output a per-option analysis: an \`optionAnalysis\` object keyed by the letter of each option (\`A\`..\`D\`, same order as \`options\`). For the correct option, give a one-clause reason it is 100% right. For every wrong option, give a one-clause reason it is wrong (what misconception or fact it gets wrong). If a separate overall \`explanation\` is also provided, the per-option lines must still each carry a real reason — do not just repeat the explanation.
 - **DENSE, SHORT STEMS (core style rule)**: pack 2–3 DISTINCT details of the topic into every question — e.g. a condition + a data point + the relationship being tested, or a term + a context + its consequence. One question = several linked ideas about the concept, never a bare single fact.
@@ -520,9 +610,11 @@ RULES:
 
       // Owner 2026-10-27: every AI surface — including question generation —
       // follows the ANSWER GUIDE (valid by a human, natural, full of idea).
-      const user = await getUserFromRequest(req);
+      const user = (req as Partial<AuthedRequest>).user ?? null;
       const tier = aiSparkTierFor(user);
-      const systemPrompt = `${systemPromptBody}\n\n${ANSWER_GUIDE_RULES}\n\n${answerTierRules(tier)}`;
+      const systemPrompt = flashcards
+        ? "Create accurate study flashcards for the selected class and chapter. Order them from foundations through application. Return only JSON with a questions array. Each item needs a concise prompt and self-contained modelAnswer. Use plain text and escape JSON strings."
+        : `${systemPromptBody}\n\n${ANSWER_GUIDE_RULES}\n\n${answerTierRules(tier)}\nReturn only the specified JSON object, without any surrounding text.`;
 
       const userPrompt =
         format === "mcq"
@@ -573,41 +665,25 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
 
       // Quiz generation owns the Cerebras lane (one key per work type — owner
       // 2026-10-25), with the ordered chain as fallback when it is unconfigured.
-      const rawResponse = await aiService.chat(
-        getWorkLaneProvider("quiz-generate"),
-        messages
-      );
-
-      // Parse JSON from potential markdown-wrapped / prose-wrapped replies.
-      // Brace-balanced extraction survives ``` fences, leading chatter and
-      // extra braces inside explanation strings (the old greedy match broke
-      // on those and surfaced as "AI returned invalid question format").
-      const jsonStr = extractJsonObject(rawResponse);
-
-      let parsed: { questions: GeneratedQuestion[] } | null = null;
-      if (jsonStr) {
-        try {
-          parsed = JSON.parse(jsonStr);
-        } catch {
-          parsed = null;
+      const provider = getWorkLaneProvider("quiz-generate");
+      const prompt = flashcards ? [
+        messages[0]!,
+        { role: "user" as const, content: `Create ${requestedCount} cards for ${classSlug}, ${subjectSlug}, starting at ${difficulty}. ${topicContext}` },
+      ] : messages;
+      const streaming = req.query.progress === "1" && req.get("accept")?.includes("text/event-stream");
+      const generate = async (input: AIChatMessage[], offset = 0) => {
+        if (!streaming) return aiService.chat(provider, input);
+        if (!res.headersSent) {
+          res.set("Content-Type", "text/event-stream; charset=utf-8");
+          res.set("Cache-Control", "private, no-store, no-transform");
+          res.set("X-Accel-Buffering", "no");
         }
-      }
-
-      if (!parsed) {
-        res.status(502).json({
-          error: "Veer returned invalid question format",
-          raw: rawResponse.slice(0, 500),
-        });
-        return;
-      }
-
-      if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) {
-        res.status(502).json({ error: "Veer returned no questions", raw: rawResponse.slice(0, 500) });
-        return;
-      }
-
-      // Validate and normalise each question — shape depends on the format.
-      const questions: GeneratedQuestion[] = parsed.questions
+        const progress = (ready: number) => res.write("data: " + JSON.stringify({ ready }) + "\n\n");
+        progress(offset);
+        return collectQuestionStream(aiService.chatStream(provider, input), format, requestedCount - offset,
+          n => progress(offset + n), () => res.destroyed);
+      };
+      const normalize = (raw: string): GeneratedQuestion[] => parseGeneratedItems(raw, format)
         .filter((q) =>
           q &&
           typeof q.prompt === "string" &&
@@ -622,10 +698,10 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
         .map((q) => {
           const base = {
             prompt: q.prompt.trim(),
-            difficulty: (q.difficulty as GeneratedQuestion["difficulty"]) ?? difficulty,
-            subject: (q.subject as string) ?? subjectSlug,
-            topic: (q.topic as string) ?? topic ?? "General",
-            explanation: (q.explanation as string) ?? "",
+            difficulty: ["easy", "intermediate", "hard"].includes(q.difficulty) ? q.difficulty : difficulty,
+            subject: (typeof q.subject === "string" ? q.subject : subjectSlug).slice(0, 200),
+            topic: (typeof q.topic === "string" ? q.topic : topic ?? "General").slice(0, 400),
+            explanation: typeof q.explanation === "string" ? q.explanation.slice(0, 10000) : "",
             format,
           };
 
@@ -637,7 +713,9 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
                 : [],
               correctIndex: Math.min(3, Math.max(0, Number(q.correctIndex) || 0)),
               optionAnalysis:
-                (q.optionAnalysis as Record<string, string> | undefined) ?? undefined,
+                q.optionAnalysis ? Object.fromEntries(Object.entries(q.optionAnalysis)
+                  .filter(([key, val]) => /^[A-D]$/.test(key) && typeof val === "string")
+                  .map(([key, val]) => [key, val.slice(0, 600)])) : undefined,
             };
           }
 
@@ -647,7 +725,9 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
               options: ["True", "False"],
               correctIndex: Number(q.correctIndex) === 1 ? 1 : 0,
               optionAnalysis:
-                (q.optionAnalysis as Record<string, string> | undefined) ?? undefined,
+                q.optionAnalysis ? Object.fromEntries(Object.entries(q.optionAnalysis)
+                  .filter(([key, val]) => /^[A-D]$/.test(key) && typeof val === "string")
+                  .map(([key, val]) => [key, val.slice(0, 600)])) : undefined,
             };
           }
 
@@ -681,16 +761,32 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
                 ? 10
                 : 5,
           };
+        }).flatMap(question => {
+          const parsed = quizQuestionSchema.safeParse(question);
+          return parsed.success ? [parsed.data] : [];
         });
 
-      // Nothing usable survived validation → same 502 contract as before.
+      const questions = normalize(await generate(prompt));
+      if (res.destroyed) return;
+      if (!questions.length || (streaming && questions.length < requestedCount)) {
+        const missing = requestedCount - questions.length;
+        const existing = questions.map(q => q.prompt);
+        const more = normalize(await generate([
+          ...prompt,
+          { role: "user", content: `Return exactly ${missing} additional questions with answers as strict JSON in a questions array. Keep items concise. Avoid repeating these prompts: ${JSON.stringify(existing).slice(0, 3000)}` },
+        ], questions.length));
+        if (res.destroyed) return;
+        questions.push(...more.filter(q => !existing.includes(q.prompt)).slice(0, missing));
+      }
+      if (streaming && questions.length > 0 && questions.length < requestedCount) {
+        throw new AppError("The set was incomplete. Retry with fewer questions.", 502, "INCOMPLETE_QUIZ");
+      }
       if (questions.length === 0) {
-        res.status(502).json({ error: "Veer returned no questions", raw: rawResponse.slice(0, 500) });
-        return;
+        throw new AppError("No usable questions returned. Try a shorter topic or fewer questions.", 502, "EMPTY_QUIZ");
       }
 
       const guestSlot = (req as GuestGateRequest).guestSlot;
-      const attempt = user
+      const attempt = user && !flashcards
         ? await issueQuizAttempt({
             userId: user.id,
             metadata: {
@@ -705,7 +801,19 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
           })
         : null;
 
-      res.json({
+      await captureEvent({
+        event: "ai_questions_generated",
+        properties: {
+          class_slug: classSlug,
+          subject_slug: subjectSlug,
+          difficulty,
+          format,
+          question_count: questions.length,
+          is_guest: !user,
+        },
+      });
+
+      const result = {
         questions,
         topic: topic ?? undefined,
         ...(attempt ? { attemptId: attempt.attemptId, expiresAt: attempt.expiresAt } : {}),
@@ -714,10 +822,24 @@ ${keyTermsContext ? `KEY TERMS FROM SYLLABUS:\n${keyTermsContext}` : "Use standa
         ...(guestSlot
           ? { remaining: guestSlot.remaining, limit: GUEST_DAILY_LIMIT }
           : {}),
-      } satisfies GenerateQuestionsResponse);
-    } catch (err: any) {
-      console.error("AI generate-questions error:", err);
-      serverError(res, err);
+      } satisfies GenerateQuestionsResponse;
+      if (streaming) res.end("data: " + JSON.stringify(result) + "\n\n");
+      else res.json(result);
+    } catch (err: unknown) {
+      if (res.destroyed) return;
+      const failure = err instanceof AppError && err.code === "ATTEMPT_UNAVAILABLE"
+        ? { status: 503, error: "Quiz storage is unavailable. Please retry in a moment." }
+        : err instanceof AppError && (err.code === "EMPTY_QUIZ" || err.code === "INCOMPLETE_QUIZ")
+          ? { status: 502, error: err.message }
+          : { status: 502, error: "Question generation is unavailable. Please retry in a moment." };
+      if (res.headersSent) {
+        res.locals.generationFailed = true;
+        res.end("data: " + JSON.stringify(failure) + "\n\n");
+      } else if (err instanceof AppError) {
+        res.status(failure.status).json(failure);
+      } else {
+        serverError(res, err, "generate-questions", failure.error);
+      }
     }
   }
 );

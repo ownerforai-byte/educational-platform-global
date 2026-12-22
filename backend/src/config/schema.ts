@@ -61,10 +61,20 @@ export const backendEnvSchema = z.object({
   REDIS_URL: optionalString,
   CACHE_REDIS_TTL_SECONDS: optionalString,
 
-  // RAG embeddings (pgvector). Server-only; never exposed to the frontend.
-  OPENAI_API_KEY: optionalString,
+  // RAG embeddings (pgvector via Voyage AI). Server-only; never exposed to the frontend.
+  VOYAGE_API_KEY: optionalString,
+  VOYAGE_API_URL: optionalUrl,
+  NVIDIA_API_KEY: optionalString,
+  NVIDIA_API_URL: optionalUrl,
+  NVIDIA_MODEL: optionalString,
   EMBEDDING_MODEL: optionalString,
+  EMBEDDING_QUERY_MODEL: optionalString,
   RAG_VECTOR_ENABLED: truthy.optional(),
+  AGNES_MODEL: optionalString,
+  AGNES_API_URL: optionalUrl,
+  GEMINI_API_KEY: optionalString,
+  GEMINI_API_URL: optionalUrl,
+  GEMINI_MODEL: optionalString,
 
   // Observability.
   LOG_LEVEL: optionalString,
@@ -73,6 +83,8 @@ export const backendEnvSchema = z.object({
   OTEL_SERVICE_NAME: optionalString,
 
   SENTRY_DSN: optionalString,
+  POSTHOG_PROJECT_TOKEN: optionalString,
+  POSTHOG_HOST: optionalString,
   JOURNAL_LOCK_HOURS: optionalString,
   PERIODIC_TABLE_PRO_PASSWORD: optionalString,
   ROUTE_DEBUG: optionalString,

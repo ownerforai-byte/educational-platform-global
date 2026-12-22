@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.core.logic
 import java.time.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -36,6 +37,8 @@ data class SrsState(
     val lapses: Int,
     /** ISO date (YYYY-MM-DD) the card is next due. */
     val due: String,
+    /** Optional for pre-existing SM-2 records. */
+    val lastQuality: Int? = null,
 )
 
 /** Self-grade 0-5 as in SM-2; < 3 is a lapse. */
@@ -144,6 +147,7 @@ fun normalizeStore(raw: String?): Map<String, SrsState> {
             reps = entry.jsonNumber("reps").toInt(),
             lapses = entry.jsonNumber("lapses").toInt(),
             due = entry.getValue("due").jsonPrimitive.content,
+            lastQuality = (entry["lastQuality"] as? JsonPrimitive)?.content?.toIntOrNull()?.takeIf { it in 0..5 },
         )
     }
     return out

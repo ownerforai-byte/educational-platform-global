@@ -474,6 +474,7 @@ export interface GeneratedQuestion {
 }
 
 export interface GenerateQuestionsRequest {
+  purpose?: "flashcards";
   classSlug: string;
   subjectSlug: string;
   topic?: string;

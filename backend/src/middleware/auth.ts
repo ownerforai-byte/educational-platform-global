@@ -10,6 +10,7 @@ import {
   getProfileFullName,
   getProfilePlanRow,
 } from "../db/repositories/user.repository.js";
+import { runAsPostHogUser } from "../lib/posthog.js";
 import {
   USER_ROLES,
   normalizeRole,
@@ -484,7 +485,7 @@ export async function requireAuth(
       return;
     }
     (req as AuthedRequest).user = user;
-    next();
+    runAsPostHogUser(user.id, () => next());
   } catch (err) {
     console.error("[Auth] requireAuth caught exception:", err);
     res.status(401).json({ error: "Unauthorized" });

@@ -136,6 +136,18 @@ data class ReferralEntry(
 )
 
 @Serializable
+data class ReferralReward(
+    val id: String,
+    val role: String,
+    val senderEmail: String,
+    val receiverEmail: String,
+    val reward: Int,
+)
+
+@Serializable
+data class ReferralRewardsResponse(val rewards: List<ReferralReward>)
+
+@Serializable
 data class ReferralsResponse(val ok: Boolean, val data: ReferralsData)
 
 @Serializable

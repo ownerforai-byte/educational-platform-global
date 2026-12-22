@@ -32,6 +32,9 @@ import com.ravikisan.platform.compose.ui.screens.studyplan.goalSubjectsFrom
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.GoalsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,6 +43,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import java.time.Instant
@@ -69,6 +74,7 @@ data class SrsUiState(
     // Upgraded Flashcard Decks Hub & AI Generator
     val screenMode: String = "decks", // "decks" | "generator" | "deck_study" | "subject_bank"
     val decks: List<FlashcardDeck> = emptyList(),
+    val session: FlashcardSession? = null,
     val activeDeckId: String? = null,
     val activeDeckCard: SrsCard? = null,
     val activeDeckDueCount: Int = 0,
@@ -78,14 +84,18 @@ data class SrsUiState(
     val showAddCardSheet: Boolean = false,
     // Generator state
     val generatorNotes: String = "",
+    val selectedChapter: ChapterSelection? = null,
     val generatorSubject: String = "General",
     val generatorCount: Int = 10,
     val generatorCustomizeExpanded: Boolean = false,
     val generating: Boolean = false,
+    val readyCards: Int = 0,
     val generatorError: String? = null,
     // Picker sources: Triple(title, subjectOrMeta, bodyText)
     val chapterOptions: List<Triple<String, String, String>> = emptyList(),
     val chaptersLoading: Boolean = false,
+    val chapterClass: Int = 11,
+    val chapterLoadFailed: Boolean = false,
     val downloadedSources: List<Triple<String, String, String>> = emptyList(),
     val notice: String? = null,
     /** Snapshot of SM-2 states so deck rows display live due/new badges. */
@@ -192,6 +202,7 @@ class SrsViewModel private constructor(
     private val _state = MutableStateFlow(SrsUiState())
     val state: StateFlow<SrsUiState> = _state.asStateFlow()
 
+    private val reviewWriteLock = Mutex()
     private var reviewStore: Map<String, SrsState> = emptyMap()
     private var deck: List<SrsCard> = emptyList()
 
@@ -256,9 +267,7 @@ class SrsViewModel private constructor(
         reviewStore = reviewStore + (current.id to sm2(reviewStore[current.id], quality, isoDay(today)))
         recompute(today, bankWasEmpty = deck.isEmpty(), justGraded = true)
         appContextOpt?.let { StudyActivityTracker.recordFlashcardReview(it, sessionStoreOpt?.getUser()?.id, 1) }
-        scope.launch {
-            store.writeRaw(encodeSrsStore(reviewStore))
-        }
+        saveSchedule()
     }
 
     private fun recompute(today: LocalDate, bankWasEmpty: Boolean, justGraded: Boolean = false) {
@@ -328,7 +337,10 @@ class SrsViewModel private constructor(
     fun openDecksHub() {
         _state.value = _state.value.copy(
             screenMode = "decks",
+            showAddCardSheet = false,
             activeDeckId = null,
+            session = null,
+            activeDeckCard = null,
             activeDeckRevealed = false,
             generatorError = null,
             notice = null,
@@ -368,12 +380,12 @@ class SrsViewModel private constructor(
     }
 
     fun clearNotice() {
-        _state.value = _state.value.copy(notice = null)
+        _state.value = _state.value.copy(notice = null, generatorError = null)
     }
 
     fun dueCountsFor(targetDeck: FlashcardDeck, today: LocalDate): Pair<Int, Int> {
         if (targetDeck.cards.isEmpty()) return 0 to 0
-        val q = dueQueue(flashcardDeckCardsAsSrs(targetDeck), reviewStore, isoDay(today))
+        val q = dueQueue(flashcardDeckCardsAsSrs(targetDeck), reviewStore, isoDay(today), newLimit = targetDeck.cards.size)
         return q.due.size to q.fresh.size
     }
 
@@ -480,49 +492,121 @@ class SrsViewModel private constructor(
     }
 
     fun revealActiveDeckCard() {
-        _state.value = _state.value.copy(activeDeckRevealed = true)
+        if (_state.value.activeDeckCard != null) _state.value = _state.value.copy(activeDeckRevealed = true)
+    }
+
+    fun flipActiveDeckCard() {
+        val ui = _state.value
+        if (ui.activeDeckCard != null) _state.value = ui.copy(activeDeckRevealed = !ui.activeDeckRevealed)
+    }
+
+    fun memoryPercent(deck: FlashcardDeck): Int =
+        estimateMemory(flashcardDeckCardsAsSrs(deck), reviewStore)
+
+    private fun hardCards(cards: List<SrsCard>) = cards.filter { reviewStore[it.id]?.needsPractice() == true }
+
+    fun hardCount(): Int = hardCards(_state.value.decks.flatMap(::flashcardDeckCardsAsSrs)).size
+
+    fun startSession(mode: ReviewMode, deckId: String? = null, today: LocalDate = LocalDate.now()) {
+        val decks = _state.value.decks.filter { deckId == null || it.id == deckId }
+        val all = decks.flatMap(::flashcardDeckCardsAsSrs)
+        val queue = dueQueue(all, reviewStore, isoDay(today), newLimit = all.size)
+        val cards = when (mode) {
+            ReviewMode.DUE -> queue.due + queue.fresh
+            ReviewMode.FREE -> all
+            ReviewMode.CRAM -> hardCards(all)
+        }
+        if (cards.isEmpty()) {
+            _state.value = _state.value.copy(notice = when (mode) {
+                ReviewMode.DUE -> "No cards are due right now. Try free practice or cram hard cards."
+                ReviewMode.CRAM -> "No hard cards yet. Rate a card Again or Hard during review."
+                ReviewMode.FREE -> "Add a card to practice."
+            })
+            return
+        }
+        showSession(FlashcardSession(mode, cards), deckId, queue)
+    }
+
+    private fun showSession(session: FlashcardSession, deckId: String?, queue: DueQueue) {
+        _state.value = _state.value.copy(
+            screenMode = "deck_study",
+            session = session,
+            activeDeckId = deckId,
+            activeDeckDueCount = queue.due.size,
+            activeDeckFreshCount = queue.fresh.size,
+            activeDeckCard = session.current,
+            activeDeckRevealed = false,
+            reviewSnapshot = reviewStore,
+        )
+    }
+
+    fun practiceAgain() {
+        val ui = _state.value
+        val previous = ui.session ?: return
+        // Replay the original selection, including a multi-deck or hard-only selection.
+        val replay = FlashcardSession(ReviewMode.FREE, previous.cards)
+        showSession(replay, ui.activeDeckId, dueQueue(replay.cards, reviewStore, isoDay(LocalDate.now()), replay.cards.size))
     }
 
     fun gradeActiveDeckCard(quality: Int, today: LocalDate = LocalDate.now()) {
-        val current = _state.value.activeDeckCard ?: return
-        val activeDeck = _state.value.activeDeck ?: return
-        reviewStore = reviewStore + (current.id to sm2(reviewStore[current.id], quality, isoDay(today)))
-        recomputeActiveDeck(activeDeck, today, justGraded = true)
+        val ui = _state.value
+        val session = ui.session ?: return
+        val current = session.current ?: return
+        if (!ui.activeDeckRevealed || quality !in 0..5) return
+        val scheduled = session.mode == ReviewMode.DUE && !session.retry
+        val fresh = current.id !in reviewStore
+        if (scheduled) {
+            val updated = sm2(reviewStore[current.id], quality, isoDay(today)).copy(lastQuality = quality)
+            reviewStore = reviewStore + (current.id to updated)
+        }
+        val next = session.advance(again = quality < 3)
+        _state.value = ui.copy(
+            session = next,
+            activeDeckCard = next.current,
+            activeDeckRevealed = false,
+            activeDeckDueCount = ui.activeDeckDueCount - if (scheduled && !fresh) 1 else 0,
+            activeDeckFreshCount = ui.activeDeckFreshCount - if (scheduled && fresh) 1 else 0,
+            reviewSnapshot = reviewStore,
+        )
+        if (scheduled) saveSchedule()
         appContextOpt?.let { StudyActivityTracker.recordFlashcardReview(it, sessionStoreOpt?.getUser()?.id, 1) }
+    }
+
+    private fun saveSchedule() {
         scope.launch {
-            store.writeRaw(encodeSrsStore(reviewStore))
+            reviewWriteLock.withLock {
+                if (!store.writeRaw(encodeSrsStore(reviewStore))) {
+                    _state.value = _state.value.copy(notice = "Could not save your review schedule on this device.")
+                }
+            }
         }
     }
 
-    private fun recomputeActiveDeck(
-        targetDeck: FlashcardDeck,
-        today: LocalDate,
-        justGraded: Boolean = false,
-    ) {
-        val srsCards = flashcardDeckCardsAsSrs(targetDeck)
-        val queue = if (srsCards.isEmpty()) {
-            DueQueue(emptyList(), emptyList())
-        } else {
-            dueQueue(srsCards, reviewStore, isoDay(today))
+    private fun recomputeActiveDeck(targetDeck: FlashcardDeck, today: LocalDate) {
+        val cards = flashcardDeckCardsAsSrs(targetDeck)
+        val queue = dueQueue(cards, reviewStore, isoDay(today), newLimit = cards.size)
+        val scheduled = queue.due + queue.fresh
+        if (cards.isEmpty()) {
+            _state.value = _state.value.copy(
+                session = null, activeDeckCard = null, activeDeckRevealed = false,
+                activeDeckDueCount = 0, activeDeckFreshCount = 0,
+            )
+            return
         }
-        val next = queue.due.firstOrNull() ?: queue.fresh.firstOrNull()
-        _state.value = _state.value.copy(
-            activeDeckDueCount = queue.due.size,
-            activeDeckFreshCount = queue.fresh.size,
-            activeDeckCard = next,
-            activeDeckRevealed = if (justGraded) false else _state.value.activeDeckRevealed,
-            reviewSnapshot = reviewStore,
-        )
+        val session = if (scheduled.isEmpty()) FlashcardSession(ReviewMode.FREE, cards)
+            else FlashcardSession(ReviewMode.DUE, scheduled)
+        showSession(session, targetDeck.id, queue)
     }
 
     // ── AI Flashcard Generator ────────────────────────────────────────────
 
     fun updateGeneratorNotes(text: String) {
-        _state.value = _state.value.copy(generatorNotes = text, generatorError = null)
+        _state.value = _state.value.copy(generatorNotes = text, generatorError = null,
+            selectedChapter = _state.value.selectedChapter?.takeIf { text.contains(it.title, ignoreCase = true) })
     }
 
     fun selectGeneratorSubject(subject: String) {
-        _state.value = _state.value.copy(generatorSubject = subject)
+        _state.value = _state.value.copy(generatorSubject = subject, selectedChapter = _state.value.selectedChapter?.takeIf { it.subject == subject })
     }
 
     fun selectGeneratorCount(count: Int) {
@@ -533,45 +617,56 @@ class SrsViewModel private constructor(
         _state.value = _state.value.copy(generatorCustomizeExpanded = !_state.value.generatorCustomizeExpanded)
     }
 
-    fun loadChapterOptions(classSlug: String = "class-11-notes", subjectSlug: String? = null) {
-        _state.value = _state.value.copy(chaptersLoading = true)
-        scope.launch {
-            val subjectKey = subjectSlug ?: flashcardSubjectSlug(_state.value.generatorSubject)
-            val options = mutableListOf<Triple<String, String, String>>()
-            val subjectsToLoad = if (subjectSlug != null) {
-                listOf(subjectSlug)
-            } else {
-                listOf(subjectKey, "physics", "chemistry", "biology", "mathematics").distinct().take(3)
+    private val chapterSlugs = mutableMapOf<String, String>()
+    private var chapterJob: kotlinx.coroutines.Job? = null
+
+    fun loadChapterOptions(grade: Int = _state.value.chapterClass) {
+        chapterJob?.cancel()
+        _state.value = _state.value.copy(
+            chapterClass = grade, chapterOptions = emptyList(), chaptersLoading = true, chapterLoadFailed = false,
+        )
+        chapterJob = scope.launch {
+            val classSlug = "class-$grade-notes"
+            val catalog = runCatching { syllabus.load() }.getOrNull()
+            ensureActive()
+            val payload = when (catalog) {
+                is SyllabusRepository.Result.Fresh -> catalog.payload
+                is SyllabusRepository.Result.Cached -> catalog.payload
+                else -> null
             }
-            for (slug in subjectsToLoad) {
-                val res = runCatching { syllabus.loadUnits(slug, classSlug) }.getOrNull()
-                val units = when (res) {
-                    is SyllabusRepository.Result.Fresh -> (res.payload as? SyllabusRepository.Payload.Units)?.units.orEmpty()
-                    is SyllabusRepository.Result.Cached -> (res.payload as? SyllabusRepository.Payload.Units)?.units.orEmpty()
-                    else -> emptyList()
-                }
-                val label = slug.replace("-", " ").replaceFirstChar { it.uppercase() }
-                units.forEach { u ->
-                    val topicsList = u.topics.joinToString(", ") { it.title }
-                    val classLabel = classSlug.replace("-notes", "").replace("-", " ").replaceFirstChar { it.uppercase() }
-                    options += Triple(
-                        u.title,
-                        label,
-                        buildString {
-                            append("Chapter: ${u.title} ($label, $classLabel)")
-                            if (topicsList.isNotBlank()) {
-                                append("\nTopics: $topicsList")
-                            } else {
-                                append("\nKey definitions, principles, formulas, derivations, and NEB exam questions for ${u.title}.")
+            val subjects = (payload as? SyllabusRepository.Payload.SyllabusTree)?.classes
+                ?.firstOrNull { it.slug == classSlug }?.subjects.orEmpty()
+            chapterSlugs.clear()
+            subjects.forEach { chapterSlugs[it.name] = it.slug }
+            var failed = subjects.isEmpty()
+            // Bound concurrent requests and publish each batch in curriculum order.
+            for (batch in subjects.chunked(3)) {
+                val results = batch.map { subject ->
+                    async {
+                        val result = runCatching { syllabus.loadUnits(subject.slug, classSlug) }.getOrNull()
+                        ensureActive()
+                        val data = when (result) {
+                            is SyllabusRepository.Result.Fresh -> result.payload
+                            is SyllabusRepository.Result.Cached -> result.payload
+                            else -> null
+                        }
+                        (data as? SyllabusRepository.Payload.Units)?.units?.map { unit ->
+                            val topics = unit.topics.joinToString(", ") { it.title }
+                            val body = buildString {
+                                append("Chapter: ${unit.title} (${subject.name}, Class $grade)")
+                                if (topics.isNotBlank()) append("\nTopics: $topics")
                             }
-                        },
-                    )
-                }
+                            Triple(unit.title, subject.name, body)
+                        }
+                    }
+                }.awaitAll()
+                ensureActive()
+                failed = failed || results.any { it == null }
+                _state.value = _state.value.copy(
+                    chapterOptions = _state.value.chapterOptions + results.filterNotNull().flatten(),
+                )
             }
-            _state.value = _state.value.copy(
-                chapterOptions = options,
-                chaptersLoading = false,
-            )
+            _state.value = _state.value.copy(chaptersLoading = false, chapterLoadFailed = failed)
         }
     }
 
@@ -611,34 +706,51 @@ class SrsViewModel private constructor(
 
     fun applyPickedSource(title: String, body: String, subjectHint: String? = null) {
         val matchedSubject = subjectHint?.let { hint ->
-            FLASHCARD_SUBJECTS.firstOrNull { it.equals(hint, ignoreCase = true) }
+            FLASHCARD_SUBJECTS.firstOrNull { it.equals(hint, ignoreCase = true) } ?: hint
         }
-        _state.value = _state.value.copy(
+        val ui = _state.value
+        val chapter = if (matchedSubject != null && ui.chapterOptions.contains(Triple(title, matchedSubject, body))) {
+            ChapterSelection(ui.chapterClass, title, matchedSubject,
+                chapterSlugs[matchedSubject] ?: flashcardSubjectSlug(matchedSubject))
+        } else null
+        _state.value = ui.copy(
+            selectedChapter = chapter,
             generatorNotes = body.trim().ifBlank { title.trim() },
             generatorSubject = matchedSubject ?: _state.value.generatorSubject,
             generatorError = null,
         )
     }
 
+    private var generationJob: kotlinx.coroutines.Job? = null
+
+    fun cancelGeneration() {
+        generationJob?.cancel()
+        _state.value = _state.value.copy(generating = false, readyCards = 0)
+    }
+
     fun generateFlashcardsWithAi(today: LocalDate = LocalDate.now()) {
         val s = _state.value
         val notes = s.generatorNotes.trim()
         if (notes.isEmpty() || s.generating) return
-        _state.value = s.copy(generating = true, generatorError = null, notice = null)
+        _state.value = s.copy(generating = true, readyCards = 0, generatorError = null, notice = null)
 
-        scope.launch {
+        generationJob = scope.launch {
             val nowIso = Instant.now().toString()
+            val chapter = s.selectedChapter
+            val plan = chapter?.let { chapterPlan(it, s.decks, s.reviewSnapshot) }
             val aiRepo = aiRepoOpt
             val aiResult = if (aiRepo != null) {
-                aiRepo.generateQuestions(
+                aiRepo.generateWithProgress(
                     GenerateQuestionsRequestDto(
-                        classSlug = "class-11-notes",
-                        subjectSlug = flashcardSubjectSlug(s.generatorSubject),
-                        topic = notes.take(1800),
-                        difficulty = "intermediate",
+                        classSlug = "class-${chapter?.grade ?: s.chapterClass}-notes",
+                        subjectSlug = chapter?.slug ?: flashcardSubjectSlug(s.generatorSubject),
+                        topic = listOfNotNull(plan?.instructions, notes).joinToString("\n").take(1800),
+                        difficulty = plan?.difficulty ?: "intermediate",
+                        purpose = "flashcards",
                         count = s.generatorCount,
                         format = "short-answer",
                     ),
+                    onReady = { count -> _state.value = _state.value.copy(readyCards = count) },
                 )
             } else {
                 Result.failure(IllegalStateException("AI service unavailable"))
@@ -647,8 +759,8 @@ class SrsViewModel private constructor(
             val aiCards = aiResult.getOrNull()?.questions?.mapNotNull { q ->
                 val front = q.prompt.trim()
                 val back = q.modelAnswer?.trim()?.ifBlank { null }
-                    ?: q.explanation.trim().ifBlank { "Review this concept in your notes." }
-                if (front.isBlank()) null
+                    ?: q.explanation.trim()
+                if (front.isBlank() || back.isBlank()) null
                 else FlashcardCard(
                     id = "fc-${UUID.randomUUID()}",
                     front = front,
@@ -659,13 +771,16 @@ class SrsViewModel private constructor(
 
             val (cards, source, notice) = when {
                 aiCards.isNotEmpty() -> Triple(aiCards, "ai", null)
-                notes.length >= 60 -> {
+                chapter == null && notes.length >= 60 -> {
                     val local = extractLocalFallbackCards(notes, s.generatorSubject, s.generatorCount, nowIso)
                     Triple(local, "offline_notes", "Generated offline from your notes.")
                 }
                 else -> {
-                    val errMsg = aiResult.exceptionOrNull()?.message?.takeIf { it.isNotBlank() }
-                        ?: "Could not generate flashcards right now. Add a little more note text or try again."
+                    val errMsg = when (val message = aiResult.exceptionOrNull()?.message) {
+                        null, "Internal server error", "Veer returned invalid question format" ->
+                            "Could not create usable cards. Try again or paste notes to practice offline."
+                        else -> message
+                    }
                     _state.value = _state.value.copy(
                         generating = false,
                         generatorError = errMsg,
@@ -676,7 +791,7 @@ class SrsViewModel private constructor(
 
             val firstLine = notes.lines().firstOrNull { it.isNotBlank() }?.trim().orEmpty()
                 .removePrefix("Chapter:").trim()
-            val deckTitle = firstLine.take(42).ifBlank { "${s.generatorSubject} Flashcards" }
+            val deckTitle = chapter?.title ?: firstLine.take(42).ifBlank { "${s.generatorSubject} Flashcards" }
             val newDeck = FlashcardDeck(
                 id = "deck-${UUID.randomUUID()}",
                 title = deckTitle,
@@ -685,6 +800,7 @@ class SrsViewModel private constructor(
                 createdAt = nowIso,
                 updatedAt = nowIso,
                 source = source,
+                chapterKey = chapter?.key.orEmpty(),
             )
             val nextDecks = listOf(newDeck) + _state.value.decks
             _state.value = _state.value.copy(
@@ -694,10 +810,11 @@ class SrsViewModel private constructor(
                 screenMode = "deck_study",
                 activeDeckRevealed = false,
                 generatorNotes = "",
+                selectedChapter = null,
                 notice = notice,
             )
-            persistDecks(nextDecks)
             recomputeActiveDeck(newDeck, today)
+            persistDecks(nextDecks)
         }
     }
 

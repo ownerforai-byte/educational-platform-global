@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../auth/token-verify.js";
 import { getProfileGateRow } from "../db/repositories/user.repository.js";
+import { runAsPostHogUser } from "../lib/posthog.js";
 import { extractToken, hasFullAccess, isApprovedAccount, type AuthedRequest } from "./auth";
 import {
   ensureDailyCredits,
@@ -93,7 +94,7 @@ export function requireCredit(
       // included — pays from the same daily spark pool. The owner ON/OFF
       // coin switch was removed 2026-11-06.
       if (premiumStatus === true) {
-        next();
+        runAsPostHogUser(userId, () => next());
         return;
       }
 
@@ -103,7 +104,7 @@ export function requireCredit(
       // Free feature, no premium gate → nothing to bill or check. Skip the
       // extra queries (this middleware guards bookmarks/progress/etc too).
       if (actualCost === 0 && !featureConfig?.requiresPremium) {
-        next();
+        runAsPostHogUser(userId, () => next());
         return;
       }
 
@@ -120,7 +121,7 @@ export function requireCredit(
       // spend a balance the user no longer had.
       const ensured = await ensureDailyCredits(userId, email, role, premiumStatus);
       if (ensured.unlimited) {
-        next();
+        runAsPostHogUser(userId, () => next());
         return;
       }
       if (ensured.credits < actualCost) {
@@ -159,7 +160,7 @@ export function requireCredit(
         }
       });
 
-      next();
+      runAsPostHogUser(userId, () => next());
     } catch (err) {
       console.error("Credit check error:", err);
       res.status(500).json({ error: "Internal server error" });
@@ -185,7 +186,7 @@ export async function requirePremium(
       return;
     }
 
-    const { role, premiumStatus } = resolved;
+    const { userId, role, premiumStatus } = resolved;
 
     if (!hasFullAccess(role, premiumStatus)) {
       res.status(402).json({
@@ -195,7 +196,7 @@ export async function requirePremium(
       return;
     }
 
-    next();
+    runAsPostHogUser(userId, () => next());
   } catch (err) {
     console.error("Premium check error:", err);
     res.status(500).json({ error: "Internal server error" });

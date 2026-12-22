@@ -41,6 +41,7 @@ import { conditionGuideFor } from "./figure-conditions";
 
 import { getAgnesKey, isImageGenConfigured } from "../config.js";
 import { drawAcademicFigure } from "./figure-draw";
+import { flushAiEvents, llmFetch } from "../../lib/ai-observability.js";
 
 /** Verify the gateway with AI_IMAGE_GEN=on|off (default: on when a key exists). */
 export function imageGenEnabled(): boolean {
@@ -203,7 +204,7 @@ export async function generateVeerImage(
 
   for (const model of IMAGE_MODELS) {
     try {
-      const res = await fetch(`${baseUrl}/v1/images/generations`, {
+      const res = await llmFetch("agnes", `${baseUrl}/v1/images/generations`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -222,6 +223,7 @@ export async function generateVeerImage(
       const data: any = await res.json();
       const url = data?.data?.[0]?.url;
       if (typeof url === "string" && url.trim()) {
+        await flushAiEvents();
         console.info(`[image-gen] ${model} drew "${clean.slice(0, 60)}…" in ${url.slice(0, 60)}`);
         return { url, model };
       }
@@ -233,6 +235,7 @@ export async function generateVeerImage(
       );
     }
   }
+  await flushAiEvents();
   return { reason: "all image models failed" };
 }
 

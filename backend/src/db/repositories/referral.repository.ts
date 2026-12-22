@@ -241,42 +241,51 @@ export interface ReferralRow {
   created_at: string;
 }
 
-/**
- * Claim the referral for `referredUserId`, exactly once.
- *
- * Returns `claimed: false` with no error when this account was already credited
- * (the UNIQUE constraint on `referred_user_id` rejected the insert). That is the
- * guard that stops a retried signup from paying twice.
- */
-export async function claimReferral(row: {
-  referrerUserId: string;
-  referredUserId: string;
-  code: string;
-  rewardSparks: number;
-}): Promise<{ claimed: boolean; error: { message: string } | null }> {
-  const { data, error } = await getAdminClient()
-    .from("referrals")
-    .insert({
-      referrer_user_id: row.referrerUserId,
-      referred_user_id: row.referredUserId,
-      code: row.code,
-      reward_sparks: row.rewardSparks,
-      status: "REWARDED",
-    })
-    .select("id")
-    .maybeSingle();
 
-  if (error) {
-    // 23505 = unique violation: this account was already referred.
-    if ((error as { code?: string }).code === "23505" || /duplicate key|unique/i.test(error.message ?? "")) {
-      return { claimed: false, error: null };
-    }
-    if (isMissingTable(error)) {
-      return { claimed: false, error: { message: "Referral ledger is not provisioned (migration 041)." } };
-    }
-    return { claimed: false, error };
-  }
-  return { claimed: data != null, error: data != null ? null : { message: "Referral insert matched no row" } };
+/** Persist the exact account code when an invite is issued, even for old accounts. */
+export async function indexReferralCode(userId: string, email: string) {
+  const { error } = await getAdminClient().from("profiles")
+    .update({ referral_code: referralCodeFromEmail(email), email }).eq("id", userId);
+  if (error) throw error;
+}
+
+export async function registerReferral(
+  receiver: string, sender: string | null, code: string | null, verified: boolean,
+) {
+  const { data, error } = await getAdminClient().rpc("register_referral", {
+    p_receiver: receiver, p_sender: sender, p_code: code, p_verified: verified,
+  });
+  if (error) throw error;
+  return data as string;
+}
+
+// Phone authentication uses a synthetic address containing the full phone number.
+function displayAddress(email: string, own: boolean) {
+  return !own && email.toLowerCase().endsWith("@phone.signin.harindrasah.com.np")
+    ? "Phone account" : email;
+}
+
+export async function listConfirmedRewards(userId: string) {
+  const read = (column: "referrer_user_id" | "referred_user_id") =>
+    getAdminClient().from("referrals")
+      .select("id, referrer_user_id, referred_user_id, sender_email, receiver_email, reward_sparks, created_at")
+      .eq(column, userId)
+      .eq("status", "REWARDED")
+      .not("sender_email", "is", null)
+      .not("receiver_email", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(25);
+  const [sent, received] = await Promise.all([read("referrer_user_id"), read("referred_user_id")]);
+  if (sent.error || received.error) throw sent.error ?? received.error;
+  return [...(sent.data ?? []), ...(received.data ?? [])]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .map(row => ({
+      id: row.id,
+      role: row.referrer_user_id === userId ? "sender" : "receiver",
+      senderEmail: displayAddress(row.sender_email, row.referrer_user_id === userId),
+      receiverEmail: displayAddress(row.receiver_email, row.referred_user_id === userId),
+      reward: row.reward_sparks,
+    }));
 }
 
 export async function countReferralsForUser(
@@ -303,6 +312,7 @@ export async function listReferralsForUser(
     .from("referrals")
     .select("id, referrer_user_id, referred_user_id, code, reward_sparks, status, created_at")
     .eq("referrer_user_id", referrerUserId)
+    .eq("status", "REWARDED")
     .order("created_at", { ascending: false })
     .limit(limit);
 
@@ -311,20 +321,6 @@ export async function listReferralsForUser(
     return { rows: [], error };
   }
   return { rows: (data as ReferralRow[] | null) ?? [], error: null };
-}
-
-/**
- * Undo a claim whose reward could not be paid in full, so a later retry can
- * claim it again instead of being blocked by the UNIQUE constraint.
- */
-export async function releaseReferralClaim(referredUserId: string): Promise<void> {
-  const { error } = await getAdminClient()
-    .from("referrals")
-    .delete()
-    .eq("referred_user_id", referredUserId);
-  if (error) {
-    console.error("[referral] could not release claim for", referredUserId, error.message);
-  }
 }
 
 export async function hasBeenReferred(referredUserId: string): Promise<boolean> {

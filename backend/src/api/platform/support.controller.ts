@@ -5,6 +5,7 @@ import { supportRequestLimit } from "../../middleware/rateLimit";
 import { getFirestore } from "../../storage/firebase-admin";
 import { OWNER_INBOX, escapeHtml, allocateQueueNumber } from "../../services/support-mail.js";
 import { sendMail } from "../../utils/mailer";
+import { captureEvent, runAsPostHogUser } from "../../lib/posthog.js";
 
 /**
  * Support intake for account deletion, AI-content reports and feedback.
@@ -44,7 +45,9 @@ const schema = z
 router.post("/", async (req, _res, next) => {
   // Optional session: guests have no user, but the limiter needs a set one.
   (req as AuthedRequest).user = (await getUserFromRequest(req)) as AuthedRequest["user"];
-  next();
+  const userId = (req as AuthedRequest).user?.id;
+  if (userId) runAsPostHogUser(userId, () => next());
+  else next();
 }, supportRequestLimit, async (req, res) => {
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
@@ -132,6 +135,10 @@ router.post("/", async (req, _res, next) => {
     });
     return;
   }
+  await captureEvent({
+    event: "support_request_submitted",
+    properties: { kind, category: category ?? null, rating: rating ?? null, is_guest: !user },
+  });
   const notice =
     kind === "account_deletion"
       ? "Your account deletion request was delivered to support for review. Identity verification is required before deletion."

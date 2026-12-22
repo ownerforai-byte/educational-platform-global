@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
             }
             enableEdgeToEdge()
             runCatching { initFcmNotifications() }
-            runCatching { handleIntent(intent) }
+            if (savedInstanceState == null || intent.data?.path != "/signup") runCatching { handleIntent(intent) }
             setContent {
                 val themePref = remember {
                     com.ravikisan.platform.compose.core.theme.ThemePreference(applicationContext)
@@ -177,6 +177,14 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         try {
             if (intent == null) return
+            val link = intent.data
+            if (link?.scheme == "https" && link.host == "harindrasah.com.np" && link.path == "/signup") {
+                val code = link.getQueryParameter("ref")?.uppercase().orEmpty()
+                if (Regex("RN[A-Z0-9]{16}([A-Z0-9]{8})?").matches(code)) {
+                    PendingRoute.post(Routes.AUTH_SIGNUP + "?ref=" + code)
+                    return
+                }
+            }
             val handoffCode = intentHandoffCode(intent)
             if (handoffCode != null) {
                 lifecycleScope.launch { redeemHandoffAndNavigate(handoffCode) }

@@ -69,11 +69,14 @@ async function runQuery(sql, label) {
   } catch {}
 
   const ok = res.status >= 200 && res.status < 300;
+  // The Management API returns a bare array for row-returning queries and
+  // `{ data: [...] }` for some wrappers; accept both.
+  const rows = Array.isArray(parsed) ? parsed : parsed?.data;
   console.log(`\n──── ${label} → ${res.status} ${ok ? "OK" : "ERROR"} ────`);
-  if (ok && parsed?.data?.length) {
+  if (ok && rows?.length) {
     // show first few rows of SELECTs
-    for (const row of parsed.data.slice(0, 20)) console.log(JSON.stringify(row));
-    if (parsed.data.length > 20) console.log(`... (${parsed.data.length} rows total)`);
+    for (const row of rows.slice(0, 20)) console.log(JSON.stringify(row));
+    if (rows.length > 20) console.log(`... (${rows.length} rows total)`);
   } else if (!ok) {
     console.log(text.slice(0, 800));
   }
@@ -119,4 +122,4 @@ let allOk = true;
 for (const job of jobs) {
   allOk = (await runQuery(job.sql, job.label)) && allOk;
 }
-process.exit(allOk ? 0 : 1);
+process.exitCode = allOk ? 0 : 1;

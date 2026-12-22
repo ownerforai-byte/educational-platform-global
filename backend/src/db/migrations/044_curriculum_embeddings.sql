@@ -20,7 +20,7 @@ create table if not exists public.curriculum_embeddings (
   content       text not null,
   content_hash  text not null,
   model         text not null,
-  embedding     extensions.vector(1536) not null,
+  embedding     extensions.vector(1024) not null,
   updated_at    timestamptz not null default now()
 );
 
@@ -34,9 +34,13 @@ create index if not exists curriculum_embeddings_hnsw_idx
 
 alter table public.curriculum_embeddings enable row level security;
 
+-- Server-only: the backend service role is the only API consumer (PostgREST
+-- answers 42501 without an explicit grant).
+grant select, insert, update, delete on public.curriculum_embeddings to service_role;
+
 -- Cosine-similarity search, optionally scoped to a class and/or subject.
 create or replace function public.match_curriculum_chunks(
-  query_embedding extensions.vector(1536),
+  query_embedding extensions.vector(1024),
   match_count     int default 8,
   filter_class    text default null,
   filter_subject  text default null,
@@ -58,3 +62,4 @@ language sql stable security invoker set search_path = '' as $$
 $$;
 
 revoke all on function public.match_curriculum_chunks from public, anon, authenticated;
+grant execute on function public.match_curriculum_chunks to service_role;

@@ -77,7 +77,18 @@ fun SrsScreen(
     viewModel: SrsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
-    val today = remember { LocalDate.now() }
+    val today = LocalDate.now()
+    var dueOnly by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var managing by remember(state.activeDeckId, state.screenMode) { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = state.screenMode != "decks") { viewModel.openDecksHub() }
+
+    if (state.generating) {
+        androidx.activity.compose.BackHandler(onBack = viewModel::cancelGeneration)
+        com.ravikisan.platform.compose.ui.screens.aiquiz.QuizGenerating(
+            state.generatorSubject, state.generatorCount, state.readyCards, viewModel::cancelGeneration, flashcards = true,
+        )
+        return
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -91,11 +102,18 @@ fun SrsScreen(
                 "deck_study" -> {
                     val active = state.activeDeck
                     FlashcardTopBar(
-                        title = active?.title ?: "Flashcards",
-                        subtitle = active?.subject ?: "Study deck",
+                        title = active?.title ?: state.session?.mode?.label ?: "Flashcards",
+                        subtitle = state.session?.let {
+                            if (it.complete) "" else "${it.mode.label} · ${it.remaining} remaining"
+                        } ?: active?.subject.orEmpty(),
                         onBack = viewModel::openDecksHub,
                         actions = {
-                            IconButton(onClick = viewModel::openAddCardSheet) {
+                            if (active != null && active.cards.isNotEmpty()) {
+                                IconButton(onClick = { managing = true }) {
+                                    Icon(Icons.Rounded.Layers, contentDescription = "Manage cards", tint = Color.White)
+                                }
+                            }
+                            if (active != null) IconButton(onClick = viewModel::openAddCardSheet) {
                                 Icon(Icons.Rounded.Add, contentDescription = "Add card", tint = Color.White)
                             }
                         },
@@ -147,7 +165,7 @@ fun SrsScreen(
                     onSubjectChange = viewModel::selectGeneratorSubject,
                     onCountChange = viewModel::selectGeneratorCount,
                     onToggleCustomize = viewModel::toggleGeneratorCustomize,
-                    onOpenChapterPicker = { viewModel.loadChapterOptions() },
+                    onOpenChapterPicker = viewModel::loadChapterOptions,
                     onOpenDownloadsPicker = { viewModel.loadDownloadedSources() },
                     onPickSource = viewModel::applyPickedSource,
                     onGenerate = { viewModel.generateFlashcardsWithAi(today) },
@@ -155,24 +173,22 @@ fun SrsScreen(
 
                 "deck_study" -> {
                     val active = state.activeDeck
-                    if (active == null) {
-                        FlashcardEmptyState(
-                            onCreateDeck = viewModel::openCreateSheet,
-                            onGenerateWithAi = viewModel::openGenerator,
-                            onOpenSubjectBank = viewModel::openSubjectBank,
+                    val session = state.session
+                    if (session != null) {
+                        FlashcardPractice(
+                            state, session, today,
+                            onFlip = viewModel::flipActiveDeckCard,
+                            onGrade = { viewModel.gradeActiveDeckCard(it, today) },
+                            onRestart = { viewModel.practiceAgain() },
+                            onDone = viewModel::openDecksHub,
                         )
-                    } else {
-                        FlashcardDeckStudyView(
-                            deck = active,
-                            currentCard = state.activeDeckCard,
-                            dueCount = state.activeDeckDueCount,
-                            freshCount = state.activeDeckFreshCount,
-                            revealed = state.activeDeckRevealed,
-                            notice = state.notice,
-                            onReveal = viewModel::revealActiveDeckCard,
-                            onGrade = { q -> viewModel.gradeActiveDeckCard(q, today) },
-                            onAddCard = viewModel::openAddCardSheet,
-                            onDeleteCard = { cid -> viewModel.deleteCardFromActiveDeck(cid, today) },
+                    }
+                    if (active != null && (managing || session == null)) {
+                        FlashcardCardManager(
+                            active,
+                            onAdd = { managing = false; viewModel.openAddCardSheet() },
+                            onDelete = { viewModel.deleteCardFromActiveDeck(it, today) },
+                            onClose = { managing = false },
                         )
                     }
                 }
@@ -193,53 +209,33 @@ fun SrsScreen(
                             onOpenSubjectBank = viewModel::openSubjectBank,
                         )
                     } else {
+                        val due = remember(state.decks, state.reviewSnapshot, today) {
+                            state.decks.associate { it.id to viewModel.dueCountsFor(it, today) }
+                        }
+                        val dueDecks = state.decks.filter { due.getValue(it.id).let { (d, f) -> d + f > 0 } }
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 92.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             item {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    OutlinedButton(
-                                        onClick = viewModel::openGenerator,
-                                        shape = RoundedCornerShape(14.dp),
-                                        border = BorderStroke(1.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.5f)),
-                                        colors = ButtonDefaults.outlinedButtonColors(
-                                            containerColor = FlashcardTokens.tealSoftBg,
-                                            contentColor = FlashcardTokens.tealPrimary,
-                                        ),
-                                        modifier = Modifier.weight(1f),
-                                    ) {
-                                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text("AI Generator", fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                    }
-                                    OutlinedButton(
-                                        onClick = viewModel::openSubjectBank,
-                                        shape = RoundedCornerShape(14.dp),
-                                        border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
-                                        colors = ButtonDefaults.outlinedButtonColors(
-                                            containerColor = MaterialTheme.colorScheme.surface,
-                                            contentColor = MaterialTheme.colorScheme.onSurface,
-                                        ),
-                                        modifier = Modifier.weight(1f),
-                                    ) {
-                                        Icon(Icons.Rounded.Layers, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text("Subject Bank", fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                    }
-                                }
+                                PracticeActions(
+                                    hasDue = dueDecks.isNotEmpty(),
+                                    dueOnly = dueOnly,
+                                    hardCount = viewModel.hardCount(),
+                                    onToggle = { dueOnly = !dueOnly },
+                                    onReview = { viewModel.startSession(ReviewMode.DUE) },
+                                    onCram = { viewModel.startSession(ReviewMode.CRAM) },
+                                )
                             }
-                            items(state.decks, key = { it.id }) { deck ->
-                                val (due, fresh) = remember(deck, state.reviewSnapshot, today) {
-                                    viewModel.dueCountsFor(deck, today)
-                                }
+                            if (dueOnly && dueDecks.isEmpty()) item { CaughtUp { dueOnly = false } }
+                            items(if (dueOnly) dueDecks else state.decks, key = { it.id }) { deck ->
+                                val (dueCount, fresh) = due.getValue(deck.id)
                                 FlashcardDeckRowCard(
                                     deck = deck,
-                                    dueCount = due,
+                                    dueCount = dueCount,
+                                    memory = viewModel.memoryPercent(deck),
+                                    onPractice = { viewModel.startSession(ReviewMode.FREE, deck.id) },
                                     freshCount = fresh,
                                     onOpen = { viewModel.openDeck(deck.id, today) },
                                     onAddCard = {
@@ -249,6 +245,13 @@ fun SrsScreen(
                                     onDelete = { viewModel.deleteDeck(deck.id) },
                                 )
                             }
+                            item {
+                                TextButton(onClick = viewModel::openSubjectBank) {
+                                    Icon(Icons.Rounded.Layers, null)
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("Subject Bank")
+                                }
+                            }
                         }
                     }
                 }
@@ -256,6 +259,10 @@ fun SrsScreen(
         }
     }
 
+    val notice = state.generatorError ?: state.notice
+    if (!notice.isNullOrBlank()) {
+        com.ravikisan.platform.compose.ui.components.common.StudyNotice(notice, viewModel::clearNotice)
+    }
     if (state.showCreateSheet) {
         CreateFlashcardDeckSheet(
             onDismiss = viewModel::dismissCreateSheet,

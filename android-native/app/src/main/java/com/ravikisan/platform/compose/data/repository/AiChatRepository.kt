@@ -109,6 +109,8 @@ interface AiChatRepository {
     suspend fun solveMath(request: MathSolveRequestDto): Result<MathSolveResponseDto>
     suspend fun deepDive(request: DeepDiveRequestDto): Result<DeepDiveResponseDto>
     suspend fun generateQuestions(request: GenerateQuestionsRequestDto): Result<GenerateQuestionsResponseDto>
+    suspend fun generateWithProgress(request: GenerateQuestionsRequestDto, onReady: (Int) -> Unit): Result<GenerateQuestionsResponseDto> =
+        generateQuestions(request)
     suspend fun evaluateAnswers(request: EvaluateAnswersRequestDto): Result<EvaluateAnswersResponseDto>
     suspend fun enhancePrompt(prompt: String): Result<String>
     suspend fun historySearch(question: String): Result<HistorySearchResponseDto>
@@ -288,6 +290,33 @@ class SseAiChatRepository @Inject constructor(
 
     override suspend fun generateQuestions(request: GenerateQuestionsRequestDto): Result<GenerateQuestionsResponseDto> =
         gateCall { api.generateQuestions(request, bearerOrNull()) }
+
+    override suspend fun generateWithProgress(
+        request: GenerateQuestionsRequestDto,
+        onReady: (Int) -> Unit,
+    ): Result<GenerateQuestionsResponseDto> = try {
+        val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(sessionStore)
+        val body = json.encodeToString(GenerateQuestionsRequestDto.serializer(), request)
+        var result: GenerateQuestionsResponseDto? = null
+        val completed = kotlinx.coroutines.withTimeoutOrNull(120_000L) {
+            sseClient.stream("api/ai/generate-questions?progress=1", token, body).collect { event ->
+                if (event.event == "error") return@collect // HTTP failures follow as typed exceptions.
+                val data = event.data ?: return@collect
+                val frame = json.parseToJsonElement(data).jsonObject
+                frame.stringOrNull("error")?.let { throw HttpException(frame.intOrNull("status") ?: 502, it) }
+                frame.intOrNull("ready")?.let { onReady(it.coerceIn(0, request.count)) }
+                // A legacy server returns the normal JSON response as a single frame.
+                if ("questions" in frame) result = json.decodeFromString(GenerateQuestionsResponseDto.serializer(), data)
+            }
+            true
+        }
+        if (completed == null) throw IllegalStateException("Generation took too long. Try fewer questions.")
+        Result.success(result ?: throw IllegalStateException("The quiz was interrupted. Please retry."))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
 
     override suspend fun evaluateAnswers(request: EvaluateAnswersRequestDto): Result<EvaluateAnswersResponseDto> =
         gateCall { api.evaluateAnswers(request, bearerOrNull()) }

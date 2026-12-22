@@ -263,6 +263,9 @@ open class FakeRnApi : RnApi {
     override suspend fun mobileStatus() =
         Response.success(com.ravikisan.platform.compose.core.contract.PlatformStatusResponse(true, com.ravikisan.platform.compose.core.contract.PlatformStatusData("ok", "", null, com.ravikisan.platform.compose.core.contract.PlatformStatusService("operational", "operational", "operational"))))
 
+    override suspend fun referralRewards() =
+        Response.success(com.ravikisan.platform.compose.core.contract.ReferralRewardsResponse(emptyList()))
+
     override suspend fun mobileReferrals() =
         Response.success(com.ravikisan.platform.compose.core.contract.ReferralsResponse(true, com.ravikisan.platform.compose.core.contract.ReferralsData("Referrals", "", true, "")))
 

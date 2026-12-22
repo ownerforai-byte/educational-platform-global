@@ -28,6 +28,7 @@ import {
 import { getStorageSnapshot, TIER_STORAGE_LIMITS } from "../../services/profile-storage";
 import { getProfile } from "../../services/firestore-profile.service.js";
 import { profileMediaPublicUrl } from "../../services/profile-media-url.js";
+import { captureEvent } from "../../lib/posthog.js";
 
 /**
  * Persist one server-derived spark-unlock identity into
@@ -186,6 +187,10 @@ router.post("/credits/request", requireAuth, async (req: Request, res: Response)
       return;
     }
 
+    await captureEvent({
+      event: "premium_requested",
+      properties: { has_message: Boolean(parsed.data.message) },
+    });
     res.status(201).json(data);
   } catch (err: any) {
     console.error(err);
@@ -268,6 +273,10 @@ router.post("/credits/unlock", requireAuth, async (req: Request, res: Response) 
       res.status(500).json({ error: "Failed to open unlock window" });
       return;
     }
+    await captureEvent({
+      event: "content_unlocked",
+      properties: { category, content_kind: content?.kind ?? null, sparks_spent: chargedCost },
+    });
     res.json({ credits, expiresAt, cost: chargedCost, moduleKey: identityKey });
   };
 

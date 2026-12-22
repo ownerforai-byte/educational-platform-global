@@ -18,6 +18,7 @@ import { compactProfileExtras } from "../../services/profile-storage.js";
 import { useFirebaseAuth } from "../../auth/auth-mode.js";
 import { firebaseDeleteUser, revokeFirebaseSessions } from "../../auth/firebase-admin-auth.js";
 import { sendConditionalNotification } from "../../notifications/notification.service.js";
+import { captureEvent } from "../../lib/posthog.js";
 
 /**
  * Owner-only router — mounted at /api/owner.
@@ -1388,6 +1389,15 @@ router.post("/premium-requests/:id/approve", requireAuth, async (req: Request, r
       reference_id: req.params.id,
     });
 
+    // Attributed to the requester, not the approving owner.
+    await captureEvent(
+      {
+        distinctId: requestData.user_id,
+        event: "premium_request_approved",
+        properties: { credits_granted: CREDIT_BONUS },
+      },
+      { fresh: true },
+    );
     res.json({ success: true, userId: requestData.user_id, creditsGranted: CREDIT_BONUS });
   } catch (err: any) {
     console.error("[owner] approve error:", err?.message ?? err);

@@ -4,6 +4,7 @@ import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { normalizeRole } from "../../auth/types";
 import { supabaseAdmin } from "../../db/supabase";
 import { authEmailsById } from "../../utils/authEmails";
+import { captureEvent } from "../../lib/posthog.js";
 
 const router = Router();
 
@@ -458,6 +459,15 @@ router.post("/premium-requests/:id/approve", requireAuth, async (req: Request, r
         reference_id: id,
       });
 
+    // Attributed to the requester, not the approving owner.
+    await captureEvent(
+      {
+        distinctId: targetUserId,
+        event: "premium_request_approved",
+        properties: { credits_granted: CREDIT_BONUS },
+      },
+      { fresh: true },
+    );
     res.json({
       success: true,
       userId: targetUserId,
