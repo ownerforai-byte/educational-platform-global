@@ -78,8 +78,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 79
-        versionName = "1.0.020"
+        versionCode = 80
+        versionName = "1.0.021"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -143,6 +143,13 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+
+    // PR CI (.github/workflows/android-native.yml) already runs `lintDebug`.
+    // Skipping lintVitalAnalyzeRelease avoids running UAST lint concurrently
+    // with R8 minification during release AAB/APK builds (prevents OOM).
+    lint {
+        checkReleaseBuilds = false
     }
 }
 
