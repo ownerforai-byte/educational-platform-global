@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -138,6 +139,13 @@ fun ChapterDetailScreen(
         .replaceFirstChar { it.titlecase() }
         .ifBlank { "Chapter" }
 
+    var showDictionary by remember { mutableStateOf(false) }
+    if (showDictionary) {
+        com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
+            onDismiss = { showDictionary = false },
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -153,6 +161,14 @@ fun ChapterDetailScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showDictionary = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                            contentDescription = "Dictionary",
                         )
                     }
                 },

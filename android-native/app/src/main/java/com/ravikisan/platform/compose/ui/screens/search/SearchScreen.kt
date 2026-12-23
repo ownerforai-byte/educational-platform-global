@@ -131,7 +131,7 @@ private fun saveRecentHistory(context: Context, items: List<String>) {
 
 /**
  * Global instant search across Chapters, Solutions, Past Papers, Practicals,
- * Notes, and Community Posts — with category-accented highlighting, recent
+ * Notes, and Community Posts â€” with category-accented highlighting, recent
  * history, popular chips, and direct in-app routing.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -199,10 +199,10 @@ fun SearchScreen(
                         UnifiedSearchItem(
                             id = "pyq-year:${subj.classSlug}:${subj.subjectSlug}:${paper.year}",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "NEB $grade ${paper.year} BS — ${subj.subjectName} (${paper.questionCount} Qs)",
-                            breadcrumb = "${subj.subjectName} · ${paper.year} BS · Official CDC / NEB Archive",
+                            title = "NEB $grade ${paper.year} BS â€” ${subj.subjectName} (${paper.questionCount} Qs)",
+                            breadcrumb = "${subj.subjectName} Â· ${paper.year} BS Â· Official CDC / NEB Archive",
                             badge = "Class $grade",
-                            snippet = "Full Marks: 75 · Pass Marks: 27 · Time: 3 hrs · ${paper.questionCount} Questions",
+                            snippet = "Full Marks: 75 Â· Pass Marks: 27 Â· Time: 3 hrs Â· ${paper.questionCount} Questions",
                             classSlug = subj.classSlug,
                             subjectSlug = subj.subjectSlug,
                             year = paper.year,
@@ -220,8 +220,8 @@ fun SearchScreen(
                         UnifiedSearchItem(
                             id = "pyq:${hit.classSlug}:${hit.subjectSlug}:$idx",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "NEB Past Papers — ${hit.title}",
-                            breadcrumb = "${hit.badge} · Official CDC / NEB Archive",
+                            title = "NEB Past Papers â€” ${hit.title}",
+                            breadcrumb = "${hit.badge} Â· Official CDC / NEB Archive",
                             badge = hit.badge.ifBlank { "Past Papers" },
                             snippet = "Browse past board questions and solutions matching \"$q\".",
                             classSlug = hit.classSlug,
@@ -236,7 +236,7 @@ fun SearchScreen(
                         id = "post:community:$ql",
                         category = SearchFilterCategory.POSTS,
                         title = "Community doubts & discussions on \"$q\"",
-                        breadcrumb = "Community Feed · Ask peers & Verner",
+                        breadcrumb = "Community Feed Â· Ask peers & Verner",
                         badge = "Community",
                         snippet = "View student questions, shared notes, and explanations about $q.",
                     ),
@@ -324,7 +324,7 @@ fun SearchScreen(
                         ) {
                             if (query.isEmpty()) {
                                 Text(
-                                    text = "Search questions, chapters, papers…",
+                                    text = "Search questions, chapters, papersâ€¦",
                                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp),
                                     color = Color(0xFF94A3B8),
                                     maxLines = 1,
@@ -364,7 +364,7 @@ fun SearchScreen(
                             tint = Color(0xFF475569),
                             modifier = Modifier
                                 .size(19.dp)
-                                .clickable { voiceInput.start() },
+                                .clickable { voiceInput() },
                         )
                     }
                 }

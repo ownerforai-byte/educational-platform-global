@@ -61,9 +61,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ravikisan.platform.compose.core.contract.AiChatRequestDto
+import com.ravikisan.platform.compose.data.repository.AiToolRequest
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.screens.ai.local.AiToolHistoryStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -84,24 +85,23 @@ private data class ParaphraseHistoryEntry(
     val timestamp: Long,
 )
 
-private fun loadParaphraseHistory(context: Context): List<ParaphraseHistoryEntry> {
-    val raw = context.getSharedPreferences("rn_paraphraser_history", Context.MODE_PRIVATE)
-        .getString("entries", "[]") ?: "[]"
-    return runCatching {
-        val arr = JSONArray(raw)
-        List(arr.length()) { i ->
-            val o = arr.getJSONObject(i)
-            ParaphraseHistoryEntry(
-                id = o.optString("id"),
-                style = o.optString("style", "Formal"),
-                length = o.optString("length", "Same Length"),
-                original = o.optString("original"),
-                rephrased = o.optString("rephrased"),
-                timestamp = o.optLong("timestamp", 0L),
-            )
-        }
-    }.getOrDefault(emptyList())
-}
+private fun parseParaphraseHistory(raw: String): List<ParaphraseHistoryEntry> = runCatching {
+    val arr = JSONArray(raw)
+    List(arr.length()) { i ->
+        val o = arr.getJSONObject(i)
+        ParaphraseHistoryEntry(
+            id = o.optString("id"),
+            style = o.optString("style", "Formal"),
+            length = o.optString("length", "Same Length"),
+            original = o.optString("original"),
+            rephrased = o.optString("rephrased"),
+            timestamp = o.optLong("timestamp", 0L),
+        )
+    }
+}.getOrDefault(emptyList())
+
+private fun loadParaphraseHistory(context: Context): List<ParaphraseHistoryEntry> =
+    parseParaphraseHistory(AiToolHistoryStore.readLocal(context, "rn_paraphraser_history"))
 
 private fun saveParaphraseHistory(context: Context, entries: List<ParaphraseHistoryEntry>) {
     val arr = JSONArray()
@@ -117,10 +117,7 @@ private fun saveParaphraseHistory(context: Context, entries: List<ParaphraseHist
             },
         )
     }
-    context.getSharedPreferences("rn_paraphraser_history", Context.MODE_PRIVATE)
-        .edit()
-        .putString("entries", arr.toString())
-        .apply()
+    AiToolHistoryStore.writeAndSync(context, "paraphraser", "rn_paraphraser_history", arr.toString())
 }
 
 @HiltViewModel
@@ -130,7 +127,7 @@ class AiTextParaphraserViewModel @Inject constructor(
     suspend fun rephrase(text: String, style: String, length: String): Result<String> {
         val prompt = "Rephrase the following text in a $style tone and $length length, preserving exact meaning:\n\n$text"
         return repository.send(
-            AiChatRequestDto(
+            AiToolRequest(
                 message = prompt,
                 mode = "paraphraser",
             ),
@@ -156,6 +153,12 @@ fun AiTextParaphraserScreen(
     var resultText by rememberSaveable { mutableStateOf<String?>(null) }
     var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
     var history by remember { mutableStateOf(loadParaphraseHistory(context)) }
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        AiToolHistoryStore.pullFromFirestore(context, "paraphraser", "rn_paraphraser_history") { cloudJson ->
+            history = parseParaphraseHistory(cloudJson)
+        }
+    }
 
     val blueHeader = Color(0xFF2563EB)
     val blueSoft = Color(0xFFEFF6FF)
@@ -228,7 +231,7 @@ fun AiTextParaphraserScreen(
                             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                     Text(
-                                        "${entry.style} · ${entry.length}",
+                                        "${entry.style} Â· ${entry.length}",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = blueHeader,
@@ -337,7 +340,7 @@ fun AiTextParaphraserScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // Options bar (Formal · Same Length)
+            // Options bar (Formal Â· Same Length)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -353,7 +356,7 @@ fun AiTextParaphraserScreen(
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    text = "$style · $length",
+                    text = "$style Â· $length",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF0F172A),
@@ -578,14 +581,14 @@ fun AiTextParaphraserScreen(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = if (loading) "Rephrasing…" else "Rephrase",
+                    text = if (loading) "Rephrasingâ€¦" else "Rephrase",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (loading) {
-                AiLoadingState(label = "Rephrasing text…")
+                AiLoadingState(label = "Rephrasing textâ€¦")
             }
 
             resultText?.let { out ->
@@ -599,7 +602,7 @@ fun AiTextParaphraserScreen(
                         Text("Copy")
                     }
                 }
-                AiBriefingCard(label = "$style · $length", content = out)
+                AiBriefingCard(label = "$style Â· $length", content = out)
             }
         }
     }

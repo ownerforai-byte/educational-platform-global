@@ -109,7 +109,9 @@ import com.ravikisan.platform.compose.ui.screens.ai.AiToolsHubScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiMathScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiDeepDiveScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiDiagramsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiLanguageTranslationScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiMindmapGeneratorScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiQuestionAssistantScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiTextParaphraserScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiVocabularyBuilderScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiWritingCoachScreen
@@ -149,7 +151,7 @@ import com.ravikisan.platform.compose.ui.components.web.WebContentScreen
 
 /**
  * Typed route names for the app shell. Every destination from the migration
- * plan §5 priority map is registered here.
+ * plan Â§5 priority map is registered here.
  */
 object Routes {
     const val HOME = "home"
@@ -169,7 +171,7 @@ object Routes {
     const val PROFILE = "profile"
     const val NOTIFICATIONS = "notifications"
 
-    // ── Parity-campaign routes (parity plan §2) ─────────────────────────────
+    // â”€â”€ Parity-campaign routes (parity plan Â§2) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Day-1 stubs for every remaining website section, so the parity ledger
     // starts honest and Worker 4 fills screens without waiting (B0 task 2).
     const val DASHBOARD = "dashboard"
@@ -279,7 +281,7 @@ object Routes {
     const val WORLD_KNOWLEDGE_TOPIC = "world-knowledge/{topic}"
     const val PDFS = "pdfs"
 
-    // ── Web-content structure routes (native shell + WebView content) ──────
+    // â”€â”€ Web-content structure routes (native shell + WebView content) â”€â”€â”€â”€â”€â”€
     const val MIND_STUDIO = "mind-studio"
     const val ABOUT = "about"
     const val WHAT_IT_HAS = "what-it-has"
@@ -427,15 +429,15 @@ object Routes {
 }
 
 /**
- * Parity registry — THE machine-readable map from website sections to native
+ * Parity registry â€” THE machine-readable map from website sections to native
  * destinations. Parsed by scripts/ci/native-parity-check.mjs (parity plan
- * Appendix A); owned by Agent 1 (parity plan §0.2).
+ * Appendix A); owned by Agent 1 (parity plan Â§0.2).
  *
  * Three disjoint lists:
- *  • [live]        web href → already-real native route (explicit composable).
- *  • [stubs]       web href → day-1 placeholder route; Worker 4 promotes by
+ *  â€¢ [live]        web href â†’ already-real native route (explicit composable).
+ *  â€¢ [stubs]       web href â†’ day-1 placeholder route; Worker 4 promotes by
  *                  moving the entry to [live] + writing the real screen.
- *  • [exceptions]  documented web-only pages (parity plan §1: owner console,
+ *  â€¢ [exceptions]  documented web-only pages (parity plan Â§1: owner console,
  *                  blog authoring, marketing/legal edge pages).
  * A website section in NONE of the three fails `native-parity-check`.
  */
@@ -456,13 +458,13 @@ object WebParity {
         "/profile" to Routes.PROFILE,
         "/settings" to Routes.SETTINGS,
         "/notifications" to Routes.NOTIFICATIONS,
-        "/syllabus/additions" to Routes.LEARN, // plan §2: "Syllabus by Year → learn (already live)"
-        // Wave 1 — device-local goals and the matching website journal placeholder
+        "/syllabus/additions" to Routes.LEARN, // plan Â§2: "Syllabus by Year â†’ learn (already live)"
+        // Wave 1 â€” device-local goals and the matching website journal placeholder
         "/onboarding" to Routes.ONBOARDING,
         "/goals" to Routes.GOALS,
         "/schedule" to Routes.SCHEDULE,
         "/journal" to Routes.JOURNAL,
-        // Wave 1 — study tools, personal stores, readers & curriculum family
+        // Wave 1 â€” study tools, personal stores, readers & curriculum family
         "/planner" to Routes.PLANNER,
         "/srs" to Routes.SRS,
         "/my-notes" to Routes.MY_NOTES,
@@ -473,7 +475,7 @@ object WebParity {
         "/mock-exams" to Routes.MOCK_EXAMS,
         "/class-11-notes" to Routes.CLASS_HUB,
         "/class-12-notes" to Routes.CLASS_HUB,
-        // Classes 6–10 (static website syllabus; shared CLASS_HUB surface)
+        // Classes 6â€“10 (static website syllabus; shared CLASS_HUB surface)
         "/class-6-notes" to Routes.CLASS_HUB,
         "/class-7-notes" to Routes.CLASS_HUB,
         "/class-8-notes" to Routes.CLASS_HUB,
@@ -504,8 +506,8 @@ object WebParity {
         "/class-10-notes/mathematics" to Routes.CLASS_HUB,
         "/class-10-notes/science" to Routes.CLASS_HUB,
         "/class-10-notes/social-studies" to Routes.CLASS_HUB,
-        // Classes 6–10 with the class-suffixed subject slugs from the syllabus
-        // (e.g. mathematics-6) — same shared CLASS_HUB surface.
+        // Classes 6â€“10 with the class-suffixed subject slugs from the syllabus
+        // (e.g. mathematics-6) â€” same shared CLASS_HUB surface.
         "/class-6-notes/nepali-6" to Routes.CLASS_HUB,
         "/class-6-notes/english-6" to Routes.CLASS_HUB,
         "/class-6-notes/mathematics-6" to Routes.CLASS_HUB,
@@ -557,18 +559,18 @@ object WebParity {
         "/class-12-notes/nepali/theory" to Routes.CLASS_THEORY,
         // D2/D3/D4 chapter-detail + topic hrefs (/{track}/{subject}/chapters/{unit}
         // and .../topics/{topic}) are resolved in resolveKnownNativeRoute via
-        // Routes.chapterDetail/topic — template keys here could never
+        // Routes.chapterDetail/topic â€” template keys here could never
         // exact-match a concrete href, so they are not listed in this map.
         "/subjects" to Routes.SUBJECTS,
         "/syllabus" to Routes.OFFICIAL_SYLLABUS,
-        // Wave 2 — Labs & interactives (6)
+        // Wave 2 â€” Labs & interactives (6)
         "/lab" to Routes.LAB,
         "/lab/3d" to Routes.LAB_TOPIC,
         "/lab/bio-3d-organelles" to Routes.LAB_TOPIC,
         "/lab/theory" to Routes.LAB_TOPIC,
         "/ad-p-table" to Routes.AD_P_TABLE,
         "/periodic-table" to Routes.PERIODIC_TABLE,
-        // Wave 2 — General-knowledge banks (8)
+        // Wave 2 â€” General-knowledge banks (8)
         "/loksewa" to Routes.LOKSEWA,
         "/loksewa/geography-of-nepal" to Routes.LOKSEWA_TOPIC,
         "/loksewa/history" to Routes.LOKSEWA_TOPIC,
@@ -577,7 +579,7 @@ object WebParity {
         "/world-knowledge/general-knowledge" to Routes.WORLD_KNOWLEDGE_TOPIC,
         "/world-knowledge/current-affairs" to Routes.WORLD_KNOWLEDGE_TOPIC,
         "/world-knowledge/global-topics" to Routes.WORLD_KNOWLEDGE_TOPIC,
-        // Wave 2 — News & thin surfaces (9)
+        // Wave 2 â€” News & thin surfaces (9)
         "/announcements" to Routes.ANNOUNCEMENTS,
         "/changelog" to Routes.CHANGELOG,
         "/notice" to Routes.NOTICE,
@@ -587,7 +589,7 @@ object WebParity {
         "/levels" to Routes.LEVELS,
         "/feedback" to Routes.FEEDBACK,
         "/status" to Routes.STATUS,
-        // Wave 3 Cluster A — progress and quiz history (11)
+        // Wave 3 Cluster A â€” progress and quiz history (11)
         "/dashboard" to Routes.DASHBOARD,
         "/progress" to Routes.PROGRESS,
         "/report-card" to Routes.REPORT_CARD,
@@ -599,9 +601,9 @@ object WebParity {
         "/analytics" to Routes.ANALYTICS,
         "/bookmarks" to Routes.BOOKMARKS,
         "/practice/history" to Routes.PRACTICE_HISTORY,
-        // Wave 3 Cluster B — manifest corpus and native math (12)
+        // Wave 3 Cluster B â€” manifest corpus and native math (12)
         "/pyqs" to Routes.PYQS,
-        // Bare route: destination declares subject arg with default "" —
+        // Bare route: destination declares subject arg with default "" â€”
         // the template would pass the literal "{subject}" through.
         "/formulas" to Routes.FORMULAS,
         "/practical" to Routes.PRACTICAL,
@@ -614,7 +616,7 @@ object WebParity {
         "/resources/physics-xi" to Routes.RESOURCES_PHYSICS_XI,
         "/resources/mathematics-xi" to Routes.RESOURCES_MATHEMATICS_XI,
         "/pdfs" to Routes.PDFS,
-        // Wave 3 Cluster C — knowledge bank and lessons (10)
+        // Wave 3 Cluster C â€” knowledge bank and lessons (10)
         "/knowledge" to Routes.KNOWLEDGE,
         "/knowledge/pro" to Routes.KNOWLEDGE_PRO,
         "/knowledge/numerical-physics" to Routes.KNOWLEDGE_NUMERICAL_PHYSICS,
@@ -625,7 +627,7 @@ object WebParity {
         "/knowledge/byakaran" to Routes.KNOWLEDGE_BYAKARAN,
         "/knowledge/analytical-geometry" to Routes.KNOWLEDGE_ANALYTICAL_GEOMETRY,
         "/lessons" to Routes.LESSONS,
-        // Wave 3 Cluster D — AI surfaces (12)
+        // Wave 3 Cluster D â€” AI surfaces (12)
         "/chat/nepali" to Routes.CHAT_NEPALI,
         "/chat/grammar" to Routes.CHAT_GRAMMAR,
         "/ai" to Routes.AI_TOOLS,
@@ -644,12 +646,12 @@ object WebParity {
         "/ai/subjects" to Routes.AI_SUBJECTS,
         "/ai/history" to Routes.AI_HISTORY,
         "/ai-quiz" to Routes.AI_QUIZ,
-        // Wave 3 Cluster E — account and exam aggregation (10)
+        // Wave 3 Cluster E â€” account and exam aggregation (10)
         "/billing" to Routes.BILLING,
         "/credits" to Routes.CREDITS,
         "/users" to Routes.USERS,
         "/profile/edit" to Routes.PROFILE_EDIT,
-        // Web Info "Details" tab — native record editor shows every public field.
+        // Web Info "Details" tab â€” native record editor shows every public field.
         "/profile/details" to Routes.PROFILE_EDIT,
         // Bare route, same reason as /formulas above.
         "/mindmap" to Routes.MINDMAP,
@@ -706,7 +708,7 @@ object WebParity {
 
     /**
      * Documented web-only pages beyond the section-level exceptions (the
-     * whole "owner" nav section and ownerOnly items are exceptions by plan §1).
+     * whole "owner" nav section and ownerOnly items are exceptions by plan Â§1).
      */
     val exceptions: Set<String> = emptySet()
 
@@ -738,7 +740,7 @@ object PendingRoute {
 }
 
 /**
- * App frame tabs — the website's `APP_TABS` (Home / Learn / AI Tools /
+ * App frame tabs â€” the website's `APP_TABS` (Home / Learn / AI Tools /
  * Community / My Space; see `frontend/lib/core/navigation.ts`), resolved to the
  * native routes the website hrefs map to. Order, labels and icons are the
  * web's, not an invented set.
@@ -963,7 +965,7 @@ fun RnNavHost() {
     val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
     val reducedMotion by themePref.observeReducedMotion().collectAsStateWithLifecycle()
     val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
-    // Smoothness (Settings → Smooth animations) is the master motion switch:
+    // Smoothness (Settings â†’ Smooth animations) is the master motion switch:
     // OFF collapses route transitions to instant, exactly like Reduce motion.
     val sensoryPref = remember(appContext) {
         com.ravikisan.platform.compose.ui.components.shell.SensoryPreferences(appContext)
@@ -984,7 +986,7 @@ fun RnNavHost() {
             }
         } else if (currentDestination?.route != route) {
             // Standard tab behaviour: save/restore each tab's stack + scroll
-            // so Learn → Unit → Home → Learn returns to the unit, not the root.
+            // so Learn â†’ Unit â†’ Home â†’ Learn returns to the unit, not the root.
             navController.navigateSafely(route) {
                 // The first-run graph starts at the welcome screen, which is
                 // removed after login. Home is the persistent tab anchor.
@@ -1016,11 +1018,11 @@ fun RnNavHost() {
     // The website's section ladder (frontend/lib/core/navigation.ts
     // minLevel per href), enforced on the native destination so the app
     // cannot open a page above the viewer's rung:
-    //   plus  → AI studio, exams/entrance, labs, curriculum, practice,
-    //           planner/SRS/search/syllabus/community/leaderboard …
-    //   pro   → analytics, journal, knowledge hubs, Loksewa/world
-    //           knowledge, mock exams, PDFs, site index, levels …
-    //   owner → offline downloads, mind studio.
+    //   plus  â†’ AI studio, exams/entrance, labs, curriculum, practice,
+    //           planner/SRS/search/syllabus/community/leaderboard â€¦
+    //   pro   â†’ analytics, journal, knowledge hubs, Loksewa/world
+    //           knowledge, mock exams, PDFs, site index, levels â€¦
+    //   owner â†’ offline downloads, mind studio.
     // Member-level sections and guest-visible pages stay ungated.
     val webTier: (String) -> StudyAccessLevel = { route ->
         val path = route.substringBefore('?')
@@ -1149,6 +1151,8 @@ fun RnNavHost() {
     }
     val ownTopBarRoutes = remember {
         setOf(
+            Routes.SUBJECTS,
+            Routes.LEARN,
             Routes.SETTINGS,
             Routes.CHANGE_PASSWORD,
             Routes.NOTIFICATIONS,
@@ -1192,7 +1196,7 @@ fun RnNavHost() {
     LaunchedEffect(currentRoute) {
         if (currentRoute != Routes.HOME) homeChromeVisible = true
     }
-    // Hide-on-scroll for the other four tabs — Learn, AI Tools, Community,
+    // Hide-on-scroll for the other four tabs â€” Learn, AI Tools, Community,
     // Profile. Each of those screens forwards its scroll direction here via
     // BottomBarScrollSignal; Home keeps its own hero-coupled signal above.
     // Reset to visible whenever the tab changes so no tab opens bar-less.
@@ -1266,7 +1270,7 @@ fun RnNavHost() {
                 currentRoute.startsWith("lessons") ||
                 currentRoute.startsWith("loksewa") ||
                 currentRoute.startsWith("world-knowledge") -> Routes.SUBJECTS
-            // Unmapped utility pages (search/dashboard…) light no tab.
+            // Unmapped utility pages (search/dashboardâ€¦) light no tab.
             else -> null
         }
     }
@@ -1279,7 +1283,7 @@ fun RnNavHost() {
         modifier = Modifier.fillMaxSize(),
     ) {
         androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxSize()) {
-            // Floating Popup pill — takes zero layout space (no white bar).
+            // Floating Popup pill â€” takes zero layout space (no white bar).
             com.ravikisan.platform.compose.ui.components.common.GlobalErrorBanner(
                 onOpenDownloads = { navController.navigateSafely(Routes.DOWNLOADS) },
                 onRetry = { shellViewModel.refresh() },
@@ -1748,8 +1752,8 @@ fun RnNavHost() {
                     onOpenPlans = { navController.navigateSafely(Routes.PLANS) },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onOpenCeeSet = { set ->
-                        // Practice slug → native quiz runner (questions + explanations);
-                        // web path → in-app Study View.
+                        // Practice slug â†’ native quiz runner (questions + explanations);
+                        // web path â†’ in-app Study View.
                         val slug = set.practiceSlug?.trim().orEmpty()
                         val webPath = set.webPath?.trim().orEmpty()
                         when {
@@ -1824,7 +1828,7 @@ fun RnNavHost() {
                 }
             }
 
-            // ── Wave 2: Labs, GK banks & thin surfaces ──────────────────────
+            // â”€â”€ Wave 2: Labs, GK banks & thin surfaces â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             composable(
                 route = Routes.LAB,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab" }),
@@ -1834,7 +1838,7 @@ fun RnNavHost() {
                     // chrome (android-native-labs-decision.md option (a)): the
                     // website's full Canvas 2D + Three.js 3D lab registry renders
                     // unmodified; the reduced native Canvas catalog is retired.
-                    // Shell AppHeader owns back/menu → showBackButton=false.
+                    // Shell AppHeader owns back/menu â†’ showBackButton=false.
                     WebContentScreen(
                         path = "/lab",
                         title = "Virtual Labs",
@@ -1989,7 +1993,7 @@ fun RnNavHost() {
                 }
             }
 
-            // ── Wave 1 promotions (study tools, personal stores, readers, curriculum) ──
+            // â”€â”€ Wave 1 promotions (study tools, personal stores, readers, curriculum) â”€â”€
             composable(
                 route = Routes.PLANNER,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/planner" }),
@@ -2000,7 +2004,7 @@ fun RnNavHost() {
                         onOpenSettings = { navController.navigateSafely(Routes.SETTINGS) },
                         onOpenTopic = { href ->
                             // Web href /<class>/<subject>/chapters/<unit>/topics/<topic>
-                            // → class-scoped unit reader <class>:<subject>:<unit>.
+                            // â†’ class-scoped unit reader <class>:<subject>:<unit>.
                             val parts = href.trim('/').split('/')
                             if (parts.size >= 5 && parts[2] == "chapters") {
                                 navController.navigateSafely(Routes.studyUnit("${parts[0]}:${parts[1]}:${parts[3]}"))
@@ -2187,7 +2191,7 @@ fun RnNavHost() {
                 }
             }
 
-            // ── Wave 3 Cluster A: progress and quiz history (11) ─────────────
+            // â”€â”€ Wave 3 Cluster A: progress and quiz history (11) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             composable(
                 route = Routes.DASHBOARD,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/dashboard" }),
@@ -2313,7 +2317,7 @@ fun RnNavHost() {
                 LoungeChatScreen()
             }
 
-            // ── Wave 3 Cluster B: manifest corpus and native math (12) ──────
+            // â”€â”€ Wave 3 Cluster B: manifest corpus and native math (12) â”€â”€â”€â”€â”€â”€
             composable(
                 route = Routes.PYQS + "?target={target}",
                 arguments = listOf(navArgument("target") { type = NavType.StringType; defaultValue = "" }),
@@ -2560,7 +2564,7 @@ fun RnNavHost() {
                 )
             }
 
-            // ── Wave 3 Cluster C: knowledge bank and lessons (10) ──────────
+            // â”€â”€ Wave 3 Cluster C: knowledge bank and lessons (10) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             composable(
                 route = Routes.KNOWLEDGE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge" }),
@@ -2669,7 +2673,7 @@ fun RnNavHost() {
                 )
             }
 
-            // ── Wave 3 Cluster D: AI surfaces (12) ─────────────────────────
+            // â”€â”€ Wave 3 Cluster D: AI surfaces (12) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             // Owner directive: every AI tool is Plus/Pro/Owner only in the app
             // too. Each destination is wrapped in plusOnly {...} so a Member or
             // guest sees the locked card instead of the tool (same gate as the
@@ -2764,7 +2768,7 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
             ) { plusOnly { AiQuizScreen(onNavigate = navigateAiOrPath, onBack = navigateBack) } }
 
-            // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
+            // â”€â”€ Wave 3 Cluster E: account and exam aggregation (10) â”€â”€â”€â”€â”€â”€â”€â”€
             composable(
                 route = Routes.BILLING,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/billing" }),
@@ -2874,7 +2878,7 @@ fun RnNavHost() {
                 }
             }
 
-            // ── Web-content structure routes (native shell + WebView) ───────
+            // â”€â”€ Web-content structure routes (native shell + WebView) â”€â”€â”€â”€â”€â”€â”€
             composable(
                 route = "web-page?path={path}&title={title}",
                 arguments = listOf(
@@ -2965,7 +2969,7 @@ fun RnNavHost() {
             // Help Center and the Site Directory render natively (Phase B): the
             // FAQ copy comes from assets/info/help.json, generated from the
             // website's platform-content.ts, and the directory lists real app
-            // routes — no WebView on either screen.
+            // routes â€” no WebView on either screen.
             composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
                 com.ravikisan.platform.compose.ui.screens.social.SupportHub(
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
@@ -2989,7 +2993,7 @@ fun RnNavHost() {
             }
             // Legal pages render natively from `assets/policy/pages.json`
             // (generated by content-tools/native-policy-pages.mjs from the same
-            // Next.js sources) — no WebView, no network needed.
+            // Next.js sources) â€” no WebView, no network needed.
             composable(route = Routes.LEGAL_COOKIES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/cookies" })) {
                 PolicyScreen("cookies")
             }
@@ -3118,7 +3122,7 @@ fun RnNavHost() {
                 }
             }
 
-            // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────
+            // â”€â”€ Parity stubs (Agent 1, parity plan B0) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             // One destination per remaining website section, registered from
             // the WebParity registry so native-parity-check.mjs can verify the
             // ledger. Worker 4 promotes a stub by writing the real screen and
@@ -3130,7 +3134,7 @@ fun RnNavHost() {
                     route = stub.route,
                     arguments = argNames.map { name -> navArgument(name) { type = NavType.StringType } },
                 ) {
-                    // RQ-11: the ONE plan-mandated placeholder (parity plan §0.6) —
+                    // RQ-11: the ONE plan-mandated placeholder (parity plan Â§0.6) â€”
                     // replaces the older StubScreen (deleted); centered like the
                     // pre-parity stubs so the honest card doesn't hug the top edge.
                     Surface(modifier = Modifier.fillMaxSize()) {
@@ -3168,7 +3172,7 @@ fun RnNavHost() {
             )
         }
 
-        // Global context-aware AI Page Agent floating widget — updates
+        // Global context-aware AI Page Agent floating widget â€” updates
         // automatically whenever the active route or frame context changes.
         val frameOverride by PageAgentContextBus.overrideState.collectAsStateWithLifecycle()
         LaunchedEffect(currentRoute) {

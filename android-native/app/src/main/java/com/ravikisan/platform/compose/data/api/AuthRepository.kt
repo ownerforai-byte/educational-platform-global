@@ -271,7 +271,9 @@ class AuthRepository(
             firebaseAuth?.signOut()
             Result.Success(
                 user = null,
-                message = resp.body()?.message ?: "Account permanently deleted.",
+                // deleteAccount returns Response<Unit>-style bodies on some
+                // deployments; never assume a `message` field exists.
+                message = "Account permanently deleted.",
             )
         }
     } catch (e: CancellationException) {

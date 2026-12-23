@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -1126,54 +1127,85 @@ private fun SubjectsSurface(
 
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(listState)
+    var showDictionary by remember { mutableStateOf(false) }
 
-    LazyColumn(
-        state = listState,
+    if (showDictionary) {
+        com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
+            onDismiss = { showDictionary = false },
+        )
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF4F7FA)),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 120.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
+        // Dedicated Learn / Subjects header with right-corner Dictionary book icon
+        Surface(color = Color(0xFF0B6986)) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "My Subjects",
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                        ),
-                        color = Color(0xFF0F172A),
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
                     )
                     Text(
                         text = "$classFilter · Pick a subject to study",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
-                        color = Color(0xFF64748B),
+                        fontSize = 11.5.sp,
+                        color = Color.White.copy(alpha = 0.85f),
                     )
                 }
-                Surface(
-                    onClick = { onNavigatePath("/search") },
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-                    modifier = Modifier.size(42.dp),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Filled.Search,
-                            contentDescription = "Search subjects",
-                            tint = Color(0xFF334155),
-                            modifier = Modifier.size(20.dp),
-                        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        onClick = { onNavigatePath("/search") },
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color.White.copy(alpha = 0.16f),
+                        modifier = Modifier.size(36.dp),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = "Search subjects",
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    }
+                    Surface(
+                        onClick = { showDictionary = true },
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color.White.copy(alpha = 0.16f),
+                        modifier = Modifier.size(36.dp),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                contentDescription = "Dictionary",
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
                 }
             }
         }
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .weight(1f),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 120.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
 
         // Overall Mastery Card
         item {
@@ -1386,6 +1418,7 @@ private fun SubjectsSurface(
                 action = "Open Offline Study",
                 onClick = { onNavigatePath("/downloads") },
             )
+        }
         }
     }
 }

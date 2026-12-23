@@ -28,20 +28,27 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.HistoryEdu
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SpaceDashboard
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material3.Surface
+import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.ui.icons.Award
 import com.ravikisan.platform.compose.ui.icons.BarChart3
 import com.ravikisan.platform.compose.ui.icons.Bell
@@ -163,156 +170,252 @@ fun ProfileScreen(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 100.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 100.dp),
     ) {
         item("identity") {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
                     .background(Color(0xFF0B6986))
-                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                // Uploaded banner image (owner 2026-12-08: profile photo banner image).
-                state.coverUrl?.let { cover ->
+                // Top bar: My Profile + compact Share & Settings icons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Spacer(Modifier.width(64.dp))
+                    Text(
+                        "My Profile",
+                        modifier = Modifier.weight(1f),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                    )
                     Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(96.dp)
-                            .clip(RoundedCornerShape(12.dp)),
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.16f))
+                            .clickable { onNavigatePath("/referrals") },
+                        contentAlignment = Alignment.Center,
                     ) {
-                        coil.compose.AsyncImage(
-                            model = cover,
-                            contentDescription = "Cover image",
-                            modifier = Modifier.fillMaxSize(),
-                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        Icon(
+                            Icons.AutoMirrored.Filled.Send,
+                            contentDescription = "Share profile",
+                            tint = Color.White,
+                            modifier = Modifier.size(15.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.16f))
+                            .clickable { onNavigatePath("/settings") },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Filled.Settings,
+                            contentDescription = "Settings",
+                            tint = Color.White,
+                            modifier = Modifier.size(16.dp),
                         )
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(contentAlignment = Alignment.BottomEnd) {
-                        Box(
-                            Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                                .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (state.avatarUrl != null) {
-                                coil.compose.AsyncImage(
-                                    model = state.avatarUrl,
-                                    contentDescription = "Profile photo",
-                                    modifier = Modifier.fillMaxSize().clip(CircleShape),
-                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+
+                // Glass Identity Banner Card (moved upward, compact, all profile info in small text)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color.White.copy(alpha = 0.10f))
+                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(16.dp))
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(contentAlignment = Alignment.BottomCenter) {
+                            Box(
+                                Modifier
+                                    .size(58.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(alpha = 0.18f))
+                                    .border(2.dp, Color.White.copy(alpha = 0.65f), CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (state.avatarUrl != null) {
+                                    coil.compose.AsyncImage(
+                                        model = state.avatarUrl,
+                                        contentDescription = "Profile photo",
+                                        modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    )
+                                } else {
+                                    Text(
+                                        initials,
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                    )
+                                }
+                            }
+                            // Camera badge (opens Edit Profile)
+                            Box(
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White)
+                                    .clickable(onClick = openEditor),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    Icons.Filled.CameraAlt,
+                                    contentDescription = "Change photo",
+                                    modifier = Modifier.size(11.dp),
+                                    tint = Color(0xFF0B6986),
                                 )
-                            } else {
+                            }
+                            // Level gold pill on avatar bottom
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(RnAccent.amber)
+                                    .padding(horizontal = 7.dp, vertical = 1.dp),
+                            ) {
                                 Text(
-                                    initials,
-                                    style = MaterialTheme.typography.headlineSmall,
+                                    "Lv ${state.level.level}",
+                                    fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White,
+                                    color = Color(0xFF1F2937),
                                 )
                             }
                         }
-                        // The photo badge opens the record editor (avatar + cover).
-                        Box(
-                            Modifier
-                                .size(22.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surface)
-                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                                .clickable(onClick = openEditor),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                Icons.Filled.AccountCircle,
-                                contentDescription = "Change photo",
-                                modifier = Modifier.size(12.dp),
-                                tint = MaterialTheme.colorScheme.primary,
+
+                        Spacer(Modifier.width(12.dp))
+
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    displayName,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = Color.White,
+                                )
+                                TeacherVerifiedTick(
+                                    assignedBadgeIds = user?.assignedBadgeIds.orEmpty(),
+                                    isOwner = tier == AccessLevel.OWNER,
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(Color.White.copy(alpha = 0.16f))
+                                        .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                                ) {
+                                    Text(
+                                        state.level.title,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = Color.White,
+                                    )
+                                }
+                                state.username?.takeIf { it.isNotBlank() }?.let { uname ->
+                                    Text(
+                                        "@$uname",
+                                        fontSize = 10.sp,
+                                        color = Color.White.copy(alpha = 0.85f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                            LinearProgressIndicator(
+                                progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
+                                modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
+                                color = RnAccent.amber,
+                                trackColor = Color.White.copy(alpha = 0.24f),
                             )
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val toNext = (state.level.nextXp - state.level.currentXp).coerceAtLeast(0)
                             Text(
-                                displayName,
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
+                                "${state.sparks ?: 0} SP · ${state.level.progressPercent}% · " +
+                                    if (state.level.level >= 6) "${state.level.currentXp} XP · Max"
+                                    else "$toNext XP to Lv ${state.level.level + 1} >",
+                                fontSize = 10.sp,
+                                color = Color.White.copy(alpha = 0.88f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                color = Color.White,
-                            )
-                            TeacherVerifiedTick(
-                                assignedBadgeIds = user?.assignedBadgeIds.orEmpty(),
-                                isOwner = tier == AccessLevel.OWNER,
                             )
                         }
                     }
-                    androidx.compose.material3.IconButton(
-                        onClick = { onNavigatePath("/settings") },
-                        modifier = Modifier.background(Color.White.copy(alpha = 0.16f), CircleShape),
-                    ) {
-                        Icon(Icons.Filled.Settings, "Settings", tint = Color.White)
-                    }
-                }
-                // Scholar XP bar — the website's ladder (100 XP per completed topic).
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    LinearProgressIndicator(
-                        progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
-                        color = RnAccent.amber,
-                        trackColor = Color.White.copy(alpha = 0.24f),
-                    )
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+
+                    // All profile details shown in small text inside banner
+                    val bannerMeta = buildList {
+                        state.bio?.takeIf { it.isNotBlank() }?.let { add(it) }
+                        state.location?.takeIf { it.isNotBlank() }?.let { add(it) }
+                        user?.email?.takeIf { it.isNotBlank() }?.let { add(it) }
+                        state.website?.takeIf { it.isNotBlank() }?.let { add(it) }
+                    }.joinToString(" · ")
+                    if (bannerMeta.isNotBlank()) {
                         Text(
-                            "Level ${state.level.level} · ${state.level.title}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.White.copy(alpha = 0.86f),
-                            maxLines = 1,
+                            bannerMeta,
+                            fontSize = 10.sp,
+                            lineHeight = 14.sp,
+                            color = Color.White.copy(alpha = 0.85f),
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            if (state.level.level >= 6) {
-                                "${state.level.currentXp} XP · top level"
-                            } else {
-                                "${state.level.currentXp} XP · ${state.level.nextXp - state.level.currentXp} to next level"
-                            },
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.White.copy(alpha = 0.86f),
                         )
                     }
                 }
             }
         }
         stickyHeader {
-            Row(
-                Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(vertical = 8.dp)
-                    .clip(RoundedCornerShape(16.dp)).background(Color(0xFF084C64)).padding(4.dp),
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF0B6986))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
             ) {
-                listOf("Overview", "Progress", "Saved", "More").forEachIndexed { index, name ->
-                    val active = tab == index
-                    Box(
-                        Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                            .background(if (active) Color.White else Color.Transparent)
-                            .clickable { selectPage(index) }.padding(vertical = 14.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(name, style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                            color = if (active) Color(0xFF0B6986) else Color.White)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFF084C64))
+                        .padding(4.dp),
+                ) {
+                    listOf("Overview", "Progress", "Saved", "More").forEachIndexed { index, name ->
+                        val active = tab == index
+                        Box(
+                            Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                                .background(if (active) Color.White else Color.Transparent)
+                                .clickable { selectPage(index) }.padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                name,
+                                fontSize = 12.sp,
+                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                color = if (active) Color(0xFF0B6986) else Color.White,
+                            )
+                        }
                     }
                 }
             }
         }
         item("profile-panel") {
             Column(
-                Modifier.fillMaxWidth().pointerInput(tab) {
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp).pointerInput(tab) {
                     var distance = 0f
                     detectHorizontalDragGestures(
                         onDragStart = { distance = 0f },
@@ -421,109 +524,105 @@ private fun OverviewTab(
             }
         }
 
-        // Details board — the website's /profile/details grid, native.
-        Card(
-            Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        // Add a bio card (tapping opens Edit Profile)
+        Surface(
+            onClick = openEditor,
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Column(
-                Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "Your details",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    TextButton(onClick = openEditor) { Text("Edit") }
-                }
-                DetailRow("Full name", state.profileName)
-                DetailRow("Username", state.username?.let { "@$it" })
-                DetailRow("Email", email)
-                DetailRow("Location", state.location)
-                DetailRow("Website", state.website)
-                DetailRow("Bio", state.bio)
-                // The bio row is the "Add a bio" affordance — it opens the editor.
-                if (state.bio.isNullOrBlank()) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable(onClick = openEditor)
-                            .padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Filled.PenLine,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            "Add a bio",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
+                Icon(
+                    Icons.Filled.PenLine,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    state.bio?.takeIf { it.isNotBlank() } ?: "Add a bio",
+                    fontSize = 13.sp,
+                    color = if (state.bio.isNullOrBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
 
-        Button(
+        // Edit Profile pill button (also opens Edit Profile)
+        Surface(
             onClick = openEditor,
-            modifier = Modifier.fillMaxWidth().height(48.dp),
+            shape = RoundedCornerShape(14.dp),
+            color = Color(0xFFE6F3F8),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Icon(Icons.Filled.PenLine, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("Edit Profile")
+            Row(
+                modifier = Modifier.padding(vertical = 13.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Filled.PenLine, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color(0xFF1F2937))
+                Spacer(Modifier.width(8.dp))
+                Text("Edit Profile", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1F2937))
+            }
         }
 
         // Followers · Following · Posts
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-                .padding(vertical = 16.dp),
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            StatCell(state.followers, "Followers", Modifier.weight(1f)) { onNavigatePath("/users") }
-            StatDivider()
-            StatCell(state.following, "Following", Modifier.weight(1f)) { onNavigatePath("/users") }
-            StatDivider()
-            StatCell(state.posts, "Posts", Modifier.weight(1f)) { onNavigatePath("/ai/community") }
-        }
-        Text(
-            "Followers and following open the Students directory · posts open the community board.",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 4.dp),
-        )
-
-        // Details · Settings shortcuts
-        MenuList {
-            MenuRow(Icons.Filled.Person, "Friends & chats", "Community and study partners") { onNavigatePath("/ai/community") }
+            Row(Modifier.padding(vertical = 14.dp)) {
+                StatCell(state.followers, "Followers ›", Modifier.weight(1f)) { onNavigatePath("/users") }
+                StatDivider()
+                StatCell(state.following, "Following ›", Modifier.weight(1f)) { onNavigatePath("/users") }
+                StatDivider()
+                StatCell(state.posts, "Posts ›", Modifier.weight(1f)) { onNavigatePath("/ai/community") }
+            }
         }
 
-        // Stat strip: streak · topics · rank · sparks
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-                .padding(vertical = 12.dp),
+        // Add social media links card (opens Edit Profile)
+        Surface(
+            onClick = openEditor,
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            MiniStat("${state.streak}", "Streak", Modifier.weight(1f))
-            StatDivider()
-            MiniStat("${state.topicsCompleted}", "Topics", Modifier.weight(1f))
-            StatDivider()
-            MiniStat(state.sparks?.toString() ?: "—", "Sparks", Modifier.weight(1f))
+            Row(
+                modifier = Modifier.padding(vertical = 13.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Filled.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color(0xFF0B6986))
+                Spacer(Modifier.width(8.dp))
+                Text("Add social media links", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF0B6986))
+            }
+        }
+
+        // Stat strip: Sparks · Streak · Quizzes · Chapters · Rank
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                MiniStat("${state.sparks ?: 0}", "Sparks", Modifier.weight(1f))
+                MiniStat("${state.streak}", "Streak", Modifier.weight(1f))
+                MiniStat("${state.quizzesTaken ?: 0}", "Quizzes", Modifier.weight(1f))
+                MiniStat("${state.topicsCompleted}", "Chapters", Modifier.weight(1f))
+                MiniStat(state.rank?.let { "#$it" } ?: "\u2014", "Rank", Modifier.weight(1f))
+            }
         }
 
         // Subject mastery — real completion per subject.

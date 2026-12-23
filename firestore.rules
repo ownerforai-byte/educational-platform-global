@@ -51,6 +51,17 @@ service cloud.firestore {
       // Delete: Prevent deletion (profile should persist)
       allow delete: if false;
     }
+
+    // ===== AI TOOL HISTORIES (Model Papers, Hot Repeats, Pattern Reports, Answer Checker, Paraphraser, Writing Coach) =====
+
+    match /users/{uid}/ai_tool_history/{toolKey} {
+      allow read: if isAuthenticated() && isOwner(uid);
+      allow create, update: if isAuthenticated() && isOwner(uid) &&
+                              request.resource.data.keys().hasOnly(['entriesJson', 'updatedAt']) &&
+                              request.resource.data.entriesJson is string &&
+                              request.resource.data.updatedAt is int;
+      allow delete: if isAuthenticated() && isOwner(uid);
+    }
     
     // ===== AI CONVERSATIONS =====
     

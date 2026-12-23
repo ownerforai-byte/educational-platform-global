@@ -94,6 +94,20 @@ data class AiChatTurn(
     val images: List<String> = emptyList(),
 )
 
+/**
+ * Single-prompt request/response pair for the one-shot AI tool screens.
+ * [mode] rides the backend `task` marker and [console] the `console`
+ * marker on `POST /api/ai`; the server still merges its master prompt.
+ */
+data class AiToolRequest(
+    val message: String,
+    val mode: String? = null,
+    val console: String? = null,
+    val images: List<String>? = null,
+)
+
+data class AiToolReply(val reply: String)
+
 interface AiChatRepository {
     /** Live SSE answer channel; completes when the server sends `done` or closes. */
     fun streamChat(
@@ -103,6 +117,37 @@ interface AiChatRepository {
         subject: String? = null,
         session: String? = null,
     ): Flow<AiStreamChunk>
+
+    /**
+     * One-shot helper for the single-prompt tool screens (translator,
+     * paraphraser, vocabulary, writing coach, question assistant): sends
+     * [prompt] as the sole user turn through the live `POST /api/ai` SSE
+     * channel and collects the streamed answer into one [AiToolReply].
+     * Photos ride the latest user turn, exactly like [streamChat].
+     */
+    suspend fun send(request: AiToolRequest): Result<AiToolReply> {
+        val reply = StringBuilder()
+        try {
+            streamChat(
+                turns = listOf(
+                    AiChatTurn(role = "user", content = request.message, images = request.images.orEmpty()),
+                ),
+                console = request.console,
+                task = request.mode,
+            ).collect { chunk ->
+                when (chunk) {
+                    is AiStreamChunk.Content -> reply.append(chunk.text)
+                    is AiStreamChunk.Done -> Unit
+                    else -> Unit
+                }
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (http: HttpException) {
+            return Result.failure(http)
+        }
+        return Result.success(AiToolReply(reply = reply.toString()))
+    }
 
     suspend fun sparkUsage(): Result<AiSparkUsageDto>
     suspend fun status(): AiStatusDto

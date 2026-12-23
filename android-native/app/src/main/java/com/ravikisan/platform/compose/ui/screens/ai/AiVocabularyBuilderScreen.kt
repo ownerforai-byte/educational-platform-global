@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import com.ravikisan.platform.compose.core.contract.AiChatRequestDto
+import com.ravikisan.platform.compose.data.repository.AiToolRequest
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -74,14 +74,14 @@ class AiVocabularyBuilderViewModel @Inject constructor(
         val prompt = buildString {
             append("Extract and explain 10-15 key vocabulary words or technical terms at the $level student level. ")
             if (includeNepali) {
-                append("For every word, include its phonetic pronunciation, Nepali meaning (नेपाली अर्थ), part of speech, clear English definition, and an example sentence.\n\n")
+                append("For every word, include its phonetic pronunciation, Nepali meaning (à¤¨à¥‡à¤ªà¤¾à¤²à¥€ à¤…à¤°à¥à¤¥), part of speech, clear English definition, and an example sentence.\n\n")
             } else {
                 append("For every word, include part of speech, clear English definition, synonyms, and an example sentence.\n\n")
             }
             append("Text or Topic:\n").append(content)
         }
         return repository.send(
-            AiChatRequestDto(
+            AiToolRequest(
                 message = prompt,
                 mode = "vocabulary-builder",
             ),
@@ -196,7 +196,7 @@ fun AiVocabularyBuilderScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            text = "Tᴛ",
+                            text = "Tá´›",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.ExtraBold,
                             color = emerald,
@@ -473,14 +473,14 @@ fun AiVocabularyBuilderScreen(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = if (loading) "Building Vocabulary…" else "Build Vocabulary",
+                    text = if (loading) "Building Vocabularyâ€¦" else "Build Vocabulary",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (loading) {
-                AiLoadingState(label = "Extracting key words & meanings…")
+                AiLoadingState(label = "Extracting key words & meaningsâ€¦")
             }
 
             resultText?.let { vocab ->

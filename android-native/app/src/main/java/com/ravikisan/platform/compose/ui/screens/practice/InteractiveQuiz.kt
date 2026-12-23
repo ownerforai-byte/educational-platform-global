@@ -52,7 +52,7 @@ private fun Header(title: String, back: () -> Unit, extra: @Composable ColumnSco
     Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(sea, Color(0xFF104565))))
         .padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = back) { Text("← Back", color = Color.White) }
+            TextButton(onClick = back) { Text("Ã¢â€ Â Back", color = Color.White) }
             Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
         extra()
@@ -147,7 +147,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                     page == "loading" -> {
                         Header("Preparing your quiz", { exit() }) {}
                         LinearProgressIndicator(Modifier.fillMaxWidth())
-                        Text("Verner is generating $count questions for $subject…", Modifier.padding(22.dp))
+                        Text("Verner is generating $count questions for $subject\u2026", Modifier.padding(22.dp))
                         repeat(3) {
                             Card(Modifier.padding(14.dp).fillMaxWidth()) {
                                 repeat(4) { Box(Modifier.padding(10.dp).fillMaxWidth(if (it == 3) .55f else .9f)
@@ -173,13 +173,13 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                 page = if (video == 0) "play" else "video"
                             } catch (e: CancellationException) { throw e }
                             catch (_: Exception) {
-                                error = "Couldn’t generate this quiz. Check your connection and retry, or use Downloads."
+                                error = "CouldnÃ¢â‚¬â„¢t generate this quiz. Check your connection and retry, or use Downloads."
                                 page = "setup"
                             }
                         }
                     }
                     page == "video" -> {
-                        Header("Verner · Sponsor", { page = "play" }) {}
+                        Header("Verner Ã‚Â· Sponsor", { page = "play" }) {}
                         AndroidView(factory = { ctx -> VideoView(ctx).apply {
                             setOnCompletionListener { page = "play" }
                             setOnErrorListener { _, _, _ -> page = "play"; true }
@@ -241,12 +241,12 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                     }
                     page == "history" || page == "downloads" -> {
                         Header(if (page == "history") "Quiz analytics" else "My downloads", { exit() }) {
-                            Text("Quizzes · ${sets.size} saved offline", color = Color.White)
+                            Text("Quizzes Ã‚Â· ${sets.size} saved offline", color = Color.White)
                         }
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             if (page == "history") {
                                 if (history.isEmpty()) Text("Finish a quiz to see your progress.")
-                                history.asReversed().forEach { Text(it.getString("title") + "   ·   " + it.getInt("score") + "%") }
+                                history.asReversed().forEach { Text(it.getString("title") + "   Ã‚Â·   " + it.getInt("score") + "%") }
                             }
                             var search by remember { mutableStateOf("") }
                             OutlinedTextField(search, { search = it }, label = { Text("Search quizzes") }, shape = round)
@@ -254,10 +254,10 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                 OutlinedCard(Modifier.fillMaxWidth(), shape = round) {
                                     Column(Modifier.padding(14.dp)) {
                                         Text(set.title, fontWeight = FontWeight.Bold)
-                                        Text("${set.questions.size} questions · ${set.data.getString("difficulty")}")
+                                        Text("${set.questions.size} questions Ã‚Â· ${set.data.getString("difficulty")}")
                                         Text(prefs.getString("rows.${set.id}", null) ?: set.stages.distinct().joinToString())
                                         val pending = prefs.contains("pending.${set.id}")
-                                        if (pending) Text("Result saved on device · Waiting to sync")
+                                        if (pending) Text("Result saved on device Ã‚Â· Waiting to sync")
                                         Row {
                                             TextButton({ retry = false; selected = set.id; page = "play" }) { Text("Play") }
                                             TextButton({ selected = set.id; page = "review" }, enabled = prefs.contains("answers." + set.id)) { Text("Review") }
@@ -281,7 +281,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             }
                             if (answers.length() == 0) Text("Play this quiz first.")
                             else active.questions.forEachIndexed { i, q ->
-                                Text((if (answers.optInt(i) == q.correct) "✓ " else "✗ ") + q.prompt, fontWeight = FontWeight.Bold)
+                                Text((if (answers.optInt(i) == q.correct) "Ã¢Å“â€œ " else "Ã¢Å“â€” ") + q.prompt, fontWeight = FontWeight.Bold)
                                 Explanation(q)
                             }
                         }
@@ -290,16 +290,16 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                         Header(chapter.title, close) {}
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text("$grade · $subject", color = sea)
+                            Text("$grade Ã‚Â· $subject", color = sea)
                             Text("10 questions", style = MaterialTheme.typography.titleLarge)
                             Options(listOf("Easy", "Intermediate", "Hard"), setOf(difficulty)) { difficulty = it }
                             Text("Your first result syncs to your account. Verner receives your score, chapter progress, account ID and email by email. Replays are for practice.")
                             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
                             if (!network.isOnline) Text("Connect to create a new quiz or try a saved one.")
                             Action("Start chapter quiz", network.isOnline) { retry = false; error = ""; page = "loading" }
-                            sets.filter { it.title == "$grade · $subject" && it.chapters == chapters }.forEach { set ->
+                            sets.filter { it.title == "$grade Ã‚Â· $subject" && it.chapters == chapters }.forEach { set ->
                                 OutlinedButton({ selected = set.id; retry = false; page = "play" }) {
-                                    Text("Practice saved quiz · " + java.util.Date(set.data.optLong("saved")))
+                                    Text("Practice saved quiz Ã‚Â· " + java.util.Date(set.data.optLong("saved")))
                                 }
                             }
                         }
@@ -318,7 +318,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                 kpis = QuizHubKpis(
                                     completed = history.size,
                                     avgScorePct = avgScore,
-                                    bestSubject = best?.key?.substringAfter(" · "),
+                                    bestSubject = best?.key?.substringAfter(" · ") ?: "—",
                                 ),
                                 collapseFraction = collapseFraction,
                                 onBack = { exit() },
@@ -333,7 +333,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             ) {
                                 if (!network.isOnline) {
                                     Text(
-                                        "Offline · Play a saved quiz in Downloads.",
+                                        "Offline Ã‚Â· Play a saved quiz in Downloads.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = QuizThemeTokens.AmberDark,
                                     )
@@ -376,7 +376,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                                 )
                                             }
                                             Text(
-                                                "Resume →",
+                                                "Resume Ã¢â€ â€™",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = QuizThemeTokens.SkyFg,
@@ -404,7 +404,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
-                                        QuizSectionTitle("Chapters · ${chapters.size} selected")
+                                        QuizSectionTitle("Chapters Ã‚Â· ${chapters.size} selected")
                                         TextButton({ chapters = if (chapters.isEmpty()) units.take(minOf(count, 10)) else emptyList() }) {
                                             Text(if (chapters.isNotEmpty()) "Clear" else "Mix ${minOf(count, 10, units.size)}")
                                         }
@@ -474,7 +474,7 @@ private fun Explanation(q: FreeQuestion) {
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Explanation", fontWeight = FontWeight.Bold)
         Text(q.explanation)
-        Text("Correct option · " + q.rightOption, fontWeight = FontWeight.Bold)
+        Text("Correct option Ã‚Â· " + q.rightOption, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -567,7 +567,9 @@ private fun QuizPlayer(
             QuizProgressStepper(
                 currentIndex = index,
                 statuses = statuses,
-                onJumpTo = { index = it },
+                total = size,
+                bookmarkedIndices = bookmarked,
+                onSelectQuestion = { index = it },
             )
 
             key(index) {
@@ -699,7 +701,7 @@ private fun QuizResult(set: QuizSet, questions: List<FreeQuestion>, picks: List<
                             }
                             Surface(Modifier.fillMaxWidth(), shape = round, border = BorderStroke(1.dp, tint),
                                 color = tint.copy(alpha = .08f)) {
-                                Text((when (j) { q.correct -> "✓ "; picks[i] -> "✗ "; else -> "" }) + option,
+                                Text((when (j) { q.correct -> "Ã¢Å“â€œ "; picks[i] -> "Ã¢Å“â€” "; else -> "" }) + option,
                                     Modifier.padding(12.dp))
                             }
                         }

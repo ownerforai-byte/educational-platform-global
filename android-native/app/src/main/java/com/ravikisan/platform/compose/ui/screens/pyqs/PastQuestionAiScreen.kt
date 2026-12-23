@@ -73,6 +73,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.ravikisan.platform.compose.ui.screens.ai.ImportDownloadsSheet
 import com.ravikisan.platform.compose.ui.screens.ai.PickAppChapterSheet
+import com.ravikisan.platform.compose.ui.screens.ai.local.AiToolHistoryStore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -112,25 +113,24 @@ private data class ModelPaperHistoryEntry(
     val timestamp: Long,
 )
 
-private fun loadModelPaperHistory(context: Context): List<ModelPaperHistoryEntry> {
-    val raw = context.getSharedPreferences("rn_past_question_ai_history", Context.MODE_PRIVATE)
-        .getString("entries", "[]") ?: "[]"
-    return runCatching {
-        val arr = JSONArray(raw)
-        List(arr.length()) { i ->
-            val o = arr.getJSONObject(i)
-            ModelPaperHistoryEntry(
-                id = o.optString("id"),
-                title = o.optString("title"),
-                markType = o.optString("markType"),
-                style = o.optString("style"),
-                minutes = o.optInt("minutes", 15),
-                content = o.optString("content"),
-                timestamp = o.optLong("timestamp", 0L),
-            )
-        }
-    }.getOrDefault(emptyList())
-}
+private fun parseModelPaperHistory(raw: String): List<ModelPaperHistoryEntry> = runCatching {
+    val arr = JSONArray(raw)
+    List(arr.length()) { i ->
+        val o = arr.getJSONObject(i)
+        ModelPaperHistoryEntry(
+            id = o.optString("id"),
+            title = o.optString("title"),
+            markType = o.optString("markType"),
+            style = o.optString("style"),
+            minutes = o.optInt("minutes", 15),
+            content = o.optString("content"),
+            timestamp = o.optLong("timestamp", 0L),
+        )
+    }
+}.getOrDefault(emptyList())
+
+private fun loadModelPaperHistory(context: Context): List<ModelPaperHistoryEntry> =
+    parseModelPaperHistory(AiToolHistoryStore.readLocal(context, "rn_past_question_ai_history"))
 
 private fun saveModelPaperHistory(context: Context, entries: List<ModelPaperHistoryEntry>) {
     val arr = JSONArray()
@@ -147,10 +147,7 @@ private fun saveModelPaperHistory(context: Context, entries: List<ModelPaperHist
             },
         )
     }
-    context.getSharedPreferences("rn_past_question_ai_history", Context.MODE_PRIVATE)
-        .edit()
-        .putString("entries", arr.toString())
-        .apply()
+    AiToolHistoryStore.writeAndSync(context, "past_question_ai", "rn_past_question_ai_history", arr.toString())
 }
 
 private val PqTeal = Color(0xFF0B6B8A)
@@ -199,6 +196,9 @@ fun PastQuestionAiScreen(
 
     LaunchedEffect(Unit) {
         classes = paperLoad { model.classes() }.orEmpty()
+        AiToolHistoryStore.pullFromFirestore(context, "past_question_ai", "rn_past_question_ai_history") { cloudJson ->
+            modelHistory = parseModelPaperHistory(cloudJson)
+        }
     }
 
     LaunchedEffect(track, subjectSlug) {
@@ -306,7 +306,7 @@ fun PastQuestionAiScreen(
                                     color = if (active) PqTeal else Color(0xFF111827),
                                 )
                                 Text(
-                                    "${subj.unitCount} chapters · FM $fullMarks",
+                                    "${subj.slug} · FM $fullMarks",
                                     fontSize = 12.sp,
                                     color = Color(0xFF6B7280),
                                 )
@@ -412,13 +412,11 @@ fun PastQuestionAiScreen(
                     Text("Official Specification Grid", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFF111827))
                 }
 
-                val specGroups = remember(fullMarks) {
-                    listOf(
-                        Triple("Group A · MCQ / VSA", "${(fullMarks * 0.15).toInt().coerceAtLeast(5)} Marks", false to "MCQ · ~${(fullMarks * 0.24).toInt().coerceAtLeast(10)} min budget"),
-                        Triple("Group B · Short Answer", "${(fullMarks * 0.43).toInt().coerceAtLeast(16)} Marks", true to "Short Answer · ~${(fullMarks * 0.9).toInt().coerceAtLeast(40)} min budget"),
-                        Triple("Group C · Long Answer", "${(fullMarks * 0.42).toInt().coerceAtLeast(16)} Marks", true to "Long Answer · ~${(fullMarks * 1.1).toInt().coerceAtLeast(45)} min budget"),
-                    )
-                }
+                val specGroups = listOf(
+                    Triple("Group A · MCQ / VSA", "${(fullMarks * 0.15).toInt().coerceAtLeast(5)} Marks", false to "MCQ · ~${(fullMarks * 0.24).toInt().coerceAtLeast(10)} min budget"),
+                    Triple("Group B · Short Answer", "${(fullMarks * 0.43).toInt().coerceAtLeast(16)} Marks", true to "Short Answer · ~${(fullMarks * 0.9).toInt().coerceAtLeast(40)} min budget"),
+                    Triple("Group C · Long Answer", "${(fullMarks * 0.42).toInt().coerceAtLeast(16)} Marks", true to "Long Answer · ~${(fullMarks * 1.1).toInt().coerceAtLeast(45)} min budget"),
+                )
                 items(specGroups) { (gTitle, gMarks, meta) ->
                     val (hasOr, gDesc) = meta
                     Surface(
@@ -627,7 +625,7 @@ fun PastQuestionAiScreen(
                         ) {
                             Column(Modifier.padding(12.dp)) {
                                 Text(item.title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                Text(item.subtitle, fontSize = 11.sp, color = Color(0xFF6B7280))
+                                Text(item.subtitle ?: "", fontSize = 11.sp, color = Color(0xFF6B7280))
                             }
                         }
                     }
@@ -2115,8 +2113,22 @@ fun PastQuestionAiScreen(
                                                 "",
                                             )
                                         }
-                                        patternReport = res ?: "Unable to analyze paper patterns right now. Please try again."
+                                        val reportOut = res ?: "Unable to analyze paper patterns right now. Please try again."
+                                        patternReport = reportOut
                                         analyzingPattern = false
+                                        if (res != null) {
+                                            val entry = ModelPaperHistoryEntry(
+                                                id = System.currentTimeMillis().toString(),
+                                                title = "$gradeBadge $activeSubjectName · Pattern Report",
+                                                markType = notesStyle,
+                                                style = notesDifficulty,
+                                                minutes = 10,
+                                                content = reportOut,
+                                                timestamp = System.currentTimeMillis(),
+                                            )
+                                            modelHistory = listOf(entry) + modelHistory
+                                            saveModelPaperHistory(context, modelHistory)
+                                        }
                                     }
                                 },
                                 shape = RoundedCornerShape(14.dp),

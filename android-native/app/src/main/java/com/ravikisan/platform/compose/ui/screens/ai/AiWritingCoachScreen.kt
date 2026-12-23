@@ -73,9 +73,10 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import com.ravikisan.platform.compose.core.contract.AiChatRequestDto
+import com.ravikisan.platform.compose.data.repository.AiToolRequest
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.screens.ai.local.AiToolHistoryStore
 import com.ravikisan.platform.compose.ui.components.chat.AttachmentChipsStrip
 import com.ravikisan.platform.compose.ui.components.chat.encodeImageUriToDataUrl
 import com.ravikisan.platform.compose.ui.theme.tabular
@@ -100,24 +101,23 @@ private data class WritingHistoryEntry(
     val timestamp: Long,
 )
 
-private fun loadWritingHistory(context: Context): List<WritingHistoryEntry> {
-    val raw = context.getSharedPreferences("rn_writing_coach_history", Context.MODE_PRIVATE)
-        .getString("entries", "[]") ?: "[]"
-    return runCatching {
-        val arr = JSONArray(raw)
-        List(arr.length()) { i ->
-            val o = arr.getJSONObject(i)
-            WritingHistoryEntry(
-                id = o.optString("id"),
-                taskType = o.optString("taskType", "NEB / SEE Essay"),
-                excerpt = o.optString("excerpt"),
-                feedback = o.optString("feedback"),
-                wordCount = o.optInt("wordCount", 0),
-                timestamp = o.optLong("timestamp", 0L),
-            )
-        }
-    }.getOrDefault(emptyList())
-}
+private fun parseWritingHistory(raw: String): List<WritingHistoryEntry> = runCatching {
+    val arr = JSONArray(raw)
+    List(arr.length()) { i ->
+        val o = arr.getJSONObject(i)
+        WritingHistoryEntry(
+            id = o.optString("id"),
+            taskType = o.optString("taskType", "NEB / SEE Essay"),
+            excerpt = o.optString("excerpt"),
+            feedback = o.optString("feedback"),
+            wordCount = o.optInt("wordCount", 0),
+            timestamp = o.optLong("timestamp", 0L),
+        )
+    }
+}.getOrDefault(emptyList())
+
+private fun loadWritingHistory(context: Context): List<WritingHistoryEntry> =
+    parseWritingHistory(AiToolHistoryStore.readLocal(context, "rn_writing_coach_history"))
 
 private fun saveWritingHistory(context: Context, entries: List<WritingHistoryEntry>) {
     val arr = JSONArray()
@@ -132,10 +132,7 @@ private fun saveWritingHistory(context: Context, entries: List<WritingHistoryEnt
                 .put("timestamp", e.timestamp),
         )
     }
-    context.getSharedPreferences("rn_writing_coach_history", Context.MODE_PRIVATE)
-        .edit()
-        .putString("entries", arr.toString())
-        .apply()
+    AiToolHistoryStore.writeAndSync(context, "writing_coach", "rn_writing_coach_history", arr.toString())
 }
 
 @HiltViewModel
@@ -156,7 +153,7 @@ class AiWritingCoachViewModel @Inject constructor(
             else append("Read and analyze the attached handwritten notebook page.")
         }
         return repository.send(
-            AiChatRequestDto(
+            AiToolRequest(
                 message = prompt,
                 mode = "writing-coach",
                 images = images.takeIf { it.isNotEmpty() },
@@ -187,6 +184,12 @@ fun AiWritingCoachScreen(
     var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
     var history by remember { mutableStateOf(loadWritingHistory(context)) }
     var selectedHistoryEntry by remember { mutableStateOf<WritingHistoryEntry?>(null) }
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        AiToolHistoryStore.pullFromFirestore(context, "writing_coach", "rn_writing_coach_history") { cloudJson ->
+            history = parseWritingHistory(cloudJson)
+        }
+    }
 
     val coachGradient = Brush.horizontalGradient(
         listOf(Color(0xFF0E7490), Color(0xFF9333EA), Color(0xFF0B6B8A)),
@@ -344,7 +347,7 @@ fun AiWritingCoachScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        text = "${entry.taskType} · ${entry.wordCount} words",
+                        text = "${entry.taskType} Â· ${entry.wordCount} words",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = tealPrimary,
@@ -415,7 +418,7 @@ fun AiWritingCoachScreen(
                                         color = tealPrimary,
                                     )
                                     Text(
-                                        text = "$dateText · ${entry.wordCount}w",
+                                        text = "$dateText Â· ${entry.wordCount}w",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = Color(0xFF64748B),
                                     )
@@ -501,7 +504,7 @@ fun AiWritingCoachScreen(
             }
             Column {
                 Text(
-                    text = "Paragraph hints · helps you rewrite...",
+                    text = "Paragraph hints Â· helps you rewrite...",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
                     color = Color.White.copy(alpha = 0.88f),
                 )
@@ -659,7 +662,7 @@ fun AiWritingCoachScreen(
                         modifier = Modifier.size(17.dp),
                     )
                     Text(
-                        text = "$taskType · Exam Formats & Templates",
+                        text = "$taskType Â· Exam Formats & Templates",
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF0F172A),
@@ -789,10 +792,10 @@ fun AiWritingCoachScreen(
                             listOf(
                                 "Formal Letter" to "Dear Sir/Madam,\nI am writing to draw your attention to...",
                                 "Letter to Editor" to "To The Editor,\nThrough the columns of your esteemed daily...",
-                                "News Report" to "Headline: ...\nKathmandu, Date — ...",
+                                "News Report" to "Headline: ...\nKathmandu, Date â€” ...",
                                 "Dialogue" to "Student A: ...\nStudent B: ...",
                                 "Book / Film Review" to "Title: ...\nAuthor/Director: ...\nSummary & Review: ...",
-                                "नेपाली निबन्ध" to "शीर्षक: ...\nपरिचय: ...",
+                                "à¤¨à¥‡à¤ªà¤¾à¤²à¥€ à¤¨à¤¿à¤¬à¤¨à¥à¤§" to "à¤¶à¥€à¤°à¥à¤·à¤•: ...\nà¤ªà¤°à¤¿à¤šà¤¯: ...",
                             ).forEach { (label, template) ->
                                 val selected = selectedFormat == label
                                 Surface(
@@ -868,14 +871,14 @@ fun AiWritingCoachScreen(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = if (loading) "Analyzing Writing…" else "Analyze Writing",
+                    text = if (loading) "Analyzing Writingâ€¦" else "Analyze Writing",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (loading) {
-                AiLoadingState(label = "Reviewing structure, grammar & exam format…")
+                AiLoadingState(label = "Reviewing structure, grammar & exam formatâ€¦")
             }
 
             feedback?.let { out ->

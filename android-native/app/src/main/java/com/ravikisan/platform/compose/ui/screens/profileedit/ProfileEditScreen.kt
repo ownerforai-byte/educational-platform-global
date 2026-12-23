@@ -4,36 +4,61 @@ import com.ravikisan.platform.compose.ui.components.common.RnFormSkeleton
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AlternateEmail
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.ravikisan.platform.compose.ui.components.common.DiscardChangesDialog
-import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,21 +67,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.core.contract.ProfileImageKind
+import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
 
-/**
- * /profile/edit screen (Wave 3 cluster E), mirroring
- * features/profile/profile-edit-form.tsx (text fields, visibility, optional
- * extras, dirty-gated Save/Cancel, and independent avatar/cover editing).
- */
+private val EditTeal = Color(0xFF0B6986)
+private val EditTealSoft = Color(0xFFE6F3F8)
+
+private val SUBJECT_OPTIONS = listOf(
+    "Mathematics", "Physics", "Chemistry", "Biology",
+    "English Literature", "History", "Geography", "Computer Science",
+    "Economics", "Political Science",
+)
+
+private val GENDER_OPTIONS = listOf("Male", "Female", "Other", "Prefer not to say")
+private val CLASS_OPTIONS = listOf("Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12")
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ProfileEditScreen(
     viewModel: ProfileEditViewModel = hiltViewModel(),
@@ -66,212 +101,569 @@ fun ProfileEditScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
-    var extrasOpen by remember { mutableStateOf(false) }
     val avatarPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         viewModel.uploadImage(ProfileImageKind.AVATAR, uri, context.contentResolver)
     }
-    val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        viewModel.uploadImage(ProfileImageKind.COVER, uri, context.contentResolver)
-    }
+
     val mediaBusy = state.uploadingKind != null || state.saving
-    var discard by remember { mutableStateOf<Boolean?>(null) }
-    androidx.activity.compose.BackHandler(enabled = state.dirty || mediaBusy) {
-        if (!mediaBusy) discard = true
+    var showDiscardSheet by remember { mutableStateOf(false) }
+
+    androidx.activity.compose.BackHandler(enabled = state.dirty && !mediaBusy) {
+        showDiscardSheet = true
     }
-    discard?.let { leave ->
-        DiscardChangesDialog({ discard = null }) {
-            discard = null
-            viewModel.cancel()
-            context.showEditFeedback("Changes discarded")
-            if (leave) onBack()
-        }
-    }
-    androidx.compose.runtime.LaunchedEffect(state.message) {
+
+    LaunchedEffect(state.message) {
         state.message?.takeUnless { it == "Profile saved." }?.let { context.showEditFeedback(it) }
     }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().imePadding().padding(horizontal = 16.dp),
-        contentPadding = PaddingValues(vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    if (showDiscardSheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showDiscardSheet = false },
+            sheetState = sheetState,
+            containerColor = Color.White,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .background(Color(0xFFFFEDD5), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = Color(0xFFEA580C), modifier = Modifier.size(22.dp))
+                    }
+                    Column {
+                        Text("Discard changes?", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color(0xFF111827))
+                        Text(
+                            "You have unsaved changes. Are you sure you want to go back without saving?",
+                            fontSize = 13.sp,
+                            color = Color(0xFF4B5563),
+                        )
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Button(
+                        onClick = { showDiscardSheet = false },
+                        modifier = Modifier.weight(1f).height(46.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF3F4F6), contentColor = Color(0xFF111827)),
+                    ) {
+                        Text("Keep editing", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    Button(
+                        onClick = {
+                            showDiscardSheet = false
+                            viewModel.cancel()
+                            context.showEditFeedback("Changes discarded")
+                            onBack()
+                        },
+                        modifier = Modifier.weight(1f).height(46.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEA580C), contentColor = Color.White),
+                    ) {
+                        Text("Discard", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+            }
+        }
+    }
+
+    val saveProfile: () -> Unit = {
+        viewModel.save { path ->
+            context.showEditFeedback("Profile saved")
+            onNavigatePath(path)
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFF4F7FA))
+            .imePadding(),
     ) {
-        item {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
-                    Text("Account status", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(state.displayName.ifBlank { "Student" }, fontWeight = FontWeight.SemiBold)
+        // Teal Header: < | Edit Profile | Save
+        Surface(color = EditTeal) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(
+                    onClick = {
+                        if (state.dirty && !mediaBusy) showDiscardSheet = true else onBack()
+                    },
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                }
+                Text(
+                    "Edit Profile",
+                    modifier = Modifier.weight(1f),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                TextButton(
+                    onClick = saveProfile,
+                    enabled = state.dirty && !mediaBusy,
+                ) {
                     Text(
-                        "Signed-in accounts can edit this profile.",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        if (state.saving) "Saving" else "Save",
+                        color = if (state.dirty && !mediaBusy) Color.White else Color.White.copy(alpha = 0.6f),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
         }
 
         if (!state.signedIn) {
-            item {
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(state.error ?: "Sign in to edit your profile.")
-                        Button(onClick = onOpenAuth) { Text("Sign In") }
-                    }
-                }
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(state.error ?: "Sign in to edit your profile.")
+                Button(onClick = onOpenAuth, colors = ButtonDefaults.buttonColors(containerColor = EditTeal)) { Text("Sign In") }
             }
-            return@LazyColumn
+            return
         }
 
         if (state.loading) {
-            item { RnFormSkeleton() }
-            return@LazyColumn
+            Box(Modifier.padding(16.dp)) { RnFormSkeleton() }
+            return
         }
 
-        state.error?.let { err -> item { Text(err, color = MaterialTheme.colorScheme.error) } }
+        val nameParts = state.form.fullName.trim().split(Regex("\\s+"), limit = 2)
+        val firstName = nameParts.getOrNull(0).orEmpty()
+        val lastName = nameParts.getOrNull(1).orEmpty()
 
-        item {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Public profile", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Field("Display name", state.form.fullName) { viewModel.onFieldChange("fullName", it) }
-                    Field("Username", state.form.username, hint = state.usernameStatus) { viewModel.onFieldChange("username", it) }
-                    Field("Bio", state.form.bio, singleLine = false) { viewModel.onFieldChange("bio", it) }
-                    Field("Location", state.form.location) { viewModel.onFieldChange("location", it) }
-                    Field("Website", state.form.website) { viewModel.onFieldChange("website", it) }
-                    Text("Visibility", style = MaterialTheme.typography.labelMedium)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("public" to "Public", "members" to "Members only", "private" to "Private").forEach { (value, label) ->
-                            FilterChip(
-                                selected = state.form.visibility == value,
-                                onClick = { viewModel.onFieldChange("visibility", value) },
-                                label = { Text(label) },
+        var genderOpen by remember { mutableStateOf(false) }
+        var classOpen by remember { mutableStateOf(false) }
+        val currentGender = state.form.extras.occupation?.takeIf { it in GENDER_OPTIONS } ?: "Select gender"
+        val currentClass = state.form.extras.education?.takeIf { it in CLASS_OPTIONS } ?: "Class 11"
+
+        val selectedFavSubjects = remember(state.form.extras.skills) {
+            state.form.extras.skills.orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        }
+        val selectedInterests = remember(state.form.extras.interests) {
+            state.form.extras.interests.orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        }
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // Avatar Picker
+            item {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Box(contentAlignment = Alignment.BottomEnd) {
+                        Box(
+                            modifier = Modifier
+                                .size(92.dp)
+                                .clip(CircleShape)
+                                .background(EditTealSoft)
+                                .border(3.dp, Color.White, CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (state.avatarUrl != null) {
+                                AsyncImage(
+                                    model = mediaModel(state.avatarUrl!!),
+                                    contentDescription = "Profile photo",
+                                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                    contentScale = ContentScale.Crop,
+                                )
+                            } else {
+                                Icon(Icons.Filled.Person, contentDescription = null, tint = EditTeal, modifier = Modifier.size(38.dp))
+                            }
+                            if (state.uploadingKind == ProfileImageKind.AVATAR) {
+                                CircularProgressIndicator(color = EditTeal, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .background(EditTeal)
+                                .border(2.dp, Color.White, CircleShape)
+                                .clickable(enabled = !mediaBusy) {
+                                    avatarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Icons.Filled.CameraAlt, contentDescription = "Change avatar", tint = Color.White, modifier = Modifier.size(15.dp))
+                        }
+                    }
+                }
+            }
+
+            state.error?.let { err ->
+                item {
+                    Text(err, fontSize = 12.sp, color = Color(0xFFB91C1C))
+                }
+            }
+
+            // Basic Information Card
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Filled.Person, contentDescription = null, tint = EditTeal, modifier = Modifier.size(18.dp))
+                            Text("Basic Information", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = EditTeal)
+                        }
+
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("First Name", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                                OutlinedTextField(
+                                    value = firstName,
+                                    onValueChange = { f ->
+                                        val combined = listOf(f.trim(), lastName).filter { it.isNotEmpty() }.joinToString(" ")
+                                        viewModel.onFieldChange("fullName", combined)
+                                    },
+                                    leadingIcon = { Icon(Icons.Filled.Person, null, modifier = Modifier.size(16.dp)) },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Last Name", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                                OutlinedTextField(
+                                    value = lastName,
+                                    onValueChange = { l ->
+                                        val combined = listOf(firstName, l.trim()).filter { it.isNotEmpty() }.joinToString(" ")
+                                        viewModel.onFieldChange("fullName", combined)
+                                    },
+                                    leadingIcon = { Icon(Icons.Filled.Person, null, modifier = Modifier.size(16.dp)) },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Username", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                            OutlinedTextField(
+                                value = state.form.username,
+                                onValueChange = { viewModel.onFieldChange("username", it) },
+                                leadingIcon = { Icon(Icons.Filled.AlternateEmail, null, modifier = Modifier.size(16.dp)) },
+                                singleLine = true,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Text(
+                                state.usernameStatus ?: "You can change your username every 14 days",
+                                fontSize = 11.sp,
+                                color = Color(0xFF6B7280),
+                            )
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Bio", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                            OutlinedTextField(
+                                value = state.form.bio,
+                                onValueChange = { if (it.length <= 160) viewModel.onFieldChange("bio", it) },
+                                placeholder = { Text("Tell us about yourself...", fontSize = 13.sp) },
+                                leadingIcon = { Icon(Icons.Filled.Edit, null, modifier = Modifier.size(16.dp)) },
+                                minLines = 3,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Text(
+                                "${state.form.bio.length}/160",
+                                modifier = Modifier.align(Alignment.End),
+                                fontSize = 11.sp,
+                                color = Color(0xFF6B7280),
                             )
                         }
                     }
-                    // Web order: the image fields sit inside the Public profile
-                    // card after Visibility (profile-edit-form.tsx).
-                    ProfileImageSlot(
-                        label = "Avatar (any resolution & format)",
-                        url = state.avatarUrl,
-                        modifier = Modifier.size(72.dp),
-                        shape = CircleShape,
-                        uploading = state.uploadingKind == ProfileImageKind.AVATAR,
-                        busy = mediaBusy,
-                        onPick = { avatarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        onRemove = { viewModel.removeImage(ProfileImageKind.AVATAR) },
-                    )
-                    ProfileImageSlot(
-                        label = "Cover / Banner (any resolution & format)",
-                        url = state.coverUrl,
-                        modifier = Modifier.fillMaxWidth().height(96.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        uploading = state.uploadingKind == ProfileImageKind.COVER,
-                        busy = mediaBusy,
-                        onPick = { coverPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        onRemove = { viewModel.removeImage(ProfileImageKind.COVER) },
-                    )
+                }
+            }
+
+            // Academic Information Card
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Filled.School, contentDescription = null, tint = EditTeal, modifier = Modifier.size(18.dp))
+                            Text("Academic Information", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = EditTeal)
+                        }
+
+                        Box {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Gender", fontSize = 11.sp, color = EditTeal, fontWeight = FontWeight.SemiBold)
+                                Surface(
+                                    onClick = { genderOpen = true },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = Color(0xFFF9FAFB),
+                                    border = BorderStroke(1.dp, EditTeal),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(Icons.Filled.Person, null, tint = Color(0xFF4B5563), modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(10.dp))
+                                        Text(currentGender, modifier = Modifier.weight(1f), fontSize = 13.sp, color = Color(0xFF111827))
+                                        Icon(Icons.Filled.KeyboardArrowDown, null, tint = Color(0xFF4B5563))
+                                    }
+                                }
+                            }
+                            DropdownMenu(expanded = genderOpen, onDismissRequest = { genderOpen = false }) {
+                                GENDER_OPTIONS.forEach { g ->
+                                    DropdownMenuItem(
+                                        text = { Text(g) },
+                                        onClick = {
+                                            viewModel.onExtrasChange("occupation", g)
+                                            genderOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        Box {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Class Level", fontSize = 11.sp, color = Color(0xFF4B5563), fontWeight = FontWeight.SemiBold)
+                                Surface(
+                                    onClick = { classOpen = true },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = Color(0xFFF3F4F6),
+                                    border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(Icons.Filled.Bookmark, null, tint = Color(0xFF4B5563), modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(10.dp))
+                                        Text(currentClass, modifier = Modifier.weight(1f), fontSize = 13.sp, color = Color(0xFF111827))
+                                        Icon(Icons.Filled.KeyboardArrowDown, null, tint = Color(0xFF4B5563))
+                                    }
+                                }
+                            }
+                            DropdownMenu(expanded = classOpen, onDismissRequest = { classOpen = false }) {
+                                CLASS_OPTIONS.forEach { c ->
+                                    DropdownMenuItem(
+                                        text = { Text(c) },
+                                        onClick = {
+                                            viewModel.onExtrasChange("education", c)
+                                            classOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("School/Institution", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                            OutlinedTextField(
+                                value = state.form.extras.intro.orEmpty(),
+                                onValueChange = { viewModel.onExtrasChange("intro", it) },
+                                leadingIcon = { Icon(Icons.Filled.School, null, modifier = Modifier.size(16.dp)) },
+                                singleLine = true,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Location", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
+                            OutlinedTextField(
+                                value = state.form.location,
+                                onValueChange = { viewModel.onFieldChange("location", it) },
+                                leadingIcon = { Icon(Icons.Filled.LocationOn, null, modifier = Modifier.size(16.dp)) },
+                                singleLine = true,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Favorite Subjects Card
+            item {
+                ChipSelectCard(
+                    icon = Icons.Filled.Star,
+                    title = "Favorite Subjects",
+                    subtitle = "Academic subjects you enjoy studying",
+                    selected = selectedFavSubjects,
+                    onToggle = { subj ->
+                        val next = if (subj in selectedFavSubjects) selectedFavSubjects - subj else selectedFavSubjects + subj
+                        viewModel.onExtrasChange("skills", next.joinToString(", "))
+                    },
+                )
+            }
+
+            // Interests Card
+            item {
+                ChipSelectCard(
+                    icon = Icons.Filled.Favorite,
+                    title = "Interests",
+                    subtitle = "Your hobbies and activities outside of school",
+                    selected = selectedInterests,
+                    onToggle = { item ->
+                        val next = if (item in selectedInterests) selectedInterests - item else selectedInterests + item
+                        viewModel.onExtrasChange("interests", next.joinToString(", "))
+                    },
+                )
+            }
+
+            // Social Media Card
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Filled.Link, contentDescription = null, tint = EditTeal, modifier = Modifier.size(18.dp))
+                            Text("Social Media", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = EditTeal)
+                        }
+                        OutlinedTextField(
+                            value = state.form.website,
+                            onValueChange = { viewModel.onFieldChange("website", it) },
+                            placeholder = { Text("TikTok URL or @handle", fontSize = 13.sp) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        OutlinedTextField(
+                            value = state.form.extras.instagram.orEmpty(),
+                            onValueChange = { viewModel.onExtrasChange("instagram", it) },
+                            placeholder = { Text("Instagram URL or @handle", fontSize = 13.sp) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        OutlinedTextField(
+                            value = state.form.extras.linkedin.orEmpty(),
+                            onValueChange = { viewModel.onExtrasChange("linkedin", it) },
+                            placeholder = { Text("Facebook URL or profile", fontSize = 13.sp) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Text(
+                            "These links will be visible on your profile.",
+                            fontSize = 11.sp,
+                            color = Color(0xFF6B7280),
+                        )
+                    }
                 }
             }
         }
 
-        item {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TextButton(onClick = { extrasOpen = !extrasOpen }, contentPadding = PaddingValues(0.dp)) {
-                        Text(if (extrasOpen) "More about you (optional) ▲" else "More about you (optional) ▼")
-                    }
-                    if (extrasOpen) {
-                        val e = state.form.extras
-                        Field("Occupation", e.occupation ?: "") { viewModel.onExtrasChange("occupation", it) }
-                        Field("Education", e.education ?: "") { viewModel.onExtrasChange("education", it) }
-                        Field("Skills", e.skills ?: "") { viewModel.onExtrasChange("skills", it) }
-                        Field("Interests", e.interests ?: "") { viewModel.onExtrasChange("interests", it) }
-                        Field("Portfolio", e.portfolio ?: "") { viewModel.onExtrasChange("portfolio", it) }
-                        Field("Short intro", e.intro ?: "", singleLine = false) { viewModel.onExtrasChange("intro", it) }
-                        Field("GitHub", e.github ?: "") { viewModel.onExtrasChange("github", it) }
-                        Field("X / Twitter", e.twitter ?: "") { viewModel.onExtrasChange("twitter", it) }
-                        Field("LinkedIn", e.linkedin ?: "") { viewModel.onExtrasChange("linkedin", it) }
-                        Field("Instagram", e.instagram ?: "") { viewModel.onExtrasChange("instagram", it) }
-                        Field("YouTube", e.youtube ?: "") { viewModel.onExtrasChange("youtube", it) }
-                    }
-                }
+        // Bottom Save Profile bar
+        Surface(
+            color = Color.White,
+            border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+        ) {
+            Button(
+                onClick = saveProfile,
+                enabled = state.dirty && !mediaBusy,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .height(48.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = EditTeal),
+            ) {
+                Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    if (state.saving) "Saving…" else "Save Profile",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                )
             }
         }
-
-        item {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = { viewModel.save { path ->
-                        context.showEditFeedback("Profile saved")
-                        onNavigatePath(path)
-                    } },
-                    enabled = state.dirty && !mediaBusy,
-                ) { Text(if (state.saving) "Saving…" else "Save changes") }
-                OutlinedButton(
-                    modifier = Modifier.fillMaxWidth(), enabled = !mediaBusy,
-                    onClick = { if (state.dirty) discard = false else onBack() },
-                ) { Text(if (state.dirty) "Discard changes" else "Back") }
-            }
-        }
-        state.message?.let { msg -> item { Text(msg, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProfileImageSlot(
-    label: String,
-    url: String?,
-    modifier: Modifier,
-    shape: Shape,
-    uploading: Boolean,
-    busy: Boolean,
-    onPick: () -> Unit,
-    onRemove: () -> Unit,
+private fun ChipSelectCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    selected: Set<String>,
+    onToggle: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium)
-        Box(
-            modifier = modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceVariant),
-            contentAlignment = Alignment.Center,
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (url == null) {
-                Icon(
-                    Icons.Default.Person,
-                    contentDescription = "No $label",
-                    modifier = Modifier.size(32.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                AsyncImage(
-                    model = mediaModel(url),
-                    contentDescription = label,
-                    modifier = Modifier.matchParentSize(),
-                    contentScale = ContentScale.Crop,
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(icon, contentDescription = null, tint = EditTeal, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = EditTeal)
+                    Text(subtitle, fontSize = 11.sp, color = Color(0xFF6B7280))
+                }
+                Text("${selected.size} selected", fontSize = 11.sp, color = Color(0xFF6B7280))
             }
-            if (uploading) CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onPick, enabled = !busy) { Text("Replace") }
-            if (url != null) {
-                TextButton(onClick = onRemove, enabled = !busy) { Text("Remove") }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SUBJECT_OPTIONS.forEach { item ->
+                    val active = item in selected
+                    Surface(
+                        onClick = { onToggle(item) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (active) EditTealSoft else Color(0xFFF3F4F6),
+                        border = BorderStroke(1.dp, if (active) EditTeal else Color(0xFFE5E7EB)),
+                    ) {
+                        Text(
+                            item,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            fontSize = 12.sp,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            color = if (active) EditTeal else Color(0xFF1F2937),
+                        )
+                    }
+                }
             }
         }
     }
 }
 
 private fun mediaModel(url: String): Any = if (url.startsWith("/")) "${BuildConfig.API_BASE}$url" else url
-
-@Composable
-private fun Field(label: String, value: String, hint: String? = null, singleLine: Boolean = true, onChange: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        OutlinedTextField(
-            value = value,
-            onValueChange = onChange,
-            label = { Text(label) },
-            singleLine = singleLine,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        hint?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-    }
-}

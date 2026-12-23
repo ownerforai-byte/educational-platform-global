@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
+import com.ravikisan.platform.compose.ui.screens.ai.local.AiToolHistoryStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -95,25 +96,24 @@ private data class AnswerCheckHistoryEntry(
     val timestamp: Long,
 )
 
-private fun loadAnswerCheckHistory(context: Context): List<AnswerCheckHistoryEntry> {
-    val raw = context.getSharedPreferences("rn_answer_checker_history", Context.MODE_PRIVATE)
-        .getString("entries", "[]") ?: "[]"
-    return runCatching {
-        val arr = JSONArray(raw)
-        List(arr.length()) { i ->
-            val o = arr.getJSONObject(i)
-            AnswerCheckHistoryEntry(
-                id = o.optString("id"),
-                subject = o.optString("subject", "Biology"),
-                marks = o.optString("marks", "5"),
-                question = o.optString("question"),
-                studentAnswer = o.optString("studentAnswer"),
-                feedback = o.optString("feedback"),
-                timestamp = o.optLong("timestamp", 0L),
-            )
-        }
-    }.getOrDefault(emptyList())
-}
+private fun parseAnswerCheckHistory(raw: String): List<AnswerCheckHistoryEntry> = runCatching {
+    val arr = JSONArray(raw)
+    List(arr.length()) { i ->
+        val o = arr.getJSONObject(i)
+        AnswerCheckHistoryEntry(
+            id = o.optString("id"),
+            subject = o.optString("subject", "Biology"),
+            marks = o.optString("marks", "5"),
+            question = o.optString("question"),
+            studentAnswer = o.optString("studentAnswer"),
+            feedback = o.optString("feedback"),
+            timestamp = o.optLong("timestamp", 0L),
+        )
+    }
+}.getOrDefault(emptyList())
+
+private fun loadAnswerCheckHistory(context: Context): List<AnswerCheckHistoryEntry> =
+    parseAnswerCheckHistory(AiToolHistoryStore.readLocal(context, "rn_answer_checker_history"))
 
 private fun saveAnswerCheckHistory(context: Context, entries: List<AnswerCheckHistoryEntry>) {
     val arr = JSONArray()
@@ -130,10 +130,7 @@ private fun saveAnswerCheckHistory(context: Context, entries: List<AnswerCheckHi
             },
         )
     }
-    context.getSharedPreferences("rn_answer_checker_history", Context.MODE_PRIVATE)
-        .edit()
-        .putString("entries", arr.toString())
-        .apply()
+    AiToolHistoryStore.writeAndSync(context, "answer_checker", "rn_answer_checker_history", arr.toString())
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -164,6 +161,12 @@ fun AnswerCheckerScreen(
     var feedbackOutput by remember { mutableStateOf("") }
     var history by remember { mutableStateOf(loadAnswerCheckHistory(context)) }
     var bankQuestions by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    LaunchedEffect(Unit) {
+        AiToolHistoryStore.pullFromFirestore(context, "answer_checker", "rn_answer_checker_history") { cloudJson ->
+            history = parseAnswerCheckHistory(cloudJson)
+        }
+    }
 
     LaunchedEffect(initialGradeSlug, subject) {
         val loadedBank = paperLoad { model.loadBank(initialGradeSlug, subject.lowercase()) }

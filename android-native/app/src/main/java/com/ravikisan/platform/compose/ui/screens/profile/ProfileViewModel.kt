@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.logic.ProgressEntryLite
+import com.ravikisan.platform.compose.data.api.AiApi
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
@@ -60,6 +61,10 @@ data class ProfileUiState(
     val topicsCompleted: Int = 0,
     /** Catalogue size — the denominator for the completion share. */
     val topicsTotal: Int = 0,
+    /** Completed AI quizzes on the account (null = not loaded yet). */
+    val quizzesTaken: Int? = null,
+    /** All-time leaderboard position (null = not ranked / not loaded yet). */
+    val rank: Int? = null,
     /** Content-spark balance from the credits hub. */
     val sparks: Int? = null,
     /** Scholar ladder (website `calculateScholarLevel`). */
@@ -80,6 +85,7 @@ data class ProfileUiState(
 class ProfileViewModel @Inject constructor(
     private val session: SessionStore,
     private val api: RnApi,
+    private val aiApi: AiApi,
     private val profileRepository: ClusterEProfileEditRepository,
     private val progressRepository: ProgressRepository,
     private val creditsRepository: ClusterECreditsRepository,
@@ -150,6 +156,32 @@ class ProfileViewModel @Inject constructor(
             recordLoaded = true
             accountLoading = false
             loadStudyRecord()
+            loadStatExtras()
+        }
+    }
+
+    /**
+     * Stat-strip extras: completed-quiz count (`GET /api/ai-quiz-history`,
+     * newest 200 rows) and the all-time leaderboard rank. Both are
+     * best-effort — a failure leaves that figure at its honest empty value.
+     */
+    private fun loadStatExtras() {
+        viewModelScope.launch {
+            val rows = runCatching { aiApi.quizHistory(limit = 200) }.getOrNull()
+                ?.takeIf { it.isSuccessful }?.body()?.rows
+            if (rows != null) {
+                _state.value = _state.value.copy(quizzesTaken = rows.size)
+            }
+        }
+        viewModelScope.launch {
+            val board = runCatching { progressRepository.loadLeaderboard("all") }.getOrNull()
+            val payload = (board as? ProgressRepository.Result.Fresh)?.payload
+                ?: (board as? ProgressRepository.Result.Cached)?.payload
+            val rank = (payload as? ProgressRepository.Payload.Leaderboard)?.data?.you?.rank
+                ?.takeIf { it > 0 }
+            if (rank != null) {
+                _state.value = _state.value.copy(rank = rank)
+            }
         }
     }
 
@@ -190,6 +222,7 @@ class ProfileViewModel @Inject constructor(
             )
         }
         loadSparks()
+        loadStatExtras()
     }
 
     /** Content-spark balance (the wallet figure the website shows). */

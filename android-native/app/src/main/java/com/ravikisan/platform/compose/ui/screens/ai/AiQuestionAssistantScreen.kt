@@ -80,7 +80,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import com.ravikisan.platform.compose.core.contract.AiChatRequestDto
+import com.ravikisan.platform.compose.data.repository.AiToolRequest
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -145,7 +145,7 @@ class AiQuestionAssistantViewModel @Inject constructor(
             append("Question: $question")
         }
         return repository.send(
-            AiChatRequestDto(
+            AiToolRequest(
                 message = prompt,
                 mode = "question-assistant",
             ),
@@ -272,7 +272,7 @@ fun AiQuestionAssistantScreen(
             }
         }
 
-        // Config strip: General · Intermediate   Change v
+        // Config strip: General Â· Intermediate   Change v
         Surface(
             color = Color.White,
             border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
@@ -293,7 +293,7 @@ fun AiQuestionAssistantScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "$subject · $difficulty",
+                        "$subject Â· $difficulty",
                         modifier = Modifier.weight(1f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,

@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.ai
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import com.ravikisan.platform.compose.navigation.Routes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,9 +85,9 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
- * /ai/deep-dive — Detail. Verbatim port of
+ * /ai/deep-dive â€” Detail. Verbatim port of
  * `frontend/app/(app)/ai/deep-dive/page.tsx`: five subjects, class 11/12, the
- * three target depths, five presets, one optional photo (≤4MB, data URL) and
+ * three target depths, five presets, one optional photo (â‰¤4MB, data URL) and
  * the live `POST /api/ai/deep-dive` call. Signed-in dives persist to the
  * account history session `tool:deep-dive`.
  */
@@ -456,7 +457,7 @@ fun AiDeepDiveScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            text = "Σ",
+                            text = "Î£",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = amberText,
@@ -550,7 +551,7 @@ fun AiDeepDiveScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 listOf(
-                    "E = mc²", "Pythagorean Theorem", "Photosynthesis",
+                    "E = mcÂ²", "Pythagorean Theorem", "Photosynthesis",
                     "Newton's Laws", "DNA Replication", "Ohm's Law",
                     "Supply & Demand", "Natural Selection",
                 ).forEach { chip ->
@@ -676,14 +677,14 @@ fun AiDeepDiveScreen(
                     .height(48.dp),
             ) {
                 Text(
-                    text = if (state.loading) "Explaining…" else "Explain This",
+                    text = if (state.loading) "Explainingâ€¦" else "Explain This",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (state.loading) {
-                AiLoadingState(label = "Breaking down concept…")
+                AiLoadingState(label = "Breaking down conceptâ€¦")
             }
 
             state.response?.let { response ->
