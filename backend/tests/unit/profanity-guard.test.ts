@@ -22,7 +22,7 @@ import {
 describe("ROUGH_REDFLAG_REPLY", () => {
   test("is the academic boundary redirect line", () => {
     expect(ROUGH_REDFLAG_REPLY).toBe(
-      "I am Veer, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?",
+      "I am Verner, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?",
     );
   });
 

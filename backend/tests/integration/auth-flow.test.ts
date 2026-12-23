@@ -1213,7 +1213,7 @@ describe("auth flow", () => {
 
     expect(res.status).toBe(403);
     const body = await res.json();
-    expect(body.error).toBe("Veer chat is for members");
+    expect(body.error).toBe("Verner chat is for members");
   });
 
   test("AI question generation is guest-quota-gated (was anonymous unlimited)", async () => {

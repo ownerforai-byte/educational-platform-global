@@ -140,7 +140,7 @@ describe("formatHistoryContext / the contract — the model may only use the his
     expect(context).toContain("[SAVED CONVERSATION]");
     expect(context).toContain("── conversation: capacitors ──");
     expect(context).toContain("STUDENT: explain how a capacitor stores charge");
-    expect(context).toContain("VEER: A capacitor stores charge");
+    expect(context).toContain("Verner: A capacitor stores charge");
     expect(context).toContain("[END OF SAVED CONVERSATION]");
     // The mechanics thread did not match, so it is not attached at all.
     expect(context).not.toContain("projectile");

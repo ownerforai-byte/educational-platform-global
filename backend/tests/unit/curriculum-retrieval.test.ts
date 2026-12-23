@@ -332,7 +332,7 @@ describe("deep-answer contract + source hierarchy reach every chat request", () 
 
   test("all five layers are stacked into the master prompt, in order, artefact-free", () => {
     const layers = [
-      "VEER — CORE RULES",
+      "Verner — CORE RULES",
       "[MASTER ACADEMIC INTELLIGENCE SYSTEM]",
       "[DEEP ANSWER CONTRACT",
       "[CLASS SCOPE — STRICTLY NEB",

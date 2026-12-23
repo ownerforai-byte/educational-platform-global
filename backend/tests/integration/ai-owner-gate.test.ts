@@ -26,7 +26,7 @@ describe("AI owner gate (source pins)", () => {
     expect(src).not.toContain("requireAuth");
     expect(src).not.toContain("requireOwnerEmail");
     expect(src).toContain('res.status(403).json({');
-    expect(src).toContain('error: "Veer chat is for members"');
+    expect(src).toContain('error: "Verner chat is for members"');
   });
 
   test("POST /api/ai/enhance requires an owner email", () => {
