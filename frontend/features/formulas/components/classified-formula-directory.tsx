@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import type { ClassifiedFormulaIndexItem } from "@/features/formulas/classified-catalog";
 import { cn } from "@/lib/utils";
-import { classifyFormulaLine, type FormulaKind } from "@/features/formulas/formula-sheet";
+import { classifyFormulaLine, type FormulaKind } from "@/features/formulas/classify-formula-line";
 
 const CLASS_FILTERS = [
   { value: "", label: "All classes" },
