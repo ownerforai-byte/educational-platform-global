@@ -253,6 +253,33 @@ class AuthRepository(
         }
     }
 
+    /** Permanently deletes the signed-in user's account and clears local session state. */
+    suspend fun deleteAccount(): Result = try {
+        val token = session.getAccessToken()
+            ?: return Result.Failure("Not signed in", 401)
+        val resp = api.deleteAccount("Bearer $token")
+        if (!resp.isSuccessful) {
+            val status = resp.code()
+            if (status == 401) {
+                session.clear()
+                WebSessionCookieSync.clearCookie()
+            }
+            Result.Failure(errorBodyMessage(resp), status)
+        } else {
+            session.clear()
+            WebSessionCookieSync.clearCookie()
+            firebaseAuth?.signOut()
+            Result.Success(
+                user = null,
+                message = resp.body()?.message ?: "Account permanently deleted.",
+            )
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Failed to delete account"))
+    }
+
     private fun errorBodyMessage(response: retrofit2.Response<*>): String {
         val raw = runCatching { response.errorBody()?.string() }.getOrNull()
         val parsed = raw?.let { runCatching { json.decodeFromString<AuthResponse>(it) }.getOrNull() }

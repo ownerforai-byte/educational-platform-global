@@ -108,6 +108,8 @@ fun AppHeader(
     val showSearchRow = showExpandedSearchRow &&
         (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
 
+    if (!canNavigateBack && !showSearchRow) return
+
     Surface(
         color = colors.surfaceContainerLowest,
         contentColor = colors.onSurface,
@@ -117,68 +119,20 @@ fun AppHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 50.dp)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (canNavigateBack) {
                     IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, LocalStrings.current.back, onNavigateBack)
                 }
-                BrandMark(
-                    onClick = onOpenHome,
-                    modifier = Modifier.weight(1f),
-                )
-
-                if (LocalConfiguration.current.screenWidthDp >= 480 && LocalDensity.current.fontScale <= 1.2f) {
-                    HeaderClock()
-                    Spacer(Modifier.width(8.dp))
-                }
-
-                if (!showSearchRow) {
-                    IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
-                    Spacer(Modifier.width(6.dp))
-                }
-                // Web `notification-bell.tsx`: signed-in only, badge hidden at
-                // zero — the same `unreadCount` the app shell already fetches.
-                if (onOpenNotifications != null && state.user != null) {
-                    val openNotifications = onOpenNotifications
-                    NotificationBell(
-                        unreadCount = state.unreadCount,
-                        onClick = openNotifications,
-                    )
-                    Spacer(Modifier.width(6.dp))
-                }
-                UserMenu(
-                    state = state,
-                    onOpenProfile = onOpenProfile,
-                    onOpenCredits = onOpenCredits,
-                    onOpenProgress = onOpenProgress,
-                    onOpenBookmarks = onOpenBookmarks,
-                    onOpenDirectory = onOpenDirectory,
-                    onSignIn = onSignIn,
-                    onOpenController = onOpenController,
-                    onOpenOwner = onOpenOwner,
-                )
-            }
-
-            // Header row 2 — the web's centered global search + CEE Periodic Table
-            // pill (visible on top-level tabs when viewer has search on their rung or is signed in).
-            if (showSearchRow) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                        .padding(bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
+                if (showSearchRow) {
                     SearchEntry(
                         onClick = onOpenSearch,
                         modifier = Modifier.weight(1f),
                     )
-                    if (state.user != null) {
-                        PeriodicTableCeePill(onClick = onOpenPeriodicTable)
-                    }
+                } else {
+                    Spacer(Modifier.weight(1f))
                 }
             }
 
@@ -316,12 +270,12 @@ private fun SearchEntry(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .heightIn(min = 40.dp)
-            .clip(RnShapes.lg)
+            .heightIn(min = 42.dp)
+            .clip(CircleShape)
             .background(palette.cardFill)
-            .border(1.dp, palette.cardBorder, RnShapes.lg)
+            .border(1.dp, palette.cardBorder, CircleShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = 14.dp),
     ) {
         Icon(
             imageVector = Icons.Filled.Search,
@@ -331,7 +285,7 @@ private fun SearchEntry(
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "Search units, topics, notes…",
+            text = "Search subjects, chapters, notes…",
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,

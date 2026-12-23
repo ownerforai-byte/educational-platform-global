@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { HomePublic } from "@/components/home/home-public";
 import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
-import { PLATFORM_DISPLAY_NAME } from "@/lib/core/platform-brand";
+import { MASTER_BRAND_NAME } from "@/lib/core/platform-brand";
+import { SOCIAL_LINKS } from "@/lib/core/social-links";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import { NAV_SECTIONS, navMinLevel } from "@/lib/core/navigation";
 import RootPage from "@/app/page";
@@ -47,7 +48,7 @@ describe("public welcome home", () => {
     render(<HomePublic />);
     expect(screen.getByTestId("public-home")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Welcome to " + PLATFORM_DISPLAY_NAME }),
+      screen.getByRole("heading", { name: MASTER_BRAND_NAME }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /^create account$/i })[0].getAttribute("href")).toBe("/signup");
     expect(screen.getAllByRole("link", { name: /^sign in$/i })[0].getAttribute("href")).toBe("/login");
@@ -58,13 +59,19 @@ describe("public welcome home", () => {
   it("includes every canonical guest destination except excluded links in mobile nav and footer", () => {
     render(<HomePublic />);
     const header = within(screen.getByRole("banner"));
-    expect(header.queryByRole("link", { name: /^create account$/i })).toBeNull();
-    expect(header.queryByRole("link", { name: /^sign in$/i })).toBeNull();
+    fireEvent.click(header.getByRole("button", { name: "Open navigation menu" }));
+    fireEvent.click(header.getByRole("button", { name: /Explore/ }));
 
     const mobile = within(screen.getByRole("navigation", { name: "All public navigation" }));
     const footer = within(screen.getByRole("navigation", { name: "Public site directory" }));
     const mobileLinks = mobile.getAllByRole("link") as HTMLAnchorElement[];
     const footerLinks = footer.getAllByRole("link") as HTMLAnchorElement[];
+    for (const group of [mobile, footer]) {
+      expect(group.getByText("Follow us")).toBeInTheDocument();
+      for (const { label, href } of SOCIAL_LINKS) {
+        expect(group.getByRole("link", { name: label })).toHaveAttribute("href", href);
+      }
+    }
 
     for (const href of publicHrefs) {
       expect(mobileLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
@@ -104,9 +111,11 @@ describe("public welcome home", () => {
 
   it("keeps the simplified public landing focused without teachers or schools links", () => {
     render(<HomePublic />);
-    expect(
-      screen.getByText(/Every great journey begins with a single step/i),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Class 12" }));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Class 12 subject notes");
+    const question = screen.getByRole("button", { name: /How do I get started/ });
+    fireEvent.click(question);
+    expect(question).toHaveAttribute("aria-expanded", "true");
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).not.toContain("/teachers");
     expect(hrefs).not.toContain("/school");

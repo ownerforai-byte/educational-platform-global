@@ -1,32 +1,63 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
@@ -321,6 +352,7 @@ class AiDeepDiveViewModel @Inject constructor(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AiDeepDiveScreen(
     onNavigate: (String) -> Unit,
@@ -330,158 +362,343 @@ fun AiDeepDiveScreen(
     val state by viewModel.state.collectAsState()
     androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
     val clipboard = LocalClipboardManager.current
-    val context = LocalContext.current
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        viewModel.attachImage(uri, context.contentResolver)
+    var chaptersOpen by rememberSaveable { mutableStateOf(false) }
+    var levelExpanded by rememberSaveable { mutableStateOf(true) }
+    var levelMenuOpen by remember { mutableStateOf(false) }
+
+    val levels = listOf(
+        "Elementary" to "intuitive",
+        "Middle School" to "intuitive",
+        "High School" to "exam-mastery",
+        "College" to "deep-synthesis",
+        "Expert" to "deep-synthesis",
+    )
+    var selectedLevel by rememberSaveable { mutableStateOf("High School") }
+
+    val amberHeader = Color(0xFFE09000)
+    val amberSoft = Color(0xFFFFFBEB)
+    val amberBorder = Color(0xFFF59E0B)
+    val amberText = Color(0xFFB45309)
+
+    if (chaptersOpen) {
+        PickAppChapterSheet(
+            onDismiss = { chaptersOpen = false },
+            onSelectChapter = { cls, subj, chapterTitle ->
+                viewModel.selectClass(cls)
+                viewModel.selectSubject(subj)
+                viewModel.updateTopic(chapterTitle)
+                chaptersOpen = false
+            },
+        )
     }
 
-    val attachSources = rememberChatAttachments(
-        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
-        onText = { fileName, content ->
-            viewModel.updateTopic(("${state.topic}\n\n[Attached file: $fileName]\n$content").trim())
-        },
-        onError = viewModel::setLocalError,
-    )
-    val voiceInput = rememberVoiceInput(
-        langTag = "en-US",
-        onResult = { spoken ->
-            val current = state.topic
-            viewModel.updateTopic(if (current.isBlank()) spoken else "${current.trimEnd()} $spoken")
-        },
-        onError = viewModel::setLocalError,
-    )
-
     Column(
-        Modifier
+        modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .background(Color(0xFFF4F7FA)),
     ) {
-        AiToolShellHeader(
-            title = "Detail",
-            description = "Exhaustive first-principles breakdown, intuitive analogies, multimodal diagram parsing, and board exam trap alerts.",
-            online = state.online,
-        )
-        AiPlanStrip(
-            state = state.spark,
-            onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-        )
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            Text("Subject:", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 12.dp))
-            listOf("physics", "chemistry", "biology", "mathematics", "computer").forEach { subject ->
-                FilterChip(
-                    selected = state.subject == subject,
-                    onClick = { viewModel.selectSubject(subject) },
-                    label = { Text(subject) },
+        // Amber Concept Explainer Header
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(amberHeader)
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 12.dp),
+        ) {
+            IconButton(
+                onClick = { onNavigate(Routes.AI_TOOLS) },
+                modifier = Modifier.align(Alignment.CenterStart),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back",
+                    tint = Color.White,
                 )
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Class:", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 12.dp))
-            listOf("11", "12").forEach { level ->
-                FilterChip(
-                    selected = state.classLevel == level,
-                    onClick = { viewModel.selectClass(level) },
-                    label = { Text("Class $level") },
+            Column(
+                modifier = Modifier.align(Alignment.Center),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = "Concept Explainer",
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
                 )
-            }
-        }
-
-        Text("Target Depth:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            DEEP_DIVE_DEPTHS.forEach { (key, label) ->
-                FilterChip(
-                    selected = state.depth == key,
-                    onClick = { viewModel.selectDepth(key) },
-                    label = { Text(label) },
+                Text(
+                    text = "Break down any formula or concept",
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
+                    color = Color.White.copy(alpha = 0.92f),
                 )
             }
         }
 
-        Text(
-            "Curriculum Deep-Dive Topics:",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            DEEP_DIVE_PRESETS.forEachIndexed { index, preset ->
-                OutlinedButton(onClick = { viewModel.applyPreset(index) }) { Text(preset.label) }
-            }
-        }
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = "Σ",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = amberText,
+                        )
+                        Text(
+                            text = "Formula or Concept",
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.5.sp),
+                            fontWeight = FontWeight.Bold,
+                            color = amberText,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Surface(
+                            onClick = { chaptersOpen = true },
+                            shape = RoundedCornerShape(10.dp),
+                            color = amberSoft,
+                            border = BorderStroke(1.dp, amberBorder.copy(alpha = 0.45f)),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = null,
+                                    tint = amberText,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                                Text(
+                                    text = "Chapters",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = amberText,
+                                )
+                            }
+                        }
+                        Surface(
+                            onClick = {
+                                val pasted = clipboard.getText()?.text?.trim().orEmpty()
+                                if (pasted.isNotEmpty()) {
+                                    viewModel.updateTopic(pasted)
+                                }
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            color = amberSoft,
+                            border = BorderStroke(1.dp, amberBorder.copy(alpha = 0.45f)),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.ContentPaste,
+                                    contentDescription = "Paste",
+                                    tint = amberText,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                                Text(
+                                    text = "Paste",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = amberText,
+                                )
+                            }
+                        }
+                    }
 
-        OutlinedTextField(
-            value = state.topic,
-            onValueChange = viewModel::updateTopic,
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Type any difficult concept, reaction mechanism, theoretical law, or attach a textbook diagram photo to unpack... (e.g. Why is entropy always increasing in spontaneous processes?)") },
-            minLines = 4,
-        )
-
-        AttachmentChipsStrip(
-            attachments = state.attachments,
-            onRemove = viewModel::removeAttachment,
-        )
-        StudioToolInputRow(
-            enabled = !state.loading,
-            attachmentCount = state.attachments.size,
-            onAttach = {
-                if (onPickImage != null) onPickImage()
-                else attachSources.open()
-            },
-            onVoiceInput = voiceInput,
-        )
-        if (state.imagePreview != null || state.attachedDocName != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (state.imagePreview != null) {
-                    OutlinedButton(onClick = viewModel::removeImage) { Text("Remove photo") }
+                    OutlinedTextField(
+                        value = state.topic,
+                        onValueChange = viewModel::updateTopic,
+                        modifier = Modifier.fillMaxWidth(),
+                        placeholder = {
+                            Text(
+                                "Formula or concept",
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp),
+                            )
+                        },
+                        minLines = 3,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = amberBorder,
+                            unfocusedBorderColor = Color(0xFFE2E8F0),
+                        ),
+                    )
                 }
-                if (state.attachedDocName != null) {
-                    OutlinedButton(onClick = viewModel::removeDocument) { Text("Remove ${state.attachedDocName}") }
+            }
+
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf(
+                    "E = mc²", "Pythagorean Theorem", "Photosynthesis",
+                    "Newton's Laws", "DNA Replication", "Ohm's Law",
+                    "Supply & Demand", "Natural Selection",
+                ).forEach { chip ->
+                    Surface(
+                        onClick = { viewModel.updateTopic(chip) },
+                        shape = CircleShape,
+                        color = amberSoft,
+                        border = BorderStroke(1.dp, amberBorder.copy(alpha = 0.55f)),
+                    ) {
+                        Text(
+                            text = chip,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
+                            fontWeight = FontWeight.Medium,
+                            color = amberText,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        )
+                    }
                 }
             }
-        }
 
-        Text(
-            "Veer parses textbook diagrams, equations, PDFs & study files",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        state.error?.let { AiErrorState(message = it) }
-        state.notice?.let {
-            Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state.topic.isNotEmpty() || state.attachments.isNotEmpty() || state.imagePreview != null) {
-                OutlinedButton(onClick = viewModel::clear) { Text("Clear") }
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { levelExpanded = !levelExpanded },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.School,
+                            contentDescription = null,
+                            tint = amberBorder,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = "Level: $selectedLevel",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFF0F172A),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            text = if (levelExpanded) "Hide" else "Options",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
+                            fontWeight = FontWeight.SemiBold,
+                            color = amberText,
+                        )
+                        Icon(
+                            imageVector = if (levelExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                            contentDescription = null,
+                            tint = amberText,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    if (levelExpanded) {
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            Surface(
+                                onClick = { levelMenuOpen = true },
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.5.dp, Color(0xFF0B6B8A)),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(
+                                        text = selectedLevel,
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                                        color = Color(0xFF0F172A),
+                                    )
+                                    Icon(
+                                        imageVector = Icons.Filled.ExpandMore,
+                                        contentDescription = null,
+                                        tint = Color(0xFF475569),
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
+                            DropdownMenu(
+                                expanded = levelMenuOpen,
+                                onDismissRequest = { levelMenuOpen = false },
+                            ) {
+                                levels.forEach { (label, depthKey) ->
+                                    DropdownMenuItem(
+                                        text = { Text(label, style = MaterialTheme.typography.bodyMedium) },
+                                        onClick = {
+                                            selectedLevel = label
+                                            viewModel.selectDepth(depthKey)
+                                            levelMenuOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
+
+            state.error?.let { AiErrorState(message = it) }
+
             Button(
                 onClick = viewModel::deepDive,
-                enabled = !state.loading && (state.topic.isNotBlank() || state.attachments.isNotEmpty() || state.imagePreview != null),
+                enabled = !state.loading && state.topic.isNotBlank(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = amberHeader,
+                    contentColor = Color.White,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
             ) {
-                Text(if (state.loading) "Synthesizing concept…" else "Deep-Dive Concept")
-            }
-        }
-
-        if (state.loading) {
-            AiLoadingState(label = "Synthesizing concept from first principles…")
-        }
-
-        state.response?.let { response ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    "Comprehensive Academic Synthesis",
-                    style = MaterialTheme.typography.titleSmall,
+                    text = if (state.loading) "Explaining…" else "Explain This",
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
-                OutlinedButton(onClick = { clipboard.setText(AnnotatedString(response.explanation)) }) {
-                    Text("Copy Notes")
-                }
             }
-            AiBriefingCard(label = "Concept briefing", content = response.explanation)
+
+            if (state.loading) {
+                AiLoadingState(label = "Breaking down concept…")
+            }
+
+            state.response?.let { response ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(
+                        "Concept Explanation",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    OutlinedButton(onClick = { clipboard.setText(AnnotatedString(response.explanation)) }) {
+                        Text("Copy")
+                    }
+                }
+                AiBriefingCard(label = "Concept Explainer", content = response.explanation)
+            }
         }
     }
 }

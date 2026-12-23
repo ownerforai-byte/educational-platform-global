@@ -29,6 +29,7 @@ import {
 import { useFirebaseAuth } from "../../auth/auth-mode.js";
 import {
   firebaseCreateUser,
+  firebaseDeleteUser,
   firebaseSendPasswordResetEmail,
   firebaseSendEmailVerificationEmail,
   firebaseUserExistsByEmail,
@@ -37,6 +38,7 @@ import {
   firebaseSessionEmail,
   verifyFirebaseIdToken,
 } from "../../auth/firebase-admin-auth.js";
+import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { verifyAccessToken } from "../../auth/token-verify.js";
 import { captureEvent, identifyPostHogUser } from "../../lib/posthog.js";
 import {
@@ -1682,6 +1684,49 @@ router.post("/web-app-bridge-code", async (req: Request, res: Response) => {
   if (!webAppBridgeMacValid(parsed, record.path)) return fail("invalid");
 
   res.json({ ok: true, path: record.path, tier: record.tier, uid: record.uid });
+});
+
+router.delete("/account", requireAuth, async (req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const authed = req as AuthedRequest;
+  const userId = authed.user?.id;
+  const email = authed.user?.email ?? null;
+  if (!userId) {
+    res.status(401).json({ error: "Not authenticated" });
+    return;
+  }
+  if (isOwnerEmail(email)) {
+    res.status(403).json({ error: "Owner account cannot be self-deleted." });
+    return;
+  }
+
+  try {
+    if (useFirebaseAuth()) {
+      await revokeFirebaseSessions(userId).catch(() => undefined);
+      const deleted = await firebaseDeleteUser(userId);
+      if (!deleted) {
+        res.status(500).json({ error: "Failed to delete authentication account" });
+        return;
+      }
+    } else {
+      const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(userId);
+      if (authError) {
+        res.status(500).json({ error: "Failed to delete authentication account" });
+        return;
+      }
+    }
+
+    await supabaseAdmin.from("profiles").delete().eq("id", userId);
+    res.clearCookie("rn_session");
+    clearStatusCookie(res);
+    res.json({
+      ok: true,
+      message: "Your account and saved data have been permanently deleted.",
+    });
+  } catch (err) {
+    console.error("[auth] delete /account failed:", err);
+    res.status(500).json({ error: "Failed to delete account" });
+  }
 });
 
 export default router;

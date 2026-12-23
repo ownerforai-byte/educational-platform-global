@@ -123,6 +123,7 @@ enum class SubjectHubTab(val index: Int, val label: String, val minTier: StudyAc
     MIND_MAP(4, "Mindmap", StudyAccessLevel.PRO),
     PRACTICALS(5, "Practicals", StudyAccessLevel.PRO),
     FORMULAS(6, "Formulas", StudyAccessLevel.OWNER),
+    POSTS(7, "Posts", StudyAccessLevel.MEMBER),
 }
 
 /** Whether [access] can open [tab] on the Subject Hub. */

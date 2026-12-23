@@ -7,6 +7,7 @@ import com.ravikisan.platform.compose.core.theme.ThemeIntensity
 import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.core.theme.ThemePreference
 import com.ravikisan.platform.compose.data.api.AuthRepository
+import com.ravikisan.platform.compose.ui.components.shell.SensoryPreferences
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,10 +29,15 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 data class SettingsUiState(
     val user: UserDto? = null,
     val signingOut: Boolean = false,
+    val deletingAccount: Boolean = false,
     val message: String? = null,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val themesEnabled: Boolean = true,
     val themeIntensity: ThemeIntensity = ThemeIntensity.MID,
+    // Sensory feedback (device-local, see SensoryPreferences).
+    val vibrationEnabled: Boolean = true,
+    val soundEnabled: Boolean = true,
+    val smoothnessEnabled: Boolean = true,
 )
 
 @HiltViewModel
@@ -46,9 +52,11 @@ class SettingsViewModel @Inject constructor(
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
 
     private val themePreference = ThemePreference(context)
+    private val sensoryPreferences = SensoryPreferences(context)
 
     init {
         loadThemeMode()
+        loadSensoryPreferences()
     }
 
     private fun loadThemeMode() {
@@ -59,10 +67,46 @@ class SettingsViewModel @Inject constructor(
         )
     }
 
+    private fun loadSensoryPreferences() {
+        _state.value = _state.value.copy(
+            vibrationEnabled = sensoryPreferences.isVibrationEnabled(),
+            soundEnabled = sensoryPreferences.isSoundEnabled(),
+            smoothnessEnabled = sensoryPreferences.isSmoothnessEnabled(),
+        )
+    }
+
     /** Re-read the session (on screen entry and on every resume). */
     fun refresh() {
         _state.value = _state.value.copy(user = if (session.isSignedIn) session.getUser() else null)
         loadThemeMode()
+        loadSensoryPreferences()
+    }
+
+    /** Persist the vibration switch (device-local). */
+    fun setVibrationEnabled(enabled: Boolean) {
+        sensoryPreferences.setVibration(enabled)
+        _state.value = _state.value.copy(
+            vibrationEnabled = enabled,
+            message = if (enabled) "Vibration on" else "Vibration off",
+        )
+    }
+
+    /** Persist the sound-effects switch (device-local). */
+    fun setSoundEnabled(enabled: Boolean) {
+        sensoryPreferences.setSound(enabled)
+        _state.value = _state.value.copy(
+            soundEnabled = enabled,
+            message = if (enabled) "Sound effects on" else "Sound effects off",
+        )
+    }
+
+    /** Persist the smoothness switch (device-local). */
+    fun setSmoothnessEnabled(enabled: Boolean) {
+        sensoryPreferences.setSmoothness(enabled)
+        _state.value = _state.value.copy(
+            smoothnessEnabled = enabled,
+            message = if (enabled) "Smooth animations on" else "Smooth animations off",
+        )
     }
 
     /** Update the theme mode and persist it. */
@@ -102,6 +146,30 @@ class SettingsViewModel @Inject constructor(
         _state.value = _state.value.copy(signingOut = true)
         fcmRegistrar.unregisterAndSignOut(authRepository)
         _state.value = SettingsUiState(user = null, message = "Signed out")
+    }
+
+    fun deleteAccount(onComplete: (Boolean) -> Unit = {}) {
+        if (_state.value.deletingAccount) return
+        _state.value = _state.value.copy(deletingAccount = true, message = null)
+        viewModelScope.launch {
+            when (val res = authRepository.deleteAccount()) {
+                is AuthRepository.Result.Success -> {
+                    _state.value = _state.value.copy(
+                        user = null,
+                        deletingAccount = false,
+                        message = res.message ?: "Account permanently deleted.",
+                    )
+                    onComplete(true)
+                }
+                is AuthRepository.Result.Failure -> {
+                    _state.value = _state.value.copy(
+                        deletingAccount = false,
+                        message = res.message,
+                    )
+                    onComplete(false)
+                }
+            }
+        }
     }
 
     fun clearMessage() {

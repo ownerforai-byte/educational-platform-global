@@ -69,3 +69,12 @@ The frontend is the Next.js app in `frontend/` (`features/` + `lib/core|state|st
 - `npm run check` is scoped to changed areas; `npm run check:all` is the full gate before pushing `main`.
 - Keep the final report factual: list changes, validation results/limitations, and classify every touched file as **[IMPORTANT CORE FILE]** or **[CONTENT FILE]**.
 - Before building any new Android release (`Android Build` / `play-store/`), ALWAYS bump `versionCode` (+1) and `versionName` in `android-native/app/build.gradle.kts` first (see `AGENT_RULES.md` → *Android Release Version Rule*).
+
+## Reference File Rule (update after every audit/edit)
+
+- `REFERENCE_FILE.md` catalogs every code symbol (function/class/file) with its defining start–end lines and every cross-reference (where it is rendered / used / called / imported), for both the Android app and the website.
+- After any audit, edit, add, or remove of code, regenerate the affected entries:
+  - `node scripts/build-reference.mjs --files <path1>,<path2>`
+- Rebuild the whole graph first if it is stale: `graphify update .` (no API cost).
+- Content files (`help.json`, `content/**`, `public/data/**`) are NOT in the code graph; catalog them manually under the `[CONTENT FILE]` section of `REFERENCE_FILE.md`.
+- Never commit secrets or keys into `REFERENCE_FILE.md`; it references public symbols and file paths only.

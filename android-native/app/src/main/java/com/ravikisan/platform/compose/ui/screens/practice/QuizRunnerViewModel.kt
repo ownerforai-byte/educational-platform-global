@@ -124,10 +124,12 @@ class QuizRunnerViewModel @Inject constructor(
                 is PracticeRepository.ExamResult.Fresh -> {
                     _questions.value = result.exam.questions.map { it.toModel(setId) }
                     _examTitle.value = result.exam.title ?: setId
+                    restoreProgress()
                 }
                 is PracticeRepository.ExamResult.Cached -> {
                     _questions.value = result.exam.questions.map { it.toModel(setId) }
                     _examTitle.value = result.exam.title ?: setId
+                    restoreProgress()
                 }
                 is PracticeRepository.ExamResult.Unavailable -> _error.value = result.message
             }
@@ -156,6 +158,77 @@ class QuizRunnerViewModel @Inject constructor(
         answers[q.id] = sel
         _answersMap.value = _answersMap.value + (_index.value to sel)
         if (sel == q.answerIndex) _correctCount.value += 1
+    }
+
+    fun changeAnswer() {
+        val q = current ?: return
+        if (!_checked.value || _finished.value) return
+        val prev = answers.remove(q.id)
+        if (prev == q.answerIndex && _correctCount.value > 0) {
+            _correctCount.value -= 1
+        }
+        _answersMap.value = _answersMap.value - _index.value
+        _selected.value = null
+        _checked.value = false
+    }
+
+    fun saveProgress() {
+        val ctx = trackerContext ?: return
+        val qs = _questions.value
+        if (qs.isEmpty() || _finished.value) return
+        val payload = org.json.JSONObject().apply {
+            put("index", _index.value)
+            put("elapsedSec", _elapsedSec.value)
+            val ansObj = org.json.JSONObject()
+            _answersMap.value.forEach { (idx, sel) -> ansObj.put(idx.toString(), sel) }
+            put("answers", ansObj)
+        }
+        ctx.getSharedPreferences("practice_quiz_progress", Context.MODE_PRIVATE)
+            .edit()
+            .putString(setId, payload.toString())
+            .apply()
+    }
+
+    private fun clearProgress() {
+        val ctx = trackerContext ?: return
+        ctx.getSharedPreferences("practice_quiz_progress", Context.MODE_PRIVATE)
+            .edit()
+            .remove(setId)
+            .apply()
+    }
+
+    private fun restoreProgress() {
+        val ctx = trackerContext ?: return
+        val raw = ctx.getSharedPreferences("practice_quiz_progress", Context.MODE_PRIVATE)
+            .getString(setId, null) ?: return
+        val qs = _questions.value
+        if (qs.isEmpty()) return
+        runCatching {
+            val obj = org.json.JSONObject(raw)
+            val ansObj = obj.optJSONObject("answers") ?: org.json.JSONObject()
+            val restored = mutableMapOf<Int, Int>()
+            var correct = 0
+            ansObj.keys().forEach { k ->
+                val idx = k.toIntOrNull() ?: return@forEach
+                val sel = ansObj.optInt(k, -1)
+                val q = qs.getOrNull(idx) ?: return@forEach
+                if (sel in q.options.indices) {
+                    restored[idx] = sel
+                    answers[q.id] = sel
+                    if (sel == q.answerIndex) correct++
+                }
+            }
+            if (restored.isNotEmpty() || obj.optInt("elapsedSec", 0) > 0) {
+                val safeIndex = obj.optInt("index", 0).coerceIn(0, qs.lastIndex)
+                _answersMap.value = restored
+                _correctCount.value = correct
+                _elapsedSec.value = obj.optInt("elapsedSec", 0).coerceAtLeast(0)
+                _index.value = safeIndex
+                val curSel = restored[safeIndex]
+                _selected.value = curSel
+                _checked.value = curSel != null
+            }
+        }
     }
 
     fun next() {
@@ -224,6 +297,7 @@ class QuizRunnerViewModel @Inject constructor(
         if (persisted) return
         persisted = true
         _finished.value = true
+        clearProgress()
         val completedAt = now()
         val answered = answers.size
         val scorePct = if (answered > 0) {
@@ -293,5 +367,8 @@ class QuizRunnerViewModel @Inject constructor(
     private fun optionLabel(question: PracticeQuestion, index: Int): String =
         "${'A' + index}. ${question.options.getOrElse(index) { "" }}"
 
-    fun retry() = load()
+    fun retry() {
+        clearProgress()
+        load()
+    }
 }

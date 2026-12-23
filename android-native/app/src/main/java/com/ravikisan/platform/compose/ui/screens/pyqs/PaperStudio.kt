@@ -1,4 +1,4 @@
-﻿package com.ravikisan.platform.compose.ui.screens.pyqs
+package com.ravikisan.platform.compose.ui.screens.pyqs
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -95,7 +95,16 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
     val path = "/pyqs?grade=$track&subject=$slug"
     var saved by remember { mutableStateOf(BookmarkStore.all(context).map { it.id }.toSet()) }
     var notice by remember { mutableStateOf("") }
-    var tab by rememberSaveable { mutableStateOf(if (search.isNotEmpty() || initial.getQueryParameter("year") != null) "Past bank" else "Chapters") }
+    var tab by rememberSaveable {
+        mutableStateOf(
+            when (initial.getQueryParameter("tab")) {
+                "ai" -> "AI Paper"
+                "bank" -> "Past bank"
+                "model" -> "Model paper"
+                else -> if (search.isNotEmpty() || initial.getQueryParameter("year") != null) "Past bank" else "Model paper"
+            },
+        )
+    }
     var query by rememberSaveable { mutableStateOf(search) }
     var sort by rememberSaveable { mutableStateOf("Syllabus") }
     var year by rememberSaveable { mutableStateOf(initial.getQueryParameter("year")?.toIntOrNull()) }
@@ -104,12 +113,24 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
     var marks by rememberSaveable { mutableStateOf("All marks") }
     var repeated by rememberSaveable { mutableStateOf(false) }
     var solution by remember { mutableStateOf<PaperItem?>(null) }
-    var task by remember { mutableStateOf(PaperTask.Model) }
+    var task by remember {
+        mutableStateOf(
+            when (initial.getQueryParameter("task")) {
+                "patterns" -> PaperTask.Patterns
+                "check" -> PaperTask.Check
+                else -> PaperTask.Model
+            },
+        )
+    }
     var material by remember { mutableStateOf("") }
     var answer by remember { mutableStateOf("") }
     var output by remember { mutableStateOf("") }
     var job by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    val labels = listOf("Chapters", "Past bank", "AI Paper", "Grid", "Saved", "Study")
+    val labels = if (initial.getQueryParameter("studio") == "3tab") {
+        listOf("Model paper", "Past bank", "AI Paper")
+    } else {
+        listOf("Model paper", "Past bank", "AI Paper", "Grid", "Saved", "Study")
+    }
     val grid = bank?.grid
     val byUnit = remember(all) { all.groupBy { it.q.unit } }
     val counts = remember(all) { all.groupingBy { it.q.question.trim().lowercase() }.eachCount() }
@@ -128,6 +149,9 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
         notice = if (added) "Saved in Bookmarks · Papers and questions" else "Removed from Bookmarks"
     }
     LaunchedEffect(bank) {
+        if (initial.getQueryParameter("task") == "patterns" && material.isBlank() && all.isNotEmpty()) {
+            material = all.take(25).joinToString("\n") { it.label + " " + it.q.question }
+        }
         if (initial.getQueryParameter("solve") == "1") {
             all.find { it.id == selectedId }?.let {
                 if (it.q.solution.isNullOrBlank()) openAI(PaperTask.Solve, it.label + "\n" + it.q.question)
@@ -136,11 +160,11 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
         }
     }
     if (notice.isNotEmpty()) StudyNotice(notice, { notice = "" })
-    BackHandler(tab != "Chapters") {
+    BackHandler(tab != "Model paper") {
         if (tab == "AI Paper" || year != null || unit != null) {
             if (tab != "AI Paper") reset()
             tab = "Past bank"
-        } else { reset(); tab = "Chapters" }
+        } else { reset(); tab = "Model paper" }
     }
     PaperChoices(labels, tab) { if (it != tab) { reset(); tab = it } }
     if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -148,7 +172,7 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
     key(tab, year, unit) {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 90.dp)) {
             when (tab) {
-                "Chapters", "Grid" -> {
+                "Model paper", "Chapters", "Grid" -> {
                     if (tab == "Grid") item {
                         Text("$name · Exam grid", style = MaterialTheme.typography.titleLarge)
                         Text(grid?.source ?: "Exam specifications coming soon")

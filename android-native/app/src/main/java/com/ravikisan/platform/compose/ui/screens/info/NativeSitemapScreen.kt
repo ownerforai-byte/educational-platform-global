@@ -233,7 +233,6 @@ object SiteDirectory {
                 DirectoryItem("Edit Profile", Routes.PROFILE_EDIT, "Name, bio, photo and banner"),
                 DirectoryItem("Change Password", "/change-password", "Update your account password"),
                 DirectoryItem("Settings", Routes.SETTINGS, "Theme, language, alerts & navigation"),
-                DirectoryItem("Notifications", Routes.NOTIFICATIONS, "Reminders and activity alerts"),
                 DirectoryItem("Onboarding", "/onboarding", "Update class and study goals"),
                 DirectoryItem("Plans & Pricing", Routes.PLANS, "Compare Member, Plus and Pro"),
                 DirectoryItem("Billing", Routes.BILLING, "Plan receipts and transactions"),

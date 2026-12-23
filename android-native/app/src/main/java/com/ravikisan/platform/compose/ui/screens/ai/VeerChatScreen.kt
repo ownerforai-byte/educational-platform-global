@@ -196,6 +196,7 @@ fun VeerChatScreen(
 
     LaunchedEffect(Unit) {
         viewModel.refresh()
+        AiDraftHandoff.consumeChatAttachments().forEach(viewModel::addAttachment)
         AiDraftHandoff.consumeChatPrompt()?.let { viewModel.send(it) }
         // History handoff: opening a saved conversation from the history screen
         // lands here and loads that thread (owner 2026-12-08).

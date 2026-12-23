@@ -109,6 +109,10 @@ import com.ravikisan.platform.compose.ui.screens.ai.AiToolsHubScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiMathScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiDeepDiveScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiDiagramsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiMindmapGeneratorScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiTextParaphraserScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiVocabularyBuilderScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiWritingCoachScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiTutorConsoleScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiWorkspaceScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiSubjectsScreen
@@ -229,6 +233,14 @@ object Routes {
     const val AI_TOOLS = "ai"
     const val AI_MATH = "ai/math"
     const val AI_DEEP_DIVE = "ai/deep-dive"
+    const val AI_MINDMAP_GENERATOR = "ai/mindmap-generator"
+    const val AI_PARAPHRASER = "ai/paraphraser"
+    const val AI_WRITING_COACH = "ai/writing-coach"
+    const val AI_VOCABULARY_BUILDER = "ai/vocabulary-builder"
+    const val AI_LANGUAGE_TRANSLATION = "ai/language-translation"
+    const val AI_QUESTION_ASSISTANT = "ai/question-assistant?subject={subject}&question={question}"
+    fun aiQuestionAssistant(subject: String = "General", question: String = ""): String =
+        "ai/question-assistant?subject=${android.net.Uri.encode(subject)}&question=${android.net.Uri.encode(question)}"
     const val AI_DIAGRAMS = "ai/diagrams"
     const val AI_TUTOR_CONSOLE = "ai/tutor"
     const val AI_SEARCH = "ai/search"
@@ -303,6 +315,15 @@ object Routes {
     const val CONTROLLER = "controller"
     const val CEE_ENTRANCE = "cee-entrance"
     const val IOE_ENTRANCE = "ioe-entrance"
+    const val PAST_PAPER_DETAIL = "pyqs/paper/{classSlug}/{subjectSlug}/{year}"
+    fun pastPaperDetail(classSlug: String, subjectSlug: String, year: Int): String =
+        "pyqs/paper/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/$year"
+    const val PAST_QUESTION_AI = "pyqs/ai?grade={grade}&subject={subject}&openGrid={openGrid}"
+    fun pastQuestionAi(gradeSlug: String, subjectSlug: String, openGrid: Boolean = false): String =
+        "pyqs/ai?grade=${android.net.Uri.encode(gradeSlug)}&subject=${android.net.Uri.encode(subjectSlug)}&openGrid=$openGrid"
+    const val ANSWER_CHECKER = "pyqs/answer-checker?grade={grade}&subject={subject}&question={question}"
+    fun answerChecker(gradeSlug: String, subjectName: String, question: String = ""): String =
+        "pyqs/answer-checker?grade=${android.net.Uri.encode(gradeSlug)}&subject=${android.net.Uri.encode(subjectName)}&question=${android.net.Uri.encode(question)}"
 
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String): String {
@@ -610,6 +631,12 @@ object WebParity {
         "/ai" to Routes.AI_TOOLS,
         "/ai/math" to Routes.AI_MATH,
         "/ai/deep-dive" to Routes.AI_DEEP_DIVE,
+        "/ai/mindmap-generator" to Routes.AI_MINDMAP_GENERATOR,
+        "/ai/paraphraser" to Routes.AI_PARAPHRASER,
+        "/ai/writing-coach" to Routes.AI_WRITING_COACH,
+        "/ai/vocabulary-builder" to Routes.AI_VOCABULARY_BUILDER,
+        "/ai/language-translation" to Routes.AI_LANGUAGE_TRANSLATION,
+        "/ai/question-assistant" to Routes.AI_QUESTION_ASSISTANT,
         "/ai/diagrams" to Routes.AI_DIAGRAMS,
         "/ai/tutor" to Routes.AI_TUTOR_CONSOLE,
         "/ai/search" to Routes.AI_SEARCH,
@@ -936,6 +963,13 @@ fun RnNavHost() {
     val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
     val reducedMotion by themePref.observeReducedMotion().collectAsStateWithLifecycle()
     val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
+    // Smoothness (Settings → Smooth animations) is the master motion switch:
+    // OFF collapses route transitions to instant, exactly like Reduce motion.
+    val sensoryPref = remember(appContext) {
+        com.ravikisan.platform.compose.ui.components.shell.SensoryPreferences(appContext)
+    }
+    val smoothnessEnabled by sensoryPref.observeSmoothness().collectAsStateWithLifecycle()
+    val motionEnabled = smoothnessEnabled && !reducedMotion
     val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     val coroutineScope = rememberCoroutineScope()
@@ -1158,6 +1192,14 @@ fun RnNavHost() {
     LaunchedEffect(currentRoute) {
         if (currentRoute != Routes.HOME) homeChromeVisible = true
     }
+    // Hide-on-scroll for the other four tabs — Learn, AI Tools, Community,
+    // Profile. Each of those screens forwards its scroll direction here via
+    // BottomBarScrollSignal; Home keeps its own hero-coupled signal above.
+    // Reset to visible whenever the tab changes so no tab opens bar-less.
+    var bottomBarChromeVisible by remember { mutableStateOf(true) }
+    LaunchedEffect(currentRoute) {
+        bottomBarChromeVisible = true
+    }
     val showShellChrome = (currentRoute == null || currentRoute !in ownTopBarRoutes) && !isHomeRoute
     // Bottom bar stays one tap away on deep screens (study unit, web, legal);
     // only the auth flow hides it (own full-screen intro/forms).
@@ -1237,7 +1279,7 @@ fun RnNavHost() {
         modifier = Modifier.fillMaxSize(),
     ) {
         androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxSize()) {
-            // Sticky global red error banner rendered automatically across EVERY screen.
+            // Floating Popup pill — takes zero layout space (no white bar).
             com.ravikisan.platform.compose.ui.components.common.GlobalErrorBanner(
                 onOpenDownloads = { navController.navigateSafely(Routes.DOWNLOADS) },
                 onRetry = { shellViewModel.refresh() },
@@ -1276,7 +1318,7 @@ fun RnNavHost() {
                     tabs = topDestinations,
                     currentRoute = activeBottomTabRoute,
                     access = shellState.access,
-                    visible = !isHomeRoute || homeChromeVisible,
+                    visible = if (isHomeRoute) homeChromeVisible else bottomBarChromeVisible,
                     onNavigate = { tab ->
                         when (tabAction(currentRoute, activeBottomTabRoute, tab.route)) {
                             TabAction.Stay -> Unit
@@ -1311,6 +1353,10 @@ fun RnNavHost() {
                     },
                 ),
         ) {
+        androidx.compose.runtime.CompositionLocalProvider(
+            com.ravikisan.platform.compose.ui.components.shell.LocalBottomBarChromeVisibility provides
+                { visible: Boolean -> bottomBarChromeVisible = visible },
+        ) {
         NavHost(
             navController = navController,
             // Cold start: a signed-out first-run opens on the welcome intro
@@ -1319,19 +1365,19 @@ fun RnNavHost() {
             startDestination = if (startOnWelcome) Routes.AUTH else Routes.HOME,
             modifier = Modifier.fillMaxSize(),
             enterTransition = {
-                if (reducedMotion) androidx.compose.animation.EnterTransition.None
+                if (!motionEnabled) androidx.compose.animation.EnterTransition.None
                 else RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet)
             },
             exitTransition = {
-                if (reducedMotion) androidx.compose.animation.ExitTransition.None
+                if (!motionEnabled) androidx.compose.animation.ExitTransition.None
                 else RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet)
             },
             popEnterTransition = {
-                if (reducedMotion) androidx.compose.animation.EnterTransition.None
+                if (!motionEnabled) androidx.compose.animation.EnterTransition.None
                 else RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet)
             },
             popExitTransition = {
-                if (reducedMotion) androidx.compose.animation.ExitTransition.None
+                if (!motionEnabled) androidx.compose.animation.ExitTransition.None
                 else RnNavTransitions.resolvePopExit(this, topLevelRouteSet, modalRouteSet)
             },
         ) {
@@ -1378,7 +1424,6 @@ fun RnNavHost() {
                 SettingsScreen(
                     onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onOpenLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
-                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
                 )
@@ -1592,9 +1637,13 @@ fun RnNavHost() {
             }
             composable(Routes.SEARCH) {
                 SearchScreen(
+                    onBack = { navController.popBackSafely() },
                     onPapers = { text ->
                         val target = "/pyqs?q=" + android.net.Uri.encode(text)
                         navController.navigateSafely(Routes.PYQS + "?target=" + android.net.Uri.encode(target))
+                    },
+                    onOpenPaper = { classSlug, subjectSlug, year ->
+                        navController.navigateSafely(Routes.pastPaperDetail(classSlug, subjectSlug, year))
                     },
                     onOpenUnit = { unitId ->
                         navController.navigateSafely(Routes.studyUnit(unitId))
@@ -1602,11 +1651,83 @@ fun RnNavHost() {
                     onOpenChapter = { classSlug, subjectSlug, unitSlug ->
                         navController.navigateSafely(Routes.chapterDetail(classSlug, subjectSlug, unitSlug))
                     },
+                    onOpenPractical = { subjectSlug, experiment ->
+                        navController.navigateSafely(
+                            "practical?subject=" + android.net.Uri.encode(subjectSlug) +
+                                "&experiment=" + android.net.Uri.encode(experiment),
+                        )
+                    },
+                    onOpenCommunity = {
+                        navController.navigateSafely(Routes.COMMUNITY)
+                    },
                 )
             }
             composable(Routes.PRACTICE) {
                 PracticeHubScreen(
                     onStartQuiz = { quizId -> navController.navigateSafely(Routes.quiz(quizId)) },
+                )
+            }
+            composable(
+                route = Routes.PAST_PAPER_DETAIL,
+                arguments = listOf(
+                    navArgument("classSlug") { type = NavType.StringType },
+                    navArgument("subjectSlug") { type = NavType.StringType },
+                    navArgument("year") { type = NavType.IntType },
+                ),
+            ) { entry ->
+                val classSlug = entry.arguments?.getString("classSlug").orEmpty()
+                val subjectSlug = entry.arguments?.getString("subjectSlug").orEmpty()
+                val year = entry.arguments?.getInt("year") ?: 2080
+                com.ravikisan.platform.compose.ui.screens.pyqs.PastPaperDetailScreen(
+                    classSlug = classSlug,
+                    subjectSlug = subjectSlug,
+                    year = year,
+                    onBack = { navController.popBackSafely() },
+                    onOpenPastQuestionAi = { gradeSlug, subjSlug, openGrid ->
+                        navController.navigateSafely(Routes.pastQuestionAi(gradeSlug, subjSlug, openGrid))
+                    },
+                    onOpenAnswerChecker = { gradeSlug, subjName ->
+                        navController.navigateSafely(Routes.answerChecker(gradeSlug, subjName))
+                    },
+                )
+            }
+            composable(
+                route = Routes.PAST_QUESTION_AI,
+                arguments = listOf(
+                    navArgument("grade") { type = NavType.StringType; defaultValue = "class-11-notes" },
+                    navArgument("subject") { type = NavType.StringType; defaultValue = "biology" },
+                    navArgument("openGrid") { type = NavType.BoolType; defaultValue = false },
+                ),
+            ) { entry ->
+                com.ravikisan.platform.compose.ui.screens.pyqs.PastQuestionAiScreen(
+                    initialGradeSlug = entry.arguments?.getString("grade") ?: "class-11-notes",
+                    initialSubjectSlug = entry.arguments?.getString("subject") ?: "biology",
+                    openGridOnStart = entry.arguments?.getBoolean("openGrid") ?: false,
+                    onBack = { navController.popBackSafely() },
+                    onOpenQuestionAssistant = { subj, q ->
+                        navController.navigateSafely(Routes.aiQuestionAssistant(subj, q))
+                    },
+                    onOpenAnswerChecker = { gradeSlug, subjName, q ->
+                        navController.navigateSafely(Routes.answerChecker(gradeSlug, subjName, q))
+                    },
+                    onOpenDownloads = {
+                        navController.navigateSafely(Routes.DOWNLOADS)
+                    },
+                )
+            }
+            composable(
+                route = Routes.ANSWER_CHECKER,
+                arguments = listOf(
+                    navArgument("grade") { type = NavType.StringType; defaultValue = "class-11-notes" },
+                    navArgument("subject") { type = NavType.StringType; defaultValue = "Biology" },
+                    navArgument("question") { type = NavType.StringType; defaultValue = "" },
+                ),
+            ) { entry ->
+                com.ravikisan.platform.compose.ui.screens.pyqs.AnswerCheckerScreen(
+                    initialGradeSlug = entry.arguments?.getString("grade") ?: "class-11-notes",
+                    initialSubject = entry.arguments?.getString("subject") ?: "Biology",
+                    initialQuestion = entry.arguments?.getString("question") ?: "",
+                    onBack = { navController.popBackSafely() },
                 )
             }
             composable(
@@ -2574,6 +2695,42 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),
             ) { plusOnly { AiDeepDiveScreen(onNavigate = navigateAiOrPath) } }
             composable(
+                route = Routes.AI_MINDMAP_GENERATOR,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/mindmap-generator" }),
+            ) { plusOnly { AiMindmapGeneratorScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_PARAPHRASER,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/paraphraser" }),
+            ) { plusOnly { AiTextParaphraserScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_WRITING_COACH,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/writing-coach" }),
+            ) { plusOnly { AiWritingCoachScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_VOCABULARY_BUILDER,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/vocabulary-builder" }),
+            ) { plusOnly { AiVocabularyBuilderScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_LANGUAGE_TRANSLATION,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/language-translation" }),
+            ) { plusOnly { AiLanguageTranslationScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_QUESTION_ASSISTANT,
+                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType; defaultValue = "General" },
+                    navArgument("question") { type = NavType.StringType; defaultValue = "" },
+                ),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/question-assistant" }),
+            ) { entry ->
+                plusOnly {
+                    AiQuestionAssistantScreen(
+                        initialSubject = entry.arguments?.getString("subject") ?: "General",
+                        initialQuestion = entry.arguments?.getString("question") ?: "",
+                        onNavigate = navigateAiOrPath,
+                    )
+                }
+            }
+            composable(
                 route = Routes.AI_DIAGRAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),
             ) { plusOnly { AiDiagramsScreen(onNavigate = navigateAiOrPath) } }
@@ -3070,6 +3227,7 @@ fun RnNavHost() {
             // content and the bottom bar, above the navigation-bar inset.
             com.ravikisan.platform.compose.ui.components.ads.BannerAd()
         }
+        } // CompositionLocalProvider(LocalBottomBarChromeVisibility)
         }
     }
 }

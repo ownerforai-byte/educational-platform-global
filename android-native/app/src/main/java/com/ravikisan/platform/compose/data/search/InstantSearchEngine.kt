@@ -20,6 +20,8 @@ enum class InstantItemKind(val label: String) {
     TOPIC("Topic"),
     CONCEPT("Concept"),
     SUBJECT("Subject"),
+    PRACTICAL("Practical"),
+    NOTE("Note"),
 }
 
 data class InstantSearchHit(
@@ -32,6 +34,8 @@ data class InstantSearchHit(
     val unitSlug: String,
     val titleLower: String,
     val haystackLower: String,
+    val snippet: String = "",
+    val badge: String = "",
 )
 
 /**
@@ -70,7 +74,7 @@ object InstantSearchEngine {
     private fun buildFromAssets(context: Context): List<InstantSearchHit> {
         val raw = context.assets.open("syllabus/syllabus-tree.json").bufferedReader().use { it.readText() }
         val classes = Json.parseToJsonElement(raw).jsonArray
-        val out = ArrayList<InstantSearchHit>(2000)
+        val out = ArrayList<InstantSearchHit>(3500)
 
         for (classElem in classes) {
             val clsObj = classElem as? JsonObject ?: continue
@@ -93,6 +97,7 @@ object InstantSearchEngine {
                     unitSlug = "",
                     titleLower = subjectName.lowercase(),
                     haystackLower = "$subjectName $className".lowercase(),
+                    badge = className,
                 )
 
                 val units = subjObj["units"] as? JsonArray ?: continue
@@ -105,13 +110,14 @@ object InstantSearchEngine {
                     out += InstantSearchHit(
                         id = "u:$classSlug:$subjectSlug:$unitId",
                         title = unitTitle,
-                        breadcrumb = "$className · $subjectName · $chapterNum",
+                        breadcrumb = "$chapterNum · $subjectName",
                         kind = InstantItemKind.CHAPTER,
                         classSlug = classSlug,
                         subjectSlug = subjectSlug,
                         unitSlug = unitId,
                         titleLower = unitTitle.lowercase(),
                         haystackLower = "$unitTitle $subjectName $className $chapterNum".lowercase(),
+                        badge = "$className · $subjectName",
                     )
 
                     val topics = unitObj["topics"] as? JsonArray ?: return@forEachIndexed
@@ -126,18 +132,96 @@ object InstantSearchEngine {
                         out += InstantSearchHit(
                             id = "t:$classSlug:$subjectSlug:$unitId:$tIdx",
                             title = topicTitle,
-                            breadcrumb = "$className · $subjectName · $unitTitle",
+                            breadcrumb = "$subjectName · $unitTitle",
                             kind = kind,
                             classSlug = classSlug,
                             subjectSlug = subjectSlug,
                             unitSlug = unitId,
                             titleLower = topicTitle.lowercase(),
                             haystackLower = "$topicTitle $unitTitle $subjectName $className".lowercase(),
+                            snippet = "$unitTitle — $topicTitle",
+                            badge = "$className · $subjectName",
                         )
                     }
                 }
             }
         }
+
+        // Index practical experiments from assets/info/practical.json
+        runCatching {
+            val pracRaw = context.assets.open("info/practical.json").bufferedReader().use { it.readText() }
+            val subjects = Json.parseToJsonElement(pracRaw).jsonArray
+            for (subjElem in subjects) {
+                val subjObj = subjElem as? JsonObject ?: continue
+                val subjectSlug = subjObj.str("slug")
+                val subjectName = subjObj.str("name")
+                val units = subjObj["units"] as? JsonArray ?: continue
+                for (uElem in units) {
+                    val uObj = uElem as? JsonObject ?: continue
+                    val grade = uObj.str("grade").replace("-", " ").replaceFirstChar { it.uppercase() }
+                    val unitTitle = uObj.str("title")
+                    val exps = uObj["experiments"] as? JsonArray ?: continue
+                    exps.forEachIndexed { eIdx, eElem ->
+                        val eObj = eElem as? JsonObject ?: return@forEachIndexed
+                        val title = eObj.str("title")
+                        if (title.isBlank()) return@forEachIndexed
+                        val aim = eObj.str("aim")
+                        out += InstantSearchHit(
+                            id = "p:$subjectSlug:${uObj.str("id")}:$eIdx",
+                            title = title,
+                            breadcrumb = "$subjectName · $unitTitle",
+                            kind = InstantItemKind.PRACTICAL,
+                            classSlug = grade,
+                            subjectSlug = subjectSlug,
+                            unitSlug = title,
+                            titleLower = title.lowercase(),
+                            haystackLower = "$title $aim $unitTitle $subjectName $grade".lowercase(),
+                            snippet = aim,
+                            badge = if (grade.isNotBlank()) "$grade · Practical" else "Practical",
+                        )
+                    }
+                }
+            }
+        }
+
+        // Index chapter notes from assets/notes/index.json
+        runCatching {
+            val notesRaw = context.assets.open("notes/index.json").bufferedReader().use { it.readText() }
+            val notesRoot = Json.parseToJsonElement(notesRaw) as? JsonObject
+            val noteClasses = notesRoot?.get("classes") as? JsonArray ?: return@runCatching
+            for (cElem in noteClasses) {
+                val cObj = cElem as? JsonObject ?: continue
+                val cSlug = cObj.str("slug")
+                val cLabel = cObj.str("label").ifBlank { cSlug.replace("-", " ") }
+                val subjs = cObj["subjects"] as? JsonArray ?: continue
+                for (sElem in subjs) {
+                    val sObj = sElem as? JsonObject ?: continue
+                    val sSlug = sObj.str("slug")
+                    val sLabel = sObj.str("label")
+                    val nUnits = sObj["units"] as? JsonArray ?: continue
+                    nUnits.forEachIndexed { idx, nuElem ->
+                        val nuObj = nuElem as? JsonObject ?: return@forEachIndexed
+                        val uId = nuObj.str("id").ifBlank { "unit-${idx + 1}" }
+                        val uTitle = nuObj.str("title")
+                        if (uTitle.isBlank()) return@forEachIndexed
+                        out += InstantSearchHit(
+                            id = "n:$cSlug:$sSlug:$uId",
+                            title = "$uTitle — Study Notes",
+                            breadcrumb = "$cLabel · $sLabel · Notes",
+                            kind = InstantItemKind.NOTE,
+                            classSlug = cSlug,
+                            subjectSlug = sSlug,
+                            unitSlug = uId,
+                            titleLower = uTitle.lowercase(),
+                            haystackLower = "$uTitle $sLabel $cLabel notes".lowercase(),
+                            snippet = "Chapter notes and key summaries for $uTitle ($sLabel).",
+                            badge = "$cLabel · $sLabel",
+                        )
+                    }
+                }
+            }
+        }
+
         return out
     }
 
@@ -175,6 +259,8 @@ object InstantSearchEngine {
     private fun kindPriority(kind: InstantItemKind): Int = when (kind) {
         InstantItemKind.CHAPTER -> 30
         InstantItemKind.SUBJECT -> 25
+        InstantItemKind.PRACTICAL -> 20
+        InstantItemKind.NOTE -> 18
         InstantItemKind.TOPIC -> 15
         InstantItemKind.CONCEPT -> 10
     }

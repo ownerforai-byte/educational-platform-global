@@ -776,9 +776,11 @@ private fun WebsiteWebView(
                             "$baseUa RavikisanAndroid/${BuildConfig.VERSION_NAME} $NATIVE_CHROME_UA_TOKEN".trim()
                     }
                 }
-                setDownloadListener { downloadUrl, _, _, _, _ ->
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl))) }
-                }
+                // A tap inside the page never leaves the app: downloads do not
+                // launch an external viewer. Site PDFs render in-app via
+                // BookPdfReader; the only way out is the explicit Open button
+                // in the action strip / reader.
+                setDownloadListener { _, _, _, _, _ -> }
                 webChromeClient = object : WebChromeClient() {
                     override fun onProgressChanged(view: WebView?, newProgress: Int) {
                         if (newProgress >= 10) {
@@ -841,10 +843,12 @@ private fun WebsiteWebView(
                             }
                             return false
                         }
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, target))
-                        }
-                        return true
+                        // Tapping a link inside a page/book never jumps to an
+                        // external app. Off-site targets stay in the in-app
+                        // WebView (the user asked for pan/zoom inside the app);
+                        // leaving the app is only via the explicit Open button
+                        // in the action strip or the PDF reader.
+                        return false
                     }
                 }
                 if (BuildConfig.WEB_LIVE_RELOAD) {

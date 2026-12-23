@@ -4,14 +4,20 @@ import com.ravikisan.platform.compose.core.network.siteFile
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import android.content.Intent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -91,19 +97,83 @@ internal fun BookPdfReader(url: String, title: String, modifier: Modifier) {
             failed = true
         }
     }
+    val context = LocalContext.current
+    // Pinch-zoom + pan live entirely in-app: the page is never tapped open
+    // externally. Leaving for another app happens only via the explicit
+    // "Open" button below.
+    var scale by remember(url, page) { mutableFloatStateOf(1f) }
+    var offset by remember(url, page) { mutableStateOf(Offset.Zero) }
+    fun resetZoom() { scale = 1f; offset = Offset.Zero }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         if (failed) {
-            Text("Preview unavailable. Retry or use Open for the original.")
-            TextButton(onClick = { attempt++ }) { Text("Retry") }
+            Text("Preview unavailable. Retry or use Open externally for the original.")
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { attempt++ }) { Text("Retry") }
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    },
+                ) { Text("Open externally") }
+            }
         } else {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                image?.let { Image(it.asImageBitmap(), "$title · page ${page + 1}", Modifier.fillMaxSize()) }
-                    ?: CircularProgressIndicator()
+                image?.let { bitmap ->
+                    Image(
+                        bitmap.asImageBitmap(),
+                        "$title · page ${page + 1} — pinch to zoom, drag to pan, double-tap to reset",
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                                translationX = offset.x
+                                translationY = offset.y
+                            }
+                            .pointerInput(bitmap) {
+                                detectTransformGestures { _, pan, zoom, _ ->
+                                    scale = (scale * zoom).coerceIn(1f, 6f)
+                                    if (scale <= 1f) {
+                                        offset = Offset.Zero
+                                    } else {
+                                        offset += pan
+                                    }
+                                }
+                            }
+                            .pointerInput(bitmap) {
+                                detectTapGestures(onDoubleTap = { resetZoom() })
+                            },
+                    )
+                } ?: CircularProgressIndicator()
+                if (scale > 1f) {
+                    Text(
+                        "Zoom ${"%.1f".format(scale)}× · double-tap to reset",
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+                    )
+                }
             }
-            if (pages > 1) Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(enabled = page > 0, onClick = { page-- }) { Text("Previous") }
-                Text("${page + 1} / $pages")
-                TextButton(enabled = page < pages - 1, onClick = { page++ }) { Text("Next") }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (pages > 1) {
+                    TextButton(enabled = page > 0, onClick = { page--; resetZoom() }) { Text("Previous") }
+                    Text("${page + 1} / $pages")
+                    TextButton(enabled = page < pages - 1, onClick = { page++; resetZoom() }) { Text("Next") }
+                }
+                // The one and only way out to an external viewer.
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    },
+                ) { Text("Open externally") }
             }
         }
     }

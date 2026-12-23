@@ -13,8 +13,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -60,15 +64,22 @@ import com.ravikisan.platform.compose.ui.icons.Trash2
 import com.ravikisan.platform.compose.ui.icons.Type
 import com.ravikisan.platform.compose.ui.icons.Users
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -105,11 +116,11 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
  * are wired to the real [SettingsViewModel]; the device-only study-preference
  * rows keep session-local state until a preferences store lands (reported).
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onOpenAuth: () -> Unit = {},
     onOpenLogin: () -> Unit = {},
-    onOpenNotifications: () -> Unit = {},
     onBack: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     onNavigatePath: (String) -> Unit = {},
@@ -152,6 +163,8 @@ fun SettingsScreen(
     val themePreferences = remember(context) { com.ravikisan.platform.compose.core.theme.ThemePreference(context) }
     val reduceMotion by themePreferences.observeReducedMotion().collectAsStateWithLifecycle()
     var qrOpen by rememberSaveable { mutableStateOf(false) }
+    var deleteSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var deleteConfirmText by rememberSaveable { mutableStateOf("") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val back: () -> Unit = { if (searchQuery.isNotEmpty()) searchQuery = "" else onBack() }
     androidx.activity.compose.BackHandler(enabled = searchQuery.isNotEmpty(), onBack = back)
@@ -163,6 +176,143 @@ fun SettingsScreen(
             profileUrl = "https://harindrasah.com.np/profile",
             onDismiss = { qrOpen = false },
         )
+    }
+
+    if (deleteSheetOpen) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val canDelete = deleteConfirmText.trim() == "DELETE" && !state.deletingAccount
+        val errorColor = MaterialTheme.colorScheme.error
+        ModalBottomSheet(
+            onDismissRequest = {
+                if (!state.deletingAccount) deleteSheetOpen = false
+            },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Trash2,
+                        contentDescription = null,
+                        tint = errorColor,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Text(
+                        text = "Delete Account",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(errorColor.copy(alpha = 0.08f))
+                        .border(1.dp, errorColor.copy(alpha = 0.22f), RoundedCornerShape(12.dp))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = "This will permanently delete:",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    listOf(
+                        "Your profile and account",
+                        "All quiz results and study progress",
+                        "Verner AI tutor conversations and saved notes",
+                        "Bookmarks, flashcards, and uploaded content",
+                        "Sparks balance, receipts, and achievements",
+                        "Referral history",
+                    ).forEach { line ->
+                        Text(
+                            text = "• $line",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "This action can't be undone — once erased, your progress, sparks, and Verner history are gone for good.",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = errorColor,
+                    )
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Type DELETE to confirm:",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    OutlinedTextField(
+                        value = deleteConfirmText,
+                        onValueChange = { deleteConfirmText = it },
+                        label = { Text("DELETE") },
+                        singleLine = true,
+                        enabled = !state.deletingAccount,
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = errorColor,
+                            unfocusedBorderColor = errorColor.copy(alpha = 0.7f),
+                            focusedLabelColor = errorColor,
+                            cursorColor = errorColor,
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = { deleteSheetOpen = false },
+                        enabled = !state.deletingAccount,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Cancel")
+                    }
+                    Button(
+                        onClick = {
+                            viewModel.deleteAccount { deleted ->
+                                if (deleted) {
+                                    deleteSheetOpen = false
+                                    deleteConfirmText = ""
+                                }
+                            }
+                        },
+                        enabled = canDelete,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = errorColor,
+                            contentColor = Color.White,
+                        ),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text(if (state.deletingAccount) "Deleting…" else "Delete Forever")
+                    }
+                }
+            }
+        }
     }
 
     // Re-arm scheduled work on entry so a reinstall/restore keeps the reminders.
@@ -427,18 +577,20 @@ fun SettingsScreen(
                         modifier = Modifier.clickable { qrOpen = true },
                     )
                 }
-                SettingsLink(Icons.Filled.Person, RnAccent.violet, "Profile", "Profile, progress and saved work") {
-                    onNavigatePath("/profile")
-                }
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
                     onNavigatePath("/change-password")
                 }
                 SettingsLink(Icons.Filled.Users, RnAccent.teal, "Help & Support", "Find answers, contact us and track tickets") {
                     onNavigatePath("/help")
                 }
-                SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
-                    // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
-                    onNavigatePath("/legal/delete-account")
+                SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Delete Account", "Permanently delete your account and data") {
+                    if (state.user != null) {
+                        deleteConfirmText = ""
+                        deleteSheetOpen = true
+                    } else {
+                        // Signed-out fallback: open native legal deletion info screen.
+                        onNavigatePath("/legal/delete-account")
+                    }
                 }
                 // Sign out lives ONLY in the Profile → More tab (owner direction);
                 // Settings just shows who is signed in on this device.
@@ -525,7 +677,28 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Turn off transitions between screens") {
                     Switch(checked = reduceMotion, onCheckedChange = themePreferences::setReducedMotion)
                 }
-                // Native-only: push permission + the notification feed.
+                // Sensory feedback — device-local (SensoryPreferences), applied
+                // app-wide the moment the switch flips: bar taps tick, bar
+                // hide/show animates only while smoothness is on.
+                SettingsRow(Icons.Filled.Smartphone, RnAccent.teal, "Vibration", "Gentle buzz on taps and the bottom bar") {
+                    Switch(
+                        checked = state.vibrationEnabled,
+                        onCheckedChange = viewModel::setVibrationEnabled,
+                    )
+                }
+                SettingsRow(Icons.Filled.MusicNote, RnAccent.violet, "Sound effects", "Soft click when you tap the bottom bar") {
+                    Switch(
+                        checked = state.soundEnabled,
+                        onCheckedChange = viewModel::setSoundEnabled,
+                    )
+                }
+                SettingsRow(Icons.Filled.Star, RnAccent.blue, "Smooth animations", "Slide and fade for the bottom bar and tabs") {
+                    Switch(
+                        checked = state.smoothnessEnabled,
+                        onCheckedChange = viewModel::setSmoothnessEnabled,
+                    )
+                }
+                // Native-only: push permission (notification feed lives on Home).
                 SettingsRow(
                     Icons.Filled.Notifications,
                     RnAccent.amber,
@@ -546,9 +719,6 @@ fun SettingsScreen(
                             openNotificationSettings(context)
                         },
                     )
-                }
-                SettingsLink(Icons.Filled.Notifications, RnAccent.rose, "Notification feed", "Your likes, replies and mentions") {
-                    onOpenNotifications()
                 }
             }
 

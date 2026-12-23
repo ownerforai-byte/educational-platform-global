@@ -103,6 +103,14 @@ interface RnApi {
     @POST("api/auth/reset-password")
     suspend fun resetPassword(@Body body: ResetPasswordRequest): Response<ResetPasswordResponse>
 
+    /** `DELETE /api/auth/account` — permanently deletes the authenticated user's account. */
+    @DELETE("api/auth/account")
+    suspend fun deleteAccount(
+        @Header("Authorization") authorization: String?,
+    ): Response<ResetPasswordResponse> = throw UnsupportedOperationException(
+        "deleteAccount requires real Retrofit API",
+    )
+
     /** `POST /api/ai/home-guide` — NVIDIA NIM public & member home platform guide. */
     @POST("api/ai/home-guide")
     suspend fun askHomeGuide(@Body body: HomeGuideRequest): Response<HomeGuideResponse> {

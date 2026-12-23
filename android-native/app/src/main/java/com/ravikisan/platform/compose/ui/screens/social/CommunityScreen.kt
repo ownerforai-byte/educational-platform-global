@@ -379,7 +379,10 @@ private fun PostsBoard(
                 )
             }
             else -> LazyColumn(
-                Modifier.fillMaxSize(),
+                state = androidx.compose.foundation.lazy.rememberLazyListState().also { listState ->
+                    com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(listState)
+                },
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {

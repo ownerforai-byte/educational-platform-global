@@ -22,7 +22,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,12 +55,33 @@ fun AppBottomBar(
     modifier: Modifier = Modifier,
     visible: Boolean = true,
 ) {
+    // Smoothness (Settings → Smooth animations): ON keeps the 250ms slide,
+    // OFF collapses every shell animation to an instant switch.
+    val smoothness by rememberSmoothness().collectAsState()
     val visibilityProgress by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
+        animationSpec = tween(
+            durationMillis = if (smoothness) 250 else 0,
+            easing = FastOutSlowInEasing,
+        ),
         label = "bottomBarVisibility",
     )
     if (visibilityProgress <= 0.02f) return
+
+    // One soft tick per deliberate tap (gated by the Settings switches).
+    val sensoryTick = rememberSensoryTick()
+
+    // ...and a quieter one when the bar itself slides away / comes back
+    // on scroll, so hide/show feels tactile too. Skips the very first
+    // composition (bar starts visible) via the previous-state comparison.
+    val tickNow by rememberUpdatedState(sensoryTick)
+    val wasVisible = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(visible) }
+    LaunchedEffect(visible) {
+        if (wasVisible.value != visible) {
+            wasVisible.value = visible
+            tickNow()
+        }
+    }
 
     val colors = MaterialTheme.colorScheme
     val palette = LocalRnPalette.current
@@ -97,19 +121,21 @@ fun AppBottomBar(
                         unlocked -> colors.onSurfaceVariant
                         else -> colors.onSurfaceVariant
                     }
+                    // Same smoothness gate as the bar slide: OFF = instant.
+                    val microMs = if (smoothness) RnMotion.FAST_MS else 0
                     val tint by animateColorAsState(
                         targetValue = targetTint,
-                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        animationSpec = tween(microMs, easing = RnMotion.EnterEasing),
                         label = "tabTint",
                     )
                     val pillColor by animateColorAsState(
                         targetValue = if (active) colors.primary else Color.Transparent,
-                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        animationSpec = tween(microMs, easing = RnMotion.EnterEasing),
                         label = "tabPillColor",
                     )
                     val iconScale by animateFloatAsState(
                         targetValue = if (active) 1.06f else 1f,
-                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        animationSpec = tween(microMs, easing = RnMotion.EnterEasing),
                         label = "tabIconScale",
                     )
                     Column(
@@ -123,7 +149,10 @@ fun AppBottomBar(
                             .selectable(
                                 selected = active,
                                 role = Role.Tab,
-                                onClick = { onNavigate(tab) },
+                                onClick = {
+                                    sensoryTick()
+                                    onNavigate(tab)
+                                },
                             )
                             .padding(horizontal = 2.dp, vertical = 6.dp),
                     ) {
@@ -147,8 +176,8 @@ fun AppBottomBar(
                             text = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
                                 .tabLabel(tab.route, tab.label),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 11.sp,
-                                lineHeight = 13.sp,
+                                fontSize = 10.sp,
+                                lineHeight = 12.sp,
                                 letterSpacing = 0.sp,
                                 fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                             ),

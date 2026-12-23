@@ -20,6 +20,9 @@ object AiDraftHandoff {
     private var pendingChatPrompt: String? = null
 
     @Volatile
+    private var pendingChatAttachments: List<String> = emptyList()
+
+    @Volatile
     private var pendingQuizSeed: QuizSeed? = null
 
     @Volatile
@@ -73,6 +76,16 @@ object AiDraftHandoff {
 
     fun setChatPrompt(prompt: String) {
         pendingChatPrompt = prompt.trim().takeIf { it.isNotEmpty() }
+    }
+
+    fun setChatAttachments(urls: List<String>) {
+        pendingChatAttachments = urls.filter { it.isNotBlank() }.take(5)
+    }
+
+    fun consumeChatAttachments(): List<String> {
+        val current = pendingChatAttachments
+        pendingChatAttachments = emptyList()
+        return current
     }
 
     fun consumeChatPrompt(): String? {

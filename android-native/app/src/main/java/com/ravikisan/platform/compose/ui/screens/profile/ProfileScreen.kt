@@ -158,6 +158,8 @@ fun ProfileScreen(
         return
     }
 
+    com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(listState)
+
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
@@ -962,16 +964,7 @@ private fun MoreTab(
     onGoToProfile: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (isOwner) {
-            MoreGroup("Owner & Controller") {
-                MenuRow(Icons.Filled.SpaceDashboard, "Controller", "Platform health, stats and switches") { onNavigatePath("/controller") }
-                MenuRow(Icons.Filled.ShieldCheck, "Owner console", "Users, approvals and operations") { onNavigatePath("/owner") }
-                MenuRow(Icons.Filled.Settings, "Admin flags", "Feature flags and moderation") { onNavigatePath("/admin") }
-            }
-        }
         MoreGroup("Learning") {
-            MenuRow(Icons.Filled.SpaceDashboard, "All Study Tools & Directory", "Every class, lab, exam & AI tool by category") { onNavigatePath("/sitemap-page") }
-            MenuRow(Icons.Filled.Download, "Downloads", "Offline study packs") { onNavigatePath("/downloads") }
             MenuRow(Icons.Filled.HistoryEdu, "Veer history", "Everything you asked Veer") { onNavigatePath("/ai/history") }
         }
         MoreGroup("Customise") {
@@ -991,13 +984,9 @@ private fun MoreTab(
                 )
             }
         }
-        MoreGroup("Privacy") {
-            MenuRow(Icons.Filled.ShieldCheck, "Privacy Policy", "What we store and why") { onNavigatePath("/legal/privacy") }
-        }
         MoreGroup("Support us") {
             MenuRow(Icons.Filled.MessagesSquare, "Send Feedback", "Tell us what to build next") { onNavigatePath("/feedback") }
             MenuRow(Icons.Filled.Users, "Contact us", "Reach the team directly") { onNavigatePath("/contact") }
-            MenuRow(Icons.Filled.Help, "Help centre", "Answers and walkthroughs") { onNavigatePath("/help") }
         }
         if (canSignOut) {
             Text(

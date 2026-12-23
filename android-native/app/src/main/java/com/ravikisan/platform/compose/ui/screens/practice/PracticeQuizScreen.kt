@@ -37,6 +37,7 @@ import com.ravikisan.platform.compose.data.local.BookmarkStore
 import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus
 import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.quiz.QuizBottomNavBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizExitConfirmSheet
 import com.ravikisan.platform.compose.ui.components.quiz.QuizExplanationCard
 import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionCard
 import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionState
@@ -135,17 +136,12 @@ fun PracticeQuizScreen(
     }
 
     if (showExitConfirm) {
-        AlertDialog(
-            onDismissRequest = { showExitConfirm = false },
-            title = { Text("End quiz session?") },
-            text = { Text("Your progress in this unfinished attempt will be lost.") },
-            confirmButton = {
-                TextButton(onClick = { showExitConfirm = false; onExit() }) {
-                    Text("End Quiz", color = QuizThemeTokens.Coral)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExitConfirm = false }) { Text("Keep Going") }
+        QuizExitConfirmSheet(
+            onContinue = { showExitConfirm = false },
+            onSaveAndExit = {
+                viewModel.saveProgress()
+                showExitConfirm = false
+                onExit()
             },
         )
     }
@@ -255,6 +251,7 @@ fun PracticeQuizScreen(
                                         title = if (viewModel.lastAnswerCorrect) "Correct Answer!" else "Explanation",
                                         explanation = q.explanation?.takeIf { it.isNotBlank() }
                                             ?: "Answer: ${'A' + q.answerIndex}. ${q.options.getOrNull(q.answerIndex).orEmpty()}",
+                                        onChangeAnswer = if (!finished) viewModel::changeAnswer else null,
                                     )
                                 }
                             }

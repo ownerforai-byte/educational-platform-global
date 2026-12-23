@@ -19,12 +19,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -33,9 +36,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.window.Popup
 import androidx.compose.runtime.*
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
@@ -104,180 +110,87 @@ fun GlobalErrorBanner(
     val activeError = if (sessionExpired) null else rawError
     val checking = retrying && showOffline
     val restored = recovered && activeError == null && !showOffline && !sessionExpired
-    val visible = showOffline || activeError != null || checking || restored
+    val visible = showOffline || activeError != null || checking || restored || sessionExpired
     val title = when {
+        sessionExpired -> rawError?.title ?: "Session expired"
         restored -> "Back online"
         checking -> "Reconnecting…"
         showOffline -> "No internet connection"
         else -> activeError?.title.orEmpty()
     }
-    val color = when {
-        restored -> Color(0xFF087C50)
-        checking -> Color(0xFF096C88)
-        else -> ErrorBannerRed
+    val iconTint = when {
+        restored -> Color(0xFF4ADE80)
+        checking -> Color(0xFF49C4F0)
+        else -> Color(0xFFF59E0B)
     }
 
-    AnimatedVisibility(
-        visible = visible,
-        enter = expandVertically() + fadeIn(),
-        exit = shrinkVertically() + fadeOut(),
-        modifier = modifier,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(color)
-                .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 9.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = when {
-                        restored -> Icons.Rounded.Check
-                        checking -> Icons.Rounded.Refresh
-                        showOffline -> Icons.Rounded.WifiOff
-                        else -> Icons.Rounded.ErrorOutline
-                    },
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(
-                    text = title,
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        fontSize = 13.sp,
-                        lineHeight = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-
-                if (restored || checking) return@Row
-                // Secondary action pill: "Downloads"
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = ErrorPillFill,
-                    border = BorderStroke(1.dp, ErrorPillBorder),
-                    modifier = Modifier.clickable {
-                        onOpenDownloads()
-                    },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Check,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Text(
-                            text = "Downloads",
-                            color = Color.White,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                        )
-                    }
-                }
-
-                // Primary action pill: "Retry"
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = ErrorPillFill,
-                    border = BorderStroke(1.dp, ErrorPillBorder),
-                    modifier = Modifier.clickable {
-                        if (showOffline) {
-                            retrying = true
-                        } else {
-                            AppErrorBus.triggerRetry()
-                            onRetry()
-                        }
-                    },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Refresh,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Text(
-                            text = "Retry",
-                            color = Color.White,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                        )
-                    }
-                }
-
-                if (!showOffline) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = "Dismiss",
-                        tint = Color.White.copy(alpha = 0.85f),
-                        modifier = Modifier
-                            .size(18.dp)
-                            .clickable { AppErrorBus.clear() },
-                    )
-                }
-            }
-        }
-    }
-
-    // The session-expired notice: a quiet red toast over the content that
-    // leaves after 2 s (no buttons, no bar, nothing to dismiss).
-    AnimatedVisibility(
-        visible = sessionExpired,
-        enter = fadeIn(),
-        exit = fadeOut(),
-        modifier = modifier,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            contentAlignment = Alignment.TopCenter,
+    if (visible) {
+        Popup(
+            alignment = Alignment.TopCenter,
+            onDismissRequest = { if (!showOffline) AppErrorBus.clear() },
         ) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = ErrorBannerRed,
-                shadowElevation = 4.dp,
+                shape = RoundedCornerShape(28.dp),
+                color = Color(0xFF14252F),
+                contentColor = Color.White,
+                shadowElevation = 6.dp,
+                modifier = modifier
+                    .statusBarsPadding()
+                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .widthIn(max = 520.dp),
+                onClick = { if (!showOffline) AppErrorBus.clear() },
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.ErrorOutline,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .background(iconTint.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = when {
+                                restored -> Icons.Rounded.Check
+                                checking -> Icons.Rounded.Refresh
+                                showOffline -> Icons.Rounded.WifiOff
+                                else -> Icons.Rounded.WarningAmber
+                            },
+                            contentDescription = null,
+                            tint = iconTint,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
                     Text(
-                        text = rawError?.title ?: "Session expired",
+                        text = title,
                         color = Color.White,
-                        style = MaterialTheme.typography.labelLarge.copy(
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontWeight = FontWeight.SemiBold,
                         ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                     )
+                    if (!sessionExpired && !restored && !checking) {
+                        TextButton(
+                            onClick = {
+                                if (showOffline) retrying = true
+                                else {
+                                    AppErrorBus.triggerRetry()
+                                    onRetry()
+                                }
+                            },
+                        ) {
+                            Text("Retry", color = Color(0xFF80D9FF), style = MaterialTheme.typography.labelMedium)
+                        }
+                        if (showOffline) {
+                            TextButton(onClick = onOpenDownloads) {
+                                Text("Offline", color = Color(0xFF80D9FF), style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                    }
                 }
             }
         }

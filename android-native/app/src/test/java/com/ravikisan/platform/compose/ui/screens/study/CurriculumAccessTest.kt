@@ -63,9 +63,9 @@ class CurriculumAccessTest {
     @Test
     fun `subject hub tabs follow tier availability matrix`() {
         assertEquals(emptyList<SubjectHubTab>(), availableSubjectHubTabs(StudyAccessLevel.GUEST))
-        assertEquals(listOf(SubjectHubTab.CHAPTERS), availableSubjectHubTabs(StudyAccessLevel.MEMBER))
+        assertEquals(listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.POSTS), availableSubjectHubTabs(StudyAccessLevel.MEMBER))
         assertEquals(
-            listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.MATERIALS),
+            listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.MATERIALS, SubjectHubTab.POSTS),
             availableSubjectHubTabs(StudyAccessLevel.PLUS),
         )
         assertEquals(
@@ -75,6 +75,7 @@ class CurriculumAccessTest {
                 SubjectHubTab.MATERIALS,
                 SubjectHubTab.MIND_MAP,
                 SubjectHubTab.PRACTICALS,
+                SubjectHubTab.POSTS,
             ),
             availableSubjectHubTabs(StudyAccessLevel.PRO),
         )
@@ -87,6 +88,7 @@ class CurriculumAccessTest {
                 SubjectHubTab.MIND_MAP,
                 SubjectHubTab.PRACTICALS,
                 SubjectHubTab.FORMULAS,
+                SubjectHubTab.POSTS,
             ),
             availableSubjectHubTabs(StudyAccessLevel.OWNER),
         )

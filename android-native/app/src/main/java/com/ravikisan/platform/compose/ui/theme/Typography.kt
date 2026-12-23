@@ -79,24 +79,24 @@ private fun body(size: Float, lineHeight: Float, weight: FontWeight = FontWeight
  * class multiplied out.
  */
 object RnType {
-    // ── .type-display-* — Space Grotesk 700 (xl asks for 800) ───────────────
-    val displayXl = heading(149.0f, 146.0f, -0.05f, FontWeight.Bold)      // 9.313rem, lh 0.98
-    val displayLg = heading(119.2f, 119.2f, -0.045f, FontWeight.Bold)     // 7.45rem,  lh 1
-    val displayMd = heading(95.4f, 97.3f, -0.04f, FontWeight.Bold)        // 5.96rem,  lh 1.02
-    val displaySm = heading(76.3f, 80.1f, -0.035f, FontWeight.Bold)       // 4.768rem, lh 1.05
+    // ── .type-display-* — Space Grotesk 700 (mobile-compact scale) ──────────
+    val displayXl = heading(44.0f, 48.0f, -0.03f, FontWeight.Bold)
+    val displayLg = heading(38.0f, 42.0f, -0.03f, FontWeight.Bold)
+    val displayMd = heading(34.0f, 38.0f, -0.025f, FontWeight.Bold)
+    val displaySm = heading(30.0f, 36.0f, -0.025f, FontWeight.Bold)
 
     // ── .type-heading-1..6 — Space Grotesk 700 (1–2) / 600 (3–6) ───────────
-    val heading1 = heading(61.0f, 67.1f, -0.03f, FontWeight.Bold)         // 3.815rem, lh 1.1
-    val heading2 = heading(48.8f, 56.2f, -0.025f, FontWeight.Bold)        // 3.052rem, lh 1.15
-    val heading3 = heading(39.1f, 46.9f, -0.02f, FontWeight.SemiBold)     // 2.441rem, lh 1.2
-    val heading4 = heading(31.25f, 39.1f, -0.015f, FontWeight.SemiBold)   // 1.953rem, lh 1.25
-    val heading5 = heading(25.0f, 32.5f, -0.01f, FontWeight.SemiBold)     // 1.563rem, lh 1.3
-    val heading6 = heading(20.0f, 27.0f, -0.005f, FontWeight.SemiBold)    // 1.25rem,  lh 1.35
+    val heading1 = heading(28.0f, 34.0f, -0.025f, FontWeight.Bold)
+    val heading2 = heading(24.0f, 30.0f, -0.02f, FontWeight.Bold)
+    val heading3 = heading(20.0f, 26.0f, -0.015f, FontWeight.SemiBold)
+    val heading4 = heading(18.5f, 24.0f, -0.015f, FontWeight.SemiBold)
+    val heading5 = heading(16.5f, 22.0f, -0.01f, FontWeight.SemiBold)
+    val heading6 = heading(15.0f, 20.0f, -0.005f, FontWeight.SemiBold)
 
-    // ── .type-body-sm/md/lg — Inter 400 ────────────────────────────────────
-    val bodySm = body(12.8f, 19.8f)                                       // 0.8rem,   lh 1.55
-    val bodyMd = body(16.0f, 25.6f)                                       // 1rem,     lh 1.6
-    val bodyLg = body(20.0f, 32.0f)                                       // 1.25rem,  lh 1.6
+    // ── .type-body-sm/md/lg — Inter 400 (mobile-compact scale) ─────────────
+    val bodySm = body(11.0f, 15.0f)
+    val bodyMd = body(12.5f, 17.5f)
+    val bodyLg = body(13.5f, 19.0f)
 
     /**
      * `.type-numerical` — tabular inline figures (stats, counters, credit
@@ -160,13 +160,13 @@ val RnTypography: Typography = Typography(
     headlineLarge = RnType.heading4,
     headlineMedium = RnType.heading5,
     headlineSmall = RnType.heading6,
-    titleLarge = body(18.0f, 24.0f, FontWeight.SemiBold),
-    titleMedium = body(16.0f, 22.0f, FontWeight.SemiBold),
-    titleSmall = body(14.0f, 20.0f, FontWeight.SemiBold),
+    titleLarge = body(14.5f, 19.0f, FontWeight.SemiBold),
+    titleMedium = body(13.5f, 18.0f, FontWeight.SemiBold),
+    titleSmall = body(12.5f, 16.5f, FontWeight.SemiBold),
     bodyLarge = RnType.bodyLg,
     bodyMedium = RnType.bodyMd,
-    bodySmall = body(14.0f, 20.0f),
-    labelLarge = body(14.0f, 20.0f, FontWeight.SemiBold),
-    labelMedium = body(12.0f, 16.0f, FontWeight.SemiBold),
-    labelSmall = body(11.0f, 16.0f, FontWeight.SemiBold).copy(letterSpacing = 0.2.sp),
+    bodySmall = body(11.5f, 15.5f),
+    labelLarge = body(12.0f, 16.0f, FontWeight.SemiBold),
+    labelMedium = body(10.5f, 14.0f, FontWeight.SemiBold),
+    labelSmall = body(9.5f, 12.5f, FontWeight.SemiBold).copy(letterSpacing = 0.sp),
 )

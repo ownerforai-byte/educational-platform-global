@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LockKeyhole } from "lucide-react";
+import { ChevronDown, ExternalLink, LockKeyhole, Share2 } from "lucide-react";
+import { SOCIAL_LINKS } from "@/lib/core/social-links";
 import type { AiSparkUserLike } from "@/features/ai/ai-spark-tiers";
 import { ACCESS_LABELS } from "@/lib/core/access-level";
 import { NAV_SECTIONS, isSidebarNavItem, navAccent } from "@/lib/core/navigation";
@@ -56,7 +57,8 @@ export function StudyMenuList({ viewer, rail = false, filter = "", onNavigate }:
     .reduce((best, { item }) =>
       isNavItemActive(pathname, item.href) && item.href.length > best.length ? item.href : best, "");
 
-  if (query && !matches.length) {
+  const social = SOCIAL_LINKS.filter(({ label }) => ("follow us " + label).toLowerCase().includes(query));
+  if (query && !matches.length && !social.length) {
     return (
       <p role="status" className="px-3 py-4 text-sm text-muted-foreground">
         No destinations match “{filter}”. Try a subject or tool name.
@@ -64,7 +66,7 @@ export function StudyMenuList({ viewer, rail = false, filter = "", onNavigate }:
     );
   }
 
-  return matches.map(({ id, label, icon: GroupIcon, rows }, index) => {
+  const groups = matches.map(({ id, label, icon: GroupIcon, rows }, index) => {
     const primary = id === "primary";
     const selected = rows.some(({ item }) => item.href === closest);
     const open = primary || !!query || (expanded[id] ?? (!STUDY_NAV_ENABLED || (selected && !rail)));
@@ -162,4 +164,26 @@ export function StudyMenuList({ viewer, rail = false, filter = "", onNavigate }:
       </div>
     );
   });
+
+  return (
+    <>
+      {groups}
+      {!!social.length && (
+        <details key={query ? "filtered" : "all"} open={!!query} className="group/social text-sm">
+          <summary title="Follow us" className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 font-medium text-muted-foreground hover:bg-muted">
+            <Share2 size={16} />
+            <span className={rail ? "sr-only" : ""}>Follow us</span>
+            {!rail && <ChevronDown className="ml-auto size-4 group-open/social:rotate-180" />}
+          </summary>
+          {social.map(({ id, href, label }) => (
+            <a key={id} href={href} title={label} target="_blank" rel="noopener noreferrer" onClick={onNavigate}
+              className="flex min-h-10 items-center gap-2 rounded-lg px-3 text-muted-foreground hover:bg-muted hover:text-foreground">
+              <span className={rail ? "sr-only" : "mr-auto"}>{label}</span>
+              {rail ? <span aria-hidden>{label[0]}</span> : <ExternalLink size={14} />}
+            </a>
+          ))}
+        </details>
+      )}
+    </>
+  );
 }

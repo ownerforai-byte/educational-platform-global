@@ -549,7 +549,7 @@ fun MathText(
     }
 
     val density = LocalDensity.current
-    val fontSize = if (style.fontSize.isSpecified) style.fontSize else 14.sp
+    val fontSize = if (style.fontSize.isSpecified) style.fontSize else 12.5.sp
     val textSizePx = with(density) { fontSize.toPx() }
     val textColor = when {
         color != Color.Unspecified -> color

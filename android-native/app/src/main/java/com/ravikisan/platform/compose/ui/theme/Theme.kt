@@ -406,7 +406,7 @@ private fun buildTargetedLightScheme(
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFF4F4F5),
         onTertiaryContainer = Color(0xFF09090B),
-        background = Color.White,
+        background = Color(0xFFF4F6FB),
         onBackground = Color(0xFF0F172A),
         surface = Color.White,
         onSurface = Color(0xFF0F172A),
@@ -570,11 +570,11 @@ fun paletteForThemeMode(
         ThemeIntensity.DARK -> listOf(lerp(spec.deep, Color.Black, 0.25f), spec.deep, spec.mid)
     }
 
-    // Soft mist canvas in light mode, pure obsidian in dark mode; cards stay crisp.
+    // Soft cool-slate canvas in light mode so white cards pop cleanly; obsidian in dark mode.
     val canvasGrad = if (effectiveDarkCanvas) {
         listOf(Color.Black, Color.Black, Color.Black)
     } else {
-        listOf(Color(0xFFF7FAFC), Color(0xFFF7FAFC), Color(0xFFF7FAFC))
+        listOf(Color(0xFFF4F6FB), Color(0xFFF4F6FB), Color(0xFFF4F6FB))
     }
 
     val scheme = if (effectiveDarkCanvas) {
@@ -584,7 +584,7 @@ fun paletteForThemeMode(
     }
 
     val cardFill = if (effectiveDarkCanvas) Color(0xFF0A0A0C) else Color.White
-    val cardBorder = if (effectiveDarkCanvas) Color(0xFF1F2937) else Color(0xFFE2E8F0)
+    val cardBorder = if (effectiveDarkCanvas) Color(0xFF1F2937) else Color(0xFFE5EAF2)
 
     return RnGlobalPalette(
         mode = mode,

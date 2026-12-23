@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
@@ -49,6 +50,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -142,6 +144,12 @@ private fun visualForTool(tool: AiDirectoryTool): ToolVisual = when {
     tool.href == "/chat/nepali" -> ToolVisual(Icons.Filled.Translate, RnAccent.amber)
     tool.href == "/chat/grammar" -> ToolVisual(Icons.AutoMirrored.Filled.MenuBook, RnAccent.sky)
     tool.href == "/ai/deep-dive" -> ToolVisual(Icons.Filled.Lightbulb, RnAccent.amber)
+    tool.href == "/ai/mindmap-generator" -> ToolVisual(Icons.Filled.Category, RnAccent.sky)
+    tool.href == "/ai/paraphraser" -> ToolVisual(Icons.Filled.Translate, RnAccent.indigo)
+    tool.href == "/ai/writing-coach" -> ToolVisual(Icons.Filled.AutoAwesome, RnAccent.rose)
+    tool.href == "/ai/vocabulary-builder" -> ToolVisual(Icons.AutoMirrored.Filled.MenuBook, RnAccent.emerald)
+    tool.href == "/ai/language-translation" -> ToolVisual(Icons.Filled.Translate, RnAccent.amber)
+    tool.href == "/ai/question-assistant" -> ToolVisual(Icons.Filled.QuestionAnswer, RnAccent.sky)
     tool.href == "/ai/tutor" -> ToolVisual(Icons.Filled.AutoAwesome, RnAccent.violet)
     tool.href == "/ai/diagrams" -> ToolVisual(Icons.Filled.Category, RnAccent.rose)
     tool.href == "/ai/subjects" -> ToolVisual(Icons.Filled.Groups, RnAccent.amber)
@@ -186,21 +194,15 @@ fun AiToolsHubScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val classroomTools = AI_SUBJECT_CLASSROOMS.map { classroom ->
-        val isLang = classroom.slug == "nepali" || classroom.slug == "english"
-        AiDirectoryTool(
-            href = "/ai/subjects/${classroom.slug}",
-            title = classroom.title,
-            category = if (isLang) "Language" else "Math & Science",
-            description = classroom.tagline,
-            minLevel = AccessLevel.PLUS,
-        )
-    }
     val modes by ChatStudyWidgetStore.allowed.collectAsState()
-    val all = AI_DIRECTORY_TOOLS.filterNot { it.href == "/chat" } + classroomTools
+    val all = AI_DIRECTORY_TOOLS.filterNot { it.href == "/chat" }
     val visible = if (active == "All") all else all.filter { it.category == active }
 
+    val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+    com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(gridState)
+
     LazyVerticalGrid(
+        state = gridState,
         columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
@@ -257,6 +259,45 @@ fun AiToolsHubScreen(
                     listOf("History" to "/ai/history", "Workspace" to "/ai/workspace", "Practice" to "/practice").forEach { (title, href) ->
                         AiClusterNav.routeForWebHref(href)?.let { route ->
                             OutlinedButton(onClick = { onNavigate(route) }) { Text(title) }
+                        }
+                    }
+                }
+                Text(
+                    "Pinned",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    val pinnedTools = remember {
+                        AI_DIRECTORY_TOOLS.filter {
+                            it.href == "/ai/paraphraser" || it.href == "/ai/writing-coach"
+                        }
+                    }
+                    pinnedTools.forEach { pinned ->
+                        val pVisual = visualForTool(pinned)
+                        val pRoute = AiClusterNav.routeForWebHref(pinned.href) ?: Routes.AI_TOOLS
+                        Card(
+                            onClick = { onNavigate(pRoute) },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            modifier = Modifier.border(
+                                1.dp,
+                                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                                RoundedCornerShape(14.dp),
+                            ),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(pVisual.icon, contentDescription = null, tint = pVisual.tint, modifier = Modifier.size(18.dp))
+                                Text(pinned.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                                Icon(Icons.Filled.PushPin, contentDescription = "Pinned", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+                            }
                         }
                     }
                 }
@@ -319,21 +360,6 @@ fun AiToolsHubScreen(
                                 modifier = Modifier.size(22.dp),
                                 tint = visual.tint,
                             )
-                        }
-                        tool.badge?.let { badge ->
-                            Box(
-                                Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(RnAccent.amber)
-                                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                            ) {
-                                Text(
-                                    badge,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White,
-                                )
-                            }
                         }
                     }
                     Text(

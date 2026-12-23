@@ -3,25 +3,39 @@ package com.ravikisan.platform.compose.ui.screens.aiquiz
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.DownloadDone
+import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,11 +45,16 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.AiQuizQuestionDto
@@ -78,9 +97,12 @@ import com.ravikisan.platform.compose.ui.components.quiz.QuizThemeTokens
 import com.ravikisan.platform.compose.ui.components.quiz.computeHubKpis
 import com.ravikisan.platform.compose.ui.components.quiz.computeQuizAnalytics
 import com.ravikisan.platform.compose.ui.components.reader.MathText
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
 import com.ravikisan.platform.compose.ui.screens.ai.AiDraftHandoff
 import com.ravikisan.platform.compose.ui.screens.ai.AiErrorState
+import com.ravikisan.platform.compose.ui.screens.ai.ImportDownloadsSheet
+import com.ravikisan.platform.compose.ui.screens.ai.PickAppChapterSheet
 import com.ravikisan.platform.compose.ui.screens.ai.SparkStripState
 import com.ravikisan.platform.compose.ui.screens.ai.loadSparkStrip
 import com.ravikisan.platform.compose.ui.screens.practicehistory.buildMistakeEntries
@@ -770,6 +792,35 @@ fun AiQuizScreen(
     }
 
     if (state.phase == "config") {
+        val clipboard = LocalClipboardManager.current
+        var chaptersOpen by rememberSaveable { mutableStateOf(false) }
+        var downloadsOpen by rememberSaveable { mutableStateOf(false) }
+        val orange = Color(0xFFEA580C)
+        val orangeSoft = Color(0xFFFFF7ED)
+        val orangeBorder = Color(0xFFFDBA74)
+
+        if (chaptersOpen) {
+            PickAppChapterSheet(
+                onDismiss = { chaptersOpen = false },
+                onSelectChapter = { cls, subj, title ->
+                    viewModel.selectClass("class-$cls-notes")
+                    viewModel.selectSubject(subj)
+                    viewModel.updateTopic(title)
+                    chaptersOpen = false
+                },
+            )
+        }
+        if (downloadsOpen) {
+            ImportDownloadsSheet(
+                onDismiss = { downloadsOpen = false },
+                onSelectSource = { title ->
+                    viewModel.updateTopic(title)
+                    downloadsOpen = false
+                },
+                onOpenDownloads = { onNavigate(Routes.DOWNLOADS) },
+            )
+        }
+
         val listState = rememberLazyListState()
         val collapseFraction by remember {
             derivedStateOf {
@@ -828,15 +879,169 @@ fun AiQuizScreen(
                         )
                     }
                     item {
-                        OutlinedTextField(
-                            value = state.topic,
-                            onValueChange = viewModel::updateTopic,
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
-                            placeholder = { Text("Optional focus topic (e.g. Kinematics, Photosynthesis)…") },
-                            label = { Text("Focus topic (optional)") },
-                            singleLine = true,
-                        )
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Quiz,
+                                        contentDescription = null,
+                                        tint = orange,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                    Text(
+                                        text = "Quiz Topic",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                                        fontWeight = FontWeight.Bold,
+                                        color = orange,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    Surface(
+                                        onClick = {
+                                            val pasted = clipboard.getText()?.text?.trim().orEmpty()
+                                            if (pasted.isNotEmpty()) viewModel.updateTopic(pasted)
+                                        },
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = orangeSoft,
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Filled.ContentPaste,
+                                                contentDescription = "Paste",
+                                                tint = orange,
+                                                modifier = Modifier.size(13.dp),
+                                            )
+                                            Text(
+                                                text = "Paste",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = orange,
+                                            )
+                                        }
+                                    }
+                                }
+                                OutlinedTextField(
+                                    value = state.topic,
+                                    onValueChange = viewModel::updateTopic,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp),
+                                    placeholder = {
+                                        Text(
+                                            "Enter the topic for quiz questions...\n\nExample: \"Newton's Laws of Motion\"",
+                                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+                                        )
+                                    },
+                                    minLines = 3,
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = orange,
+                                        unfocusedBorderColor = orangeBorder,
+                                    ),
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Surface(
+                                        onClick = { chaptersOpen = true },
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = orangeSoft,
+                                        border = BorderStroke(1.dp, orangeBorder),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                                contentDescription = null,
+                                                tint = orange,
+                                                modifier = Modifier.size(14.dp),
+                                            )
+                                            Text(
+                                                text = "Pick App Chapter",
+                                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = orange,
+                                            )
+                                        }
+                                    }
+                                    Surface(
+                                        onClick = { downloadsOpen = true },
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Filled.DownloadDone,
+                                                contentDescription = null,
+                                                tint = orange,
+                                                modifier = Modifier.size(14.dp),
+                                            )
+                                            Text(
+                                                text = "Downloads",
+                                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = orange,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    item {
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            listOf(
+                                "Newton's Laws of Motion" to "physics",
+                                "Photosynthesis" to "biology",
+                                "Trigonometry basics" to "mathematics",
+                                "Acid, Base & Salt" to "chemistry",
+                                "Cell division" to "biology",
+                            ).forEach { (chip, subjSlug) ->
+                                Surface(
+                                    onClick = {
+                                        viewModel.selectSubject(subjSlug)
+                                        viewModel.updateTopic(chip)
+                                    },
+                                    shape = CircleShape,
+                                    color = orangeSoft,
+                                    border = BorderStroke(1.dp, orangeBorder),
+                                ) {
+                                    Text(
+                                        text = chip,
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
+                                        fontWeight = FontWeight.Medium,
+                                        color = orange,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
                 item {

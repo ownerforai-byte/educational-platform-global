@@ -179,6 +179,12 @@ private fun homeGreeting(hour: Int): String = when {
  * - Collapsed (`64dp`, `progress = 1f`): Compact pinned single-row bar displaying
  *   `"Hi, [User Name]!"` and the notification bell icon with zero abrupt snapping.
  */
+fun nearestHalfOrFullHourGoal(minutes: Int): Int {
+    val safe = minutes.coerceAtLeast(0)
+    val step = 30
+    return ((safe / step) + 1) * step
+}
+
 @Composable
 fun HomeCollapsibleHeroHeader(
     scrollState: HomeScrollState,
@@ -192,6 +198,7 @@ fun HomeCollapsibleHeroHeader(
     onOpenProfile: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenAuth: () -> Unit,
+    studiedMinutesToday: Int = 0,
     modifier: Modifier = Modifier,
 ) {
     val progress = scrollState.collapseProgress
@@ -328,97 +335,35 @@ fun HomeCollapsibleHeroHeader(
                     }
                 }
 
-                // Compact lower details: LV badge + title / SP pill + 6dp XP bar
-                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                // Compact lower details: minutes studied today against nearest half/full hour
+                val goalMinutes = remember(studiedMinutesToday) {
+                    nearestHalfOrFullHourGoal(studiedMinutesToday)
+                }
+                val studyFraction = if (goalMinutes > 0) {
+                    (studiedMinutesToday.toFloat() / goalMinutes.toFloat()).coerceIn(0.03f, 1f)
+                } else 0.03f
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.22f)),
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(7.dp),
-                            modifier = Modifier.weight(1f, fill = false),
-                        ) {
-                            Surface(
-                                shape = CircleShape,
-                                color = Color.White.copy(alpha = 0.20f),
-                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
-                            ) {
-                                Text(
-                                    text = "LV ${level.level}",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White,
-                                    maxLines = 1,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                )
-                            }
-                            Text(
-                                text = level.title,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
-                                fontWeight = FontWeight.SemiBold,
-                                color = Color.White.copy(alpha = 0.90f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-
-                        Surface(
-                            shape = CircleShape,
-                            color = Color.White.copy(alpha = 0.22f),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.40f)),
-                            modifier = if (!isSignedIn) {
-                                Modifier.clickable(enabled = expandedDetailsInteractive, onClick = onOpenAuth)
-                            } else {
-                                Modifier
-                            },
-                        ) {
-                            Text(
-                                text = if (isSignedIn) "$sparks SP" else "Sign in",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
-                                fontWeight = FontWeight.ExtraBold,
-                                color = Color.White,
-                                maxLines = 1,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                            )
-                        }
-                    }
-
-                    // Compact XP progress bar
-                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth()
+                                .fillMaxWidth(studyFraction)
                                 .height(6.dp)
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.22f)),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth((level.progressPercent / 100f).coerceIn(0.03f, 1f))
-                                    .height(6.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFFFDE68A)),
-                            )
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                text = "${level.currentXp} XP",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp).tabular(),
-                                fontWeight = FontWeight.SemiBold,
-                                color = Color.White.copy(alpha = 0.90f),
-                            )
-                            Text(
-                                text = if (level.level >= 6) "Max level" else "${level.nextXp} XP next",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp).tabular(),
-                                color = Color.White.copy(alpha = 0.80f),
-                            )
-                        }
+                                .background(Color(0xFFFDE68A)),
+                        )
                     }
+                    Text(
+                        text = "$studiedMinutesToday / $goalMinutes minutes studied today",
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp).tabular(),
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.92f),
+                    )
                 }
             }
 

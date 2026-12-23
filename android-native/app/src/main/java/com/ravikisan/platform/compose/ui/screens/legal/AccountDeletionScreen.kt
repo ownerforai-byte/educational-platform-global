@@ -72,14 +72,13 @@ private const val RETENTION =
 private const val STATUS_LINE =
     "Contact support for request status. Sign in to send a request using your existing account."
 
-/** The six things a request covers, listed in the order the policy names them. */
+/** Features & records permanently erased once an account deletion request is verified. */
 private val SCOPE: List<String> = listOf(
-    "Authentication account",
-    "Profile",
-    "Learning progress",
-    "Bookmarks",
-    "AI history",
-    "Uploaded files",
+    "Your sign-in account and linked authentication profile",
+    "NEB Classes 6–12 learning progress, streaks, and mastery stats",
+    "Verner AI tutor conversations and study history",
+    "Sparks wallet balance, plan receipts, and referral records",
+    "Private notes, flashcards (SRS), bookmarks, and uploaded files",
 )
 
 @Composable
@@ -175,13 +174,13 @@ fun AccountDeletionScreen(
             item(key = "scope") {
                 CardSurface {
                     Text(
-                        text = "What a deletion request covers",
+                        text = "Permanently delete",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = scheme.onSurface,
                     )
                     Text(
-                        text = "Requests cover the records below once ownership is verified.",
+                        text = "Once your ownership is verified, all of your platform features and saved records below are erased:",
                         style = MaterialTheme.typography.bodySmall.copy(
                             lineHeight = RnDesign.BodyLineHeight,
                         ),
@@ -208,6 +207,15 @@ fun AccountDeletionScreen(
                             )
                         }
                     }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = "This action can't be undone — once permanently deleted, your Verner history, sparks, and saved study progress are gone for good and cannot be recovered.",
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            lineHeight = RnDesign.BodyLineHeight,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        color = scheme.error,
+                    )
                 }
             }
 

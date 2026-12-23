@@ -18,14 +18,33 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.ravikisan.platform.compose.ui.components.quiz.QuizBottomNavBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizCollapsibleHero
+import com.ravikisan.platform.compose.ui.components.quiz.QuizExitConfirmSheet
+import com.ravikisan.platform.compose.ui.components.quiz.QuizExplanationCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizHubKpis
+import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizOptionState
+import com.ravikisan.platform.compose.ui.components.quiz.QuizPauseOverlay
+import com.ravikisan.platform.compose.ui.components.quiz.QuizProgressStepper
+import com.ravikisan.platform.compose.ui.components.quiz.QuizQuestionCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizResultsModal
+import com.ravikisan.platform.compose.ui.components.quiz.QuizRunnerHeaderBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizSectionTitle
+import com.ravikisan.platform.compose.ui.components.quiz.QuizSettingsCard
+import com.ravikisan.platform.compose.ui.components.quiz.QuizStepStatus
+import com.ravikisan.platform.compose.ui.components.quiz.QuizStickyStartBar
+import com.ravikisan.platform.compose.ui.components.quiz.QuizSubjectFlowGrid
+import com.ravikisan.platform.compose.ui.components.quiz.QuizThemeTokens
+import com.ravikisan.platform.compose.ui.components.quiz.computeQuizAnalytics
 import com.ravikisan.platform.compose.ui.screens.notes.loadNoteIndex
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val sea = Color(0xFF086C82)
-private val mint = Color(0xFF07845D)
+private val sea = QuizThemeTokens.TealPrimary
+private val mint = QuizThemeTokens.Emerald
 private val round = RoundedCornerShape(16.dp)
 
 @Composable
@@ -67,14 +86,37 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
     val catalog by produceState(initialValue = emptyList<com.ravikisan.platform.compose.ui.screens.notes.NoteClass>()) {
         value = withContext(Dispatchers.IO) { loadNoteIndex(context).classes.filter { it.subjects.isNotEmpty() }.sortedBy { it.slug.substringAfterLast('-').toIntOrNull() } }
     }
-    var grade by rememberSaveable { mutableStateOf(chapter?.grade ?: "Class 11") }
-    var subject by rememberSaveable { mutableStateOf(chapter?.subject.orEmpty()) }
+    var grade by rememberSaveable {
+        mutableStateOf(chapter?.grade ?: prefs.getString("setting.grade", "Class 11") ?: "Class 11")
+    }
+    var subject by rememberSaveable {
+        mutableStateOf(chapter?.subject ?: prefs.getString("setting.subject", "") ?: "")
+    }
     var chapters by rememberSaveable { mutableStateOf(listOfNotNull(chapter?.title)) }
     var lastRows by rememberSaveable { mutableStateOf(intArrayOf()) }
     var elapsed by rememberSaveable { mutableIntStateOf(0) }
-    var difficulty by rememberSaveable { mutableStateOf("Intermediate") }
-    var count by rememberSaveable { mutableIntStateOf(10) }
+    var difficulty by rememberSaveable {
+        mutableStateOf(prefs.getString("setting.difficulty", "Intermediate") ?: "Intermediate")
+    }
+    var count by rememberSaveable {
+        mutableIntStateOf(prefs.getInt("setting.count", 10).coerceIn(5, 20))
+    }
+    var format by rememberSaveable {
+        mutableStateOf(prefs.getString("setting.format", "mixed") ?: "mixed")
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(grade, subject, difficulty, count, format) {
+        if (chapter == null) {
+            prefs.edit()
+                .putString("setting.grade", grade)
+                .putString("setting.subject", subject)
+                .putString("setting.difficulty", difficulty)
+                .putInt("setting.count", count)
+                .putString("setting.format", format)
+                .apply()
+        }
+    }
     var retry by rememberSaveable { mutableStateOf(false) }
     var page by rememberSaveable { mutableStateOf("setup") }
     var selected by rememberSaveable { mutableStateOf("") }
@@ -150,13 +192,30 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                         val previous = JSONArray(prefs.getString("answers.$selected", "[]") ?: "[]")
                         val indices = active.questions.indices.filter { !retry || previous.optInt(it, -1) != active.questions[it].correct }
                         val items = indices.map { active.questions[it] }
-                        QuizPlayer(active, items, page == "leave", { exit() }, { page = "setup" }) { answers, time ->
+                        QuizPlayer(
+                            set = active,
+                            questions = items,
+                            leaving = page == "leave",
+                            prefs = prefs,
+                            resumeAllowed = !retry,
+                            difficulty = difficulty,
+                            back = { exit() },
+                            discard = {
+                                prefs.edit().remove("progress.${active.id}").apply()
+                                revision++
+                                page = "setup"
+                            },
+                            saveAndExit = {
+                                revision++
+                                page = "setup"
+                            },
+                        ) { answers, time ->
                             lastRows = indices.toIntArray()
                             elapsed = time
                             val first = !prefs.contains("done.$selected")
                             val score = items.indices.count { answers[it] == items[it].correct }
                             val summary = JSONObject().put("title", active.title).put("score", score * 100 / answers.size)
-                            val edit = prefs.edit()
+                            val edit = prefs.edit().remove("progress.${active.id}")
                             if (!retry) edit.putString("answers.$selected", JSONArray(answers).toString())
                             else {
                                 items.forEachIndexed { i, _ -> previous.put(indices[i], answers[i]) }
@@ -247,57 +306,146 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                     }
                     else -> {
                         val best = history.groupBy { it.getString("title") }.maxByOrNull { entry -> entry.value.map { it.getInt("score") }.average() }
-                        Header("Interactive quizzes", { exit() }) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                listOf("Completed" to history.size.toString(), "Avg score" to
-                                    (if (history.isEmpty()) "—" else "${history.sumOf { it.getInt("score") } / history.size}%"),
-                                    "Best subject" to (best?.key?.substringAfter(" · ") ?: "—")).forEach { (label, value) ->
-                                    Column(Modifier.weight(1f).background(Color.White.copy(alpha = .13f), round).padding(10.dp)) {
-                                        Text(value, color = Color.White, fontWeight = FontWeight.Bold)
-                                        Text(label, color = Color.White, style = MaterialTheme.typography.labelMedium)
-                                    }
+                        val avgScore = if (history.isEmpty()) 0 else history.sumOf { it.getInt("score") } / history.size
+                        val setupScroll = rememberScrollState()
+                        val collapseFraction = (setupScroll.value / 240f).coerceIn(0f, 1f)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(QuizThemeTokens.MistCanvas),
+                        ) {
+                            QuizCollapsibleHero(
+                                kpis = QuizHubKpis(
+                                    completed = history.size,
+                                    avgScorePct = avgScore,
+                                    bestSubject = best?.key?.substringAfter(" · "),
+                                ),
+                                collapseFraction = collapseFraction,
+                                onBack = { exit() },
+                                onOpenAnalytics = { page = "history" },
+                            )
+                            Column(
+                                Modifier
+                                    .weight(1f)
+                                    .verticalScroll(setupScroll)
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                if (!network.isOnline) {
+                                    Text(
+                                        "Offline · Play a saved quiz in Downloads.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = QuizThemeTokens.AmberDark,
+                                    )
+                                } else if (error.isNotEmpty()) {
+                                    Text(
+                                        error,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
                                 }
-                            }
-                        }
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (!network.isOnline) Text("Offline · Play a saved quiz in Downloads.")
-                            else if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
-                            Text("Your class", fontWeight = FontWeight.Bold)
-                            Options(catalog.map { it.label }, setOf(grade)) { grade = it; subject = ""; chapters = emptyList() }
-                            Row {
-                                TextButton({ page = "history" }) { Text("Analytics") }
-                                TextButton({ page = "downloads" }) { Text("Downloads") }
-                            }
-                            Text("Subject", fontWeight = FontWeight.Bold)
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                course.forEach { item ->
-                                    FilterChip(item.label == subject, { subject = item.label; chapters = emptyList() }, { Text(item.label) })
-                                }
-                            }
-                            if (units.isNotEmpty()) {
-                                Text("Chapters · ${chapters.size} selected", fontWeight = FontWeight.Bold)
-                                TextButton({ chapters = if (chapters.isEmpty()) units.take(minOf(count,10)) else emptyList() }) {
-                                    Text(if (chapters.isNotEmpty()) "Clear selection" else "Mix first ${minOf(count,10,units.size)} chapters")
-                                }
-                                units.forEach { title ->
-                                    val checked = title in chapters
-                                    OutlinedCard(onClick = { chapters = if (checked) chapters - title else chapters + title },
-                                        enabled = checked || chapters.size < minOf(count,10), shape = round) {
-                                        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Checkbox(checked, null)
-                                            Text(title, Modifier.padding(start = 12.dp))
+                                val savedResume = sets.firstOrNull { prefs.contains("progress.${it.id}") }
+                                if (savedResume != null) {
+                                    Surface(
+                                        onClick = {
+                                            selected = savedResume.id
+                                            retry = false
+                                            page = "play"
+                                        },
+                                        shape = round,
+                                        color = QuizThemeTokens.SkySoft,
+                                        border = BorderStroke(1.dp, QuizThemeTokens.SkyBorder),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                        ) {
+                                            Column(Modifier.weight(1f)) {
+                                                Text(
+                                                    "Resume saved quiz",
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = QuizThemeTokens.SkyFg,
+                                                )
+                                                Text(
+                                                    savedResume.title,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                            Text(
+                                                "Resume →",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = QuizThemeTokens.SkyFg,
+                                            )
                                         }
                                     }
                                 }
+                                QuizSectionTitle("Your Class")
+                                Options(catalog.map { it.label }, setOf(grade)) { grade = it; subject = ""; chapters = emptyList() }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    TextButton({ page = "history" }) { Text("Analytics") }
+                                    TextButton({ page = "downloads" }) { Text("Downloads (${sets.size})") }
+                                }
+                                QuizSubjectFlowGrid(
+                                    subjects = course.map { it.slug to it.label },
+                                    selectedSlug = course.find { it.label == subject }?.slug.orEmpty(),
+                                    onSelectSubject = { slug ->
+                                        subject = course.find { it.slug == slug }?.label.orEmpty()
+                                        chapters = emptyList()
+                                    },
+                                )
+                                if (units.isNotEmpty()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        QuizSectionTitle("Chapters · ${chapters.size} selected")
+                                        TextButton({ chapters = if (chapters.isEmpty()) units.take(minOf(count, 10)) else emptyList() }) {
+                                            Text(if (chapters.isNotEmpty()) "Clear" else "Mix ${minOf(count, 10, units.size)}")
+                                        }
+                                    }
+                                    units.forEach { title ->
+                                        val checked = title in chapters
+                                        OutlinedCard(
+                                            onClick = { chapters = if (checked) chapters - title else chapters + title },
+                                            enabled = checked || chapters.size < minOf(count, 10),
+                                            shape = round,
+                                        ) {
+                                            Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                Checkbox(checked, null)
+                                                Text(title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 10.dp))
+                                            }
+                                        }
+                                    }
+                                }
+                                QuizSettingsCard(
+                                    difficulty = difficulty,
+                                    count = count,
+                                    format = format,
+                                    expanded = expanded,
+                                    onToggleExpand = { expanded = !expanded },
+                                    onSelectDifficulty = { difficulty = it },
+                                    onSelectCount = { count = it; chapters = chapters.take(it) },
+                                    onSelectFormat = { format = it },
+                                )
+                                Text(
+                                    "Start with basics. Score 80% in a chapter to advance. Your first result syncs to your account. Replays are for practice.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
-                            TextButton({ expanded = !expanded }) { Text("Quiz settings · $count questions · $difficulty  ${if (expanded) "−" else "+"}") }
-                            if (expanded) {
-                                Options(listOf("Easy","Intermediate","Hard"), setOf(difficulty)) { difficulty = it }
-                                Options(listOf("5","10","15","20"), setOf(count.toString())) { count = it.toInt(); chapters = chapters.take(count) }
-                            }
-                            Text("Start with basics. Score 80% in a chapter to advance. Your first result syncs to your account. Verner receives your score, chapter progress, account ID and email by email. Replays are for practice.", style = MaterialTheme.typography.bodySmall)
+                            QuizStickyStartBar(
+                                questionCount = count,
+                                generating = false,
+                                enabled = chapters.isNotEmpty() && network.isOnline,
+                                onStart = { retry = false; error = ""; page = "loading" },
+                            )
                         }
-                        Action("Start $count-question quiz", chapters.isNotEmpty() && network.isOnline) { retry = false; error = ""; page = "loading" }
                     }
                 }
             }
@@ -331,84 +479,160 @@ private fun Explanation(q: FreeQuestion) {
 }
 
 @Composable
-private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boolean, back: () -> Unit, discard: () -> Unit, finish: (List<Int>, Int) -> Unit) {
+private fun QuizPlayer(
+    set: QuizSet,
+    questions: List<FreeQuestion>,
+    leaving: Boolean,
+    prefs: android.content.SharedPreferences,
+    resumeAllowed: Boolean,
+    difficulty: String,
+    back: () -> Unit,
+    discard: () -> Unit,
+    saveAndExit: () -> Unit,
+    finish: (List<Int>, Int) -> Unit,
+) {
     val size = questions.size
-    var index by rememberSaveable(set.id) { mutableIntStateOf(0) }
-    var answers by rememberSaveable(set.id) { mutableStateOf(IntArray(size) { -1 }) }
+    val savedProgress = remember(set.id, resumeAllowed) {
+        if (!resumeAllowed) null
+        else prefs.getString("progress.${set.id}", null)?.let { raw ->
+            runCatching { JSONObject(raw) }.getOrNull()
+        }
+    }
+    var index by rememberSaveable(set.id) {
+        mutableIntStateOf((savedProgress?.optInt("index", 0) ?: 0).coerceIn(0, (size - 1).coerceAtLeast(0)))
+    }
+    var answers by rememberSaveable(set.id) {
+        val arr = savedProgress?.optJSONArray("answers")
+        mutableStateOf(
+            IntArray(size) { i ->
+                if (arr != null && i < arr.length()) arr.optInt(i, -1) else -1
+            },
+        )
+    }
     var paused by rememberSaveable { mutableStateOf(false) }
-    var seconds by rememberSaveable { mutableIntStateOf(size * 120) }
+    val totalTimerSec = size * 120
+    var seconds by rememberSaveable(set.id) {
+        mutableIntStateOf((savedProgress?.optInt("seconds", totalTimerSec) ?: totalTimerSec).coerceIn(1, totalTimerSec.coerceAtLeast(1)))
+    }
+    var bookmarked by rememberSaveable(set.id) { mutableStateOf(setOf<Int>()) }
     val q = questions[index]
     val pick = answers[index]
+
     LaunchedEffect(paused, leaving) {
         if (!paused && !leaving) {
             while (seconds > 0) { delay(1000); seconds-- }
-            finish(answers.toList(), size * 120 - seconds)
+            finish(answers.toList(), totalTimerSec - seconds)
         }
     }
-    Header(set.chapters.singleOrNull() ?: (set.subject + " quiz"), back) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Question ${index+1} of $size", Modifier.weight(1f), color = Color.White)
-            Text("%02d:%02d".format(seconds/60, seconds%60), color = Color.White)
-            TextButton({ paused = !paused }) { Text(if (paused) "Resume" else "Pause", color = Color.White) }
-        }
-        LinearProgressIndicator(progress = { (index+1f)/size }, modifier = Modifier.fillMaxWidth(), color = Color(0xFF44DEAE))
-    }
-    if (leaving) AlertDialog(onDismissRequest = back, title = { Text("Leave this quiz?") },
-        text = { Text("This attempt will be discarded. The quiz stays in Downloads.") },
-        confirmButton = { TextButton(discard) { Text("Discard") } },
-        dismissButton = { TextButton(back) { Text("Continue") } })
-    if (paused) {
-        Action("Quiz paused · Resume") { paused = false }
-        return
-    }
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) {
-            answers.forEachIndexed { i, a ->
-                val tint = when {
-                    index == i -> sea
-                    a < 0 -> Color.Gray
-                    a == questions[i].correct -> mint
-                    else -> MaterialTheme.colorScheme.error
-                }
-                TextButton({ index = i }, Modifier.width(48.dp)) {
-                    Text((i+1).toString(), Modifier.background(tint, round).padding(6.dp), color = Color.White)
-                }
+
+    val statuses = remember(questions, answers) {
+        questions.mapIndexed { i, item ->
+            val picked = answers[i]
+            when {
+                picked < 0 -> QuizStepStatus.UNANSWERED
+                picked == item.correct -> QuizStepStatus.CORRECT
+                else -> QuizStepStatus.WRONG
             }
         }
-        key(index) {
-            val scroll = rememberScrollState()
-            LaunchedEffect(index) { scroll.scrollTo(0) }
-            Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(set.stages[q.chapter] + " · " + q.concept, color = MaterialTheme.colorScheme.primary)
-                Text(q.prompt, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                q.options.forEachIndexed { i, option ->
-                    val right = pick >= 0 && i == q.correct
-                    val wrong = pick == i && !right
-                    val tint = when {
-                        right -> mint
-                        wrong -> MaterialTheme.colorScheme.error
-                        else -> MaterialTheme.colorScheme.outlineVariant
+    }
+
+    if (leaving) {
+        QuizExitConfirmSheet(
+            onContinue = back,
+            onSaveAndExit = {
+                val payload = JSONObject()
+                    .put("index", index)
+                    .put("seconds", seconds)
+                    .put("answers", JSONArray(answers.toList()))
+                prefs.edit().putString("progress.${set.id}", payload.toString()).apply()
+                saveAndExit()
+            },
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(QuizThemeTokens.MistCanvas),
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            QuizRunnerHeaderBar(
+                title = set.chapters.singleOrNull() ?: "${set.subject} Quiz",
+                remainingSec = seconds,
+                totalSec = totalTimerSec,
+                paused = paused,
+                onCloseRequest = back,
+                onTogglePause = { paused = !paused },
+            )
+            QuizProgressStepper(
+                currentIndex = index,
+                statuses = statuses,
+                onJumpTo = { index = it },
+            )
+
+            key(index) {
+                val scroll = rememberScrollState()
+                LaunchedEffect(index) { scroll.scrollTo(0) }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(scroll)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    QuizQuestionCard(
+                        position = index + 1,
+                        total = size,
+                        difficulty = difficulty,
+                        prompt = q.prompt,
+                        isBookmarked = index in bookmarked,
+                        onToggleBookmark = {
+                            bookmarked = if (index in bookmarked) bookmarked - index else bookmarked + index
+                        },
+                    )
+                    q.options.forEachIndexed { i, option ->
+                        val right = pick >= 0 && i == q.correct
+                        val wrong = pick == i && !right
+                        val optState = when {
+                            right -> QuizOptionState.CORRECT
+                            wrong -> QuizOptionState.WRONG
+                            else -> QuizOptionState.NEUTRAL
+                        }
+                        QuizOptionCard(
+                            text = option,
+                            state = optState,
+                            enabled = pick < 0,
+                            onClick = { answers = answers.copyOf().also { it[index] = i } },
+                        )
                     }
-                    Surface(onClick = { answers = answers.copyOf().also { it[index] = i } }, enabled = pick < 0,
-                        shape = round, border = BorderStroke(1.dp, tint), color = tint.copy(alpha = .08f),
-                        contentColor = MaterialTheme.colorScheme.onSurface) {
-                        Text((if (right) "✓ " else if (wrong) "✗ " else "") + "${'A'+i}. $option", Modifier.fillMaxWidth().padding(16.dp))
+                    if (pick >= 0) {
+                        QuizExplanationCard(
+                            title = if (pick == q.correct) "Correct Answer!" else "Explanation",
+                            explanation = q.explanation.ifBlank { "Correct option: ${q.rightOption}" },
+                            onChangeAnswer = { answers = answers.copyOf().also { it[index] = -1 } },
+                        )
                     }
                 }
-                if (pick >= 0) {
-                    Explanation(q)
-                    TextButton({ answers = answers.copyOf().also { it[index] = -1 } }) { Text("Change answer") }
-                }
             }
+
+            QuizBottomNavBar(
+                answered = answers.count { it >= 0 },
+                total = size,
+                canGoBack = index > 0,
+                primaryLabel = if (index == size - 1) "Finish" else if (pick < 0) "Skip" else "Next",
+                primaryEnabled = true,
+                onBack = { if (index > 0) index-- },
+                onPrimary = {
+                    if (index == size - 1) finish(answers.toList(), totalTimerSec - seconds) else index++
+                },
+            )
         }
-        Text("${answers.count { it >= 0 }} / $size answered", Modifier.align(Alignment.CenterHorizontally))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (index > 0) TextButton({ index-- }) { Text("Previous") }
-            Box(Modifier.weight(1f)) {
-                Action(if (index == size-1) "Finish" else if (pick < 0) "Skip" else "Next") {
-                    if (index == size-1) finish(answers.toList(), size * 120 - seconds) else index++
-                }
-            }
+
+        if (paused) {
+            QuizPauseOverlay(
+                onResume = { paused = false },
+                onExit = back,
+            )
         }
     }
 }
@@ -433,46 +657,34 @@ private fun QuizResult(set: QuizSet, questions: List<FreeQuestion>, picks: List<
                        replay: (Boolean) -> Unit, newQuiz: () -> Unit, done: () -> Unit) {
     val stats = attemptStats(questions, picks, seconds)
     val missed = questions.indices.filter { picks[it] != questions[it].correct }
-    val accent = if (stats.percent >= 80) mint else MaterialTheme.colorScheme.error
     val title = set.chapters.singleOrNull() ?: set.subject
-    Header(title, done) {}
+    var reviewMode by rememberSaveable { mutableStateOf(false) }
+
+    if (!reviewMode) {
+        val summary = remember(stats, set) {
+            computeQuizAnalytics(
+                correct = stats.correct,
+                total = stats.total,
+                elapsedSec = seconds,
+                difficulty = set.data.optString("difficulty", "intermediate"),
+            )
+        }
+        QuizResultsModal(
+            quizTitle = title,
+            summary = summary,
+            onFixMistakes = if (missed.isNotEmpty()) { { replay(true) } } else null,
+            onReviewAnswers = { reviewMode = true },
+            onNewQuiz = newQuiz,
+        )
+        return
+    }
+
+    Header(title, { reviewMode = false }) {}
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(if (missed.isEmpty()) "Perfect score!" else "Quiz complete", style = MaterialTheme.typography.headlineSmall)
-        Box(contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(progress = { stats.correct.toFloat() / stats.total },
-                modifier = Modifier.size(146.dp), color = accent, strokeWidth = 9.dp)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stats.percent.toString() + "%", color = accent, style = MaterialTheme.typography.headlineLarge)
-                Text(stats.correct.toString() + " / " + stats.total)
-            }
-        }
-        Text("${stats.correct} correct · ${stats.wrong} wrong · ${stats.skipped} skipped", fontWeight = FontWeight.Bold)
-        Text("%d:%02d elapsed · %.1f s per question".format(seconds / 60, seconds % 60, stats.average))
         if (missed.isNotEmpty()) {
-            Text("Review these concepts and try again", fontWeight = FontWeight.Bold)
-            Text(missed.map { questions[it].concept }.distinct().joinToString(" · "))
+            Text("Review missed concepts (${missed.size})", fontWeight = FontWeight.Bold)
             Action("Retry missed questions (${missed.size})") { replay(true) }
-            var saving by remember { mutableStateOf(false) }
-            var saved by rememberSaveable { mutableStateOf(false) }
-            var failed by remember { mutableStateOf(false) }
-            val decks: com.ravikisan.platform.compose.ui.screens.srs.SrsViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-            val scope = rememberCoroutineScope()
-            TextButton(onClick = {
-                saving = true
-                scope.launch {
-                    try {
-                        val pairs = missed.map { questions[it].let { q -> q.prompt to (q.rightOption + "\n" + q.explanation) } }
-                        saved = decks.saveQuizMistakes("quiz-" + set.id + "-" + pairs.hashCode(), "$title · Mistakes", set.subject, pairs)
-                        failed = !saved
-                    } catch (e: CancellationException) { throw e }
-                    catch (_: Exception) { failed = true }
-                    finally { saving = false }
-                }
-            }, enabled = !saving && !saved) {
-                Text(if (saved) "Saved to My Decks" else if (saving) "Saving…" else "Save mistakes to My Decks")
-            }
-            if (failed) Text("Couldn’t save the deck. Try again.", color = MaterialTheme.colorScheme.error)
             missed.forEach { i ->
                 val q = questions[i]
                 OutlinedCard(Modifier.fillMaxWidth()) {
