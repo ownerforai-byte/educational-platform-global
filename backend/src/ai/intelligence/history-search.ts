@@ -208,7 +208,7 @@ export function selectHistory(
  * The contract the model answers a history question under. Deliberately narrow:
  * this interface searches saved conversations, it does not teach.
  */
-export const HISTORY_SEARCH_RULES = `[VEER — HISTORY CONSOLE]
+export const HISTORY_SEARCH_RULES = `[Verner — HISTORY CONSOLE]
 
 Your only job on this page is to SEARCH THE STUDENT'S OWN SAVED CONVERSATIONS
 and present what they contain, exactly as asked.
@@ -259,7 +259,7 @@ export function formatHistoryContext(selection: HistorySelection): string {
       currentSession = session;
       lines.push(`── conversation: ${session} ──`);
     }
-    lines.push(`${message.role === "user" ? "STUDENT" : "VEER"}: ${message.content}`);
+    lines.push(`${message.role === "user" ? "STUDENT" : "Verner"}: ${message.content}`);
     lines.push("");
   }
   lines.push("[END OF SAVED CONVERSATION]");

@@ -332,7 +332,7 @@ router.get("/users", requireAuth, async (req: Request, res: Response) => {
     let rows = (data ?? []).map((p: Record<string, unknown>) => {
       const email = emails.get(String(p.id)) ?? "";
       const plan = (p.plan as string | null) ?? null;
-      // Live rung + spark limit — same resolver Veer uses (not a hardcoded UI map).
+      // Live rung + spark limit — same resolver Verner uses (not a hardcoded UI map).
       const effectiveTier = aiSparkTierFor({
         email,
         role: p.role as string | null,

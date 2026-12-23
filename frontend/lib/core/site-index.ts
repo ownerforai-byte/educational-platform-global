@@ -678,9 +678,9 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         meta: "118 elements",
       },
       {
-        name: "Ad P Table",
+        name: "Periodic Table",
         opening:
-          "The Ad P periodic table: 118 elements, live hover preview and the CEE entrance hub — opens at Plus.",
+          "The periodic table: 118 elements, live hover preview and the CEE entrance hub — opens at Plus.",
         href: "/ad-p-table",
         meta: "Plus",
       },

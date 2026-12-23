@@ -196,7 +196,7 @@ const primaryItems: NavItem[] = [
   { href: "/analytics",     label: "Analytics",          icon: LineChart,     minLevel: "pro" },
   { href: "/streaks",       label: "Streaks and Badges", icon: Award,         minLevel: "member",  hideFromSidebar: true },
   { href: "/community",     label: "Study Spaces",       icon: Users,         minLevel: "plus"    },
-  { href: "/ask",           label: "Ask Veer",           icon: HelpCircle,    minLevel: "plus", hideWhenLocked: true },
+  { href: "/ask",           label: "Ask Verner",           icon: HelpCircle,    minLevel: "plus", hideWhenLocked: true },
   { href: "/my-notes",      label: "My Notes",           icon: NotebookPen,   minLevel: "member",  hideFromSidebar: true },
   { href: "/downloads",     label: "Offline Study",      icon: Download,      minLevel: "owner",   hideFromSidebar: true },
   { href: "/billing",       label: "Billing",            icon: Receipt,       minLevel: "member", hideFromSidebar: true },
@@ -325,10 +325,10 @@ const stemAndRigorItems: NavItem[] = [
 ];
 
 /**
- * AI & Practice — Verner AI chat, quiz tools, exam prep (Plus+ only for private Veer).
+ * AI & Practice — Verner AI chat, quiz tools, exam prep (Plus+ only for private Verner).
  */
 const toolsItems: NavItem[] = [
-  { href: "/chat",         label: "Veer Study Assistant",    icon: Sparkles,   minLevel: "plus", hideWhenLocked: true },
+  { href: "/chat",         label: "Verner Study Assistant",    icon: Sparkles,   minLevel: "plus", hideWhenLocked: true },
   { href: "/chat/nepali",  label: "Nepali Assistant",        icon: Languages,  minLevel: "plus", hideWhenLocked: true },
   { href: "/chat/grammar", label: "Grammar Console",         icon: BookOpen,   minLevel: "plus", hideWhenLocked: true },
   { href: "/ai",           label: "AI Tools",                icon: Bot,        minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
@@ -336,11 +336,11 @@ const toolsItems: NavItem[] = [
   { href: "/ai/community", label: "Community",               icon: Users,      minLevel: "guest" },
   { href: "/cee-entrance",  label: "CEE Portal",           icon: Stethoscope, minLevel: "guest", hideFromSidebar: true },
   { href: "/ioe-entrance",  label: "IOE Portal",           icon: DraftingCompass, minLevel: "guest", hideFromSidebar: true },
-  { href: "/ai/math",      label: "Veer Math Solver",        icon: Sigma,      minLevel: "plus", hideWhenLocked: true },
+  { href: "/ai/math",      label: "Verner Math Solver",        icon: Sigma,      minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/deep-dive", label: "Deep Concept Studio",     icon: Lightbulb,  minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/diagrams",  label: "Diagram Hub",             icon: Shapes,     minLevel: "plus", hideWhenLocked: true },
-  { href: "/ai/tutor",     label: "Veer Tutor Console",      icon: Bot,        minLevel: "plus", hideWhenLocked: true },
-  { href: "/ai/search",    label: "Veer Curriculum Search",  icon: Search,     minLevel: "plus", hideWhenLocked: true },
+  { href: "/ai/tutor",     label: "Verner Tutor Console",      icon: Bot,        minLevel: "plus", hideWhenLocked: true },
+  { href: "/ai/search",    label: "Verner Curriculum Search",  icon: Search,     minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/workspace", label: "AI Workspace",            icon: Bot,        minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/subjects",  label: "Subject Classrooms",      icon: BookOpen,   minLevel: "plus", hideWhenLocked: true },
   // Owner-only for now (owner 2026-11-18: the four-model comparison desk).
@@ -348,7 +348,7 @@ const toolsItems: NavItem[] = [
   // enforce the rung themselves.
   { href: "/ai/quad",      label: "Model Quad",              icon: Grid2x2,    minLevel: "owner", ownerOnly: true, hideWhenLocked: true },
   { href: "/ai/history",   label: "AI History",              icon: History,    minLevel: "plus", hideWhenLocked: true },
-  { href: "/ai-quiz",      label: "Adaptive Veer Quiz",      icon: HelpCircle, minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
+  { href: "/ai-quiz",      label: "Adaptive Verner Quiz",      icon: HelpCircle, minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
   { href: "/ai-quiz/history", label: "Quiz History",         icon: History,    minLevel: "plus", hideWhenLocked: true },
   { href: "/practice/history", label: "Practice History",    icon: History,    minLevel: "plus", hideWhenLocked: true },
   { href: "/practice/mistakes", label: "Mistake Bank",        icon: History,    minLevel: "plus", hideWhenLocked: true },
@@ -546,7 +546,7 @@ export function navItemForHref(href: string): NavItem | undefined {
   return undefined;
 }
 
-/** Quick-link strip: hide (not mute) Plus-only Veer doors for Members. */
+/** Quick-link strip: hide (not mute) Plus-only Verner doors for Members. */
 export function quickLinkShownForTier(tier: AccessLevel, href: string): boolean {
   if (quickLinkUnlocked(tier, href)) return true;
   return !navItemForHref(href)?.hideWhenLocked;

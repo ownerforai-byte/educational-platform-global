@@ -45,7 +45,24 @@ fun PyqsHubScreen(
     onOpenPractice: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PyqsViewModel = hiltViewModel(),
+    target: String = "",
+    openTool: (String) -> Unit = {},
 ) {
+    val classic = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    if (!classic.value) {
+        Column(modifier.fillMaxSize()) {
+            PaperStudio(target, onBack, Modifier.weight(1f))
+            LazyRow {
+                items(listOf("Bookmarks" to "bookmarks", "Progress" to "progress", "Mistakes" to "practice/mistakes",
+                    "Flashcards" to "srs", "Community" to "community", "Search" to "search")) { (label, path) ->
+                    TextButton(onClick = { openTool(path) }) { Text(label) }
+                }
+                item { TextButton(onClick = { classic.value = true }) { Text("Theory library") } }
+                item { TextButton(onClick = onOpenPractice) { Text("Quiz practice") } }
+            }
+        }
+        return
+    }
     val state by viewModel.hub.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.openHub() }
 
@@ -53,7 +70,7 @@ fun PyqsHubScreen(
         modifier = modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onBack) { Text("Back") }
+        TextButton(onClick = { classic.value = false }) { Text("Exam practice") }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "Previous Year Questions",
@@ -61,7 +78,7 @@ fun PyqsHubScreen(
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = "Real NEB papers for Class 11 across every subject. Each paper is grouped by exam year, tagged with the syllabus unit it came from, and every question carries a full worked solution. Deep Thoughts: an exam paper is not just a test — it is the clearest picture of what the board believes a student must know.",
+                text = "Explore Class 11 theory and worked examples by subject.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

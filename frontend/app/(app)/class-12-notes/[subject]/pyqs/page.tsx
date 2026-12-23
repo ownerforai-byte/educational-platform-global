@@ -43,6 +43,10 @@ export default async function SubjectPyqsPage({
         </div>
       </div>
 
+      <Link href={`/pyqs?grade=class-12-notes&subject=${subject}`}
+        className="block rounded-2xl bg-primary p-4 text-center font-bold text-primary-foreground">
+        Browse papers and practise with Veer
+      </Link>
       {/* Quiz link */}
       <Link
         href={`/quiz?subject=${subject}`}

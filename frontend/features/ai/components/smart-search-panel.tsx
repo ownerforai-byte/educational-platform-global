@@ -54,6 +54,12 @@ export function SmartSearchPanel() {
         </p>
       </div>
 
+      <div className="flex flex-wrap gap-3 text-sm font-semibold text-primary">
+        <Link href={"/pyqs?q=" + encodeURIComponent(query.trim())}>Past papers</Link>
+        <Link href="/pyqs?tab=Chapters">Chapters</Link>
+        <Link href="/pyqs?tab=Saved">Saved questions</Link>
+        <Link href="/community">Study spaces</Link>
+      </div>
       {/* Search bar */}
       <div className="relative flex items-center">
         <Search className="absolute left-4 h-4 w-4 text-muted-foreground pointer-events-none" />

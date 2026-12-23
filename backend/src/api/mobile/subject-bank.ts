@@ -4,10 +4,13 @@ import { CONTENT_CACHE_TTL_MS, contentCache } from "../../lib/cache.js";
 import { requireAuth, requireTier } from "../../middleware/auth.js";
 import { serverError } from "../../middleware/error-handler.js";
 import { resolveDataPath } from "../../utils/paths.js";
-import { mobileSubjectBankResponseSchema } from "../contracts/public-schemas.js";
+import { mobileSubjectBankResponseSchema, paperGridSchema } from "../contracts/public-schemas.js";
 import { loadContentManifest, type ManifestEntry } from "./manifest.js";
 
 interface BankQuestion {
+  unit?: string;
+  group?: string;
+  rubric?: string[];
   question: string;
   marks?: string;
   solution?: string;
@@ -39,6 +42,8 @@ interface Coordinates {
 }
 
 const CLASS_ALIASES: Record<string, string> = {
+  "class-9": "class-9", "class-9-notes": "class-9",
+  "class-10": "class-10", "class-10-notes": "class-10",
   "class-11": "class-11",
   "class-11-notes": "class-11",
   "class-11e": "class-11",
@@ -103,6 +108,9 @@ function questionsOf(value: unknown): BankQuestion[] {
     questions.push({
       question,
       marks: marksOf(record.marks),
+      unit: typeof record.unitSlug === "string" ? record.unitSlug : undefined,
+      group: typeof record.group === "string" ? record.group : undefined,
+      rubric: Array.isArray(record.rubric) ? record.rubric.filter((r): r is string => typeof r === "string") : undefined,
       solution: typeof record.solution === "string" ? record.solution : undefined,
     });
   }
@@ -189,6 +197,7 @@ export async function buildSubjectBank(classDir: string, subjectSlug: string, ma
     if (path.startsWith("practice/solutions/")) return false;
     const questions = questionsOf(file?.questions ?? manifestData?.questions);
     if (questions.length === 0) return false;
+    if (file?.year === null || (!file && manifestData?.year === null)) return false;
     const declaredYear = file?.year ?? manifestData?.year;
     const matchedYear = path.match(/neb-(\d{4})/)?.[1] ?? path.match(/(\d{4})/)?.[1];
     const parsedYear = Number.parseInt(matchedYear ?? "", 10);
@@ -196,10 +205,10 @@ export async function buildSubjectBank(classDir: string, subjectSlug: string, ma
       ? declaredYear
       : parsedYear;
     if (!Number.isFinite(year)) return false;
-    const rawUnit = file?.unitSlug ?? manifestData?.unitSlug;
+    const rawUnit = file?.unitSlug ?? manifestData?.unitSlug ?? coordinatesOf(path)?.unitSlug;
     const unit = typeof rawUnit === "string" && rawUnit ? rawUnit : "general";
     const bucket = byYear.get(year) ?? { questions: [], units: [], titles: [] };
-    bucket.questions.push(...questions);
+    bucket.questions.push(...questions.map(q => ({ ...q, unit: q.unit || unit })));
     if (!bucket.units.includes(unit)) bucket.units.push(unit);
     const rawSource = file?.examSource ?? manifestData?.examSource;
     bucket.examSource ??= typeof rawSource === "string" && rawSource ? rawSource : undefined;
@@ -285,7 +294,10 @@ export async function buildSubjectBank(classDir: string, subjectSlug: string, ma
     }
   }
 
-  return { theory, pyqs: pyqs.slice(0, maxYears), drills };
+  const grid = await readFile(resolveDataPath("practice", "blueprint", classDir, subjectSlug + ".json"), "utf-8")
+    .then(raw => paperGridSchema.parse(JSON.parse(raw)))
+    .catch(() => undefined);
+  return { theory, pyqs: pyqs.slice(0, maxYears), drills, grid };
 }
 
 function queryString(value: unknown): string | null {
@@ -299,7 +311,7 @@ router.get("/", requireAuth, requireTier("plus"), async (req: Request, res: Resp
   const rawMaxYears = req.query.maxYears === undefined ? "10" : queryString(req.query.maxYears);
   const maxYears = rawMaxYears === null ? Number.NaN : Number(rawMaxYears);
   if (
-    !normalizedClass ||
+    typeof normalizedClass !== "string" ||
     !subjectSlug ||
     !/^[a-z0-9][a-z0-9-]{0,79}$/.test(subjectSlug) ||
     !Number.isInteger(maxYears) ||

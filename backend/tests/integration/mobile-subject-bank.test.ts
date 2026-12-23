@@ -25,8 +25,8 @@ vi.mock("../../src/lib/cache.js", () => ({
 }));
 
 vi.mock("../../src/middleware/auth", () => ({
-  requireAuth: (_req: unknown, _res: unknown, next: unknown) => next(),
-  requireTier: () => (_req: unknown, _res: unknown, next: unknown) => next(),
+  requireAuth: (_req: unknown, _res: unknown, next: () => void) => next(),
+  requireTier: () => (_req: unknown, _res: unknown, next: () => void) => next(),
 }));
 
 import subjectBankRouter from "../../src/api/mobile/subject-bank";
@@ -39,7 +39,7 @@ let baseUrl: string;
 
 beforeAll(async () => {
   await new Promise<void>((resolve) => {
-    server = app.listen(0, "127.0.0.1", resolve);
+    server = app.listen(0, "127.0.0.1", () => resolve());
   });
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("no port");
@@ -47,7 +47,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await new Promise<void>((resolve) => server?.close(resolve));
+  await new Promise<void>((resolve) => server.close(() => resolve()));
 });
 
 interface BankResponse {
@@ -102,15 +102,15 @@ describe("GET /api/mobile/subject-bank", () => {
       units: ["kinematics", "optics"],
     });
     expect(newest.questions).toEqual([
-      { question: "Define displacement.", marks: "2", solution: "Change in position." },
-      { question: "State the first equation of motion.", marks: "1", solution: "v = u + at." },
-      { question: "Define magnification.", marks: "2", solution: "Image height divided by object height." },
+      { unit: "kinematics", question: "Define displacement.", marks: "2", solution: "Change in position." },
+      { unit: "kinematics", question: "State the first equation of motion.", marks: "1", solution: "v = u + at." },
+      { unit: "optics", question: "Define magnification.", marks: "2", solution: "Image height divided by object height." },
     ]);
-    expect(body.data.pyqs[1].questions[0]).toEqual({
+    expect(body.data.pyqs[1].questions[0]).toMatchObject({
       question: "State Newton's second law.",
       solution: "F = ma.",
     });
-    expect(body.data.pyqs[2].questions[0]).toEqual({
+    expect(body.data.pyqs[2].questions[0]).toMatchObject({
       question: "Manifest fallback question.",
       marks: "1",
       solution: "Fallback answer.",
@@ -169,6 +169,11 @@ describe("GET /api/mobile/subject-bank", () => {
     ]);
     expect(biology.data.pyqs).toEqual([]);
     expect(biology.data.drills).toEqual([]);
+  });
+
+  test.each([9, 10])("returns an empty archive for unpublished grade %i papers", async grade => {
+    const body = await getBank(`?classSlug=class-${grade}-notes&subjectSlug=science`);
+    expect(body.data.pyqs).toEqual([]);
   });
 
   test("rejects missing, malformed and unbounded queries", async () => {

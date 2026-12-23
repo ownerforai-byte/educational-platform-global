@@ -57,6 +57,12 @@ fun PyqSubjectScreen(
     viewModel: PyqsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.subject.collectAsStateWithLifecycle()
+    var studio by rememberSaveable(classSlug, subjectSlug) { mutableStateOf<String?>(null) }
+    if (studio != null) {
+        androidx.activity.compose.BackHandler { studio = null }
+        PaperStudio(studio.orEmpty(), { studio = null }, modifier)
+        return
+    }
     val bank = state.bank
     LaunchedEffect(classSlug, subjectSlug) { viewModel.openSubject(classSlug, subjectSlug) }
 
@@ -64,7 +70,12 @@ fun PyqSubjectScreen(
         modifier = modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onBack) { Text("Back") }
+        Row {
+            TextButton(onClick = onBack) { Text("Back") }
+            if (hasStudyLevel(state.access, StudyAccessLevel.PLUS)) {
+                TextButton(onClick = { studio = "/pyqs?grade=$classSlug&subject=$subjectSlug" }) { Text("Exam practice") }
+            }
+        }
         when {
             !hasStudyLevel(state.access, StudyAccessLevel.PLUS) -> {
                 if (state.access == StudyAccessLevel.GUEST) {
@@ -100,6 +111,7 @@ fun PyqSubjectScreen(
             }
             else -> SubjectBank(
                 bank = bank,
+                solve = { row -> studio = "/pyqs?grade=$classSlug&subject=$subjectSlug&year=${row.year}&item=${row.id}&solve=1" },
                 subjectName = state.subjectName,
                 subjectSlug = subjectSlug,
                 basePath = "/$classSlug/$subjectSlug",
@@ -112,6 +124,7 @@ fun PyqSubjectScreen(
 @Composable
 private fun ColumnScope.SubjectBank(
     bank: SubjectPyqBank,
+    solve: (PaperItem) -> Unit,
     subjectName: String,
     subjectSlug: String,
     basePath: String,
@@ -194,7 +207,7 @@ private fun ColumnScope.SubjectBank(
                     year.questions,
                     key = { index, _ -> "question-${year.year}-$index" },
                 ) { index, question ->
-                    ExpandableQuestion(index + 1, question)
+                    ExpandableQuestion(index + 1, question) { solve(PaperItem(year.year, index + 1, question)) }
                 }
             }
         }
@@ -364,7 +377,7 @@ private fun YearCard(
 }
 
 @Composable
-private fun ExpandableQuestion(index: Int, q: PyqQuestion) {
+private fun ExpandableQuestion(index: Int, q: PyqQuestion, solve: () -> Unit) {
     var open by rememberSaveable(q.question) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -420,13 +433,9 @@ private fun ExpandableQuestion(index: Int, q: PyqQuestion) {
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.05f))
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
-                    q.solution?.let {
+                    q.solution?.takeIf { it.isNotBlank() }?.let {
                         MathText(it, style = MaterialTheme.typography.bodyMedium)
-                    } ?: Text(
-                        "Solution not provided yet.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    } ?: TextButton(onClick = solve) { Text("Solve with AI") }
                 }
             }
         }

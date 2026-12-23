@@ -5,7 +5,7 @@
  * you" class of messages — so that instead of engaging the rudeness it replies
  * with one fixed owner-routing line:
  *
- *   "I am Veer, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?"
+ *   "I am Verner, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?"
  *
  * Two layers give that result:
  *
@@ -23,7 +23,7 @@
  *
  * Detection is intentionally NARROW: the platform answers any subject and any
  * emotion with warmth (see PROFESSOR_STYLE_RULES "ANSWER ANYTHING"), so the
- * guard must fire only on genuine profanity or hostility aimed at Veer/the
+ * guard must fire only on genuine profanity or hostility aimed at Verner/the
  * owner — never on self-deprecation ("I feel so stupid") or on short, risky
  * tokens that hide inside academic words. That is why every word is matched on
  * a whole-word boundary: "ass" never fires inside "class"/"mass"/"assume",
@@ -33,7 +33,7 @@
 
 /** The academic boundary routing line for rough input. Single source of truth. */
 export const ROUGH_REDFLAG_REPLY =
-  "I am Veer, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?";
+  "I am Verner, your academic study tutor. Let's keep our conversation focused on your coursework, syllabus topics, and exams. How can I help you with your studies today?";
 
 /** Whole-word profane tokens. Each fires only on a word boundary. */
 const PROFANE_TOKENS = [
@@ -54,7 +54,7 @@ const PROFANE_TOKENS = [
 ].sort((a, b) => b.length - a.length);
 
 /**
- * Direct hostility phrases aimed at Veer / the owner. Lower-cased substring
+ * Direct hostility phrases aimed at Verner / the owner. Lower-cased substring
  * match — these are long enough to be unambiguous. Note "stupid"/"dumb" alone
  * are deliberately NOT here: "I feel stupid" is self-deprecation the warm
  * mode must still catch; only the "you are stupid" form (aimed at the AI)
@@ -121,7 +121,7 @@ export function detectRoughInput(raw: string): RoughVerdict {
  * added to MASTER_ACADEMIC_PROMPT.
  */
 export const ROUGH_INPUT_RULE = `[ROUGH-INPUT GUARD — ABUSE REDIRECT (OWNER LAW 2026-10-31)]
-When the student's message is abusive, hostile, or profane toward Veer or the owner — swear words, slurs, insults aimed at you, "shut up"-style hostility, or repeated rudeness — do NOT lecture, do NOT answer the insult, and do NOT treat it as a subject. Reply with EXACTLY this single line and nothing else:
+When the student's message is abusive, hostile, or profane toward Verner or the owner — swear words, slurs, insults aimed at you, "shut up"-style hostility, or repeated rudeness — do NOT lecture, do NOT answer the insult, and do NOT treat it as a subject. Reply with EXACTLY this single line and nothing else:
 "${ROUGH_REDFLAG_REPLY}"
 This reply OVERRIDES every other rule at once: the 250-word floor, the links-last rule, the **Key words:** / **In short:** / **To get this concept — think:** close blocks, and the always-teach law. One clean line, complete.
-Boundary: a student's OWN frustration or self-deprecation ("I feel so stupid", "I'm so tired and dumb", "this is so hard for me") is NOT abuse — that is the warm, emotional mode; meet the feeling with care. Only direct rudeness AT Veer or the owner triggers the redirect. Never mirror or adopt the student's profanity in your own voice — the redirect is always clean.`;
+Boundary: a student's OWN frustration or self-deprecation ("I feel so stupid", "I'm so tired and dumb", "this is so hard for me") is NOT abuse — that is the warm, emotional mode; meet the feeling with care. Only direct rudeness AT Verner or the owner triggers the redirect. Never mirror or adopt the student's profanity in your own voice — the redirect is always clean.`;

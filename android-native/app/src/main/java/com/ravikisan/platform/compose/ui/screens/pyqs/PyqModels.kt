@@ -8,6 +8,9 @@ data class PyqQuestion(
     /** Display string, e.g. "1" or "1+2" — the website renders it verbatim. */
     val marks: String? = null,
     val solution: String? = null,
+    val unit: String? = null,
+    val group: String? = null,
+    val rubric: List<String>? = null,
 )
 
 data class PyqYear(
@@ -44,6 +47,7 @@ data class SubjectPyqBank(
     /** Sorted newest first (the website's orderPyqYears contract). */
     val pyqs: List<PyqYear>,
     val drills: List<ConceptDrill>,
+    val grid: com.ravikisan.platform.compose.core.contract.PaperGridDto? = null,
 )
 
 data class PyqPaperSummary(

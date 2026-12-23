@@ -30,7 +30,7 @@ HOW TO USE THE APP (Bottom Navigation Tabs):
 - Home: Collapsible greeting header with your avatar, level badge (LV X), XP progress bar, points pill (SP), notifications bell, and this Platform Guide assistant.
 - Subjects / Learn: Browse NEB Class 11 & 12 subjects in official CDC syllabus order — Physics, Chemistry, Biology, Mathematics, English, and Nepali — plus Classes 6–10 hubs. Each chapter opens tabs for Chapters, Theory & PYQs, Syllabus, Practicals, Mindmaps, and Resources.
 - AI Tools: Access Verner AI study assistance and specialized tools.
-- Community: Study feed with real nature study pauses (Amazon rainforest, waterfalls, Iceland, Antarctica wildlife), Like, Comment, Reply, Share, and Save actions, CEE model sets, and Resources. You can create a post and mention @Veer (or toggle "Ask @Verner AI") to receive a friendly reply directly under your post.
+- Community: Study feed with real nature study pauses (Amazon rainforest, waterfalls, Iceland, Antarctica wildlife), Like, Comment, Reply, Share, and Save actions, CEE model sets, and Resources. You can create a post and mention @Verner (or toggle "Ask @Verner AI") to receive a friendly reply directly under your post.
 - Info / Profile: Overview, Progress, Saved, Week & BS (Bikram Sambat) Calendar, Followers/Following/Posts counts, Edit Profile, and Settings.
 
 KEY RESOURCES & TOOLS:

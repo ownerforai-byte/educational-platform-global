@@ -101,7 +101,26 @@ data class MobileSubjectBankResponse(
 )
 
 @Serializable
+data class PaperGridDto(
+    val totalMarks: Double? = null,
+    val source: String? = null,
+    val units: List<PaperGridUnitDto> = emptyList(),
+)
+
+@Serializable
+data class PaperGridUnitDto(
+    val unit: String,
+    val verified: Boolean = false,
+    val marks: Double? = null,
+    val marksEstimate: Double? = null,
+    val concepts: List<String> = emptyList(),
+    val cognitive: Map<String, Double> = emptyMap(),
+    val questionTypes: Map<String, Double> = emptyMap(),
+)
+
+@Serializable
 data class MobileSubjectBankDto(
+    val grid: PaperGridDto? = null,
     val theory: List<MobileTheoryBlockDto> = emptyList(),
     val pyqs: List<MobileSubjectBankYearDto> = emptyList(),
     val drills: List<MobileSubjectBankDrillDto> = emptyList(),
@@ -128,6 +147,9 @@ data class MobileSubjectBankQuestionDto(
     val question: String,
     val marks: String? = null,
     val solution: String? = null,
+    val unit: String? = null,
+    val group: String? = null,
+    val rubric: List<String>? = null,
 )
 
 @Serializable

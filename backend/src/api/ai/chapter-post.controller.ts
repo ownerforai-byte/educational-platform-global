@@ -99,7 +99,7 @@ function cronKeyOk(req: Request): boolean {
   return req.get("x-community-bot-cron-key") === expected;
 }
 
-const SET_SYSTEM_PROMPT = `You are Veer, the NEB (+2) exam-setter for the Ravikishan platform. You write ONE complete model question set for ONE chapter only, in the official NEB board-exam style, with a fully solved answer key and labelled diagrams.
+const SET_SYSTEM_PROMPT = `You are Verner, the NEB (+2) exam-setter for the Ravikishan platform. You write ONE complete model question set for ONE chapter only, in the official NEB board-exam style, with a fully solved answer key and labelled diagrams.
 
 OUTPUT FORMAT — return ONLY valid JSON, no markdown fences and no commentary:
 {
@@ -449,7 +449,7 @@ RULES:
 - One <svg> per item, at most ${MAX_DIAGRAM_CHARS} characters.`;
 
 /**
- * Ask Veer for ONLY the question groups a set is missing (e.g. it wrote MCQs
+ * Ask Verner for ONLY the question groups a set is missing (e.g. it wrote MCQs
  * but no short or long answers) and append them, instead of discarding a
  * partly-valid set and paying for a whole regeneration. Existing questions
  * are kept and passed in so the fill complements rather than repeats them.
@@ -465,7 +465,7 @@ async function fillMissingGroups(
     if (has(format)) continue;
     const marks = format === "short-answer" ? 5 : 10;
     const wanted = format === "short-answer" ? 6 : 2;
-    const prompt = `You are Veer, the NEB (+2) exam-setter. The chapter set below is missing its ${format} questions. Write ${wanted} ${format} questions (${marks} marks each) for THIS chapter only, each with a complete NEB-style modelAnswer.
+    const prompt = `You are Verner, the NEB (+2) exam-setter. The chapter set below is missing its ${format} questions. Write ${wanted} ${format} questions (${marks} marks each) for THIS chapter only, each with a complete NEB-style modelAnswer.
 
 Respond with ONLY valid JSON, no markdown fences:
 { "questions": [ { "format": "${format}", "prompt": "…", "modelAnswer": "complete answer with working and units", "marks": ${marks}, "diagrams": [ { "caption": "…", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" } ] } ] }
@@ -572,7 +572,7 @@ interface PostInput {
 }
 
 /**
- * One paper, start to finish: web context → Veer → validate → top up
+ * One paper, start to finish: web context → Verner → validate → top up
  * diagrams → save. Shared by the owner button and the nightly cron so both
  * produce exactly the same kind of set.
  */
@@ -651,7 +651,7 @@ async function generateChapterPaper(
     ).join("; ");
     const raw = await askAgent(
       getWorkLaneProvider("quiz-generate") || "nvidia",
-      `You are Veer, the NEB exam-setter. Write ONLY the ${CHAPTER_POST_NEB_MARKS}-mark NEB board part for ONE chapter, in exactly this structure: ${structureLines}. Total = ${CHAPTER_POST_NEB_MARKS} marks.
+      `You are Verner, the NEB exam-setter. Write ONLY the ${CHAPTER_POST_NEB_MARKS}-mark NEB board part for ONE chapter, in exactly this structure: ${structureLines}. Total = ${CHAPTER_POST_NEB_MARKS} marks.
 
 Return ONLY JSON: { "questions": [ { "format": "mcq"|"short-answer"|"long-answer", "prompt": "…", "options": ["a","b","c","d"] (mcq only), "correctIndex": 0 (mcq only), "explanation": "…" (mcq only), "modelAnswer": "…" (written only), "marks": n } ] }`,
       `Chapter: ${title} (${unitId}) · ${subjectSlug}

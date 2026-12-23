@@ -49,7 +49,7 @@ const ITEMS = [
   },
   {
     n: "06",
-    title: "++all incoming curious features(which you have never thought)",
+    title: "Roadmap — curious features still to come",
     status: "Always growing",
     body: "The list is deliberately open-ended. New, curious features arrive as they are imagined, and this page grows along with them.",
   },
@@ -60,11 +60,11 @@ export default function WhatItHasPage() {
     <PublicPage
       smallHeader
       current="/what-it-has"
-      eyebrow="Not everything, but ;"
+      eyebrow="What you get"
       title="What it has"
       intro="A short, honest list of what lives on this platform today, what is still on its way, and what has not been imagined yet. This is the shape of the thing, not a complete catalogue."
     >
-      <Panel eyebrow="The short version" title="not everything but ;">
+      <Panel eyebrow="The short version" title="The short version">
         <p>
           This page does not try to list every button and every page. It names the
           handful of things the platform is actually built around — study

@@ -23,7 +23,7 @@
 "use client";
 
 import Link from "next/link";
-import { CloudDownload, Lock, Star } from "lucide-react";
+import { Lock, Star } from "lucide-react";
 import { isAndroidNativeShell } from "@/lib/native-android";
 import { DEPLOY_VERSION } from "@/lib/deploy-version";
 import { navigationAccess } from "@/lib/core/study-navigation";
@@ -75,7 +75,7 @@ const FOOTER_SECTIONS: Array<{
     ],
   },
 
-  // AI & Practice — Veer chat and quiz tools
+  // AI & Practice — Verner chat and quiz tools
   {
     sectionId: "tools",
     heading: "AI & Practice",
@@ -190,41 +190,24 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
   return (
     <footer className="mt-auto border-t-2 border-border/80 bg-background">
       {/* ── Mobile view (owner 2026-11-09: "resolve the footer like this …") ──
-          the reference footer: a grey band, then the app rows (Check for
-          Updates / Rate this App) and a compact essentials strip. The website
-          view below stays exactly as it is. */}
+          A compact essentials strip: a Google Play rating badge (audit
+          defect 12 - the prominent "Check for Updates / Current version" row
+          is gone from the marketing footer; the version lives in Settings and
+          the subtle desktop badge below) plus legal links and copyright. The
+          website view below stays exactly as it is. */}
       <div className="md:hidden">
         {!inNativeApp && (
-          <>
-            <div className="h-2.5 w-full bg-muted/50" aria-hidden="true" />
-            <ul className="divide-y divide-border/60">
-              <li className="flex items-center gap-3 px-4 py-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-                  <CloudDownload className="h-[18px] w-[18px]" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-foreground">Check for Updates</p>
-                  <p className="text-xs text-muted-foreground">Current version {DEPLOY_VERSION}</p>
-                </div>
-              </li>
-              <li>
-                <a
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/30"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-                    <Star className="h-[18px] w-[18px]" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-foreground">Rate this App</p>
-                    <p className="text-xs text-muted-foreground">Share your feedback on Google Play</p>
-                  </div>
-                </a>
-              </li>
-            </ul>
-          </>
+          <div className="px-4 pb-1 pt-3">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Star className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              Rate us on Google Play
+            </a>
+          </div>
         )}
         <div className="space-y-3 px-4 pb-6 pt-3 text-[11px] leading-relaxed text-muted-foreground">
           <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">

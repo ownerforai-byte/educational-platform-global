@@ -51,7 +51,7 @@ export function placeLabel(place: CuratePlace): string {
 
 const SURFACE_HINTS: Record<string, string> = {
   "chapter-tab": "a chapter's Curated Notes tab (one chapter of one subject — write notes for THAT chapter's grain)",
-  "veer-chat": "the main Veer chat (a mixed, cross-subject study session)",
+  "veer-chat": "the main Verner chat (a mixed, cross-subject study session)",
   "tutor-console": "the tutor console (a focused teaching session)",
   widget: "the floating professor widget (quick help while working)",
   "subject-classroom": "a subject classroom (one subject, own history)",

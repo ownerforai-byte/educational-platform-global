@@ -90,7 +90,7 @@ export interface ReplyFigureResult {
 
 /**
  * REPLY DIAGRAMS ARE GEMINI'S RESPONSIBILITY (owner 2026-10-25: "the reply of
- * veer in chat … diagram goes in the responsibility of gemini no matter which
+ * verner in chat … diagram goes in the responsibility of gemini no matter which
  * type is it").
  *
  * Every figure a reply asks for — whatever its type — is first drawn as a

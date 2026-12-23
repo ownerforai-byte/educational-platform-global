@@ -112,6 +112,7 @@ fun SearchScreen(
     onOpenUnit: (unitId: String) -> Unit = {},
     onOpenChapter: (classSlug: String, subjectSlug: String, unitSlug: String) -> Unit = { _, _, _ -> },
     viewModel: SearchViewModel = hiltViewModel(),
+    onPapers: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val query by viewModel.query.collectAsState()
@@ -190,6 +191,7 @@ fun SearchScreen(
                     onClick = { activeKind = null },
                     label = { Text("All") },
                 )
+                FilterChip(false, { onPapers(query) }, label = { Text("Past papers") })
                 InstantItemKind.values().forEach { kind ->
                     FilterChip(
                         selected = activeKind == kind,

@@ -210,6 +210,8 @@ class SrsViewModel private constructor(
         private const val CLOUD_DECKS_NAMESPACE = "flashcard-decks"
     }
 
+    private val decksReady = kotlinx.coroutines.CompletableDeferred<Unit>()
+
     init {
         refresh(today = LocalDate.now())
         loadDecks()
@@ -310,7 +312,27 @@ class SrsViewModel private constructor(
                     }
                 }
             }
+        }.invokeOnCompletion { error ->
+            if (error == null) decksReady.complete(Unit) else decksReady.completeExceptionally(error)
         }
+    }
+
+    suspend fun saveQuizMistakes(id: String, title: String, subject: String, pairs: List<Pair<String, String>>): Boolean {
+        val store = deckStoreOpt ?: return false
+        decksReady.await()
+        val decks = decodeFlashcardDecks(store.readRaw())
+        if (decks.any { it.id == id }) return true
+        val now = Instant.now().toString()
+        val cards = pairs.map { (front, back) ->
+            FlashcardCard(id = "fc-" + UUID.randomUUID(), front = front, back = back, createdAt = now)
+        }
+        val deck = FlashcardDeck(id = id, title = title, subject = subject, cards = cards,
+            createdAt = now, updatedAt = now, source = "manual")
+        val next = listOf(deck) + decks
+        if (!store.writeRaw(encodeFlashcardDecks(next))) return false
+        _state.value = _state.value.copy(decks = next)
+        scope.launch { pushDecksToCloud(next) }
+        return true
     }
 
     private suspend fun persistDecks(nextDecks: List<FlashcardDeck>) {

@@ -9,7 +9,7 @@ import { getWorkLaneProvider } from "../../ai/config";
  * interface (owner request 2026-10-04: "best detailed, info fact and create
  * the details interface").
  *
- * When a student opens a Google image, Veer writes a short facts card about
+ * When a student opens a Google image, Verner writes a short facts card about
  * the SUBJECT the picture shows. The policy follows the platform's fact rule
  * exactly as the chat prompt does: only official-allowlist knowledge (CDC /
  * NEB textbooks / dictionaries) — the image itself is never cited as a source

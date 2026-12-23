@@ -303,3 +303,7 @@ english_book.txt
 # Backend content-manifest disk snapshot cache (regenerated on demand)
 backend/.content-cache/
 export/
+
+# LoRA training artifacts: JSONL datasets stay tracked in Git; binary weights and archives never enter the repo
+*.safetensors
+*.zip

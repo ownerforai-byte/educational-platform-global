@@ -60,16 +60,18 @@ private fun Action(label: String, enabled: Boolean = true, click: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> String, close: () -> Unit) {
+fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> String, chapter: ChapterQuiz? = null, close: () -> Unit) {
     val context = LocalContext.current
     val network by com.ravikisan.platform.compose.core.network.LiveConnectionObserver.state.collectAsState()
     val prefs = remember(account) { context.getSharedPreferences("quiz-v1-$account", 0) }
     val catalog by produceState(initialValue = emptyList<com.ravikisan.platform.compose.ui.screens.notes.NoteClass>()) {
         value = withContext(Dispatchers.IO) { loadNoteIndex(context).classes.filter { it.subjects.isNotEmpty() }.sortedBy { it.slug.substringAfterLast('-').toIntOrNull() } }
     }
-    var grade by rememberSaveable { mutableStateOf("Class 11") }
-    var subject by rememberSaveable { mutableStateOf("") }
-    var chapters by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var grade by rememberSaveable { mutableStateOf(chapter?.grade ?: "Class 11") }
+    var subject by rememberSaveable { mutableStateOf(chapter?.subject.orEmpty()) }
+    var chapters by rememberSaveable { mutableStateOf(listOfNotNull(chapter?.title)) }
+    var lastRows by rememberSaveable { mutableStateOf(intArrayOf()) }
+    var elapsed by rememberSaveable { mutableIntStateOf(0) }
     var difficulty by rememberSaveable { mutableStateOf("Intermediate") }
     var count by rememberSaveable { mutableIntStateOf(10) }
     var expanded by rememberSaveable { mutableStateOf(false) }
@@ -146,15 +148,18 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                     }
                     page in listOf("play", "leave") && active != null -> {
                         val previous = JSONArray(prefs.getString("answers.$selected", "[]") ?: "[]")
-                        val items = if (!retry) active.questions else active.questions.filterIndexed { i, q -> previous.optInt(i) != q.correct }
-                        QuizPlayer(active, items, page == "leave", { exit() }, { page = "setup" }) { answers ->
+                        val indices = active.questions.indices.filter { !retry || previous.optInt(it, -1) != active.questions[it].correct }
+                        val items = indices.map { active.questions[it] }
+                        QuizPlayer(active, items, page == "leave", { exit() }, { page = "setup" }) { answers, time ->
+                            lastRows = indices.toIntArray()
+                            elapsed = time
                             val first = !prefs.contains("done.$selected")
                             val score = items.indices.count { answers[it] == items[it].correct }
                             val summary = JSONObject().put("title", active.title).put("score", score * 100 / answers.size)
                             val edit = prefs.edit()
                             if (!retry) edit.putString("answers.$selected", JSONArray(answers).toString())
                             else {
-                                items.forEachIndexed { i, q -> previous.put(active.questions.indexOf(q), answers[i]) }
+                                items.forEachIndexed { i, _ -> previous.put(indices[i], answers[i]) }
                                 edit.putString("answers.$selected", previous.toString())
                             }
                             retry = false
@@ -165,8 +170,15 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             }
                             edit.apply()
                             revision++
-                            page = "history"
+                            if (indices.size == active.questions.size) chapter?.onScore?.invoke(score * 100 / answers.size)
+                            page = "result"
                         }
+                    }
+                    page == "result" && active != null -> {
+                        val answers = JSONArray(prefs.getString("answers.$selected", "[]") ?: "[]")
+                        QuizResult(active, lastRows.map { active.questions[it] }, lastRows.map { answers.optInt(it, -1) },
+                            elapsed, replay = { mistakes -> retry = mistakes; page = "play" },
+                            newQuiz = { retry = false; page = "setup" }, done = close)
                     }
                     page == "history" || page == "downloads" -> {
                         Header(if (page == "history") "Quiz analytics" else "My downloads", { exit() }) {
@@ -212,6 +224,24 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             else active.questions.forEachIndexed { i, q ->
                                 Text((if (answers.optInt(i) == q.correct) "✓ " else "✗ ") + q.prompt, fontWeight = FontWeight.Bold)
                                 Explanation(q)
+                            }
+                        }
+                    }
+                    chapter != null -> {
+                        Header(chapter.title, close) {}
+                        Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text("$grade · $subject", color = sea)
+                            Text("10 questions", style = MaterialTheme.typography.titleLarge)
+                            Options(listOf("Easy", "Intermediate", "Hard"), setOf(difficulty)) { difficulty = it }
+                            Text("Your first result syncs to your account. Verner receives your score, chapter progress, account ID and email by email. Replays are for practice.")
+                            if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
+                            if (!network.isOnline) Text("Connect to create a new quiz or try a saved one.")
+                            Action("Start chapter quiz", network.isOnline) { retry = false; error = ""; page = "loading" }
+                            sets.filter { it.title == "$grade · $subject" && it.chapters == chapters }.forEach { set ->
+                                OutlinedButton({ selected = set.id; retry = false; page = "play" }) {
+                                    Text("Practice saved quiz · " + java.util.Date(set.data.optLong("saved")))
+                                }
                             }
                         }
                     }
@@ -301,7 +331,7 @@ private fun Explanation(q: FreeQuestion) {
 }
 
 @Composable
-private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boolean, back: () -> Unit, discard: () -> Unit, finish: (List<Int>) -> Unit) {
+private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boolean, back: () -> Unit, discard: () -> Unit, finish: (List<Int>, Int) -> Unit) {
     val size = questions.size
     var index by rememberSaveable(set.id) { mutableIntStateOf(0) }
     var answers by rememberSaveable(set.id) { mutableStateOf(IntArray(size) { -1 }) }
@@ -312,10 +342,10 @@ private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boo
     LaunchedEffect(paused, leaving) {
         if (!paused && !leaving) {
             while (seconds > 0) { delay(1000); seconds-- }
-            finish(answers.toList())
+            finish(answers.toList(), size * 120 - seconds)
         }
     }
-    Header(set.subject + " quiz", back) {
+    Header(set.chapters.singleOrNull() ?: (set.subject + " quiz"), back) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Question ${index+1} of $size", Modifier.weight(1f), color = Color.White)
             Text("%02d:%02d".format(seconds/60, seconds%60), color = Color.White)
@@ -346,7 +376,9 @@ private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boo
             }
         }
         key(index) {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            val scroll = rememberScrollState()
+            LaunchedEffect(index) { scroll.scrollTo(0) }
+            Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(set.stages[q.chapter] + " · " + q.concept, color = MaterialTheme.colorScheme.primary)
                 Text(q.prompt, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 q.options.forEachIndexed { i, option ->
@@ -374,9 +406,100 @@ private fun QuizPlayer(set: QuizSet, questions: List<FreeQuestion>, leaving: Boo
             if (index > 0) TextButton({ index-- }) { Text("Previous") }
             Box(Modifier.weight(1f)) {
                 Action(if (index == size-1) "Finish" else if (pick < 0) "Skip" else "Next") {
-                    if (index == size-1) finish(answers.toList()) else index++
+                    if (index == size-1) finish(answers.toList(), size * 120 - seconds) else index++
                 }
             }
         }
+    }
+}
+
+data class ChapterQuiz(val grade: String, val subject: String, val title: String, val onScore: (Int) -> Unit)
+
+internal data class AttemptStats(val correct: Int, val wrong: Int, val skipped: Int, val seconds: Int) {
+    val total = correct + wrong + skipped
+    val percent = correct * 100 / total
+    val average = seconds.toDouble() / total
+}
+
+internal fun attemptStats(questions: List<FreeQuestion>, picks: List<Int>, seconds: Int): AttemptStats {
+    require(questions.isNotEmpty() && questions.size == picks.size)
+    val correct = questions.indices.count { picks[it] == questions[it].correct }
+    val skipped = picks.count { it < 0 }
+    return AttemptStats(correct, picks.size - correct - skipped, skipped, seconds)
+}
+
+@Composable
+private fun QuizResult(set: QuizSet, questions: List<FreeQuestion>, picks: List<Int>, seconds: Int,
+                       replay: (Boolean) -> Unit, newQuiz: () -> Unit, done: () -> Unit) {
+    val stats = attemptStats(questions, picks, seconds)
+    val missed = questions.indices.filter { picks[it] != questions[it].correct }
+    val accent = if (stats.percent >= 80) mint else MaterialTheme.colorScheme.error
+    val title = set.chapters.singleOrNull() ?: set.subject
+    Header(title, done) {}
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(if (missed.isEmpty()) "Perfect score!" else "Quiz complete", style = MaterialTheme.typography.headlineSmall)
+        Box(contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(progress = { stats.correct.toFloat() / stats.total },
+                modifier = Modifier.size(146.dp), color = accent, strokeWidth = 9.dp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stats.percent.toString() + "%", color = accent, style = MaterialTheme.typography.headlineLarge)
+                Text(stats.correct.toString() + " / " + stats.total)
+            }
+        }
+        Text("${stats.correct} correct · ${stats.wrong} wrong · ${stats.skipped} skipped", fontWeight = FontWeight.Bold)
+        Text("%d:%02d elapsed · %.1f s per question".format(seconds / 60, seconds % 60, stats.average))
+        if (missed.isNotEmpty()) {
+            Text("Review these concepts and try again", fontWeight = FontWeight.Bold)
+            Text(missed.map { questions[it].concept }.distinct().joinToString(" · "))
+            Action("Retry missed questions (${missed.size})") { replay(true) }
+            var saving by remember { mutableStateOf(false) }
+            var saved by rememberSaveable { mutableStateOf(false) }
+            var failed by remember { mutableStateOf(false) }
+            val decks: com.ravikisan.platform.compose.ui.screens.srs.SrsViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+            val scope = rememberCoroutineScope()
+            TextButton(onClick = {
+                saving = true
+                scope.launch {
+                    try {
+                        val pairs = missed.map { questions[it].let { q -> q.prompt to (q.rightOption + "\n" + q.explanation) } }
+                        saved = decks.saveQuizMistakes("quiz-" + set.id + "-" + pairs.hashCode(), "$title · Mistakes", set.subject, pairs)
+                        failed = !saved
+                    } catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { failed = true }
+                    finally { saving = false }
+                }
+            }, enabled = !saving && !saved) {
+                Text(if (saved) "Saved to My Decks" else if (saving) "Saving…" else "Save mistakes to My Decks")
+            }
+            if (failed) Text("Couldn’t save the deck. Try again.", color = MaterialTheme.colorScheme.error)
+            missed.forEach { i ->
+                val q = questions[i]
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Q" + (i + 1) + "  " + q.prompt, fontWeight = FontWeight.Bold)
+                        if (picks[i] < 0) Text("Skipped")
+                        q.options.forEachIndexed { j, option ->
+                            val tint = when (j) {
+                                q.correct -> mint
+                                picks[i] -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.outlineVariant
+                            }
+                            Surface(Modifier.fillMaxWidth(), shape = round, border = BorderStroke(1.dp, tint),
+                                color = tint.copy(alpha = .08f)) {
+                                Text((when (j) { q.correct -> "✓ "; picks[i] -> "✗ "; else -> "" }) + option,
+                                    Modifier.padding(12.dp))
+                            }
+                        }
+                        Explanation(q)
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton({ replay(false) }, Modifier.weight(1f)) { Text("Try again") }
+            Button(newQuiz, Modifier.weight(1f)) { Text("New quiz") }
+        }
+        Action("Done", click = done)
     }
 }

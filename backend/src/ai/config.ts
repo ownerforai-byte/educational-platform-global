@@ -99,7 +99,7 @@ export function hasAnyLlmKey(): boolean {
  */
 
 export type AiWorkType =
-  | "chat" // Veer tutor conversations (owner policy: Agnes answers chat)
+  | "chat" // Verner tutor conversations (owner policy: Agnes answers chat)
   | "quiz-generate" // question generation for the quiz studio
   | "evaluate" // AI marking + feedback on submitted answers
   | "math" // step-by-step math solver

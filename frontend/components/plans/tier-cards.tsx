@@ -26,6 +26,7 @@ export interface TierCard {
   accent: string;
   chip: string;
   who: string;
+  price: string;
   features: string[];
   cta: { label: string; href: string } | null;
 }
@@ -38,10 +39,11 @@ export const TIER_CARDS: TierCard[] = [
     accent: "border-slate-500/30 bg-gradient-to-br from-slate-500/10 via-card to-card",
     chip: "bg-slate-500/15 text-slate-500",
     who: "Signed-out visitors",
+    price: "Rs 0 — free forever",
     features: [
-      "Only the chat widget on the guest home — a text box and a send button",
-      "It explains the platform. It does not teach the syllabus",
-      "No notes, labs, or Veer",
+      "Free guest-home chat widget — a text box and a send button",
+      "Verner AI explains concepts, solves examples, and guides you step by step",
+      "Notes, labs, and Verner Studio open with a signed-in account",
     ],
     cta: { label: "Start exploring", href: "/home" },
   },
@@ -52,6 +54,7 @@ export const TIER_CARDS: TierCard[] = [
     accent: "border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card",
     chip: "bg-emerald-500/15 text-emerald-500",
     who: "Standard accounts",
+    price: "Example: Rs 199 / month",
     features: [
       "Everything Free users see on Community",
       "Publish and comment on public study posts",
@@ -68,6 +71,7 @@ export const TIER_CARDS: TierCard[] = [
     accent: "border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-card to-card",
     chip: "bg-sky-500/15 text-sky-500",
     who: "Available plan",
+    price: "Example: Rs 399 / month",
     features: [
       "Everything in Member, plus:",
       "Search the whole library",
@@ -78,10 +82,10 @@ export const TIER_CARDS: TierCard[] = [
       "Class 12 portal + all subject notes",
       "PYQ banks & past-paper practice",
       "Labs, videos, visuals, and the Diagram Hub",
-      "Ad P Table — the 118-element suite with the CEE entrance hub",
-      "Veer Study, Nepali, and Grammar chats",
-      "Veer studio (math, diagrams, deep-dive, quiz)",
-      "Private Ask Veer channel",
+      "Periodic Table — the 118-element suite with the CEE entrance hub",
+      "Verner Study, Nepali, and Grammar chats",
+      "Verner Studio (math, diagrams, deep-dive, quiz)",
+      "Private Ask Verner channel",
     ],
     cta: null,
   },
@@ -92,6 +96,7 @@ export const TIER_CARDS: TierCard[] = [
     accent: "border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-card to-card",
     chip: "bg-violet-500/15 text-violet-500",
     who: "Available plan",
+    price: "Example: Rs 699 / month",
     features: [
       "Everything in Plus, plus:",
       "Study Journal — private entries, yours",
@@ -130,6 +135,7 @@ export function TierCardView({ tier }: { tier: TierCard }) {
         <CardDescription className="text-xs">
           {ACCESS_TAGLINES[tier.id]} · <span className="text-muted-foreground/80">{tier.who}</span>
         </CardDescription>
+        <p className="mt-1 text-sm font-bold text-foreground">{tier.price}</p>
       </CardHeader>
       <CardContent className="space-y-3">
         <ul className="space-y-1.5">

@@ -65,14 +65,14 @@ class CurriculumAccessTest {
         assertEquals(emptyList<SubjectHubTab>(), availableSubjectHubTabs(StudyAccessLevel.GUEST))
         assertEquals(listOf(SubjectHubTab.CHAPTERS), availableSubjectHubTabs(StudyAccessLevel.MEMBER))
         assertEquals(
-            listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.THEORY_PYQS),
+            listOf(SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.MATERIALS),
             availableSubjectHubTabs(StudyAccessLevel.PLUS),
         )
         assertEquals(
             listOf(
                 SubjectHubTab.CHAPTERS,
                 SubjectHubTab.SYLLABUS,
-                SubjectHubTab.THEORY_PYQS,
+                SubjectHubTab.MATERIALS,
                 SubjectHubTab.MIND_MAP,
                 SubjectHubTab.PRACTICALS,
             ),
@@ -82,10 +82,11 @@ class CurriculumAccessTest {
             listOf(
                 SubjectHubTab.CHAPTERS,
                 SubjectHubTab.SYLLABUS,
-                SubjectHubTab.THEORY_PYQS,
                 SubjectHubTab.BOOKS,
+                SubjectHubTab.MATERIALS,
                 SubjectHubTab.MIND_MAP,
                 SubjectHubTab.PRACTICALS,
+                SubjectHubTab.FORMULAS,
             ),
             availableSubjectHubTabs(StudyAccessLevel.OWNER),
         )

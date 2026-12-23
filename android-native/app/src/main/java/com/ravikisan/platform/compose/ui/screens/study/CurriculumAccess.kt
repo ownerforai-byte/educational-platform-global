@@ -118,10 +118,11 @@ object CurriculumSections {
 enum class SubjectHubTab(val index: Int, val label: String, val minTier: StudyAccessLevel) {
     CHAPTERS(0, "Chapters", StudyAccessLevel.MEMBER),
     SYLLABUS(1, "Syllabus", StudyAccessLevel.PLUS),
-    THEORY_PYQS(2, "Theory & PYQs", StudyAccessLevel.PLUS),
-    BOOKS(3, "Books", StudyAccessLevel.OWNER),
-    MIND_MAP(4, "Mind Map", StudyAccessLevel.PRO),
+    BOOKS(2, "Books", StudyAccessLevel.OWNER),
+    MATERIALS(3, "Materials", StudyAccessLevel.PLUS),
+    MIND_MAP(4, "Mindmap", StudyAccessLevel.PRO),
     PRACTICALS(5, "Practicals", StudyAccessLevel.PRO),
+    FORMULAS(6, "Formulas", StudyAccessLevel.OWNER),
 }
 
 /** Whether [access] can open [tab] on the Subject Hub. */
@@ -137,7 +138,7 @@ fun minTierForCurriculumSurface(surface: CurriculumSurface, section: CurriculumS
     if (section == null) return null
     return when (surface) {
         CurriculumSurface.CLASS_HUB, CurriculumSurface.SUBJECT_HUB -> StudyAccessLevel.MEMBER
-        CurriculumSurface.THEORY -> SubjectHubTab.THEORY_PYQS.minTier
+        CurriculumSurface.THEORY -> SubjectHubTab.MATERIALS.minTier
         CurriculumSurface.SYLLABUS, CurriculumSurface.SUBJECTS -> null
     }
 }

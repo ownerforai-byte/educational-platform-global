@@ -67,7 +67,7 @@ export const SECTIONS: PlatformSection[] = [
     id: "guest-home-chat",
     title: "Chat with AI",
     description:
-      "Free on the guest home: a text box and a send button. It explains the platform and does not teach the syllabus.",
+      "Free on the guest home: a text box and a send button. Ask real syllabus questions — Verner AI explains concepts, solves examples, and guides you step by step.",
     minTier: "guest",
     icon: MessageCircle,
     href: "/",
@@ -82,8 +82,8 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "ad-p-table",
-    title: "Ad P Table",
-    description: "The 118-element Ad P table and CEE entrance hub. Opens at Plus.",
+    title: "Periodic Table",
+    description: "The 118-element periodic table and CEE entrance hub. Opens at Plus.",
     minTier: "plus",
     icon: Atom,
     href: "/ad-p-table",
@@ -122,7 +122,7 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "veer-studio",
-    title: "Veer Studio",
+    title: "Verner Studio",
     description: "Math, diagrams, deep-dive, search, and the tutor console. Opens at Plus.",
     minTier: "plus",
     icon: Brain,
@@ -139,7 +139,7 @@ export const SECTIONS: PlatformSection[] = [
   },
   {
     id: "veer-math",
-    title: "Veer Math Solver",
+    title: "Verner Math Solver",
     description: "Step-by-step calculus, algebra and formula derivations solver.",
     minTier: "plus",
     icon: Sigma,
@@ -405,7 +405,7 @@ export const SECTIONS: PlatformSection[] = [
   {
     id: "ask",
     title: "Ask",
-    description: "Private Veer tutor channel. Opens at Plus — members ask in Community instead.",
+    description: "Private Verner tutor channel. Opens at Plus — members ask in Community instead.",
     minTier: "plus",
     icon: HelpCircle,
     href: "/ask",

@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
 import { PublicPage, Panel, Action } from "@/components/platform/public-page";
 import { ContactForm } from "@/components/support/contact-form";
-export const metadata: Metadata = { title: "Contact & Corrections | Ravikisan's Platform", description: "Get help with access, report content mistakes, and prepare a useful support request." };
+import { publicPageMetadata } from "@/lib/core/public-page-metadata";
+export const metadata = publicPageMetadata("/contact", {
+  title: "Contact & Corrections | Ravikisan's Platform",
+  description: "Get help with access, report content mistakes, and prepare a useful support request.",
+});
 export default function ContactPage() {
   return <PublicPage current="/contact" eyebrow="Let's make it clearer" title="Questions, corrections, and how to get in touch." intro="Tell us what happened and where. A specific report makes it easier to understand the issue and fix the right thing.">
     <Panel title="Send us a message" eyebrow="Contact form"><p>Fill in the form and we will get back to you by email. You can also write directly to ravikisan1814@gmail.com. Sign-in is required so the reply reaches the right account.</p><div className="mt-4"><ContactForm /></div></Panel>

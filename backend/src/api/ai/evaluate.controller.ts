@@ -202,7 +202,7 @@ ${JSON.stringify(payload, null, 2)}
 
       if (!parsed || !Array.isArray(parsed.results) || parsed.results.length === 0) {
         res.status(502).json({
-          error: "Veer returned invalid evaluation format",
+          error: "Verner returned invalid evaluation format",
           raw: rawResponse.slice(0, 500),
         });
         return;

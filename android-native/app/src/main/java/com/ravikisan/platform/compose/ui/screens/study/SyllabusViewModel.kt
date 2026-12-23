@@ -130,6 +130,8 @@ class SyllabusViewModel @Inject constructor(
         refreshAccess()
     }
 
+    fun chapterAccount() = session.getUser()?.let { it.id ?: it.email }
+
     /** Re-read session user & tier rung so sign-in / plan changes apply immediately. */
     fun refreshAccess() {
         _state.value = _state.value.copy(access = studyAccessLevelFor(session.getUser()))

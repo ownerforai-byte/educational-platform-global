@@ -1,7 +1,7 @@
 /**
  * FIGURE CONDITIONS — the physics & mathematics condition catalogue.
  *
- * Owner request (2026-11-10): "train the diagram hub and the part of veer chat
+ * Owner request (2026-11-10): "train the diagram hub and the part of verner chat
  * which does the diagram work for all physics and math conditions from
  * syllabus … make them draw each info precisely … all different conditions
  * graphs and all".

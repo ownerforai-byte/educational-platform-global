@@ -190,7 +190,7 @@ const postSchema = z.object({
   body: z.string().trim().min(1).max(20000),
   category: z.enum(CATEGORIES),
   kind: z.enum(POST_KINDS).optional().default("discussion"),
-  /** Explicitly ask @Veer to reply publicly once the post is published. */
+  /** Explicitly ask @Verner to reply publicly once the post is published. */
   askVeer: z.boolean().optional(),
   quotedPostId: z
     .string()
@@ -848,8 +848,8 @@ async function loadFeedPage(opts: {
   let query = opts.authorId
     ? base.eq("author_id", opts.authorId).order("created_at", { ascending: false })
     : base.eq("visibility", "public").order("created_at", { ascending: false });
-  // The Veer publisher only creates daily nature posts. Replies live in
-  // the comments table, so a Veer reply never moves a student's question.
+  // The Verner publisher only creates daily nature posts. Replies live in
+  // the comments table, so a Verner reply never moves a student's question.
   if (opts.channel === "nature") query = query.eq("author_id", COMMUNITY_BOT_ID);
   if (opts.channel === "doubt") query = query.neq("author_id", COMMUNITY_BOT_ID);
   if (opts.category) query = query.eq("category", opts.category);

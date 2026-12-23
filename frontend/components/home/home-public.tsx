@@ -25,6 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { PublicFooter as PublicFooterShared } from "@/components/layout/public-footer";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import {
@@ -80,11 +81,11 @@ const STUDY_FEATURES: Array<{
     tone: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   {
-    title: "Veer study guidance",
+    title: "Verner study guidance",
     badge: "AI Study Guide",
     description:
       "Ask the free public guide a concept question right here, then unlock curriculum-grounded problem solving inside your account.",
-    href: "#public-guide",
+    href: "/features",
     icon: Bot,
     tone: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
@@ -113,7 +114,7 @@ const STEPS = [
   {
     number: "01",
     title: "Explore concepts publicly",
-    description: "Review the NEB Class 11 & 12 curriculum structure, inspect concept diagrams, and ask Veer’s free guide.",
+    description: "Review the NEB Class 11 & 12 curriculum structure, inspect concept diagrams, and ask Verner’s free guide.",
     icon: Compass,
   },
   {
@@ -219,6 +220,8 @@ function PublicHeader() {
             );
           })}
         </nav>
+        {/* Theme switch on every screen size: dark mode existed but had no switch (audit M4). */}
+        <ThemeToggle variant="dropdown" compact ariaLabel="Choose theme" />
         <div className="flex items-center gap-3 lg:hidden">
           <details className="group relative">
             <summary
@@ -337,39 +340,101 @@ export function HomePublic() {
         Skip to content
       </a>
       <PublicHeader />
-      <main id="public-content" className="flex flex-1 items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
-        <section className="w-full max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-sm sm:p-12">
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Welcome to {PLATFORM_DISPLAY_NAME}
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Every great journey begins with a single step — stay curious, keep learning, and grow every day.
+      <main id="public-content" className="flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        {/* Hero: sell the platform — syllabus proof up front, not a quote */}
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">
+              NEB Class 11 &amp; 12 — CDC notes, PYQs, 3D labs &amp; Verner AI
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Structured notes, step-by-step derivations, visual and 3D labs, and past papers — every
+              chapter follows the official CDC/NEB curriculum, with PYQ banks from NEB, IOE and CEE exams.
+            </p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Refer a friend and get 100 sparks for Verner AI and content.
+            </p>
+            <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">
+              Every signed-in account can share a referral code — both you and your friend receive 100 sparks each to use directly on Verner AI and tier study content.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/features"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Explore free chapters
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Create free account
+              </Link>
+              <Link
+                href="/login"
+                className="text-sm font-semibold text-muted-foreground underline-offset-4 transition hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Sign in
+              </Link>
+            </div>
+          </div>
+          <StudyPreview />
+        </section>
+
+        {/* Subject / feature grid — the pitch, rendered */}
+        <section aria-labelledby="study-features-heading" className="mx-auto mt-16 w-full max-w-6xl">
+          <h2 id="study-features-heading" className="text-2xl font-bold tracking-tight text-foreground">
+            What you get
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Six pillars, all built around the NEB Class 11 &amp; 12 curriculum.
           </p>
-          <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Refer a friend and get 100 sparks for Verner AI and content.
-          </p>
-          <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">
-            Every signed-in account can share a referral code — both you and your friend receive 100 sparks each to use directly on Verner AI and tier study content.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/signup"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Create account
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <LogIn className="h-4 w-4" aria-hidden="true" />
-              Sign in
-            </Link>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {STUDY_FEATURES.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <Link
+                  key={feature.title}
+                  href={feature.href}
+                  className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`rounded-xl p-2 ${feature.tone}`}>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                      {feature.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-sm font-bold text-foreground">{feature.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{feature.description}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* FAQ — answer the questions guests actually ask */}
+        <section aria-labelledby="faq-heading" className="mx-auto mt-16 w-full max-w-3xl">
+          <h2 id="faq-heading" className="text-2xl font-bold tracking-tight text-foreground">
+            Questions, answered
+          </h2>
+          <div className="mt-5 grid gap-3">
+            {FAQS.map((faq) => (
+              <details key={faq.question} className="group rounded-2xl border border-border bg-card px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-foreground [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
+      <VisitorGuideWidget />
       <PublicFooter />
     </div>
   );

@@ -45,6 +45,7 @@ class MobileBankRepository @Inject constructor(
         if (body.ok != true) return null
         val data = body.data ?: return null
         return SubjectPyqBank(
+            grid = data.grid,
             theory = data.theory.map { block ->
                 BankTheoryBlock(
                     title = block.title,
@@ -62,6 +63,7 @@ class MobileBankRepository @Inject constructor(
                             question = question.question,
                             marks = question.marks,
                             solution = question.solution,
+                            unit = question.unit, group = question.group, rubric = question.rubric,
                         )
                     },
                     examSource = year.examSource,

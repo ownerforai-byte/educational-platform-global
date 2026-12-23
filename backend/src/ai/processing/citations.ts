@@ -1,7 +1,7 @@
 import { retrieveCurriculum, type CurriculumHit } from "../curriculum-retrieval";
 
 /**
- * Citations for Veer answers — the exact curriculum records retrieval used.
+ * Citations for Verner answers — the exact curriculum records retrieval used.
  *
  * Until now the answer could cite web research papers but never named the
  * platform's own note/PYQ it was grounded in. This module turns the ranked

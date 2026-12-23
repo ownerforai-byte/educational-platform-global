@@ -1,5 +1,5 @@
 /**
- * PRACTICE MCQ BLOCK — owner law 2026-11-18: every academic reply from Veer
+ * PRACTICE MCQ BLOCK — owner law 2026-11-18: every academic reply from Verner
  * (chat, workspace tools, subject classrooms, Nepali/Grammar consoles, the
  * Math Solver and the Deep Concept Studio) ends with AT LEAST 5 objective
  * MCQs — NEB PYQs (from the attached verified PYQ block and past-paper web

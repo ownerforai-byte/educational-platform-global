@@ -8,7 +8,7 @@
  *   tutor      the prose corpus. Notes, textbooks, worked explanations — this
  *              is what an answer is built FROM, injected verbatim and polished.
  *   quiz       MCQ papers. Injecting a question bank into the answer corpus
- *              burns retrieval slots and makes Veer quote a question stem
+ *              burns retrieval slots and makes Verner quote a question stem
  *              instead of teaching the concept behind it.
  *   reference  past papers and solved PYQs. Real exam framing, but it answers
  *              "what NEB asked", never "what the syllabus says" — so it is

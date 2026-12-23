@@ -23,6 +23,9 @@ data class BankPyqQuestion(
     val question: String,
     val marks: String? = null,
     val solution: String? = null,
+    val unit: String? = null,
+    val group: String? = null,
+    val rubric: List<String>? = null,
 )
 
 data class BankPyqYear(
@@ -50,6 +53,7 @@ data class SubjectPyqBank(
     /** Sorted newest first. */
     val pyqs: List<BankPyqYear> = emptyList(),
     val drills: List<BankDrill> = emptyList(),
+    val grid: com.ravikisan.platform.compose.core.contract.PaperGridDto? = null,
 )
 
 /** One formula-sheet unit, as consumed by the offline pack builder. */

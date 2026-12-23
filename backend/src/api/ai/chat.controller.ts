@@ -15,7 +15,7 @@ import {
 import { requireVeerChatTier } from "../../middleware/aiSparkGate";
 // (Owner policy 2026-10-13, tightened 2026-10-26: this route is signed-in
 // only and metered by AI sparks — member 3 / plus 25 / pro 50 per UTC day,
-// owner unlimited. Guests have no Veer access at all: the /api/ai/guest
+// owner unlimited. Guests have no Verner access at all: the /api/ai/guest
 // route is closed and answers 403, so only approved members can chat.)
 import { logServerError, newErrorId } from "../../middleware/error-handler";
 import {
@@ -97,7 +97,7 @@ function getService() {
 
 // Provider details are never exposed through the chat interfaces (owner
 // request 2026-10-27: "remove the provider details from this project
-// entirely" — the student-facing surfaces identify as Veer only; which lane
+// entirely" — the student-facing surfaces identify as Verner only; which lane
 // answered is internal plumbing, resolved server-side via getWorkLaneProvider).
 
 /**
@@ -125,7 +125,7 @@ router.get("/spark", requireAuth, async (req: Request, res: Response) => {
 
 /**
  * GET /api/ai/status — configuration probe for the status dot shown on every
- * Veer surface (AiStatusDot polls it every 60s). Reports whether at least one
+ * Verner surface (AiStatusDot polls it every 60s). Reports whether at least one
  * AI provider is wired up — never which one, and never live provider health.
  * No auth: the probe runs before sign-in so guests see an honest dot too.
  */
@@ -142,7 +142,7 @@ router.get("/status", (req: Request, res: Response) => {
 });
 
 router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: Response) => {
-  // Veer chat costs no CONTENT sparks (owner policy 2026-10-12). It is,
+  // Verner chat costs no CONTENT sparks (owner policy 2026-10-12). It is,
   // however, metered by AI sparks per tier since 2026-10-13 — see the gate
   // below. streamState survives to know whether the student saw anything.
   const streamState: StreamState = { streamedAny: false };
@@ -221,7 +221,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         const slot = await consumeUserSlot(user.id, limit);
         if (slot.status === "unavailable") {
           res.status(503).json({
-            error: "Veer is temporarily unavailable. Please try again in a moment.",
+            error: "Verner is temporarily unavailable. Please try again in a moment.",
           });
           return;
         }
@@ -368,7 +368,17 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
           })
         : Promise.resolve(null),
     ]);
-    let baseContext = contextBase;
+    const citations: AnswerCitation[] = diagramRequest || studyStream || upgrade ? buildCitations(lastUser) : [];
+    let supplemental = "";
+    if ((upgrade || studyStream) && citations.length && process.env.RAG_VECTOR_ENABLED) {
+      const lookup = import("../../ai/vector-retrieval.js")
+        .then(({ tutorExcerpts }) => tutorExcerpts(lastUser, citations))
+        .catch(() => "");
+      supplemental = await Promise.race([lookup, new Promise<string>(resolve => {
+        setTimeout(() => resolve(""), 1800).unref();
+      })]);
+    }
+    let baseContext = [contextBase, supplemental].filter(Boolean).join("\n\n");
     // The brief rides BEFORE the final output contract, so rule 0 can name it
     // as the source of truth while the contract still has the last word.
     if (diagramKnowledge) {
@@ -400,12 +410,10 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     // from. Computed only for academic answers (the retrieval is local + cheap,
     // and buildCitations returns [] on any corpus problem, so a missing record
     // never breaks an answer). Casual chat gets no citations.
-    let citations: AnswerCitation[] = [];
     let verifiedPapers: WebSearchResult[] = [];
     if (diagramRequest || studyStream) {
       // Internal note links for the drawing too — the student asked for the
       // graph links "from internal note and web … at last".
-      citations = buildCitations(lastUser);
       answerSuffix = `${formatCitations(citations)}${formatGraphLinksBlock(graphLinks)}`;
     }
     if (upgrade) {
@@ -416,14 +424,14 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         relatedHistory(user.id, lastUser, typeof body?.session === "string" ? body.session : ""),
       ]);
       verifiedPapers = research.papers;
-      citations = buildCitations(lastUser);
       const citationBlock = formatCitations(citations);
       answerSuffix = `${related}${formatResearchPaperReferences(research.papers)}${citationBlock}${formatGraphLinksBlock(graphLinks)}`;
       const language = consoleId === "nepali" ? "Write the whole answer in Nepali, preserving the original question verbatim." : "";
-      messages = upgradeMessages(lastUser, draft, research.context, language, conversationTail, images, tier);
+      const grounding = [research.context, supplemental].filter(Boolean).join("\n\n");
+      messages = upgradeMessages(lastUser, draft, grounding, language, conversationTail, images, tier);
     }
 
-    // Owner request 2026-11-08: EVERY Veer chat question ends with ONE short,
+    // Owner request 2026-11-08: EVERY Verner chat question ends with ONE short,
     // meaningful original-research-paper link. This is deliberately OUTSIDE the
     // `upgrade` gate — casual turns and answers with no web search available get
     // it too. It is appended last, after related history, verified paper

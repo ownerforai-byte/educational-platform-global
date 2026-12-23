@@ -11,7 +11,7 @@ import { DEFAULT_FREE_GEMINI_MODEL, DIAGRAM_HUB_PROVIDER } from "../../ai/config
 /**
  * /api/ai/quad — the OWNER's four-model comparison desk (owner 2026-11-18:
  * "4 square interfaces showing reply (from 4 models — to get the answer
- * properly) from one prompt … answer deepness veer level of owner").
+ * properly) from one prompt … answer deepness verner level of owner").
  *
  * One prompt goes to FOUR DISTINCT model lanes in parallel and comes back as
  * four labelled replies, so the owner can read four answers side by side and
@@ -29,7 +29,7 @@ import { DEFAULT_FREE_GEMINI_MODEL, DIAGRAM_HUB_PROVIDER } from "../../ai/config
  *   · SAME GROUNDING — the professor research/context runs ONCE and is shared
  *     by all four lanes, so the squares differ in the model, not in luck.
  *   · OWNER DEPTH — `buildProfessorContext(…, "owner")` pins the verified
- *     answer depth to Veer's owner level (the deepest rung) for every lane.
+ *     answer depth to Verner's owner level (the deepest rung) for every lane.
  *   · Every reply ends with the platform's original-research-paper link
  *     (complete-answer.ts owner law 2026-11-08), computed once and shared.
  */
@@ -236,7 +236,7 @@ router.post("/", requireAuth, requireOwnerEmail, async (req: Request, res: Respo
       [context, QUAD_RULES].join("\n\n"),
     ) as AIChatMessage[];
 
-    // Owner law 2026-11-08: every Veer answer ends with one real paper link.
+    // Owner law 2026-11-08: every Verner answer ends with one real paper link.
     // Computed once and appended to all four squares.
     const paperLink = originalResearchPaperLink(prompt, []);
 
@@ -255,7 +255,7 @@ router.post("/", requireAuth, requireOwnerEmail, async (req: Request, res: Respo
         try {
           // Truthful labels: ONE provider attempt per lane, no chain fallback.
           // The completion pipeline repairs truncation and enforces the depth
-          // floor exactly like the main Veer chat route.
+          // floor exactly like the main Verner chat route.
           const completed = await withDeadline(
             completeAnswer({
               chat: (turn) =>

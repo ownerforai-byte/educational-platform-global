@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  * syllabus", never "official NEB app".
  */
 export const INDEPENDENCE_DISCLAIMER =
-  "Verner is an independent educational platform and is NOT affiliated with, endorsed by, authorized by, or connected to the National Examination Board (NEB), the Curriculum Development Centre (CDC), or any government entity of Nepal.";
+  "Ravikisan's Platform is an independent educational platform and is NOT affiliated with, endorsed by, authorized by, or connected to the National Examination Board (NEB), the Curriculum Development Centre (CDC), or any government entity of Nepal.";
 
 export function IndependenceDisclaimer({
   variant = "full",

@@ -51,6 +51,7 @@ class MobilePyqBankSource @Inject constructor(
         val core = repository.subjectPyqBank("$classSlug/$subjectSlug")
             ?: return null
         return SubjectPyqBank(
+            grid = core.grid,
             theory = core.theory.map { block ->
                 TheoryBlock(
                     title = block.title,
@@ -69,6 +70,7 @@ class MobilePyqBankSource @Inject constructor(
                             question = q.question,
                             marks = q.marks,
                             solution = q.solution,
+                            unit = q.unit, group = q.group, rubric = q.rubric,
                         )
                     },
                 )

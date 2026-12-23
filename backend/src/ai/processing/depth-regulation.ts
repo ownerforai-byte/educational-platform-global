@@ -1,5 +1,5 @@
 /**
- * Context-aware depth control for Veer (Agnes + internal chain).
+ * Context-aware depth control for Verner (Agnes + internal chain).
  * Classifies each turn as generic, academic/technical, or advisory (advice-
  * giving) and switches reply shape — concise summaries, multidimensional
  * pedagogical deep-dives, and option-trade-off recommendations.
@@ -102,7 +102,7 @@ This turn is classified GENERIC, not a syllabus deep-dive. OVERRIDE the 250-word
 - Answer in 2–6 short paragraphs or tight bullets (roughly 60–180 words unless the student explicitly asked for more).
 - Lead with the direct answer; one clarifying example at most.
 - Skip chronological surveys, etymology essays, and "Explore further" unless the student asked for resources.
-- Keep Veer's warm tone; still teach 1 new word if it fits naturally.
+- Keep Verner's warm tone; still teach 1 new word if it fits naturally.
 - Do NOT refuse or pad — be efficient and complete for what was asked.]`;
   }
 

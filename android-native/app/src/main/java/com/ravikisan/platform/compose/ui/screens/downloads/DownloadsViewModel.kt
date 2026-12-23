@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.ensureActive
 import javax.inject.Inject
 
 /**
@@ -208,7 +209,7 @@ class DownloadsViewModel @Inject constructor(
             }.getOrNull()
             val pack = if (bank == null) null else buildUnitPack(title, unitSlug, bank, formulaUnit)
             val count = pack?.let(::packItemCount) ?: 0
-            val currentId = packId(classSlug, subjectSlug, activeUnitId)
+            val currentId = packId(classSlug, subjectSlug, unitSlug)
             val saved = decodePacks(packsStore.readRaw())
             _state.value = _state.value.copy(
                 activeUnitSlug = unitSlug,
@@ -219,6 +220,38 @@ class DownloadsViewModel @Inject constructor(
                 alreadySaved = saved.containsKey(currentId),
             )
         }
+    }
+
+    suspend fun downloadChapters(
+        key: String,
+        units: List<com.ravikisan.platform.compose.core.contract.MobileUnitDto>,
+        report: (String) -> Unit,
+    ) {
+        val user = session.getUser()
+        check(accessLevelFor(user) == AccessLevel.OWNER)
+        val (track, subject) = key.split("/", limit = 2)
+        var source: SubjectPyqBank? = null
+        var saved = 0
+        var skipped = 0
+        for ((index, unit) in units.withIndex()) {
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            report("Preparing chapter " + (index + 1) + " of " + units.size)
+            val id = packId(track, subject, unit.slug)
+            if (id in decodePacks(packsStore.readRaw())) {
+                skipped++
+                continue
+            }
+            if (source == null) source = packSource.bank(key) ?: SubjectPyqBank()
+            val pack = buildUnitPack(unit.title, unit.slug, source, packSource.formulaUnit(key, unit.slug))
+            val count = packItemCount(pack)
+            if (count == 0) continue
+            val item = StoredPack(id, unit.title, java.time.Instant.now().toString(), packToMarkdown(pack), count)
+            val all = decodePacks(packsStore.readRaw()) + (id to item)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            check(session.getUser() == user && packsStore.writeRaw(encodePacks(all)))
+            saved++
+        }
+        report("$saved saved · $skipped already on device · " + (units.size - saved - skipped) + " unavailable")
     }
 
     fun pickSubject(subjectKey: String) {

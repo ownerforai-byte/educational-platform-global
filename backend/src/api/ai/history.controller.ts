@@ -100,7 +100,7 @@ router.post("/", requireAuth, requireOwnerEmail, async (req: Request, res: Respo
     if (!messages.length) {
       res.json({
         response:
-          "You have no saved conversations yet. Ask Veer something in the tutor console and it is saved here, ready to search.",
+          "You have no saved conversations yet. Ask Verner something in the tutor console and it is saved here, ready to search.",
         searched: { messages: 0, sessions: 0 },
         sessions: [],
       });

@@ -1,4 +1,5 @@
 import React from "react";
+import { PaperStudio } from "@/features/pyqs/paper-studio";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { SYLLABUS } from "@/lib/core/syllabus";
@@ -17,8 +18,7 @@ import {
 
 export const metadata = {
   title: "Previous Year Questions — PYQ Bank",
-  description:
-    "Every NEB Class 11 previous year question in one place — grouped by exam year, tagged with the syllabus unit it came from, each with a full worked solution.",
+  description: "Find past questions by chapter or year and practise with Veer across Classes 9 to 12.",
 };
 
 const CLASS_SLUG = "class-11-notes";
@@ -175,7 +175,23 @@ async function SubjectPyqCard({
   );
 }
 
-export default async function PyqBankPage() {
+export default async function PyqBankPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  if (params.library !== "1") {
+    const tracks = SYLLABUS.filter(c => /^class-(9|10|11|12)-notes$/.test(c.slug));
+    const track = tracks.find(c => c.slug === params.grade) ?? tracks.find(c => c.slug === CLASS_SLUG);
+    const query = typeof params.q === "string" ? params.q.toLowerCase() : "";
+    const subject = track?.subjects.find(s => s.slug === params.subject)
+      ?? track?.subjects.filter(s => query.includes(s.name.toLowerCase())).sort((a,b) => b.name.length - a.name.length)[0]
+      ?? track?.subjects[0];
+    if (!track || !subject) return <p>Exam practice is coming soon.</p>;
+    const initial = Object.fromEntries(Object.entries(params).filter((pair): pair is [string, string] => typeof pair[1] === "string"));
+    return <PaperStudio key={JSON.stringify(initial)} grade={track.slug} subject={subject}
+      tracks={tracks.map(c => ({ slug: c.slug, subjects: c.subjects.map(({ name, slug }) => ({ name, slug })) }))}
+      initial={initial} />;
+  }
   const track = SYLLABUS.find((c) => c.slug === CLASS_SLUG);
 
   if (!track) {
@@ -230,10 +246,9 @@ export default async function PyqBankPage() {
           Previous Year Questions
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Real NEB papers for {level} across every subject. Each paper is grouped by exam
-          year, tagged with the syllabus unit it came from, and every question carries a full
-          worked solution. Deep Thoughts: an exam paper is not just a test — it is the clearest picture of what the board believes a student must know.
+          Browse {level} theory and practice sets by subject and year.
         </p>
+        <Link href="/pyqs" className="text-primary">Open exam practice</Link>
       </div>
 
       {/* Totals */}

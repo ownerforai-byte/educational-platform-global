@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { cn } from "@/lib/utils";
 import type { PyqYear } from "@/lib/pyq-bank";
@@ -12,7 +14,8 @@ function ExpandableQuestion({
   index: number;
   q: { question: string; marks?: string | number; solution?: string };
 }) {
-  const [open, setOpen] = useState(false);
+  const [, grade, subject] = (usePathname() ?? "").split("/");
+    const [open, setOpen] = useState(false);
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-background/70">
@@ -53,7 +56,9 @@ function ExpandableQuestion({
           {q.solution ? (
             <MathMarkdown content={q.solution} className="text-sm" />
           ) : (
-            <p className="text-xs text-muted-foreground">Solution not provided yet.</p>
+            <Link className="font-semibold text-primary" href={"/pyqs?" + new URLSearchParams({
+              grade: grade || "", subject: subject || "", solve: q.question, marks: String(q.marks ?? ""),
+            })}>Solve with AI</Link>
           )}
         </div>
       ) : null}

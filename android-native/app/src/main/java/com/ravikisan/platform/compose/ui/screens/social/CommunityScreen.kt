@@ -359,7 +359,12 @@ private fun PostsBoard(
                 Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(state.error, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    if (state.error.contains("host", true) || state.error.contains("connect", true))
+                        "Community needs an internet connection. Reconnect and try again."
+                    else "Posts could not load. Try again in a moment.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 OutlinedButton(onClick = onRetry, shape = RoundedCornerShape(10.dp)) {
                     Text("Retry")
                 }

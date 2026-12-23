@@ -32,6 +32,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.LibraryBooks
@@ -530,6 +534,8 @@ private fun SubjectHubSurface(
     }
     var selectedTab by rememberSaveable { mutableIntStateOf(SubjectHubTab.CHAPTERS.index) }
     val isScienceSubject = entry.subjectSlug.orEmpty() in SCIENCE_SUBJECTS
+    var locked by remember { mutableStateOf("") }
+    if (locked.isNotBlank()) com.ravikisan.platform.compose.ui.components.common.StudyNotice(locked, { locked = "" })
     val availableTabs = availableSubjectHubTabs(state.access)
     val displayTab = remember(selectedTab, availableTabs, isScienceSubject) {
         val candidate = availableTabs.firstOrNull { it.index == selectedTab }
@@ -605,25 +611,19 @@ private fun SubjectHubSurface(
             return@SurfaceScaffold
         }
         item {
-            SubjectSectionNav(
-                basePath = basePath,
-                subjectSlug = entry.subjectSlug.orEmpty(),
-                active = "hub",
-                access = state.access,
-                onNavigatePath = onNavigatePath,
-            )
-        }
-        item {
-            val selectedVisibleIndex = availableTabs.indexOf(displayTab).coerceAtLeast(0)
-            ScrollableTabRow(selectedTabIndex = selectedVisibleIndex) {
-                availableTabs.forEach { tab ->
+            val selectedVisibleIndex = displayTab.index
+            ScrollableTabRow(selectedTabIndex = selectedVisibleIndex, edgePadding = 0.dp) {
+                SubjectHubTab.entries.forEach { tab ->
                     Tab(
                         selected = displayTab == tab,
                         onClick = {
-                            when (tab) {
+                            if (tab !in availableTabs) {
+                                locked = tab.label + " requires " + tab.minTier.label + " access."
+                            } else when (tab) {
                                 SubjectHubTab.CHAPTERS, SubjectHubTab.SYLLABUS, SubjectHubTab.BOOKS ->
                                     selectedTab = tab.index
-                                SubjectHubTab.THEORY_PYQS -> onNavigatePath("$basePath/theory")
+                                SubjectHubTab.MATERIALS -> onNavigatePath("$basePath/theory")
+                                SubjectHubTab.FORMULAS -> onNavigatePath("$basePath/formulas")
                                 SubjectHubTab.MIND_MAP -> onNavigatePath("$basePath/mindmap")
                                 SubjectHubTab.PRACTICALS -> if (isScienceSubject) {
                                     onNavigatePath("/practical/${entry.subjectSlug}")
@@ -631,6 +631,17 @@ private fun SubjectHubSurface(
                                     selectedTab = tab.index
                                 }
                             }
+                        },
+                        icon = {
+                            Icon(if (tab !in availableTabs) Icons.Filled.Lock else when (tab) {
+                                SubjectHubTab.CHAPTERS -> Icons.Filled.Bookmark
+                                SubjectHubTab.SYLLABUS -> Icons.Filled.Description
+                                SubjectHubTab.BOOKS -> Icons.AutoMirrored.Filled.MenuBook
+                                SubjectHubTab.MATERIALS -> Icons.Filled.LibraryBooks
+                                SubjectHubTab.MIND_MAP -> Icons.Filled.AccountTree
+                                SubjectHubTab.PRACTICALS -> Icons.Filled.Science
+                                SubjectHubTab.FORMULAS -> Icons.Filled.Functions
+                            }, null)
                         },
                         text = { Text(tab.label) },
                     )
@@ -658,37 +669,11 @@ private fun SubjectHubSurface(
                 item {
                     AnimatedContent(targetState = displayTab) { tab ->
                         when (tab) {
-                            SubjectHubTab.CHAPTERS -> {
-                                val groups = SyllabusBookClassification.groupUnits(
-                                    entry.classSlug,
-                                    entry.subjectSlug.orEmpty(),
-                                    state.units,
-                                )
-                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    Column {
-                                        SectionHeading("Syllabus Units (${state.units.size})")
-                                        Text(
-                                            "Arranged in textbook order by higher-level classification sections.",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                    if (state.units.isEmpty()) {
-                                        EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
-                                    }
-                                    groups.forEach { group ->
-                                        ClassificationSectionBanner(group)
-                                        group.units.forEach { ordered ->
-                                            val unit = ordered.unit
-                                            UnitCard(
-                                                order = ordered.bookOrder,
-                                                title = unit.title,
-                                                topics = unit.topicCount,
-                                                onClick = { onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(entry.subjectSlug.orEmpty())}/${android.net.Uri.encode(unit.slug)}") },
-                                            )
-                                        }
-                                    }
-                                }
+                            SubjectHubTab.CHAPTERS -> ChapterHub(
+                                entry.classSlug.orEmpty(), subject.slug, subject.name,
+                                state.units, state.access, viewModel.chapterAccount(),
+                            ) { slug ->
+                                onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(subject.slug)}/${android.net.Uri.encode(slug)}")
                             }
                             SubjectHubTab.SYLLABUS -> OfficialSyllabusPanelCard(
                                 heading = "Complete Official Subject Syllabus",
@@ -705,7 +690,7 @@ private fun SubjectHubSurface(
                                     onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
                                 },
                             )
-                            else -> Text("Practicals are not available for this subject.")
+                            else -> Text("Practicals for this subject are coming soon.")
                         }
                     }
                 }

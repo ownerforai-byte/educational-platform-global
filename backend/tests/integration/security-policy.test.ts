@@ -5,6 +5,7 @@ import { checkStartupEnv, inspectStartupEnv, isProductionEnv } from "../../src/c
 import { rateLimit, resetRateLimits } from "../../src/middleware/rateLimit";
 import { securityHeaders, HSTS_MAX_AGE_SECONDS } from "../../src/middleware/securityHeaders";
 import { errorHandler, serverError } from "../../src/middleware/error-handler";
+import { logger } from "../../src/lib/logger";
 
 // ───────────────────────────────────────────────────────────────────────────
 // Test server helper — a fresh app per test so tiers/servers never collide.
@@ -299,7 +300,7 @@ describe("security headers", () => {
 
 describe("error responses", () => {
   test("internal detail is replaced by a generic message plus a correlation id", async () => {
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(logger, "error").mockImplementation(() => {});
     const { json } = await mountApp((app) => {
       app.get("/boom", (_req, res) =>
         serverError(res, new Error('relation "profiles" does not exist')),
@@ -327,7 +328,7 @@ describe("error responses", () => {
 
     // …but the operator still gets the real thing in the server log.
     expect(errorSpy).toHaveBeenCalled();
-    const logged = errorSpy.mock.calls.flat().join(" ");
+    const logged = JSON.stringify(errorSpy.mock.calls);
     expect(logged).toContain("profiles");
     expect(logged).toContain("ECONNREFUSED");
 
@@ -335,7 +336,7 @@ describe("error responses", () => {
   });
 
   test("a streaming response that already sent headers is not double-answered", async () => {
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(logger, "error").mockImplementation(() => {});
     const { baseUrl } = await mountApp((app) => {
       app.get("/stream", (_req, res) => {
         res.setHeader("Content-Type", "text/event-stream");

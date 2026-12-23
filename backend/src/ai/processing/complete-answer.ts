@@ -105,11 +105,11 @@ function isResearchPaperResult(result: WebSearchResult): boolean {
 }
 
 /**
- * Owner request 2026-11-08: "make the veer chat also add the original research
+ * Owner request 2026-11-08: "make the verner chat also add the original research
  * paper link at last for any academic question, simply for any question add
  * link of research paper at last with its short meaningful name".
  *
- * ONE link, ALWAYS, at the very end of EVERY Veer chat reply — including
+ * ONE link, ALWAYS, at the very end of EVERY Verner chat reply — including
  * casual turns and answers produced while the web search service is down.
  * The link is either a VERIFIED HTTPS paper URL from the dedicated paper
  * search, or a real Semantic Scholar query for the question's topic. A paper

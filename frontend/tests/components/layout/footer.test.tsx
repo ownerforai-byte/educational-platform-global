@@ -2,7 +2,8 @@ import type { AnchorHTMLAttributes } from "react";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Footer } from "@/components/layout/footer";
+import { Footer, PLAY_STORE_URL } from "@/components/layout/footer";
+import { DEPLOY_VERSION } from "@/lib/deploy-version";
 
 vi.mock("next/link", () => ({
   default: ({ children, href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) => (

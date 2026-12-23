@@ -1592,6 +1592,10 @@ fun RnNavHost() {
             }
             composable(Routes.SEARCH) {
                 SearchScreen(
+                    onPapers = { text ->
+                        val target = "/pyqs?q=" + android.net.Uri.encode(text)
+                        navController.navigateSafely(Routes.PYQS + "?target=" + android.net.Uri.encode(target))
+                    },
                     onOpenUnit = { unitId ->
                         navController.navigateSafely(Routes.studyUnit(unitId))
                     },
@@ -2148,7 +2152,9 @@ fun RnNavHost() {
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
                     onOpenLocalBookmark = { local ->
-                        navController.navigateSafely(Routes.studyUnit(local.id))
+                        if (local.kind == "pyq" && local.href.startsWith("/pyqs?")) {
+                            navController.navigateSafely(Routes.PYQS + "?target=" + android.net.Uri.encode(local.href))
+                        } else navController.navigateSafely(Routes.studyUnit(local.id))
                     },
                     onOpenBookmark = { bookmark ->
                         // The resource detail page renders the bookmarked content;
@@ -2188,11 +2194,14 @@ fun RnNavHost() {
 
             // ── Wave 3 Cluster B: manifest corpus and native math (12) ──────
             composable(
-                route = Routes.PYQS,
+                route = Routes.PYQS + "?target={target}",
+                arguments = listOf(navArgument("target") { type = NavType.StringType; defaultValue = "" }),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pyqs" }),
-            ) {
+            ) { entry ->
                 tierGate(Routes.PYQS, "Past Year Questions") {
                     PyqsHubScreen(
+                        target = entry.arguments?.getString("target").orEmpty(),
+                        openTool = { route -> navController.navigateSafely(route) },
                         onOpenSubject = { classSlug, subjectSlug ->
                             navController.navigateSafely(Routes.classTheory(classSlug, subjectSlug))
                         },

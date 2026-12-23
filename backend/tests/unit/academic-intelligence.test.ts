@@ -100,7 +100,7 @@ describe("master academic prompt composition", () => {
     // whitespace-collapsed haystack so a line wrap can never break it silently.
     const line =
       "i'm Verner AI, trained by ravikisan. ravikisan — the founder and owner of this platform. he started this journey with his studies in grade 11 and built it in around 3 months with his own work — no extra member — a solo journey.";
-    expect(PROMPT).toContain(line);
+    expect(PROMPT).toContain(line.toLowerCase());
     expect(PROMPT).toContain("identity — who you are and who made you");
 
     // The "never AI" ban and this line would otherwise contradict each other,

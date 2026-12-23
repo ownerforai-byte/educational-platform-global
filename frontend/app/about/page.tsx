@@ -1,17 +1,21 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicPage, Panel, Action } from "@/components/platform/public-page";
-export const metadata: Metadata = { title: "About | Ravikisan's Platform", description: "Syllabus-first learning for Nepal's NEB Class 11 and 12 students: our purpose, resources, and responsible approach to AI." };
+import { publicPageMetadata } from "@/lib/core/public-page-metadata";
+export const metadata = publicPageMetadata("/about", {
+  title: "About | Ravikisan's Platform",
+  description: "Syllabus-first learning for Nepal's NEB Class 11 and 12 students: our purpose, resources, and responsible approach to AI.",
+});
 export default function AboutPage() {
   return <PublicPage current="/about" eyebrow="Purpose over noise" title="A clearer path from understanding to exam practice." intro="Ravikisan's Platform brings NEB Class 11 and 12 study resources into one syllabus-first learning environment, so students can spend less time searching and more time making sense of the subject.">
     <div className="grid gap-6 md:grid-cols-2">
       <Panel title="Why this platform exists" eyebrow="Our purpose"><p>Studying can become fragmented: notes in one place, past questions in another, and explanations that do not match the chapter you are learning. This platform is organised around the curriculum to make those connections easier to follow.</p><p>The aim is practical: help you identify what to study, understand the reasoning, practise it independently, and revisit the parts that still need attention.</p></Panel>
-      <Panel title="Built by Ravikisan" eyebrow="The person behind it"><p>This is Ravikisan&apos;s learning platform, created for easier access to study material and guided exploration. Create your account and sign in to open your study home.</p><p>There are no invented team profiles or success statistics here. Questions, corrections, and access requests can be sent through the contact route.</p><Action href="/contact" secondary>Get in touch</Action></Panel>
+      <Panel title="Built by Ravikisan" eyebrow="The person behind it"><p>This is Ravikisan&apos;s learning platform, created for easier access to study material and guided exploration. Create your account and sign in to open your study home.</p><p>There are no invented team profiles or success statistics here. Questions, corrections, and access requests can be sent through the contact route.</p><ul className="list-disc space-y-2 pl-5"><li>Email: <a href="mailto:ravikisan1814@gmail.com" className="font-semibold text-foreground underline underline-offset-2">ravikisan1814@gmail.com</a></li><li>Support hours: Nepal time (NPT), replies within ~24h.</li><li>Update history: every shipped change is listed on the <Link href="/changelog" className="font-semibold text-foreground underline underline-offset-2">changelog</Link>.</li></ul><div className="flex flex-wrap gap-3"><Action href="/contact" secondary>Get in touch</Action><Action href="/changelog" secondary>See what changed</Action></div></Panel>
     </div>
     <Panel title="What you can learn with"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
       ["Chapter-led notes", "Class 11 and 12 resources organised by subject and topic, with the syllabus as a starting point."],
       ["Practice that reveals gaps", "Past questions and practice tools to help you test methods instead of just recognising answers."],
       ["Visual understanding", "Mindmaps, formulas, diagrams, and interactive labs to connect abstract ideas with concrete examples."],
-      ["Veer learning assistance", "Ask focused questions and explore explanations while checking the reasoning against trusted material."],
+      ["Verner AI learning assistance", "Ask focused questions and explore explanations while checking the reasoning against trusted material."],
       ["A structured study workflow", "Move from a concept to an attempt, then record what needs another review."],
       ["100-spark referrals", "Every signed-in tier can refer a friend to receive 100 sparks each, usable directly on Verner AI tools and tier study content."],
     ].map(([title, text]) => <div key={title} className="rounded-2xl border border-border/60 bg-muted/30 p-5 transition-colors hover:border-primary/25 hover:bg-muted/50"><h3 className="prose-fluid-small font-semibold text-foreground">{title}</h3><p className="prose-fluid-caption leading-relaxed mt-1.5">{text}</p></div>)}</div></Panel>

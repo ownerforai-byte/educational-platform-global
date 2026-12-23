@@ -342,9 +342,22 @@ export const mobileFormulaFileResponseSchema = z.object({
 });
 
 /** GET /api/mobile/subject-bank — full website-equivalent subject study bank. */
+export const paperGridSchema = z.object({
+  totalMarks: z.number().optional(),
+  source: z.string().optional(),
+  units: z.array(z.object({
+    unit: z.string(), verified: z.boolean().default(false),
+    marks: z.number().optional(), marksEstimate: z.number().optional(),
+    concepts: z.array(z.string()).default([]),
+    cognitive: z.record(z.string(), z.number()).optional(),
+    questionTypes: z.record(z.string(), z.number()).optional(),
+  })),
+});
+
 export const mobileSubjectBankResponseSchema = z.object({
   ok: z.literal(true),
   data: z.object({
+    grid: paperGridSchema.optional(),
     theory: z.array(
       z.object({
         title: z.string(),
@@ -361,6 +374,9 @@ export const mobileSubjectBankResponseSchema = z.object({
         questions: z.array(
           z.object({
             question: z.string(),
+            unit: z.string().optional(),
+            group: z.string().optional(),
+            rubric: z.array(z.string()).optional(),
             marks: z.string().optional(),
             solution: z.string().optional(),
           }),
