@@ -112,6 +112,7 @@ import com.ravikisan.platform.compose.ui.screens.ai.AiDiagramsScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiLanguageTranslationScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiMindmapGeneratorScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiQuestionAssistantScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiPracticalAssistantScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiTextParaphraserScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiVocabularyBuilderScreen
 import com.ravikisan.platform.compose.ui.screens.ai.AiWritingCoachScreen
@@ -243,6 +244,7 @@ object Routes {
     const val AI_QUESTION_ASSISTANT = "ai/question-assistant?subject={subject}&question={question}"
     fun aiQuestionAssistant(subject: String = "General", question: String = ""): String =
         "ai/question-assistant?subject=${android.net.Uri.encode(subject)}&question=${android.net.Uri.encode(question)}"
+    const val AI_PRACTICAL_ASSISTANT = "ai/practical-assistant"
     const val AI_DIAGRAMS = "ai/diagrams"
     const val AI_TUTOR_CONSOLE = "ai/tutor"
     const val AI_SEARCH = "ai/search"
@@ -639,6 +641,7 @@ object WebParity {
         "/ai/vocabulary-builder" to Routes.AI_VOCABULARY_BUILDER,
         "/ai/language-translation" to Routes.AI_LANGUAGE_TRANSLATION,
         "/ai/question-assistant" to Routes.AI_QUESTION_ASSISTANT,
+        "/ai/practical-assistant" to Routes.AI_PRACTICAL_ASSISTANT,
         "/ai/diagrams" to Routes.AI_DIAGRAMS,
         "/ai/tutor" to Routes.AI_TUTOR_CONSOLE,
         "/ai/search" to Routes.AI_SEARCH,
@@ -2734,6 +2737,10 @@ fun RnNavHost() {
                     )
                 }
             }
+            composable(
+                route = Routes.AI_PRACTICAL_ASSISTANT,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/practical-assistant" }),
+            ) { plusOnly { AiPracticalAssistantScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_DIAGRAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),

@@ -102,6 +102,7 @@ fun SignupScreen(
     val scope = rememberCoroutineScope()
 
     var fullName by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
@@ -345,6 +346,21 @@ fun SignupScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
 
+                Text("Username (@handle)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
+                OutlinedTextField(
+                    value = username,
+                    onValueChange = { raw ->
+                        username = raw.removePrefix("@").lowercase().filter { it.isLetterOrDigit() || it == '_' || it == '.' }.take(32)
+                    },
+                    placeholder = { Text("e.g. ravikisan01 or badal67", color = mutedInk) },
+                    prefix = { Text("@", color = brandTeal, fontWeight = FontWeight.SemiBold) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = fieldColors,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
                 Text("Email", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
                 OutlinedTextField(
                     value = email,
@@ -388,7 +404,7 @@ fun SignupScreen(
                         onDone = {
                             if (!busy && fullName.trim().length >= 2 && email.isNotBlank() && password.length >= 8) {
                                 lastAuthViaGoogle = false
-                                viewModel.signup(fullName, email, password, referralCode)
+                                viewModel.signup(fullName, email, password, referralCode, username)
                             }
                         },
                     ),
@@ -481,7 +497,7 @@ fun SignupScreen(
                             onLogin()
                         } else {
                             lastAuthViaGoogle = false
-                            viewModel.signup(fullName, email, password, referralCode)
+                            viewModel.signup(fullName, email, password, referralCode, username)
                         }
                     },
                     enabled = if (state.pendingEmailConfirmation) {

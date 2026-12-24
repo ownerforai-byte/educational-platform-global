@@ -144,9 +144,9 @@ fun UsersScreen(
                         Box(Modifier.weight(1f)) {
                             if (state.query.isEmpty()) {
                                 Text(
-                                    "Search by name, username or email...",
+                                    "Search @username (e.g. @ravikisan01), name or email...",
                                     color = Color(0xFF64748B),
-                                    fontSize = 14.sp,
+                                    fontSize = 13.sp,
                                 )
                             }
                             BasicTextField(

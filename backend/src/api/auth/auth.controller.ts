@@ -213,6 +213,7 @@ const loginSchema = z
 const signupSchema = z
   .object({
     fullName: z.string().trim().min(2).max(80).optional(),
+    username: z.string().trim().min(2).max(40).optional(),
     email: z.string().email().optional(),
     password: z.string().min(8).max(72).optional(),
     idToken: z.string().min(1).max(8192).optional(),
@@ -881,11 +882,28 @@ router.post("/signup", async (req: Request, res: Response) => {
       });
     }
 
+    const rawUsername = (parsed.data.username ?? "")
+      .trim()
+      .replace(/^@+/, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9._]/g, "");
+    const cleanUsername = rawUsername.length >= 2 ? rawUsername.slice(0, 32) : undefined;
+
     const { error: profileErr } = await updateProfileFields(
       uid,
       ownerSignup
-        ? { access_status: "ACTIVE", role: "owner", plan: "pro", premium_status: true, full_name: fullName }
-        : memberSignupProfileFields(fullName),
+        ? {
+            access_status: "ACTIVE",
+            role: "owner",
+            plan: "pro",
+            premium_status: true,
+            full_name: fullName,
+            ...(cleanUsername ? { username: cleanUsername } : {}),
+          }
+        : {
+            ...memberSignupProfileFields(fullName),
+            ...(cleanUsername ? { username: cleanUsername } : {}),
+          },
     );
     if (profileErr) console.error("[auth] signup profile tier write failed:", profileErr.message);
 

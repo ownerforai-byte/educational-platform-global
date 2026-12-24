@@ -29,6 +29,7 @@ val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/ai/writing-coach", "AI Writing Coach", "Language", "Paragraph hints, grammar feedback & exam formats.", AccessLevel.PLUS),
     AiDirectoryTool("/chat", "Veer Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
     AiDirectoryTool("/ai/question-assistant", "AI Question Assistant", "Learning", "Type any doubt and get a clear step-by-step answer", AccessLevel.PLUS),
+    AiDirectoryTool("/ai/practical-assistant", "Practical Assistant", "Math & Science", "Grade 11 & 12 Biology, Physics & Chemistry practicals with saved history.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/language-translation", "Language Translation", "Language", "Translate text between multiple languages instantly", AccessLevel.PLUS),
     AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.PLUS),
     AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.PLUS),
@@ -78,6 +79,7 @@ val AI_WORKSPACE_TOOLS = listOf(
     AiWorkspaceTool("/ai/writing-coach", "AI Writing Coach", "Paragraph hints & exam writing feedback.", "Create"),
     AiWorkspaceTool("/ai/vocabulary-builder", "Vocabulary Builder", "Extract and learn key words from any text.", "Study"),
     AiWorkspaceTool("/ai/question-assistant", "AI Question Assistant", "Type any doubt and get a clear step-by-step answer.", "Solve"),
+    AiWorkspaceTool("/ai/practical-assistant", "Practical Assistant", "Grade 11 & 12 Bio, Physics & Chem practicals with saved history.", "Solve"),
     AiWorkspaceTool("/ai/language-translation", "Language Translation", "Translate text between multiple languages with pronunciation.", "Create"),
     AiWorkspaceTool("/search", "Curriculum search", "Ask in plain language; get notes, labs and PYQs with links.", "Solve"),
     AiWorkspaceTool("/ai/diagrams", "Diagram hub", "Researched, labelled figures rendered as sharp vectors.", "Create"),
@@ -114,6 +116,7 @@ object AiClusterNav {
         href == "/ai/vocabulary-builder" -> Routes.AI_VOCABULARY_BUILDER
         href == "/ai/language-translation" -> Routes.AI_LANGUAGE_TRANSLATION
         href == "/ai/question-assistant" -> Routes.AI_QUESTION_ASSISTANT
+        href == "/ai/practical-assistant" -> Routes.AI_PRACTICAL_ASSISTANT
         href == "/ai/diagrams" -> Routes.AI_DIAGRAMS
         href == "/ai/tutor" -> Routes.AI_TUTOR_CONSOLE
         href == "/ai/search" -> Routes.AI_SEARCH

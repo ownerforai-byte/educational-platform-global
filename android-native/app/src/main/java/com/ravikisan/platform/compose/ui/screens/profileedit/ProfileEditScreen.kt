@@ -361,14 +361,18 @@ fun ProfileEditScreen(
                             Text("Username", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1F2937))
                             OutlinedTextField(
                                 value = state.form.username,
-                                onValueChange = { viewModel.onFieldChange("username", it) },
-                                leadingIcon = { Icon(Icons.Filled.AlternateEmail, null, modifier = Modifier.size(16.dp)) },
+                                onValueChange = { raw ->
+                                    val clean = raw.removePrefix("@").lowercase().filter { it.isLetterOrDigit() || it == '_' || it == '.' }.take(32)
+                                    viewModel.onFieldChange("username", clean)
+                                },
+                                prefix = { Text("@", fontWeight = FontWeight.SemiBold, color = Color(0xFF0284C7)) },
+                                placeholder = { Text("e.g. ravikisan01", fontSize = 13.sp) },
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Text(
-                                state.usernameStatus ?: "You can change your username every 14 days",
+                                state.usernameStatus ?: "e.g. @ravikisan01, @badal67 · used for search & mentions (editable every 14 days)",
                                 fontSize = 11.sp,
                                 color = Color(0xFF6B7280),
                             )

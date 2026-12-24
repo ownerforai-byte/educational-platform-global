@@ -851,6 +851,10 @@ fun SettingsScreen(
                 }
             }
 
+            if ("Tools" in sections) {
+                com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") })
+            }
+
             // ── Find us on (website landing page social links) ────────
             if ("Follow Us" in sections) FirstPassSection(followVisit, scroll, false) {
                 Column(

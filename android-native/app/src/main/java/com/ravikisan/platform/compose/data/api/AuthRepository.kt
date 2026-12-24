@@ -95,18 +95,37 @@ class AuthRepository(
         }
     }
 
-    suspend fun signup(fullName: String, email: String, password: String, referralCode: String? = null): Result {
+    suspend fun signup(
+        fullName: String,
+        email: String,
+        password: String,
+        referralCode: String? = null,
+        username: String? = null,
+    ): Result {
         var createdFirebaseUser = false
         return try {
             val trimmedName = fullName.trim()
             val trimmedEmail = email.trim()
             val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
+            val cleanUsername = username?.trim()?.removePrefix("@")?.lowercase()?.takeIf { it.length >= 2 }
             val request = if (firebaseAuth != null) {
                 val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
                 createdFirebaseUser = true
-                SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken, referralCode = code)
+                SignupRequest(
+                    fullName = trimmedName,
+                    email = trimmedEmail,
+                    idToken = idToken,
+                    referralCode = code,
+                    username = cleanUsername,
+                )
             } else {
-                SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password, referralCode = code)
+                SignupRequest(
+                    fullName = trimmedName,
+                    email = trimmedEmail,
+                    password = password,
+                    referralCode = code,
+                    username = cleanUsername,
+                )
             }
             val result = handleAuthResponse(api.signup(request), isSignup = true)
             if (result is Result.Failure && createdFirebaseUser) {

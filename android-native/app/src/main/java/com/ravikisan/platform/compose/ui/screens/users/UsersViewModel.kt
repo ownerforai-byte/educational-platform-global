@@ -41,6 +41,13 @@ class UsersViewModel @Inject constructor(
     fun onQueryChange(value: String) {
         searchJob?.cancel()
         _state.value = _state.value.copy(query = value, results = emptyList(), error = null, searched = false, loading = false)
+        val q = value.trim().removePrefix("/").removePrefix("@").trim()
+        if (q.length >= 2 && session.isSignedIn) {
+            searchJob = viewModelScope.launch {
+                kotlinx.coroutines.delay(350L)
+                search()
+            }
+        }
     }
 
     fun search() {

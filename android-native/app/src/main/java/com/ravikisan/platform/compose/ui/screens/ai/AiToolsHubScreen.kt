@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.ui.screens.ai
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Biotech
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.ChevronRight
@@ -41,8 +43,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -57,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -150,6 +156,7 @@ private fun visualForTool(tool: AiDirectoryTool): ToolVisual = when {
     tool.href == "/ai/vocabulary-builder" -> ToolVisual(Icons.AutoMirrored.Filled.MenuBook, RnAccent.emerald)
     tool.href == "/ai/language-translation" -> ToolVisual(Icons.Filled.Translate, RnAccent.amber)
     tool.href == "/ai/question-assistant" -> ToolVisual(Icons.Filled.QuestionAnswer, RnAccent.sky)
+    tool.href == "/ai/practical-assistant" -> ToolVisual(Icons.Filled.Science, RnAccent.emerald)
     tool.href == "/ai/tutor" -> ToolVisual(Icons.Filled.AutoAwesome, RnAccent.violet)
     tool.href == "/ai/diagrams" -> ToolVisual(Icons.Filled.Category, RnAccent.rose)
     tool.href == "/ai/subjects" -> ToolVisual(Icons.Filled.Groups, RnAccent.amber)
@@ -182,7 +189,14 @@ fun AiToolsHubScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var active by rememberSaveable { mutableStateOf("All") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var showSaved by rememberSaveable { mutableStateOf(false) }
     val level = accessLevelFor(state.user)
+
+    if (showSaved) {
+        SavedAiResponsesScreen(onBack = { showSaved = false })
+        return
+    }
 
     LaunchedEffect(Unit) { viewModel.refresh() }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -196,7 +210,13 @@ fun AiToolsHubScreen(
 
     val modes by ChatStudyWidgetStore.allowed.collectAsState()
     val all = AI_DIRECTORY_TOOLS.filterNot { it.href == "/chat" }
-    val visible = if (active == "All") all else all.filter { it.category == active }
+    val visible = remember(active, searchQuery, all) {
+        val q = searchQuery.trim().lowercase()
+        all.filter { tool ->
+            (active == "All" || tool.category == active) &&
+                (q.isEmpty() || tool.title.lowercase().contains(q) || tool.description.lowercase().contains(q) || tool.category.lowercase().contains(q))
+        }
+    }
 
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
     com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(gridState)
@@ -205,17 +225,66 @@ fun AiToolsHubScreen(
         state = gridState,
         columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                AiToolShellHeader(
-                    title = "AI Tools",
-                    description = "Explore a concept, work through a problem or practise for exams.",
-                    online = state.online,
-                )
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(Color(0xFF0F766E), Color(0xFF10B981)),
+                            ),
+                        )
+                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color.White.copy(alpha = 0.18f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    Icons.Filled.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp),
+                                )
+                            }
+                            Text(
+                                "Solve homework, explain concepts & study faster",
+                                color = Color.White.copy(alpha = 0.92f),
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.weight(1f),
+                            )
+                            IconButton(onClick = { showSaved = true }) {
+                                Icon(
+                                    Icons.Filled.Bookmark,
+                                    contentDescription = "Saved AI Responses",
+                                    tint = Color.White,
+                                )
+                            }
+                        }
+                        Text(
+                            "AI Tools",
+                            color = Color.White,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
                 Card(
                     onClick = { onNavigate(Routes.AI_TUTOR) },
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
@@ -254,6 +323,15 @@ fun AiToolsHubScreen(
                 AiPlanStrip(
                     state = state.spark,
                     onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
+                )
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = { Text("Search tools...") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("History" to "/ai/history", "Workspace" to "/ai/workspace", "Practice" to "/practice").forEach { (title, href) ->
@@ -301,6 +379,9 @@ fun AiToolsHubScreen(
                         }
                     }
                 }
+                com.ravikisan.platform.compose.ui.screens.GetSparksBanner(
+                    onClick = { onNavigate(Routes.CREDITS) },
+                )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.horizontalScroll(rememberScrollState()),

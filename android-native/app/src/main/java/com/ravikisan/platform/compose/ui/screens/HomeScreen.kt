@@ -1995,7 +1995,7 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
 }
 
 @Composable
-private fun GetSparksBanner(onClick: () -> Unit) {
+fun GetSparksBanner(onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
