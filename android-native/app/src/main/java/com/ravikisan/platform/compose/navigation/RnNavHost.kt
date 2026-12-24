@@ -804,6 +804,9 @@ fun RnNavHost() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    LaunchedEffect(currentDestination?.route) {
+        com.ravikisan.platform.compose.core.telemetry.ScreenCrashReporter.recordScreen(currentDestination?.route)
+    }
 
     // FCM deep links (RnFirebaseMessagingService puts `navigateTo`/`roomId`
     // extras on the launch intent): navigate once, exactly.
@@ -982,18 +985,22 @@ fun RnNavHost() {
     LaunchedEffect(currentDestination?.route, shellState.user?.id) {
         shellViewModel.refresh()
     }
-    val goTopLevel: (String) -> Unit = { route ->
+    val goTopLevel: (String) -> Unit = { rawRoute ->
+        val signedIn = shellState.user != null
+        val route = if (!signedIn && rawRoute != Routes.HOME && rawRoute != Routes.COMMUNITY) {
+            Routes.AUTH_LOGIN
+        } else rawRoute
+
         if (route == Routes.HOME && currentDestination?.route != Routes.HOME) {
             if (!navController.popBackStack(Routes.HOME, inclusive = false, saveState = true)) {
                 navController.resetToHome()
             }
         } else if (currentDestination?.route != route) {
-            // Standard tab behaviour: save/restore each tab's stack + scroll
-            // so Learn â†’ Unit â†’ Home â†’ Learn returns to the unit, not the root.
             navController.navigateSafely(route) {
-                // The first-run graph starts at the welcome screen, which is
-                // removed after login. Home is the persistent tab anchor.
-                popUpTo(Routes.HOME) { saveState = true }
+                val startDestId = navController.graph.startDestinationId
+                popUpTo(startDestId) {
+                    saveState = true
+                }
                 launchSingleTop = true
                 restoreState = true
             }
@@ -1164,6 +1171,28 @@ fun RnNavHost() {
             Routes.AUTH_LOGIN,
             Routes.AUTH_SIGNUP,
             Routes.STUDY_UNIT,
+            Routes.MINDMAP,
+            Routes.KNOWLEDGE,
+            Routes.LESSONS,
+            Routes.EXAMS,
+            Routes.EXAM_NEB,
+            Routes.EXAM_CEE,
+            Routes.EXAM_IOE,
+            Routes.CEE_ENTRANCE,
+            Routes.IOE_ENTRANCE,
+            Routes.SEARCH,
+            Routes.PROFILE_EDIT,
+            Routes.ADMIN,
+            Routes.CONTROLLER,
+            "practical/{subject}",
+            "legend",
+            "pyqs",
+            "pyqs/{subject}",
+            "exams/{track}",
+            "lab",
+            "class-hub/{slug}",
+            "class-hub/{classSlug}/{subjectSlug}",
+            "class-hub/{classSlug}/{subjectSlug}/theory",
             "web-page?path={path}&title={title}",
             Routes.MIND_STUDIO,
             Routes.BLOG,
@@ -1176,6 +1205,7 @@ fun RnNavHost() {
             Routes.SRS,
             Routes.ANALYTICS,
             Routes.MISTAKE_BANK,
+            Routes.PROFILE_EDIT,
             Routes.ADMIN,
             Routes.CONTROLLER,
         )
@@ -1314,8 +1344,8 @@ fun RnNavHost() {
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = navigateBack,
-                    // Theme controls were moved to Settings (owner request).
-                    showExpandedSearchRow = onTopLevelTab && currentRoute != Routes.COMMUNITY,
+                    // Search row removed from the header: the search entry lives on the Home screen.
+                    showExpandedSearchRow = false,
                 )
             }
         },

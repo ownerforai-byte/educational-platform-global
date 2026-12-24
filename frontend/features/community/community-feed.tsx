@@ -1,21 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
   ArrowUp,
-  ChevronDown,
   Loader2,
-  Plus,
   Search,
   X,
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   COMMUNITY_CATEGORIES,
   COMMUNITY_POST_KINDS,
@@ -25,10 +16,8 @@ import {
 } from "@/lib/api/community-feed";
 import { getSubjectVisual } from "@/lib/ui/subject-visuals";
 import {
-  chipActive,
   chipBtn,
   inputClass,
-  primaryCta,
 } from "@/features/community/community-ui";
 import {
   CommunityBackLink,
@@ -38,8 +27,6 @@ import {
 import { FeedPostRow, type FeedPostRowThreadProps } from "@/features/community/feed-post-row";
 import type { SignInAction } from "@/features/community/sign-in-overlay";
 import { cn } from "@/lib/utils";
-
-const MOBILE_INLINE_CATEGORIES = 4;
 
 export interface CommunityFeedProps {
   mode: "feed" | "saved" | "trending" | "mine";
@@ -139,37 +126,23 @@ export function CommunityFeed({
     onApplySearch(searchInput.trim());
   }
 
-  const inlineCategories = COMMUNITY_CATEGORIES.slice(0, MOBILE_INLINE_CATEGORIES);
-  const overflowCategories = COMMUNITY_CATEGORIES.slice(MOBILE_INLINE_CATEGORIES);
-  const activeOverflowCategory = overflowCategories.find((item) => item.id === category);
-
   const hasActiveFilter = Boolean(appliedQuery.trim() || category || postKind || filter !== "latest");
   const heading =
     mode === "mine" ? "My posts" : mode === "saved" ? "Saved posts" : "Community";
 
   return (
     <div className="min-w-0 flex-1 space-y-2">
-      <header className="space-y-2 rounded-lg border border-border bg-card p-3">
+      <header className="space-y-1.5 rounded-xl border border-border bg-card p-2.5">
         {mode === "mine" || mode === "saved" ? (
-          <CommunityBackLink href="/ai/community" label="Back to feed" />
+          <div className="flex items-center justify-between gap-2 pb-0.5">
+            <CommunityBackLink href="/ai/community" label="Back to feed" />
+            <span className="text-xs font-bold text-foreground">{heading}</span>
+          </div>
         ) : null}
 
-        {/* Row 1: Page heading & primary action (56px target) */}
-        <div className="flex min-h-14 flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            {heading}
-          </h1>
-          <div className="flex items-center gap-2">
-            <Link href="/ai/community/new" className={cn(primaryCta, "min-h-11 px-4 py-2")}>
-              <Plus className="h-4 w-4" aria-hidden />
-              New post
-            </Link>
-          </div>
-        </div>
-
-        {/* Row 2: Search & Latest / No-comments server filter (44px controls) */}
+        {/* Compact search bar */}
         <form
-          className="flex flex-col gap-2 sm:flex-row sm:items-center"
+          className="flex items-center gap-1.5"
           onSubmit={(event) => {
             event.preventDefault();
             flushSearchSubmit();
@@ -177,15 +150,15 @@ export function CommunityFeed({
         >
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
               aria-hidden
             />
             <input
               value={searchInput}
               onChange={(event) => handleSearchInputChange(event.target.value)}
-              placeholder="Search posts"
+              placeholder="Search posts..."
               aria-label="Search posts"
-              className={cn(inputClass, "min-h-11 pl-10 pr-9 text-base sm:text-sm")}
+              className={cn(inputClass, "h-8 min-h-0 rounded-full py-1 pl-8 pr-7 text-xs")}
             />
             {searchInput ? (
               <button
@@ -196,77 +169,61 @@ export function CommunityFeed({
                   onApplySearch("");
                 }}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               >
-                <X className="h-4 w-4" aria-hidden />
+                <X className="h-3 w-3" aria-hidden />
               </button>
             ) : null}
           </div>
-
-          <div
-            role="group"
-            aria-label="Filter posts"
-            className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-border/80 bg-card p-1"
-          >
-            <button
-              type="button"
-              onClick={() => onSelectFilter("latest")}
-              aria-pressed={filter === "latest"}
-              className={cn(
-                "min-h-9 rounded-lg px-3 text-[13px] font-medium transition-colors",
-                filter === "latest"
-                  ? "bg-primary/12 font-semibold text-primary"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              Latest
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectFilter("unanswered")}
-              aria-pressed={filter === "unanswered"}
-              className={cn(
-                "min-h-9 rounded-lg px-3 text-[13px] font-medium transition-colors",
-                filter === "unanswered"
-                  ? "bg-primary/12 font-semibold text-primary"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              No comments
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectFilter("following")}
-              aria-pressed={filter === "following"}
-              className={cn(
-                "min-h-9 rounded-lg px-3 text-[13px] font-medium transition-colors",
-                filter === "following"
-                  ? "bg-primary/12 font-semibold text-primary"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              Following
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectFilter("solved")}
-              aria-pressed={filter === "solved"}
-              className={cn(
-                "min-h-9 rounded-lg px-3 text-[13px] font-medium transition-colors",
-                filter === "solved"
-                  ? "bg-primary/12 font-semibold text-primary"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              Solved
-            </button>
-          </div>
         </form>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Browse by content type">
+        {/* Full-width 4-way segmented control — never overflows on narrow screens */}
+        <div
+          role="group"
+          aria-label="Filter posts"
+          className="grid w-full grid-cols-4 gap-0.5 rounded-lg border border-border/80 bg-muted/40 p-0.5"
+        >
+          {(
+            [
+              { id: "latest", label: "Latest" },
+              { id: "unanswered", label: "Unanswered" },
+              { id: "following", label: "Following" },
+              { id: "solved", label: "Solved" },
+            ] as const
+          ).map((tab) => {
+            const activeTab = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onSelectFilter(tab.id)}
+                aria-pressed={activeTab}
+                className={cn(
+                  "h-7 truncate rounded-md px-1 text-[11px] font-semibold transition-colors",
+                  activeTab
+                    ? "bg-[#0B6B8A] text-white shadow-xs"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Single-line horizontally scrollable type chips */}
+        <div
+          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label="Browse by content type"
+        >
           <button
             type="button"
-            className={cn(chipBtn, "min-h-9 text-[12px]", chipActive(!postKind))}
+            className={cn(
+              chipBtn,
+              "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+              !postKind && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+            )}
             onClick={() => onSelectPostKind("")}
           >
             All types
@@ -275,7 +232,11 @@ export function CommunityFeed({
             <button
               key={item.id}
               type="button"
-              className={cn(chipBtn, "min-h-9 text-[12px]", chipActive(postKind === item.id))}
+              className={cn(
+                chipBtn,
+                "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+                postKind === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+              )}
               onClick={() => onSelectPostKind(item.id)}
             >
               {item.label}
@@ -283,33 +244,25 @@ export function CommunityFeed({
           ))}
         </div>
 
-        {/* Row 3: Category strip (44px controls, responsive overflow on mobile) */}
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Browse by category">
+        {/* Single-line horizontally scrollable category chips */}
+        <div
+          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label="Browse by category"
+        >
           <button
             type="button"
-            className={cn(chipBtn, "min-h-7 px-2.5 py-0.5 text-[11px]", chipActive(!category))}
+            className={cn(
+              chipBtn,
+              "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+              !category && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+            )}
             onClick={() => onSelectCategory("")}
           >
             All
           </button>
 
-          {inlineCategories.map((item) => {
-            const visual = item.id !== "general" ? getSubjectVisual(item.id) : null;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className={cn(chipBtn, "min-h-7 px-2.5 py-0.5 text-[11px]", chipActive(category === item.id))}
-                onClick={() => onSelectCategory(item.id)}
-              >
-                {visual ? <span aria-hidden>{visual.glyph}</span> : null}
-                {item.label}
-              </button>
-            );
-          })}
-
-          {/* Desktop shows remaining categories directly */}
-          {overflowCategories.map((item) => {
+          {COMMUNITY_CATEGORIES.map((item) => {
             const visual = item.id !== "general" ? getSubjectVisual(item.id) : null;
             return (
               <button
@@ -317,8 +270,8 @@ export function CommunityFeed({
                 type="button"
                 className={cn(
                   chipBtn,
-                  "hidden min-h-11 text-[13px] md:inline-flex",
-                  chipActive(category === item.id),
+                  "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+                  category === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
                 )}
                 onClick={() => onSelectCategory(item.id)}
               >
@@ -327,46 +280,6 @@ export function CommunityFeed({
               </button>
             );
           })}
-
-          {/* Mobile sheet/menu for overflow categories so chips never wrap into 3 rows */}
-          {overflowCategories.length > 0 ? (
-            <div className="md:hidden">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className={cn(
-                      chipBtn,
-                      "min-h-11 text-[13px]",
-                      chipActive(Boolean(activeOverflowCategory)),
-                    )}
-                  >
-                    {activeOverflowCategory ? activeOverflowCategory.label : "More categories"}
-                    <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48 rounded-xl p-1 shadow-elev-3">
-                  {overflowCategories.map((item) => {
-                    const visual = item.id !== "general" ? getSubjectVisual(item.id) : null;
-                    const active = category === item.id;
-                    return (
-                      <DropdownMenuItem
-                        key={item.id}
-                        onSelect={() => onSelectCategory(item.id)}
-                        className={cn(
-                          "min-h-10 cursor-pointer rounded-lg px-3 text-[13px]",
-                          active && "bg-primary/10 font-semibold text-primary",
-                        )}
-                      >
-                        {visual ? <span aria-hidden>{visual.glyph}</span> : null}
-                        {item.label}
-                      </DropdownMenuItem>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          ) : null}
         </div>
       </header>
 

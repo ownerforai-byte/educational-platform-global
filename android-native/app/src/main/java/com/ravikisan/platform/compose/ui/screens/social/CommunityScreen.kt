@@ -175,18 +175,20 @@ fun CommunityScreen(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary)) {
-            listOf("Posts", "Friends", "Chats").forEach { tab ->
-                val active = selectedTab == tab || (tab == "Posts" && selectedTab in listOf("CEE sets", "Resources"))
-                Column(
-                    Modifier.weight(1f).clickable { selectedTab = tab },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(if (tab == "Posts") "Community" else tab, modifier = Modifier.padding(vertical = 14.dp),
-                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0.75f))
-                    Spacer(Modifier.fillMaxWidth(0.72f).height(3.dp).background(
-                        MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0f), CircleShape))
+        if (postsState.isSignedIn) {
+            Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary)) {
+                listOf("Posts", "Friends", "Chats").forEach { tab ->
+                    val active = selectedTab == tab || (tab == "Posts" && selectedTab in listOf("CEE sets", "Resources"))
+                    Column(
+                        Modifier.weight(1f).clickable { selectedTab = tab },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(if (tab == "Posts") "Community" else tab, modifier = Modifier.padding(vertical = 14.dp),
+                            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0.75f))
+                        Spacer(Modifier.fillMaxWidth(0.72f).height(3.dp).background(
+                            MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0f), CircleShape))
+                    }
                 }
             }
         }
@@ -287,6 +289,12 @@ private fun PostsBoard(
 ) {
     var showComposer by remember { mutableStateOf(false) }
 
+    LaunchedEffect(state.isSignedIn) {
+        if (!state.isSignedIn && state.tab != PostsTab.NATURE) {
+            onSelectTab(PostsTab.NATURE)
+        }
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(
             Modifier
@@ -295,15 +303,28 @@ private fun PostsBoard(
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            PostsTab.entries.forEach { tab ->
-                FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                ), selected = state.tab == tab, onClick = { onSelectTab(tab) }, label = { Text(tab.label) })
-            }
-            listOf("CEE sets", "Resources").forEach { section ->
-                FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                ), selected = false, onClick = { onSection(section) }, label = { Text(section) })
+            if (state.isSignedIn) {
+                PostsTab.entries.forEach { tab ->
+                    FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ), selected = state.tab == tab, onClick = { onSelectTab(tab) }, label = { Text(tab.label) })
+                }
+                listOf("CEE sets", "Resources").forEach { section ->
+                    FilterChip(shape = CircleShape, colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ), selected = false, onClick = { onSection(section) }, label = { Text(section) })
+                }
+            } else {
+                FilterChip(
+                    shape = CircleShape,
+                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                    selected = true,
+                    onClick = {},
+                    label = { Text("Nature") },
+                )
             }
         }
         Spacer(Modifier.height(6.dp))

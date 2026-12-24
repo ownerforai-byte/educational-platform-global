@@ -195,11 +195,12 @@ fun SearchScreen(
                 }
                 .flatMap { subj ->
                     val grade = subj.classSlug.substringAfter("class-").substringBefore("-").ifBlank { "11" }
+                    val board = if (grade in setOf("11", "12")) "NEB " else ""
                     subj.papers.map { paper ->
                         UnifiedSearchItem(
                             id = "pyq-year:${subj.classSlug}:${subj.subjectSlug}:${paper.year}",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "NEB $grade ${paper.year} BS â€” ${subj.subjectName} (${paper.questionCount} Qs)",
+                            title = "${board}${grade} ${paper.year} BS â€” ${subj.subjectName} (${paper.questionCount} Qs)",
                             breadcrumb = "${subj.subjectName} Â· ${paper.year} BS Â· Official CDC / NEB Archive",
                             badge = "Class $grade",
                             snippet = "Full Marks: 75 Â· Pass Marks: 27 Â· Time: 3 hrs Â· ${paper.questionCount} Questions",
@@ -217,10 +218,12 @@ fun SearchScreen(
                     .distinctBy { "${it.classSlug}:${it.subjectSlug}" }
                     .take(8)
                     .mapIndexed { idx, hit ->
+                        val g = hit.classSlug.substringAfter("class-").substringBefore("-").ifBlank { "11" }
+                        val board = if (g in setOf("11", "12")) "NEB " else ""
                         UnifiedSearchItem(
                             id = "pyq:${hit.classSlug}:${hit.subjectSlug}:$idx",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "NEB Past Papers â€” ${hit.title}",
+                            title = "${board}Past Papers â€” ${hit.title}",
                             breadcrumb = "${hit.badge} Â· Official CDC / NEB Archive",
                             badge = hit.badge.ifBlank { "Past Papers" },
                             snippet = "Browse past board questions and solutions matching \"$q\".",

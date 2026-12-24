@@ -219,6 +219,12 @@ repository.
 - Run locally: `cd frontend && npx playwright test` with the `SMOKE_*` vars
   exported (a running `npm run dev` on :5173 is reused automatically).
 
+## ⚡ Live Reload & Build Rules (MANDATORY)
+
+- **Never rebuild or reinstall the APK/AAB just to preview UI changes.**
+- **Live reload for HTML, CSS, and JS inside WebView:** Dev server runs on port 5173 with `adb reverse tcp:5173 tcp:5173`. Debug builds load `http://localhost:5173` via `BuildConfig.DEBUG` switch. Release builds keep loading local bundled assets.
+- **Incremental updates for native Android changes:** Rely on Live Edit / Apply Changes (`Ctrl + F10`). Run full Gradle assemble/install ONLY when changing `build.gradle`, `AndroidManifest.xml`, native initialization, `@JavascriptInterface` bridges, or building release bundles.
+
 ## Voyage AI (`voyage-4-large`) $0 Embedding Backfill — Golden Rules
 Never break these rules when running or modifying the RAG embedding pipeline (`backend/src/ai/vector-retrieval.ts`, `backend/scripts/embed-corpus.ts`):
 

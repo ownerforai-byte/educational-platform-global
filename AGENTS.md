@@ -70,6 +70,12 @@ The frontend is the Next.js app in `frontend/` (`features/` + `lib/core|state|st
 - Keep the final report factual: list changes, validation results/limitations, and classify every touched file as **[IMPORTANT CORE FILE]** or **[CONTENT FILE]**.
 - Before building any new Android release (`Android Build` / `play-store/`), ALWAYS bump `versionCode` (+1) and `versionName` in `android-native/app/build.gradle.kts` first (see `AGENT_RULES.md` → *Android Release Version Rule*).
 
+## Live Reload & Build Rules (MANDATORY)
+
+- **Never rebuild or reinstall the APK/AAB just to preview UI changes.**
+- **Live reload for HTML, CSS, and JS inside WebView:** Dev server runs on port 5173 (`npx vite --port 5173` / `npm run dev:frontend`) with `adb reverse tcp:5173 tcp:5173`. Debug builds load `http://localhost:5173` via `BuildConfig.DEBUG` switch. Release builds keep loading local bundled assets.
+- **Incremental updates for native Android changes:** Rely on Live Edit / Apply Changes (`Ctrl + F10`). Run full Gradle assemble/install ONLY when changing `build.gradle`, `AndroidManifest.xml`, native initialization, `@JavascriptInterface` bridges, or building release bundles.
+
 ## Reference File Rule (update after every audit/edit)
 
 - `REFERENCE_FILE.md` catalogs every code symbol (function/class/file) with its defining start–end lines and every cross-reference (where it is rendered / used / called / imported), for both the Android app and the website.

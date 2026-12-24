@@ -56,6 +56,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -593,12 +594,50 @@ private fun SubjectHubSurface(
             }
         }
     }
+    var activeClassSlug by rememberSaveable(entry.classSlug, entry.subjectSlug) {
+        mutableStateOf(entry.classSlug ?: "class-11-notes")
+    }
+
+    LaunchedEffect(activeClassSlug, entry.subjectSlug) {
+        entry.subjectSlug?.let { viewModel.loadUnits(it, activeClassSlug) }
+    }
+
     SurfaceScaffold(
-        title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" } ?: "Subject",
+        title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" }
+            ?: (entry.subjectSlug?.replaceFirstChar { it.uppercase() } ?: "Subject"),
         eyebrow = "NEB Curriculum Subject Hub",
         subtitle = CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "")
-            ?: "${klass?.name.orEmpty()} · official curriculum order",
+            ?: "${if (activeClassSlug.contains("12")) "Class 12" else "Class 11"} · official curriculum order",
+        onOpenSearch = { onNavigatePath("/search") },
     ) {
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                listOf("Class 11" to "class-11-notes", "Class 12" to "class-12-notes").forEach { (label, slug) ->
+                    val selected = activeClassSlug.contains(slug.removePrefix("class-").removeSuffix("-notes"))
+                    FilterChip(
+                        selected = selected,
+                        onClick = {
+                            if (activeClassSlug != slug) {
+                                activeClassSlug = slug
+                                entry.subjectSlug?.let { viewModel.loadUnits(it, slug) }
+                            }
+                        },
+                        label = { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold) },
+                        shape = CircleShape,
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
+                }
+            }
+        }
         if (availableTabs.isEmpty() || displayTab == null) {
             item {
                 Card(
@@ -1443,25 +1482,27 @@ private fun SurfaceScaffold(
     title: String,
     subtitle: String,
     eyebrow: String? = null,
+    onOpenSearch: () -> Unit = {},
+    onOpenDictionary: () -> Unit = {},
     content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit,
 ) {
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(listState)
+    var showDictionary by remember { mutableStateOf(false) }
+
+    if (showDictionary) {
+        com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
+            onDismiss = { showDictionary = false },
+        )
+    }
+
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-            if (eyebrow != null) {
-                Text(
-                    eyebrow,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(Modifier.height(2.dp))
-            }
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(2.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
+            title = title,
+            subtitle = if (eyebrow != null) "$eyebrow · $subtitle" else subtitle,
+            onOpenSearch = onOpenSearch,
+            onOpenDictionary = { showDictionary = true },
+        )
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),

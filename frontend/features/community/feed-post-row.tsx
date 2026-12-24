@@ -26,7 +26,6 @@ import { BotIdentityBadge } from "@/features/community/bot-identity-badge";
 import { CreatorIdentityBadge } from "@/features/community/creator-identity-badge";
 import { canDeleteCommunityFeed } from "@/features/community/community-helpers";
 import {
-  actionBtn,
   categoryLabel,
   postKindLabel,
   questionStatusClass,
@@ -327,122 +326,109 @@ export const FeedPostRow = memo(function FeedPostRow({
           ) : null}
       </div>
 
-      <div className="border-t border-border bg-muted/30 px-2 py-2 sm:px-3">
-        {/* Three small stat boxes — the count on top, its action link below,
-            like a native app. One box per metric: like, comment, share. */}
-        <div className="grid grid-cols-3 gap-1.5">
-          <button
-            type="button"
-            onClick={() => onLike(item)}
-            aria-pressed={item.likedByYou}
-            aria-label={item.likedByYou ? "Unlike post" : "Like post"}
-            className={cn(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-1.5 transition-colors active:scale-[0.97]",
-              item.likedByYou
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "border-border/70 bg-background text-muted-foreground hover:border-border hover:bg-muted/50 hover:text-foreground",
-            )}
-            >
-            <span key={`like-${item.likeCount}`} className="text-[13px] font-bold leading-none tabular-nums motion-safe:animate-pop-in">{item.likeCount}</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold">
-              <Heart className={cn("h-3.5 w-3.5", item.likedByYou && "fill-current")} aria-hidden />
-              {item.likedByYou ? "Liked" : "Like"}
-            </span>
-          </button>
+      <div className="flex items-center justify-between gap-1 border-t border-border/50 px-2 py-1 sm:px-3">
+        {/* Exact 4-item native app spacing: Like · Comment · Share · Save */}
+        <button
+          type="button"
+          onClick={() => onLike(item)}
+          aria-pressed={item.likedByYou}
+          aria-label={item.likedByYou ? `Unlike (${item.likeCount})` : `Like (${item.likeCount})`}
+          className={cn(
+            "inline-flex h-8 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors active:scale-95",
+            item.likedByYou
+              ? "font-semibold text-rose-500"
+              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+          )}
+        >
+          <Heart className={cn("h-4 w-4 shrink-0", item.likedByYou && "fill-current")} aria-hidden />
+          <span key={`like-${item.likeCount}`} className="tabular-nums">{item.likeCount}</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => onToggleComments(item.id)}
-            aria-expanded={commentsExpanded}
-            aria-label={`${commentsExpanded ? "Hide" : "Show"} ${item.commentCount} comments`}
-            className={cn(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-1.5 transition-colors active:scale-[0.97]",
-              commentsExpanded
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "border-border/70 bg-background text-muted-foreground hover:border-border hover:bg-muted/50 hover:text-foreground",
-            )}
-          >
-            <span key={`comments-${item.commentCount ?? 0}`} className="text-[13px] font-bold leading-none tabular-nums motion-safe:animate-pop-in">{item.commentCount ?? 0}</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold">
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-              {commentsExpanded ? "Hide" : "Comment"}
-            </span>
-          </button>
+        <button
+          type="button"
+          onClick={() => onToggleComments(item.id)}
+          aria-expanded={commentsExpanded}
+          aria-label={`Comments (${item.commentCount ?? 0})`}
+          className={cn(
+            "inline-flex h-8 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors active:scale-95",
+            commentsExpanded
+              ? "font-semibold text-[#0B6B8A]"
+              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+          )}
+        >
+          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
+          <span key={`comments-${item.commentCount ?? 0}`} className="tabular-nums">{item.commentCount ?? 0}</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={share}
-            aria-label="Copy share link"
-            className={cn(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-1.5 transition-colors active:scale-[0.97]",
-              shareCopied
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                : "border-border/70 bg-background text-muted-foreground hover:border-border hover:bg-muted/50 hover:text-foreground",
-            )}
-          >
-            <span key={`share-${shareCount ?? item.shareCount ?? 0}`} className="text-[13px] font-bold leading-none tabular-nums motion-safe:animate-pop-in">
-              {shareCopied ? "✓" : (shareCount ?? item.shareCount ?? 0)}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold">
-              {shareCopied ? (
-                <Check className="h-3.5 w-3.5" aria-hidden />
-              ) : (
-                <Share2 className="h-3.5 w-3.5" aria-hidden />
-              )}
-              {shareCopied ? "Copied" : "Share"}
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={share}
+          aria-label={`Share (${shareCount ?? item.shareCount ?? 0})`}
+          className={cn(
+            "inline-flex h-8 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors active:scale-95",
+            shareCopied
+              ? "font-semibold text-emerald-600 dark:text-emerald-400"
+              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+          )}
+        >
+          {shareCopied ? (
+            <Check className="h-4 w-4 shrink-0" aria-hidden />
+          ) : (
+            <Share2 className="h-4 w-4 shrink-0" aria-hidden />
+          )}
+          <span key={`share-${shareCount ?? item.shareCount ?? 0}`} className="tabular-nums">
+            {shareCopied ? "Copied" : (shareCount ?? item.shareCount ?? 0)}
+          </span>
+        </button>
 
-        {/* Slim utility row — save, Veer, edit, delete */}
-        <div className="mt-1.5 flex items-center justify-end gap-1">
+        <button
+          type="button"
+          onClick={() => onToggleSave(item.id)}
+          aria-pressed={savedNow}
+          aria-label={savedNow ? "Remove from saved" : "Save post"}
+          className={cn(
+            "inline-flex h-8 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors active:scale-95",
+            savedNow
+              ? "font-semibold text-[#0B6B8A]"
+              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+          )}
+        >
+          <Bookmark className={cn("h-4 w-4 shrink-0", savedNow && "fill-current")} aria-hidden />
+          <span>{savedNow ? "Saved" : "Save"}</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => onToggleSave(item.id)}
-            aria-pressed={savedNow}
-            aria-label={savedNow ? "Saved post" : "Save post"}
-            className={cn(
-              actionBtn,
-              "min-h-9 min-w-9 justify-center gap-1 px-2 text-xs tabular-nums",
-              savedNow
-                ? "bg-primary/12 font-semibold text-primary hover:bg-primary/18"
-                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-            )}
-          >
-            <Bookmark className={cn("h-4 w-4 shrink-0", savedNow && "fill-current")} aria-hidden />
-            <span>{item.saveCount ?? 0}</span>
-          </button>
+        {(canInvokeBot || canEditPost || canDeletePost) ? (
+          <div className="flex items-center gap-0.5">
+            {canInvokeBot ? (
+              <BotAnswerButton
+                visible
+                busy={aiReplyBusy}
+                variant="comment"
+                onPublish={() => onAssistantReply(item)}
+              />
+            ) : null}
 
-          {canInvokeBot ? (
-            <BotAnswerButton
-              visible
-              busy={aiReplyBusy}
-              variant="comment"
-              onPublish={() => onAssistantReply(item)}
-            />
-          ) : null}
-
-          {canEditPost ? (
-            <Link
-              href={`/ai/community/posts/${item.id}/edit`}
-              aria-label="Edit post"
-              className={cn(actionBtn, "min-h-9 min-w-9 justify-center px-2 text-muted-foreground hover:bg-muted/70 hover:text-foreground")}
-            >
-              <Pencil className="h-4 w-4" aria-hidden />
-            </Link>
-          ) : null}
-          {canDeletePost ? (
-            <button
-              type="button"
-              onClick={() => onDelete(item.id)}
-              aria-label="Delete post"
-              className={cn(actionBtn, "min-h-9 min-w-9 justify-center px-2 text-muted-foreground hover:bg-destructive/10 hover:text-destructive")}
-            >
-              <Trash2 className="h-4 w-4" aria-hidden />
-            </button>
-          ) : null}
-        </div>
+            {canEditPost ? (
+              <Link
+                href={`/ai/community/posts/${item.id}/edit`}
+                aria-label="Edit post"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+              >
+                <Pencil className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            ) : null}
+            {canDeletePost ? (
+              <button
+                type="button"
+                onClick={() => onDelete(item.id)}
+                aria-label="Delete post"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden />
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       {commentsExpanded ? (

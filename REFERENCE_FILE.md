@@ -1,6 +1,6 @@
 # REFERENCE_FILE — Code Symbol & Cross-Reference Catalog
 
-Generated from `graphify-out/graph.json` (40210 symbols, 101518 links).
+Generated from `graphify-out/graph.json` (40210 symbols, 101462 links).
 Regenerate: `node scripts/build-reference.mjs --files <path1>,<path2>`
 Rule: update this file after every audit/edit (see AGENTS.md "Reference File Rule").
 
@@ -11,52 +11,34 @@ Find where any symbol is defined: `symbol → file:L#`. Sorted alphabetically.
 
 | Symbol | Kind | Defined at |
 |---|---|---|
-| `.`background field ellipse anchors match the web gradient positions`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L125` |
-| `.`brand hex values match the current single-family Sapphire and Slate tokens`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L41` |
-| `.`disabled plain mode uses web Modern NEB Light CSS colors instead of pure black`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L135` |
-| `.`elevation ladder is monotonically non-decreasing`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L71` |
-| `.`enabled multi-colour mix modes apply intensity to highlights while keeping main canvas pure White or Black`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L159` |
-| `.`every base color token has a distinct dark counterpart`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L21` |
-| `.`explicit White and Black themes lock neutral canvases and specific highlight accents`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L185` |
-| `.`keyframe durations mirror the documented web values`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L86` |
-| `.`mesh alphas mirror aurora light and dark rules`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L112` |
-| `.`radius ladder is strictly ascending xs to xxl`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L53` |
-| `.`web hover scale targets are 1_01 and press is 0_96`()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L104` |
-| `.blankAndUnmatchedQueriesAreDistinct()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L17` |
-| `.searchesWholeGroupsAndIgnoresCaseAndSpacing()` | function | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L8` |
-| `SettingsSearchTest` | class | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L7` |
-| `SettingsSearchTest.kt` | file | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L1` |
-| `ThemeParityTest` | class | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L17` |
-| `ThemeParityTest.kt` | file | `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L1` |
+| `attachmentSummary()` | function | `frontend/features/community/feed-post-row.tsx:L45` |
+| `community-timeline-view.tsx` | file | `frontend/features/community/community-timeline-view.tsx:L1` |
+| `CommunityTimelineView()` | function | `frontend/features/community/community-timeline-view.tsx:L12` |
+| `feed-post-row.tsx` | file | `frontend/features/community/feed-post-row.tsx:L1` |
+| `FeedPostRow` | file | `frontend/features/community/feed-post-row.tsx:L105` |
+| `FeedPostRowProps` | class | `frontend/features/community/feed-post-row.tsx:L87` |
+| `FeedPostRowThreadProps` | class | `frontend/features/community/feed-post-row.tsx:L61` |
+| `NOTE: repost/quote stay in the props contract (callers still pass them)` | file | `frontend/features/community/feed-post-row.tsx:L113` |
 
 ---
 
 ## 📁 Per-File Symbol Layout (start–end lines)
 
-### `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt` — 4 symbols
+### `frontend/features/community/community-timeline-view.tsx` — 2 symbols
 | Symbol | Kind | Lines |
 |---|---|---|
-| `SettingsSearchTest.kt` | file | L1–L6 |
-| `SettingsSearchTest` | class | L7–L7 |
-| `.searchesWholeGroupsAndIgnoresCaseAndSpacing()` | function | L8–L16 |
-| `.blankAndUnmatchedQueriesAreDistinct()` | function | L17–L33 |
+| `community-timeline-view.tsx` | file | L1–L11 |
+| `CommunityTimelineView()` | function | L12–L161 |
 
-### `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt` — 13 symbols
+### `frontend/features/community/feed-post-row.tsx` — 6 symbols
 | Symbol | Kind | Lines |
 |---|---|---|
-| `ThemeParityTest.kt` | file | L1–L16 |
-| `ThemeParityTest` | class | L17–L20 |
-| `.`every base color token has a distinct dark counterpart`()` | function | L21–L40 |
-| `.`brand hex values match the current single-family Sapphire and Slate tokens`()` | function | L41–L52 |
-| `.`radius ladder is strictly ascending xs to xxl`()` | function | L53–L70 |
-| `.`elevation ladder is monotonically non-decreasing`()` | function | L71–L85 |
-| `.`keyframe durations mirror the documented web values`()` | function | L86–L103 |
-| `.`web hover scale targets are 1_01 and press is 0_96`()` | function | L104–L111 |
-| `.`mesh alphas mirror aurora light and dark rules`()` | function | L112–L124 |
-| `.`background field ellipse anchors match the web gradient positions`()` | function | L125–L134 |
-| `.`disabled plain mode uses web Modern NEB Light CSS colors instead of pure black`()` | function | L135–L158 |
-| `.`enabled multi-colour mix modes apply intensity to highlights while keeping main canvas pure White or Black`()` | function | L159–L184 |
-| `.`explicit White and Black themes lock neutral canvases and specific highlight accents`()` | function | L185–L205 |
+| `feed-post-row.tsx` | file | L1–L44 |
+| `attachmentSummary()` | function | L45–L60 |
+| `FeedPostRowThreadProps` | class | L61–L86 |
+| `FeedPostRowProps` | class | L87–L104 |
+| `FeedPostRow` | file | L105–L112 |
+| `NOTE: repost/quote stay in the props contract (callers still pass them)` | file | L113–L482 |
 
 ---
 
@@ -64,30 +46,21 @@ Find where any symbol is defined: `symbol → file:L#`. Sorted alphabetically.
 For each symbol: definition → all places that reference/call/import it.
 Format: `symbol (file:L#)` → `file:L# (relation)`, ...
 
-- `SettingsSearchTest.kt` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L1`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L7` (contains)
-- `SettingsSearchTest` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L7`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L7` (contains), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L17` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L8` (method)
-- `.searchesWholeGroupsAndIgnoresCaseAndSpacing()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L8`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L8` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L8` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L9` (calls)
-- `.blankAndUnmatchedQueriesAreDistinct()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L17`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L17` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L17` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L18` (calls), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/screens/SettingsSearchTest.kt:L20` (calls)
-- `ThemeParityTest.kt` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L1`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L17` (contains)
-- `ThemeParityTest` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L17`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L17` (contains), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L104` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L112` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L125` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L135` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L159` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L185` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L21` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L41` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L53` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L71` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L86` (method)
-- `.`every base color token has a distinct dark counterpart`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L21`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L21` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L21` (method)
-- `.`brand hex values match the current single-family Sapphire and Slate tokens`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L41`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L41` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L41` (method)
-- `.`radius ladder is strictly ascending xs to xxl`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L53`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L53` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L53` (method)
-- `.`elevation ladder is monotonically non-decreasing`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L71`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L71` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L71` (method)
-- `.`keyframe durations mirror the documented web values`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L86`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L86` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L86` (method)
-- `.`web hover scale targets are 1_01 and press is 0_96`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L104`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L104` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L104` (method)
-- `.`mesh alphas mirror aurora light and dark rules`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L112`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L112` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L112` (method)
-- `.`background field ellipse anchors match the web gradient positions`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L125`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L125` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L125` (method)
-- `.`disabled plain mode uses web Modern NEB Light CSS colors instead of pure black`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L135`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L135` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L135` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L137` (calls)
-- `.`enabled multi-colour mix modes apply intensity to highlights while keeping main canvas pure White or Black`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L159`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L159` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L180` (calls), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L182` (calls), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L159` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L161` (calls)
-- `.`explicit White and Black themes lock neutral canvases and specific highlight accents`()` (`android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L185`) → `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L185` (references), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L195` (calls), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L185` (method), `android-native/app/src/test/java/com/ravikisan/platform/compose/ui/theme/ThemeParityTest.kt:L187` (calls)
+- `community-timeline-view.tsx` (`frontend/features/community/community-timeline-view.tsx:L1`) → `frontend/features/community/community-board.tsx:L9` (imports_from), `frontend/features/community/community-timeline-view.tsx:L10` (imports_from), `frontend/features/community/community-timeline-view.tsx:L3` (imports_from), `frontend/features/community/community-timeline-view.tsx:L4` (imports_from), `frontend/features/community/community-timeline-view.tsx:L5` (imports_from), `frontend/features/community/community-timeline-view.tsx:L6` (imports_from), `frontend/features/community/community-timeline-view.tsx:L7` (imports_from), `frontend/features/community/community-timeline-view.tsx:L8` (imports_from), `frontend/features/community/community-timeline-view.tsx:L9` (imports_from), `frontend/features/community/community-timeline-view.tsx:L12` (contains)
+- `CommunityTimelineView()` (`frontend/features/community/community-timeline-view.tsx:L12`) → `frontend/features/community/community-board.tsx:L59` (calls), `frontend/features/community/community-timeline-view.tsx:L124` (calls), `frontend/features/community/community-timeline-view.tsx:L13` (calls), `frontend/features/community/community-timeline-view.tsx:L139` (calls), `frontend/features/community/community-timeline-view.tsx:L86` (calls), `frontend/features/community/community-timeline-view.tsx:L88` (calls), `frontend/features/community/community-timeline-view.tsx:L96` (calls), `frontend/features/community/community-board.tsx:L9` (imports), `frontend/features/community/community-timeline-view.tsx:L12` (contains)
+- `feed-post-row.tsx` (`frontend/features/community/feed-post-row.tsx:L1`) → `frontend/features/community/community-feed.tsx:L38` (imports_from), `frontend/features/community/community-person-view.tsx:L4` (imports_from), `frontend/features/community/feed-post-row.tsx:L18` (imports_from), `frontend/features/community/feed-post-row.tsx:L19` (imports_from), `frontend/features/community/feed-post-row.tsx:L20` (imports_from), `frontend/features/community/feed-post-row.tsx:L21` (imports_from), `frontend/features/community/feed-post-row.tsx:L22` (imports_from), `frontend/features/community/feed-post-row.tsx:L23` (imports_from), `frontend/features/community/feed-post-row.tsx:L24` (imports_from), `frontend/features/community/feed-post-row.tsx:L25` (imports_from), `frontend/features/community/feed-post-row.tsx:L26` (imports_from), `frontend/features/community/feed-post-row.tsx:L27` (imports_from), `frontend/features/community/feed-post-row.tsx:L28` (imports_from), `frontend/features/community/feed-post-row.tsx:L3` (imports_from), `frontend/features/community/feed-post-row.tsx:L36` (imports_from), `frontend/features/community/feed-post-row.tsx:L37` (imports_from), `frontend/features/community/feed-post-row.tsx:L38` (imports_from), `frontend/features/community/feed-post-row.tsx:L39` (imports_from), `frontend/features/community/feed-post-row.tsx:L4` (imports_from), `frontend/features/community/feed-post-row.tsx:L40` (imports_from), `frontend/features/community/feed-post-row.tsx:L41` (imports_from), `frontend/features/community/feed-post-row.tsx:L42` (imports_from), `frontend/features/community/feed-post-row.tsx:L43` (imports_from), `frontend/features/community/feed-post-row.tsx:L5` (imports_from), `frontend/tests/features/community-feed-row-actions.test.tsx:L5` (imports_from), `frontend/features/community/feed-post-row.tsx:L105` (contains), `frontend/features/community/feed-post-row.tsx:L45` (contains), `frontend/features/community/feed-post-row.tsx:L61` (contains), `frontend/features/community/feed-post-row.tsx:L87` (contains), `frontend/features/community/feed-post-row.tsx:L113` (rationale_for)
+- `attachmentSummary()` (`frontend/features/community/feed-post-row.tsx:L45`) → `frontend/features/community/feed-post-row.tsx:L204` (calls), `frontend/features/community/feed-post-row.tsx:L45` (contains)
+- `FeedPostRowThreadProps` (`frontend/features/community/feed-post-row.tsx:L61`) → `frontend/features/community/community-feed.tsx:L71` (references), `frontend/features/community/feed-post-row.tsx:L62` (references), `frontend/features/community/feed-post-row.tsx:L66` (references), `frontend/features/community/community-feed.tsx:L38` (imports), `frontend/features/community/feed-post-row.tsx:L87` (inherits), `frontend/features/community/feed-post-row.tsx:L61` (contains)
+- `FeedPostRowProps` (`frontend/features/community/feed-post-row.tsx:L87`) → `frontend/features/community/feed-post-row.tsx:L102` (references), `frontend/features/community/feed-post-row.tsx:L88` (references), `frontend/features/community/feed-post-row.tsx:L87` (inherits), `frontend/features/community/feed-post-row.tsx:L87` (contains)
+- `FeedPostRow` (`frontend/features/community/feed-post-row.tsx:L105`) → `frontend/features/community/community-feed.tsx:L408` (calls), `frontend/features/community/community-person-view.tsx:L64` (calls), `frontend/features/community/feed-post-row.tsx:L149` (calls), `frontend/features/community/feed-post-row.tsx:L168` (calls), `frontend/features/community/feed-post-row.tsx:L192` (calls), `frontend/features/community/feed-post-row.tsx:L193` (calls), `frontend/features/community/feed-post-row.tsx:L194` (calls), `frontend/features/community/feed-post-row.tsx:L195` (calls), `frontend/features/community/feed-post-row.tsx:L199` (calls), `frontend/features/community/feed-post-row.tsx:L204` (calls), `frontend/features/community/feed-post-row.tsx:L205` (calls), `frontend/features/community/feed-post-row.tsx:L221` (calls), `frontend/features/community/feed-post-row.tsx:L227` (calls), `frontend/features/community/feed-post-row.tsx:L229` (calls), `frontend/features/community/feed-post-row.tsx:L238` (calls), `frontend/features/community/feed-post-row.tsx:L248` (calls), `frontend/features/community/feed-post-row.tsx:L262` (calls), `frontend/features/community/feed-post-row.tsx:L264` (calls), `frontend/features/community/feed-post-row.tsx:L272` (calls), `frontend/features/community/feed-post-row.tsx:L315` (calls), `frontend/features/community/feed-post-row.tsx:L322` (calls), `frontend/features/community/feed-post-row.tsx:L326` (calls), `frontend/features/community/feed-post-row.tsx:L418` (calls), `frontend/features/community/feed-post-row.tsx:L454` (calls), `frontend/features/community/feed-post-row.tsx:L469` (calls), `frontend/tests/features/community-feed-row-actions.test.tsx:L79` (calls), `frontend/tests/features/community-feed-row-actions.test.tsx:L57` (calls), `frontend/features/community/community-feed.tsx:L38` (imports), `frontend/features/community/community-person-view.tsx:L4` (imports), `frontend/tests/features/community-feed-row-actions.test.tsx:L5` (imports), `frontend/features/community/feed-post-row.tsx:L105` (contains)
+- `NOTE: repost/quote stay in the props contract (callers still pass them)` (`frontend/features/community/feed-post-row.tsx:L113`) → `frontend/features/community/feed-post-row.tsx:L113` (rationale_for)
 
 ---
 
 ## Summary
 
 - Files cataloged: 2
-- Unique symbols: 17
-- Quick lookup: 17 symbols indexed above.
+- Unique symbols: 8
+- Quick lookup: 8 symbols indexed above.
 - Source: `graphify-out/graph.json` (rebuild with `graphify update .`)
 

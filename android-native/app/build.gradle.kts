@@ -50,6 +50,7 @@ val devWebRoot: String? = run {
     (fromFile ?: project.findProperty("rn.webRoot") as String?)
         ?.trim()
         ?.takeIf { it.isNotEmpty() }
+        ?: "http://localhost:5173"
 }
 
 // Mirror published files under their URL paths. Never package private backend data.

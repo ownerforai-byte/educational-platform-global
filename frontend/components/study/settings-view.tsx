@@ -279,9 +279,6 @@ export function SettingsView() {
         {showSection("tools notes bookmarks feedback support help sparks") && (
           <>
             <GroupCard icon={Bookmark} tint="bg-teal-500/10 text-teal-600 dark:text-teal-400" label="Tools">
-              <RowLink icon={FileText} tint="bg-sky-500/10 text-sky-600 dark:text-sky-400" label="My Notes" subtitle="Private notes & ideas" href="/my-notes" />
-              <RowLink icon={Bookmark} tint="bg-amber-500/10 text-amber-600 dark:text-amber-400" label="Bookmarks" subtitle="Revisit saved study material" href="/bookmarks" />
-              <RowLink icon={MessageSquare} tint="bg-sky-500/10 text-sky-600 dark:text-sky-400" label="Feedback & Suggestions" subtitle="Share thoughts or report an issue" href="/feedback" />
               <RowLink icon={HelpCircle} tint="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" label="Support" subtitle="Get help, contact us and track tickets" href="/help" />
             </GroupCard>
 

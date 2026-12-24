@@ -4,20 +4,13 @@ import Link from "next/link";
 import {
   Bell,
   Bookmark,
-  ChevronDown,
   GraduationCap,
   MessageSquare,
   PenLine,
   Radio,
   UserRound,
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { chipBtn, primaryCta } from "@/features/community/community-ui";
+import { primaryCta } from "@/features/community/community-ui";
 import { cn } from "@/lib/utils";
 
 export type CommunityNavKey = "feed" | "saved" | "mine" | "notifications" | "spaces" | "chat";
@@ -56,71 +49,63 @@ export function CommunitySubnav({
   notificationUnreadCount?: number;
   className?: string;
 }) {
-  const current = ITEMS.find((item) => item.key === active) ?? ITEMS[0];
-  const CurrentIcon = current.icon;
+  const shortLabels: Record<CommunityNavKey, string> = {
+    feed: "Feed",
+    spaces: "Spaces",
+    saved: "Saved",
+    mine: "My posts",
+    notifications: "Alerts",
+    chat: "Chat",
+  };
 
   return (
     <>
-      {/* Mobile destination menu — avoids stacking a long sidebar above discussions */}
-      <div className={cn("flex items-center justify-between gap-2 lg:hidden", className)}>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className={cn(chipBtn, "min-h-11 px-3.5 text-sm font-semibold text-foreground")}
-              aria-label="Community navigation"
+      {/* Mobile compact single-row destination strip — native-app style, zero floating dropdown */}
+      <div
+        className={cn(
+          "flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden",
+          className,
+        )}
+        role="tablist"
+        aria-label="Community navigation"
+      >
+        {ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isSelected = item.key === active;
+          const badgeCount =
+            item.key === "saved"
+              ? savedCount
+              : item.key === "notifications"
+                ? notificationUnreadCount
+                : 0;
+          return (
+            <Link
+              key={item.key}
+              href={item.href}
+              data-testid={item.testId ? `${item.testId}-mobile` : undefined}
+              aria-current={isSelected ? "page" : undefined}
+              className={cn(
+                "inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold transition-colors",
+                isSelected
+                  ? "border-[#0B6B8A] bg-[#0B6B8A] text-white"
+                  : "border-border/80 bg-card text-muted-foreground hover:text-foreground",
+              )}
             >
-              <CurrentIcon className="h-4 w-4 text-primary" aria-hidden />
-              <span>{current.label}</span>
-              {active === "saved" && savedCount > 0 ? (
-                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
-                  {savedCount}
+              <Icon className="h-3 w-3 shrink-0" aria-hidden />
+              <span>{shortLabels[item.key]}</span>
+              {badgeCount > 0 ? (
+                <span
+                  className={cn(
+                    "rounded-full px-1 text-[10px] font-bold tabular-nums leading-tight",
+                    isSelected ? "bg-white/20 text-white" : "bg-primary/15 text-primary",
+                  )}
+                >
+                  {badgeCount > 99 ? "99+" : badgeCount}
                 </span>
               ) : null}
-              {active === "notifications" && notificationUnreadCount > 0 ? (
-                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
-                  {notificationUnreadCount}
-                </span>
-              ) : null}
-              <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56 rounded-xl p-1.5 shadow-elev-3">
-            {ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isSelected = item.key === active;
-              return (
-                <DropdownMenuItem key={item.key} asChild>
-                  <Link
-                    href={item.href}
-                    aria-current={isSelected ? "page" : undefined}
-                    className={cn(
-                      "flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium",
-                      isSelected
-                        ? "bg-primary/10 font-semibold text-primary"
-                        : "text-foreground",
-                    )}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                      {item.label}
-                    </span>
-                    {item.key === "saved" && savedCount > 0 ? (
-                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
-                        {savedCount}
-                      </span>
-                    ) : null}
-                    {item.key === "notifications" && notificationUnreadCount > 0 ? (
-                      <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-primary">
-                        {notificationUnreadCount > 99 ? "99+" : notificationUnreadCount}
-                      </span>
-                    ) : null}
-                  </Link>
-                </DropdownMenuItem>
-              );
-            })}
-          </DropdownMenuContent>
-        </DropdownMenu>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Desktop narrow local navigation rail (200px) */}

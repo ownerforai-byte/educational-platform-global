@@ -35,7 +35,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.ravikisan.platform.compose.core.network.FreshTokenResolver
 import com.ravikisan.platform.compose.data.api.*
 import com.ravikisan.platform.compose.data.session.SessionStore
-import com.ravikisan.platform.compose.ui.screens.info.HelpCenterScreen
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.text.DateFormat
 import java.util.Date
@@ -82,7 +81,7 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
     Column(Modifier.fillMaxSize()) {
         Text("Help & Support", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         // Existing tabs stay; Overview / Progress / Saved / More are added alongside.
-        val tabs = listOf("Overview", "Help", "Contact us", "My tickets", "Progress", "Saved", "More")
+        val tabs = listOf("Overview", "Contact us", "My tickets", "More")
         ScrollableTabRow(
             selectedTabIndex = tabs.indexOf(tab).coerceAtLeast(0),
             edgePadding = 12.dp,
@@ -107,9 +106,6 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
                 onNavigateRoute = onNavigateRoute,
                 onOpenTickets = { choose("My tickets") },
             )
-            "Help" -> HelpCenterScreen(onNavigateRoute = onNavigateRoute)
-            "Progress" -> SupportProgressTab(onNavigateRoute = onNavigateRoute)
-            "Saved" -> SupportSavedTab(onNavigateRoute = onNavigateRoute)
             "More" -> SupportMoreTab(onNavigateRoute = onNavigateRoute)
             else -> {
                 ConnectionsPanel(tab, onSignIn, openPath, { tab = it },

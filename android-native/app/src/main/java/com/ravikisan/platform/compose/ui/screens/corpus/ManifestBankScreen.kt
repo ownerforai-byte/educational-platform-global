@@ -410,6 +410,7 @@ fun ManifestBankScreen(
     var query by remember { mutableStateOf("") }
     var selectedClass by remember(classDir) { mutableStateOf(classDir.orEmpty()) }
     var selectedSubject by remember(subject) { mutableStateOf(subject.orEmpty()) }
+    var showDictionary by remember { mutableStateOf(false) }
     val title = if (kind == BankKind.PYQS) "Past Year Questions" else "Formula Sheets"
     val subtitle = if (kind == BankKind.PYQS) {
         "NEB question banks with worked source material."
@@ -418,10 +419,25 @@ fun ManifestBankScreen(
     }
     LaunchedEffect(kind, classDir, subject, unit) { viewModel.open(kind, classDir, subject, unit) }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TextButton(onClick = onBack) { Text("Back") }
-        Text(state.detailTitle ?: title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        if (state.detailTitle == null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (showDictionary) {
+        com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
+            onDismiss = { showDictionary = false },
+        )
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
+            title = state.detailTitle ?: title,
+            subtitle = if (state.detailTitle == null) subtitle else "Formula & Unit Detail",
+            onOpenSearch = { query = "" },
+            onOpenDictionary = { showDictionary = true },
+        )
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         when {
             !hasStudyLevel(state.access, StudyAccessLevel.PLUS) -> {
                 if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open this bank.", onSignIn)
@@ -580,4 +596,5 @@ fun ManifestBankScreen(
             }
         }
     }
+}
 }

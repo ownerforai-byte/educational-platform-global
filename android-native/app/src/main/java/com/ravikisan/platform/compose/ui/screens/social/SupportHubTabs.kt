@@ -187,13 +187,6 @@ fun SupportOverviewTab(
         item { HubSection("Get help") }
         item {
             HubRow(
-                Icons.Filled.Help, "Help centre",
-                "Answers on accounts, access, sparks and study features.",
-                teal,
-            ) { onNavigateRoute(Routes.HELP) }
-        }
-        item {
-            HubRow(
                 Icons.Filled.SupportAgent, "Contact us",
                 "Open a ticket with every detail the team needs.",
                 emerald,
@@ -205,22 +198,6 @@ fun SupportOverviewTab(
                 "Follow a ticket you opened, reply to it, then close it.",
                 violet,
             ) { onOpenTickets() }
-        }
-
-        item { HubSection("Study") }
-        item {
-            HubRow(
-                Icons.Filled.Insights, "Progress",
-                "Chapters completed, subject mastery and study streak.",
-                teal,
-            ) { onNavigateRoute(Routes.PROGRESS) }
-        }
-        item {
-            HubRow(
-                Icons.Filled.Bookmark, "Saved",
-                "Bookmarks, personal notes and offline downloads.",
-                emerald,
-            ) { onNavigateRoute(Routes.BOOKMARKS) }
         }
         item { Spacer(Modifier.height(4.dp)) }
     }

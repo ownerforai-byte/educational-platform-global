@@ -22,11 +22,31 @@ import {
 import { isCurrentScope, key, keyForScope } from "@/lib/scoped-storage";
 import {
   enqueueChange,
-  mergeById,
   removeQueued,
   samePayload,
   type QueuedChange,
 } from "@/lib/user-state-core";
+import {
+  mergeCrdtList,
+  mergeCrdtObject,
+  stampLocalRecord,
+  type CrdtEnvelope,
+} from "@/lib/state/crdt-merge";
+import {
+  subscribeUserStateRealtime,
+  type RealtimeStateEvent,
+  type RealtimeSubscription,
+} from "@/lib/state/realtime-sync";
+
+export {
+  mergeCrdtList,
+  mergeCrdtObject,
+  stampLocalRecord,
+  subscribeUserStateRealtime,
+  type CrdtEnvelope,
+  type RealtimeStateEvent,
+  type RealtimeSubscription,
+};
 
 export const NOTES_NAMESPACE = "personal-notes";
 /**
@@ -314,7 +334,7 @@ export async function syncNotes(): Promise<SyncResult> {
   }
 
   const remoteNotes = normalizeNotes(pulled.state.payload);
-  const merged = mergeById(local, remoteNotes);
+  const merged = mergeCrdtList(local, remoteNotes);
   const changed = !samePayload(merged, local);
   if (changed && !writeNotes(merged, scope)) {
     // writeNotes rejected the write: the scope changed while merging.

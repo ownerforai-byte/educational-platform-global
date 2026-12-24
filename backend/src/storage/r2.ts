@@ -12,6 +12,7 @@
  * When the R2_* vars are unset, every function here is a no-op
  * (`active === false`) and uploads fail closed (router requires R2).
  */
+import { createHash } from "node:crypto";
 import type { Readable } from "node:stream";
 import {
   S3,
@@ -200,6 +201,41 @@ export async function r2Delete(path: string): Promise<void> {
     if (isR2ObjectMissingError(err)) return;
     throw err;
   }
+}
+
+/**
+ * Content-addressed upload (`cas/<sha256>`) so identical curriculum payloads
+ * are never stored twice in R2. Checks `r2Head` before issuing a PUT.
+ */
+export async function r2ContentAddressedUpload(
+  body: Buffer | Uint8Array,
+  contentType: string,
+  options?: { prefix?: string; cacheControl?: string },
+): Promise<{ key: string; sha256: string; deduped: boolean; url: string }> {
+  if (!isR2StorageActive()) {
+    throw new Error("R2 is not configured");
+  }
+  const sha256 = createHash("sha256").update(body).digest("hex");
+  const prefix = (options?.prefix ?? "cas").replace(/^\/+|\/+$/g, "");
+  const key = `${prefix}/${sha256}`;
+
+  const existing = await r2Head(key);
+  if (existing) {
+    const url = PUBLIC_BASE
+      ? `${PUBLIC_BASE.replace(/\/+$/, "")}/${key}`
+      : await getSignedUrl(
+          r2Client(),
+          new GetObjectCommand({ Bucket: BUCKET_NAME, Key: key }),
+          { expiresIn: 7 * 24 * 60 * 60 },
+        );
+    return { key, sha256, deduped: true, url };
+  }
+
+  const uploaded = await r2Upload(key, body, contentType, {
+    cacheControl: options?.cacheControl ?? "public, max-age=31536000, immutable",
+    contentLength: body.byteLength,
+  });
+  return { key, sha256, deduped: false, url: uploaded.url };
 }
 
 /** Buckets the storage health report walks. */

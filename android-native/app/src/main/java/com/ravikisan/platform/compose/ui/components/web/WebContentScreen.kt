@@ -1080,13 +1080,25 @@ fun DirectStreamWebBlock(
                     isHorizontalScrollBarEnabled = false
                     setOnTouchListener { view, event ->
                         when (event.actionMasked) {
-                            android.view.MotionEvent.ACTION_DOWN -> downY = event.y
+                            android.view.MotionEvent.ACTION_DOWN -> {
+                                downY = event.y
+                                view.parent?.requestDisallowInterceptTouchEvent(true)
+                            }
                             android.view.MotionEvent.ACTION_MOVE -> {
                                 val dy = event.y - downY
                                 val canScrollDown = view.canScrollVertically(1)
                                 val canScrollUp = view.canScrollVertically(-1)
                                 val webConsumes = (dy < 0 && canScrollDown) || (dy > 0 && canScrollUp)
-                                if (!webConsumes) return@setOnTouchListener false
+                                if (webConsumes) {
+                                    view.parent?.requestDisallowInterceptTouchEvent(true)
+                                } else {
+                                    view.parent?.requestDisallowInterceptTouchEvent(false)
+                                    return@setOnTouchListener false
+                                }
+                            }
+                            android.view.MotionEvent.ACTION_UP,
+                            android.view.MotionEvent.ACTION_CANCEL -> {
+                                view.parent?.requestDisallowInterceptTouchEvent(false)
                             }
                         }
                         false

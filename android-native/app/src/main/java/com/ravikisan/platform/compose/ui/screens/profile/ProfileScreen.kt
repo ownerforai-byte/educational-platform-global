@@ -341,22 +341,6 @@ fun ProfileScreen(
                                     )
                                 }
                             }
-                            LinearProgressIndicator(
-                                progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
-                                modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
-                                color = RnAccent.amber,
-                                trackColor = Color.White.copy(alpha = 0.24f),
-                            )
-                            val toNext = (state.level.nextXp - state.level.currentXp).coerceAtLeast(0)
-                            Text(
-                                "${state.sparks ?: 0} SP · ${state.level.progressPercent}% · " +
-                                    if (state.level.level >= 6) "${state.level.currentXp} XP · Max"
-                                    else "$toNext XP to Lv ${state.level.level + 1} >",
-                                fontSize = 10.sp,
-                                color = Color.White.copy(alpha = 0.88f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
                         }
                     }
 

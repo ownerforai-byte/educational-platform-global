@@ -27,6 +27,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.MoreHoriz
@@ -45,9 +46,12 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -134,20 +138,28 @@ fun NotificationsScreen(
         if (!state.loading && state.error == null) onUnreadChanged(state.unreadCount)
     }
 
-    val alerts = remember(state.items, state.locallyRead, local) {
-        (local + state.items.map {
+    val oneYearAgo = remember { System.currentTimeMillis() - 365L * 24 * 60 * 60 * 1000 }
+    var deletedKeys by rememberSaveable { mutableStateOf(setOf<String>()) }
+
+    val alerts = remember(state.items, state.locallyRead, local, deletedKeys) {
+        (local + state.items.mapNotNull {
             val isVerner = (it.actor?.fullName ?: it.actor?.username ?: "").contains("verner", ignoreCase = true) ||
                 (it.actor?.fullName ?: it.actor?.username ?: "").contains("veer", ignoreCase = true) ||
                 (it.postTitle ?: "").contains("verner", ignoreCase = true)
+            val t = runCatching { Instant.parse(it.createdAt).toEpochMilli() }.getOrDefault(0L)
+            if (t <= 0L || t < oneYearAgo) return@mapNotNull null
             InboxEntry(
                 key = it.id,
                 title = it.title(),
                 body = it.body(),
                 group = if (isVerner) "Verner AI" else "Social",
-                time = runCatching { Instant.parse(it.createdAt).toEpochMilli() }.getOrDefault(0L),
+                time = t,
                 unread = viewModel.isUnread(it),
             )
-        }).distinctBy { it.key }.sortedByDescending { it.time }
+        })
+            .filter { it.key !in deletedKeys && it.time > 0L && it.time >= oneYearAgo }
+            .distinctBy { it.key }
+            .sortedByDescending { it.time }
     }
 
     val visible = remember(alerts, filter) {
@@ -374,12 +386,15 @@ fun NotificationsScreen(
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             rows.forEachIndexed { idx, alert ->
-                                AlertCardRow(
+                                DismissibleAlertCardRow(
                                     alert = alert,
                                     onRead = {
                                         if (alert.key.startsWith("device-")) {
                                             if (owner != null) DeviceInbox.read(context, owner, setOf(alert.key))
                                         } else viewModel.markRead(alert.key)
+                                    },
+                                    onDismiss = {
+                                        deletedKeys = deletedKeys + alert.key
                                     },
                                 )
                                 if (idx < rows.lastIndex) {
@@ -551,8 +566,52 @@ fun NotificationsScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DismissibleAlertCardRow(
+    alert: InboxEntry,
+    onRead: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.StartToEnd || value == SwipeToDismissBoxValue.EndToStart) {
+                onDismiss()
+                true
+            } else false
+        },
+    )
+
+    SwipeToDismissBox(
+        state = dismissState,
+        backgroundContent = {
+            val color = Color(0xFFEF4444)
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(color, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 20.dp),
+                contentAlignment = if (dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd) {
+                    Alignment.CenterStart
+                } else {
+                    Alignment.CenterEnd
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Delete,
+                    contentDescription = "Delete notification",
+                    tint = Color.White,
+                )
+            }
+        },
+    ) {
+        AlertCardRow(alert = alert, onRead = onRead)
+    }
+}
+
 @Composable
 private fun AlertCardRow(alert: InboxEntry, onRead: () -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
     val category = remember(alert) { alert.resolvedCategory() }
     val style = filterStyle(category)
     val circleIcon = when (category) {
@@ -573,7 +632,10 @@ private fun AlertCardRow(alert: InboxEntry, onRead: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = alert.unread, onClick = onRead)
+            .clickable {
+                expanded = !expanded
+                if (alert.unread) onRead()
+            }
             .padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
@@ -638,7 +700,7 @@ private fun AlertCardRow(alert: InboxEntry, onRead: () -> Unit) {
                         lineHeight = 16.sp,
                     ),
                     color = Color(0xFF475569),
-                    maxLines = 2,
+                    maxLines = if (expanded) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

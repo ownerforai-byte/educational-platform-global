@@ -785,30 +785,6 @@ fun SettingsScreen(
 
             // ── Navigate (replaces the drawer menu) ─────────────────────
             val studyGroups = listOf(
-                "Plan & progress" to listOf(
-                    Triple("Study planner", "Plan the week around your goals", "/planner"),
-                    Triple("My progress", "Completed topics and study activity", "/progress"),
-                    Triple("Certificates", "Your earned certificates", "/certificates"),
-                    Triple("Achievements", "Badges, streaks and milestones", "/achievements"),
-                ),
-                "Learn" to listOf(
-                    Triple("Subjects", "Browse Classes 6 to 12", "/subjects"),
-                    Triple("Exams", "Board and entrance preparation", "/exams"),
-                    Triple("Mock exams", "Timed papers and results", "/mock-exams"),
-                    Triple("Labs", "Virtual experiments and 3D models", "/lab"),
-                    Triple("Mindmaps", "Explore topic and unit maps", "/mindmap"),
-                    Triple("Formula Sheets", "Equations and formulas by subject", "/formulas"),
-                    Triple("Legends & Key Facts", "Key facts and symbols by subject", "/legend"),
-                    Triple("Knowledge", "Subject guides and worked examples", "/knowledge"),
-                    Triple("Study directory", "Browse all study tools by category", "/sitemap-page"),
-                ),
-                "Practice & review" to listOf(
-                    Triple("Practice", "Multiple choice and writing", "/practice"),
-                    Triple("Practice history", "Review previous attempts", "/practice/history"),
-                    Triple("Mistakes", "Revisit missed questions", "/practice/mistakes"),
-                    Triple("Spaced repetition (SRS)", "Review scheduled flashcards", "/srs"),
-                    Triple("Quick revision", "Open your revision list", "/revision"),
-                ),
                 "Personal library" to listOfNotNull(
                     if (isOwner) Triple("Downloads", "Offline packs on this device", "/downloads") else null,
                 ),
@@ -836,15 +812,6 @@ fun SettingsScreen(
 
             if ("Tools" in sections) FirstPassSection(toolsVisit, scroll, true) {
                 GroupCard(Icons.Filled.Menu, RnAccent.teal, "Tools") {
-                    SettingsLink(Icons.Filled.School, RnAccent.sky, "My Notes", "Private notes & ideas") {
-                        onNavigatePath("/my-notes")
-                    }
-                    SettingsLink(Icons.Filled.Star, RnAccent.amber, "Bookmarks", "Revisit saved study material") {
-                        onNavigatePath("/bookmarks")
-                    }
-                    SettingsLink(Icons.Filled.Campaign, RnAccent.sky, "Feedback & Suggestions", "Share thoughts or report an issue") {
-                        onNavigatePath("/feedback")
-                    }
                     SettingsLink(Icons.Filled.Users, RnAccent.emerald, "Support", "Get help, contact us and track tickets") {
                         onNavigatePath("/help")
                     }
