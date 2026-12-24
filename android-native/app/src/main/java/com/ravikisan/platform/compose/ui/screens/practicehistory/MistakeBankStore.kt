@@ -5,6 +5,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.SetOptions
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,6 +59,7 @@ data class StoredMistakeItem(
 object MistakeBankStore {
     private const val PREFS_PREFIX = "rn_mistake_bank_v2_"
     private const val KEY_ITEMS = "items_json"
+    private val cipher by lazy { FieldCipher() }
 
     private val _items = MutableStateFlow<List<StoredMistakeItem>>(emptyList())
     val items: StateFlow<List<StoredMistakeItem>> = _items.asStateFlow()
@@ -237,11 +239,15 @@ object MistakeBankStore {
                 )
             }
         }
-        prefs(context, uid).edit().putString(KEY_ITEMS, arr.toString()).apply()
+        runCatching {
+            val sealed = cipher.seal(arr.toString())
+            prefs(context, uid).edit().putString(KEY_ITEMS, sealed).apply()
+        }
     }
 
     private fun readLocal(context: Context, uid: String): List<StoredMistakeItem> {
-        val raw = prefs(context, uid).getString(KEY_ITEMS, null) ?: return emptyList()
+        val stored = prefs(context, uid).getString(KEY_ITEMS, null) ?: return emptyList()
+        val raw = cipher.openOrLegacyPlaintext(stored) ?: return emptyList()
         return runCatching {
             val arr = Json.parseToJsonElement(raw) as? JsonArray ?: return emptyList()
             arr.mapNotNull { elem ->

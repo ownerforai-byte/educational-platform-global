@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.data.repository
 import android.content.Context
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.api.UserStatePutRequest
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
@@ -20,6 +21,7 @@ import kotlinx.serialization.json.JsonElement
 object UserStateSyncClient {
     private const val PREFS = "rn_user_state_queue"
     private val json = Json { ignoreUnknownKeys = true }
+    private val cipher by lazy { FieldCipher() }
 
     private suspend fun authHeader(session: SessionStore): String? {
         val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver
@@ -42,7 +44,8 @@ object UserStateSyncClient {
         if (context == null) return
         val key = queueKey(session, namespace) ?: return
         runCatching {
-            prefs(context).edit().putString(key, payload.toString()).apply()
+            val sealed = cipher.seal(payload.toString())
+            prefs(context).edit().putString(key, sealed).apply()
         }
     }
 
@@ -67,8 +70,13 @@ object UserStateSyncClient {
         for ((k, v) in pending) {
             if (!k.startsWith(prefix)) continue
             val raw = v as? String ?: continue
+            val plain = if (raw.startsWith("enc:v1:")) {
+                runCatching { cipher.open(raw) }.getOrNull() ?: continue
+            } else {
+                raw
+            }
             val ns = k.removePrefix(prefix)
-            val element = runCatching { json.parseToJsonElement(raw) }.getOrNull() ?: continue
+            val element = runCatching { json.parseToJsonElement(plain) }.getOrNull() ?: continue
             val ok = try {
                 api.putUserState(
                     namespace = ns,

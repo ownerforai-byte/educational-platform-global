@@ -16,6 +16,9 @@ import java.io.File
 class RnApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
+        runCatching {
+            com.ravikisan.platform.compose.core.security.AppCheckInitializer.install(this)
+        }
         com.ravikisan.platform.compose.core.AppServiceCoordinator.registerDefaults(this)
         runCatching { ru.noties.jlatexmath.JLatexMathAndroid.init(this) }
         createNotificationChannels()

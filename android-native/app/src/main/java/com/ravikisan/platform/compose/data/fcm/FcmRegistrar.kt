@@ -11,6 +11,7 @@ import com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ class FcmRegistrar(
     private val prefs by lazy {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
+    private val cipher by lazy { FieldCipher("rn_fcm_aes_gcm_v1") }
 
     /** True when notification permission is already granted (or API < 33). */
     fun areNotificationsPermitted(): Boolean {
@@ -173,11 +175,16 @@ class FcmRegistrar(
     }
 
     private fun saveCachedFcmToken(token: String) {
-        runCatching { prefs.edit().putString(KEY_LAST_FCM_TOKEN, token).apply() }
+        runCatching {
+            val sealed = cipher.seal(token)
+            prefs.edit().putString(KEY_LAST_FCM_TOKEN, sealed).apply()
+        }
     }
 
-    private fun getCachedFcmToken(): String? =
-        runCatching { prefs.getString(KEY_LAST_FCM_TOKEN, null) }.getOrNull()
+    private fun getCachedFcmToken(): String? = runCatching {
+        val raw = prefs.getString(KEY_LAST_FCM_TOKEN, null)
+        cipher.openOrLegacyPlaintext(raw)
+    }.getOrNull()
 
     companion object {
         const val REQUEST_CODE = 9102

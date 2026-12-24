@@ -234,7 +234,11 @@ class MainActivity : ComponentActivity() {
                         Routes.BILLING
                     }
                 }
-                else -> if (navigateTo.startsWith("/")) Routes.webPage(navigateTo, "Notification") else return
+                else -> if (
+                    Regex("^/[A-Za-z0-9/._?&=%#-]*$").matches(navigateTo) &&
+                        !navigateTo.startsWith("//") &&
+                        !navigateTo.contains("..")
+                ) Routes.webPage(navigateTo, "Notification") else return
             }
             PendingRoute.post(target)
         } catch (e: Exception) {
@@ -275,11 +279,10 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         /**
-         * Owner-controlled switch for allowing/blocking screenshots & screen recording.
-         * - `true`: screenshots, screen recording, and recents previews are enabled.
-         * - `false`: sets `FLAG_SECURE` and disables recents previews.
+         * Allow screenshots/recents only in debug builds. Release builds always
+         * enforce `FLAG_SECURE` and disable recents previews.
          */
-        const val ALLOW_SCREEN_CAPTURE: Boolean = true
+        val ALLOW_SCREEN_CAPTURE: Boolean = BuildConfig.DEBUG
 
         /** Extra keys written by [RnFirebaseMessagingService] or FCM background data. */
         const val EXTRA_NAVIGATE_TO: String = "navigateTo"

@@ -15,8 +15,8 @@ object SecurityContract {
     // Auth domain for sign-in endpoints (handled at network layer)
     const val AUTH_DOMAIN: String = "auth.harindrasah.com.np"
 
-    /** Dev applicationId (production `com.ravikisan.platform` arrives at Phase 8 promotion). */
-    const val PACKAGE_ID: String = "com.ravikisan.platform.compose"
+    /** Production applicationId (must match build.gradle.kts defaultConfig.applicationId). */
+    const val PACKAGE_ID: String = "com.ravikisan.platform"
 
     /** Root operator — only this account may run on rooted / emulator release builds. */
     const val OWNER_ROOT_EMAIL: String = "ravikisan1814@gmail.com"

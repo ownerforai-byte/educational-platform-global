@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
+import com.ravikisan.platform.compose.data.db.FieldCipher
 
 /**
  * Shared offline-first + Firebase Firestore sync helper for AI tool histories
@@ -16,16 +17,20 @@ import com.google.firebase.firestore.SetOptions
  */
 object AiToolHistoryStore {
 
+    private val cipher by lazy { FieldCipher() }
+
     private fun currentUid(): String? =
         runCatching { FirebaseAuth.getInstance().currentUser?.uid }
             .getOrNull()
             ?.trim()
             ?.takeIf { it.isNotEmpty() }
 
-    fun readLocal(context: Context, legacyPrefsName: String): String =
-        context.applicationContext
+    fun readLocal(context: Context, legacyPrefsName: String): String {
+        val stored = context.applicationContext
             .getSharedPreferences(legacyPrefsName, Context.MODE_PRIVATE)
-            .getString("entries", "[]") ?: "[]"
+            .getString("entries", "[]")
+        return cipher.openOrLegacyPlaintext(stored) ?: "[]"
+    }
 
     fun writeAndSync(
         context: Context,
@@ -33,11 +38,14 @@ object AiToolHistoryStore {
         legacyPrefsName: String,
         entriesJson: String,
     ) {
-        context.applicationContext
-            .getSharedPreferences(legacyPrefsName, Context.MODE_PRIVATE)
-            .edit()
-            .putString("entries", entriesJson)
-            .apply()
+        runCatching {
+            val sealed = cipher.seal(entriesJson)
+            context.applicationContext
+                .getSharedPreferences(legacyPrefsName, Context.MODE_PRIVATE)
+                .edit()
+                .putString("entries", sealed)
+                .apply()
+        }
 
         val uid = currentUid() ?: return
         runCatching {

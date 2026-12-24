@@ -12,7 +12,27 @@ service cloud.firestore {
     }
 
     match /fcm_tokens/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.token.size() <= 4096;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false; // privileged profile fields (role/plan/quotas) are server-only
+
+      match /ai_tool_history/{toolKey} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['entriesJson', 'updatedAt'])
+          && request.resource.data.entriesJson is string
+          && request.resource.data.entriesJson.size() <= 500000
+          && request.resource.data.updatedAt is int;
+        allow delete: if isOwner(userId);
+      }
     }
 
     match /notification_logs/{logId} {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useFeatureFlag } from "@/lib/feature-flags/useFeatureFlag";
 import { ConfirmDialog } from "@/features/admin/components/ConfirmDialog";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";

@@ -19,9 +19,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -505,15 +503,4 @@ private fun SubjectCard(
             )
         }
     }
-}
-
-/** Hours chip — the web shows it only when the unit carries teaching hours. */
-@Composable
-fun UnitHoursChip(hours: Int?) {
-    if (hours == null) return // web never renders an "hours n/a" chip
-    AssistChip(
-        onClick = {},
-        label = { Text(hours?.let { "$it hours" } ?: "hours n/a") },
-        leadingIcon = { Icon(Icons.Filled.MenuBook, contentDescription = null, Modifier.height(18.dp)) },
-    )
 }

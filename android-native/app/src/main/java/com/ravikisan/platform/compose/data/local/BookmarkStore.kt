@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.data.local
 
 import android.content.Context
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -33,6 +34,7 @@ object BookmarkStore {
     private const val PREFS = "rn_local_bookmarks"
     private const val KEY = "bookmarks"
     private val json = Json { ignoreUnknownKeys = true }
+    private val cipher by lazy { FieldCipher() }
 
     @Volatile
     private var activeUserId: String? = null
@@ -47,7 +49,8 @@ object BookmarkStore {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun read(context: Context): MutableList<LocalBookmark> = try {
-        val raw = prefs(context).getString(scopedKey(), null)
+        val stored = prefs(context).getString(scopedKey(), null)
+        val raw = cipher.openOrLegacyPlaintext(stored)
         if (raw.isNullOrBlank()) mutableListOf()
         else json.decodeFromString(
             kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
@@ -58,15 +61,14 @@ object BookmarkStore {
     }
 
     private fun write(context: Context, items: List<LocalBookmark>) {
-        prefs(context).edit()
-            .putString(
-                scopedKey(),
-                json.encodeToString(
-                    kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
-                    items,
-                ),
-            )
-            .apply()
+        val plain = json.encodeToString(
+            kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
+            items,
+        )
+        runCatching {
+            val sealed = cipher.seal(plain)
+            prefs(context).edit().putString(scopedKey(), sealed).apply()
+        }
     }
 
     /** Newest first. */

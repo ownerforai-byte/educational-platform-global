@@ -2,94 +2,80 @@ package com.ravikisan.platform.compose.data.session
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import com.ravikisan.platform.compose.core.contract.UserDto
-import java.security.KeyStore
+import com.ravikisan.platform.compose.data.db.FieldCipher
 
 /**
- * Encrypted session store — AES-256-GCM via Android Keystore
- * (`EncryptedSharedPreferences`), **no plaintext disk fallback** (SECURITY.md "Data at rest").
- * Caches a single [SharedPreferences] handle process-wide so concurrent calls from
- * Compose/WebView/FCM never race on Android KeyStore IPC, and recovers cleanly if
- * OEM firmware corrupts the keystore alias.
+ * Encrypted session store backed directly by Android Keystore AES-256-GCM ([FieldCipher])
+ * over internal [Context.MODE_PRIVATE] storage — avoids deprecated
+ * `androidx.security:security-crypto` while ensuring tokens and user PII are never
+ * stored in plaintext on disk. Falls back to process-only memory if an OEM Keystore fails.
  */
 class SessionManager(context: Context) : SessionStore {
 
-    private val prefs: SharedPreferences = getOrCreatePrefs(context.applicationContext)
+    private val appContext = context.applicationContext
+    private val cipher = FieldCipher(SESSION_KEY_ALIAS)
+    private val prefs: SharedPreferences = getPrefs(appContext)
 
-    internal fun inboxData(owner: String): String =
-        if (getUser()?.id == owner) prefs.getString("inbox.$owner", null) ?: "[]" else "[]"
+    internal fun inboxData(owner: String): String {
+        if (getUser()?.id != owner) return "[]"
+        return readSealed("inbox.$owner") ?: "[]"
+    }
 
     internal fun saveInbox(owner: String, data: String) {
-        if (getUser()?.id == owner) prefs.edit().putString("inbox.$owner", data).apply()
+        if (getUser()?.id == owner) writeSealed("inbox.$owner", data)
     }
 
     override fun getAccessToken(): String? =
-        runCatching { prefs.getString(KEY_ACCESS_TOKEN, null)?.takeIf { it.isNotBlank() } }.getOrNull()
+        readSealed(KEY_ACCESS_TOKEN)?.takeIf { it.isNotBlank() }
 
     override fun setAccessToken(token: String) {
-        runCatching { prefs.edit().putString(KEY_ACCESS_TOKEN, token).apply() }
+        writeSealed(KEY_ACCESS_TOKEN, token)
     }
 
     override fun getUser(): UserDto? =
-        runCatching { SessionCodec.decodeUser(prefs.getString(KEY_USER, null)) }.getOrNull()
+        runCatching { SessionCodec.decodeUser(readSealed(KEY_USER)) }.getOrNull()
 
     override fun setUser(user: UserDto) {
-        runCatching { prefs.edit().putString(KEY_USER, SessionCodec.encodeUser(user)).apply() }
+        writeSealed(KEY_USER, SessionCodec.encodeUser(user))
     }
 
     override val isSignedIn: Boolean
         get() = getAccessToken() != null
 
-    /** Sign-out: wipes token + user (Room cache wipe is handled by the sync layer). */
+    /** Sign-out: wipes token + user + sealed inbox. */
     override fun clear() {
         runCatching { prefs.edit().clear().apply() }
+        runCatching { memoryFallback.edit().clear().apply() }
+    }
+
+    private fun readSealed(key: String): String? {
+        val raw = runCatching { prefs.getString(key, null) }.getOrNull()
+        if (raw != null && cipher.isEncrypted(raw)) {
+            return runCatching { cipher.open(raw) }.getOrNull()
+        }
+        return memoryFallback.getString(key, null)
+    }
+
+    private fun writeSealed(key: String, value: String) {
+        val sealed = runCatching { cipher.seal(value) }.getOrNull()
+        if (sealed != null) {
+            prefs.edit().putString(key, sealed).apply()
+        } else {
+            // Never fall back to plaintext disk storage when Keystore is unavailable.
+            memoryFallback.edit().putString(key, value).apply()
+        }
     }
 
     private companion object {
-        const val PREFS_NAME = "rn_secure_session"
-        const val MASTER_KEY_ALIAS = "_androidx_security_master_key_"
+        const val PREFS_NAME = "rn_session_gcm_v1"
+        const val SESSION_KEY_ALIAS = "rn_session_aes_gcm_v2"
         const val KEY_ACCESS_TOKEN = "access_token"
         const val KEY_USER = "user_json"
-        val LOCK = Any()
+        val memoryFallback = InMemorySharedPreferences()
 
-        @Volatile
-        private var cachedPrefs: SharedPreferences? = null
-
-        fun getOrCreatePrefs(appContext: Context): SharedPreferences {
-            cachedPrefs?.let { return it }
-            return synchronized(LOCK) {
-                cachedPrefs ?: createEncryptedPrefs(appContext).also { cachedPrefs = it }
-            }
-        }
-
-        private fun createEncryptedPrefs(appContext: Context): SharedPreferences {
-            fun build(): SharedPreferences {
-                val masterKey = MasterKey.Builder(appContext)
-                    .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                    .build()
-                return EncryptedSharedPreferences.create(
-                    appContext,
-                    PREFS_NAME,
-                    masterKey,
-                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-                )
-            }
-            return try {
-                build()
-            } catch (_: Exception) {
-                runCatching { appContext.deleteSharedPreferences(PREFS_NAME) }
-                runCatching {
-                    val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-                    if (ks.containsAlias(MASTER_KEY_ALIAS)) {
-                        ks.deleteEntry(MASTER_KEY_ALIAS)
-                    }
-                }
-                runCatching { build() }.getOrElse { InMemorySharedPreferences() }
-            }
-        }
+        fun getPrefs(appContext: Context): SharedPreferences =
+            appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
 }
 
@@ -158,10 +144,11 @@ private class InMemorySharedPreferences : SharedPreferences {
                         changed.add(k)
                     }
                 }
+                pending.clear()
+                clearAll = false
             }
-            val snapshot = synchronized(listeners) { listeners.toList() }
             for (k in changed) {
-                for (l in snapshot) l.onSharedPreferenceChanged(this@InMemorySharedPreferences, k)
+                listeners.forEach { it.onSharedPreferenceChanged(this@InMemorySharedPreferences, k) }
             }
         }
     }

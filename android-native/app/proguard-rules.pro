@@ -5,9 +5,15 @@
 -keep class com.google.android.play.core.integrity.** { *; }
 
 # Remove logging in release (security hardening)
--assumenosideeffects class timber.log.Timber { 
-    public static void d(...); 
-    public static void v(...); 
+-assumenosideeffects class timber.log.Timber {
+    public static void d(...);
+    public static void v(...);
+}
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
 }
 
 # Prevent reflection-based attacks on sensitive classes

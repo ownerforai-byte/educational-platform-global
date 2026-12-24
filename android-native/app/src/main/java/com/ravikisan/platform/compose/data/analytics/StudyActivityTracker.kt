@@ -7,6 +7,7 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.SetOptions
 import com.ravikisan.platform.compose.core.logic.ProgressEntryLite
 import com.ravikisan.platform.compose.core.logic.QuizRowLite
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -63,6 +64,7 @@ object StudyActivityTracker {
     private const val PREFS_PREFIX = "rn_study_activity_v1_"
     private const val KEY_DAYS_JSON = "days_json"
     private const val KEY_LONGEST_MIN = "longest_min"
+    private val cipher by lazy { FieldCipher() }
 
     private val _days = MutableStateFlow<Map<String, DailyActivityRecord>>(emptyMap())
     val days: StateFlow<Map<String, DailyActivityRecord>> = _days.asStateFlow()
@@ -263,10 +265,13 @@ object StudyActivityTracker {
                 )
             }
         }
-        prefs(context, uid).edit()
-            .putString(KEY_DAYS_JSON, obj.toString())
-            .putInt(KEY_LONGEST_MIN, longestMin)
-            .apply()
+        runCatching {
+            val sealed = cipher.seal(obj.toString())
+            prefs(context, uid).edit()
+                .putString(KEY_DAYS_JSON, sealed)
+                .putInt(KEY_LONGEST_MIN, longestMin)
+                .apply()
+        }
     }
 
     private fun readLocal(
@@ -274,7 +279,8 @@ object StudyActivityTracker {
         uid: String,
     ): Pair<Map<String, DailyActivityRecord>, Int> {
         val sp = prefs(context, uid)
-        val raw = sp.getString(KEY_DAYS_JSON, null) ?: return emptyMap<String, DailyActivityRecord>() to sp.getInt(KEY_LONGEST_MIN, 0)
+        val stored = sp.getString(KEY_DAYS_JSON, null) ?: return emptyMap<String, DailyActivityRecord>() to sp.getInt(KEY_LONGEST_MIN, 0)
+        val raw = cipher.openOrLegacyPlaintext(stored) ?: return emptyMap<String, DailyActivityRecord>() to sp.getInt(KEY_LONGEST_MIN, 0)
         val map = runCatching {
             val root = Json.parseToJsonElement(raw).jsonObject
             root.mapValues { (date, elem) ->

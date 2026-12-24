@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.data.local
 
 import android.content.Context
+import com.ravikisan.platform.compose.data.db.FieldCipher
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.Instant
@@ -37,6 +38,7 @@ object JournalStore {
     private const val MAX_BODY = 40_000
     private const val MAX_ENTRIES = 2000
     private val json = Json { ignoreUnknownKeys = true }
+    private val cipher by lazy { FieldCipher() }
     private val serializer = kotlinx.serialization.builtins.ListSerializer(JournalEntry.serializer())
 
     @Volatile
@@ -52,7 +54,8 @@ object JournalStore {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun read(context: Context): List<JournalEntry> = try {
-        val raw = prefs(context).getString(scopedKey(), null)
+        val stored = prefs(context).getString(scopedKey(), null)
+        val raw = cipher.openOrLegacyPlaintext(stored)
         if (raw.isNullOrBlank()) emptyList()
         else normalize(json.decodeFromString(serializer, raw))
     } catch (_: Exception) {
@@ -60,7 +63,11 @@ object JournalStore {
     }
 
     private fun write(context: Context, items: List<JournalEntry>) {
-        prefs(context).edit().putString(scopedKey(), json.encodeToString(serializer, normalize(items))).apply()
+        val plain = json.encodeToString(serializer, normalize(items))
+        runCatching {
+            val sealed = cipher.seal(plain)
+            prefs(context).edit().putString(scopedKey(), sealed).apply()
+        }
     }
 
     /** Newest updated first, one row per id, bodies bounded. */

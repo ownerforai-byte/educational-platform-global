@@ -2,8 +2,6 @@ package com.ravikisan.platform.compose.core.theme
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -85,9 +83,6 @@ class ThemePreference(context: Context) {
             synchronized(LOCK) {
                 if (!initialized) {
                     val saved = prefs.getString(THEME_MODE_KEY, null)
-                        ?: migrateFromLegacyEncryptedPrefs(appContext)?.also { migrated ->
-                            prefs.edit().putString(THEME_MODE_KEY, migrated).apply()
-                        }
                     _themeModeFlow.value = ThemeMode.from(saved)
                     _themesEnabledFlow.value = prefs.getBoolean(THEMES_ENABLED_KEY, true)
                     reducedMotion.value = prefs.getBoolean(REDUCED_MOTION_KEY, false)
@@ -97,20 +92,6 @@ class ThemePreference(context: Context) {
             }
         }
     }
-
-    private fun migrateFromLegacyEncryptedPrefs(ctx: Context): String? = runCatching {
-        val masterKey = MasterKey.Builder(ctx)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-        val legacy = EncryptedSharedPreferences.create(
-            ctx,
-            LEGACY_PREFS_NAME,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
-        legacy.getString(THEME_MODE_KEY, null)
-    }.getOrNull()
 
     fun getThemeMode(): ThemeMode =
         ThemeMode.from(prefs.getString(THEME_MODE_KEY, null))

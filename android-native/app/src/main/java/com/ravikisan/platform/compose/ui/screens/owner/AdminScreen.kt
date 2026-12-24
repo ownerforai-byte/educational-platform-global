@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.owner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -145,10 +145,24 @@ private fun FlagRow(flag: FeatureFlagDto, busy: Boolean, viewModel: AdminFlagsVi
         if (flag.description.isNotBlank()) {
             Text(flag.description, style = MaterialTheme.typography.bodySmall)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { viewModel.kill(flag) }, enabled = !busy && flag.enabled) { Text("Kill switch") }
             TextButton(onClick = { viewModel.delete(flag) }, enabled = !busy) { Text("Delete") }
-            AssistChip(onClick = {}, label = { Text(if (flag.enabled) "enabled" else "disabled") })
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(
+                        if (flag.enabled) MaterialTheme.colorScheme.primaryContainer
+                        else MaterialTheme.colorScheme.surfaceVariant,
+                    )
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    if (flag.enabled) "enabled" else "disabled",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (flag.enabled) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
