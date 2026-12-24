@@ -411,6 +411,36 @@ fun AiPracticalAssistantScreen(
                                                     title = prevPrompt,
                                                     content = msg.text,
                                                 )
+                                                // Mirror the saved turn into the shared
+                                                // rn_practical_assistant_history bucket so it
+                                                // also appears in Saved AI Responses screen.
+                                                runCatching {
+                                                    val entry = JSONObject().apply {
+                                                        put("id", "${System.currentTimeMillis()}_${msg.text.hashCode()}")
+                                                        put("prompt", prevPrompt)
+                                                        put("answer", msg.text)
+                                                        put("subject", "${msg.grade} ${msg.subject}")
+                                                        put("createdAt", System.currentTimeMillis())
+                                                    }
+                                                    val existing = AiToolHistoryStore.readLocal(context, PRACTICAL_PREFS)
+                                                    val arr = try {
+                                                        JSONArray(existing)
+                                                    } catch (_: Exception) {
+                                                        JSONArray()
+                                                    }
+                                                    val updated = JSONArray()
+                                                    updated.put(entry)
+                                                    for (i in 0 until arr.length() && updated.length() < 100) {
+                                                        updated.put(arr.get(i))
+                                                    }
+                                                    AiToolHistoryStore.writeAndSync(
+                                                        context = context,
+                                                        toolKey = PRACTICAL_TOOL_KEY,
+                                                        legacyPrefsName = PRACTICAL_PREFS,
+                                                        entriesJson = updated.toString(),
+                                                    )
+                                                }
+                                                context.showEditFeedback("Saved to AI Responses")
                                                 context.showEditFeedback("Saved to AI Responses")
                                             },
                                     )

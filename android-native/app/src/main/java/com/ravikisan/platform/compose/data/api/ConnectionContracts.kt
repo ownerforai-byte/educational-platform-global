@@ -9,6 +9,9 @@ data class ConnectionList(val code: String, val items: List<Connection>)
 data class Connection(
     val id: String, val title: String, val state: String, val ticket: Boolean,
     val incoming: Boolean, val updated: Long, val started: Boolean, val student: String,
+    val number: Int = 0,
+    val category: String = "Other",
+    val priority: String = "Medium",
 )
 
 @Serializable

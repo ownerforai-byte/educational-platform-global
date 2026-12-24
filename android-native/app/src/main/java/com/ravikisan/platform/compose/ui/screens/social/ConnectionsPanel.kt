@@ -24,7 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
@@ -59,7 +61,7 @@ else throw ConnectionError(code())
 
 @Composable
 fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute: (String) -> Unit) {
-    var tab by rememberSaveable { mutableStateOf("Help") }
+    var tab by rememberSaveable { mutableStateOf("Overview") }
     var pendingTab by remember { mutableStateOf<String?>(null) }
     var hasDraft by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -68,7 +70,7 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
         if (busy || next == tab) return
         if (tab == "Contact us" && hasDraft) pendingTab = next else tab = next
     }
-    BackHandler(enabled = tab != "Help") { choose("Help") }
+    BackHandler(enabled = tab != "Overview") { choose("Overview") }
     pendingTab?.let { next ->
         DiscardChangesDialog({ pendingTab = null }) {
             hasDraft = false
@@ -79,16 +81,40 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
     }
     Column(Modifier.fillMaxSize()) {
         Text("Help & Support", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        val tabs = listOf("Help", "Contact us", "My tickets")
-        TabRow(tabs.indexOf(tab)) {
+        // Existing tabs stay; Overview / Progress / Saved / More are added alongside.
+        val tabs = listOf("Overview", "Help", "Contact us", "My tickets", "Progress", "Saved", "More")
+        ScrollableTabRow(
+            selectedTabIndex = tabs.indexOf(tab).coerceAtLeast(0),
+            edgePadding = 12.dp,
+            divider = {},
+        ) {
             tabs.forEach { title ->
-                Tab(tab == title, { choose(title) }, text = { Text(title) })
+                Tab(
+                    selected = tab == title,
+                    onClick = { choose(title) },
+                    text = {
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (tab == title) FontWeight.Bold else FontWeight.Medium,
+                        )
+                    },
+                )
             }
         }
-        if (tab == "Help") HelpCenterScreen(onNavigateRoute = onNavigateRoute)
-        else {
-            ConnectionsPanel(tab, onSignIn, openPath, { tab = it },
-                onTicketState = { dirty, sending -> hasDraft = dirty; busy = sending })
+        when (tab) {
+            "Overview" -> SupportOverviewTab(
+                onNavigateRoute = onNavigateRoute,
+                onOpenTickets = { choose("My tickets") },
+            )
+            "Help" -> HelpCenterScreen(onNavigateRoute = onNavigateRoute)
+            "Progress" -> SupportProgressTab(onNavigateRoute = onNavigateRoute)
+            "Saved" -> SupportSavedTab(onNavigateRoute = onNavigateRoute)
+            "More" -> SupportMoreTab(onNavigateRoute = onNavigateRoute)
+            else -> {
+                ConnectionsPanel(tab, onSignIn, openPath, { tab = it },
+                    onTicketState = { dirty, sending -> hasDraft = dirty; busy = sending })
+            }
         }
     }
 }
@@ -167,6 +193,17 @@ private fun ConnectionsContent(
         scope.launch {
             try {
                 attempt(submission = true) {
+                    // A delete on an open ticket must close it first: the server
+                    // only accepts delete once the thread is closed.
+                    if (action.action == "delete" && action.id != null) {
+                        val open = list?.items?.firstOrNull { it.id == action.id }?.state != "closed"
+                        if (open) {
+                            model.api.changeConnection(
+                                model.auth(account),
+                                ConnectionAction("close", action.id),
+                            ).requireResult()
+                        }
+                    }
                     val result = model.api.changeConnection(model.auth(account), action).requireResult()
                     done()
                     if (result.forwarded == false) context.showEditFeedback("Saved in My tickets. Email delivery failed.")
@@ -176,6 +213,11 @@ private fun ConnectionsContent(
                             if (result.forwarded != false) context.showEditFeedback("Ticket submitted")
                             select("My tickets")
                             open(result.id)
+                        }
+                        "delete" -> {
+                            context.showEditFeedback("Ticket deleted")
+                            open(null)
+                            refresh++
                         }
                         "block", "close" -> open(null)
                         else -> refresh++
@@ -447,32 +489,40 @@ private fun ConnectionsContent(
                     }
                 }
                 items(filtered, key = { it.id }) { entry ->
-                    OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                                        if (entry.ticket) Icon(Icons.Default.Help, null)
-                                        else Text(entry.title.take(1).uppercase(), fontWeight = FontWeight.Bold)
+                    if (entry.ticket) {
+                        TicketRow(
+                            entry = entry,
+                            busy = sending,
+                            onView = { open(entry.id) },
+                            onClose = { confirm = ConnectionAction("close", entry.id) },
+                            onDelete = { confirm = ConnectionAction("delete", entry.id) },
+                        )
+                    } else {
+                        OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+                            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                                        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                                            Text(entry.title.take(1).uppercase(), fontWeight = FontWeight.Bold)
+                                        }
                                     }
+                                    Text(entry.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 }
-                                Text(entry.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            }
-                            Text(when {
-                                entry.ticket -> listOf(entry.student, entry.state, stamp(entry.updated)).filter { it.isNotBlank() }.joinToString(" · ")
-                                entry.state == "pending" -> if (entry.incoming) "Friend request" else "Request sent"
-                                entry.started -> "Last message · " + stamp(entry.updated)
-                                else -> "Ready to study together"
-                            }, style = MaterialTheme.typography.bodySmall)
-                            Row {
-                                if (entry.state == "pending") {
-                                    if (entry.incoming) TextButton(onClick = { change(ConnectionAction("accept", entry.id)) }) { Text("Accept") }
-                                    TextButton(onClick = { change(ConnectionAction("decline", entry.id)) }) { Text(if (entry.incoming) "Decline" else "Cancel") }
-                                    if (entry.incoming) TextButton(onClick = { confirm = ConnectionAction("block", entry.id) }) { Text("Block") }
-                                } else TextButton(onClick = {
-                                    if (!tickets) select("Chats")
-                                    open(entry.id)
-                                }) { Text(if (tickets) "View ticket" else "Message") }
+                                Text(when {
+                                    entry.state == "pending" -> if (entry.incoming) "Friend request" else "Request sent"
+                                    entry.started -> "Last message · " + stamp(entry.updated)
+                                    else -> "Ready to study together"
+                                }, style = MaterialTheme.typography.bodySmall)
+                                Row {
+                                    if (entry.state == "pending") {
+                                        if (entry.incoming) TextButton(onClick = { change(ConnectionAction("accept", entry.id)) }) { Text("Accept") }
+                                        TextButton(onClick = { change(ConnectionAction("decline", entry.id)) }) { Text(if (entry.incoming) "Decline" else "Cancel") }
+                                        if (entry.incoming) TextButton(onClick = { confirm = ConnectionAction("block", entry.id) }) { Text("Block") }
+                                    } else TextButton(onClick = {
+                                        if (!tickets) select("Chats")
+                                        open(entry.id)
+                                    }) { Text("Message") }
+                                }
                             }
                         }
                     }
@@ -481,15 +531,60 @@ private fun ConnectionsContent(
         }
     }
     confirm?.let { action ->
-        AlertDialog(onDismissRequest = { confirm = null },
-            title = { Text(if (action.action == "block") "Block this student?" else "Close this ticket?") },
-            text = { Text(if (action.action == "block") "Neither of you will be able to message or invite the other again." else "You can still read the conversation after closing it.") },
-            confirmButton = { TextButton(onClick = { confirm = null; change(action) }) { Text("Confirm") } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } })
+        val deleting = action.action == "delete"
+        val blocking = action.action == "block"
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            icon = {
+                Icon(
+                    when {
+                        deleting -> Icons.Filled.DeleteOutline
+                        blocking -> Icons.Filled.Block
+                        else -> Icons.Filled.Lock
+                    },
+                    contentDescription = null,
+                )
+            },
+            title = {
+                Text(
+                    when {
+                        deleting -> "Delete ticket?"
+                        blocking -> "Block this student?"
+                        else -> "Close this ticket?"
+                    }
+                )
+            },
+            text = {
+                Text(
+                    when {
+                        deleting ->
+                            "This closes the ticket and then permanently removes it, " +
+                                "including every reply and the attachments sent to support. " +
+                                "This cannot be undone."
+                        blocking ->
+                            "Neither of you will be able to message or invite the other again."
+                        else ->
+                            "You can still read the conversation after closing it, " +
+                                "and you can delete it later."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { confirm = null; change(action) },
+                    colors = if (deleting) {
+                        ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                    } else {
+                        ButtonDefaults.textButtonColors()
+                    },
+                ) { Text(if (deleting) "Delete" else "Confirm") }
+            },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } },
+        )
     }
 }
 
-private fun stamp(time: Long) = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(time))
+internal fun stamp(time: Long) = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(time))
 
 @Composable
 private fun ColumnScope.ChatPane(
@@ -502,10 +597,43 @@ private fun ColumnScope.ChatPane(
     val leave = { if (!busy) { if (draft.isBlank()) back() else discard = true } }
     BackHandler { leave() }
     if (discard) DiscardChangesDialog({ discard = false }, back)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-        Text(room.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 2)
-        if (thread?.state != "closed") TextButton(onClick = confirm) { Text(if (room.ticket) "Close" else "Block") }
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        IconButton(onClick = leave, enabled = !busy) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                room.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (room.ticket) {
+                val closed = thread?.state == "closed"
+                Text(
+                    buildString {
+                        if (room.number > 0) append("#${room.number} · ")
+                        append(if (closed) "Closed" else "Open")
+                    },
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (closed) Color(0xFF6D28D9) else Color(0xFF0B7F54),
+                )
+            }
+        }
+        if (thread?.state != "closed") {
+            IconButton(onClick = confirm, enabled = !busy) {
+                Icon(
+                    if (room.ticket) Icons.Filled.Lock else Icons.Filled.Block,
+                    contentDescription = if (room.ticket) "Close ticket" else "Block student",
+                )
+            }
+        }
     }
     if (thread == null) {
         LinearProgressIndicator(Modifier.fillMaxWidth())

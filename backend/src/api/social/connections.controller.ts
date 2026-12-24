@@ -1,4 +1,4 @@
-import { allocateQueueNumber, forwardTicket } from "../../services/support-mail.js";
+import { allocateQueueNumber, forwardTicket, forwardTicketEvent } from "../../services/support-mail.js";
 import { createHash, randomBytes } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
@@ -25,6 +25,7 @@ const command = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("send"), id, text, challenge: z.boolean().default(false) }),
   z.object({ action: z.literal("close"), id }),
+  z.object({ action: z.literal("delete"), id }),
 ]);
 type Room = {
   members: string[]; names: string[]; state: "pending" | "friends" | "blocked" | "open" | "closed";
@@ -65,7 +66,10 @@ router.get("/", asyncHandler(async (req, res) => {
     const first = r.members[0] === user.id;
     return { id, title: r.ticket ? r.title : r.names[first ? 1 : 0], state: r.state,
       ticket: r.ticket, incoming: !first, updated: r.updated, started: !!r.revision,
-      student: r.ticket && !first ? r.names[0] : "" };
+      student: r.ticket && !first ? r.names[0] : "",
+      number: r.ticket ? r.number ?? 0 : 0,
+      category: r.ticket ? r.category ?? "Other" : "",
+      priority: r.ticket ? r.priority ?? "Medium" : "" };
   }).sort((a, b) => b.updated - a.updated);
   res.json({ code, items });
 }));
@@ -139,6 +143,16 @@ router.post("/", (req, res, next) => {
     if (cmd.action === "close") {
       if (!room.ticket) return res.sendStatus(400);
       batch.update(ref, { state: "closed", updated }, condition);
+    } else if (cmd.action === "delete") {
+      // Learner-initiated ticket removal. Only the ticket author may delete, and
+      // only once the thread is closed — an open ticket stays for the owner queue.
+      if (!room.ticket || room.members[0] !== user.id) return res.sendStatus(400);
+      batch.delete(ref, condition);
+      if (room.revision) await r2Delete(room.revision.path).catch(() => {});
+      const pages = await ref.collection("pages").get().catch(() => null);
+      for (const page of pages?.docs ?? []) {
+        await r2Delete((page.data() as Revision).path).catch(() => {});
+      }
     } else {
       let page: Page = room.revision ? await readPage(room.revision) : { messages: [] };
       if (room.revision && page.messages.length >= 50) {
@@ -162,9 +176,17 @@ router.post("/", (req, res, next) => {
     throw error;
   }
   if (obsolete) await r2Delete(obsolete.path).catch(() => {});
+  const student = room.ticket && room.members[0] === user.id;
+  // Lifecycle events (close / delete) get the same complete record as a new
+  // ticket. Close/delete carry no message body; the template renders that.
+  if (student && (cmd.action === "close" || cmd.action === "delete")) {
+    const event = cmd.action === "close" ? "closed" : "deleted";
+    const forwarded = await forwardTicketEvent(event, room, ref.id, user, "").catch(() => false);
+    if (!forwarded) console.warn("[support] Ticket mail delivery failed", ref.id, event);
+  }
   // Only committed learner support messages belong in the owner inbox.
-  if (room.ticket && room.members[0] === user.id && (fresh || cmd.action === "send")) {
-    const forwarded = await forwardTicket(room, ref.id, user, cmd.text,
+  if (student && (fresh || cmd.action === "send")) {
+    const forwarded = await forwardTicketEvent(fresh ? "created" : "replied", room, ref.id, user, cmd.text,
       fresh ? cmd.details : undefined, fresh ? cmd.image : undefined).catch(() => false);
     if (!forwarded) console.warn("[support] Saved ticket, mail delivery failed", ref.id);
     return res.json({ id: ref.id, forwarded });

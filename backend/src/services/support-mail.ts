@@ -1,4 +1,5 @@
 import { getFirestore } from "../storage/firebase-admin.js";
+import { renderTicketEmail, type TicketEvent } from "./ticket-mail-template.js";
 import { sendMail } from "../utils/mailer.js";
 
 export const OWNER_INBOX = "ravikisan1814@gmail.com";
@@ -37,25 +38,40 @@ export async function allocateQueueNumber(queue: "feedback" | "support" = "feedb
   }
 }
 
-export async function forwardTicket(
-  ticket: { title: string; number?: number; category?: string; priority?: string },
-  id: string, user: { id: string; email: string }, message: string,
+type TicketRoom = { title: string; number?: number; category?: string; priority?: string; state?: string };
+
+/**
+ * Sends ONE ticket event to the owner inbox through the shared template, so
+ * created/replied/closed/deleted all arrive in the same complete format.
+ */
+export async function forwardTicketEvent(
+  event: TicketEvent,
+  ticket: TicketRoom,
+  id: string, user: { id: string; email: string; fullName?: string | null }, message: string,
   details?: string, image?: string,
 ): Promise<boolean> {
-  const number = ticket.number ?? id;
-  const title = ticket.title.replace(/[\r\n]+/g, " ");
-  const text = [
-    "Type: support", `Queue number: ${number}`, `Category: ${ticket.category ?? "Other"}`,
-    `Priority: ${ticket.priority ?? "Medium"}`, `Subject: ${title}`, `Account: ${user.id}`, `Email: ${user.email}`,
-    ...(details ? ["Device & app version: " + details] : []), "", message,
-  ].join("\n");
-  const result = await sendMail({
-    to: OWNER_INBOX,
-    subject: `Support #${number}: ${title}`,
-    text, html: `<pre>${escapeHtml(text)}</pre>`,
-    attachments: image ? [{
-      contentType: "image/jpeg", filename: "support.jpg", content: Buffer.from(image, "base64"),
-    }] : undefined,
+  const fullName = user.fullName?.trim().slice(0, 60);
+  const { subject, text, html, attachments } = renderTicketEmail({
+    event,
+    ticket: {
+      title: ticket.title,
+      number: typeof ticket.number === "number" ? ticket.number : undefined,
+      category: ticket.category,
+      priority: ticket.priority,
+      state: ticket.state,
+    },
+    id,
+    user: { id: user.id, email: user.email, ...(fullName ? { fullName } : {}) },
+    message, details, image,
   });
+  const result = await sendMail({ to: OWNER_INBOX, subject, text, html, attachments });
   return result.sent;
+}
+
+export async function forwardTicket(
+  ticket: TicketRoom,
+  id: string, user: { id: string; email: string; fullName?: string | null }, message: string,
+  details?: string, image?: string,
+): Promise<boolean> {
+  return forwardTicketEvent("created", ticket, id, user, message, details, image);
 }
