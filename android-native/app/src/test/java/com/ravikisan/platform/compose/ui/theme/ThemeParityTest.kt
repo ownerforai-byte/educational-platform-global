@@ -165,7 +165,7 @@ class ThemeParityTest {
         assertTrue(lightMix.isHeroVibrant)
         assertFalse(lightMix.isDarkCanvas)
         assertEquals(Color.White, lightMix.cardFill)
-        assertEquals(Color.White, lightMix.colorScheme.background)
+        assertEquals(Color(0xFFF4F6FB), lightMix.colorScheme.background)
         assertEquals(Color.White, midMix.cardFill)
         assertEquals(Color.White, midMix.colorScheme.surface)
         assertTrue(lightMix.ambientBlobs.isEmpty())
