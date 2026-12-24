@@ -430,8 +430,10 @@ fun AiPracticalAssistantScreen(
                                                     }
                                                     val updated = JSONArray()
                                                     updated.put(entry)
-                                                    for (i in 0 until arr.length() && updated.length() < 100) {
+                                                    var i = 0
+                                                    while (i < arr.length() && updated.length() < 100) {
                                                         updated.put(arr.get(i))
+                                                        i++
                                                     }
                                                     AiToolHistoryStore.writeAndSync(
                                                         context = context,
@@ -440,7 +442,6 @@ fun AiPracticalAssistantScreen(
                                                         entriesJson = updated.toString(),
                                                     )
                                                 }
-                                                context.showEditFeedback("Saved to AI Responses")
                                                 context.showEditFeedback("Saved to AI Responses")
                                             },
                                     )

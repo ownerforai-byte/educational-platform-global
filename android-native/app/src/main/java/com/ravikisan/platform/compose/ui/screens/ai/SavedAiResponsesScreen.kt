@@ -264,6 +264,13 @@ fun SavedAiResponsesScreen(onBack: () -> Unit) {
         }
     }
 
+    val grouped = remember(filtered) {
+        filtered.groupBy { it.tool }.toList().sortedWith(
+            compareByDescending<Pair<String, List<SavedAiResponse>>> { it.second.size }
+                .thenBy { it.first.lowercase() },
+        )
+    }
+
     Column(
         Modifier
             .fillMaxSize()
@@ -387,7 +394,31 @@ fun SavedAiResponsesScreen(onBack: () -> Unit) {
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(filtered, key = { "${it.sourceKey}_${it.id}" }) { entry ->
+                grouped.forEach { (tool, entries) ->
+                    item(key = "header_$tool") {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(top = 6.dp, bottom = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                tool,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                "${entries.size}",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    items(entries, key = { "${it.sourceKey}_${it.id}" }) { entry ->
                     val expanded = expandedId == entry.id
                     Surface(
                         shape = RoundedCornerShape(16.dp),
@@ -481,6 +512,7 @@ fun SavedAiResponsesScreen(onBack: () -> Unit) {
                                 }
                             }
                         }
+                    }
                     }
                 }
             }

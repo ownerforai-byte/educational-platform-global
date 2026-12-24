@@ -91,7 +91,7 @@ class GoogleSignInManager @Inject constructor(
      * the shared web client (`client_type: 3`).
      */
     fun shouldPreferFirebaseWebOAuth(): Boolean =
-        BuildConfig.DEBUG || webClientId.isBlank() || !isGooglePlayServicesAvailable()
+        webClientId.isBlank() || !isGooglePlayServicesAvailable()
 
     /**
      * Tier 1: Jetpack Credential Manager Google Sign-In sheet.
