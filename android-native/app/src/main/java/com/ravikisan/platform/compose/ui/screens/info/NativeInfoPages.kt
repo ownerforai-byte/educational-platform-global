@@ -71,7 +71,7 @@ object NativeInfoPages {
                 ),
             ),
             InfoBlock.Card(
-                title = "Veer learning assistance",
+                title = "Verner learning assistance",
                 paragraphs = listOf(
                     "Ask focused questions and explore explanations while checking the " +
                         "reasoning against trusted material.",
@@ -161,7 +161,7 @@ object NativeInfoPages {
             InfoBlock.Step(
                 5,
                 "Attempt before asking",
-                "Try a question without the answer open. If you need Veer, include your " +
+                "Try a question without the answer open. If you need Verner, include your " +
                     "attempt and ask about the exact step that is unclear. Check the response " +
                     "against your material.",
             ),
@@ -175,7 +175,7 @@ object NativeInfoPages {
                 title = "Plans and sparks are different",
                 paragraphs = listOf(
                     "Your plan determines which sections you can enter. AI sparks cover " +
-                        "supported Veer activity. Content sparks apply to supported note and " +
+                        "supported Verner activity. Content sparks apply to supported note and " +
                         "past-question unlocks. One balance does not replace the other.",
                     "Read the current unlock prompt before proceeding, and check your account " +
                         "for current allowances. Plans are explained in the app.",

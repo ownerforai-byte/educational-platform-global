@@ -61,7 +61,7 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /** `DUAL_SPARK_SUMMARY` — frontend/lib/spark-metering.ts, verbatim. */
 const val DUAL_SPARK_SUMMARY =
-    "Two separate meters: AI sparks for Veer and AI tools; content sparks for note and PYQ unlocks. They never mix."
+    "Two separate meters: AI sparks for Verner and AI tools; content sparks for note and PYQ unlocks. They never mix."
 
 /** Everything the plan strip renders (website AiPlanStrip state). */
 data class SparkStripState(
@@ -212,7 +212,7 @@ fun AiPlanStrip(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            if (state.metered) "${state.remaining} of ${state.limit} Veer messages left today · resets at midnight UTC"
+                            if (state.metered) "${state.remaining} of ${state.limit} Verner messages left today · resets at midnight UTC"
                             else "Unlimited AI sparks",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -229,7 +229,7 @@ fun AiPlanStrip(
     }
 }
 
-/** Website `ai-status-dot.tsx`: emerald pulsing "Veer online", amber "Checking…", muted "Offline". */
+/** Website `ai-status-dot.tsx`: emerald pulsing "Verner online", amber "Checking…", muted "Offline". */
 @Composable
 fun AiStatusDot(
     online: Boolean?,
@@ -262,7 +262,7 @@ fun AiStatusDot(
         false -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
     }
     val label = when (online) {
-        true -> "Veer online"
+        true -> "Verner online"
         null -> "Checking…"
         false -> "Offline"
     }
@@ -340,7 +340,7 @@ fun AiToolShellHeader(
 
 /** `AiLoadingState` — shared spinner copy (ai-surface-states.tsx). */
 @Composable
-fun AiLoadingState(label: String = "Asking Veer…", modifier: Modifier = Modifier) {
+fun AiLoadingState(label: String = "Asking Verner…", modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()

@@ -28,6 +28,15 @@ data class LocalBookmark(
     val href: String = "",
     val kind: String = "other",
     val savedAt: String = "",
+    val folderId: String? = null,
+)
+
+@Serializable
+data class BookmarkFolder(
+    val id: String,
+    val name: String,
+    val icon: String = "📚",
+    val createdAt: String = "",
 )
 
 object BookmarkStore {
@@ -44,6 +53,7 @@ object BookmarkStore {
     }
 
     private fun scopedKey(): String = activeUserId?.let { "$KEY:u:$it" } ?: "$KEY:guest"
+    private fun folderKey(): String = activeUserId?.let { "folders:u:$it" } ?: "folders:guest"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -110,6 +120,66 @@ object BookmarkStore {
     fun remove(context: Context, id: String) {
         val items = read(context)
         write(context, items.filterNot { it.id == id })
+    }
+
+    fun assignFolder(context: Context, bookmarkId: String, folderId: String?) {
+        val items = read(context).map {
+            if (it.id == bookmarkId) it.copy(folderId = folderId) else it
+        }
+        write(context, items)
+    }
+
+    fun folders(context: Context): List<BookmarkFolder> = try {
+        val stored = prefs(context).getString(folderKey(), null)
+        val raw = cipher.openOrLegacyPlaintext(stored)
+        if (raw.isNullOrBlank()) emptyList()
+        else json.decodeFromString(
+            kotlinx.serialization.builtins.ListSerializer(BookmarkFolder.serializer()),
+            raw,
+        )
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    private fun writeFolders(context: Context, folders: List<BookmarkFolder>) {
+        val plain = json.encodeToString(
+            kotlinx.serialization.builtins.ListSerializer(BookmarkFolder.serializer()),
+            folders,
+        )
+        runCatching {
+            val sealed = cipher.seal(plain)
+            prefs(context).edit().putString(folderKey(), sealed).apply()
+        }
+    }
+
+    fun createFolder(context: Context, name: String, icon: String): BookmarkFolder? {
+        val clean = name.trim()
+        if (clean.isEmpty()) return null
+        val folder = BookmarkFolder(
+            id = "fld_${System.currentTimeMillis()}_${clean.hashCode()}",
+            name = clean,
+            icon = icon.ifBlank { "📚" },
+            createdAt = nowIso(),
+        )
+        writeFolders(context, folders(context) + folder)
+        return folder
+    }
+
+    fun renameFolder(context: Context, folderId: String, newName: String, newIcon: String? = null) {
+        val clean = newName.trim()
+        if (clean.isEmpty()) return
+        val next = folders(context).map {
+            if (it.id == folderId) it.copy(name = clean, icon = newIcon ?: it.icon) else it
+        }
+        writeFolders(context, next)
+    }
+
+    fun deleteFolder(context: Context, folderId: String) {
+        writeFolders(context, folders(context).filterNot { it.id == folderId })
+        val items = read(context).map {
+            if (it.folderId == folderId) it.copy(folderId = null) else it
+        }
+        write(context, items)
     }
 
     /** Replace the whole list (used after a merge with the server copy). */

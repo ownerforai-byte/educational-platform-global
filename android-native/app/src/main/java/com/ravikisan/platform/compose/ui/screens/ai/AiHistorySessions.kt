@@ -78,7 +78,7 @@ object AiHistorySessions {
         owns(session, MATH) -> "Math solver"
         owns(session, DIAGRAMS) || session.startsWith("diagram:") -> "Diagram studio"
         isAgent(session) -> "Agent History"
-        isVeer(session) -> "Veer chat"
+        isVeer(session) -> "Verner chat"
         else -> "Other AI conversations"
     }
 

@@ -446,7 +446,7 @@ fun HomeCollapsibleHeroHeader(
 @Composable
 fun AutoHidingMascotFab(
     visible: Boolean,
-    contentDescription: String = "Open Veer Assistant",
+    contentDescription: String = "Open Verner Assistant",
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

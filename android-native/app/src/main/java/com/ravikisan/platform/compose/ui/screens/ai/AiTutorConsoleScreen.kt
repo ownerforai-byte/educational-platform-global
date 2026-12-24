@@ -319,7 +319,7 @@ fun AiTutorConsoleScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             AiToolShellHeader(
-                title = "Veer Tutor Console",
+                title = "Verner Tutor Console",
                 description = "Saved conversations, prompt enhancer and full answer history for signed-in students.",
                 online = state.online,
             )
@@ -332,8 +332,8 @@ fun AiTutorConsoleScreen(
         if (!viewModel.unlocked) {
             // SparkGate minLevel="plus" — verbatim locked copy from the page.
             AiInlineSparkGate(
-                title = "Veer chat will be added soon",
-                description = "Private Veer Study, Nepali, and Grammar chats will be added soon for Plus members.",
+                title = "Verner chat will be added soon",
+                description = "Private Verner Study, Nepali, and Grammar chats will be added soon for Plus members.",
                 modifier = Modifier.padding(16.dp),
             )
             return@Column
@@ -420,7 +420,7 @@ fun AiTutorConsoleScreen(
                 val isLatestAssistant = message == messages.lastOrNull { it.role == ChatRole.ASSISTANT }
                 ChatBubble(
                     message = message,
-                    title = "Veer tutor",
+                    title = "Verner tutor",
                     meta = "AI Tutor",
                     onRegenerate = if (!isStreaming && isLatestAssistant) {
                         { messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) } }
@@ -453,7 +453,7 @@ fun AiTutorConsoleScreen(
             if (state.recentPrompts.isNotEmpty() && messages.isEmpty()) {
                 item {
                     Text(
-                        "Fresh prompts for your revision — ask Veer to explain any of them.",
+                        "Fresh prompts for your revision — ask Verner to explain any of them.",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

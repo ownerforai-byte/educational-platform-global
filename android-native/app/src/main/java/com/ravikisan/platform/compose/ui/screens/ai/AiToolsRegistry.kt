@@ -27,7 +27,7 @@ val AI_DIRECTORY_TABS = listOf("All", "Learning", "Language", "Math & Science", 
 val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/ai/paraphraser", "Text Paraphraser", "Language", "Rephrase sentences with alternative wording.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/writing-coach", "AI Writing Coach", "Language", "Paragraph hints, grammar feedback & exam formats.", AccessLevel.PLUS),
-    AiDirectoryTool("/chat", "Veer Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
+    AiDirectoryTool("/chat", "Verner Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
     AiDirectoryTool("/ai/question-assistant", "AI Question Assistant", "Learning", "Type any doubt and get a clear step-by-step answer", AccessLevel.PLUS),
     AiDirectoryTool("/ai/practical-assistant", "Practical Assistant", "Math & Science", "Grade 11 & 12 Biology, Physics & Chemistry practicals with saved history.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/language-translation", "Language Translation", "Language", "Translate text between multiple languages instantly", AccessLevel.PLUS),
@@ -38,12 +38,8 @@ val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/ai/deep-dive", "Concept Explainer", "Math & Science", "Break down any formula or concept.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/mindmap-generator", "Mind Map Generator", "Visual Learning", "Turn a topic into a concept map.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/vocabulary-builder", "Vocabulary Builder", "Language", "Extract and learn key words from any text.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/tutor", "Tutor Console", "Learning", "Multi-subject tutor with saved conversation history.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/diagrams", "Diagram", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.PLUS),
     AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/community", "Community", "Study Tools", "Read study posts as a guest. Verified members and above can publish.", AccessLevel.GUEST),
-    AiDirectoryTool("/ai/history", "Conversation History", "Study Tools", "Search and revisit every saved Veer conversation.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai-quiz/history", "Quiz History", "Study Tools", "Review your quiz attempts, answers and AI feedback.", AccessLevel.PLUS),
     // Owner-only surfaces: the cards stay visible (as on the website) but the
     // owner console cluster owns their native destinations; until it lands
     // they render at the Owner+ rung and never navigate to a fake screen.
@@ -69,7 +65,6 @@ val AI_WORKSPACE_GROUP_COPY = mapOf(
 )
 
 val AI_WORKSPACE_TOOLS = listOf(
-    AiWorkspaceTool("/ai/tutor", "Tutor console", "Long-form teaching with saved conversations and a prompt enhancer.", "Study"),
     AiWorkspaceTool("/ai-quiz", "Quiz studio", "Generate MCQ or writing sets and get them graded with feedback.", "Study"),
     AiWorkspaceTool("/chat", "Quick chat", "One-off questions with subject modes — no saved thread needed.", "Study"),
     AiWorkspaceTool("/ai/math", "Math solver", "Step-by-step solutions for numericals and derivations.", "Solve"),
@@ -84,7 +79,6 @@ val AI_WORKSPACE_TOOLS = listOf(
     AiWorkspaceTool("/search", "Curriculum search", "Ask in plain language; get notes, labs and PYQs with links.", "Solve"),
     AiWorkspaceTool("/ai/diagrams", "Diagram hub", "Researched, labelled figures rendered as sharp vectors.", "Create"),
     AiWorkspaceTool("/ai/subjects", "Subject classrooms", "One classroom per subject, each with its own closed history.", "Study"),
-    AiWorkspaceTool("/ai/history", "History console", "Search what you already discussed and pick the thread back up.", "Review"),
 )
 
 val AI_WORKSPACE_START_HERE = listOf(

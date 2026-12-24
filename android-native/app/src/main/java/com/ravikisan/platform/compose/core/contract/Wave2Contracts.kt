@@ -125,6 +125,16 @@ data class ReferralsData(
     val totalReferrals: Int = 0,
     val totalEarned: Int = 0,
     val referrals: List<ReferralEntry> = emptyList(),
+    val topReferrers: List<TopReferrer> = emptyList(),
+)
+
+@Serializable
+data class TopReferrer(
+    val rank: Int,
+    val userId: String,
+    val fullName: String,
+    val username: String? = null,
+    val referralCount: Int = 0,
 )
 
 @Serializable

@@ -1,39 +1,97 @@
 package com.ravikisan.platform.compose.ui.screens.wave2
 
-import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import android.content.Intent
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import com.ravikisan.platform.compose.ui.icons.Gift
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.ReferralsData
 import com.ravikisan.platform.compose.data.repository.Wave2Repository
+import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class ReferralsViewModel @Inject constructor(
     private val repository: Wave2Repository,
 ) : ViewModel() {
-    data class UiState(val loading: Boolean = true, val data: ReferralsData? = null, val error: String? = null)
+    data class UiState(
+        val loading: Boolean = true,
+        val data: ReferralsData? = null,
+        val error: String? = null,
+    )
+
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state
-    init { load() }
+
+    init {
+        load()
+    }
+
     fun load() {
         viewModelScope.launch {
             _state.value = UiState(loading = true)
@@ -45,181 +103,434 @@ class ReferralsViewModel @Inject constructor(
     }
 }
 
-/**
- * /referrals — the account's own invite surface.
- *
- * Shows the code derived server-side from the account's email (so every account
- * has one), a shareable invite link, and the friends already credited. Applying
- * the code at signup or sign-in credits BOTH sides 100 sparks, once per account.
- */
 @Composable
-fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
+fun ReferralsScreen(
+    onBack: () -> Unit = {},
+    onOpenCommunitySearch: (String) -> Unit = {},
+    viewModel: ReferralsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsState()
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     var copied by remember { mutableStateOf<String?>(null) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
 
-    val shareInvite = { code: String, link: String ->
+    val tealPrimary = Color(0xFF0B6B8A)
+
+    val shareInvite: (String, String) -> Unit = { code, link ->
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(
                 Intent.EXTRA_TEXT,
-                "Join Verner with my code $code — we both get 100 sparks. $link",
+                "Join Verner with my code $code — we both get 100 SP! $link",
             )
         }
         context.startActivity(Intent.createChooser(intent, "Share your invite"))
     }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-        contentPadding = PaddingValues(vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val d = state.data
+    val totalEarnedSp = d?.totalEarned ?: 0
+    val totalJoined = d?.totalReferrals ?: 0
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFF4F7FA)),
     ) {
-        item {
-            Wave2PageHeader(
-                Icons.Filled.Gift,
-                "Refer and Earn",
-                "Refer a friend and get 100 sparks each for Verner AI and tier content.",
-            )
-            Spacer(Modifier.height(8.dp))
+        // Teal Refer & Earn Header
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(tealPrimary)
+                .statusBarsPadding()
+                .padding(bottom = 14.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        tint = Color.White,
+                    )
+                }
+                IconButton(onClick = { viewModel.load() }) {
+                    Icon(
+                        imageVector = Icons.Filled.Refresh,
+                        contentDescription = "Refresh",
+                        tint = Color.White,
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "Refer & Earn",
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                )
+                Surface(
+                    shape = CircleShape,
+                    color = Color.White.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)),
+                ) {
+                    Text(
+                        text = "$totalEarnedSp SP EARNED",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+
+            // 3-column stats strip: Invited | Joined | SP Earned
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                HeaderStatCol(value = totalJoined.toString(), label = "Invited", modifier = Modifier.weight(1f))
+                Box(Modifier.width(1.dp).height(26.dp).background(Color.White.copy(alpha = 0.28f)))
+                HeaderStatCol(value = totalJoined.toString(), label = "Joined", modifier = Modifier.weight(1f))
+                Box(Modifier.width(1.dp).height(26.dp).background(Color.White.copy(alpha = 0.28f)))
+                HeaderStatCol(value = "$totalEarnedSp SP", label = "SP Earned", modifier = Modifier.weight(1f))
+            }
         }
-        if (state.loading) {
-            item { RnHeroAndCardsSkeleton(cardCount = 2) }
-        }
-        state.error?.let { err ->
-            item {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text("Could not load referral info", style = MaterialTheme.typography.titleSmall)
-                        Text(err, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
-                        TextButton(onClick = { viewModel.load() }) { Text("Retry") }
-                    }
+
+        // Overview | My Referrals tab strip
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.White),
+        ) {
+            listOf("Overview", "My Referrals").forEachIndexed { idx, label ->
+                val active = selectedTab == idx
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { selectedTab = idx },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        text = label,
+                        fontSize = 13.5.sp,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        color = if (active) tealPrimary else Color(0xFF475569),
+                        modifier = Modifier.padding(vertical = 12.dp),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.45f)
+                            .height(2.5.dp)
+                            .background(if (active) tealPrimary else Color.Transparent, CircleShape),
+                    )
                 }
             }
         }
-        state.data?.let { d ->
-            item {
-                Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(d.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text(d.description, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
-                        Spacer(Modifier.height(8.dp))
-                        Text("When a friend claims your invite, you each see the other person's email.", style = MaterialTheme.typography.bodySmall)
-                        Text(d.rewardDescription, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        HorizontalDivider(color = Color(0xFFE2E8F0))
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            if (state.loading) {
+                item { RnHeroAndCardsSkeleton(cardCount = 2) }
+                return@LazyColumn
+            }
+
+            state.error?.let { err ->
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text("Could not load referral info", fontWeight = FontWeight.SemiBold)
+                            Text(err, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                            TextButton(onClick = { viewModel.load() }) { Text("Retry") }
+                        }
                     }
                 }
             }
 
-            if (d.code.isNotBlank()) {
+            if (d != null && selectedTab == 0) {
+                // Your Referral Code card
+                val displayCode = d.code.trim().uppercase()
                 item {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp)) {
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
                             Text(
-                                "YOUR REFERRAL CODE",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = "Your Referral Code",
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = Color(0xFF475569),
                             )
-                            Text(
-                                d.codeDisplay.ifBlank { d.code },
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(top = 4.dp),
-                            )
-                            Spacer(Modifier.height(12.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(
-                                    onClick = {
-                                        clipboard.setText(AnnotatedString(d.code))
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = Color(0xFFF4F8FA),
+                                border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        clipboard.setText(AnnotatedString(displayCode))
                                         copied = "code"
                                     },
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
                                 ) {
-                                    Text(if (copied == "code") "Copied" else "Copy code")
-                                }
-                                Button(onClick = { shareInvite(d.code, d.inviteLink) }) {
-                                    Text("Share invite")
+                                    Text(
+                                        text = displayCode,
+                                        fontSize = 20.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 2.sp,
+                                        color = tealPrimary,
+                                    )
+                                    Spacer(Modifier.width(10.dp))
+                                    Icon(
+                                        imageVector = Icons.Filled.ContentCopy,
+                                        contentDescription = "Copy code",
+                                        tint = Color(0xFF64748B),
+                                        modifier = Modifier.size(18.dp),
+                                    )
                                 }
                             }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                OutlinedButton(
+                                    onClick = {
+                                        clipboard.setText(AnnotatedString(displayCode))
+                                        copied = "code"
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                                    modifier = Modifier.weight(1f).height(44.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.ContentCopy,
+                                        contentDescription = null,
+                                        tint = tealPrimary,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(
+                                        text = if (copied == "code") "Copied" else "Copy Code",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = tealPrimary,
+                                    )
+                                }
+                                Button(
+                                    onClick = { shareInvite(displayCode, d.inviteLink) },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = tealPrimary,
+                                        contentColor = Color.White,
+                                    ),
+                                    modifier = Modifier.weight(1f).height(44.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Share,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("Share", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                }
+                            }
+
                             if (d.inviteLink.isNotBlank()) {
-                                Spacer(Modifier.height(10.dp))
-                                Text(
-                                    d.inviteLink,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                TextButton(
+                                OutlinedButton(
                                     onClick = {
                                         clipboard.setText(AnnotatedString(d.inviteLink))
                                         copied = "link"
                                     },
-                                    contentPadding = PaddingValues(0.dp),
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                                    modifier = Modifier.fillMaxWidth().height(42.dp),
                                 ) {
-                                    Text(if (copied == "link") "Link copied" else "Copy invite link")
+                                    Icon(
+                                        imageVector = Icons.Filled.Link,
+                                        contentDescription = null,
+                                        tint = tealPrimary,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(
+                                        text = if (copied == "link") "Referral Link Copied" else "Copy Referral Link",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = tealPrimary,
+                                    )
                                 }
                             }
+
+                            Text(
+                                text = "You get ${d.rewardPerReferral} SP instantly when they sign up. Both earn more as they complete their profile!",
+                                fontSize = 12.sp,
+                                color = Color(0xFF64748B),
+                                textAlign = TextAlign.Center,
+                            )
                         }
                     }
                 }
 
+                // How it works card
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Card(modifier = Modifier.weight(1f)) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(
-                                    "FRIENDS JOINED",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Text(
-                                    d.totalReferrals.toString(),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
-                        }
-                        Card(modifier = Modifier.weight(1f)) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(
-                                    "SPARKS EARNED",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Text(
-                                    d.totalEarned.toString(),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Text(
+                                text = "How it works",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF0F172A),
+                            )
+                            HowItWorksStep(
+                                icon = Icons.Filled.Share,
+                                title = "Share your code",
+                                subtitle = "Send it to friends via any app",
+                                tint = tealPrimary,
+                            )
+                            HowItWorksStep(
+                                icon = Icons.Filled.PersonAdd,
+                                title = "Friend signs up",
+                                subtitle = "They enter your code at registration",
+                                tint = tealPrimary,
+                            )
+                            HowItWorksStep(
+                                icon = Icons.Filled.Star,
+                                title = "Both earn Verner Points (SP)",
+                                subtitle = "You get ${d.rewardPerReferral} SP instantly on sign-up + more on milestones",
+                                tint = tealPrimary,
+                            )
                         }
                     }
                 }
 
-                item {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text("Your referrals", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            if (d.referrals.isEmpty()) {
+                // Top Referrers leaderboard card
+                if (d.topReferrers.isNotEmpty()) {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = Color.White,
+                            border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
                                 Text(
-                                    "No one has joined with your code yet. Share your link and the first ${d.rewardPerReferral} sparks are yours.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 6.dp),
+                                    text = "Top Referrers",
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
                                 )
-                            } else {
-                                d.referrals.forEach { entry ->
+                                d.topReferrers.forEach { ref ->
+                                    val rankColor = when (ref.rank) {
+                                        1 -> Color(0xFFD97706)
+                                        2 -> Color(0xFF64748B)
+                                        3 -> Color(0xFFB45309)
+                                        else -> Color(0xFF64748B)
+                                    }
+                                    val initial = ref.fullName.firstOrNull()?.uppercase() ?: "S"
                                     Row(
-                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .clickable(enabled = !ref.username.isNullOrBlank()) {
+                                                ref.username?.let { onOpenCommunitySearch(it) }
+                                            }
+                                            .padding(vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
                                         Text(
-                                            entry.createdAt.take(10),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            text = "#${ref.rank}",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = rankColor,
+                                            modifier = Modifier.width(28.dp),
                                         )
+                                        Box(
+                                            modifier = Modifier
+                                                .size(34.dp)
+                                                .clip(CircleShape)
+                                                .background(Color(0xFFE0F2FE)),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Text(
+                                                text = initial,
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = tealPrimary,
+                                            )
+                                        }
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = ref.fullName,
+                                                fontSize = 13.5.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = Color(0xFF0F172A),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                            ref.username?.takeIf { it.isNotBlank() }?.let { uname ->
+                                                Text(
+                                                    text = "@$uname",
+                                                    fontSize = 11.5.sp,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = tealPrimary,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                )
+                                            }
+                                        }
                                         Text(
-                                            "+${entry.reward} sparks",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary,
+                                            text = "${ref.referralCount} refs",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = tealPrimary,
                                         )
                                     }
                                 }
@@ -227,16 +538,242 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
                         }
                     }
                 }
+            }
+
+            if (d != null && selectedTab == 1) {
+                // My Referrals tab: 3 stat cards + info banner + list/empty state
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        MyReferralStatBox(
+                            icon = Icons.Filled.Groups,
+                            count = d.totalReferrals,
+                            label = "Invited",
+                            tint = tealPrimary,
+                            modifier = Modifier.weight(1f),
+                        )
+                        MyReferralStatBox(
+                            icon = Icons.AutoMirrored.Filled.TrendingUp,
+                            count = d.totalReferrals,
+                            label = "Signed Up",
+                            tint = Color(0xFF16A34A),
+                            modifier = Modifier.weight(1f),
+                        )
+                        MyReferralStatBox(
+                            icon = Icons.Filled.VerifiedUser,
+                            count = d.totalReferrals,
+                            label = "Joined",
+                            tint = tealPrimary,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
 
                 item {
-                    Text(
-                        "One reward per account. A code only pays when it belongs to a real, different account — your own code does not credit you.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Start,
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Info,
+                                contentDescription = null,
+                                tint = Color(0xFF64748B),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = "\"Joined\" = completed profile. \"Signed Up\" = account created but profile not done yet.",
+                                fontSize = 12.sp,
+                                color = Color(0xFF475569),
+                            )
+                        }
+                    }
+                }
+
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        if (d.referrals.isEmpty()) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 36.dp, horizontal = 24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(64.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFFEBF5F8)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Groups,
+                                        contentDescription = null,
+                                        tint = tealPrimary,
+                                        modifier = Modifier.size(30.dp),
+                                    )
+                                }
+                                Text(
+                                    text = "No referrals yet",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
+                                )
+                                Text(
+                                    text = "Share your referral code to start building your network!",
+                                    fontSize = 13.sp,
+                                    color = Color(0xFF64748B),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        } else {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                d.referrals.forEach { entry ->
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            text = entry.createdAt.take(10),
+                                            fontSize = 13.sp,
+                                            color = Color(0xFF475569),
+                                        )
+                                        Text(
+                                            text = "+${entry.reward} SP",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = tealPrimary,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun HeaderStatCol(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = value,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+        )
+        Text(
+            text = label,
+            fontSize = 11.5.sp,
+            color = Color.White.copy(alpha = 0.85f),
+        )
+    }
+}
+
+@Composable
+private fun HowItWorksStep(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    tint: Color,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(Color(0xFFEBF5F8)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(17.dp),
+            )
+        }
+        Column {
+            Text(
+                text = title,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFF0F172A),
+            )
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = Color(0xFF64748B),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MyReferralStatBox(
+    icon: ImageVector,
+    count: Int,
+    label: String,
+    tint: Color,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+        modifier = modifier,
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 14.dp, horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = count.toString(),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = tint,
+            )
+            Text(
+                text = label,
+                fontSize = 11.5.sp,
+                color = Color(0xFF64748B),
+            )
         }
     }
 }

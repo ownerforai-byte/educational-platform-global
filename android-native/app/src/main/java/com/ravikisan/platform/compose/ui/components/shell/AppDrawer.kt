@@ -117,7 +117,7 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
         title = "Verner AI Studio",
         items = listOf(
             DrawerNavItem("AI Tools Hub", "/ai", Icons.Filled.AutoAwesome),
-            DrawerNavItem("Veer Study Chat", "/chat", Icons.Filled.SmartToy),
+            DrawerNavItem("Verner Study Chat", "/chat", Icons.Filled.SmartToy),
             DrawerNavItem("Math & Derivation Solver", "/ai/math", Icons.Filled.Calculate),
             DrawerNavItem("Detail", "/ai/deep-dive", Icons.Filled.Psychology),
             DrawerNavItem("Diagram", "/ai/diagrams", Icons.Filled.Science),

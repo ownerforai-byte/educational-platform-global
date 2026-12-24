@@ -90,9 +90,9 @@ fun CreditsScreen(
                 }
                 Text(
                     if (state.signedIn) {
-                        "Content sparks unlock notes and PYQs for 20 minutes. Veer sparks meter AI chat. See Plans for what each plan includes."
+                        "Content sparks unlock notes and PYQs for 20 minutes. Verner sparks meter AI chat. See Plans for what each plan includes."
                     } else {
-                        "Sign in to track content sparks (notes) and AI sparks (Veer) on separate meters."
+                        "Sign in to track content sparks (notes) and AI sparks (Verner) on separate meters."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -466,7 +466,7 @@ private fun SparkCostTable() {
             free = true,
         )
         SparkCostRow(
-            "Veer Instant Explanations",
+            "Verner Instant Explanations",
             "Step-by-step problem solver & doubt clearing",
             "AI spark metered",
             free = false,

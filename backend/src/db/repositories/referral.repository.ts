@@ -41,23 +41,34 @@ export const REFERRAL_ACCOUNT_CODE_LENGTH = 18;
 export const REFERRAL_DEVICE_TAG_LENGTH = 8;
 
 /**
- * The account's referral code: `RN` plus 16 base32 characters, e.g.
- * `RN7K9MP2QL4VB8NZ3X`. 80 bits of SHA-256 output, so two accounts sharing a
- * code is not a practical concern.
- *
- * Derived from the email, never random, so the same person always resolves to
- * the same code and an account created before this feature existed already has
- * one — nothing has to be issued or backfilled.
+ * 12-character referral code derived from date + email in chronological order
+ * in an unnoticeable way:
+ *  - First 5 chars: monotonic Crockford base32 hours since 2020-01-01 (+1,048,576
+ *    offset so it never has leading zeros and blends naturally with the hash).
+ *  - Last 7 chars: SHA-256(normalizedEmail) mapped to Crockford base32.
+ * Total = 12 uppercase characters, strictly ordered by date and bound to email.
  */
-export function referralCodeFromEmail(email: string): string {
+export function referralCodeFromEmail(
+  email: string,
+  issuedAt?: string | Date | number,
+): string {
   const normalized = normalizeReferralEmail(email);
   if (!normalized) return "";
-  const digest = createHash("sha256").update(normalized).digest();
-  let body = "";
-  for (let i = 0; i < 16; i += 1) {
-    body += REFERRAL_ALPHABET[digest[i] % REFERRAL_ALPHABET.length];
+  const ms = issuedAt !== undefined ? new Date(issuedAt).getTime() : Date.now();
+  const safeMs = Number.isFinite(ms) ? ms : Date.now();
+  const hours = Math.max(0, Math.floor((safeMs - Date.UTC(2020, 0, 1)) / 3600000)) + 1048576;
+  let val = hours;
+  const dateChars = new Array<string>(5);
+  for (let i = 4; i >= 0; i -= 1) {
+    dateChars[i] = REFERRAL_ALPHABET[val % 32];
+    val = Math.floor(val / 32);
   }
-  return `${REFERRAL_CODE_PREFIX}${body}`;
+  const digest = createHash("sha256").update(normalized).digest();
+  let emailPart = "";
+  for (let i = 0; i < 7; i += 1) {
+    emailPart += REFERRAL_ALPHABET[digest[i] % REFERRAL_ALPHABET.length];
+  }
+  return `${dateChars.join("")}${emailPart}`;
 }
 
 /**
@@ -83,12 +94,10 @@ export function referralDeviceTag(deviceId: string | null | undefined): string {
  */
 export function referralCodeWithDevice(
   email: string,
-  deviceId: string | null | undefined,
+  _deviceId?: string | null,
+  issuedAt?: string | Date | number,
 ): string {
-  const accountCode = referralCodeFromEmail(email);
-  if (!accountCode) return "";
-  const tag = referralDeviceTag(deviceId);
-  return tag ? `${accountCode}${tag}` : accountCode;
+  return referralCodeFromEmail(email, issuedAt);
 }
 
 /**
@@ -331,4 +340,72 @@ export async function hasBeenReferred(referredUserId: string): Promise<boolean> 
     .maybeSingle();
   if (error) return false;
   return data != null;
+}
+
+export interface TopReferrerEntry {
+  rank: number;
+  userId: string;
+  fullName: string;
+  username: string | null;
+  referralCount: number;
+}
+
+/**
+ * Top referrers leaderboard with each referrer's searchable @username so
+ * learners can look them up directly in Community.
+ */
+export async function listTopReferrers(
+  limit = 10,
+): Promise<{ rows: TopReferrerEntry[]; error: { message: string } | null }> {
+  const { data, error } = await getAdminClient()
+    .from("referrals")
+    .select("referrer_user_id")
+    .eq("status", "REWARDED")
+    .limit(5000);
+
+  if (error) {
+    if (isMissingTable(error)) return { rows: [], error: null };
+    return { rows: [], error };
+  }
+
+  const counts = new Map<string, number>();
+  for (const row of (data ?? []) as Array<{ referrer_user_id: string | null }>) {
+    const uid = row.referrer_user_id;
+    if (!uid) continue;
+    counts.set(uid, (counts.get(uid) ?? 0) + 1);
+  }
+
+  const sorted = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit);
+
+  if (sorted.length === 0) return { rows: [], error: null };
+
+  const ids = sorted.map(([uid]) => uid);
+  const { data: profiles, error: profError } = await getAdminClient()
+    .from("profiles")
+    .select("id, full_name, username")
+    .in("id", ids);
+
+  if (profError) {
+    if (isMissingTable(profError)) return { rows: [], error: null };
+    return { rows: [], error: profError };
+  }
+
+  const profileMap = new Map<string, { full_name: string | null; username: string | null }>();
+  for (const p of (profiles ?? []) as Array<{ id: string; full_name: string | null; username: string | null }>) {
+    profileMap.set(p.id, p);
+  }
+
+  const rows: TopReferrerEntry[] = sorted.map(([uid, referralCount], idx) => {
+    const prof = profileMap.get(uid);
+    return {
+      rank: idx + 1,
+      userId: uid,
+      fullName: prof?.full_name?.trim() || "Student",
+      username: prof?.username?.trim() || null,
+      referralCount,
+    };
+  });
+  return { rows, error: null };
 }

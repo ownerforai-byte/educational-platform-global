@@ -134,7 +134,7 @@ fun OfficialSourcesScreen(
             OwnerPanel(title = "What Verner adds, and what stays official", eyebrow = "The honest split") {
                 Bullet("Aligned, not issued. Units and topics follow the published curriculum; the wording, examples and explanations are Verner's own.")
                 Bullet("Past questions are reproduced for practice. They are not an official marking service and are not endorsed by NEB.")
-                Bullet("AI answers can be wrong. Veer is study support; check calculations and facts against your textbook and the official documents.")
+                Bullet("AI answers can be wrong. Verner is study support; check calculations and facts against your textbook and the official documents.")
                 Bullet("Official notice beats this app. Where an exam date, routine or syllabus change is announced, the authority's notice is decisive.")
                 OutlinedButton(onClick = { onOpenPath("/legal/attribution") }) { Text("Read the content licences") }
             }

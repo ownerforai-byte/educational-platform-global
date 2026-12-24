@@ -63,7 +63,7 @@ fun AiSubjectsScreen(onNavigate: (String) -> Unit) {
             }
             item {
                 Text(
-                    "What you discuss in Physics stays in the Physics classroom — and the main Veer chat keeps its own history too.",
+                    "What you discuss in Physics stays in the Physics classroom — and the main Verner chat keeps its own history too.",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(8.dp),

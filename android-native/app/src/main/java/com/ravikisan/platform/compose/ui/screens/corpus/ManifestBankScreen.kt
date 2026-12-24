@@ -262,12 +262,12 @@ private val FORMULA_CLASS_FILTERS = listOf(
 
 private val FORMULA_SUBJECT_FILTERS = listOf(
     "" to "All",
-    "physics" to "Physics",
-    "chemistry" to "Chemistry",
     "biology" to "Biology",
-    "mathematics" to "Mathematics",
+    "chemistry" to "Chemistry",
     "english" to "English",
+    "mathematics" to "Mathematics",
     "nepali" to "Nepali",
+    "physics" to "Physics",
 )
 
 private fun formatClassLabel(classDir: String): String = when (classDir.lowercase()) {
@@ -404,6 +404,7 @@ fun ManifestBankScreen(
     onBack: () -> Unit = {},
     onSignIn: () -> Unit = {},
     onGoHome: () -> Unit = {},
+    embedded: Boolean = false,
     viewModel: ManifestBankViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -417,7 +418,10 @@ fun ManifestBankScreen(
     } else {
         "All subjects classified by class and official NEB syllabus unit."
     }
-    LaunchedEffect(kind, classDir, subject, unit) { viewModel.open(kind, classDir, subject, unit) }
+    LaunchedEffect(kind, classDir, subject, unit) {
+        if (kind == BankKind.FORMULAS) viewModel.open(kind, null, null, null)
+        else viewModel.open(kind, classDir, subject, unit)
+    }
 
     if (showDictionary) {
         com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
@@ -425,17 +429,19 @@ fun ManifestBankScreen(
         )
     }
 
-    Column(Modifier.fillMaxSize()) {
-        com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
-            title = state.detailTitle ?: title,
-            subtitle = if (state.detailTitle == null) subtitle else "Formula & Unit Detail",
-            onOpenSearch = { query = "" },
-            onOpenDictionary = { showDictionary = true },
-        )
+    Column(if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
+        if (!embedded) {
+            com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
+                title = state.detailTitle ?: title,
+                subtitle = if (state.detailTitle == null) subtitle else "Formula & Unit Detail",
+                onOpenSearch = { query = "" },
+                onOpenDictionary = { showDictionary = true },
+            )
+        }
         Column(
             Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .then(if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
+                .padding(horizontal = if (embedded) 0.dp else 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
         when {
@@ -447,7 +453,8 @@ fun ManifestBankScreen(
             state.error != null -> ProgressErrorCard("Bank unavailable", state.error ?: "Unknown error") { viewModel.load(reset = true) }
             state.detailTitle != null -> {
                 if (state.fromCache) ProgressOfflineBanner()
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val listMod = if (embedded) Modifier.fillMaxWidth().height(540.dp) else Modifier.fillMaxSize()
+                LazyColumn(listMod, contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.lines) { line ->
                         FormulaBankLine(line)
                     }
@@ -510,7 +517,8 @@ fun ManifestBankScreen(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val formulaListMod = if (embedded) Modifier.fillMaxWidth().height(540.dp) else Modifier.fillMaxSize()
+                LazyColumn(formulaListMod, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     grouped.forEach { (groupKey, groupRows) ->
                         item(key = "header:${groupKey.first}:${groupKey.second}") {
                             Row(
@@ -570,7 +578,8 @@ fun ManifestBankScreen(
                     Text("${rows.size} shown${if (state.nextCursor != null) " · more available" else ""}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (query.isNotBlank()) Text("Loaded entries only", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val formulaListMod = if (embedded) Modifier.fillMaxWidth().height(540.dp) else Modifier.fillMaxSize()
+                LazyColumn(formulaListMod, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(rows, key = { it.id }) { row ->
                         Card(onClick = { viewModel.openRow(row) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {

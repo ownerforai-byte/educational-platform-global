@@ -6,6 +6,7 @@ import {
   indexReferralCode,
   formatReferralCode,
   listReferralsForUser,
+  listTopReferrers,
   referralCodeWithDevice,
 } from "../../db/repositories/referral.repository.js";
 import { bindReferralDevice, getRequestDeviceIds } from "../../utils/deviceSignup";
@@ -44,9 +45,10 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       await Promise.all(device.all.map((id) => bindReferralDevice(id, user.id)));
     }
 
-    const [{ count, error: countError }, { rows, error: listError }] = await Promise.all([
+    const [{ count, error: countError }, { rows, error: listError }, { rows: topReferrers }] = await Promise.all([
       countReferralsForUser(user.id),
       listReferralsForUser(user.id, 25),
+      listTopReferrers(10),
     ]);
     if (countError) {
       serverError(res, countError, "mobile-referrals");
@@ -77,6 +79,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
           reward: row.reward_sparks,
           status: row.status,
         })),
+        topReferrers,
       },
     });
   } catch (err: unknown) {

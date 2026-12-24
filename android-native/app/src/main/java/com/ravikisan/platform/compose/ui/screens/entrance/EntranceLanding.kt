@@ -56,7 +56,7 @@ object EntranceLandings {
             EntranceTrack("Chemistry Study Hub", "Syllabus, chapters, theory, mind maps and streamed resources for Chemistry.", Icons.Filled.Science, "/exams/cee/chemistry", "Study hub"),
             EntranceTrack("Physics Study Hub", "Syllabus, chapters, theory, mind maps and streamed resources for Physics.", Icons.Filled.Speed, "/exams/cee/physics", "Study hub"),
             EntranceTrack("Model Questions", "Entrance-style MCQs in syllabus order for Biology, Chemistry and Physics.", Icons.Filled.Quiz, "/exams/cee/biology/model-questions", "MCQ bank"),
-            EntranceTrack("Adaptive Veer Quiz", "Generated questions that adapt to the topics you miss.", Icons.Filled.HealthAndSafety, "/ai-quiz", "Adaptive"),
+            EntranceTrack("Adaptive Verner Quiz", "Generated questions that adapt to the topics you miss.", Icons.Filled.HealthAndSafety, "/ai-quiz", "Adaptive"),
             EntranceTrack("Full CEE Track", "The complete preparation map with every live CEE resource in one view.", Icons.Filled.MedicalServices, "/exams/cee", "All resources"),
             EntranceTrack("Timed Mock Exams", "Check speed as well as accuracy once single-subject recall is steady.", Icons.Filled.Timer, "/mock-exams", "Timed"),
         ),

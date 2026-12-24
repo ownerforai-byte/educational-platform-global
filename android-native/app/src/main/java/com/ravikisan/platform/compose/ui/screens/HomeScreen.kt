@@ -1276,7 +1276,7 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                     ) { Text("Sign in", fontWeight = FontWeight.Bold) }
                 } else {
                     Text(
-                        text = "Veer sparks".uppercase(),
+                        text = "Verner sparks".uppercase(),
                         style = MaterialTheme.typography.labelSmall,
                         color = heroMuted,
                     )

@@ -436,7 +436,7 @@ fun ChatThinkingBubble(
         ) {
             Icon(
                 Icons.Filled.AutoAwesome,
-                contentDescription = "Veer",
+                contentDescription = "Verner",
                 modifier = Modifier.size(14.dp),
                 tint = MaterialTheme.colorScheme.primary,
             )

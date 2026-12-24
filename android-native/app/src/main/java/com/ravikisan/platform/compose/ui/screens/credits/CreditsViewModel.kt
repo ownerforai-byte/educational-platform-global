@@ -82,8 +82,8 @@ class CreditsViewModel @Inject constructor(
         /** frontend/lib/core/access-level.ts ACCESS_TAGLINES. */
         val ACCESS_TAGLINES: Map<AccessLevel, String> = mapOf(
             AccessLevel.GUEST to "Home chat widget only",
-            AccessLevel.MEMBER to "Community, chat, and bot answers (no private Veer)",
-            AccessLevel.PLUS to "Search, notes, labs, and Veer studio",
+            AccessLevel.MEMBER to "Community, chat, and bot answers (no private Verner)",
+            AccessLevel.PLUS to "Search, notes, labs, and Verner studio",
             AccessLevel.PRO to "Every index and the full exam suite",
             AccessLevel.OWNER to "Everything, plus the rails and console",
         )

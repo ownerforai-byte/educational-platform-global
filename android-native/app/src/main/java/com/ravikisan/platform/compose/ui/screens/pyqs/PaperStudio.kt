@@ -250,12 +250,12 @@ private fun SubjectPapers(model: PaperStudioModel, track: String, slug: String, 
                                 job = null
                             }
                         }, enabled = job == null && input.isNotBlank() && (task != PaperTask.Check || answer.isNotBlank())) {
-                            Text(if (job != null) "Preparing…" else "Ask Veer · ${task.label}")
+                            Text(if (job != null) "Preparing…" else "Ask Verner · ${task.label}")
                         }
                         if (job != null) TextButton(onClick = { job?.cancel(); job = null }) { Text("Cancel") }
                     }
                     if (output.isNotEmpty()) item {
-                        Text("Veer response", fontWeight = FontWeight.Bold)
+                        Text("Verner response", fontWeight = FontWeight.Bold)
                         ChatMarkdown(output)
                         TextButton(onClick = { copyPaper(context, output); notice = "Copied" }) { Text("Copy") }
                     }

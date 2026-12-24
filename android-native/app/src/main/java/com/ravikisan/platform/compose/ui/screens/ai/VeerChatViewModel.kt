@@ -385,7 +385,7 @@ class VeerChatViewModel private constructor(
             when {
                 f.done && f.svg != null -> "\n\n```svg ${f.caption ?: "Veer-drawn figure"}\n${f.svg}\n```\n\n"
                 f.done && f.url != null -> "\n\n![${f.caption ?: "Veer-drawn figure"}](${f.url})\n\n"
-                !f.done && !f.failed -> "\n\n*🎨 Veer is drawing a figure…*"
+                !f.done && !f.failed -> "\n\n*🎨 Verner is drawing a figure…*"
                 else -> ""
             }
         }
@@ -507,7 +507,7 @@ class VeerChatViewModel private constructor(
             } catch (t: Throwable) {
                 _errorStatus.value = (t as? HttpException)?.status
                 _error.value = t.message?.takeIf { it.isNotBlank() }
-                    ?: "Veer is unreachable right now — try again in a moment."
+                    ?: "Verner is unreachable right now — try again in a moment."
                 val current = _messages.value
                 val last = current.lastOrNull()
                 if (last != null && last.isStreaming && last.text.isEmpty()) {
@@ -540,7 +540,7 @@ class VeerChatViewModel private constructor(
                 throw cancelled
             } catch (t: Throwable) {
                 val msg = t.message?.takeIf { it.isNotBlank() }
-                    ?: "Veer is unreachable right now — try again in a moment."
+                    ?: "Verner is unreachable right now — try again in a moment."
                 _error.value = msg
                 val current = _messages.value
                 val last = current.lastOrNull()
@@ -633,7 +633,7 @@ class VeerChatViewModel private constructor(
             "Summarize our conversation so far into clear revision notes: key definitions, formulas, and one check question."
         val INITIAL_GREETING = ChatMessage(
             role = ChatRole.ASSISTANT,
-            text = "Namaste! I'm Veer, your study companion. Ask me anything from your syllabus.",
+            text = "Namaste! I'm Verner, your study companion. Ask me anything from your syllabus.",
         )
     }
 }

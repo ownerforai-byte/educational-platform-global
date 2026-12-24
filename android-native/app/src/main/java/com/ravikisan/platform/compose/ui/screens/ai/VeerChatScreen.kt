@@ -238,7 +238,7 @@ fun VeerChatScreen(
                     context = context,
                     id = 5500,
                     kind = "ai_reply",
-                    title = "Veer answered",
+                    title = "Verner answered",
                     body = reply.text.lineSequence().filter { it.isNotBlank() }
                         .take(4).joinToString(" ").take(280),
                     navigateTo = "/chat",
@@ -290,7 +290,7 @@ fun VeerChatScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Veer",
+                        "Verner",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -298,7 +298,7 @@ fun VeerChatScreen(
                     AiStatusDot(online = online)
                 }
                 Text(
-                    if (!spark.signedIn) "Sign in for private Veer Study chat"
+                    if (!spark.signedIn) "Sign in for private Verner Study chat"
                     else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left"
                     else "Unlimited AI sparks",
                     style = MaterialTheme.typography.labelSmall,
@@ -363,7 +363,7 @@ fun VeerChatScreen(
                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
                                     Text(
-                                        "Hey! I'm Veer",
+                                        "Hey! I'm Verner",
                                         style = MaterialTheme.typography.titleLarge,
                                         fontWeight = FontWeight.ExtraBold,
                                     )

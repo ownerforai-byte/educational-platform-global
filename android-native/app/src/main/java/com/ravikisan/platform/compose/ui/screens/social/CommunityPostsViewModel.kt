@@ -55,7 +55,7 @@ data class CommunityPostsState(
 )
 
 private const val COMMUNITY_BOT_ID = "rn-study-assistant"
-private val VEER_MENTION_REGEX = Regex("""(?:^|[^\w@])@(?:community-bot|veer(?:[-_]?ai)?)\b""", RegexOption.IGNORE_CASE)
+private val VEER_MENTION_REGEX = Regex("""(?:^|[^\w@])@(?:community-bot|verner(?:[-_]?ai)?)\b""", RegexOption.IGNORE_CASE)
 
 /**
  * Community post lists with stale-while-revalidate per-tab caching, full
@@ -288,7 +288,7 @@ class CommunityPostsViewModel @Inject constructor(
                 return@launch
             }
             val mentionsVeer = VEER_MENTION_REGEX.containsMatchIn("$cleanTitle\n$cleanBody")
-            val finalBody = if (askVeer && !mentionsVeer) "$cleanBody\n\n@Veer" else cleanBody
+            val finalBody = if (askVeer && !mentionsVeer) "$cleanBody\n\n@Verner" else cleanBody
             val expectVeerReply = askVeer || mentionsVeer
             _state.update { it.copy(creatingPost = true, actionMessage = null) }
 

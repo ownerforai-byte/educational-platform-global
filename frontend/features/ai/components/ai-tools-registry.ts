@@ -1,11 +1,9 @@
 import {
   Atom,
-  Bot,
   Brain,
   Calculator,
   Compass,
   Grid2x2,
-  History,
   LayoutGrid,
   MessageCircle,
   Search,
@@ -48,14 +46,6 @@ export const AI_TOOLS: AiTool[] = [
     icon: LayoutGrid,
     group: "Study",
     accent: "border-violet-500/25 bg-violet-500/10 text-violet-600 dark:text-violet-400",
-  },
-  {
-    href: "/ai/tutor",
-    label: "Tutor console",
-    blurb: "Long-form teaching with saved conversations and a prompt enhancer.",
-    icon: Bot,
-    group: "Study",
-    accent: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
   },
   {
     href: "/ai-quiz",
@@ -121,14 +111,6 @@ export const AI_TOOLS: AiTool[] = [
     icon: Atom,
     group: "Study",
     accent: "border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  },
-  {
-    href: "/ai/history",
-    label: "History console",
-    blurb: "Search what you already discussed and pick the thread back up.",
-    icon: History,
-    group: "Review",
-    accent: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
   },
 ];
 

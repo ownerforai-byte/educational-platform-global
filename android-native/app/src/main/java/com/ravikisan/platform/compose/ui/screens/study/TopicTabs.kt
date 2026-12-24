@@ -57,7 +57,7 @@ val ALL_TOPIC_TABS: List<TopicTab> = listOf(
     ),
     TopicTab(
         "curated-notes", "Curated Notes", StudyAccessLevel.MEMBER,
-        "One tap — Veer writes compact revision notes from your progress and quiz history.",
+        "One tap — Verner writes compact revision notes from your progress and quiz history.",
     ),
     TopicTab(
         "related", "Related Topics", StudyAccessLevel.MEMBER,

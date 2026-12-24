@@ -139,7 +139,7 @@ abstract class AiStreamingViewModel(
                     "\n\n```svg ${f.caption ?: "Veer-drawn figure"}\n${f.svg}\n```\n\n"
                 f.status == FigStatus.DONE && f.url != null ->
                     "\n\n![${f.caption ?: "Veer-drawn figure"}](${f.url})\n\n"
-                f.status == FigStatus.PENDING -> "\n\n*🎨 Veer is drawing a figure…*"
+                f.status == FigStatus.PENDING -> "\n\n*🎨 Verner is drawing a figure…*"
                 else -> ""
             }
         }
@@ -220,7 +220,7 @@ abstract class AiStreamingViewModel(
                 throw cancelled
             } catch (t: Throwable) {
                 val msg = t.message?.takeIf { it.isNotBlank() }
-                    ?: "Failed to reach Veer. Please try again."
+                    ?: "Failed to reach Verner. Please try again."
                 _error.value = msg
                 val status = (t as? HttpException)?.status
                 if (status == 402 && guestMode) {

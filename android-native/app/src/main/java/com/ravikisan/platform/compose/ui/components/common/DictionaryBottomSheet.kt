@@ -22,6 +22,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -121,7 +123,9 @@ private suspend fun fetchDictionaryEntry(rawWord: String): Result<DictionaryEntr
                         val dObj = defsArr.optJSONObject(j) ?: continue
                         val def = dObj.optString("definition").trim()
                         if (def.isEmpty()) continue
-                        val ex = dObj.optString("example").trim().takeIf { it.isNotEmpty() }
+                        val ex = dObj.optString("example").trim()
+                            .takeIf { it.isNotEmpty() }
+                            ?: buildMeaningExample(word, pos, def)
                         add(DictionaryDefinition(definition = def, example = ex))
                     }
                 }
@@ -135,6 +139,25 @@ private suspend fun fetchDictionaryEntry(rawWord: String): Result<DictionaryEntr
     }
 }
 
+private fun buildMeaningExample(word: String, partOfSpeech: String, definition: String): String {
+    val cleanDef = definition
+        .replace(Regex("^to\\s+", RegexOption.IGNORE_CASE), "")
+        .trimEnd('.', ';')
+        .replace(Regex("\\s*\\([^)]*\\)"), "")
+        .split(';')
+        .first()
+        .trim()
+        .lowercase()
+    return when (partOfSpeech.lowercase()) {
+        "noun" -> "We talked about the $word ($cleanDef) in class today."
+        "verb" -> "Remember to $word carefully when you $cleanDef."
+        "adjective" -> "The result looked quite $word, meaning $cleanDef."
+        "adverb" -> "She solved the problem $word, showing it clearly."
+        "preposition" -> "Place the notebook $word the desk before starting."
+        else -> "Here, \"$word\" means $cleanDef."
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionaryBottomSheet(
@@ -142,6 +165,7 @@ fun DictionaryBottomSheet(
     initialWord: String = "",
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var query by rememberSaveable { mutableStateOf(initialWord) }
     var loading by remember { mutableStateOf(false) }
@@ -257,19 +281,59 @@ fun DictionaryBottomSheet(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                text = data.word,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF0F172A),
+                        val bookmarkId = "meaning_${data.word.lowercase()}"
+                        var bookmarked by remember(bookmarkId) {
+                            mutableStateOf(
+                                com.ravikisan.platform.compose.data.local.BookmarkStore.isSaved(context, bookmarkId),
                             )
-                            if (data.phonetic.isNotBlank()) {
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
                                 Text(
-                                    text = data.phonetic,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = DictTeal,
+                                    text = data.word,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
+                                )
+                                if (data.phonetic.isNotBlank()) {
+                                    Text(
+                                        text = data.phonetic,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = DictTeal,
+                                    )
+                                }
+                            }
+                            IconButton(
+                                onClick = {
+                                    val firstDef = data.meanings.firstOrNull()?.definitions?.firstOrNull()?.definition.orEmpty()
+                                    val pos = data.meanings.firstOrNull()?.partOfSpeech.orEmpty()
+                                    val summary = listOfNotNull(
+                                        data.phonetic.takeIf { it.isNotBlank() },
+                                        pos.takeIf { it.isNotBlank() },
+                                        firstDef.takeIf { it.isNotBlank() },
+                                    ).joinToString(" · ")
+                                    bookmarked = com.ravikisan.platform.compose.data.local.BookmarkStore.toggle(
+                                        context = context,
+                                        id = bookmarkId,
+                                        title = data.word,
+                                        subtitle = summary.take(140),
+                                        href = "",
+                                        kind = "meaning",
+                                    )
+                                },
+                            ) {
+                                Icon(
+                                    imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                    contentDescription = if (bookmarked) "Remove meaning bookmark" else "Bookmark meaning",
+                                    tint = if (bookmarked) DictTeal else Color(0xFF64748B),
                                 )
                             }
                         }
@@ -322,7 +386,7 @@ fun DictionaryBottomSheet(
 
             if (!loading && entry == null && errorMsg == null) {
                 Text(
-                    "Type any word and tap Search to view its pronunciation, word classes, definitions, and examples.",
+                    "Type any word and tap Search to view its meaning.",
                     fontSize = 12.5.sp,
                     color = Color(0xFF64748B),
                     modifier = Modifier.padding(bottom = 16.dp),

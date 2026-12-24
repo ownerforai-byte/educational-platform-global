@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -147,6 +148,7 @@ fun ProfileScreen(
     val openEditor: () -> Unit = { onOpenRecord?.invoke() ?: onNavigatePath("/profile/edit") }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var showShareSheet by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     fun selectPage(index: Int) {
@@ -166,6 +168,20 @@ fun ProfileScreen(
     }
 
     com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(listState)
+
+    if (showShareSheet) {
+        ShareProfileSheet(
+            displayName = displayName,
+            initials = initials,
+            username = state.username,
+            userId = user?.id,
+            avatarUrl = state.avatarUrl,
+            levelNumber = state.level.level,
+            levelTitle = state.level.title,
+            sparks = state.sparks ?: 0,
+            onDismiss = { showShareSheet = false },
+        )
+    }
 
     LazyColumn(
         state = listState,
@@ -199,7 +215,7 @@ fun ProfileScreen(
                             .size(32.dp)
                             .clip(CircleShape)
                             .background(Color.White.copy(alpha = 0.16f))
-                            .clickable { onNavigatePath("/referrals") },
+                            .clickable { showShareSheet = true },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -462,7 +478,7 @@ fun ProfileScreen(
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                "Sign in to sync your progress, join the community and chat with Veer.",
+                                "Sign in to sync your progress, join the community and chat with Verner.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -726,15 +742,12 @@ private fun SubjectMasteryBoard(
 @Composable
 private fun ProgressTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        BoardHeader("Progress", "Your journey, streaks and the record of finished work.")
+        BoardHeader("Progress", "Your scores, completed topics and quiz history.")
         MenuList {
-            MenuRow(Icons.Filled.SpaceDashboard, "Dashboard", "Your study day in one view") { onNavigatePath("/dashboard") }
-            MenuRow(Icons.Filled.Target, "Study goals", "Subjects, exam date and daily target") { onNavigatePath("/goals") }
+            MenuRow(Icons.Filled.BarChart3, "Study Analytics", "Scores, trends & weak areas") { onNavigatePath("/analytics") }
+            MenuRow(Icons.Filled.History, "Quiz History", "Review past scores & mistakes") { onNavigatePath("/ai-quiz/history") }
             MenuRow(Icons.Filled.TrendingUp, "Learning progress", "${state.topicsCompleted} topics completed") { onNavigatePath("/progress") }
-            MenuRow(Icons.Filled.LocalFireDepartment, "Streaks & badges", "What you have already earned") { onNavigatePath("/streaks") }
             MenuRow(Icons.Filled.Award, "Achievements", "Milestones across the platform") { onNavigatePath("/achievements") }
-            MenuRow(Icons.Filled.Assessment, "Report Card", "Your term-level summary") { onNavigatePath("/report-card") }
-            MenuRow(Icons.Filled.BarChart3, "Analytics", "How you have been studying") { onNavigatePath("/analytics") }
             MenuRow(Icons.Filled.Badge, "Certificates", "Course certificates you earned") { onNavigatePath("/certificates") }
         }
     }
@@ -807,7 +820,7 @@ private fun WeekTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
                         modifier = Modifier
                             .clip(CircleShape)
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                            .clickable { onNavigatePath("/streaks") }
+                            .clickable { onNavigatePath("/learn") }
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     ) {
                         Text(
@@ -1048,7 +1061,7 @@ private fun MoreTab(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MoreGroup("Learning") {
-            MenuRow(Icons.Filled.HistoryEdu, "Veer history", "Everything you asked Veer") { onNavigatePath("/ai/history") }
+            MenuRow(Icons.Filled.HistoryEdu, "Verner history", "Everything you asked Verner") { onNavigatePath("/ai/history") }
         }
         MoreGroup("Customise") {
             MenuRow(Icons.Filled.Person, "Profile details", "Name, bio, photo and links", onClick = openEditor)

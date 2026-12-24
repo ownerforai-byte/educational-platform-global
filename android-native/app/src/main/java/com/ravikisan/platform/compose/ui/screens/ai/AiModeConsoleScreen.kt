@@ -322,7 +322,7 @@ class AiModeConsoleViewModel @Inject constructor(
         }
         if (content.isEmpty() || isStreaming.value) return
         if (guestLimited) {
-            _error.value = "You've used all your free chat messages for today. Sign in to keep asking Veer and save your chat history."
+            _error.value = "You've used all your free chat messages for today. Sign in to keep asking Verner and save your chat history."
             return
         }
         _attachments.value = emptyList()
@@ -561,7 +561,7 @@ fun AiModeConsoleScreen(
             },
             onStop = viewModel::stopStreaming,
             isStreaming = isStreaming,
-            placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask Veer anything…",
+            placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask Verner anything…",
             onEnhance = { viewModel.enhance(input) },
             enhancing = enhancing,
             attachments = attachments,

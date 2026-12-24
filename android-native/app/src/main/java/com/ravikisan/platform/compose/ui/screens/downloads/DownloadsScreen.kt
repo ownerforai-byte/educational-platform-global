@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -1126,36 +1127,87 @@ private fun SubjectUnitPickers(state: DownloadsUiState, viewModel: DownloadsView
     val subjectName = state.subjects.firstOrNull { it.key == state.subjectKey }
         ?.let { "${it.subjectName} (${it.className})" } ?: state.subjectKey.ifEmpty { "No subjects" }
     val activeUnit = state.units.firstOrNull { it.id == state.activeUnitId }
-    Row(
+    Column(
         Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("Subject", style = MaterialTheme.typography.labelMedium)
-        OutlinedButton(onClick = { subjectExpanded = true }) { Text(subjectName, maxLines = 1) }
-        DropdownMenu(expanded = subjectExpanded, onDismissRequest = { subjectExpanded = false }) {
-            state.subjects.forEach { subject ->
-                DropdownMenuItem(
-                    text = { Text("${subject.subjectName} (${subject.className})", maxLines = 1) },
-                    onClick = {
-                        viewModel.pickSubject(subject.key)
-                        subjectExpanded = false
-                    },
-                )
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                "Subject",
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
+                color = Color(0xFF6B7280),
+                modifier = Modifier.width(52.dp),
+            )
+            Box(Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = { subjectExpanded = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                ) {
+                    Text(
+                        subjectName,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(Icons.Filled.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
+                }
+                DropdownMenu(expanded = subjectExpanded, onDismissRequest = { subjectExpanded = false }) {
+                    state.subjects.forEach { subject ->
+                        DropdownMenuItem(
+                            text = { Text("${subject.subjectName} (${subject.className})", fontSize = 12.5.sp) },
+                            onClick = {
+                                viewModel.pickSubject(subject.key)
+                                subjectExpanded = false
+                            },
+                        )
+                    }
+                }
             }
         }
         if (state.units.isNotEmpty()) {
-            Text("Unit", style = MaterialTheme.typography.labelMedium)
-            OutlinedButton(onClick = { unitExpanded = true }) { Text(activeUnit?.title ?: "Unit", maxLines = 1) }
-            DropdownMenu(expanded = unitExpanded, onDismissRequest = { unitExpanded = false }) {
-                state.units.forEach { unit ->
-                    DropdownMenuItem(
-                        text = { Text(unit.title, maxLines = 1) },
-                        onClick = {
-                            viewModel.pickUnit(unit.id)
-                            unitExpanded = false
-                        },
-                    )
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    "Unit",
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
+                    color = Color(0xFF6B7280),
+                    modifier = Modifier.width(52.dp),
+                )
+                Box(Modifier.weight(1f)) {
+                    OutlinedButton(
+                        onClick = { unitExpanded = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            activeUnit?.title ?: "Select unit",
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(Icons.Filled.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp))
+                    }
+                    DropdownMenu(expanded = unitExpanded, onDismissRequest = { unitExpanded = false }) {
+                        state.units.forEach { unit ->
+                            DropdownMenuItem(
+                                text = { Text(unit.title, fontSize = 12.5.sp) },
+                                onClick = {
+                                    viewModel.pickUnit(unit.id)
+                                    unitExpanded = false
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

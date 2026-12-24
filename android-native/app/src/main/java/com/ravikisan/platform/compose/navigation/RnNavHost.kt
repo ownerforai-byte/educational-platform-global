@@ -1016,7 +1016,7 @@ fun RnNavHost() {
         } else {
             com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
                 title = "AI Tools",
-                description = "Veer chat, quizzes, diagrams and the AI studio.",
+                description = "Verner chat, quizzes, diagrams and the AI studio.",
                 onGoHome = { goTopLevel(Routes.HOME) },
                 current = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(shellState.access),
                 required = com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PLUS,
@@ -1327,26 +1327,6 @@ fun RnNavHost() {
         topBar = {
             if (currentRoute in readingRoutes) {
                 com.ravikisan.platform.compose.ui.components.shell.ReadingHeader(navigateBack)
-            } else if (showShellChrome) {
-                AppHeader(
-                    state = shellState,
-                    onOpenHome = { goTopLevel(Routes.HOME) },
-                    onOpenSearch = { openNativeRoute(Routes.SEARCH) },
-                    onOpenCredits = { openNativeRoute(Routes.CREDITS) },
-                    onOpenProfile = { goTopLevel(Routes.PROFILE) },
-                    onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
-                    onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
-                    onOpenDirectory = { openNativeRoute(Routes.SITEMAP_PAGE) },
-                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
-                    onOpenController = { openNativeRoute(Routes.CONTROLLER) },
-                    onOpenOwner = { openNativeRoute(Routes.OWNER) },
-                    onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
-                    onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
-                    canNavigateBack = canNavigateBack,
-                    onNavigateBack = navigateBack,
-                    // Search row removed from the header: the search entry lives on the Home screen.
-                    showExpandedSearchRow = false,
-                )
             }
         },
         bottomBar = {
@@ -1997,7 +1977,14 @@ fun RnNavHost() {
             composable(
                 route = Routes.REFERRALS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/referrals" }),
-            ) { tierGate(Routes.REFERRALS, "Refer and Earn") { ReferralsScreen() } }
+            ) {
+                tierGate(Routes.REFERRALS, "Refer and Earn") {
+                    ReferralsScreen(
+                        onBack = navigateBack,
+                        onOpenCommunitySearch = { _ -> navController.navigateSafely(Routes.USERS) },
+                    )
+                }
+            }
             composable(
                 route = Routes.SITE_INDEX,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/site-index" }),
@@ -2306,13 +2293,25 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/bookmarks" }),
             ) {
                 BookmarksScreen(
+                    onBack = navigateBack,
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
                     onOpenLocalBookmark = { local ->
-                        if (local.kind == "pyq" && local.href.startsWith("/pyqs?")) {
-                            navController.navigateSafely(Routes.PYQS + "?target=" + android.net.Uri.encode(local.href))
-                        } else navController.navigateSafely(Routes.studyUnit(local.id))
+                        when {
+                            local.kind == "pyq" || local.kind == "paper" -> {
+                                if (local.href.startsWith("/pyqs?")) {
+                                    navController.navigateSafely(Routes.PYQS + "?target=" + android.net.Uri.encode(local.href))
+                                } else {
+                                    navController.navigateSafely(Routes.PYQS)
+                                }
+                            }
+                            local.kind == "translation" -> navController.navigateSafely(Routes.AI_LANGUAGE_TRANSLATION)
+                            local.kind == "post" -> navController.navigateSafely(Routes.COMMUNITY)
+                            local.kind == "meaning" -> navController.navigateSafely(Routes.LEARN)
+                            local.href.isNotBlank() -> openPath(local.href)
+                            else -> navController.navigateSafely(Routes.studyUnit(local.id))
+                        }
                     },
                     onOpenBookmark = { bookmark ->
                         // The resource detail page renders the bookmarked content;

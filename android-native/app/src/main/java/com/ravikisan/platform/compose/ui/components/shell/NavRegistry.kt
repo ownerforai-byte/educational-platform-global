@@ -76,15 +76,15 @@ data class NavSection(
 
 /** `sections.ts` SECTIONS, in website order. */
 val HOME_SECTIONS: List<NavSection> = listOf(
-    NavSection("guest-home-chat", "Chat with AI", "Home chat widget — Veer answers in the visitor bubbles.", "/", GUEST, Icons.Filled.ChatBubble),
+    NavSection("guest-home-chat", "Chat with AI", "Home chat widget — Verner answers in the visitor bubbles.", "/", GUEST, Icons.Filled.ChatBubble),
     NavSection("visuals-mindmaps", "Visuals & Mindmaps", "HD visuals, concept maps and legend sheets..", "/mindmap", PLUS, Icons.Filled.Science),
     NavSection("ad-p-table", "Ad P Table", "The 118-element Ad P table and CEE entrance hub..", "/ad-p-table", PLUS, Icons.Filled.TableChart),
     NavSection("labs-3d", "3D Labs & Videos", "Interactive labs across physics, chemistry, biology and math..", "/lab", PLUS, Icons.Filled.Science),
     NavSection("ai-quiz", "AI Quiz", "Adaptive quizzes..", "/ai-quiz", PLUS, Icons.Filled.Quiz),
     NavSection("veer-chat", "Verner AI Chat", "Study, Nepali, and Grammar consoles.", "/chat", PLUS, Icons.Filled.SmartToy),
-    NavSection("veer-studio", "Veer Studio", "Math, diagrams, deep-dive, search, and the tutor console..", "/ai", PLUS, Icons.Filled.AutoAwesome),
+    NavSection("veer-studio", "Verner Studio", "Math, diagrams, deep-dive, search, and the tutor console..", "/ai", PLUS, Icons.Filled.AutoAwesome),
     NavSection("community-feed", "Community", "The public study board — ask, answer, and read bot replies.", "/ai/community", GUEST, Icons.Filled.Forum),
-    NavSection("veer-math", "Veer Math Solver", "Step-by-step calculus, algebra and formula derivations solver.", "/ai/math", PLUS, Icons.Filled.Calculate),
+    NavSection("veer-math", "Verner Math Solver", "Step-by-step calculus, algebra and formula derivations solver.", "/ai/math", PLUS, Icons.Filled.Calculate),
     NavSection("veer-deep-dive", "Detail", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
     NavSection("search", "Search", "Search the whole library.", "/search", PLUS, Icons.Filled.Search),
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
@@ -116,7 +116,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("analytics", "Analytics", "Accuracy by subject and topic, plus trends.", "/analytics", PRO, Icons.Filled.Insights),
     NavSection("streaks", "Streaks and Badges", "Your daily streak and achievement badges.", "/streaks", MEMBER, Icons.Filled.LocalFireDepartment),
     NavSection("community", "Study Spaces", "Subject study spaces with threads.", "/community", PLUS, Icons.Filled.Groups),
-    NavSection("ask", "Ask", "Ask Veer a single question.", "/ask", PLUS, Icons.Filled.Help),
+    NavSection("ask", "Ask", "Ask Verner a single question.", "/ask", PLUS, Icons.Filled.Help),
     NavSection("my-notes", "My Notes", "Your own notes, kept on the device.", "/my-notes", MEMBER, Icons.Filled.NoteAlt),
     NavSection("downloads", "Offline Study", "Offline packs for airplane mode.", "/downloads", OWNER, Icons.Filled.Download),
     NavSection("billing", "Billing", "Plan, receipts and the spark wallet.", "/billing", MEMBER, Icons.Filled.Payments),
@@ -172,11 +172,8 @@ internal val practiceLinks = listOf(
 )
 
 internal val learnResources = listOf(
-    StudyLink("/exams", "Exams"),
-    StudyLink("/lab", "Labs"),
-    StudyLink("/formulas", "Formula Sheets"),
-    StudyLink("/legend", "Legends & Key Facts"),
-    StudyLink("/notes", "Notes archive"),
+    StudyLink("/legend", "Legend & Key Facts"),
+    StudyLink("/notes", "Note Archives"),
 )
 
 /**
@@ -210,11 +207,11 @@ val APP_TABS: List<AppTab> = listOf(
 /** Website `ACCESS_LABELS` — the rung chip text on cards and menus. */
 fun accessLabel(level: StudyAccessLevel): String = level.label
 
-/** Website `TIER_SPARKS` — the hero's "Veer access" figure (no daily counts; usage comes from GET /api/ai/spark). */
+/** Website `TIER_SPARKS` — the hero's "Verner access" figure (no daily counts; usage comes from GET /api/ai/spark). */
 fun tierSparks(level: StudyAccessLevel): String = when (level) {
     GUEST -> "Home guide"
     MEMBER -> "Community chat"
-    PLUS -> "Veer studio"
+    PLUS -> "Verner studio"
     PRO -> "Every index"
     OWNER -> "Unlimited"
 }
@@ -232,7 +229,7 @@ fun tierHeadline(level: StudyAccessLevel): String = when (level) {
 fun tierBlurb(level: StudyAccessLevel): String = when (level) {
     GUEST -> "Community posts, study questions, and your progress."
     MEMBER -> "Community posts, study questions, and your progress."
-    PLUS -> "Everything a Member has, plus Class 12, past papers, labs, and Veer studio."
+    PLUS -> "Everything a Member has, plus Class 12, past papers, labs, and Verner studio."
     PRO -> "Journal, worked numericals, the CEE track and the board exam suite, plus every index: derivations, the PDF library, graph banks and the knowledge hubs."
     OWNER -> "Every section is open and every spark is unlimited."
 }
@@ -253,7 +250,7 @@ fun spotlightsFor(level: StudyAccessLevel): List<Spotlight> = when (level) {
         Spotlight("Class 12 Notes", "Advanced theory notes and board-exam depth.", "/class-12-notes", Icons.Filled.School),
         Spotlight("Practice & PYQ", "Past-year question banks — learn from the past.", "/pyqs", Icons.Filled.HistoryEdu),
         Spotlight("Labs", "Interactive labs and videos.", "/lab", Icons.Filled.Science),
-        Spotlight("Veer Studio", "Math, diagrams, deep-dive, and quiz.", "/ai", Icons.Filled.AutoAwesome),
+        Spotlight("Verner Studio", "Math, diagrams, deep-dive, and quiz.", "/ai", Icons.Filled.AutoAwesome),
     )
     PRO -> listOf(
         Spotlight("Journal", "Your private study journal — one entry per day.", "/journal", Icons.Filled.EditNote),

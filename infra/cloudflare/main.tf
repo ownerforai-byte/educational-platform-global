@@ -148,6 +148,49 @@ resource "cloudflare_r2_bucket" "curriculum" {
   location   = "APAC"
 }
 
+# ── Load Balancer: health-checked origin failover + geo-steering ───────────
+resource "cloudflare_load_balancer_monitor" "api_health" {
+  account_id     = var.account_id
+  type           = "https"
+  method         = "GET"
+  path           = "/api/health"
+  interval       = 60
+  timeout        = 5
+  retries        = 2
+  expected_codes = "200"
+  description    = "Verner API health monitor"
+}
+
+resource "cloudflare_load_balancer_pool" "primary_pool" {
+  account_id = var.account_id
+  name       = "verner-primary-pool"
+  monitor    = cloudflare_load_balancer_monitor.api_health.id
+
+  origins {
+    name    = "verner-edge-primary"
+    address = "harindrasah.com.np"
+    enabled = true
+    weight  = 1
+  }
+
+  origins {
+    name    = "verner-edge-secondary"
+    address = "www.harindrasah.com.np"
+    enabled = true
+    weight  = 0.5
+  }
+}
+
+resource "cloudflare_load_balancer" "api_lb" {
+  zone_id          = var.zone_id
+  name             = "api.harindrasah.com.np"
+  fallback_pool_id = cloudflare_load_balancer_pool.primary_pool.id
+  default_pool_ids = [cloudflare_load_balancer_pool.primary_pool.id]
+  steering_policy  = "dynamic_latency"
+  proxied          = true
+  description      = "Latency-steered Cloudflare Load Balancer for Verner web & Android"
+}
+
 output "r2_bucket" {
   value = cloudflare_r2_bucket.curriculum.name
 }

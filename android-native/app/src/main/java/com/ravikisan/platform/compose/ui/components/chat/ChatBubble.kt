@@ -72,7 +72,7 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
 fun ChatBubble(
     message: ChatMessage,
     modifier: Modifier = Modifier,
-    title: String = "Veer",
+    title: String = "Verner",
     meta: String? = null,
     onRegenerate: (() -> Unit)? = null,
     onDeeper: (() -> Unit)? = null,
@@ -179,7 +179,7 @@ private fun AssistantCard(
         ) {
             Icon(
                 Icons.Filled.AutoAwesome,
-                contentDescription = "Veer",
+                contentDescription = "Verner",
                 modifier = Modifier.size(14.dp),
                 tint = MaterialTheme.colorScheme.primary,
             )

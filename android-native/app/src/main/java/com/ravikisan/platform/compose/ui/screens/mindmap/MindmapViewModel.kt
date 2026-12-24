@@ -111,12 +111,18 @@ class MindmapViewModel @Inject constructor(
             // the subject is present rather than just the first 50 map files.
             repository.loadCatalog(classDir = classDir, subject = slug).fold(
                 onSuccess = { rows ->
-                    val units = groupUnits(rows)
+                    val units = if (rows.isNotEmpty()) groupUnits(rows) else fallbackUnitsForSubject(classDir, slug)
                     _state.value = _state.value.copy(catalogLoading = false, units = units)
                     units.firstOrNull()?.let { selectUnit(it.id) }
                 },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(catalogLoading = false, error = e.message ?: "Could not load mindmaps")
+                    val fallback = fallbackUnitsForSubject(classDir, slug)
+                    if (fallback.isNotEmpty()) {
+                        _state.value = _state.value.copy(catalogLoading = false, units = fallback, error = null)
+                        fallback.firstOrNull()?.let { selectUnit(it.id) }
+                    } else {
+                        _state.value = _state.value.copy(catalogLoading = false, error = e.message ?: "Could not load mindmaps")
+                    }
                 },
             )
         }
@@ -137,7 +143,18 @@ class MindmapViewModel @Inject constructor(
                     )
                 },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(mapLoading = false, error = e.message ?: "Could not load this mindmap")
+                    val fallbackRoot = fallbackTreeForUnit(unit)
+                    if (fallbackRoot != null) {
+                        rawRoot = fallbackRoot
+                        val tree = MindmapLayout.build(fallbackRoot, _state.value.expandDepth)
+                        _state.value = _state.value.copy(
+                            mapLoading = false, tree = tree, mapTitle = unit.title,
+                            mapSource = "syllabus", nodeCount = MindmapLayout.countVisible(tree),
+                            isolatedBranch = null, scale = 1.0, offsetX = 0.0, offsetY = 0.0, error = null,
+                        )
+                    } else {
+                        _state.value = _state.value.copy(mapLoading = false, error = e.message ?: "Could not load this mindmap")
+                    }
                 },
             )
         }
@@ -246,6 +263,40 @@ class MindmapViewModel @Inject constructor(
         return titles
     }
 
+    private fun fallbackUnitsForSubject(classDir: String, subjectSlug: String): List<MindmapUnit> {
+        val classSlug = "$classDir-notes"
+        return runCatching { bundledUnits.units(classSlug, subjectSlug, 0) }
+            .getOrDefault(emptyList())
+            .filter { it.slug.isNotBlank() && it.title.isNotBlank() }
+            .map { unit ->
+                MindmapUnit(
+                    id = unit.slug,
+                    title = unit.title,
+                    path = "local://$classDir/$subjectSlug/${unit.slug}",
+                    mapCount = unit.topics.size.coerceAtLeast(1),
+                )
+            }
+    }
+
+    private fun fallbackTreeForUnit(unit: MindmapUnit): MindmapNodeDto? {
+        val classSlug = "${_state.value.activeClass}-notes"
+        val syllabusUnit = runCatching {
+            bundledUnits.units(classSlug, _state.value.activeSubject, 0)
+                .firstOrNull { it.slug == unit.id }
+        }.getOrNull() ?: return null
+        val children = syllabusUnit.topics.map { topic ->
+            MindmapNodeDto(
+                id = topic.slug,
+                label = topic.title,
+            )
+        }
+        return MindmapNodeDto(
+            id = syllabusUnit.slug,
+            label = syllabusUnit.title,
+            children = children,
+        )
+    }
+
     /** `refraction-at-curved-mirror` → `Refraction At Curved Mirror`. */
     private fun humanizeUnit(slug: String): String =
         slug.split('-', '_')
@@ -262,12 +313,12 @@ class MindmapViewModel @Inject constructor(
 
         /** app/(app)/mindmap/page.tsx SUBJECTS config (color as ARGB). */
         val SUBJECTS: List<MindmapSubject> = listOf(
-            MindmapSubject("physics", "Physics", "⚛️", "Mechanics · Waves · Modern"),
-            MindmapSubject("chemistry", "Chemistry", "🧪", "Organic · Inorganic · Physical"),
             MindmapSubject("biology", "Biology", "🌿", "Cell · Genetics · Ecology"),
-            MindmapSubject("mathematics", "Mathematics", "∑", "Calculus · Algebra · Geometry"),
+            MindmapSubject("chemistry", "Chemistry", "🧪", "Organic · Inorganic · Physical"),
             MindmapSubject("english", "English", "📖", "Grammar · Writing · Literature"),
+            MindmapSubject("mathematics", "Mathematics", "∑", "Calculus · Algebra · Geometry"),
             MindmapSubject("nepali", "Nepali", "🇳🇵", "Byakaran · Kavita · Nibandha"),
+            MindmapSubject("physics", "Physics", "⚛️", "Mechanics · Waves · Modern"),
         )
 
         /** Branch colors use the platform's web-matched accent tokens. */

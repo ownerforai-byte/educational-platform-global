@@ -1,10 +1,11 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
-import com.ravikisan.platform.compose.ui.components.shell.StudyLink
-import com.ravikisan.platform.compose.ui.components.shell.practiceLinks
-import com.ravikisan.platform.compose.ui.components.shell.learnResources
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -35,6 +36,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Description
@@ -62,6 +64,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -667,11 +670,7 @@ private fun SubjectHubSurface(
                     Tab(
                         selected = displayTab == tab,
                         onClick = {
-                            if (tab !in availableTabs) {
-                                locked = tab.label + " requires " + tab.minTier.label + " access."
-                            } else {
-                                selectedTab = tab.index
-                            }
+                            selectedTab = tab.index
                         },
                         icon = {
                             Icon(if (tab !in availableTabs) Icons.Filled.Lock else when (tab) {
@@ -709,7 +708,13 @@ private fun SubjectHubSurface(
             else -> {
                 if (state.unitsFromCache) item { OfflineMessage() }
                 item {
-                    AnimatedContent(targetState = displayTab) { tab ->
+                    AnimatedContent(
+                        targetState = displayTab,
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
+                        },
+                        label = "subject-hub-tab",
+                    ) { tab ->
                         when (tab) {
                             SubjectHubTab.CHAPTERS -> ChapterHub(
                                 entry.classSlug.orEmpty(), subject.slug, subject.name,
@@ -738,11 +743,10 @@ private fun SubjectHubSurface(
                                 actionLabel = "Open Theory Notes",
                                 onAction = { onNavigatePath("$basePath/theory") },
                             )
-                            SubjectHubTab.MIND_MAP -> InlineHubTabPanel(
-                                title = "Mindmaps · ${subject.name}",
-                                subtitle = "Visual topic and unit maps connecting every key concept in ${subject.name}.",
-                                actionLabel = "Open Mindmap",
-                                onAction = { onNavigatePath("/mindmap?subject=${android.net.Uri.encode(subject.slug)}") },
+                            SubjectHubTab.MIND_MAP -> com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen(
+                                initialSubject = subject.slug,
+                                embedded = true,
+                                onOpenAuth = { onNavigatePath("/login") },
                             )
                             SubjectHubTab.PRACTICALS -> InlineHubTabPanel(
                                 title = "Practicals · ${subject.name}",
@@ -751,11 +755,13 @@ private fun SubjectHubSurface(
                                 actionLabel = if (isScienceSubject) "Open Practicals" else null,
                                 onAction = { onNavigatePath("/practical?subject=${android.net.Uri.encode(subject.slug)}") },
                             )
-                            SubjectHubTab.FORMULAS -> InlineHubTabPanel(
-                                title = "Formulas · ${subject.name}",
-                                subtitle = "All key equations, constants, and derivations for ${subject.name}.",
-                                actionLabel = "Open Formula Sheet",
-                                onAction = { onNavigatePath("/formulas") },
+                            SubjectHubTab.FORMULAS -> com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen(
+                                kind = com.ravikisan.platform.compose.ui.screens.corpus.BankKind.FORMULAS,
+                                classDir = entry.classSlug,
+                                subject = subject.slug,
+                                embedded = true,
+                                onSignIn = { onNavigatePath("/login") },
+                                onGoHome = { onNavigatePath("/home") },
                             )
                             SubjectHubTab.POSTS -> InlineHubTabPanel(
                                 title = "Community Posts · ${subject.name}",
@@ -1444,11 +1450,23 @@ private fun SubjectsSurface(
             }
         }
 
-        item(key = "practice") {
-            StudyActions("Practice & review", practiceLinks, onNavigatePath)
-        }
         item(key = "reference") {
-            StudyActions("Exams, labs & reference", learnResources, onNavigatePath)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                LearnHighlightBannerChip(
+                    title = "Legend & Key Facts",
+                    subtitle = "High-yield definitions, laws & quick facts",
+                    badge = "Key Facts",
+                    icon = Icons.Filled.AutoAwesome,
+                    onClick = { onNavigatePath("/legend") },
+                )
+                LearnHighlightBannerChip(
+                    title = "Note Archives",
+                    subtitle = "Curated chapter notes & study summaries",
+                    badge = "Archives",
+                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                    onClick = { onNavigatePath("/notes") },
+                )
+            }
         }
         if (state.access == StudyAccessLevel.OWNER) item(key = "offline") {
             CrossLinkBanner(
@@ -1462,14 +1480,63 @@ private fun SubjectsSurface(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StudyActions(title: String, links: List<StudyLink>, onOpen: (String) -> Unit) {
-    Column {
-        Text(title, style = MaterialTheme.typography.titleSmall)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            links.forEach { link ->
-                OutlinedButton(onClick = { onOpen(link.href) }) { Text(link.label) }
+private fun LearnHighlightBannerChip(
+    title: String,
+    subtitle: String,
+    badge: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        color = Color(0xFF0B6B8A),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    color = Color.White.copy(alpha = 0.88f),
+                )
+            }
+            Surface(
+                shape = CircleShape,
+                color = Color.White.copy(alpha = 0.18f),
+            ) {
+                Text(
+                    text = badge,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
             }
         }
     }

@@ -63,6 +63,7 @@ fun MindmapScreen(
     viewModel: MindmapViewModel = hiltViewModel(),
     onOpenAuth: () -> Unit = {},
     initialSubject: String? = null,
+    embedded: Boolean = false,
 ) {
     androidx.compose.runtime.LaunchedEffect(initialSubject) {
         if (!initialSubject.isNullOrBlank() && viewModel.state.value.activeSubject != initialSubject) {
@@ -87,6 +88,128 @@ fun MindmapScreen(
         if (state.tree != null && canvasSize.width > 0 && canvasSize.height > 0) {
             viewModel.fit(canvasSize.width.toDouble(), canvasSize.height.toDouble())
         }
+    }
+
+    if (embedded) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SectionKicker("Grade")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MindmapViewModel.CLASSES.forEach { klass ->
+                    val active = klass.dir == state.activeClass
+                    FilterChip(
+                        selected = active,
+                        onClick = { viewModel.selectClass(klass.dir) },
+                        label = { Text(klass.label) },
+                    )
+                }
+            }
+            SectionKicker("Choose a subject")
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                MindmapViewModel.SUBJECTS.forEach { subject ->
+                    val active = subject.slug == state.activeSubject
+                    val accent = subjectVisual(subject.slug).accent
+                    Card(
+                        modifier = Modifier.clickable { viewModel.selectSubject(subject.slug) },
+                        shape = RnShapes.xl,
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (active) accent.copy(alpha = 0.14f) else colors.surface,
+                        ),
+                        border = androidx.compose.foundation.BorderStroke(
+                            width = if (active) 1.5.dp else 1.dp,
+                            color = if (active) accent.copy(alpha = 0.65f) else colors.outlineVariant,
+                        ),
+                    ) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(subject.emoji, style = MaterialTheme.typography.titleMedium)
+                            Text(subject.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            Text(subject.tag, style = MaterialTheme.typography.labelSmall, color = accent)
+                        }
+                    }
+                }
+            }
+            if (state.units.isNotEmpty()) {
+                SectionKicker("Units (${state.units.size})")
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    state.units.forEach { unit ->
+                        FilterChip(
+                            selected = unit.id == state.activeUnitId,
+                            onClick = { viewModel.selectUnit(unit.id) },
+                            label = { Text(unit.title) },
+                        )
+                    }
+                }
+            } else if (!state.catalogLoading) {
+                Text(
+                    "No mindmaps are available for this subject yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+            if (state.tree != null) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(340.dp)
+                        .onSizeChanged { canvasSize = it },
+                ) {
+                    val tree = state.tree!!
+                    Canvas(
+                        Modifier
+                            .fillMaxSize()
+                            .pointerInput(tree) {
+                                detectTransformGestures { centroid, pan, zoom, _ ->
+                                    viewModel.transform(zoom, centroid.x.toDouble(), centroid.y.toDouble(), pan.x.toDouble(), pan.y.toDouble())
+                                }
+                            }
+                            .pointerInput(tree) {
+                                detectTapGestures { offset ->
+                                    val tx = (offset.x - state.offsetX) / state.scale
+                                    val ty = (offset.y - state.offsetY) / state.scale
+                                    viewModel.nodeAt(tx, ty)?.let { viewModel.toggleNode(it) }
+                                }
+                            },
+                    ) {
+                        drawRect(canvasBackground)
+                        // Reuse MindmapCanvas drawing via fit
+                        val nodes = MindmapLayout.visibleNodes(tree)
+                        nodes.forEach { node ->
+                            val left = (node.x * state.scale + state.offsetX).toFloat()
+                            val top = (node.y * state.scale + state.offsetY).toFloat()
+                            val w = (node.w * state.scale).toFloat()
+                            val h = (node.h * state.scale).toFloat()
+                            val accent = MindmapViewModel.branchColor(node.branchIndex)
+                            drawRoundRect(
+                                color = nodeBackground,
+                                topLeft = Offset(left, top),
+                                size = Size(w, h),
+                                cornerRadius = CornerRadius(12f, 12f),
+                            )
+                            drawRoundRect(
+                                color = accent,
+                                topLeft = Offset(left, top),
+                                size = Size(w, h),
+                                cornerRadius = CornerRadius(12f, 12f),
+                                style = Stroke(width = 2.5f),
+                            )
+                            drawIntoCanvas { canvas ->
+                                canvasTextPaint.color = primaryText.hashCode()
+                                canvasTextPaint.textSize = (13f * state.scale.toFloat()).coerceIn(10f, 22f)
+                                canvas.nativeCanvas.drawText(
+                                    node.label.take(28),
+                                    left + 12f,
+                                    top + h * 0.6f,
+                                    canvasTextPaint,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
     }
 
     LazyColumn(

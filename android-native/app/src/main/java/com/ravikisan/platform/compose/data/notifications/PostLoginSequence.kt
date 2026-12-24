@@ -76,8 +76,8 @@ fun memberSequence(
             body = when (tierLabel) {
                 "Owner" -> "Every surface is open to you: drill down into notes, run mock exams, and audit progress from the owner console."
                 "Pro" -> "You are on Pro: every index and the full exam suite are already unlocked."
-                "Plus" -> "You are on Plus: search, notes, labs and the Veer studio are open - try a mock exam next."
-                else -> "Start with your class notes, then practice a PYQ set - Veer explains every wrong answer."
+                "Plus" -> "You are on Plus: search, notes, labs and the Verner studio are open - try a mock exam next."
+                else -> "Start with your class notes, then practice a PYQ set - Verner explains every wrong answer."
             },
             navigateTo = "/subjects",
         )
@@ -85,7 +85,7 @@ fun memberSequence(
             id = 5103,
             kind = "sequence_upgrade",
             title = "Upgrade your tier",
-            body = "Go Plus for notes, labs and Veer studio - or Pro for every index.",
+            body = "Go Plus for notes, labs and Verner studio - or Pro for every index.",
             navigateTo = "/plans",
             highPriority = true,
         )
@@ -108,7 +108,7 @@ fun ownerRecall(
         Triple("Conceptual depth", "The knowledge hubs, derivations and theorem proofs are the deepest surfaces - worth a spot check.", "/knowledge"),
         Triple("Mock exams in progress", "Mock exams and entrance banks are ready - review a paper for scoring or content gaps.", "/mock-exams"),
         Triple("Progress snapshot", "Analytics and the report card aggregate live student activity - open one to see what is moving.", "/analytics"),
-        Triple("AI surfaces", "Veer chat, math solver and diagram studio share the live prompt chain - try one to sanity-check replies.", "/ai"),
+        Triple("AI surfaces", "Verner chat, math solver and diagram studio share the live prompt chain - try one to sanity-check replies.", "/ai"),
         Triple("Community pulse", "The student feed and study spaces show what learners are asking right now.", "/community"),
     )
     val unitCycle = recentUnits.size + concepts.size

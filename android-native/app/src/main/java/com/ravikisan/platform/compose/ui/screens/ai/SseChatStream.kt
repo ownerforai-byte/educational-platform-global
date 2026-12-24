@@ -53,7 +53,7 @@ class SseChatStream(
     override fun stream(history: List<ChatTurn>): Flow<String> = flow {
         val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(session)
         if (token.isNullOrBlank()) {
-            throw HttpException(401, "Sign in to chat with Veer")
+            throw HttpException(401, "Sign in to chat with Verner")
         }
         val body = json.encodeToString(
             AiChatRequestDto(
@@ -80,10 +80,10 @@ class SseChatStream(
     private fun translateFailure(http: HttpException): HttpException {
         val raw = http.message?.takeIf { it.isNotBlank() && !it.startsWith("SSE request failed:") }
         return when (http.status) {
-            401 -> HttpException(401, raw ?: "Sign in to chat with Veer")
+            401 -> HttpException(401, raw ?: "Sign in to chat with Verner")
             403 -> HttpException(403, raw ?: SseAiChatRepository.VEER_CHAT_TIER_DENIED)
             402 -> HttpException(402, raw ?: "Daily AI sparks used — they reset at 12:00 AM UTC.")
-            503 -> HttpException(503, raw ?: "Veer is temporarily unavailable. Please try again in a moment.")
+            503 -> HttpException(503, raw ?: "Verner is temporarily unavailable. Please try again in a moment.")
             504 -> HttpException(504, raw ?: "The AI took too long to answer. Please try again in a moment.")
             else -> http
         }

@@ -63,7 +63,7 @@ import javax.inject.Singleton
  *    cannot read the error body, so the limit is re-read from `/api/ai/spark`
  *    to reproduce the server's message verbatim);
  *  - guests have NO Veer chat access — the website's guest route answers a
- *    deterministic 403 ("Veer chat is for members"), mirrored here without a
+ *    deterministic 403 ("Verner chat is for members"), mirrored here without a
  *    wasted round-trip. Guest trial pools on other surfaces are server-attested
  *    (`remaining`/`limit` on the response) and never invented client-side.
  *
@@ -287,7 +287,7 @@ class SseAiChatRepository @Inject constructor(
     private suspend fun translateStreamFailure(http: HttpException): HttpException {
         val parsedMsg = http.message?.takeIf { it.isNotBlank() && !it.startsWith("SSE request failed:") }
         return when (http.status) {
-            401 -> HttpException(401, parsedMsg ?: "Sign in to chat with Veer")
+            401 -> HttpException(401, parsedMsg ?: "Sign in to chat with Verner")
             403 -> HttpException(403, parsedMsg ?: VEER_CHAT_TIER_DENIED)
             402 -> {
                 val limit = runCatching { sparkUsage().getOrNull()?.limit }.getOrNull()
@@ -300,7 +300,7 @@ class SseAiChatRepository @Inject constructor(
                     },
                 )
             }
-            503 -> HttpException(503, parsedMsg ?: "Veer is temporarily unavailable. Please try again in a moment.")
+            503 -> HttpException(503, parsedMsg ?: "Verner is temporarily unavailable. Please try again in a moment.")
             504 -> HttpException(504, parsedMsg ?: "The AI took too long to answer. Please try again in a moment.")
             else -> http
         }
@@ -449,9 +449,9 @@ class SseAiChatRepository @Inject constructor(
                 401 -> "Sign in to continue"
                 403 -> "This surface opens on a higher plan"
                 402 -> "Daily AI sparks used — they reset at 12:00 AM UTC."
-                503 -> "Veer is temporarily unavailable. Please try again in a moment."
+                503 -> "Verner is temporarily unavailable. Please try again in a moment."
                 504 -> "The AI took too long to answer. Please try again in a moment."
-                else -> "Veer is unreachable right now — try again in a moment."
+                else -> "Verner is unreachable right now — try again in a moment."
             }
         return HttpException(status, message)
     }
@@ -461,7 +461,7 @@ class SseAiChatRepository @Inject constructor(
         if (response.isSuccessful) {
             val body = response.body()
             if (body != null) Result.success(body)
-            else Result.failure(HttpException(response.code(), "Empty response from Veer"))
+            else Result.failure(HttpException(response.code(), "Empty response from Verner"))
         } else {
             Result.failure(httpFailure(response.code(), response.errorBody()?.string()))
         }
@@ -515,10 +515,10 @@ class SseAiChatRepository @Inject constructor(
     companion object {
         /** `requireVeerChatTier` denial copy — verbatim from aiSparkGate.ts. */
         const val VEER_CHAT_TIER_DENIED =
-            "Members can use Community and bot answers on posts. Private Veer Study, Nepali, and Grammar chats open on the Plus plan."
+            "Members can use Community and bot answers on posts. Private Verner Study, Nepali, and Grammar chats open on the Plus plan."
 
         /** Closed guest route (`guest.controller.ts`) — verbatim `error` field. */
-        const val GUEST_CHAT_DENIED = "Veer chat is for members"
+        const val GUEST_CHAT_DENIED = "Verner chat is for members"
 
         /** Guest trial pool mirror of backend GUEST_DAILY_LIMIT (server attests the real remainder). */
         const val GUEST_DAILY_LIMIT = 3

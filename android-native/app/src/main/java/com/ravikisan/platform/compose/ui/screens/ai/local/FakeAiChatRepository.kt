@@ -45,7 +45,7 @@ open class FakeAiChatRepository : AiChatRepository {
     val streamCalls = mutableListOf<StreamCall>()
     var streamChunks: List<AiStreamChunk> = listOf(
         AiStreamChunk.Content("Hello"),
-        AiStreamChunk.Content(" from Veer"),
+        AiStreamChunk.Content(" from Verner"),
         AiStreamChunk.Done(remaining = null, limit = null, continued = false),
     )
     var streamError: Throwable? = null

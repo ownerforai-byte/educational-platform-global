@@ -148,11 +148,11 @@ object SiteDirectory {
         ),
         DirectoryGroup(
             title = "AI Study Studio",
-            subtitle = "Veer tutor, subject classrooms, solvers, diagram studio and chat history.",
+            subtitle = "Verner tutor, subject classrooms, solvers, diagram studio and chat history.",
             items = listOf(
                 DirectoryItem("AI Tools Hub", Routes.AI_TOOLS, "All AI study companions"),
-                DirectoryItem("Veer Tutor", Routes.AI_TUTOR, "Streaming tutor with study widgets"),
-                DirectoryItem("Tutor Console", Routes.AI_TUTOR_CONSOLE, "Guided study sessions with Veer"),
+                DirectoryItem("Verner Tutor", Routes.AI_TUTOR, "Streaming tutor with study widgets"),
+                DirectoryItem("Tutor Console", Routes.AI_TUTOR_CONSOLE, "Guided study sessions with Verner"),
                 DirectoryItem("Subject Classrooms", Routes.AI_SUBJECTS, "Focused AI rooms per subject"),
                 DirectoryItem("Math Solver", Routes.AI_MATH, "Step-by-step numerical & equation help"),
                 DirectoryItem("Deep Dive", Routes.AI_DEEP_DIVE, "Long-form concept mastery breakdowns"),
@@ -160,7 +160,7 @@ object SiteDirectory {
                 DirectoryItem("AI Search", Routes.AI_SEARCH, "Ask across your syllabus corpus"),
                 DirectoryItem("AI Workspace", Routes.AI_WORKSPACE, "Multi-turn problem solving canvas"),
                 DirectoryItem("AI Quiz", Routes.AI_QUIZ, "Generate instant MCQ sets"),
-                DirectoryItem("AI History", Routes.AI_HISTORY, "Revisit saved Veer conversations"),
+                DirectoryItem("AI History", Routes.AI_HISTORY, "Revisit saved Verner conversations"),
                 DirectoryItem("Nepali Chat", Routes.CHAT_NEPALI, "Practice Nepali essays & answers"),
                 DirectoryItem("Grammar Chat", Routes.CHAT_GRAMMAR, "English grammar coaching & checks"),
             ),

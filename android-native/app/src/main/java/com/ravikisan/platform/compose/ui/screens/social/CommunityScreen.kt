@@ -198,17 +198,11 @@ fun CommunityScreen(
         when (selectedTab) {
             "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
             "CEE sets" -> {
+                com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen(
+                    onStartQuiz = { quizId -> onOpenPath("/quiz/$quizId") },
+                )
                 if (ceeSets.isNotEmpty()) {
                     CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
-                } else {
-                    Column(Modifier.padding(32.dp)) {
-                        Text("No CEE sets are bundled yet.", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "Add a set to assets/cee_sets.json to list it here.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
                 }
             }
             "Resources" -> ResourcesTab(
@@ -434,13 +428,26 @@ private fun PostsBoard(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(state.posts, key = { it.id }) { post ->
+                    val ctx = androidx.compose.ui.platform.LocalContext.current
                     PostCard(
                         onProfile = onProfile,
                         post = post,
                         onLike = { onLike(post.id) },
                         onComment = { onOpenComments(post) },
                         onShare = { onShare(post) },
-                        onSave = { onSave(post.id) },
+                        onSave = {
+                            onSave(post.id)
+                            val postTitle = post.title?.takeIf { it.isNotBlank() } ?: post.body.take(80)
+                            val authorName = post.author?.fullName?.takeIf { it.isNotBlank() } ?: "Community"
+                            com.ravikisan.platform.compose.data.local.BookmarkStore.toggle(
+                                context = ctx,
+                                id = "post_${post.id}",
+                                title = postTitle,
+                                subtitle = "$authorName · ${post.category}",
+                                href = "/ai/community/posts/${post.id}",
+                                kind = "post",
+                            )
+                        },
                     )
                 }
                 if (state.nextCursor != null) {
@@ -517,7 +524,7 @@ private fun NewCommunityPostDialog(
                     }
                 }
                 Text(
-                    "Open to everyone. Mention @Veer or keep Ask Verner AI on for a friendly reply highlighting your name.",
+                    "Open to everyone. Mention @Verner or keep Ask Verner AI on for a friendly reply highlighting your name.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -545,7 +552,7 @@ private fun NewCommunityPostDialog(
                 OutlinedTextField(
                     value = body,
                     onValueChange = { if (it.length <= 4000) body = it },
-                    label = { Text("Write your question, notes, or mention @Veer…") },
+                    label = { Text("Write your question, notes, or mention @Verner…") },
                     minLines = 4,
                     maxLines = 8,
                     modifier = Modifier.fillMaxWidth(),
@@ -565,15 +572,15 @@ private fun NewCommunityPostDialog(
                     )
                     TextButton(
                         onClick = {
-                            if (!body.contains("@veer", ignoreCase = true)) {
-                                body = if (body.isBlank()) "@Veer " else "${body.trimEnd()} @Veer "
+                            if (!body.contains("@verner", ignoreCase = true)) {
+                                body = if (body.isBlank()) "@Verner " else "${body.trimEnd()} @Verner "
                             }
                             askVeer = true
                         },
                     ) {
                         Icon(Icons.Filled.AlternateEmail, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Mention Veer")
+                        Text("Mention Verner")
                     }
                 }
                 Button(
@@ -591,7 +598,7 @@ private fun NewCommunityPostDialog(
                         Spacer(Modifier.width(8.dp))
                         Text("Publishing…")
                     } else {
-                        Text(if (askVeer) "Post & Ask @Veer" else "Publish post")
+                        Text(if (askVeer) "Post & Ask @Verner" else "Publish post")
                     }
                 }
             }
@@ -615,7 +622,7 @@ private fun CommentsBottomSheet(
     LaunchedEffect(state.replyTarget?.id) {
         val target = state.replyTarget ?: return@LaunchedEffect
         val handle = target.author?.username?.takeIf { it.isNotBlank() }
-            ?: if (target.author?.id == "rn-study-assistant") "Veer" else null
+            ?: if (target.author?.id == "rn-study-assistant") "Verner" else null
         if (handle != null && !draft.startsWith("@$handle", ignoreCase = true)) {
             draft = "@$handle ${draft.trimStart()}"
         }
@@ -685,7 +692,7 @@ private fun CommentsBottomSheet(
                     if (state.comments.isEmpty()) {
                         item {
                             Text(
-                                "No comments yet. Be the first to reply or mention @Veer!",
+                                "No comments yet. Be the first to reply or mention @Verner!",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(vertical = 18.dp),
@@ -728,14 +735,14 @@ private fun CommentsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 FilterChip(
-                    selected = draft.contains("@veer", ignoreCase = true),
+                    selected = draft.contains("@verner", ignoreCase = true),
                     onClick = {
-                        if (!draft.contains("@veer", ignoreCase = true)) {
-                            draft = if (draft.isBlank()) "@Veer " else "${draft.trimEnd()} @Veer "
+                        if (!draft.contains("@verner", ignoreCase = true)) {
+                            draft = if (draft.isBlank()) "@Verner " else "${draft.trimEnd()} @Verner "
                         }
                     },
                     leadingIcon = { Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(14.dp)) },
-                    label = { Text("@Veer") },
+                    label = { Text("@Verner") },
                 )
             }
             Row(

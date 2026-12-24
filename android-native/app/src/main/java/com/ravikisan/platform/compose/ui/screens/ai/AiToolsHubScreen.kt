@@ -294,7 +294,7 @@ fun AiToolsHubScreen(
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Icons.Filled.AutoAwesome, null)
-                            Text("Ask Veer", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                            Text("Ask Verner", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f))
                             Icon(Icons.Filled.ChevronRight, null)
                         }
@@ -333,13 +333,6 @@ fun AiToolsHubScreen(
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("History" to "/ai/history", "Workspace" to "/ai/workspace", "Practice" to "/practice").forEach { (title, href) ->
-                        AiClusterNav.routeForWebHref(href)?.let { route ->
-                            OutlinedButton(onClick = { onNavigate(route) }) { Text(title) }
-                        }
-                    }
-                }
                 Text(
                     "Pinned",
                     style = MaterialTheme.typography.titleSmall,

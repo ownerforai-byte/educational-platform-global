@@ -9,7 +9,7 @@ import com.ravikisan.platform.compose.ui.screens.ai.AiModeConsoleViewModel
  * /chat/nepali — the pure-Nepali console deep link. The SAME TutorConsole as
  * /chat with the नेपाली mode preselected (and persisted, exactly as if the
  * chip had been tapped) — `frontend/app/(app)/chat/nepali/page.tsx`.
- * Metadata title: "नेपाली Console — Veer, NEB Class 11 & 12".
+ * Metadata title: "नेपाली Console — Verner, NEB Class 11 & 12".
  */
 @Composable
 fun ChatNepaliScreen(
@@ -17,7 +17,7 @@ fun ChatNepaliScreen(
     viewModel: AiModeConsoleViewModel = hiltViewModel(),
 ) {
     AiModeConsoleScreen(
-        title = "नेपाली Console — Veer, NEB Class 11 & 12",
+        title = "नेपाली Console — Verner, NEB Class 11 & 12",
         initialConsole = "nepali",
         onNavigate = onNavigate,
         viewModel = viewModel,

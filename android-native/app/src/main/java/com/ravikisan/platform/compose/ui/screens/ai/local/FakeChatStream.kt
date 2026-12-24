@@ -37,7 +37,7 @@ class FakeChatStream(private val chunkDelayMs: Long = 40) : ChatEventStream {
                 "all non-zero digits count, zeros between non-zero digits count, and trailing zeros " +
                 "after a decimal point count. Dimensional analysis checks equation homogeneity and can " +
                 "derive relations — but it cannot find dimensionless constants."
-            "hello" in p || "hi" in p || "namaste" in p -> "Namaste! I'm Veer, your study companion. " +
+            "hello" in p || "hi" in p || "namaste" in p -> "Namaste! I'm Verner, your study companion. " +
                 "Ask me about any NEB syllabus topic — physics, biology, chemistry or maths."
             else -> "Good question. In the full build I answer from the curriculum corpus with citations " +
                 "to your syllabus units. For now this is the offline demo reply — try asking about " +

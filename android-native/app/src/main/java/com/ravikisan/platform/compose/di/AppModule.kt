@@ -104,6 +104,7 @@ object AppModule {
             .followSslRedirects(false)
             .addInterceptor(com.ravikisan.platform.compose.core.network.InstalledLibrary(context.assets))
             .addInterceptor(com.ravikisan.platform.compose.core.network.GlobalErrorInterceptor())
+            .addInterceptor(com.ravikisan.platform.compose.core.network.LoadBalancerInterceptor())
             .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1_000, maxDelayMs = 16_000))
             .addInterceptor(SessionAuthInterceptor(sessionStore))
             .addInterceptor(AttestationInterceptor(context, BuildConfig.VERSION_NAME))

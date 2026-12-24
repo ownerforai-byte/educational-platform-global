@@ -242,7 +242,7 @@ fun AiHistoryScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         AiToolShellHeader(
-            title = "Veer History Console",
+            title = "Verner History Console",
             description = "Search your saved conversations and have them presented as asked — signed in, and free.",
         )
         AiPlanStrip(
@@ -274,7 +274,7 @@ fun AiHistoryScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) }) { Text("Sign in") }
                         OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/chat")?.let(onNavigate) }) {
-                            Text("Use Veer as a guest")
+                            Text("Use Verner as a guest")
                         }
                     }
                 }
@@ -365,7 +365,7 @@ fun AiHistoryScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             state.sessions.isEmpty() -> Text(
-                "No saved conversations yet. Ask Veer something in the tutor console and it appears here, ready to search.",
+                "No saved conversations yet. Ask Verner something in the tutor console and it appears here, ready to search.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

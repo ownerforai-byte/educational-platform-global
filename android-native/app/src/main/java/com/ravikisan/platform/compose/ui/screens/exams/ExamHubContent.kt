@@ -85,7 +85,7 @@ object ExamHubContent {
             Resource("Class 11 Hub", "The first-year science foundation for entrance revision.", "/class-11-notes", "Foundation"),
             Resource("Class 12 Hub", "Second-year Biology, Chemistry and Physics in the same structure.", "/class-12-notes", "Foundation"),
             Resource("Practice Quiz Bank", "Short recall sets across the existing question banks.", "/quiz", "Recall"),
-            Resource("Adaptive Veer Quiz", "Generated questions that adapt to the topics you miss.", "/ai-quiz", "Adaptive"),
+            Resource("Adaptive Verner Quiz", "Generated questions that adapt to the topics you miss.", "/ai-quiz", "Adaptive"),
             Resource("Model Questions — Biology", "Entrance-style biology MCQs in syllabus order, with solving tricks.", "/exams/cee/biology/model-questions", "Model questions"),
             Resource("Model Questions — Chemistry", "Entrance-style chemistry MCQs in syllabus order, with solving tricks.", "/exams/cee/chemistry/model-questions", "Model questions"),
             Resource("Model Questions — Physics", "Entrance-style physics MCQs in syllabus order, with solving tricks.", "/exams/cee/physics/model-questions", "Model questions"),

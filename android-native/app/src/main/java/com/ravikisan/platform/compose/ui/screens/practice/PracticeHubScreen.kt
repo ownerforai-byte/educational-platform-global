@@ -80,11 +80,11 @@ private fun ErrorPane(message: String, onRetry: () -> Unit) {
 private fun SetList(sets: List<PracticeSet>, loading: Boolean, fromCache: Boolean, onOpenSet: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text("Practice", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("CEE Sets", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(
                 if (loading) "Loading exam catalog…"
                 else if (fromCache) "Offline — showing saved catalog"
-                else "Exam catalog — synced from the server",
+                else "Mock exam sets — synced from the server",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

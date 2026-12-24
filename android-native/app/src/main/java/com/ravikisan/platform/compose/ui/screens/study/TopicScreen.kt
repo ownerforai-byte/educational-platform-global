@@ -1415,7 +1415,7 @@ private fun CuratedNotesTab(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Veer · curated notes",
+                        "Verner · curated notes",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.ExtraBold,
                     )
@@ -1513,7 +1513,7 @@ private fun CuratedNotesTab(
             onStop = viewModel::stopStreaming,
             isStreaming = isStreaming,
             placeholder = "Ask a follow-up about $topicTitle…",
-            footerHint = "Answers stream here and are saved to your Veer chat history.",
+            footerHint = "Answers stream here and are saved to your Verner chat history.",
         )
     }
 }

@@ -35,7 +35,7 @@ import javax.inject.Inject
 
 /**
  * /ai/workspace — the Veer Workspace command deck. Port of
- * `AiWorkspaceDeck`: "VEER WORKSPACE" header, Start here chips, the four
+ * `AiWorkspaceDeck`: "VERNER WORKSPACE" header, Start here chips, the four
  * intent groups (Study / Solve / Create / Review) with their exact copy, and
  * the study-suggestions rail. Owner-only rows (Model Quad) stay out of every
  * other viewer's deck (AiToolGate rule).
@@ -82,7 +82,7 @@ fun AiWorkspaceScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
-            "VEER WORKSPACE",
+            "VERNER WORKSPACE",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.ExtraBold,
         )

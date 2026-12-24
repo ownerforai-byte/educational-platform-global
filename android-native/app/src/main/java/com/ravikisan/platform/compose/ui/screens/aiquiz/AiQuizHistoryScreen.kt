@@ -198,7 +198,7 @@ fun AiQuizHistoryScreen(
                 description = "Quiz history storage is not available in this deployment yet.",
             )
             state.rows.isEmpty() -> AiEmptyState(
-                description = "No completed quizzes yet. Generate a set in the Veer Quiz Generator and finish it — it lands here.",
+                description = "No completed quizzes yet. Generate a set in the Verner Quiz Generator and finish it — it lands here.",
             )
             else -> state.rows.forEach { row ->
                 Card(

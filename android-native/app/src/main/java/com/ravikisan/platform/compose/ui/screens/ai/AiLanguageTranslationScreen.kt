@@ -724,7 +724,15 @@ fun AiLanguageTranslationScreen(
                                 modifier = Modifier
                                     .size(34.dp)
                                     .clickable {
-                                        results[currentIndex] = activeResult.copy(saved = !activeResult.saved)
+                                        val nextSaved = com.ravikisan.platform.compose.data.local.BookmarkStore.toggle(
+                                            context = context,
+                                            id = "trans_${activeResult.translatedText.hashCode()}",
+                                            title = activeResult.translatedText.take(80),
+                                            subtitle = "$fromLang → ${activeResult.targetLanguage} · ${inputText.take(60)}",
+                                            href = "",
+                                            kind = "translation",
+                                        )
+                                        results[currentIndex] = activeResult.copy(saved = nextSaved)
                                     },
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

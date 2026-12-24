@@ -7,11 +7,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,10 +22,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
@@ -89,6 +89,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -320,10 +321,30 @@ fun SettingsScreen(
         com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
     }
 
-    val scroll = rememberScrollState()
-    val toolsVisit = remember { mutableStateOf(SectionVisit.NEW) }
-    val followVisit = remember { mutableStateOf(SectionVisit.NEW) }
-    androidx.compose.runtime.LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) scroll.scrollTo(0) }
+    val listState = rememberLazyListState()
+    var toolsSeen by remember { mutableStateOf(false) }
+    var toolsLeftAfterSeen by remember { mutableStateOf(false) }
+    var followSeen by remember { mutableStateOf(false) }
+    var followLeftAfterSeen by remember { mutableStateOf(false) }
+
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet()
+        }.collect { visibleKeys ->
+            if ("tools" in visibleKeys) {
+                toolsSeen = true
+            } else if (toolsSeen) {
+                toolsLeftAfterSeen = true
+            }
+            if ("follow_us" in visibleKeys) {
+                followSeen = true
+            } else if (followSeen) {
+                followLeftAfterSeen = true
+            }
+        }
+    }
+
+    LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) listState.scrollToItem(0) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -369,12 +390,15 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Column(
-            Modifier.weight(1f).verticalScroll(scroll).padding(vertical = 16.dp),
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             // ── Appearance ─────────────────────────────────────────────
-            if ("Appearance" in sections) GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
+            if ("Appearance" in sections) item(key = "appearance") {
+                GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
                 SettingsRow(
                     icon = Icons.Filled.Palette,
                     tint = RnAccent.violet,
@@ -478,9 +502,11 @@ fun SettingsScreen(
                     }
                 }
             }
+            }
 
             // ── Study ──────────────────────────────────────────────────
-            if ("Study" in sections) GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study") {
+            if ("Study" in sections) item(key = "study") {
+                GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study") {
                 // Owner 2026-12-08: exam-date improvement — the date persists to
                 // the device goals record (and syncs to the account so the
                 // reminder cron can send exam-date notifications), instead of
@@ -557,9 +583,11 @@ fun SettingsScreen(
                     }
                 }
             }
+            }
 
             // ── Account ────────────────────────────────────────────────
-            if ("Account" in sections) GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
+            if ("Account" in sections) item(key = "account") {
+                GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
                 SettingsRow(Icons.Filled.Share, RnAccent.sky, "Linked Accounts", "Google") {
                     Icon(
                         Icons.Filled.ChevronRight,
@@ -609,9 +637,11 @@ fun SettingsScreen(
                     }
                 }
             }
+            }
 
             // ── Notifications & accessibility ──────────────────────────
-            if ("Notifications" in sections) GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
+            if ("Notifications" in sections) item(key = "notifications") {
+                GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
                 val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
                 var reminderHour by rememberSaveable {
                     mutableStateOf(notificationPrefs.dailyReminderHour)
@@ -685,9 +715,11 @@ fun SettingsScreen(
                     )
                 }
             }
+            }
 
             // ── Sound & Haptics ────────────────────────────────────────
-            if ("Sound & Haptics" in sections) GroupCard(Icons.Filled.MusicNote, RnAccent.violet, "Sound & Haptics") {
+            if ("Sound & Haptics" in sections) item(key = "sound_haptics") {
+                GroupCard(Icons.Filled.MusicNote, RnAccent.violet, "Sound & Haptics") {
                 SettingsRow(Icons.Filled.MusicNote, RnAccent.violet, "Sound Effects", "Soft click when you tap the bottom bar") {
                     Switch(
                         checked = state.soundEnabled,
@@ -713,9 +745,11 @@ fun SettingsScreen(
                     )
                 }
             }
+            }
 
             // ── Storage & Data ─────────────────────────────────────────
-            if ("Storage & Data" in sections) GroupCard(Icons.Filled.Smartphone, RnAccent.emerald, "Storage & Data") {
+            if ("Storage & Data" in sections) item(key = "storage_data") {
+                GroupCard(Icons.Filled.Smartphone, RnAccent.emerald, "Storage & Data") {
                 SettingsLink(Icons.Filled.Menu, RnAccent.emerald, "Downloads", "Offline chapters saved on device") {
                     onNavigatePath("/downloads")
                 }
@@ -748,9 +782,11 @@ fun SettingsScreen(
                     )
                 }
             }
+            }
 
             // ── For institutions ───────────────────────────────────────
-            if ("For institutions" in sections) GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
+            if ("For institutions" in sections) item(key = "institutions") {
+                GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
                 SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
                 }
@@ -758,27 +794,30 @@ fun SettingsScreen(
                     ConfidentialBadge()
                 }
             }
+            }
 
             // ── Owner & Controller (visible only to ravikisan1814@gmail.com / role:owner) ──
             val isOwner = com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor(state.user) ==
                 com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.OWNER
             val showOwner = isOwner && shows("Owner Controller Admin User Flag Approval Premium")
             if (showOwner) {
-                GroupCard(Icons.Filled.Lock, RnAccent.violet, "Owner & Controller") {
-                    SettingsLink(Icons.Filled.Smartphone, RnAccent.violet, "Controller", "Platform health, content stats and runtime switches") {
-                        onNavigatePath("/controller")
-                    }
-                    SettingsLink(Icons.Filled.Star, RnAccent.amber, "Owner Console", "Command center for owners") {
-                        onNavigatePath("/owner")
-                    }
-                    SettingsLink(Icons.Filled.Users, RnAccent.teal, "User Management", "Roles, plans and approvals") {
-                        onNavigatePath("/owner/users")
-                    }
-                    SettingsLink(Icons.Filled.Award, RnAccent.emerald, "Upgrade Approvals", "Review pending plan requests") {
-                        onNavigatePath("/owner/premium")
-                    }
-                    SettingsLink(Icons.Filled.Campaign, RnAccent.blue, "Admin & Feature Flags", "Operational toggles and moderation") {
-                        onNavigatePath("/admin")
+                item(key = "owner") {
+                    GroupCard(Icons.Filled.Lock, RnAccent.violet, "Owner & Controller") {
+                        SettingsLink(Icons.Filled.Smartphone, RnAccent.violet, "Controller", "Platform health, content stats and runtime switches") {
+                            onNavigatePath("/controller")
+                        }
+                        SettingsLink(Icons.Filled.Star, RnAccent.amber, "Owner Console", "Command center for owners") {
+                            onNavigatePath("/owner")
+                        }
+                        SettingsLink(Icons.Filled.Users, RnAccent.teal, "User Management", "Roles, plans and approvals") {
+                            onNavigatePath("/owner/users")
+                        }
+                        SettingsLink(Icons.Filled.Award, RnAccent.emerald, "Upgrade Approvals", "Review pending plan requests") {
+                            onNavigatePath("/owner/premium")
+                        }
+                        SettingsLink(Icons.Filled.Campaign, RnAccent.blue, "Admin & Feature Flags", "Operational toggles and moderation") {
+                            onNavigatePath("/admin")
+                        }
                     }
                 }
             }
@@ -796,82 +835,95 @@ fun SettingsScreen(
                 heading to matches
             }
             if (sections.isEmpty() && !showOwner && studyResults.all { it.second.isEmpty() }) {
-                Text("No matching settings. Try another search.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                item(key = "no_matches") {
+                    Text("No matching settings. Try another search.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             studyResults.forEach { (heading, matches) ->
                 if (matches.isNotEmpty()) {
-                    GroupCard(Icons.Filled.Menu, RnAccent.teal, heading) {
-                        matches.forEach { (title, detail, path) ->
-                            SettingsLink(Icons.Filled.School, RnAccent.teal, title, detail) {
-                                onNavigatePath(path)
+                    item(key = "nav_$heading") {
+                        GroupCard(Icons.Filled.Menu, RnAccent.teal, heading) {
+                            matches.forEach { (title, detail, path) ->
+                                SettingsLink(Icons.Filled.School, RnAccent.teal, title, detail) {
+                                    onNavigatePath(path)
+                                }
                             }
                         }
                     }
                 }
             }
 
-            if ("Tools" in sections) FirstPassSection(toolsVisit, scroll, true) {
-                GroupCard(Icons.Filled.Menu, RnAccent.teal, "Tools") {
-                    SettingsLink(Icons.Filled.Users, RnAccent.emerald, "Support", "Get help, contact us and track tickets") {
-                        onNavigatePath("/help")
+            if ("Tools" in sections) {
+                item(key = "tools") {
+                    if (toolsSeen && toolsLeftAfterSeen) {
+                        ContentUnavailablePlaceholder(card = true)
+                    } else {
+                        GroupCard(Icons.Filled.Menu, RnAccent.teal, "Tools") {
+                            SettingsLink(Icons.Filled.Users, RnAccent.emerald, "Support", "Get help, contact us and track tickets") {
+                                onNavigatePath("/help")
+                            }
+                        }
                     }
+                }
+                item(key = "get_sparks") {
+                    com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") })
                 }
             }
 
-            if ("Tools" in sections) {
-                com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") })
-            }
-
             // ── Find us on (website landing page social links) ────────
-            if ("Follow Us" in sections) FirstPassSection(followVisit, scroll, false) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        text = "Follow Us",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically,
+            if ("Follow Us" in sections) item(key = "follow_us") {
+                if (followSeen && followLeftAfterSeen) {
+                    ContentUnavailablePlaceholder(card = false)
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        val socials = listOf(
-                            Triple("Facebook", "https://www.facebook.com/Ravikishan.Shah.777", Icons.Filled.Public),
-                            Triple("TikTok", "https://www.tiktok.com/@wx___unknown", Icons.Filled.MusicNote),
+                        Text(
+                            text = "Follow Us",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
-                        socials.forEach { (label, url, icon) ->
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
-                                modifier = Modifier.clickable { openUrl(context, url) },
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
-                                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), CircleShape),
-                                    contentAlignment = Alignment.Center,
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            val socials = listOf(
+                                Triple("Facebook", "https://www.facebook.com/Ravikishan.Shah.777", Icons.Filled.Public),
+                                Triple("TikTok", "https://www.tiktok.com/@wx___unknown", Icons.Filled.MusicNote),
+                            )
+                            socials.forEach { (label, url, icon) ->
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.clickable { openUrl(context, url) },
                                 ) {
-                                    Icon(
-                                        imageVector = icon,
-                                        contentDescription = label,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(22.dp),
+                                    Box(
+                                        modifier = Modifier
+                                            .size(48.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
+                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = icon,
+                                            contentDescription = label,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(22.dp),
+                                        )
+                                    }
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
-                                Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
                             }
                         }
                     }
@@ -879,7 +931,8 @@ fun SettingsScreen(
             }
 
             // ── Legal ──────────────────────────────────────────────────
-            if ("Legal" in sections) GroupCard(Icons.Filled.Policy, RnAccent.sky, "Legal") {
+            if ("Legal" in sections) item(key = "legal") {
+                GroupCard(Icons.Filled.Policy, RnAccent.sky, "Legal") {
                 val legalPages = listOf(
                     Triple("Privacy Policy", "How we handle your data", "/legal/privacy"),
                     Triple("Terms of Service", "Rules for using Verner", "/legal/terms"),
@@ -910,9 +963,11 @@ fun SettingsScreen(
                     onNavigatePath("/official-sources")
                 }
             }
+            }
 
             // ── DANGER ZONE ────────────────────────────────────────────
-            if ("DANGER ZONE" in sections) GroupCard(Icons.Filled.Trash2, RnAccent.rose, "DANGER ZONE") {
+            if ("DANGER ZONE" in sections) item(key = "danger_zone") {
+                GroupCard(Icons.Filled.Trash2, RnAccent.rose, "DANGER ZONE") {
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Delete Account", "Permanently delete your account and all data") {
                     if (state.user != null) {
                         deleteConfirmText = ""
@@ -923,9 +978,11 @@ fun SettingsScreen(
                     }
                 }
             }
+            }
 
             // ── About ──────────────────────────────────────────────────
-            if ("About" in sections) GroupCard(Icons.Filled.Info, RnAccent.violet, "About") {
+            if ("About" in sections) item(key = "about") {
+                GroupCard(Icons.Filled.Info, RnAccent.violet, "About") {
                 SettingsRow(Icons.Filled.Info, RnAccent.sky, "App Version", "Current build") {
                     Box(
                         Modifier
@@ -963,6 +1020,7 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {
                     onNavigatePath("/status")
                 }
+            }
             }
         }
     }
@@ -1393,28 +1451,20 @@ private fun ConfidentialBadge() {
 }
 
 @Composable
-private fun FirstPassSection(
-    visit: androidx.compose.runtime.MutableState<SectionVisit>,
-    scroll: androidx.compose.foundation.ScrollState,
-    card: Boolean,
-    content: @Composable () -> Unit,
-) {
-    if (visit.value == SectionVisit.PASSED) {
-        Row(
-            Modifier.fillMaxWidth()
-                .then(if (card) Modifier.background(MaterialTheme.colorScheme.surface, RoundedCornerShape(18.dp)) else Modifier)
-                .padding(vertical = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val tint = MaterialTheme.colorScheme.onSurfaceVariant
-            Icon(Icons.Filled.Info, null, Modifier.size(18.dp), tint = tint)
-            Text("Content unavailable", style = MaterialTheme.typography.bodySmall, color = tint)
-        }
-    } else {
-        Box(Modifier.fillMaxWidth().onGloballyPositioned { coordinates ->
-            val visible = coordinates.boundsInWindow().height
-            visit.value = visit.value.afterLayout(visible, coordinates.size.height, scroll.isScrollInProgress)
-        }) { content() }
+private fun ContentUnavailablePlaceholder(card: Boolean) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .then(
+                if (card) Modifier.background(MaterialTheme.colorScheme.surface, RoundedCornerShape(18.dp))
+                else Modifier,
+            )
+            .padding(vertical = 18.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val tint = MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(Icons.Filled.Info, contentDescription = null, modifier = Modifier.size(18.dp), tint = tint)
+        Text("Content unavailable", style = MaterialTheme.typography.bodySmall, color = tint)
     }
 }

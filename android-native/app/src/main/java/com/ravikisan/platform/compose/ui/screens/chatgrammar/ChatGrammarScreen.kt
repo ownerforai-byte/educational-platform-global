@@ -17,7 +17,7 @@ fun ChatGrammarScreen(
     viewModel: AiModeConsoleViewModel = hiltViewModel(),
 ) {
     AiModeConsoleScreen(
-        title = "Grammar Console — Veer, NEB Class 11 & 12",
+        title = "Grammar Console — Verner, NEB Class 11 & 12",
         initialConsole = "grammar",
         onNavigate = onNavigate,
         viewModel = viewModel,

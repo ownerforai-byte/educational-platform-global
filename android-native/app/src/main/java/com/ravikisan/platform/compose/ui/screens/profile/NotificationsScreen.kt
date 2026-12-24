@@ -100,7 +100,7 @@ private fun InboxEntry.resolvedCategory(): String {
     val combined = "$title $body $g".lowercase()
     return when {
         g.equals("Verner AI", true) || g.equals("Awards", true) ||
-            combined.contains("verner") || combined.contains("veer") -> "Verner AI"
+            combined.contains("verner") || combined.contains("verner") -> "Verner AI"
         g.equals("Progress", true) || combined.contains("weekly report") ||
             combined.contains("streak") || combined.contains("studied") -> "Progress"
         g.equals("Alerts", true) || combined.contains("quiz") ||
@@ -144,7 +144,7 @@ fun NotificationsScreen(
     val alerts = remember(state.items, state.locallyRead, local, deletedKeys) {
         (local + state.items.mapNotNull {
             val isVerner = (it.actor?.fullName ?: it.actor?.username ?: "").contains("verner", ignoreCase = true) ||
-                (it.actor?.fullName ?: it.actor?.username ?: "").contains("veer", ignoreCase = true) ||
+                (it.actor?.fullName ?: it.actor?.username ?: "").contains("verner", ignoreCase = true) ||
                 (it.postTitle ?: "").contains("verner", ignoreCase = true)
             val t = runCatching { Instant.parse(it.createdAt).toEpochMilli() }.getOrDefault(0L)
             if (t <= 0L || t < oneYearAgo) return@mapNotNull null
@@ -386,17 +386,19 @@ fun NotificationsScreen(
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             rows.forEachIndexed { idx, alert ->
-                                DismissibleAlertCardRow(
-                                    alert = alert,
-                                    onRead = {
-                                        if (alert.key.startsWith("device-")) {
-                                            if (owner != null) DeviceInbox.read(context, owner, setOf(alert.key))
-                                        } else viewModel.markRead(alert.key)
-                                    },
-                                    onDismiss = {
-                                        deletedKeys = deletedKeys + alert.key
-                                    },
-                                )
+                                androidx.compose.runtime.key(alert.key) {
+                                    DismissibleAlertCardRow(
+                                        alert = alert,
+                                        onRead = {
+                                            if (alert.key.startsWith("device-")) {
+                                                if (owner != null) DeviceInbox.read(context, owner, setOf(alert.key))
+                                            } else viewModel.markRead(alert.key)
+                                        },
+                                        onDismiss = {
+                                            deletedKeys = deletedKeys + alert.key
+                                        },
+                                    )
+                                }
                                 if (idx < rows.lastIndex) {
                                     HorizontalDivider(
                                         color = Color(0xFFF1F5F9),
@@ -580,16 +582,18 @@ private fun DismissibleAlertCardRow(
                 true
             } else false
         },
+        positionalThreshold = { totalDistance -> totalDistance * 0.45f },
     )
 
     SwipeToDismissBox(
         state = dismissState,
         backgroundContent = {
-            val color = Color(0xFFEF4444)
+            val activeSwipe = dismissState.dismissDirection != SwipeToDismissBoxValue.Settled
+            val bgColor = if (activeSwipe) Color(0xFFEF4444) else Color.White
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(color, RoundedCornerShape(12.dp))
+                    .background(bgColor)
                     .padding(horizontal = 20.dp),
                 contentAlignment = if (dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd) {
                     Alignment.CenterStart
@@ -597,11 +601,13 @@ private fun DismissibleAlertCardRow(
                     Alignment.CenterEnd
                 },
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Delete,
-                    contentDescription = "Delete notification",
-                    tint = Color.White,
-                )
+                if (activeSwipe) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = "Delete notification",
+                        tint = Color.White,
+                    )
+                }
             }
         },
     ) {
@@ -632,6 +638,7 @@ private fun AlertCardRow(alert: InboxEntry, onRead: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(Color.White)
             .clickable {
                 expanded = !expanded
                 if (alert.unread) onRead()

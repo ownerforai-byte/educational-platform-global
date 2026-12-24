@@ -799,7 +799,7 @@ class SrsViewModel private constructor(
                 }
                 else -> {
                     val errMsg = when (val message = aiResult.exceptionOrNull()?.message) {
-                        null, "Internal server error", "Veer returned invalid question format" ->
+                        null, "Internal server error", "Verner returned invalid question format" ->
                             "Could not create usable cards. Try again or paste notes to practice offline."
                         else -> message
                     }
