@@ -479,8 +479,8 @@ fun SettingsScreen(
                 }
             }
 
-            // ── Study goals ────────────────────────────────────────────
-            if ("Study goals" in sections) GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study goals") {
+            // ── Study ──────────────────────────────────────────────────
+            if ("Study" in sections) GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study") {
                 // Owner 2026-12-08: exam-date improvement — the date persists to
                 // the device goals record (and syncs to the account so the
                 // reminder cron can send exam-date notifications), instead of
@@ -580,18 +580,6 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
                     onNavigatePath("/change-password")
                 }
-                SettingsLink(Icons.Filled.Users, RnAccent.teal, "Help & Support", "Find answers, contact us and track tickets") {
-                    onNavigatePath("/help")
-                }
-                SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Delete Account", "Permanently delete your account and data") {
-                    if (state.user != null) {
-                        deleteConfirmText = ""
-                        deleteSheetOpen = true
-                    } else {
-                        // Signed-out fallback: open native legal deletion info screen.
-                        onNavigatePath("/legal/delete-account")
-                    }
-                }
                 // Sign out lives ONLY in the Profile → More tab (owner direction);
                 // Settings just shows who is signed in on this device.
                 val user = state.user
@@ -674,30 +662,6 @@ fun SettingsScreen(
                         },
                     )
                 }
-                SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Turn off transitions between screens") {
-                    Switch(checked = reduceMotion, onCheckedChange = themePreferences::setReducedMotion)
-                }
-                // Sensory feedback — device-local (SensoryPreferences), applied
-                // app-wide the moment the switch flips: bar taps tick, bar
-                // hide/show animates only while smoothness is on.
-                SettingsRow(Icons.Filled.Smartphone, RnAccent.teal, "Vibration", "Gentle buzz on taps and the bottom bar") {
-                    Switch(
-                        checked = state.vibrationEnabled,
-                        onCheckedChange = viewModel::setVibrationEnabled,
-                    )
-                }
-                SettingsRow(Icons.Filled.MusicNote, RnAccent.violet, "Sound effects", "Soft click when you tap the bottom bar") {
-                    Switch(
-                        checked = state.soundEnabled,
-                        onCheckedChange = viewModel::setSoundEnabled,
-                    )
-                }
-                SettingsRow(Icons.Filled.Star, RnAccent.blue, "Smooth animations", "Slide and fade for the bottom bar and tabs") {
-                    Switch(
-                        checked = state.smoothnessEnabled,
-                        onCheckedChange = viewModel::setSmoothnessEnabled,
-                    )
-                }
                 // Native-only: push permission (notification feed lives on Home).
                 SettingsRow(
                     Icons.Filled.Notifications,
@@ -722,6 +686,69 @@ fun SettingsScreen(
                 }
             }
 
+            // ── Sound & Haptics ────────────────────────────────────────
+            if ("Sound & Haptics" in sections) GroupCard(Icons.Filled.MusicNote, RnAccent.violet, "Sound & Haptics") {
+                SettingsRow(Icons.Filled.MusicNote, RnAccent.violet, "Sound Effects", "Soft click when you tap the bottom bar") {
+                    Switch(
+                        checked = state.soundEnabled,
+                        onCheckedChange = viewModel::setSoundEnabled,
+                    )
+                }
+                // Sensory feedback — device-local (SensoryPreferences), applied
+                // app-wide the moment the switch flips: bar taps tick, bar
+                // hide/show animates only while smoothness is on.
+                SettingsRow(Icons.Filled.Smartphone, RnAccent.teal, "Haptic Feedback", "Gentle buzz on taps and the bottom bar") {
+                    Switch(
+                        checked = state.vibrationEnabled,
+                        onCheckedChange = viewModel::setVibrationEnabled,
+                    )
+                }
+                SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Turn off transitions between screens") {
+                    Switch(checked = reduceMotion, onCheckedChange = themePreferences::setReducedMotion)
+                }
+                SettingsRow(Icons.Filled.Star, RnAccent.blue, "Smooth animations", "Slide and fade for the bottom bar and tabs") {
+                    Switch(
+                        checked = state.smoothnessEnabled,
+                        onCheckedChange = viewModel::setSmoothnessEnabled,
+                    )
+                }
+            }
+
+            // ── Storage & Data ─────────────────────────────────────────
+            if ("Storage & Data" in sections) GroupCard(Icons.Filled.Smartphone, RnAccent.emerald, "Storage & Data") {
+                SettingsLink(Icons.Filled.Menu, RnAccent.emerald, "Downloads", "Offline chapters saved on device") {
+                    onNavigatePath("/downloads")
+                }
+                var cacheBytes by remember {
+                    mutableStateOf(
+                        runCatching {
+                            context.cacheDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+                        }.getOrDefault(0L),
+                    )
+                }
+                val cacheLabel = remember(cacheBytes) {
+                    when {
+                        cacheBytes >= 1024L * 1024L -> String.format(java.util.Locale.US, "%.1f MB cached", cacheBytes / (1024f * 1024f))
+                        cacheBytes >= 1024L -> "${cacheBytes / 1024L} KB cached"
+                        else -> "0 KB cached"
+                    }
+                }
+                SettingsRow(Icons.Filled.Info, RnAccent.amber, "Image Cache", cacheLabel) {
+                    Text(
+                        "Clear",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = RnAccent.rose,
+                        modifier = Modifier.clickable {
+                            runCatching {
+                                context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+                            }
+                            cacheBytes = 0L
+                        },
+                    )
+                }
+            }
+
             // ── For institutions ───────────────────────────────────────
             if ("For institutions" in sections) GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
                 SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: ravikisan1814@gmail.com") {
@@ -729,18 +756,6 @@ fun SettingsScreen(
                 }
                 SettingsRow(Icons.Filled.Users, RnAccent.emerald, "For Teachers", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
-                }
-            }
-
-            // ── Sources & disclaimers ──────────────────────────────────
-            if ("Sources & disclaimers" in sections) GroupCard(Icons.Filled.Landmark, RnAccent.amber, "Sources & disclaimers") {
-                SettingsLink(
-                    Icons.Filled.Landmark,
-                    RnAccent.rose,
-                    "Official sources",
-                    "NEB, CDC, MoEST · not affiliated",
-                ) {
-                    onNavigatePath("/official-sources")
                 }
             }
 
@@ -821,11 +836,17 @@ fun SettingsScreen(
 
             if ("Tools" in sections) FirstPassSection(toolsVisit, scroll, true) {
                 GroupCard(Icons.Filled.Menu, RnAccent.teal, "Tools") {
-                    SettingsLink(Icons.Filled.School, RnAccent.sky, "My notes", "Private notes and ideas") {
+                    SettingsLink(Icons.Filled.School, RnAccent.sky, "My Notes", "Private notes & ideas") {
                         onNavigatePath("/my-notes")
                     }
                     SettingsLink(Icons.Filled.Star, RnAccent.amber, "Bookmarks", "Revisit saved study material") {
                         onNavigatePath("/bookmarks")
+                    }
+                    SettingsLink(Icons.Filled.Campaign, RnAccent.sky, "Feedback & Suggestions", "Share thoughts or report an issue") {
+                        onNavigatePath("/feedback")
+                    }
+                    SettingsLink(Icons.Filled.Users, RnAccent.emerald, "Support", "Get help, contact us and track tickets") {
+                        onNavigatePath("/help")
                     }
                 }
             }
@@ -886,11 +907,11 @@ fun SettingsScreen(
                 }
             }
 
-            // ── About & legal (website footer registry) ───────────────
-            if ("About & legal" in sections) GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
+            // ── Legal ──────────────────────────────────────────────────
+            if ("Legal" in sections) GroupCard(Icons.Filled.Policy, RnAccent.sky, "Legal") {
                 val legalPages = listOf(
-                    Triple("Privacy", "How your data is handled", "/legal/privacy"),
-                    Triple("Terms", "Terms of use", "/legal/terms"),
+                    Triple("Privacy Policy", "How we handle your data", "/legal/privacy"),
+                    Triple("Terms of Service", "Rules for using Verner", "/legal/terms"),
                     Triple("Cookies", "Cookie policy", "/legal/cookies"),
                     Triple("Purchases", "Payments and refunds", "/legal/purchases"),
                     Triple("Data safety", "What is stored and why", "/legal/data-safety"),
@@ -909,20 +930,32 @@ fun SettingsScreen(
                         onNavigatePath(path)
                     }
                 }
-                SettingsLink(Icons.Filled.Public, RnAccent.emerald, "Open website", "harindrasah.com.np") {
-                    openUrl(context, "https://harindrasah.com.np")
-                }
-                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "What's New", "Platform updates for Plus and above") {
-                    onNavigatePath("/changelog")
-                }
-                SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {
-                    onNavigatePath("/status")
+                SettingsLink(
+                    Icons.Filled.Landmark,
+                    RnAccent.rose,
+                    "Official sources",
+                    "NEB, CDC, MoEST · not affiliated",
+                ) {
+                    onNavigatePath("/official-sources")
                 }
             }
 
-            // ── App ────────────────────────────────────────────────────
-            if ("App" in sections) GroupCard(Icons.Filled.Smartphone, RnAccent.violet, "App") {
-                SettingsRow(Icons.Filled.Info, RnAccent.sky, "App version", "Current build") {
+            // ── DANGER ZONE ────────────────────────────────────────────
+            if ("DANGER ZONE" in sections) GroupCard(Icons.Filled.Trash2, RnAccent.rose, "DANGER ZONE") {
+                SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Delete Account", "Permanently delete your account and all data") {
+                    if (state.user != null) {
+                        deleteConfirmText = ""
+                        deleteSheetOpen = true
+                    } else {
+                        // Signed-out fallback: open native legal deletion info screen.
+                        onNavigatePath("/legal/delete-account")
+                    }
+                }
+            }
+
+            // ── About ──────────────────────────────────────────────────
+            if ("About" in sections) GroupCard(Icons.Filled.Info, RnAccent.violet, "About") {
+                SettingsRow(Icons.Filled.Info, RnAccent.sky, "App Version", "Current build") {
                     Box(
                         Modifier
                             .clip(RoundedCornerShape(6.dp))
@@ -937,8 +970,27 @@ fun SettingsScreen(
                         )
                     }
                 }
-                SettingsLink(Icons.Filled.Star, RnAccent.amber, "Rate this app", "Open Verner in Google Play") {
+                SettingsLink(Icons.Filled.Star, RnAccent.amber, "Rate the App", "Love Verner? Leave a review!") {
                     openUrl(context, "https://play.google.com/store/apps/details?id=${context.packageName}")
+                }
+                SettingsLink(Icons.Filled.Share, RnAccent.emerald, "Share the App", "Invite friends to join Verner") {
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            "Study smarter with Verner! https://play.google.com/store/apps/details?id=${context.packageName}",
+                        )
+                    }
+                    context.startActivity(Intent.createChooser(shareIntent, "Share Verner"))
+                }
+                SettingsLink(Icons.Filled.Public, RnAccent.emerald, "Open website", "harindrasah.com.np") {
+                    openUrl(context, "https://harindrasah.com.np")
+                }
+                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "What's New", "Platform updates for Plus and above") {
+                    onNavigatePath("/changelog")
+                }
+                SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {
+                    onNavigatePath("/status")
                 }
             }
         }

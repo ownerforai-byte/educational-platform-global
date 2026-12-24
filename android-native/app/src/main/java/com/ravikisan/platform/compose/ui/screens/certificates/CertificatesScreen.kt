@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -281,19 +283,18 @@ fun CertificatesScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            // Web header: icon tile + title + description (certificates page.tsx).
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
-                        .size(44.dp)
-                        .clip(RnShapes.lg)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Award, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.Award, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Certificates", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Certificates", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
                         "Earn a certificate for each unit you complete. Finish all units in a subject to unlock the subject completion certificate.",
                         style = MaterialTheme.typography.bodySmall,
@@ -319,14 +320,24 @@ fun CertificatesScreen(
                 if (state.loading) item { RnListCardSkeleton(count = 3) }
                 if (!state.loading && state.error == null) {
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(androidx.compose.foundation.layout.IntrinsicSize.Max),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             SummaryCard("Certificates earned", "${stats.earned}", "${stats.unitCerts} unit · ${stats.subjectCerts} subject", amber = true)
                             SummaryCard("Units certified", "${stats.unitCerts} / ${stats.totalUnits}", "Finish every topic")
                             SummaryCard("Syllabus complete", "${stats.percent}%", "${stats.completedTopics} of ${stats.totalTopics} topics")
                         }
                     }
                     item {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
                             CertificateFilter.entries.forEach { filter ->
                                 ProgressChip(
                                     when (filter) {
@@ -342,7 +353,12 @@ fun CertificatesScreen(
                     }
                     if (state.subjects.size > 1) {
                         item {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
                                 ProgressChip("All subjects", state.subjectKey == "all") { viewModel.setSubject("all") }
                                 state.subjects.forEach { subject ->
                                     ProgressChip(subject.subjectName, state.subjectKey == subject.key) {

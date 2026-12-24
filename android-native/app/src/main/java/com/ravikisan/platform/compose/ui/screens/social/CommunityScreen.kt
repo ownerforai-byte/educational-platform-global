@@ -47,9 +47,12 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Functions
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Refresh
@@ -91,6 +94,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
@@ -126,6 +130,22 @@ fun CommunityScreen(
     var selectedTab by rememberSaveable { mutableStateOf("Posts") }
     androidx.activity.compose.BackHandler(enabled = selectedTab != "Posts") { selectedTab = "Posts" }
 
+    if (selectedTab == "Search") {
+        com.ravikisan.platform.compose.ui.screens.users.UsersScreen(
+            onNavigatePath = onOpenPath,
+            onOpenAuth = onSignIn,
+            onBack = { selectedTab = "Posts" },
+        )
+        return
+    }
+    if (selectedTab == "Groups") {
+        StudyGroupsView(
+            onBack = { selectedTab = "Chats" },
+            onOpenLounge = { onOpenPath("/ai/community/chat") },
+        )
+        return
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).padding(start = 16.dp, end = 4.dp, top = 12.dp),
@@ -133,8 +153,17 @@ fun CommunityScreen(
         ) {
             Text(if (selectedTab == "Posts") "Community" else selectedTab, Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            IconButton(onClick = { selectedTab = if (selectedTab == "Search") "Posts" else "Search" }) {
-                Icon(Icons.Filled.Search, "Search community profiles", tint = MaterialTheme.colorScheme.onPrimary)
+            if (selectedTab == "Friends" || selectedTab == "Chats") {
+                IconButton(onClick = { selectedTab = "Groups" }) {
+                    Icon(Icons.Filled.Groups, "Study groups", tint = MaterialTheme.colorScheme.onPrimary)
+                }
+                IconButton(onClick = { selectedTab = "Search" }) {
+                    Icon(Icons.Filled.PersonAdd, "Find students", tint = MaterialTheme.colorScheme.onPrimary)
+                }
+            } else {
+                IconButton(onClick = { selectedTab = "Search" }) {
+                    Icon(Icons.Filled.Search, "Find students", tint = MaterialTheme.colorScheme.onPrimary)
+                }
             }
             if (selectedTab == "Posts") {
                 IconButton(onClick = postsViewModel::refresh) {
@@ -165,9 +194,6 @@ fun CommunityScreen(
             TextButton(onClick = { selectedTab = "Posts" }) { Text("Back to community posts") }
         }
         when (selectedTab) {
-            "Search" -> com.ravikisan.platform.compose.ui.screens.users.UsersScreen(
-                onNavigatePath = onOpenPath, onOpenAuth = onSignIn,
-            )
             "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
             "CEE sets" -> {
                 if (ceeSets.isNotEmpty()) {
@@ -1308,5 +1334,190 @@ private fun sanitizePostBody(body: String, webOrigin: String, title: String = ""
         val path = match.groupValues[2]
         val quoteTitle = match.groupValues[3]
         "![$alt]($webOrigin$path$quoteTitle)"
+    }
+}
+
+@Composable
+private fun StudyGroupsView(
+    onBack: () -> Unit,
+    onOpenLounge: () -> Unit,
+) {
+    var mode by rememberSaveable { mutableStateOf("Find groups") }
+    var selectedClass by rememberSaveable { mutableStateOf("Class 11") }
+    var query by rememberSaveable { mutableStateOf("") }
+    val classes = listOf("Class 10", "Class 9", "Class 11", "Class 12", "Class 8", "Class 7", "Class 6")
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(0.dp))
+                Text("←", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(
+                "Groups",
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+
+        // Segmented pill toggle: My Groups | Find groups
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            shape = RoundedCornerShape(50),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+        ) {
+            Row(Modifier.fillMaxWidth().padding(4.dp)) {
+                listOf("My Groups", "Find groups").forEach { tab ->
+                    val active = mode == tab
+                    Surface(
+                        color = if (active) MaterialTheme.colorScheme.primary else Color.Transparent,
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(50))
+                            .clickable { mode = tab },
+                    ) {
+                        Box(Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                tab,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Search groups input
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Search groups in your class") },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+            singleLine = true,
+            shape = RoundedCornerShape(50),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+        )
+
+        // Class filter chips
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            classes.forEach { cls ->
+                val active = selectedClass == cls
+                Surface(
+                    color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                    shape = RoundedCornerShape(50),
+                    border = if (active) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable { selectedClass = cls },
+                ) {
+                    Text(
+                        cls,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (active) Color.White else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+        }
+
+        val matchingGroups = classes
+            .filter { selectedClass == it || query.isNotBlank() && it.contains(query.trim(), ignoreCase = true) }
+            .distinct()
+
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    Icon(
+                        Icons.Filled.Info,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        "Join the official study lounge for $selectedClass to discuss chapters, past papers, and doubts.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            items(matchingGroups) { cls ->
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color(0xFFC27803)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text("CL", color = Color.White, fontWeight = FontWeight.Bold)
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(cls, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text(
+                                    "$cls · Study Lounge · Auto-join",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        Text(
+                            "For $cls students",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            Button(
+                                onClick = onOpenLounge,
+                                shape = RoundedCornerShape(12.dp),
+                            ) {
+                                Text("+  Join Lounge")
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

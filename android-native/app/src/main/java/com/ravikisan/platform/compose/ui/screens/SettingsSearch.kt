@@ -2,15 +2,17 @@ package com.ravikisan.platform.compose.ui.screens
 
 private val sectionKeywords = mapOf(
     "Appearance" to "theme palette text size language plain intensity dark light system",
-    "Study goals" to "exam date target daily study time",
-    "Account" to "linked accounts google qr code my space profile change password help support tickets deletion sign in sign out",
-    "Notifications" to "study reminders streak alerts reduce motion enable notifications permissions notification feed",
-    "For institutions" to "schools teachers",
-    "Sources & disclaimers" to "official sources",
-    "About & legal" to "privacy terms cookies purchases refunds takedown safety content rating attribution website what's new changelog status",
-    "App" to "app version rate this app google play",
-    "Tools" to "private notes bookmarks",
+    "Notifications" to "enable notifications study reminders daily reminder study awareness achievement alerts",
+    "Study" to "study goals exam date target daily study goal time minutes",
+    "Sound & Haptics" to "sound effects haptic feedback vibration reduce motion smooth animations",
+    "Storage & Data" to "downloads offline chapters image cache clear offline data storage",
+    "Account" to "linked accounts google qr code change password sign in",
+    "Tools" to "my notes bookmarks feedback suggestions support help tickets",
     "Follow Us" to "find us on social links facebook tiktok",
+    "Legal" to "privacy policy terms of service cookies purchases data safety content rating attribution takedown official sources",
+    "DANGER ZONE" to "delete account permanently",
+    "About" to "app version rate the app share the app google play website what's new changelog status",
+    "For institutions" to "schools teachers",
 )
 
 internal fun matchesSettings(query: String, text: String): Boolean =

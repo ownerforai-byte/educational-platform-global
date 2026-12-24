@@ -7,6 +7,11 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -253,6 +258,55 @@ private fun ConnectionsContent(
             } else {
                 if (tab == "Friends") {
                     item {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(Color(0xFF10B981)))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Online Friends", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            TextButton(onClick = { select("Search") }) {
+                                Text("Find Students", fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Icon(Icons.Default.Groups, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("No one online right now", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    "Invite friends ›",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.clickable {
+                                        val inviteText = list?.code?.let {
+                                            "Study with me in Verner! Open Community → Friends and enter $it"
+                                        } ?: "Study with me in Verner!"
+                                        val intent = Intent(Intent.ACTION_SEND).setType("text/plain")
+                                            .putExtra(Intent.EXTRA_TEXT, inviteText)
+                                        context.startActivity(Intent.createChooser(intent, "Invite friends"))
+                                    },
+                                )
+                            }
+                        }
+                    }
+                    item {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("Recent Friend Activity", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            TextButton(onClick = { select("Posts") }) { Text("See all") }
+                        }
+                    }
+                    item {
                         Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
                             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                                 Text("Your study code", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
@@ -295,33 +349,101 @@ private fun ConnectionsContent(
                     }
                 } else item {
                     if (tickets) Button(onClick = { composing = true; select("Contact us") }) { Text("+  New ticket") }
-                    else OutlinedCard(onClick = { openPath("/ai/community/chat") }, modifier = Modifier.fillMaxWidth()) {
-                        ListItem(colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                            headlineContent = { Text("Study lounge", fontWeight = FontWeight.Bold) }, supportingContent = { Text("Public discussion · visible to everyone") },
-                            leadingContent = { Icon(Icons.Default.Groups, null) })
+                    else Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Icon(Icons.Default.Groups, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("No one online right now", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    "Invite friends ›",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.clickable {
+                                        val inviteText = list?.code?.let {
+                                            "Study with me in Verner! Open Community → Friends and enter $it"
+                                        } ?: "Study with me in Verner!"
+                                        val intent = Intent(Intent.ACTION_SEND).setType("text/plain")
+                                            .putExtra(Intent.EXTRA_TEXT, inviteText)
+                                        context.startActivity(Intent.createChooser(intent, "Invite friends"))
+                                    },
+                                )
+                            }
+                        }
+                        OutlinedCard(onClick = { select("Groups") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+                            ListItem(
+                                headlineContent = { Text("Groups", fontWeight = FontWeight.Bold) },
+                                supportingContent = { Text("Find study groups for your class") },
+                                leadingContent = {
+                                    Box(
+                                        Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Default.Groups, null, tint = MaterialTheme.colorScheme.primary)
+                                    }
+                                },
+                                trailingContent = { Text("›", style = MaterialTheme.typography.titleLarge) },
+                            )
+                        }
+                        OutlinedCard(onClick = { openPath("/ai/community/chat") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+                            ListItem(colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                                headlineContent = { Text("Study lounge", fontWeight = FontWeight.Bold) }, supportingContent = { Text("Public discussion · visible to everyone") },
+                                leadingContent = { Icon(Icons.Default.Groups, null) })
+                        }
                     }
                 }
                 item {
                     OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), singleLine = true,
                         shape = RoundedCornerShape(28.dp),
                         leadingIcon = { Icon(Icons.Default.Search, null) },
-                        placeholder = { Text("Search " + tab.lowercase()) })
+                        placeholder = { Text(if (tab == "Chats") "Search conversations" else "Search " + tab.lowercase()) })
                 }
                 val filtered = list?.items?.filter {
                     it.ticket == tickets && (tab != "Chats" || it.state == "friends") &&
                         (it.title + " " + it.student).contains(search.trim(), true)
                 }.orEmpty()
                 if (filtered.isEmpty() && list != null) item {
-                    Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(if (tickets) Icons.Default.Help else Icons.Default.Groups, null,
-                            Modifier.size(52.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(when {
-                            search.isNotBlank() -> "No matches"
-                            tickets -> "No tickets yet"
-                            tab == "Chats" -> "No conversations yet"
-                            else -> "Add your first study partner"
-                        }, style = MaterialTheme.typography.titleMedium)
-                        if (tab == "Chats") FilledTonalButton(onClick = { select("Friends") }) { Text("Connect with a study code") }
+                    OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
+                        Column(
+                            Modifier.fillMaxWidth().padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                if (tickets) Icons.Default.Help else Icons.Default.Groups,
+                                null,
+                                Modifier.size(48.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(when {
+                                search.isNotBlank() -> "No matches"
+                                tickets -> "No tickets yet"
+                                tab == "Chats" -> "No conversations yet"
+                                else -> "No friends followed yet"
+                            }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            if (search.isBlank() && !tickets) {
+                                Text(
+                                    if (tab == "Chats") "Connect with fellow students to start learning together!"
+                                    else "Follow classmates to see their quiz scores, streak milestones, and study progress here!",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Button(
+                                    onClick = { select("Search") },
+                                    shape = RoundedCornerShape(14.dp),
+                                ) {
+                                    Text(if (tab == "Chats") "Find Students" else "Find Classmates")
+                                }
+                            }
+                        }
                     }
                 }
                 items(filtered, key = { it.id }) { entry ->
