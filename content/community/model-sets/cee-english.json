@@ -16,5 +16,14 @@
     "subject": "english",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-20T10:00:57Z"
+  },
+  {
+    "question": "Choose the option that best completes the sentence:\n\nHardly had the final bell rung ______ the students rushed out of the classroom.\n\nA) than\nB) when\nC) then\nD) that",
+    "answer": "B) when",
+    "explanation": "First, the sentence opens with 'Hardly', a negative adverb, so the auxiliary comes before the subject ('had the final bell rung') — this tells us we are dealing with a fixed correlative pattern, not an ordinary time clause. Second, 'Hardly' pairs only with 'when' (the same pattern as 'scarcely ... when'), so the correct completion is 'when': 'Hardly had the bell rung when the students rushed out.' Third, 'than' is the partner of 'no sooner' ('No sooner had the bell rung than ...'), not of 'hardly', which makes option A the most attractive trap; 'then' and 'that' form no such pair at all, so C and D fail too.",
+    "kind": "cee",
+    "subject": "english",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-25T11:26:44Z"
   }
 ]
