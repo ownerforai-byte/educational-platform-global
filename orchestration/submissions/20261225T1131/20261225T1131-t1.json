@@ -1,0 +1,57 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Mechanics",
+    "topic": "Dimensions and Dimensional Analysis"
+  },
+  "kind": "mcq",
+  "content": {
+    "title": "NEB Class 11 Physics: Dimensional Analysis MCQ Set",
+    "instructions": "Choose the best answer for each question.",
+    "questions": [
+      {
+        "id": 1,
+        "question": "The dimensional formula of force is:",
+        "options": [
+          "[MLT^{-1}]",
+          "[MLT^{-2}]",
+          "[ML^{2}T^{-2}]",
+          "[ML^{-1}T^{-2}]"
+        ],
+        "answer": "[MLT^{-2}]",
+        "explanation": "Force = mass × acceleration = M × LT^{-2}, so its dimensional formula is [MLT^{-2}]."
+      },
+      {
+        "id": 2,
+        "question": "Which pair of physical quantities has the same dimensions?",
+        "options": [
+          "Work and power",
+          "Torque and energy",
+          "Force and momentum",
+          "Pressure and force"
+        ],
+        "answer": "Torque and energy",
+        "explanation": "Torque = force × perpendicular distance = [ML^{2}T^{-2}]. Energy also has dimensions [ML^{2}T^{-2}]."
+      },
+      {
+        "id": 3,
+        "question": "A physical quantity has dimensional formula [ML^{2}T^{-3}]. It represents:",
+        "options": [
+          "Force",
+          "Power",
+          "Pressure",
+          "Energy"
+        ],
+        "answer": "Power",
+        "explanation": "Power = work/time = [ML^{2}T^{-2}]/T = [ML^{2}T^{-3}]."
+      }
+    ]
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "subq-supervisor",
+    "generatedAt": "2026-12-25T11:31:36.971Z"
+  },
+  "submissionId": "20261225T1131-t1"
+}
