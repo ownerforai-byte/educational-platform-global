@@ -25,6 +25,7 @@ export function SignupForm() {
   const searchParams = useSearchParams();
   const { user, refresh } = useAuth();
   const [fullName, setFullName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -49,7 +50,7 @@ export function SignupForm() {
     setLoading(true);
 
     try {
-      const result = await signupAction({ fullName, email, password, referralCode });
+      const result = await signupAction({ fullName, username, email, password, referralCode });
 
       if (result.ok && result.user) {
         await refresh();
@@ -92,6 +93,18 @@ export function SignupForm() {
         onChange={setFullName}
         icon={<User className="h-5 w-5" />}
         autoComplete="name"
+      />
+
+      <AuthField
+        id="username"
+        name="username"
+        label="Username"
+        placeholder="@username (e.g. ravikisan01)"
+        activePlaceholder="Enter Username"
+        value={username}
+        onChange={setUsername}
+        icon={<span className="text-base font-semibold leading-none" aria-hidden="true">@</span>}
+        autoComplete="username"
       />
 
       <AuthField

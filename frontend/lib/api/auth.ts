@@ -103,6 +103,7 @@ export async function signup(
       payload = {
         idToken,
         fullName: data.fullName,
+        username: data.username,
         referralCode: data.referralCode,
       };
     } catch (clientErr) {

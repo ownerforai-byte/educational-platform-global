@@ -21,6 +21,7 @@ export interface AuthSignupRequest {
   email: string;
   password: string;
   fullName?: string;
+  username?: string;
   /** Optional referral code or invite link. Applied at account creation only. */
   referralCode?: string;
 }

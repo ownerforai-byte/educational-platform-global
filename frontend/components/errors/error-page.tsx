@@ -1,10 +1,9 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
-  ChevronRight,
   CircleAlert,
   Clock,
   CloudOff,
@@ -22,6 +21,7 @@ import {
   Unplug,
   WifiOff,
   Wrench,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -175,17 +175,36 @@ export function ErrorPage({
   compact = false,
 }: ErrorPageProps) {
   const isOnline = useOnlineStatus();
+  const [dismissed, setDismissed] = useState(false);
+  const wasOfflineRef = useRef(!isOnline);
   const resolvedVariant = resolveErrorPageVariant(error, { isOnline, fallback: variant });
   const definition = ERROR_PAGE_REGISTRY[resolvedVariant];
   const treatment = TREATMENTS[definition.treatment];
   const Icon = ICONS[definition.icon];
   const titleId = useId();
   const quickLinks = errorQuickLinksForVariant(resolvedVariant);
-  const Container = compact ? "section" : "main";
+
+  // Auto-dismiss / recover once connectivity returns after an offline/network period.
+  useEffect(() => {
+    const wasOffline = wasOfflineRef.current;
+    wasOfflineRef.current = !isOnline;
+    if (!wasOffline || !isOnline) return;
+    if (reset && (resolvedVariant === "network" || resolvedVariant === "offline" || variant === "network" || variant === "offline")) {
+      reset();
+    } else if (!reset && variant === "offline" && typeof window !== "undefined") {
+      window.location.reload();
+    }
+  }, [isOnline, reset, resolvedVariant, variant]);
+
+  if (dismissed) return null;
 
   const retry = () => {
     if (reset) reset();
     else window.location.reload();
+  };
+  const dismiss = () => {
+    if (reset) reset();
+    else setDismissed(true);
   };
   const goBack = () => {
     if (window.history.length > 1) window.history.back();
@@ -200,7 +219,7 @@ export function ErrorPage({
     const key = `${action}-${secondary ? "secondary" : "primary"}`;
     const buttonVariant = secondary ? "outline" : "default";
     const buttonClass = cn(
-      "h-12 w-full rounded-full text-sm font-bold sm:w-auto sm:min-w-44 sm:px-8",
+      "h-11 w-full rounded-full text-sm font-bold",
       secondary && "border-2",
     );
 
@@ -227,39 +246,30 @@ export function ErrorPage({
   };
 
   return (
-    <Container
+    <div
       id={compact ? undefined : "main-content"}
       tabIndex={compact ? undefined : -1}
       role="alert"
       aria-labelledby={titleId}
       data-error-variant={resolvedVariant}
       data-connectivity={isOnline ? "online" : "offline"}
-      className={cn(
-        "relative flex w-full items-center justify-center overflow-hidden px-5 py-10 sm:px-6",
-        compact
-          ? "min-h-[60vh]"
-          : "min-h-[calc(100dvh-3.5rem)] flex-1 bg-background sm:min-h-[calc(100dvh-4rem)]",
-      )}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm motion-safe:animate-fade-in"
     >
-      {/* Ambient light — one bloom behind the icon, one low corner wash */}
-      <div
-        className={cn(
-          "pointer-events-none absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full blur-[110px]",
-          treatment.glow,
-        )}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 rounded-full bg-primary/10 blur-[100px]"
-        aria-hidden="true"
-      />
+      <div className="relative flex w-full max-w-sm flex-col items-center overflow-hidden rounded-3xl border border-border/80 bg-card/95 p-6 text-center shadow-2xl backdrop-blur-xl">
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Dismiss"
+          className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
 
-      <div className="relative flex w-full max-w-sm flex-col items-center text-center motion-safe:animate-fade-in">
         {/* Connectivity chip — the native status pill */}
         <span
           role="status"
           aria-live="polite"
-          className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur"
+          className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-muted/50 px-3 py-1 text-xs font-semibold text-muted-foreground"
         >
           <span
             className={cn(
@@ -275,79 +285,49 @@ export function ErrorPage({
             : "Offline"}
         </span>
 
-        {/* Icon tile — large, tinted, gradient-ringed */}
-        <div className="relative mt-7">
-          <div
-            className={cn(
-              "pointer-events-none absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br opacity-25 blur-xl",
-              treatment.stripe,
-            )}
-            aria-hidden="true"
-          />
-          <div
-            className={cn(
-              "relative flex h-24 w-24 items-center justify-center rounded-[1.75rem] shadow-lg shadow-black/5 ring-1 ring-inset ring-border/50",
-              treatment.icon,
-            )}
-          >
-            <Icon className="h-11 w-11" strokeWidth={1.6} aria-hidden="true" />
-          </div>
+        {/* Icon tile — compact app popup style */}
+        <div
+          className={cn(
+            "mt-4 flex h-16 w-16 items-center justify-center rounded-2xl shadow-sm ring-1 ring-inset ring-border/50",
+            treatment.icon,
+          )}
+        >
+          <Icon className="h-8 w-8" strokeWidth={1.7} aria-hidden="true" />
         </div>
 
         {/* Code chip + title + one-line instruction */}
-        <span className="mt-6 inline-flex rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <span className="mt-4 inline-flex rounded-full border border-border/70 bg-muted/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {PLATFORM_DISPLAY_NAME} · {definition.displayCode}
         </span>
         <h1
           id={titleId}
-          className="prose-fluid-h1 mt-3"
+          className="mt-2.5 text-lg font-bold tracking-tight text-foreground"
         >
           {definition.title}
         </h1>
-        <p className="prose-fluid-body mt-2 text-muted-foreground">
+        <p className="mt-1.5 text-sm text-muted-foreground">
           {definition.hint}
         </p>
 
-        {/* Actions — stacked full-width pills, native app order */}
-        <div className="mt-8 flex w-full flex-col items-center gap-3">
+        {/* Actions — stacked full-width pills, native popup order */}
+        <div className="mt-5 flex w-full flex-col items-center gap-2.5">
           {actionButton(definition.primaryAction, definition.primaryLabel)}
           {definition.secondaryAction && definition.secondaryLabel
             ? actionButton(definition.secondaryAction, definition.secondaryLabel, true)
             : null}
         </div>
 
-        {/* Quick links — tappable native list rows with leading icons */}
-        <nav aria-label="Helpful links" className="mt-9 w-full">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-            Quick links
-          </p>
-          <ul className="mt-3 overflow-hidden rounded-2xl border border-border/70 bg-card/90 text-left shadow-sm backdrop-blur">
-            {quickLinks.map((link, index) => {
-              const RowIcon = QUICK_LINK_ICONS[link.href] ?? CircleAlert;
-              return (
-                <li
-                  key={link.href}
-                  className={cn(index > 0 && "border-t border-border/60")}
-                >
-                  <Link
-                    href={link.href}
-                    className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted/70 text-foreground/80 transition-colors group-hover:bg-primary/10 group-hover:text-primary">
-                      <RowIcon className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
-                    </span>
-                    <span className="prose-fluid-small">{link.label}</span>
-                    <ChevronRight
-                      className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        {/* Compact inline links for 404 only */}
+        {resolvedVariant === "404" ? (
+          <nav aria-label="Helpful links" className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-muted-foreground">
+            {quickLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-foreground hover:underline">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
       </div>
-    </Container>
+    </div>
   );
 }
