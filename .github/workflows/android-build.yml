@@ -63,20 +63,20 @@ jobs:
         run: ./gradlew bundleRelease assembleRelease --no-daemon
 
       - name: Upload signed release APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-release-apk
           path: android-native/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Upload AAB
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-release-aab
           path: android-native/app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload Mapping File
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mapping-txt
           path: android-native/app/build/outputs/mapping/release/mapping.txt
@@ -89,7 +89,7 @@ jobs:
           cp android-native/app/build/outputs/mapping/release/mapping.txt play-store/
 
       - name: Upload play-store artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: play-store-release
           path: play-store/
