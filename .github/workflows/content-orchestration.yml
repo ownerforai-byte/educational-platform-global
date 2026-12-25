@@ -93,9 +93,13 @@ jobs:
           git checkout -b "$BRANCH"
           git commit -m "content-orchestration: $(date -u +%Y-%m-%d_%H:%M:%S) ${GITHUB_SHA:0:7}"
           git push origin "$BRANCH"
+          # The default GITHUB_TOKEN cannot open PRs (read-only perms).
+          # Do not fail the run over it; the branch is pushed and a PR can
+          # be opened with a personal token or from the UI.
           gh pr create --title "Content run ${GITHUB_SHA:0:7}" \
             --body "Automated content orchestration run. Submissions await supervisor review; nothing is merged automatically." \
-            --base main --head "$BRANCH"
+            --base main --head "$BRANCH" \
+            || echo "::warning::PR creation skipped (default token is read-only); branch ${BRANCH} pushed."
 
       - name: Fail the job if orchestration failed
         if: steps.orch.outcome == 'failure'
