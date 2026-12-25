@@ -7,5 +7,55 @@
     "subject": "physics",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-21T11:41:40Z"
+  },
+  {
+    "question": "A point is taken inside a uniformly charged spherical shell. At that point: (A) The electric field is zero. (B) The electric field is directed radially outward. (C) The electric field is directed radially inward. (D) The electric field is perpendicular to the surface.",
+    "answer": "A) The electric field is zero.",
+    "explanation": "First, by spherical symmetry the electric field at any interior point must be radial. Second, applying Gauss's law to a Gaussian surface inside the shell encloses no net charge, so the electric flux is zero. Third, because the flux is zero and the field is radial, the only possible value is zero, so the electric field inside a uniformly charged spherical shell is zero.",
+    "kind": "cee",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-25T17:06:46Z"
+  },
+  {
+    "question": "A long straight conductor carries a steady current I. The magnitude of the magnetic field at a distance r from the conductor is:",
+    "answer": "A) μ0 I / (2π r)",
+    "explanation": "first, Ampere’s law states that the line integral of B around a closed loop equals μ0 times the current enclosed. second, for a long straight wire the magnetic field lines are circles concentric with the wire, so the line integral becomes B·(2πr). third, solving for B gives B = μ0 I / (2π r), which matches option A.",
+    "kind": "cee",
+    "subject": "physics",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:07:20Z"
+  },
+  {
+    "question": "In a photoelectric experiment, monochromatic light of wavelength 400 nm is incident on a metal surface whose work function is 2.0 eV. (Take hc = 12420 eV·Å.) The maximum kinetic energy of the emitted photoelectrons is:\n(A) 1.1 eV\n(B) 2.0 eV\n(C) 3.1 eV\n(D) 5.1 eV",
+    "answer": "(A) 1.1 eV",
+    "explanation": "First, calculate the energy of each incident photon using E = hc/λ. Converting the wavelength, 400 nm = 4000 Å, so E = 12420 eV·Å / 4000 Å = 3.1 eV. Second, apply Einstein's photoelectric equation, KE_max = hν − W, where W is the work function of the metal: KE_max = 3.1 eV − 2.0 eV = 1.1 eV. Third, eliminate the distractors: 3.1 eV (option C) is the photon energy, not the electron's kinetic energy; 2.0 eV (option B) is the work function itself; and 5.1 eV (option D) wrongly adds the two energies instead of subtracting. Hence the maximum kinetic energy of the photoelectrons is 1.1 eV, option (A).",
+    "kind": "cee",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T17:08:53Z"
+  },
+  {
+    "question": "A spring with spring constant 200 N/m is compressed by 0.05 m. What is the elastic potential energy stored in the spring? A) 0.25 J B) 0.5 J C) 1.0 J D) 2.5 J",
+    "answer": "A) 0.25 J",
+    "explanation": "First, recall the formula for elastic potential energy in a spring: U = ½ k x². Second, substitute k = 200 N/m and x = 0.05 m: U = ½ × 200 × (0.05)² = 100 × 0.0025 = 0.25 J. Third, compare the computed value with the options; 0.25 J corresponds to option A, so A is correct.",
+    "kind": "cee",
+    "subject": "physics",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:09:34Z"
+  },
+  {
+    "question": "A body of mass 2 kg moving at 4 m/s collides head-on with a stationary body of mass 2 kg. If the collision is perfectly elastic, what are the velocities of the first and second bodies respectively after the collision? (A) 0 m/s and 4 m/s (B) 2 m/s and 2 m/s (C) −4 m/s and 0 m/s (D) 1 m/s and 3 m/s",
+    "answer": "A — 0 m/s and 4 m/s",
+    "explanation": "First, apply conservation of momentum: 2×4 + 2×0 = 2v₁ + 2v₂, so v₁ + v₂ = 4 m/s. Second, for a perfectly elastic head-on collision of equal masses, the bodies exchange velocities, which follows from conservation of kinetic energy: ½×2×4² = ½×2v₁² + ½×2v₂², giving v₁² + v₂² = 16. Third, solving the two equations together gives v₁ = 0 m/s and v₂ = 4 m/s (the other solution v₁ = 4, v₂ = 0 corresponds to no collision). Hence the first body stops and the second moves off at 4 m/s.",
+    "kind": "cee",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-25T17:10:14Z"
   }
 ]

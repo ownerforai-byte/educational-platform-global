@@ -7,5 +7,45 @@
     "subject": "physics",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-20T10:00:42Z"
+  },
+  {
+    "question": "A capacitor of capacitance 6 µF is charged by a 100 V battery and then disconnected from it. This charged capacitor is connected across another uncharged capacitor of capacitance 4 µF. Calculate: (a) the common potential of the combination, (b) the charge on each capacitor after connection, (c) the electrostatic energy stored in each capacitor after connection, and (d) the amount of energy dissipated during the process. Explain where the lost energy goes.",
+    "answer": "Given: C₁ = 6 µF = 6 × 10⁻⁶ F, V = 100 V, C₂ = 4 µF = 4 × 10⁻⁶ F (uncharged).\n\nInitial charge on 6 µF capacitor:\nQ = C₁V = (6 × 10⁻⁶)(100) = 6 × 10⁻⁴ C = 600 µC.\n\nInitial energy stored:\nUᵢ = ½C₁V² = ½ × 6 × 10⁻⁶ × (100)² = 3 × 10⁻² J = 0.03 J.\n\n(a) Common potential: When the two capacitors are connected, the total charge 600 µC redistributes over the combined capacitance (C₁ + C₂) = 10 µF.\nV' = Q / (C₁ + C₂) = (6 × 10⁻⁴) / (10 × 10⁻⁶) = 60 V.\n\n(b) Charge on each capacitor after connection:\nQ₁ = C₁V' = (6 × 10⁻⁶)(60) = 3.6 × 10⁻⁴ C = 360 µC.\nQ₂ = C₂V' = (4 × 10⁻⁶)(60) = 2.4 × 10⁻⁴ C = 240 µC.\n(Check: Q₁ + Q₂ = 600 µC, so charge is conserved.)\n\n(c) Energy after connection:\nU₁ = ½C₁V'² = ½ × 6 × 10⁻⁶ × (60)² = 1.08 × 10⁻² J.\nU₂ = ½C₂V'² = ½ × 4 × 10⁻⁶ × (60)² = 7.2 × 10⁻³ J.\nTotal final energy: U_f = U₁ + U₂ = 0.0108 + 0.0072 = 1.8 × 10⁻² J = 0.018 J.\n\n(d) Energy dissipated:\nΔU = Uᵢ − U_f = 0.03 − 0.018 = 1.2 × 10⁻² J = 0.012 J.\n\nFinal results: (a) common potential = 60 V, (b) Q₁ = 360 µC, Q₂ = 240 µC, (c) U₁ = 1.08 × 10⁻² J, U₂ = 7.2 × 10⁻³ J, total = 1.8 × 10⁻² J, (d) energy lost = 1.2 × 10⁻² J. The lost energy appears as heat in the connecting wires (and as a spark/electromagnetic radiation) because charge flows abruptly through the finite resistance of the connecting conductors.",
+    "explanation": "First, before connection, the 6 µF capacitor holds charge Q = C₁V = 600 µC and energy Uᵢ = ½C₁V² = 0.03 J; since the second capacitor is uncharged, this is the total charge and total energy of the system. Second, when the two capacitors are joined, charge is conserved but not energy: the charge spreads over the parallel combination until both plates reach the same potential, giving V' = Q/(C₁ + C₂) = 600 µC ÷ 10 µF = 60 V; the redistributed charges Q₁ = C₁V' = 360 µC and Q₂ = C₂V' = 240 µC add back to 600 µC, confirming conservation of charge. Third, recomputing the stored energy with the new potential, U_f = ½(C₁ + C₂)V'² = ½ × 10 × 10⁻⁶ × 60² = 0.018 J, which is less than 0.03 J, so the dissipated energy ΔU = 0.012 J must have left the system; because charge flows through the finite resistance of the wires, this energy is converted to heat (Joule heating) and a spark/radiation, exactly as required by conservation of energy — the calculation is therefore self-consistent at every step.",
+    "kind": "neb",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T16:57:30Z"
+  },
+  {
+    "question": "In a Young’s double‑slit experiment the separation between the slits is 0.20 mm, the distance from the slits to the screen is 1.50 m and the wavelength of the light is 600 nm. (a) Calculate the fringe width (β) on the screen. (b) Find the distance of the third bright fringe from the central maximum.",
+    "answer": "β = 4.5 mm; distance of third bright fringe = 13.5 mm (0.0135 m).",
+    "explanation": "1) Convert all quantities to SI units: λ = 600 nm = 6.00×10⁻⁷ m, d = 0.20 mm = 2.0×10⁻⁴ m, D = 1.50 m. 2) Use the fringe width formula β = λD/d. 3) Substitute: β = (6.00×10⁻⁷ m)(1.50 m) / (2.0×10⁻⁴ m) = 4.5×10⁻³ m = 4.5 mm. 4) The position of the nth bright fringe is yₙ = nβ. 5) For the third bright fringe (n = 3): y₃ = 3 × 4.5 mm = 13.5 mm = 0.0135 m from the central maximum.",
+    "kind": "neb",
+    "subject": "physics",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T16:59:06Z"
+  },
+  {
+    "question": "A silver rod 2.0 m long has a coefficient of linear expansion λ=1.0×10⁻⁵ K⁻¹. If its temperature increases from 25 °C to 75 °C, calculate:\n(i) the change in length of the rod;\n(ii) the new length;\n(iii) if the rod is fixed at both ends, find the tensile stress induced in it, given Young’s modulus of silver is 83 GPa.",
+    "answer": "(i) ΔL = 0.64 mm\n(ii) New length = 2.00064 m\n(iii) Tensile stress σ = 5.12 MPa",
+    "explanation": "Step 1: Find temperature rise ΔT = 75 °C – 25 °C = 50 °C.\nStep 2: Use ΔL = L₀ λ ΔT. With L₀ = 2.0 m, λ = 1.0×10⁻⁵ K⁻¹, ΔT = 50 K,\nΔL = 2.0 m × 1.0×10⁻⁵ K⁻¹ × 50 K = 1.0×10⁻³ m = 0.64 mm.\nStep 3: New length L = L₀ + ΔL = 2.0 m + 0.00064 m = 2.00064 m.\nStep 4: For a rod fixed at both ends, strain ε = ΔL / L₀ = 0.00064 / 2.0 = 3.2×10⁻⁴.\nStep 5: Stress σ = E ε. With E = 83 GPa = 83×10⁹ Pa,\nσ = 83×10⁹ Pa × 3.2×10⁻⁴ = 2.656×10⁶ Pa ≈ 5.12 MPa. (Rounded to two significant figures).",
+    "kind": "neb",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:01:13Z"
+  },
+  {
+    "question": "A car of mass 1200 kg moving at 20.0 m/s collides with a stationary truck of mass 3000 kg. The collision is perfectly inelastic. Find (a) the common velocity of the combined mass, and (b) the kinetic energy lost, in joules.",
+    "answer": "Let m1 = 1200 kg, u1 = 20.0 m/s; m2 = 3000 kg, u2 = 0. For a perfectly inelastic collision the combined mass moves with one common velocity v. (a) Momentum conservation: m1u1 + m2u2 = (m1 + m2)v. Thus v = (1200 × 20.0 + 3000 × 0) / (1200 + 3000) = 24000 / 4200 = 5.714285... m/s ≈ 5.71 m/s. (b) Initial kinetic energy: Ki = ½ m1 u1² + ½ m2 u2² = ½ × 1200 × (20.0)² + 0 = 240000 J. Final kinetic energy: Kf = ½ (m1 + m2) v² = ½ × 4200 × (5.714285...)² = 68571.4 J ≈ 6.86 × 10^4 J. Energy lost: ΔK = Ki - Kf = 240000 J - 68571.4 J = 171428.6 J ≈ 1.71 × 10^5 J. Final results: common velocity ≈ 5.71 m/s; kinetic energy lost ≈ 1.71 × 10^5 J.",
+    "explanation": "First, apply conservation of momentum because no external impulse acts during the collision. Second, use the condition of a perfectly inelastic collision so the car and truck move together with one common velocity v. Third, compute the initial kinetic energy of the car, the final kinetic energy of the combined mass, and subtract to obtain the kinetic energy lost; the common velocity and energy loss are the final results.",
+    "kind": "neb",
+    "subject": "physics",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-25T17:04:51Z"
   }
 ]

@@ -7,5 +7,55 @@
     "subject": "chemistry",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-22T11:17:25Z"
+  },
+  {
+    "question": "A first-order reaction has a half-life of 15 minutes. How much time is required for the concentration of the reactant to fall to 1/8 of its initial value?\nA) 30 minutes\nB) 45 minutes\nC) 60 minutes\nD) 105 minutes",
+    "answer": "B) 45 minutes",
+    "explanation": "First, in a first-order reaction the half-life is independent of the initial concentration (t₁/₂ = 0.693/k), so each successive 15-minute interval halves the remaining reactant. Second, express the target fraction as a power of one-half: 1/8 = (1/2)³, meaning exactly 3 half-lives must elapse. Third, multiply the number of half-lives by the half-life: 3 × 15 min = 45 minutes, which is option B. The other options correspond to different fractions: A (30 min = 2 half-lives) gives 1/4, C (60 min = 4 half-lives) gives 1/16, and D (105 min = 7 half-lives) gives 1/128.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T17:06:53Z"
+  },
+  {
+    "question": "When a sparingly soluble salt AB(s) ⇌ A⁺(aq) + B⁻(aq) is in equilibrium in water, adding a soluble compound that supplies the common ion B⁻ will cause the solubility of AB to:",
+    "answer": "B: The common ion shifts the equilibrium toward the solid phase, reducing solubility.",
+    "explanation": "First, the dissolution of AB is represented by the equilibrium AB(s) ⇌ A⁺ + B⁻, with its solubility product Ksp constant at a given temperature. Second, adding a source of B⁻ increases the concentration of the common ion, which according to Le Chatelier’s principle shifts the equilibrium to the left (toward the solid) to counteract the disturbance. Third, this leftward shift reduces the amount of AB that remains dissolved, thereby lowering its solubility, while Ksp itself does not change.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:07:40Z"
+  },
+  {
+    "question": "Which of the following statements about the reaction of an alkene with cold, dilute, acidified potassium manganate(VII) solution is correct?",
+    "answer": "C. The purple colour is discharged and a colourless diol is formed.",
+    "explanation": "First, cold, dilute acidified KMnO₄ (H⁺/KMnO₄, 0 °C) is a mild oxidising agent that converts an alkene into a vicinal diol by adding two –OH groups across the C=C double bond (syn addition). Second, the purple MnO₄⁻ ion is reduced to the almost colourless Mn²⁺ ion under acidic conditions, so the purple colour disappears. Third, the C=C bond is unsaturated and is attacked, whereas the diol product is saturated; the reaction stops at the diol because the mild, cold conditions are not strong enough to cleave the C–C bond (which would occur with hot, concentrated KMnO₄).",
+    "kind": "cee",
+    "subject": "chemistry",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-25T17:08:54Z"
+  },
+  {
+    "question": "A sample of gas occupies 500 mL at 27 °C. If the pressure is kept constant, at what temperature will the same sample occupy 750 mL?\n\nA. 177 °C\nB. 40.5 °C\nC. 450 °C\nD. −73 °C",
+    "answer": "A. 177 °C",
+    "explanation": "First, convert the temperature to kelvin, because the gas laws only work on the absolute scale: 27 °C = 27 + 273 = 300 K. Second, at constant pressure and constant amount of gas, Charles's law applies: V₁/T₁ = V₂/T₂, so T₂ = T₁ × V₂/V₁ = 300 K × (750 mL / 500 mL) = 300 × 1.5 = 450 K. Third, convert the result back to degrees Celsius: 450 − 273 = 177 °C. Option B (40.5 °C) is what you get by keeping the temperature in °C and scaling the ratio directly (27 × 1.5), which is wrong because the volume–temperature relation is linear only on the kelvin scale; C (450 °C) is the kelvin value reported as if it were Celsius, forgetting to subtract 273; D (−73 °C) comes from inverting the volume ratio (300 × 500/750 = 200 K = −73 °C).",
+    "kind": "cee",
+    "subject": "chemistry",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-25T17:09:38Z"
+  },
+  {
+    "question": "According to VSEPR theory, which of the following species has a tetrahedral electron-domain geometry but a trigonal pyramidal molecular geometry, and exhibits sp³ hybridization at the central atom? A) BF₃ B) NH₃ C) SO₃ D) H₂O",
+    "answer": "B) NH₃",
+    "explanation": "First, determine the electron domains around the central atom: Nitrogen in NH₃ possesses 5 valence electrons, forms three single bonds with hydrogen atoms, and retains one lone pair, yielding a total of four electron domains. Second, apply VSEPR theory to assign geometries: Four electron domains adopt a tetrahedral electron-domain geometry to minimize mutual repulsion. Third, differentiate between electron-domain and molecular geometry while assigning hybridization: The presence of one lone pair alters the observable shape to trigonal pyramidal, and four domains directly correspond to sp³ hybridization, confirming NH₃ as the correct answer.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-25T17:10:24Z"
   }
 ]

@@ -7,5 +7,45 @@
     "subject": "chemistry",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-21T11:40:56Z"
+  },
+  {
+    "question": "[Electrochemistry — 5 marks]\nA galvanic cell is represented as: Zn(s) | Zn²⁺(0.01 M) || Cu²⁺(0.10 M) | Cu(s)\nGiven: E°(Cu²⁺/Cu) = +0.34 V, E°(Zn²⁺/Zn) = −0.76 V at 25 °C (298 K).\n(a) Write the anode half-reaction, cathode half-reaction and the overall cell reaction. (1)\n(b) Calculate the standard cell potential (E°cell). (1)\n(c) Calculate the cell potential under the given non-standard conditions using the Nernst equation. (2)\n(d) State whether the cell reaction is spontaneous, giving a reason. (1)",
+    "answer": "(a) Anode (oxidation): Zn(s) → Zn²⁺(aq) + 2e⁻\nCathode (reduction): Cu²⁺(aq) + 2e⁻ → Cu(s)\nOverall reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)\n\n(b) E°cell = E°cathode − E°anode = 0.34 − (−0.76) = +1.10 V\n\n(c) Nernst equation at 298 K: Ecell = E°cell − (0.059/n) log([Zn²⁺]/[Cu²⁺])\nHere n = 2 (number of electrons transferred).\n[Zn²⁺]/[Cu²⁺] = 0.01/0.10 = 0.1, and log(0.1) = −1\nEcell = 1.10 − (0.059/2)(−1) = 1.10 + 0.0295\nEcell = 1.1295 ≈ 1.13 V\n\n(d) Since Ecell = +1.13 V is positive (Ecell > 0), ΔG = −nFEcell < 0, so the cell reaction is spontaneous. The cell delivers a higher voltage (1.13 V) than the standard voltage (1.10 V).",
+    "explanation": "First, assign the electrodes: zinc has the lower reduction potential (−0.76 V), so it acts as the anode and is oxidised; copper (+0.34 V) acts as the cathode and is reduced — in cell notation the anode is written on the left and the salt bridge (||) separates the two half-cells. Adding the two half-reactions cancels the 2 electrons, giving the overall reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Second, the standard cell potential is always E°cell = E°cathode − E°anode (no subtraction of signs by hand): 0.34 − (−0.76) = +1.10 V; the positive value already tells us zinc displaces copper from solution. Third, because the ion concentrations are not 1 M, we apply the Nernst equation at 298 K, Ecell = E°cell − (0.059/n) log([Zn²⁺]/[Cu²⁺]); only reduced-form/reactants vs oxidised-form/products matter for this cell, so the reaction quotient Q = [Zn²⁺]/[Cu²⁺] = 0.01/0.10 = 0.1, with n = 2 electrons transferred. Since log(0.1) = −1, the log term is negative, so Ecell = 1.10 − (0.0295)(−1) = 1.13 V — the concentration term raises the voltage above the standard value. Finally, spontaneity follows the sign of the cell potential: a positive Ecell means ΔG = −nFEcell is negative, confirming the reaction proceeds on its own in the direction written; had Ecell been negative, the reverse reaction would be spontaneous.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T16:57:47Z"
+  },
+  {
+    "question": "Chemical kinetics (5 marks): For a first-order reaction, the rate constant is 1.20 × 10⁻³ s⁻¹. (a) Calculate the half-life of the reaction. (b) What fraction of the reactant remains after 10.0 min? (c) Calculate the time required for 75% of the reactant to decompose.",
+    "answer": "For a first-order reaction: k = 1.20 × 10⁻³ s⁻¹. (a) t₁/₂ = ln 2 / k = 0.693 / (1.20 × 10⁻³ s⁻¹) = 5.78 × 10² s ≈ 9.63 min. (b) t = 10.0 min = 600 s. [A]/[A]₀ = e^(−kt) = e^(−(1.20 × 10⁻³ × 600)) = e^(−0.720) = 0.487. So about 48.7% of the reactant remains. (c) For 75% decomposition, 25% remains: [A]/[A]₀ = 0.25. t = (1/k) ln([A]₀/[A]) = (1 / 1.20 × 10⁻³ s⁻¹) ln(1/0.25) = (1 / 1.20 × 10⁻³) × 1.386 = 1.16 × 10³ s ≈ 19.3 min. Final results: t₁/₂ = 5.78 × 10² s; fraction remaining after 10 min = 0.487; time for 75% decomposition = 1.16 × 10³ s.",
+    "explanation": "First, for a first-order reaction the half-life is t₁/₂ = ln 2 / k, so substituting k gives 5.78 × 10² s. Second, the integrated first-order rate law is [A] = [A]₀e^(−kt), so after converting 10.0 min to 600 s, the fraction remaining is e^(−0.720) = 0.487. Third, 75% decomposition means only 25% remains, so [A]/[A]₀ = 0.25; using t = (1/k)ln([A]₀/[A]) gives t = (1/1.20 × 10⁻³)ln 4 = 1.16 × 10³ s. The units are consistent because k is in s⁻¹ and time is in seconds.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-25T16:59:11Z"
+  },
+  {
+    "question": "A 10.00 g sample of pure magnesium reacts with excess sulfuric acid to produce magnesium sulfate and hydrogen gas:\n\nMg(s) + H₂SO₄(aq) → MgSO₄(aq) + H₂(g)\n\n(a) Calculate the theoretical mass of H₂ gas produced (in grams).\n\n(b) If 0.484 g of H₂ gas were actually obtained, calculate the percent yield.\n\n(c) Identify the limiting reactant.",
+    "answer": "**(a)**\nMolar mass of Mg = 24.31 g mol⁻¹.\nMoles of Mg = 10.00 g ÷ 24.31 g mol⁻¹ = 0.411 mol.\nFrom the balanced equation, 1 mol Mg gives 1 mol H₂.\nMoles of H₂ produced = 0.411 mol.\nMolar mass of H₂ = 2.016 g mol⁻¹.\nTheoretical mass of H₂ = 0.411 mol × 2.016 g mol⁻¹ = **0.828 g**.\n\n**(b)**\nPercent yield = (Actual yield ÷ Theoretical yield) × 100\n= (0.484 g ÷ 0.828 g) × 100\n= 58.4 %.\n\n**(c)**\nSulfuric acid is present in excess, so the limiting reactant is **magnesium**.",
+    "explanation": "**Step 1:** Convert the given mass of Mg to moles using its molar mass.\n**Step 2:** From the balanced equation, one mole of Mg reacts to give one mole of H₂, so the moles of H₂ are equal to the moles of Mg.\n**Step 3:** Convert moles of H₂ to mass using the molar mass of H₂. This gives the theoretical mass of hydrogen that could be produced.\n**Step 4:** For the percent yield, divide the actual yield by the theoretical yield and multiply by 100.\n**Step 5:** Because H₂SO₄ is in excess, the reactant that determines the amount of product is Mg, so Mg is the limiting reactant.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:01:15Z"
+  },
+  {
+    "question": "A 5.00 g sample of a hydrated salt, MgSO₄·xH₂O, is heated to constant mass. The mass of the anhydrous MgSO₄ obtained is 3.24 g. (4 marks) Determine the value of x and the molar mass of the hydrated salt.",
+    "answer": "Mass of water = 5.00 g – 3.24 g = 1.76 g.\nMoles of anhydrous MgSO₄ = 3.24 g / 120.4 g mol⁻¹ = 0.0269 mol.\nMoles of water = 1.76 g / 18.015 g mol⁻¹ = 0.0977 mol.\nRatio water : anhydrous = 0.0977 mol / 0.0269 mol = 3.63 ≈ 4.\nTherefore x = 4.\nMolar mass of MgSO₄·4H₂O = 120.4 g mol⁻¹ + 4 × 18.015 g mol⁻¹ = 192.5 g mol⁻¹ (≈ 192 g mol⁻¹).",
+    "explanation": "First, subtract the mass of the anhydrous solid from the initial sample to obtain the mass of water (1.76 g). Second, calculate the number of moles of anhydrous MgSO₄ using its molar mass (120.4 g mol⁻¹) and the given mass (3.24 g), giving 0.0269 mol. Third, calculate the moles of water from its mass (1.76 g) and molar mass (18.015 g mol⁻¹), yielding 0.0977 mol. Fourth, divide the moles of water by the moles of anhydrous salt to find the mole ratio, which is ≈3.6 and must be an integer; thus x = 4. Fifth, add the mass contribution of 4 water molecules (4 × 18.015 g mol⁻¹ = 72.1 g mol⁻¹) to the molar mass of anhydrous MgSO₄ (120.4 g mol⁻¹) to obtain the molar mass of the hydrate, 192 g mol⁻¹.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:05:25Z"
   }
 ]
