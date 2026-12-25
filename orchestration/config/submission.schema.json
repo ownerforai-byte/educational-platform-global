@@ -1,0 +1,35 @@
+{
+  "$comment": "JSON Schema (draft-07 subset, validated deterministically in validation/schema-check.mjs) for a content submission. Every generated contribution must conform before it can enter governance. No secrets, no free-form payloads.",
+  "type": "object",
+  "required": ["submissionId", "scope", "kind", "content", "meta"],
+  "properties": {
+    "submissionId": { "type": "string", "minLength": 8 },
+    "scope": {
+      "type": "object",
+      "required": ["class", "subject", "unit", "topic"],
+      "properties": {
+        "class": { "enum": ["class-11", "class-12"] },
+        "subject": {
+          "enum": ["physics", "chemistry", "biology", "mathematics", "english", "nepali"]
+        },
+        "unit": { "type": "string", "minLength": 1 },
+        "topic": { "type": "string", "minLength": 1 }
+      }
+    },
+    "kind": {
+      "enum": ["note", "mcq", "practice", "explanation", "mindmap", "formula"]
+    },
+    "content": { "type": "object" },
+    "meta": {
+      "type": "object",
+      "required": ["generatedBy", "generatedAt", "difficulty"],
+      "properties": {
+        "generatedBy": { "type": "string", "description": "agent id from agents.json" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "syllabusRef": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

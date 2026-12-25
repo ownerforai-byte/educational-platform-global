@@ -1,0 +1,91 @@
+{
+  "$comment": "Verner multi-agent orchestration: agent registry. Two SubQ 1.4 logical instances (supervisor + worker) with separate ids, queues and permissions; the worker may never approve its own contributions. Provider endpoints come from env/config, never from this file.",
+  "version": 1,
+  "api_style": "chat_completions",
+  "disable_developer_role": true,
+  "agents": {
+    "subq-supervisor": {
+      "role": "supervisor",
+      "provider": "subq",
+      "model_env": "SUBQ_MODEL",
+      "instance": "supervisor",
+      "authorities": [
+        "orchestrate",
+        "assign_tasks",
+        "quality_review",
+        "conflict_resolution",
+        "approve",
+        "reject",
+        "integrate"
+      ],
+      "can_approve_own_output": false,
+      "task_queue": "supervisor"
+    },
+    "subq-worker": {
+      "role": "worker",
+      "provider": "subq",
+      "model_env": "SUBQ_MODEL",
+      "instance": "worker",
+      "authorities": [
+        "generate_content",
+        "write_questions",
+        "write_explanations",
+        "classify",
+        "self_review"
+      ],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "worker"
+    },
+    "nvidia-free": {
+      "role": "worker",
+      "provider": "nvidia",
+      "model_env": "NVIDIA_MODEL",
+      "model_fallback": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "instance": "worker",
+      "authorities": ["generate_content", "classify", "format", "self_review"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    },
+    "glm-free": {
+      "role": "worker",
+      "provider": "zai",
+      "model_env": "ZAI_MODEL",
+      "model_fallback": "glm-4.7-flash",
+      "instance": "worker",
+      "authorities": ["generate_content", "explanations", "classification", "formatting"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    }
+  },
+  "routing": {
+    "orchestration": "subq-supervisor",
+    "final_review": "subq-supervisor",
+    "high_volume_generation": ["glm-free", "nvidia-free", "subq-worker"],
+    "reasoning_or_hard": ["nvidia-free", "subq-supervisor"],
+    "classification_and_formatting": ["glm-free", "nvidia-free"]
+  },
+  "governance": {
+    "states": [
+      "PENDING",
+      "ASSIGNED",
+      "GENERATING",
+      "GENERATED",
+      "VALIDATING",
+      "REVISION_REQUIRED",
+      "APPROVED",
+      "REJECTED",
+      "INTEGRATED",
+      "VERIFIED",
+      "BLOCKED"
+    ],
+    "approval_gate": "Only subq-supervisor may move a submission into APPROVED. A worker's own output is never auto-approved; generated content never becomes production content without passing validation AND supervisor review.",
+    "batch": {
+      "max_items_per_run": 10,
+      "concurrency": 1,
+      "retry_limit": 2
+    }
+  }
+}

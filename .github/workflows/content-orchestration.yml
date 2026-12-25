@@ -1,0 +1,103 @@
+name: Content orchestration
+
+# AI supervisor + worker run for educational content completion.
+#
+# Flow per run (bounded batch — never uncontrolled bulk generation):
+#   1. Deterministic gap audit produces a task list (no model calls).
+#   2. SubQ 1.4 Supervisor (subq-supervisor) receives the top N tasks and
+#      assigns workers from the registry.
+#   3. Workers (GLM flash / NVIDIA free / SubQ worker instance) generate
+#      submissions into orchestration/submissions/<runId>/.
+#   4. Deterministic validation engine gates each submission.
+#   5. SubQ Supervisor reviews only the submissions that passed validation.
+#   6. Ledger records every transition; nothing becomes production content
+#      without APPROVED + INTEGRATED by the supervisor.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUBQ_BASE_URL SUBQ_API_KEY SUBQ_MODEL        (supervisor AND worker instance)
+#   NVIDIA_BASE_URL NVIDIA_API_KEY NVIDIA_MODEL  (NVIDIA free-tier worker)
+#   ZAI_BASE_URL ZAI_API_KEY ZAI_MODEL           (GLM flash free worker; default
+#                                                 base https://api.z.ai/api/paas/v4)
+# Optional: ORCH_BATCH_SIZE (default 5), ORCH_MAX_TOKENS, ORCH_TIMEOUT.
+#
+# Loop safety: bot commits start with "content-orchestration:" and both this
+# workflow and content-governance-audit.yml skip them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Max tasks for this run (hard cap 10)"
+        required: false
+        default: "5"
+      task:
+        description: "Optional explicit task for the supervisor (empty = auto from gap audit)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: content-orchestration
+  cancel-in-progress: false
+
+jobs:
+  orchestrate:
+    if: "!startsWith(github.event.head_commit.message, 'content-orchestration:')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SUBQ_BASE_URL: ${{ secrets.SUBQ_BASE_URL }}
+      SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+      SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
+      NVIDIA_BASE_URL: ${{ secrets.NVIDIA_BASE_URL }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+      ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
+      ORCH_BATCH_SIZE: ${{ inputs.batch_size || '5' }}
+      ORCH_TASK: ${{ inputs.task || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deterministic gap audit -> task list
+        run: node orchestration/pipelines/content-gap-audit.mjs --json .perch/gap-report.json
+
+      - name: Run supervisor + workers
+        id: orch
+        continue-on-error: true
+        run: node orchestration/pipelines/run-orchestration.mjs
+
+      - name: Governance gate self-test (always)
+        run: node orchestration/tests/governance-gate.test.mjs
+
+      - name: Commit submissions and run report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "content-orchestration-bot"
+          git config user.email "content-orchestration-bot@users.noreply.github.com"
+          git add orchestration/submissions orchestration/audit orchestration/documentation 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          BRANCH="content-run/$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BRANCH"
+          git commit -m "content-orchestration: $(date -u +%Y-%m-%d_%H:%M:%S) ${GITHUB_SHA:0:7}"
+          git push origin "$BRANCH"
+          gh pr create --title "Content run ${GITHUB_SHA:0:7}" \
+            --body "Automated content orchestration run. Submissions await supervisor review; nothing is merged automatically." \
+            --base main --head "$BRANCH"
+
+      - name: Fail the job if orchestration failed
+        if: steps.orch.outcome == 'failure'
+        run: exit 1

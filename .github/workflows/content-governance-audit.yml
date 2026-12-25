@@ -1,0 +1,67 @@
+name: Content governance audit
+
+# Deterministic first step of every content run: audits content gaps against
+# the syllabus, validates any pending submissions, and records the governance
+# state. No AI model calls — this gate must never cost tokens or fail on
+# provider flakiness. The AI supervisor review runs in content-orchestration.yml.
+#
+# Loop safety: only manual dispatch and submission-directory changes trigger it.
+# Its own report commits are prefixed "content-audit:" and are ignored by the
+# push triggers of both workflows.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "content/**"
+      - "orchestration/submissions/**"
+  push:
+    branches: [main]
+    paths:
+      - "orchestration/submissions/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: "!startsWith(github.event.head_commit.message, 'content-audit:')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Content gap audit (deterministic)
+        run: node orchestration/pipelines/content-gap-audit.mjs --json .perch/gap-report.json
+
+      - name: Validate pending submissions
+        if: hashFiles('orchestration/submissions/*.json') != ''
+        run: node orchestration/validation/validate-submission.mjs orchestration/submissions --out .perch/validation-report.json
+
+      - name: Governance gate self-test
+        run: node orchestration/tests/governance-gate.test.mjs
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-audit-reports
+          path: |
+            .perch/gap-report.json
+            .perch/validation-report.json
+          if-no-files-found: ignore
+
+      - name: Fail on validation failures
+        if: hashFiles('.perch/validation-report.json') != ''
+        run: |
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('.perch/validation-report.json','utf8'));
+            if (r.revisionRequired > 0) { console.error(r.revisionRequired + ' submission(s) need revision'); process.exit(1); }
+          "

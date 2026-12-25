@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Units and Dimensions",
+    "topic": "Dimensional Formulae"
+  },
+  "kind": "mcq",
+  "content": {
+    "question": "The dimensional formula of the universal gravitational constant ($G$) is:",
+    "options": [
+      "$[M^{-1} L^3 T^{-2}]$",
+      "$[M^1 L^3 T^{-2}]$",
+      "$[M^{-1} L^2 T^{-2}]$",
+      "$[M^1 L^2 T^{-2}]$"
+    ],
+    "answer": "$[M^{-1} L^3 T^{-2}]$",
+    "explanation": "According to Newton's Law of Gravitation, $F = G \frac{m_1 m_2}{r^2}$. Solving for $G$, we get $G = \frac{F r^2}{m_1 m_2}$. The dimensional formula of Force ($F$) is $[M L T^{-2}]$, distance ($r$) is $[L]$, and mass ($m$) is $[M]$. Substituting these into the equation: $[G] = \frac{[M L T^{-2}] [L^2]}{[M] [M]} = [M^{-1} L^3 T^{-2}]$."
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "glm-free",
+    "generatedAt": "2026-12-25T10:51:05.578Z"
+  },
+  "submissionId": "20261225T1050-t1"
+}
