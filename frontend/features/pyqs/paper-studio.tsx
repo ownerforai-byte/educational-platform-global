@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -60,7 +60,9 @@ export function PaperStudio({ grade, subject, tracks, initial }: Props) {
   const [marks, setMarks] = useState("All marks");
   const [repeats, setRepeats] = useState(false);
   const [notice, setNotice] = useState("");
-  const [saved, setSaved] = useState<string[]>([]);
+  const [saved, setSaved] = useState<string[]>(() =>
+    typeof window !== "undefined" ? readBookmarks().map(b => b.id) : [],
+  );
   const [mode, setMode] = useState<Mode>(initial.solve ? "Solve" : "Model paper");
   const [material, setMaterial] = useState([initial.solve, initial.marks && initial.marks + " marks"].filter(Boolean).join("\n"));
   const [answer, setAnswer] = useState("");
@@ -75,10 +77,14 @@ export function PaperStudio({ grade, subject, tracks, initial }: Props) {
   const path = "/pyqs?grade=" + grade + "&subject=" + slug;
   useEffect(() => {
     const controller = new AbortController();
-    setFailed(false);
-    setSaved(readBookmarks().map(b => b.id));
     apiFetch<Bank>("/api/mobile/subject-bank?classSlug=" + grade + "&subjectSlug=" + slug, { signal: controller.signal })
-      .then(data => { if (!controller.signal.aborted) setBank(data); })
+      .then(data => {
+        if (!controller.signal.aborted) {
+          setFailed(false);
+          setBank(data);
+          setSaved(readBookmarks().map(b => b.id));
+        }
+      })
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => { controller.abort(); request.current++; };
   }, [grade, slug, refresh]);
@@ -181,7 +187,7 @@ export function PaperStudio({ grade, subject, tracks, initial }: Props) {
       </div>
     </header>
     <Choices values={tabs} current={tab} choose={v => { if (tab !== v) { reset(); setTab(v); } }}/>
-    {failed ? <div className={panel} role="alert">The archive could not load. <button className={secondary} onClick={() => setRefresh(v => v + 1)}>Retry</button></div>
+    {failed ? <div className={panel} role="alert">The archive could not load. <button className={secondary} onClick={() => { setFailed(false); setRefresh(v => v + 1); }}>Retry</button></div>
       : !bank && <p role="status">Loading the question bank…</p>}
     {(tab === "Chapters" || tab === "Grid") && <>
       {tab === "Grid" && <section className={panel + " space-y-3"}>

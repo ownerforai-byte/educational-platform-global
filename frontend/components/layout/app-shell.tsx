@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, useSyncExternalStore, Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { PanelLeftClose, PanelLeftOpen, Atom, Bell, Inbox } from "lucide-react";
@@ -49,9 +49,20 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [notifModalOpen, setNotifModalOpen] = useState(false);
-  const [notifPermission, setNotifPermission] = useState<NotificationPermission | "unsupported">("unsupported");
-  const [inNativeApp, setInNativeApp] = useState(
-    () => typeof window !== "undefined" && isAndroidNativeShell(),
+  const [notifPermissionOverride, setNotifPermissionOverride] = useState<NotificationPermission | null>(null);
+  const browserNotifPermission = useSyncExternalStore(
+    () => () => {},
+    () => (typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported"),
+    () => "unsupported" as const,
+  );
+  const notifPermission = notifPermissionOverride ?? browserNotifPermission;
+  const inNativeApp = useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("rn-native-ready", cb);
+      return () => window.removeEventListener("rn-native-ready", cb);
+    },
+    () => isAndroidNativeShell(),
+    () => false,
   );
   const studySurface =
     !!pathname &&
@@ -63,16 +74,6 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
   // tablet only, below lg). Desktop (lg+) uses the persistent sidebar.
   const isDesktop = useMediaQuery("(min-width: 1024px)", true);
   const navCollapsed = !isDesktop || sidebarCollapsed;
-
-  useEffect(() => {
-    const sync = () => setInNativeApp(isAndroidNativeShell());
-    sync();
-    if (typeof window !== "undefined" && "Notification" in window) {
-      setNotifPermission(Notification.permission);
-    }
-    window.addEventListener("rn-native-ready", sync);
-    return () => window.removeEventListener("rn-native-ready", sync);
-  }, []);
 
   useEffect(() => {
     try {
@@ -286,7 +287,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
       <EnableNotificationsModal
         open={notifModalOpen}
         onClose={() => setNotifModalOpen(false)}
-        onPermissionChange={(p) => setNotifPermission(p)}
+        onPermissionChange={(p) => setNotifPermissionOverride(p)}
       />
     </div>
   );

@@ -39,13 +39,13 @@ describe("What it has — footer link and page", () => {
 
   it("keeps the owner's exact list, including the coming and open-ended items", () => {
     for (const phrase of [
-      "not everything but ;",
+      "The short version",
       "Educational related contents",
       "journal",
       "Quick Access (depending on you)",
       "World knowledge",
       "Some Daily Life activities (coming)",
-      "++all incoming curious features(which you have never thought)",
+      "Roadmap — curious features still to come",
     ]) {
       expect(page, `missing owner wording: ${phrase}`).toContain(phrase);
     }

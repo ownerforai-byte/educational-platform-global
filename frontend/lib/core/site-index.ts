@@ -242,6 +242,12 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         meta: "Plan",
       },
       {
+        name: "Study Plan",
+        opening: "AI-generated study plans, exam readiness countdowns, and daily revision targets.",
+        href: "/study-plan",
+        meta: "Plan",
+      },
+      {
         name: "Spaced Repetition",
         opening: "Flashcards from concept notes and past questions, scheduled so you review just before forgetting.",
         href: "/srs",

@@ -27,7 +27,7 @@ const read = (p: string) => readFileSync(path.resolve(p), "utf8");
 
 /** The exact sentence Google needs, verbatim. */
 const REQUIRED =
-  "Verner is an independent educational platform and is NOT affiliated with, endorsed by, authorized by, or connected to the National Examination Board (NEB), the Curriculum Development Centre (CDC), or any government entity of Nepal.";
+  "Ravikisan's Platform is an independent educational platform and is NOT affiliated with, endorsed by, authorized by, or connected to the National Examination Board (NEB), the Curriculum Development Centre (CDC), or any government entity of Nepal.";
 
 describe("independence disclaimer", () => {
   it("uses the exact wording, naming NEB, CDC and 'any government entity'", () => {

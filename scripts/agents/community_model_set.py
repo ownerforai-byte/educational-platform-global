@@ -5,11 +5,14 @@ Primary pool (round-robin + automatic failover per round):
   1. Z.AI GLM Free  (`ZAI_API_KEY` / `GLM_API_KEY` / `ZHIPU_API_KEY`)
        - Base URL: `ZAI_BASE_URL` (default https://api.z.ai/api/paas/v4)
        - Model:    `ZAI_MODEL`    (default glm-4.7-flash)
-  2. NVIDIA NIM Free (`NVIDIA_API_KEY` / `NIM_API_KEY`)
+  2. Sybil Hub      (`SYBIL_API_KEY`)
+       - Base URL: `SYBIL_BASE_URL` (default https://api.hub.sybil.com/v1)
+       - Models:   `SYBIL_MODELS` (comma-separated), defaulting to verified
+                   open-weight models
+  3. NVIDIA NIM Free (`NVIDIA_API_KEY` / `NIM_API_KEY`)
        - Base URL: `NVIDIA_BASE_URL` (default https://integrate.api.nvidia.com/v1)
-       - Models:   `NVIDIA_MODELS` (comma-separated) or `NVIDIA_MODEL`, defaulting
-                   to verified free NVIDIA NIM chat models
-  3. SubQ fallback (`SUBQ_API_KEY`, only when configured)
+       - Models:   `NVIDIA_MODELS` (comma-separated) or `NVIDIA_MODEL`
+  4. SubQ fallback (`SUBQ_API_KEY`, only when configured)
        - Base URL: `SUBQ_BASE_URL` (default https://api.subq.ai/v1)
        - Model:    `SUBQ_MODEL`    (default subq-savant-1.4)
 
@@ -21,6 +24,7 @@ Env:
     SET_KIND       neb | cee (default neb)
     ROUNDS         1..25 (default 1; workflows pass 25)
     ZAI_BASE_URL, ZAI_API_KEY (or GLM_API_KEY / ZHIPU_API_KEY), ZAI_MODEL
+    SYBIL_BASE_URL, SYBIL_API_KEY, SYBIL_MODELS
     NVIDIA_BASE_URL, NVIDIA_API_KEY (or NIM_API_KEY), NVIDIA_MODEL, NVIDIA_MODELS
     SUBQ_BASE_URL, SUBQ_API_KEY, SUBQ_MODEL
 """
@@ -44,14 +48,17 @@ STRICT_JSON_REMINDER = (
 
 DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4"
 DEFAULT_ZAI_MODEL = "glm-4.7-flash"
+DEFAULT_SYBIL_BASE_URL = "https://api.hub.sybil.com/v1"
+DEFAULT_SYBIL_MODELS = [
+    "RecursiveSI/flint-v1.1",
+    "zai-org/GLM-5.3-Flash",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "Qwen/Qwen3.6-35B-A3B-FP8",
+    "openai/gpt-oss-20b",
+]
 DEFAULT_NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 DEFAULT_NVIDIA_MODELS = [
-    "nvidia/nemotron-3-ultra-550b-a55b",
-    "nvidia/llama-3.3-nemotron-super-49b-v1.5",
-    "meta/llama-3.3-70b-instruct",
-    "qwen/qwen2.5-72b-instruct",
-    "deepseek-ai/deepseek-v3.2",
-    "mistralai/mistral-large-3-675b-instruct-2512",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
 ]
 DEFAULT_SUBQ_BASE_URL = "https://api.subq.ai/v1"
 DEFAULT_SUBQ_MODEL = "subq-savant-1.4"
@@ -75,6 +82,18 @@ def build_provider_pool() -> list[dict]:
         zai_model = _env_first("ZAI_MODEL") or DEFAULT_ZAI_MODEL
         pool.append({"provider": "zai", "base": zai_base, "key": zai_key, "model": zai_model})
 
+    sybil_key = _env_first("SYBIL_API_KEY")
+    if sybil_key:
+        sybil_base = (_env_first("SYBIL_BASE_URL") or DEFAULT_SYBIL_BASE_URL).rstrip("/")
+        sybil_models_env = _env_first("SYBIL_MODELS")
+        sybil_models = (
+            [m.strip() for m in sybil_models_env.split(",") if m.strip()]
+            if sybil_models_env
+            else list(DEFAULT_SYBIL_MODELS)
+        )
+        for m in sybil_models:
+            pool.append({"provider": "sybil", "base": sybil_base, "key": sybil_key, "model": m})
+
     nvidia_key = _env_first("NVIDIA_API_KEY", "NIM_API_KEY")
     if nvidia_key:
         nv_base = (_env_first("NVIDIA_BASE_URL", "NVIDIA_API_URL") or DEFAULT_NVIDIA_BASE_URL).rstrip("/")
@@ -96,14 +115,22 @@ def build_provider_pool() -> list[dict]:
     return pool
 
 
-def _request_completion(base: str, key: str, model: str, system: str, user: str, use_json_mode: bool) -> str:
+def _request_completion(
+    provider: str,
+    base: str,
+    key: str,
+    model: str,
+    system: str,
+    user: str,
+    use_json_mode: bool,
+) -> str:
     payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-        "temperature": 0.9,
+        "temperature": 1 if provider == "subq" else 0.9,
         "max_tokens": 4000,
     }
     if use_json_mode:
@@ -148,21 +175,30 @@ def _normalize_question(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "").strip().lower())
 
 
-def generate_set_with_pool(pool: list[dict], system: str, user: str, start_idx: int) -> tuple[dict, str, str]:
+def generate_set_with_pool(
+    pool: list[dict],
+    system: str,
+    user: str,
+    start_idx: int,
+    dead_entries: set[tuple[str, str]] | None = None,
+) -> tuple[dict, str, str]:
     """Try providers starting at `start_idx` (round-robin) and fail over automatically."""
     n = len(pool)
     errors: list[str] = []
+    dead = dead_entries if dead_entries is not None else set()
     for offset in range(n):
         entry = pool[(start_idx + offset) % n]
         provider = entry["provider"]
         base = entry["base"]
         key = entry["key"]
         model = entry["model"]
+        if (provider, model) in dead:
+            continue
         use_json_mode = True
         prompt = user
         for attempt in range(2):
             try:
-                raw = _request_completion(base, key, model, system, prompt, use_json_mode)
+                raw = _request_completion(provider, base, key, model, system, prompt, use_json_mode)
                 if not raw.strip():
                     raise ValueError("empty content")
                 parsed = parse_set(raw)
@@ -174,6 +210,9 @@ def generate_set_with_pool(pool: list[dict], system: str, user: str, start_idx: 
                 except Exception:
                     pass
                 errors.append(f"{provider}/{model}: HTTP {err.code} {body_preview}")
+                if err.code in (404, 410):
+                    dead.add((provider, model))
+                    break
                 if use_json_mode and err.code in (400, 422):
                     use_json_mode = False
                     continue
@@ -218,7 +257,7 @@ def main() -> None:
     if not pool:
         sys.exit(
             "community_model_set: no provider API key configured "
-            "(set ZAI_API_KEY, NVIDIA_API_KEY, or SUBQ_API_KEY)"
+            "(set ZAI_API_KEY, SYBIL_API_KEY, NVIDIA_API_KEY, or SUBQ_API_KEY)"
         )
 
     try:
@@ -235,6 +274,7 @@ def main() -> None:
     generated = 0
     failed = 0
     skipped_dups = 0
+    dead_entries: set[tuple[str, str]] = set()
 
     provider_summary = ", ".join(f"{p['provider']}:{p['model']}" for p in pool)
     print(f"community_model_set: kind={kind} rounds={rounds} pool=[{provider_summary}]")
@@ -271,7 +311,9 @@ def main() -> None:
         )
 
         try:
-            item, provider, model = generate_set_with_pool(pool, system, user_prompt, round_idx)
+            item, provider, model = generate_set_with_pool(
+                pool, system, user_prompt, round_idx, dead_entries
+            )
         except Exception as err:
             failed += 1
             print(

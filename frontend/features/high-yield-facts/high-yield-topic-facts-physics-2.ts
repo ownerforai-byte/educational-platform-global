@@ -424,7 +424,7 @@ export const HIGH_YIELD_TOPIC_BANK_PHYSICS_2: HighYieldTopicData[] = [
     // content/ notes for this topic (not a syllabus unit id, which is
     // "heat-and-temperature" / "quantity-of-heat"); claimed here so the
     // topic page keeps its Fact Bank section.
-    unitSlugs: ["thermodynamics"],
+    unitSlugs: ["heat-thermodynamics", "quantity-of-heat", "thermodynamics"],
     category: "Heat & Thermodynamics",
     governingLaws: [
       {

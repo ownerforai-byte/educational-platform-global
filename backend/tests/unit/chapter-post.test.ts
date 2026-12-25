@@ -260,7 +260,7 @@ describe("chapter-post route pins", () => {
       path.resolve(__dirname, "../../../.github/workflows/chapter-post.yml"),
       "utf8",
     );
-    expect(workflow).toContain("/api/ai/chapter-post/cron?chain=1");
+    expect(workflow).toContain("/api/ai/chapter-post/cron?");
     expect(workflow).toContain('cron: "0 0 * * *"'); // 00:00 UTC daily, every chapter
     const fnSrc = readFileSync(
       path.resolve(__dirname, "../../../firebase/functions/src/index.ts"),

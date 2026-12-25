@@ -118,10 +118,17 @@ describe("Verner connections", () => {
     const { id, forwarded } = await (await call("A", ticket)).json();
     expect(forwarded).toBe(true);
     expect(mail).toHaveBeenCalledWith(expect.objectContaining({
-      subject: "Support #2: Quiz", to: "ravikisan1814@gmail.com",
-      text: "Type: support\nQueue number: 2\nCategory: Bug\nPriority: High\nSubject: Quiz\nAccount: A\nEmail: A@example.org\n\n<help>",
+      subject: "🆕 NEW TICKET CREATED #2: Quiz", to: "ravikisan1814@gmail.com",
       html: expect.stringContaining("&lt;help&gt;"),
     }));
+    const sentMail = (mail.mock.calls[0] as unknown as Array<{ text: string }>)[0];
+    expect(sentMail.text).toContain("Ticket #:      #2");
+    expect(sentMail.text).toContain("Subject:       Quiz");
+    expect(sentMail.text).toContain("Category:      Bug");
+    expect(sentMail.text).toContain("Priority:      High");
+    expect(sentMail.text).toContain("Student ID:    A");
+    expect(sentMail.text).toContain("Student Email: A@example.org");
+    expect(sentMail.text).toContain("<help>");
     await call("owner", { action: "send", id, text: "Hello" });
     expect(mail).toHaveBeenCalledTimes(1);
     mail.mockResolvedValueOnce({ sent: false });
@@ -134,8 +141,8 @@ describe("Verner connections", () => {
     expect(mail).not.toHaveBeenCalled();
     expect((await call("A", ticket)).ok).toBe(true);
     expect(mail).toHaveBeenCalledWith(expect.objectContaining({
-      text: expect.stringContaining("Device & app version: Device · Android 15"),
-      attachments: [{ filename: "support.jpg", contentType: "image/jpeg", content: Buffer.from(ticket.image, "base64") }],
+      text: expect.stringContaining("Device / App:  Device · Android 15"),
+      attachments: [{ filename: "support-1.jpg", contentType: "image/jpeg", content: Buffer.from(ticket.image, "base64") }],
     }));
   });
   it("limits ticket replies to the requester and support until closed", async () => {

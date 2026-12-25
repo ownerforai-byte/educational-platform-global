@@ -340,8 +340,8 @@ export function repairMarks(questions: ChapterPostQuestion[]): void {
 function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): string[] {
   const problems: string[] = [];
   const total = questions.reduce((sum, question) => sum + question.marks, 0);
-  if (total !== CHAPTER_POST_TOTAL_MARKS) {
-    problems.push(`marks add up to ${total}, not ${CHAPTER_POST_TOTAL_MARKS}`);
+  if (total !== CHAPTER_POST_TOTAL_MARKS && total !== CHAPTER_POST_NEB_MARKS) {
+    problems.push(`marks add up to ${total}, not ${CHAPTER_POST_NEB_MARKS} or ${CHAPTER_POST_TOTAL_MARKS}`);
   }
   for (const format of ["mcq", "short-answer", "long-answer"] as const) {
     if (!questions.some((question) => question.format === format)) {
@@ -641,6 +641,13 @@ async function generateChapterPaper(
 
   // Missing groups are filled in place rather than discarding the set.
   await fillMissingGroups(result.questions, input);
+  if (
+    result.questions.length > 0 &&
+    result.problems.length === 1 &&
+    result.problems[0] === "the reply contained no recoverable JSON"
+  ) {
+    result.problems = [];
+  }
   repairMarks(result.questions);
 
   // Board part missing a group (e.g. no long answers at all) → ask for ONLY
@@ -672,6 +679,7 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
             running += question.marks;
           }
           result.questions = [...neb, ...keep];
+          result.problems = [];
           repairMarks(result.questions);
         }
       } catch {
@@ -726,7 +734,7 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
     subjectName: subjectSlug,
     chapterTitle: title,
     generatedAt: new Date().toISOString(),
-    totalMarks: CHAPTER_POST_TOTAL_MARKS,
+    totalMarks: result.questions.reduce((sum, question) => sum + question.marks, 0),
     questions: result.questions,
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AlertCircle, Check, RefreshCw, WifiOff, X } from "lucide-react";
 
@@ -14,27 +14,35 @@ export function emitAppError(message: string, kind: WebAppErrorDetail["kind"] = 
   window.dispatchEvent(new CustomEvent<WebAppErrorDetail>("rn:app-error", { detail: { message, kind } }));
 }
 
+function subscribeOnline(callback: () => void) {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
 export function GlobalErrorBanner() {
-  const [online, setOnline] = useState(true);
+  const online = useSyncExternalStore(
+    subscribeOnline,
+    () => (typeof navigator !== "undefined" ? navigator.onLine : true),
+    () => true,
+  );
   const [error, setError] = useState<WebAppErrorDetail | null>(null);
 
   useEffect(() => {
-    setOnline(typeof navigator !== "undefined" ? navigator.onLine : true);
     const onOnline = () => {
-      setOnline(true);
       setError((prev) => (prev?.kind === "offline" ? null : prev));
     };
-    const onOffline = () => setOnline(false);
     const onAppError = (evt: Event) => {
       const detail = (evt as CustomEvent<WebAppErrorDetail>).detail;
       if (detail?.message) setError(detail);
     };
     window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
     window.addEventListener("rn:app-error", onAppError);
     return () => {
       window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
       window.removeEventListener("rn:app-error", onAppError);
     };
   }, []);

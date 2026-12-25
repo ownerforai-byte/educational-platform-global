@@ -85,11 +85,16 @@ describe("referral code derivation", () => {
     expect(a).toBe(b);
   });
 
-  test("reads like an API key: RN prefix plus 16 base32 characters", () => {
-    const code = referralCodeFromEmail("aarav@example.com");
-    expect(code.startsWith(REFERRAL_CODE_PREFIX)).toBe(true);
-    expect(code).toHaveLength(REFERRAL_CODE_PREFIX.length + 16);
-    expect(code).toMatch(/^RN[0-9A-HJKMNP-TV-Z]{16}$/);
+  test("is a 12-character chronological Crockford base32 code", () => {
+    const issued = "2026-03-01T00:00:00Z";
+    const code = referralCodeFromEmail("aarav@example.com", issued);
+    expect(code).toHaveLength(12);
+    expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{12}$/);
+    expect(referralCodeFromEmail("aarav@example.com", issued)).toBe(code);
+    expect(
+      referralCodeFromEmail("aarav@example.com", "2026-01-01T00:00:00Z") <
+        referralCodeFromEmail("aarav@example.com", "2026-06-01T00:00:00Z"),
+    ).toBe(true);
   });
 
   test("omits the characters people misread aloud (I, L, O, U)", () => {
@@ -223,7 +228,7 @@ describe("the code does not expose the email", () => {
   test("is a fixed shape regardless of the address", () => {
     for (const email of emails) {
       const code = referralCodeFromEmail(email);
-      expect(code).toMatch(/^RN[0-9A-HJKMNP-TV-Z]{16}$/);
+      expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{12}$/);
     }
   });
 
@@ -251,29 +256,36 @@ describe("device-tagged referral codes and cross-device enforcement", () => {
   });
 
   test("embeds an 8-char device tag and parses both 26-char and legacy 18-char codes", () => {
-    const base = referralCodeFromEmail("inviter@example.com");
+    const issued = "2026-03-01T00:00:00Z";
+    const base = referralCodeFromEmail("inviter@example.com", issued);
     const tag = referralDeviceTag("web-device-aaa-1111");
     expect(tag).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
     expect(tag).not.toBe(referralDeviceTag("web-device-bbb-2222"));
 
-    const full = referralCodeWithDevice("inviter@example.com", "web-device-aaa-1111");
-    expect(full).toHaveLength(REFERRAL_ACCOUNT_CODE_LENGTH + REFERRAL_DEVICE_TAG_LENGTH);
-    expect(full).toBe(`${base}${tag}`);
+    const current = referralCodeWithDevice("inviter@example.com", "web-device-aaa-1111", issued);
+    expect(current).toBe(base);
+    expect(current).toHaveLength(12);
 
-    const parsedFull = parseReferralCode(formatReferralCode(full));
-    expect(parsedFull).toEqual({ normalized: full, accountCode: base, deviceTag: tag });
+    const legacyBase = "RN7K9MP2Q4VB8NZ3XW";
+    const legacyFull = `${legacyBase}${tag}`;
+    expect(legacyFull).toHaveLength(REFERRAL_ACCOUNT_CODE_LENGTH + REFERRAL_DEVICE_TAG_LENGTH);
 
-    const parsedLegacy = parseReferralCode(base);
-    expect(parsedLegacy).toEqual({ normalized: base, accountCode: base, deviceTag: null });
+    const parsedFull = parseReferralCode(formatReferralCode(legacyFull));
+    expect(parsedFull).toEqual({ normalized: legacyFull, accountCode: legacyBase, deviceTag: tag });
 
-    expect(formatReferralCode(full)).toMatch(
+    const parsedLegacy = parseReferralCode(legacyBase);
+    expect(parsedLegacy).toEqual({ normalized: legacyBase, accountCode: legacyBase, deviceTag: null });
+
+    expect(formatReferralCode(legacyFull)).toMatch(
       /^RN [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4} [0-9A-HJKMNP-TV-Z]{4}$/,
     );
   });
 
   test("rejects same_device when embedded device tag matches redeemer device", async () => {
     const creatorDevice = "web-device-same-1234";
-    const fullCode = referralCodeWithDevice("inviter@example.com", creatorDevice);
+    const legacyBase = "RN7K9MP2Q4VB8NZ3XW";
+    referralMocks.profileRow!.referral_code = legacyBase;
+    const fullCode = `${legacyBase}${referralDeviceTag(creatorDevice)}`;
 
     const outcome = await applyReferral({
       userId: "friend-2",

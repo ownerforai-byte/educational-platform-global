@@ -44,20 +44,26 @@ jobs:
       - name: Run chapter-post cron for 25 continuous rounds
         run: |
           if [ -z "$BASE" ] || [ -z "$KEY" ]; then
-            echo "BACKEND_API_BASE or COMMUNITY_BOT_CRON_KEY is not set - skipping."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "::error::BACKEND_API_BASE or COMMUNITY_BOT_CRON_KEY is not set."
+              exit 1
+            fi
+            echo "::warning::BACKEND_API_BASE or COMMUNITY_BOT_CRON_KEY is not set - skipping."
             exit 0
           fi
           TOTAL="$ROUNDS"
           if [ "$TOTAL" -lt 1 ] 2>/dev/null; then TOTAL=1; fi
           if [ "$TOTAL" -gt 25 ] 2>/dev/null; then TOTAL=25; fi
+          HTTP_OK_ROUNDS=0
+          SAVED_CHAPTERS=0
           echo "Starting $TOTAL continuous chapter-post rounds..."
           for i in $(seq 1 "$TOTAL"); do
             echo "=== Chapter-post round $i/$TOTAL ==="
-            HTTP_CODE=$(curl -sS -X POST "${BASE%/}/api/ai/chapter-post/cron?chain=1&limit=3&budgetMs=120000" \
+            HTTP_CODE=$(curl -sS -X POST "${BASE%/}/api/ai/chapter-post/cron?chain=0&limit=1&parallel=1&budgetMs=0" \
               -H "x-community-bot-cron-key: $KEY" \
               -H "Content-Type: application/json" \
               -d '{}' \
-              --max-time 180 \
+              --max-time 300 \
               -o response.json -w "%{http_code}" || echo "000")
             echo "Round $i responded HTTP $HTTP_CODE"
             head -c 400 response.json 2>/dev/null || true
@@ -66,5 +72,14 @@ jobs:
               echo "Unauthorized ($HTTP_CODE) — stopping early."
               exit 1
             fi
+            if [ "$HTTP_CODE" = "200" ] && grep -q '"ok":true' response.json 2>/dev/null; then
+              HTTP_OK_ROUNDS=$((HTTP_OK_ROUNDS + 1))
+              SAVED_THIS=$(jq '[.data.results[]? | select(.ok == true)] | length' response.json 2>/dev/null || echo 0)
+              SAVED_CHAPTERS=$((SAVED_CHAPTERS + SAVED_THIS))
+            fi
           done
-          echo "Completed $TOTAL chapter-post rounds."
+          echo "Completed $TOTAL chapter-post rounds ($HTTP_OK_ROUNDS HTTP-ok, $SAVED_CHAPTERS chapters saved)."
+          if [ "$HTTP_OK_ROUNDS" -eq 0 ]; then
+            echo "::error::0 chapter-post rounds succeeded."
+            exit 1
+          fi

@@ -600,7 +600,7 @@ function AccountCards() {
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="fixed bottom-6 right-6 inline-flex items-center gap-2 rounded-2xl bg-[#1B7AA3] hover:bg-[#14658A] text-white px-5 py-3.5 text-sm font-bold shadow-lg transition z-30"
+              className="fixed bottom-6 bottom-safe right-6 inline-flex items-center gap-2 rounded-2xl bg-[#1B7AA3] hover:bg-[#14658A] text-white px-5 py-3.5 text-sm font-bold shadow-lg transition z-30"
             >
               <Plus className="h-4 w-4" /> New Deck
             </button>

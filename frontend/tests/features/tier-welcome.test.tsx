@@ -36,7 +36,7 @@ describe("TierWelcomeGate — one welcome page per viewer", () => {
         <UniversalWelcome />
       </TierWelcomeGate>,
     );
-    expect(screen.getByRole("heading", { name: /Welcome to/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Ravikisan's Platform/i })).toBeInTheDocument();
     const signupLinks = screen.getAllByRole("link", { name: /^create account$/i }) as HTMLAnchorElement[];
     const signinLinks = screen.getAllByRole("link", { name: /^sign in$/i }) as HTMLAnchorElement[];
     expect(signupLinks[0].getAttribute("href")).toBe("/signup");
@@ -56,7 +56,7 @@ describe("TierWelcomeGate — one welcome page per viewer", () => {
         <UniversalWelcome />
       </TierWelcomeGate>,
     );
-    expect(screen.queryByRole("heading", { name: /Welcome to/i })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /Ravikisan's Platform/i })).toBeNull();
     expect(replace).toHaveBeenCalledWith("/welcome/member");
   });
 
@@ -119,7 +119,7 @@ describe("welcome links", () => {
 describe("entry routing and retired routes", () => {
   it("renders the public landing for a root guest", () => {
     render(<TierHomeRouter />);
-    expect(screen.getByRole("heading", { name: /Welcome to/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Ravikisan's Platform/i })).toBeInTheDocument();
     expect(replace).not.toHaveBeenCalled();
   });
 

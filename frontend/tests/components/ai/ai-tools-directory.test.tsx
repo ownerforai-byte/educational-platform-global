@@ -48,10 +48,10 @@ describe("AI tools directory", () => {
     render(<AiToolsDirectory subjects={subjects} />);
     revealAllTools(20);
 
-    expect(screen.getAllByRole("link")).toHaveLength(4);
-    expect(screen.getByRole("link", { name: /Community/ })).toHaveAttribute(
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: /Nepali Language Tutor/ })).toHaveAttribute(
       "href",
-      "/ai/community",
+      "/chat/nepali",
     );
     expect(screen.getByRole("link", { name: /Veer Study Assistant/ })).toHaveAttribute(
       "href",

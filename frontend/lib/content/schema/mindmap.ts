@@ -66,6 +66,8 @@ export const MindmapNodeSchema: z.ZodType<MindmapNodeShape> = z.lazy(() =>
  * Everything else is inherited, so the two schemas cannot drift apart.
  */
 export const MindMapFileSchema = ConceptNoteSchema.extend({
+  topicSlug: Slug.optional(),
+  topicTitle: ShortString.optional(),
   mindmap: MindMapCoreSchema,
   root: MindmapNodeSchema.optional(),
   type: z.string().trim().min(1).max(80).optional(),

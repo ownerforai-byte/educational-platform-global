@@ -96,9 +96,19 @@ export function StudyPlanView() {
   }, [refreshLocal]);
 
   useEffect(() => {
-    refreshLocal();
-    void runSync();
-  }, [refreshLocal, runSync]);
+    let cancelled = false;
+    void syncAllLearnerState()
+      .then((res) => {
+        if (cancelled) return;
+        setSyncState(res.status);
+        setSyncMeta(res.syncMeta);
+        refreshLocal();
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshLocal]);
 
   const activePlans = useMemo(
     () => plansEnv.plans.filter((p) => !p.deletedAt && p.status === "active"),

@@ -43,6 +43,9 @@ jobs:
       ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
+      SYBIL_BASE_URL: ${{ secrets.SYBIL_BASE_URL }}
+      SYBIL_API_KEY: ${{ secrets.SYBIL_API_KEY }}
+      SYBIL_MODELS: ${{ secrets.SYBIL_MODELS }}
       NVIDIA_BASE_URL: ${{ secrets.NVIDIA_BASE_URL }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}

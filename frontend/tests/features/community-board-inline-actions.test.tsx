@@ -105,19 +105,19 @@ describe("CommunityBoard inline feed actions", () => {
     render(<CommunityBoard view="feed" />);
     await screen.findByRole("heading", { name: post.title });
 
-    fireEvent.click(screen.getByRole("button", { name: "Show 1 comments" }));
+    fireEvent.click(screen.getByRole("button", { name: "Comments (1)" }));
     expect(await screen.findByText("Loaded reply")).toBeInTheDocument();
     expect(getPost).toHaveBeenCalledTimes(1);
 
     fireEvent.pointerDown(document.body);
-    await waitFor(() => expect(screen.queryByRole("region", { name: `Comments on ${post.title}` })).not.toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Show 1 comments" }));
+    await waitFor(() => expect(screen.queryByRole("region", { name: `Replies on ${post.title}` })).not.toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Comments (1)" }));
     expect(await screen.findByText("Loaded reply")).toBeInTheDocument();
     expect(getPost).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Save post" }));
     await waitFor(() => expect(toggleSave).toHaveBeenCalledWith(post.id));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Saved post" })).toHaveAttribute("aria-pressed", "true"));
-    expect(screen.getByRole("button", { name: "Saved post" })).toHaveTextContent("5");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Remove from saved" })).toHaveAttribute("aria-pressed", "true"));
+    expect(screen.getByRole("button", { name: "Remove from saved" })).toHaveTextContent("Saved");
   });
 });

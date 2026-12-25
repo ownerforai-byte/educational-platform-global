@@ -58,17 +58,17 @@ function renderRow(overrides: Partial<React.ComponentProps<typeof FeedPostRow>> 
 }
 
 describe("FeedPostRow actions", () => {
-  it("renders an independent rounded card and its public save count", () => {
+  it("renders an independent rounded card and its save action", () => {
     const { container } = renderRow();
     expect(container.querySelector("article")?.className).toContain("rounded-md");
-    expect(screen.getByRole("button", { name: "Save post" })).toHaveTextContent("7");
-    expect(screen.getByRole("button", { name: "Show 2 comments" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save post" })).toHaveTextContent("Save");
+    expect(screen.getByRole("button", { name: "Comments (2)" })).toBeInTheDocument();
   });
 
   it("reconciles the saved active style with the server value on the row", () => {
     renderRow({ item: { ...post, savedByYou: true }, saved: false });
-    expect(screen.getByRole("button", { name: "Saved post" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Saved post" })).toHaveTextContent("7");
+    expect(screen.getByRole("button", { name: "Remove from saved" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Remove from saved" })).toHaveTextContent("Saved");
   });
 
   it("expands comments from the icon and collapses on an outside pointer", () => {
@@ -104,7 +104,7 @@ describe("FeedPostRow actions", () => {
       );
     }
     render(<Harness />);
-    fireEvent.click(screen.getByRole("button", { name: "Show 2 comments" }));
+    fireEvent.click(screen.getByRole("button", { name: "Comments (2)" }));
     expect(screen.getByRole("region", { name: "Replies on A useful study note" })).toBeInTheDocument();
     expect(screen.getByText("No replies yet.")).toBeInTheDocument();
     fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));

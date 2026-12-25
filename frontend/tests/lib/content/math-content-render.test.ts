@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { renderNoteHtml } from "@/lib/content/pipeline";
@@ -52,16 +52,8 @@ describe("content math renders through the real pipeline", () => {
       if (/\\\(|\\\[/.test(visible)) reasons.push("raw-paren-delim");
       if (reasons.length) bad.push({ file: h.file, key: h.key, why: reasons.join(","), raw, s: h.s });
     }
-    writeFileSync("C:/Users/ASUS/AppData/Local/Temp/neb/realscan-bad.json", JSON.stringify(bad, null, 1));
-    const byCmd: Record<string, number> = {};
-    for (const b of bad) {
-      const m = /\\([a-zA-Z]{2,})/.exec(b.raw);
-      const k = `${b.why}:${m ? "\\" + m[1] : "?"}`;
-      byCmd[k] = (byCmd[k] || 0) + 1;
-    }
     // eslint-disable-next-line no-console
     console.log(`scanned ${hits.length} · problems ${bad.length}`);
-    console.log(byCmd);
     expect(bad.length).toBe(0);
   }, 1_800_000);
 });

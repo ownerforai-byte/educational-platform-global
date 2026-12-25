@@ -70,14 +70,14 @@ describe("QuizStudio configuration diversity", () => {
     fireEvent.click(screen.getByRole("button", { name: /^5$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Generate 5 Questions" }));
 
-    await waitFor(() => expect(mocks.generateQuestions).toHaveBeenCalledWith({
+    await waitFor(() => expect(mocks.generateQuestions).toHaveBeenCalledWith(expect.objectContaining({
       classSlug: "class-11-notes",
       subjectSlug: "physics",
       topic: "Motion of a freely falling body",
       difficulty: "easy",
       count: 5,
       format: "mcq",
-    }));
+    })));
     expect(await screen.findByText(generatedQuestion.prompt)).toBeInTheDocument();
   });
 
@@ -92,14 +92,14 @@ describe("QuizStudio configuration diversity", () => {
     fireEvent.click(screen.getByRole("button", { name: /^20$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Generate 20 Questions" }));
 
-    await waitFor(() => expect(mocks.generateQuestions).toHaveBeenCalledWith({
+    await waitFor(() => expect(mocks.generateQuestions).toHaveBeenCalledWith(expect.objectContaining({
       classSlug: "class-12-notes",
       subjectSlug: "biology",
       topic: "Cell transport",
       difficulty: "hard",
       count: 20,
       format: "mcq",
-    }));
+    })));
     expect(await screen.findByText(generatedQuestion.prompt)).toBeInTheDocument();
   });
 

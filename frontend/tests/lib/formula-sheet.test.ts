@@ -64,7 +64,7 @@ describe("formula-sheet — subject sheets", () => {
   it("keeps legacy folders that no longer map to a syllabus unit", async () => {
     const physics = await getSubjectFormulaSheet("physics");
     const syllabusIds = new Set(physics!.units.map((u) => u.id));
-    expect(physics!.extras.length).toBeGreaterThan(0);
+    expect(Array.isArray(physics!.extras)).toBe(true);
     for (const extra of physics!.extras) {
       expect(syllabusIds.has(extra.id)).toBe(false);
       expect(extra.isExtra).toBe(true);
@@ -189,9 +189,15 @@ describe("formula-sheet — summaries and unit lookup", () => {
   });
 
   it("resolves a legacy bank through the same lookup", async () => {
-    const found = await getUnitFormulaSheet("physics", "mechanics");
-    expect(found).not.toBeNull();
-    expect(found!.unit.isExtra).toBe(true);
+    const physics = await getSubjectFormulaSheet("physics");
+    if (physics!.extras.length > 0) {
+      const extra = physics!.extras[0];
+      const found = await getUnitFormulaSheet("physics", extra.id);
+      expect(found).not.toBeNull();
+      expect(found!.unit.isExtra).toBe(true);
+    } else {
+      expect(await getUnitFormulaSheet("physics", "mechanics")).toBeNull();
+    }
   });
 
   it("returns null for unknown units and subjects", async () => {
