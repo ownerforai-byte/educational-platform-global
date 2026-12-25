@@ -306,8 +306,12 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideWave2Repository(api: RnApi, cache: StudyCache, json: Json): Wave2Repository =
-        Wave2Repository(api, cache, json)
+    fun provideWave2Repository(
+        api: RnApi,
+        cache: StudyCache,
+        json: Json,
+        session: SessionStore,
+    ): Wave2Repository = Wave2Repository(api, cache, json, session)
 
     /**
      * Unit-pack source for the downloads screen. The subject-bank and

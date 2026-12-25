@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.profile
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -394,20 +398,40 @@ fun ProfileScreen(
                         .background(Color(0xFF084C64))
                         .padding(4.dp),
                 ) {
-                    listOf("Overview", "Progress", "Saved", "More").forEachIndexed { index, name ->
+                    val tabItems = listOf(
+                        "Overview" to Icons.Filled.Person,
+                        "Progress" to Icons.Filled.TrendingUp,
+                        "Saved" to Icons.Filled.Bookmark,
+                        "More" to Icons.Filled.SpaceDashboard,
+                    )
+                    tabItems.forEachIndexed { index, (name, icon) ->
                         val active = tab == index
+                        val fg = if (active) Color(0xFF0B6986) else Color.White
                         Box(
                             Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
                                 .background(if (active) Color.White else Color.Transparent)
-                                .clickable { selectPage(index) }.padding(vertical = 10.dp),
+                                .clickable { selectPage(index) }.padding(vertical = 9.dp, horizontal = 4.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                name,
-                                fontSize = 12.sp,
-                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                color = if (active) Color(0xFF0B6986) else Color.White,
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = fg,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                                Text(
+                                    name,
+                                    fontSize = 11.5.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    color = fg,
+                                )
+                            }
                         }
                     }
                 }
@@ -653,7 +677,7 @@ private fun OverviewTab(
     }
 }
 
-/** Per-subject completion rings + the honest empty state. */
+/** Per-subject completion rings in one horizontal scrollable row + honest empty state. */
 @Composable
 private fun SubjectMasteryBoard(
     mastery: List<SubjectMastery>,
@@ -663,71 +687,118 @@ private fun SubjectMasteryBoard(
     onOpenProgress: () -> Unit,
     onOpenSubjects: () -> Unit,
 ) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val masteredCount = remember(mastery) { mastery.count { it.percent >= 100 } }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Subject Mastery", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text(
-                if (total > 0) "$completed of $total topics" else "No record yet",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        when {
-            loading -> Text(
-                "Reading your record…",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            mastery.isEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    "No topics tracked yet. Open a chapter and every subject you touch appears here with its completion share.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = onOpenSubjects) { Text("Open subjects") }
-                    TextButton(onClick = onOpenProgress) { Text("Learning progress") }
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Award,
+                        contentDescription = null,
+                        tint = Color(0xFF0B6B8A),
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        "Subject Mastery",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF0F172A),
+                    )
                 }
+                Text(
+                    if (mastery.isNotEmpty()) "$masteredCount/${mastery.size} Mastered"
+                    else if (total > 0) "$completed/$total topics" else "0/0 Mastered",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Color(0xFF64748B),
+                )
             }
-            else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                mastery.forEach { row ->
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .border(3.dp, RnAccent.blue.copy(alpha = 0.5f), CircleShape),
-                            contentAlignment = Alignment.Center,
+            when {
+                loading -> Text(
+                    "Reading your record…",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF64748B),
+                )
+                mastery.isEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "No topics tracked yet. Open a chapter and every subject you touch appears here with its completion share.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF64748B),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = onOpenSubjects) { Text("Open subjects") }
+                        TextButton(onClick = onOpenProgress) { Text("Learning progress") }
+                    }
+                }
+                else -> Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    mastery.forEach { row ->
+                        val ringColor = if (row.percent <= 0) Color(0xFFDC2626) else Color(0xFF0B6B8A)
+                        val sweep = (row.percent / 100f).coerceIn(0f, 1f) * 360f
+                        Column(
+                            modifier = Modifier
+                                .width(72.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(onClick = onOpenSubjects)
+                                .padding(vertical = 4.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(7.dp),
                         ) {
-                            Text(
-                                "${row.percent}%",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                        Column(Modifier.weight(1f)) {
+                            Box(
+                                modifier = Modifier.size(56.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Canvas(modifier = Modifier.size(56.dp)) {
+                                    drawArc(
+                                        color = Color(0xFFF1F5F9),
+                                        startAngle = -90f,
+                                        sweepAngle = 360f,
+                                        useCenter = false,
+                                        style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round),
+                                    )
+                                    if (sweep > 0f) {
+                                        drawArc(
+                                            color = ringColor,
+                                            startAngle = -90f,
+                                            sweepAngle = sweep,
+                                            useCenter = false,
+                                            style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round),
+                                        )
+                                    }
+                                }
+                                Text(
+                                    "${row.percent}%",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = ringColor,
+                                )
+                            }
                             Text(
                                 row.subjectName,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF0F172A),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                "${row.completed} of ${row.total} topics",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -741,14 +812,142 @@ private fun SubjectMasteryBoard(
 
 @Composable
 private fun ProgressTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
+    val badges = remember(state.quizzesTaken, state.streak, state.topicsCompleted) {
+        buildList {
+            if ((state.quizzesTaken ?: 0) > 0) add("🎯 Quiz Starter")
+            if (state.streak >= 3) add("🔥 ${state.streak}-Day Streak")
+            if (state.topicsCompleted >= 5) add("📚 Active Learner")
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        BoardHeader("Progress", "Your scores, completed topics and quiz history.")
         MenuList {
             MenuRow(Icons.Filled.BarChart3, "Study Analytics", "Scores, trends & weak areas") { onNavigatePath("/analytics") }
+            MenuRow(Icons.Filled.Assessment, "Weekly Report Card", "Study minutes & next-week plan") { onNavigatePath("/progress") }
             MenuRow(Icons.Filled.History, "Quiz History", "Review past scores & mistakes") { onNavigatePath("/ai-quiz/history") }
-            MenuRow(Icons.Filled.TrendingUp, "Learning progress", "${state.topicsCompleted} topics completed") { onNavigatePath("/progress") }
             MenuRow(Icons.Filled.Award, "Achievements", "Milestones across the platform") { onNavigatePath("/achievements") }
             MenuRow(Icons.Filled.Badge, "Certificates", "Course certificates you earned") { onNavigatePath("/certificates") }
+        }
+
+        // Achievements pill strip card
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = Color.White,
+            border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Icon(Icons.Filled.Award, contentDescription = null, tint = Color(0xFFD97706), modifier = Modifier.size(18.dp))
+                        Text("Achievements", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                    }
+                    Text("${badges.size} earned", fontSize = 12.sp, color = Color(0xFF64748B))
+                }
+                if (badges.isEmpty()) {
+                    Text(
+                        "Complete a quiz or build a streak to unlock badges.",
+                        fontSize = 12.5.sp,
+                        color = Color(0xFF64748B),
+                    )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        badges.forEach { badge ->
+                            Surface(
+                                shape = CircleShape,
+                                color = Color(0xFFF1F5F9),
+                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                            ) {
+                                Text(
+                                    badge,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFF0F172A),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Subject Mastery progress-bar card
+        if (state.mastery.isNotEmpty()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = Color.White,
+                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Icon(Icons.Filled.Star, contentDescription = null, tint = Color(0xFFEAB308), modifier = Modifier.size(18.dp))
+                            Text("Subject Mastery", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                        }
+                        Surface(shape = CircleShape, color = Color(0xFFFEF9C3)) {
+                            Text(
+                                "${state.mastery.size} subject${if (state.mastery.size == 1) "" else "s"}",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF854D0E),
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
+                    state.mastery.forEach { row ->
+                        val xp = row.completed * 40
+                        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Surface(shape = RoundedCornerShape(6.dp), color = Color(0xFFF1F5F9)) {
+                                        Text(
+                                            when {
+                                                row.percent >= 80 -> "Master"
+                                                row.percent >= 40 -> "Bronze"
+                                                else -> "Novice"
+                                            },
+                                            fontSize = 10.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color(0xFF334155),
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                        )
+                                    }
+                                    Text(row.subjectName, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF0F172A))
+                                }
+                                Text("$xp SP", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF64748B))
+                            }
+                            LinearProgressIndicator(
+                                progress = { (row.percent / 100f).coerceIn(0.05f, 1f) },
+                                modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
+                                color = Color(0xFF0B6B8A),
+                                trackColor = Color(0xFFF1F5F9),
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -760,7 +959,6 @@ private fun SavedTab(onNavigatePath: (String) -> Unit) {
         MenuList {
             MenuRow(Icons.Filled.Bookmark, "Bookmarks", "Pages and questions you saved") { onNavigatePath("/bookmarks") }
             MenuRow(Icons.Filled.Download, "Offline packs", "Downloads saved on this device") { onNavigatePath("/downloads") }
-            MenuRow(Icons.Filled.NotebookPen, "My notes", "What you wrote while studying") { onNavigatePath("/my-notes") }
         }
     }
 }
@@ -1061,36 +1259,64 @@ private fun MoreTab(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MoreGroup("Learning") {
-            MenuRow(Icons.Filled.HistoryEdu, "Verner history", "Everything you asked Verner") { onNavigatePath("/ai/history") }
+            MenuRow(Icons.Filled.Download, "Downloads", null) { onNavigatePath("/downloads") }
+            MenuRow(Icons.Filled.HistoryEdu, "Verner History", null) { onNavigatePath("/ai/history") }
         }
         MoreGroup("Customise") {
             MenuRow(Icons.Filled.Person, "Profile details", "Name, bio, photo and links", onClick = openEditor)
-            MenuRow(Icons.Filled.Coins, "Sparks wallet", "Your balance and spark history") { onNavigatePath("/credits") }
+            MenuRow(Icons.Filled.Coins, "Sparks wallet", "Your balance and spark history", tint = Color(0xFFD97706)) { onNavigatePath("/credits") }
         }
-        MoreGroup("Account") {
+        MoreGroup("Privacy") {
             MenuRow(Icons.Filled.Payments, "Plan & receipts", "Your plan, billing and receipts") { onNavigatePath("/billing") }
-            if (canSignOut) {
-                MenuRow(
-                    Icons.AutoMirrored.Filled.Logout,
-                    if (signingOut) "Signing out…" else "Sign out",
-                    "End this session on the device",
-                    enabled = !signingOut,
-                    tint = MaterialTheme.colorScheme.error,
-                    onClick = onSignOut,
-                )
-            }
+            MenuRow(Icons.Filled.ShieldCheck, "Privacy Policy", null) { onNavigatePath("/legal/privacy") }
         }
         MoreGroup("Support us") {
-            MenuRow(Icons.Filled.MessagesSquare, "Send Feedback", "Tell us what to build next") { onNavigatePath("/feedback") }
-            MenuRow(Icons.Filled.Users, "Contact us", "Reach the team directly") { onNavigatePath("/contact") }
+            MenuRow(Icons.Filled.MessagesSquare, "Send Feedback", null) { onNavigatePath("/feedback") }
+            MenuRow(Icons.Filled.Users, "Support", null, tint = Color(0xFF059669)) { onNavigatePath("/contact") }
         }
         if (canSignOut) {
-            Text(
-                "Signed in on this device. Your session ends only when you sign out here.",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 4.dp),
-            )
+            Surface(
+                onClick = onSignOut,
+                enabled = !signingOut,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = Color.White,
+                border = BorderStroke(1.dp, Color(0xFFFECACA)),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFFEF2F2)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = null,
+                            tint = Color(0xFFDC2626),
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Text(
+                        text = if (signingOut) "Signing out…" else "Sign Out",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFDC2626),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = Color(0xFFDC2626),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
         } else {
             Text(
                 "You are signed out. Open the Profile tab to sign in.",

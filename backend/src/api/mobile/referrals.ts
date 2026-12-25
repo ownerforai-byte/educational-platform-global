@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
-import { requireAuth, type AuthedRequest } from "../../middleware/auth";
-import { serverError } from "../../middleware/error-handler";
+import { requireAuth, type AuthedRequest } from "../../middleware/auth.js";
+import { serverError } from "../../middleware/error-handler.js";
 import {
   countReferralsForUser,
   indexReferralCode,
@@ -9,7 +9,7 @@ import {
   listTopReferrers,
   referralCodeWithDevice,
 } from "../../db/repositories/referral.repository.js";
-import { bindReferralDevice, getRequestDeviceIds } from "../../utils/deviceSignup";
+import { bindReferralDevice, getRequestDeviceIds } from "../../utils/deviceSignup.js";
 import { REFERRAL_REWARD_SPARKS } from "../../services/referral.service.js";
 import { PUBLIC_SITE_URL } from "../../config/env.js";
 

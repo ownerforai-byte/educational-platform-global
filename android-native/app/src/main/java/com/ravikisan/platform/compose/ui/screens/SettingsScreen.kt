@@ -140,29 +140,12 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     LaunchedEffect(Unit) { viewModel.refresh() }
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { msg ->
+            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
 
-    // Web study preferences ("Saved on this device only") — session-local
-    // until the device preferences store lands (see report).
-    var language by rememberSaveable { mutableStateOf("en") }
-    // Applied app-wide by MainActivity (see rn_appearance/font_scale).
-    var appFontScale by rememberSaveable {
-        mutableStateOf(
-            context.getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
-                .getFloat("font_scale", 1f),
-        )
-    }
-    var examDate by rememberSaveable { mutableStateOf("") }
-    var targetPercent by rememberSaveable { mutableStateOf("") }
-    var dailyMinutes by rememberSaveable { mutableStateOf("60") }
-    // Notification switches are persisted (NotificationPrefs), not session-only.
-    val savedNotificationPrefs = remember {
-        com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context)
-    }
-    var notifyDailyReminder by rememberSaveable { mutableStateOf(savedNotificationPrefs.dailyReminder) }
-    var notifyStudyAwareness by rememberSaveable { mutableStateOf(savedNotificationPrefs.studyAwareness) }
-    var notifyStreakAlerts by rememberSaveable { mutableStateOf(savedNotificationPrefs.streakAlerts) }
-    val themePreferences = remember(context) { com.ravikisan.platform.compose.core.theme.ThemePreference(context) }
-    val reduceMotion by themePreferences.observeReducedMotion().collectAsStateWithLifecycle()
     var qrOpen by rememberSaveable { mutableStateOf(false) }
     var deleteSheetOpen by rememberSaveable { mutableStateOf(false) }
     var deleteConfirmText by rememberSaveable { mutableStateOf("") }
@@ -464,7 +447,7 @@ fun SettingsScreen(
                     // Owner 2026-12-08: make Text Size actually work — the chosen
                     // scale persists to device prefs and MainActivity applies it
                     // to the whole app via LocalDensity font scale.
-                    val currentLabel = when (appFontScale) {
+                    val currentLabel = when (state.appFontScale) {
                         1.3f -> "Largest"
                         1.15f -> "Large"
                         else -> "Default"
@@ -473,32 +456,20 @@ fun SettingsScreen(
                         label = currentLabel,
                         options = listOf("Default", "Large", "Largest"),
                     ) { chosen ->
-                        appFontScale = when (chosen) {
+                        val nextScale = when (chosen) {
                             "Largest" -> 1.3f
                             "Large" -> 1.15f
                             else -> 1f
                         }
-                        context
-                            .getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
-                            .edit()
-                            .putFloat("font_scale", appFontScale)
-                            .apply()
+                        viewModel.setAppFontScale(nextScale)
                     }
                 }
                 SettingsRow(Icons.Filled.Languages, RnAccent.emerald, "Language", "Language for AI tutor and Ask AI answers") {
                     DropdownValue(
-                        label = if (language == "ne") "नेपाली" else "English",
+                        label = if (state.language == "ne") "नेपाली" else "English",
                         options = listOf("English", "नेपाली"),
                     ) { chosen ->
-                        language = if (chosen == "नेपाली") "ne" else "en"
-                        // Persist app-wide AND publish the change to the UI tree
-                        // (RnLocale drives LocalStrings, so every shell string
-                        // re-renders immediately — the plain prefs write alone
-                        // only applied after a restart).
-                        com.ravikisan.platform.compose.core.i18n.RnLocale.set(
-                            context,
-                            com.ravikisan.platform.compose.core.i18n.RnLanguage.of(language),
-                        )
+                        viewModel.setLanguage(if (chosen == "नेपाली") "ne" else "en")
                     }
                 }
             }
@@ -514,15 +485,15 @@ fun SettingsScreen(
                 val goalsViewModel: com.ravikisan.platform.compose.ui.screens.studyplan.GoalsViewModel = hiltViewModel()
                 val goalsState by goalsViewModel.state.collectAsState()
                 LaunchedEffect(goalsState.goals?.examDate) {
-                    if (examDate.isBlank() && !goalsState.goals?.examDate.isNullOrBlank()) {
-                        examDate = goalsState.goals?.examDate.orEmpty()
+                    if (state.examDate.isBlank() && !goalsState.goals?.examDate.isNullOrBlank()) {
+                        viewModel.setExamDate(goalsState.goals?.examDate.orEmpty())
                     }
                 }
                 SettingsRow(Icons.Filled.Calendar, RnAccent.sky, "Exam date") {
                     OutlinedTextField(
-                        value = examDate,
+                        value = state.examDate,
                         onValueChange = { entered ->
-                            examDate = entered
+                            viewModel.setExamDate(entered)
                             val iso = entered.trim()
                             val valid = Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(iso)
                             if (valid) {
@@ -540,8 +511,8 @@ fun SettingsScreen(
                 }
                 SettingsRow(Icons.Filled.Target, RnAccent.rose, "Target %") {
                     OutlinedTextField(
-                        value = targetPercent,
-                        onValueChange = { targetPercent = it.filter(Char::isDigit).take(3) },
+                        value = state.targetPercent,
+                        onValueChange = { viewModel.setTargetPercent(it) },
                         placeholder = { Text("0–100") },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.labelMedium,
@@ -554,7 +525,7 @@ fun SettingsScreen(
                         modifier = Modifier.horizontalScroll(rememberScrollState()),
                     ) {
                         listOf("30", "60", "90", "120", "180").forEach { m ->
-                            val active = dailyMinutes == m
+                            val active = state.dailyMinutes == m
                             Box(
                                 Modifier
                                     .clip(RoundedCornerShape(8.dp))
@@ -568,7 +539,7 @@ fun SettingsScreen(
                                         else MaterialTheme.colorScheme.outlineVariant,
                                         RoundedCornerShape(8.dp),
                                     )
-                                    .clickable { dailyMinutes = m }
+                                    .clickable { viewModel.setDailyMinutes(m) }
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                             ) {
                                 Text(
@@ -642,30 +613,19 @@ fun SettingsScreen(
             // ── Notifications & accessibility ──────────────────────────
             if ("Notifications" in sections) item(key = "notifications") {
                 GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
-                val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
-                var reminderHour by rememberSaveable {
-                    mutableStateOf(notificationPrefs.dailyReminderHour)
-                }
                 SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Study Reminders", "Daily reminder if you haven't studied") {
                     Switch(
-                        checked = notifyDailyReminder,
-                        onCheckedChange = {
-                            notifyDailyReminder = it
-                            notificationPrefs.dailyReminder = it
-                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
-                        },
+                        checked = state.notifyDailyReminder,
+                        onCheckedChange = viewModel::setNotifyDailyReminder,
                     )
                 }
-                SettingsRow(Icons.Filled.AlarmOn, RnAccent.amber, "Daily Reminder", "Remind me at ${formatHour(reminderHour)} if I haven't studied") {
+                SettingsRow(Icons.Filled.AlarmOn, RnAccent.amber, "Daily Reminder", "Remind me at ${formatHour(state.reminderHour)} if I haven't studied") {
                     DropdownValue(
-                        label = formatHour(reminderHour),
+                        label = formatHour(state.reminderHour),
                         // Quiet hours 23:00–03:30: no slots inside the window.
                         options = listOf("6:00 AM", "9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM", "9:00 PM"),
                     ) { chosen ->
-                        val hour = hourFromLabel(chosen)
-                        reminderHour = com.ravikisan.platform.compose.data.notifications.NotificationPrefs.Companion.effectiveHour(hour)
-                        notificationPrefs.dailyReminderHour = hour
-                        com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+                        viewModel.setReminderHour(hourFromLabel(chosen))
                     }
                 }
                 SettingsRow(
@@ -675,21 +635,14 @@ fun SettingsScreen(
                     "Every 7 minutes: one subject's concept, with an example",
                 ) {
                     Switch(
-                        checked = notifyStudyAwareness,
-                        onCheckedChange = {
-                            notifyStudyAwareness = it
-                            notificationPrefs.studyAwareness = it
-                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
-                        },
+                        checked = state.notifyStudyAwareness,
+                        onCheckedChange = viewModel::setNotifyStudyAwareness,
                     )
                 }
                 SettingsRow(Icons.Filled.Award, RnAccent.violet, "Achievement Alerts") {
                     Switch(
-                        checked = notifyStreakAlerts,
-                        onCheckedChange = {
-                            notifyStreakAlerts = it
-                            notificationPrefs.streakAlerts = it
-                        },
+                        checked = state.notifyStreakAlerts,
+                        onCheckedChange = viewModel::setNotifyStreakAlerts,
                     )
                 }
                 // Native-only: push permission (notification feed lives on Home).
@@ -736,7 +689,7 @@ fun SettingsScreen(
                     )
                 }
                 SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Turn off transitions between screens") {
-                    Switch(checked = reduceMotion, onCheckedChange = themePreferences::setReducedMotion)
+                    Switch(checked = state.reduceMotion, onCheckedChange = viewModel::setReduceMotion)
                 }
                 SettingsRow(Icons.Filled.Star, RnAccent.blue, "Smooth animations", "Slide and fade for the bottom bar and tabs") {
                     Switch(

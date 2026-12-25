@@ -12,11 +12,26 @@ internal data class InboxEntry(
     val time: Long, val unread: Boolean,
 )
 
-internal fun alertGroup(kind: String): String = when {
-    "chat" in kind || "message" in kind || "social" in kind || "community_activity" in kind -> "Social"
-    "quiz" in kind || "achievement" in kind || "award" in kind -> "Awards"
-    "remind" in kind || "streak" in kind || "weekly" in kind -> "Reminders"
-    else -> "Updates"
+internal fun alertGroup(kind: String): String {
+    val k = kind.lowercase()
+    return when {
+        "sign_in" in k || "sign_out" in k || "login" in k || "logout" in k ||
+            "password" in k || "billing" in k || "payment" in k || "policy" in k ||
+            "security" in k || "alert" in k -> "Alerts"
+        "chat" in k || "message" in k || "social" in k || "community" in k ||
+            "comment" in k || "like" in k || "follow" in k || "mention" in k ||
+            "reply" in k -> "Social"
+        "progress" in k || "quiz" in k || "score" in k || "badge" in k ||
+            "rank" in k || "weekly" in k || "streak" in k || "achievement" in k ||
+            "award" in k || "chapter" in k || "unit" in k || "completion" in k -> "Progress"
+        "study_awareness" in k || "verner" in k || "veer" in k || "knowledge" in k ||
+            "concept" in k || "suggestion" in k || k == "ai" || "ai_" in k -> "Verner AI"
+        "remind" in k || "session" in k || "unfinished" in k || "revision" in k ||
+            "exam" in k || "countdown" in k || "assignment" in k || "schedule" in k -> "Reminders"
+        "feature" in k || "release" in k || "changelog" in k || "whats_new" in k ||
+            "update" in k -> "Updates"
+        else -> "Verner AI"
+    }
 }
 
 // Use the existing encrypted account store. Sign-out clears the on-device history.
@@ -56,6 +71,12 @@ internal object DeviceInbox {
     fun read(context: Context, owner: String, keys: Set<String>) {
         val rows = entries(context, owner)
         save(SessionManager(context), owner, rows.map { if (it.key in keys) it.copy(unread = false) else it })
+    }
+
+    @Synchronized
+    fun remove(context: Context, owner: String, key: String) {
+        val rows = entries(context, owner).filterNot { it.key == key }
+        save(SessionManager(context), owner, rows)
     }
 
     private fun save(session: SessionManager, owner: String, rows: List<InboxEntry>) {

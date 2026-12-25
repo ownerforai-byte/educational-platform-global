@@ -11,15 +11,20 @@ import com.ravikisan.platform.compose.core.contract.ProfileUpdateRequest
 import com.ravikisan.platform.compose.core.contract.PublicProfileDto
 import com.ravikisan.platform.compose.core.contract.StorageInfoDto
 import com.ravikisan.platform.compose.data.repository.ClusterEProfileEditRepository
+import com.ravikisan.platform.compose.data.repository.SharedProfileSnapshot
+import com.ravikisan.platform.compose.data.repository.UserProfileStore
 import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -67,10 +72,14 @@ data class ProfileEditUiState(
 class ProfileEditViewModel @Inject constructor(
     private val repository: ClusterEProfileEditRepository,
     private val session: SessionStore,
+    private val userProfileStore: UserProfileStore,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileEditUiState())
     val state: StateFlow<ProfileEditUiState> = _state.asStateFlow()
+
+    private val _events = Channel<String>(Channel.BUFFERED)
+    val events = _events.receiveAsFlow()
 
     private var usernameJob: Job? = null
 
@@ -83,29 +92,50 @@ class ProfileEditViewModel @Inject constructor(
             _state.value = ProfileEditUiState(loading = false, signedIn = false, error = "Sign in to edit your profile.")
             return
         }
-        _state.value = _state.value.copy(loading = true, signedIn = true, error = null)
+        _state.update { it.copy(loading = true, signedIn = true, error = null) }
         viewModelScope.launch {
-            repository.loadProfile().fold(
+            withContext(Dispatchers.IO) { repository.loadProfile() }.fold(
                 onSuccess = { me ->
                     val profile = me.profile
                     if (profile == null) {
-                        _state.value = _state.value.copy(loading = false, error = "Could not load profile")
+                        _state.update { it.copy(loading = false, error = "Could not load profile") }
                     } else {
                         val form = formFrom(profile)
-                        _state.value = _state.value.copy(
-                            loading = false,
-                            form = form,
-                            baseline = form,
-                            originalUsername = profile.username,
-                            storage = me.storage,
-                            avatarUrl = profile.avatarUrl,
-                            coverUrl = profile.coverUrl,
-                            displayName = profile.fullName,
+                        userProfileStore.publish(
+                            SharedProfileSnapshot(
+                                userId = profile.id.ifBlank { session.getUser()?.id.orEmpty() },
+                                fullName = profile.fullName,
+                                username = profile.username,
+                                bio = profile.bio,
+                                location = profile.location,
+                                website = profile.website,
+                                visibility = profile.visibility.ifBlank { "public" },
+                                extras = profile.extras ?: ProfileExtrasDto(),
+                                avatarUrl = profile.avatarUrl,
+                                coverUrl = profile.coverUrl,
+                                followers = me.stats?.followers,
+                                following = me.stats?.following,
+                                posts = me.stats?.posts,
+                            ),
                         )
+                        _state.update {
+                            it.copy(
+                                loading = false,
+                                form = form,
+                                baseline = form,
+                                originalUsername = profile.username,
+                                storage = me.storage,
+                                avatarUrl = profile.avatarUrl,
+                                coverUrl = profile.coverUrl,
+                                displayName = profile.fullName,
+                            )
+                        }
                     }
                 },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(loading = false, error = e.message ?: "Could not load profile")
+                    val msg = e.message ?: "Could not load profile"
+                    _state.update { it.copy(loading = false, error = msg) }
+                    _events.trySend(msg)
                 },
             )
         }
@@ -113,87 +143,142 @@ class ProfileEditViewModel @Inject constructor(
 
     fun onFieldChange(field: String, value: String) {
         if (_state.value.saving) return
-        val form = _state.value.form
-        val next = when (field) {
-            "fullName" -> form.copy(fullName = value)
-            "username" -> form.copy(username = value.lowercase())
-            "bio" -> form.copy(bio = value)
-            "location" -> form.copy(location = value)
-            "website" -> form.copy(website = value)
-            "visibility" -> form.copy(visibility = value)
-            else -> form
+        _state.update { current ->
+            val form = current.form
+            val next = when (field) {
+                "fullName" -> form.copy(fullName = value)
+                "username" -> form.copy(username = value.lowercase())
+                "bio" -> form.copy(bio = value)
+                "location" -> form.copy(location = value)
+                "website" -> form.copy(website = value)
+                "visibility" -> form.copy(visibility = value)
+                else -> form
+            }
+            current.copy(form = next, message = null)
         }
-        _state.value = _state.value.copy(form = next, message = null)
-        if (field == "username") scheduleUsernameCheck(next.username)
+        if (field == "username") scheduleUsernameCheck(_state.value.form.username)
     }
 
     fun onExtrasChange(key: String, value: String) {
         if (_state.value.saving) return
-        val e = _state.value.form.extras
-        val next = when (key) {
-            "occupation" -> e.copy(occupation = value)
-            "education" -> e.copy(education = value)
-            "skills" -> e.copy(skills = value)
-            "interests" -> e.copy(interests = value)
-            "portfolio" -> e.copy(portfolio = value)
-            "intro" -> e.copy(intro = value)
-            "github" -> e.copy(github = value)
-            "twitter" -> e.copy(twitter = value)
-            "linkedin" -> e.copy(linkedin = value)
-            "instagram" -> e.copy(instagram = value)
-            "youtube" -> e.copy(youtube = value)
-            else -> e
+        _state.update { current ->
+            val e = current.form.extras
+            val next = when (key) {
+                "occupation" -> e.copy(occupation = value)
+                "education" -> e.copy(education = value)
+                "skills" -> e.copy(skills = value)
+                "interests" -> e.copy(interests = value)
+                "portfolio" -> e.copy(portfolio = value)
+                "intro" -> e.copy(intro = value)
+                "github" -> e.copy(github = value)
+                "twitter" -> e.copy(twitter = value)
+                "linkedin" -> e.copy(linkedin = value)
+                "instagram" -> e.copy(instagram = value)
+                "youtube" -> e.copy(youtube = value)
+                else -> e
+            }
+            current.copy(form = current.form.copy(extras = next), message = null)
         }
-        _state.value = _state.value.copy(form = _state.value.form.copy(extras = next), message = null)
     }
 
     private fun scheduleUsernameCheck(rawName: String) {
         usernameJob?.cancel()
         val name = rawName.trim().lowercase()
         if (name.length < 3 || name == (_state.value.originalUsername ?: "")) {
-            _state.value = _state.value.copy(usernameStatus = null)
+            _state.update { it.copy(usernameStatus = null) }
             return
         }
         usernameJob = viewModelScope.launch {
             delay(400)
-            repository.checkUsername(name).fold(
-                onSuccess = { r -> _state.value = _state.value.copy(usernameStatus = if (r.available) "Available" else "Taken") },
-                onFailure = { _state.value = _state.value.copy(usernameStatus = null) },
+            withContext(Dispatchers.IO) { repository.checkUsername(name) }.fold(
+                onSuccess = { r -> _state.update { it.copy(usernameStatus = if (r.available) "Available" else "Taken") } },
+                onFailure = { _state.update { it.copy(usernameStatus = null) } },
             )
         }
     }
 
     fun save(onSaved: (String) -> Unit = {}) {
-        val s = _state.value
-        if (s.saving || s.uploadingKind != null || !s.dirty) return
-        _state.value = s.copy(saving = true, message = null)
+        val previousState = _state.value
+        if (previousState.saving || previousState.uploadingKind != null || !previousState.dirty) return
+        val previousSnapshot = userProfileStore.profile.value
+        val previousUser = session.getUser()
+        val targetForm = previousState.form
+
+        // Optimistic update: reflect immediately across Edit Profile, Profile, and Shell.
+        _state.update {
+            it.copy(
+                saving = true,
+                baseline = targetForm,
+                originalUsername = targetForm.username.ifBlank { null },
+                displayName = targetForm.fullName,
+                message = null,
+            )
+        }
+        userProfileStore.update { snap ->
+            snap.copy(
+                fullName = targetForm.fullName,
+                username = targetForm.username.ifBlank { null },
+                bio = targetForm.bio.ifBlank { null },
+                location = targetForm.location.ifBlank { null },
+                website = targetForm.website.ifBlank { null },
+                visibility = targetForm.visibility.ifBlank { "public" },
+                extras = targetForm.extras,
+            )
+        }
+        previousUser?.let {
+            session.setUser(it.copy(fullName = targetForm.fullName))
+        }
+
         viewModelScope.launch {
             val request = ProfileUpdateRequest(
-                fullName = s.form.fullName,
-                username = s.form.username,
-                bio = s.form.bio,
-                location = s.form.location,
-                website = s.form.website,
-                visibility = s.form.visibility,
-                extras = s.form.extras,
+                fullName = targetForm.fullName,
+                username = targetForm.username,
+                bio = targetForm.bio,
+                location = targetForm.location,
+                website = targetForm.website,
+                visibility = targetForm.visibility,
+                extras = targetForm.extras,
             )
-            repository.save(request).fold(
+            withContext(Dispatchers.IO) { repository.save(request) }.fold(
                 onSuccess = { profile ->
                     val saved = formFrom(profile)
-                    _state.value = _state.value.copy(
-                        saving = false,
-                        form = saved,
-                        baseline = saved,
-                        originalUsername = profile.username,
-                        displayName = profile.fullName,
-                        avatarUrl = profile.avatarUrl,
-                        coverUrl = profile.coverUrl,
-                        message = "Profile saved.",
+                    userProfileStore.publish(
+                        (previousSnapshot ?: SharedProfileSnapshot(userId = profile.id)).copy(
+                            userId = profile.id.ifBlank { previousUser?.id.orEmpty() },
+                            fullName = profile.fullName,
+                            username = profile.username,
+                            bio = profile.bio,
+                            location = profile.location,
+                            website = profile.website,
+                            visibility = profile.visibility.ifBlank { "public" },
+                            extras = profile.extras ?: ProfileExtrasDto(),
+                            avatarUrl = profile.avatarUrl,
+                            coverUrl = profile.coverUrl,
+                        ),
                     )
+                    previousUser?.let { session.setUser(it.copy(fullName = profile.fullName)) }
+                    _state.update {
+                        it.copy(
+                            saving = false,
+                            form = saved,
+                            baseline = saved,
+                            originalUsername = profile.username,
+                            displayName = profile.fullName,
+                            avatarUrl = profile.avatarUrl,
+                            coverUrl = profile.coverUrl,
+                            message = "Profile saved.",
+                        )
+                    }
+                    _events.trySend("Profile saved.")
                     onSaved(com.ravikisan.platform.compose.ui.screens.users.UsersViewModel.profilePath(profile.username, profile.id))
                 },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(saving = false, message = e.message ?: "Save failed")
+                    val err = e.message ?: "Save failed"
+                    // Roll back optimistic state cleanly.
+                    userProfileStore.restore(previousSnapshot)
+                    previousUser?.let { session.setUser(it) }
+                    _state.value = previousState.copy(saving = false, message = err)
+                    _events.trySend(err)
                 },
             )
         }
@@ -201,7 +286,25 @@ class ProfileEditViewModel @Inject constructor(
 
     fun uploadImage(kind: ProfileImageKind, uri: Uri?, resolver: ContentResolver) {
         if (uri == null || _state.value.uploadingKind != null || _state.value.saving) return
-        _state.value = _state.value.copy(uploadingKind = kind, message = null)
+        val prevAvatar = _state.value.avatarUrl
+        val prevCover = _state.value.coverUrl
+        val prevSnapshot = userProfileStore.profile.value
+        val preview = uri.toString()
+
+        // Optimistically display the chosen image immediately.
+        _state.update {
+            it.copy(
+                uploadingKind = kind,
+                avatarUrl = if (kind == ProfileImageKind.AVATAR) preview else it.avatarUrl,
+                coverUrl = if (kind == ProfileImageKind.COVER) preview else it.coverUrl,
+                message = null,
+            )
+        }
+        userProfileStore.update { snap ->
+            if (kind == ProfileImageKind.AVATAR) snap.copy(avatarUrl = preview)
+            else snap.copy(coverUrl = preview)
+        }
+
         viewModelScope.launch {
             val input = withContext(Dispatchers.IO) {
                 try {
@@ -210,8 +313,8 @@ class ProfileEditViewModel @Inject constructor(
                         error("Only image files are supported.")
                     }
                     val contentType = mimeType ?: "application/octet-stream"
-                    val bytes = resolver.openInputStream(uri)?.use { input ->
-                        readImageBytes(input)
+                    val bytes = resolver.openInputStream(uri)?.use { stream ->
+                        readImageBytes(stream)
                     } ?: error("Could not read the selected image.")
                     Result.success(bytes to contentType)
                 } catch (cancelled: CancellationException) {
@@ -221,12 +324,9 @@ class ProfileEditViewModel @Inject constructor(
                 }
             }
             input.fold(
-                onSuccess = { (bytes, contentType) -> performImageUpload(kind, bytes, contentType) },
+                onSuccess = { (bytes, contentType) -> performImageUpload(kind, bytes, contentType, prevAvatar, prevCover, prevSnapshot) },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(
-                        uploadingKind = null,
-                        message = e.message ?: "Could not read the selected image.",
-                    )
+                    imageWriteFailed(e.message ?: "Could not read the selected image.", prevAvatar, prevCover, prevSnapshot)
                 },
             )
         }
@@ -241,55 +341,115 @@ class ProfileEditViewModel @Inject constructor(
             else -> null
         }
         if (message != null) {
-            _state.value = _state.value.copy(message = message)
+            _state.update { it.copy(message = message) }
+            _events.trySend(message)
             return
         }
-        _state.value = _state.value.copy(uploadingKind = kind, message = null)
-        viewModelScope.launch { performImageUpload(kind, bytes, contentType) }
+        val prevAvatar = _state.value.avatarUrl
+        val prevCover = _state.value.coverUrl
+        val prevSnapshot = userProfileStore.profile.value
+        _state.update { it.copy(uploadingKind = kind, message = null) }
+        viewModelScope.launch { performImageUpload(kind, bytes, contentType, prevAvatar, prevCover, prevSnapshot) }
     }
 
-    private suspend fun performImageUpload(kind: ProfileImageKind, bytes: ByteArray, contentType: String) {
-        repository.uploadImage(kind, bytes, contentType).fold(
-            onSuccess = { result -> applyImageChange(kind, result, removed = false) },
-            onFailure = { e -> imageWriteFailed(e.message ?: "Could not update the image.") },
+    private suspend fun performImageUpload(
+        kind: ProfileImageKind,
+        bytes: ByteArray,
+        contentType: String,
+        prevAvatar: String?,
+        prevCover: String?,
+        prevSnapshot: SharedProfileSnapshot?,
+    ) {
+        withContext(Dispatchers.IO) { repository.uploadImage(kind, bytes, contentType) }.fold(
+            onSuccess = { result -> applyImageChange(kind, result, removed = false, prevAvatar, prevCover, prevSnapshot) },
+            onFailure = { e -> imageWriteFailed(e.message ?: "Could not update the image.", prevAvatar, prevCover, prevSnapshot) },
         )
     }
 
     fun removeImage(kind: ProfileImageKind) {
         if (_state.value.uploadingKind != null || _state.value.saving) return
-        _state.value = _state.value.copy(uploadingKind = kind, message = null)
+        val prevAvatar = _state.value.avatarUrl
+        val prevCover = _state.value.coverUrl
+        val prevSnapshot = userProfileStore.profile.value
+
+        // Optimistically clear immediately.
+        _state.update {
+            it.copy(
+                uploadingKind = kind,
+                avatarUrl = if (kind == ProfileImageKind.AVATAR) null else it.avatarUrl,
+                coverUrl = if (kind == ProfileImageKind.COVER) null else it.coverUrl,
+                message = null,
+            )
+        }
+        userProfileStore.update { snap ->
+            if (kind == ProfileImageKind.AVATAR) snap.copy(avatarUrl = null)
+            else snap.copy(coverUrl = null)
+        }
+
         viewModelScope.launch {
-            repository.removeImage(kind).fold(
-                onSuccess = { result -> applyImageChange(kind, result, removed = true) },
-                onFailure = { e -> imageWriteFailed(e.message ?: "Could not remove the image.") },
+            withContext(Dispatchers.IO) { repository.removeImage(kind) }.fold(
+                onSuccess = { result -> applyImageChange(kind, result, removed = true, prevAvatar, prevCover, prevSnapshot) },
+                onFailure = { e -> imageWriteFailed(e.message ?: "Could not remove the image.", prevAvatar, prevCover, prevSnapshot) },
             )
         }
     }
 
-    private fun applyImageChange(kind: ProfileImageKind, result: ProfileImageChangeResponse, removed: Boolean) {
+    private fun applyImageChange(
+        kind: ProfileImageKind,
+        result: ProfileImageChangeResponse,
+        removed: Boolean,
+        prevAvatar: String?,
+        prevCover: String?,
+        prevSnapshot: SharedProfileSnapshot?,
+    ) {
         val profile = result.profile
         if (profile == null) {
-            imageWriteFailed("Could not update the image.")
+            imageWriteFailed("Could not update the image.", prevAvatar, prevCover, prevSnapshot)
             return
         }
         val label = if (kind == ProfileImageKind.AVATAR) "Profile picture" else "Cover image"
-        _state.value = _state.value.copy(
-            uploadingKind = null,
-            avatarUrl = profile.avatarUrl,
-            coverUrl = profile.coverUrl,
-            displayName = profile.fullName,
-            storage = result.storage ?: _state.value.storage,
-            message = "$label ${if (removed) "removed" else "updated"}.",
+        val msg = "$label ${if (removed) "removed" else "updated"}."
+        userProfileStore.publish(
+            (prevSnapshot ?: SharedProfileSnapshot(userId = profile.id)).copy(
+                avatarUrl = profile.avatarUrl,
+                coverUrl = profile.coverUrl,
+                fullName = profile.fullName,
+            ),
         )
+        _state.update {
+            it.copy(
+                uploadingKind = null,
+                avatarUrl = profile.avatarUrl,
+                coverUrl = profile.coverUrl,
+                displayName = profile.fullName,
+                storage = result.storage ?: it.storage,
+                message = msg,
+            )
+        }
+        _events.trySend(msg)
     }
 
-    private fun imageWriteFailed(message: String) {
-        _state.value = _state.value.copy(uploadingKind = null, message = message)
+    private fun imageWriteFailed(
+        message: String,
+        prevAvatar: String?,
+        prevCover: String?,
+        prevSnapshot: SharedProfileSnapshot?,
+    ) {
+        userProfileStore.restore(prevSnapshot)
+        _state.update {
+            it.copy(
+                uploadingKind = null,
+                avatarUrl = prevAvatar,
+                coverUrl = prevCover,
+                message = message,
+            )
+        }
+        _events.trySend(message)
     }
 
     fun cancel() {
         val baseline = _state.value.baseline ?: return
-        _state.value = _state.value.copy(form = baseline, message = null, usernameStatus = null)
+        _state.update { it.copy(form = baseline, message = null, usernameStatus = null) }
     }
 
     private fun readImageBytes(input: InputStream): ByteArray {

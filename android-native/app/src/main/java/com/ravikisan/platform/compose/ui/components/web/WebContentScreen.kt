@@ -717,18 +717,26 @@ private fun WebsiteWebView(
                     "RnNativeAuth",
                 )
                 setBackgroundColor(surfaceBgColor)
+                setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
                 isVerticalScrollBarEnabled = true
-                isHorizontalScrollBarEnabled = false
+                isHorizontalScrollBarEnabled = true
                 overScrollMode = WebView.OVER_SCROLL_NEVER
-                // The WebView owns its own gestures. This used to enable nested
-                // scrolling and forward drags by hand, which made a Compose
-                // ancestor swallow the move stream — the page then looked frozen.
-                // Disabling nested scrolling plus asking every ancestor not to
-                // intercept on ACTION_DOWN is the reliable hand-off.
+                // The WebView owns its own gestures. Disabling nested scrolling
+                // plus requesting disallow-intercept across the full touch
+                // lifecycle (including multi-touch pinch-to-zoom) prevents Compose
+                // ancestors from stealing drags or pinches.
                 isNestedScrollingEnabled = false
                 setOnTouchListener { view, event ->
-                    if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
-                        view.parent?.requestDisallowInterceptTouchEvent(true)
+                    when (event.actionMasked) {
+                        android.view.MotionEvent.ACTION_DOWN,
+                        android.view.MotionEvent.ACTION_POINTER_DOWN,
+                        android.view.MotionEvent.ACTION_MOVE -> {
+                            view.parent?.requestDisallowInterceptTouchEvent(true)
+                        }
+                        android.view.MotionEvent.ACTION_UP,
+                        android.view.MotionEvent.ACTION_CANCEL -> {
+                            view.parent?.requestDisallowInterceptTouchEvent(false)
+                        }
                     }
                     false
                 }
@@ -1029,8 +1037,6 @@ fun DirectStreamWebBlock(
     val destroyed = remember { booleanArrayOf(false) }
     val loadedUrl = remember { arrayOfNulls<String>(1) }
     val surfaceBgColor = MaterialTheme.colorScheme.background.toArgb()
-    // Touch-y tracker for the scroll hand-off below.
-    var downY = 0f
 
     DisposableEffect(normalized) {
         onDispose {
@@ -1049,13 +1055,15 @@ fun DirectStreamWebBlock(
             factory = { ctx ->
                 WebView(ctx).apply {
                     setBackgroundColor(surfaceBgColor)
+                    setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
                     settings.apply {
                         javaScriptEnabled = true
                         domStorageEnabled = true
-                        useWideViewPort = true
-                        loadWithOverviewMode = true
+                        setSupportZoom(true)
                         builtInZoomControls = true
                         displayZoomControls = false
+                        useWideViewPort = true
+                        loadWithOverviewMode = true
                         mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
                         allowFileAccess = false
                         allowContentAccess = false
@@ -1068,33 +1076,19 @@ fun DirectStreamWebBlock(
                             errorMessage = "This source does not offer a preview. Use Open to view the original."
                         }
                     }
-                    // Scroll hand-off. A WebView is an Android view: it swallows
-                    // vertical drags even when it has nothing left to scroll, so
-                    // the Books list it sits in froze under it (owner report:
-                    // "make those under books can be scrolled"). Nested scrolling
-                    // passes the unconsumed remainder up to the list; the touch
-                    // listener below releases the gesture at the scroll edges.
-                    isNestedScrollingEnabled = true
+                    // Prevent Compose ancestors from stealing vertical drags or
+                    // multi-touch pinch-to-zoom inside the embedded PDF WebView
+                    // (including Google Drive previews / JS-scrollable viewers).
+                    isNestedScrollingEnabled = false
                     overScrollMode = WebView.OVER_SCROLL_NEVER
                     isVerticalScrollBarEnabled = true
-                    isHorizontalScrollBarEnabled = false
+                    isHorizontalScrollBarEnabled = true
                     setOnTouchListener { view, event ->
                         when (event.actionMasked) {
-                            android.view.MotionEvent.ACTION_DOWN -> {
-                                downY = event.y
-                                view.parent?.requestDisallowInterceptTouchEvent(true)
-                            }
+                            android.view.MotionEvent.ACTION_DOWN,
+                            android.view.MotionEvent.ACTION_POINTER_DOWN,
                             android.view.MotionEvent.ACTION_MOVE -> {
-                                val dy = event.y - downY
-                                val canScrollDown = view.canScrollVertically(1)
-                                val canScrollUp = view.canScrollVertically(-1)
-                                val webConsumes = (dy < 0 && canScrollDown) || (dy > 0 && canScrollUp)
-                                if (webConsumes) {
-                                    view.parent?.requestDisallowInterceptTouchEvent(true)
-                                } else {
-                                    view.parent?.requestDisallowInterceptTouchEvent(false)
-                                    return@setOnTouchListener false
-                                }
+                                view.parent?.requestDisallowInterceptTouchEvent(true)
                             }
                             android.view.MotionEvent.ACTION_UP,
                             android.view.MotionEvent.ACTION_CANCEL -> {

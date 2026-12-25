@@ -7,6 +7,7 @@ import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
+import com.ravikisan.platform.compose.data.repository.UserProfileStore
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.chat.ChatStudyWidgetStore
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -15,6 +16,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -49,6 +51,7 @@ class AppShellViewModel @Inject constructor(
     private val creditsRepository: ClusterECreditsRepository,
     private val auth: AuthRepository,
     private val fcmRegistrar: FcmRegistrar,
+    private val userProfileStore: UserProfileStore,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(initialState())
@@ -64,6 +67,20 @@ class AppShellViewModel @Inject constructor(
     }
 
     init {
+        viewModelScope.launch {
+            userProfileStore.profile.collect { snap ->
+                if (snap == null) return@collect
+                _state.update { current ->
+                    val u = current.user ?: return@update current
+                    if (snap.userId.isNotBlank() && snap.userId != u.id) return@update current
+                    current.copy(
+                        user = u.copy(
+                            fullName = snap.fullName.ifBlank { u.fullName },
+                        ),
+                    )
+                }
+            }
+        }
         identify()
     }
 
@@ -79,7 +96,7 @@ class AppShellViewModel @Inject constructor(
             refresh()
             return
         }
-        _state.value = _state.value.copy(identifying = true)
+        _state.update { it.copy(identifying = true) }
         viewModelScope.launch {
             val check = kotlinx.coroutines.withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
                 runCatching { auth.refreshMe() }.getOrNull()
@@ -89,30 +106,33 @@ class AppShellViewModel @Inject constructor(
             // instead of flashing "Guest" until the next successful refresh.
             if (check is AuthRepository.Result.Failure && (check.status == 401 || check.status == 403)) {
                 ChatStudyWidgetStore.syncForUser(null)
-                _state.value = _state.value.copy(user = null, access = StudyAccessLevel.GUEST)
+                userProfileStore.clear()
+                _state.update { it.copy(user = null, access = StudyAccessLevel.GUEST) }
             }
             lastProfileSyncAtMs = System.currentTimeMillis()
             refresh()
-            _state.value = _state.value.copy(identifying = false)
+            _state.update { it.copy(identifying = false) }
         }
     }
 
     /** Re-read session + badges; called on every top-level destination change. */
     fun setUnread(count: Int) {
-        _state.value = _state.value.copy(unreadCount = count)
+        _state.update { it.copy(unreadCount = count) }
     }
 
     fun refresh() {
         val user = session.getUser()
         ChatStudyWidgetStore.syncForUser(user)
         val access = studyAccessLevelFor(user)
-        _state.value = _state.value.copy(
-            user = user,
-            access = access,
-            creditsHidden = user == null || access == StudyAccessLevel.OWNER,
-        )
+        _state.update {
+            it.copy(
+                user = user,
+                access = access,
+                creditsHidden = user == null || access == StudyAccessLevel.OWNER,
+            )
+        }
         if (user == null || !session.isSignedIn) {
-            _state.value = _state.value.copy(unreadCount = 0, credits = null)
+            _state.update { it.copy(unreadCount = 0, credits = null) }
             return
         }
         fcmRegistrar.registerForSignedInUser(viewModelScope)
@@ -125,12 +145,14 @@ class AppShellViewModel @Inject constructor(
                     val fresh = res.user ?: session.getUser()
                     ChatStudyWidgetStore.syncForUser(fresh)
                     val freshAccess = studyAccessLevelFor(fresh)
-                    _state.value = _state.value.copy(
-                        user = fresh,
-                        access = freshAccess,
-                        creditsHidden = fresh == null || freshAccess == StudyAccessLevel.OWNER,
-                        credits = fresh?.credits ?: _state.value.credits,
-                    )
+                    _state.update {
+                        it.copy(
+                            user = fresh,
+                            access = freshAccess,
+                            creditsHidden = fresh == null || freshAccess == StudyAccessLevel.OWNER,
+                            credits = fresh?.credits ?: it.credits,
+                        )
+                    }
                 }
             }
         }
@@ -140,14 +162,14 @@ class AppShellViewModel @Inject constructor(
                 ?.body()
                 ?.unreadCount
             if (unread != null) {
-                _state.value = _state.value.copy(unreadCount = unread)
+                _state.update { it.copy(unreadCount = unread) }
             }
         }
         viewModelScope.launch {
             if (_state.value.creditsHidden) return@launch
             val credits = creditsRepository.loadCredits().getOrNull()?.info?.credits
             if (credits != null) {
-                _state.value = _state.value.copy(credits = credits)
+                _state.update { it.copy(credits = credits) }
             }
         }
     }

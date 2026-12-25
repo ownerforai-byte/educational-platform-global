@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -12,20 +13,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -359,13 +366,12 @@ private fun FormulaBankLine(line: String) {
         }
     }
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, accent.copy(alpha = 0.35f), RnShapes.lg),
-        shape = RnShapes.lg,
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.18f),
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.28f)),
     ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Box(
                     Modifier
@@ -429,7 +435,10 @@ fun ManifestBankScreen(
         )
     }
 
-    Column(if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
+    Column(
+        (if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
+            .background(Color(0xFFF4F7FA)),
+    ) {
         if (!embedded) {
             com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
                 title = state.detailTitle ?: title,
@@ -485,7 +494,17 @@ fun ManifestBankScreen(
                     onValueChange = { query = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    placeholder = { Text("Search formulas, units, subjects…") },
+                    shape = RoundedCornerShape(14.dp),
+                    leadingIcon = {
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(20.dp))
+                    },
+                    placeholder = { Text("Search formulas, units, subjects…", color = Color(0xFF94A3B8)) },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedBorderColor = Color(0xFF0B6B8A),
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                    ),
                     trailingIcon = { if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear") } },
                 )
                 Row(
@@ -493,11 +512,21 @@ fun ManifestBankScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     FORMULA_CLASS_FILTERS.forEach { (value, label) ->
-                        FilterChip(
-                            selected = selectedClass == value,
+                        val active = selectedClass == value
+                        Surface(
                             onClick = { selectedClass = value },
-                            label = { Text(label) },
-                        )
+                            shape = CircleShape,
+                            color = if (active) Color(0xFF0B6B8A) else Color.White,
+                            border = BorderStroke(1.dp, if (active) Color(0xFF0B6B8A) else Color(0xFFE2E8F0)),
+                        ) {
+                            Text(
+                                text = label,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (active) Color.White else Color(0xFF334155),
+                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp),
+                            )
+                        }
                     }
                 }
                 Row(
@@ -505,17 +534,28 @@ fun ManifestBankScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     FORMULA_SUBJECT_FILTERS.forEach { (value, label) ->
-                        FilterChip(
-                            selected = selectedSubject.equals(value, ignoreCase = true),
+                        val active = selectedSubject.equals(value, ignoreCase = true)
+                        Surface(
                             onClick = { selectedSubject = value },
-                            label = { Text(label) },
-                        )
+                            shape = CircleShape,
+                            color = if (active) Color(0xFF0B6B8A) else Color.White,
+                            border = BorderStroke(1.dp, if (active) Color(0xFF0B6B8A) else Color(0xFFE2E8F0)),
+                        ) {
+                            Text(
+                                text = label,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (active) Color.White else Color(0xFF334155),
+                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp),
+                            )
+                        }
                     }
                 }
                 Text(
                     "${filteredRows.size} units · $totalFormulas formulas",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Color(0xFF64748B),
                 )
                 val formulaListMod = if (embedded) Modifier.fillMaxWidth().height(540.dp) else Modifier.fillMaxSize()
                 LazyColumn(formulaListMod, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -528,27 +568,57 @@ fun ManifestBankScreen(
                             ) {
                                 Text(
                                     "${formatClassLabel(groupKey.first)} · ${formatSubjectLabel(groupKey.second)}",
-                                    style = MaterialTheme.typography.titleMedium,
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
                                 )
                                 Surface(
-                                    shape = RnShapes.full,
-                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    shape = CircleShape,
+                                    color = Color(0xFFE6F3F8),
                                 ) {
                                     Text(
                                         "${groupRows.size} units",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF0B6B8A),
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
                                     )
                                 }
                             }
                         }
                         items(groupRows, key = { it.id }) { row ->
-                            Card(onClick = { viewModel.openRow(row) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(row.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                                    Text("${row.count} formulas", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                            Surface(
+                                onClick = { viewModel.openRow(row) },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                color = Color.White,
+                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                        Text(
+                                            row.title,
+                                            fontSize = 14.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = Color(0xFF0F172A),
+                                        )
+                                        Text(
+                                            "${row.count} formulas",
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = Color(0xFF0B6B8A),
+                                        )
+                                    }
+                                    Text(
+                                        "Open →",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF0B6B8A),
+                                    )
                                 }
                             }
                         }

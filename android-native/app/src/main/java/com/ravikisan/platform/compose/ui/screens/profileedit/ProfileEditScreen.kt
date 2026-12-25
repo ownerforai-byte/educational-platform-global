@@ -59,11 +59,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -99,7 +99,7 @@ fun ProfileEditScreen(
     onNavigatePath: (String) -> Unit = {},
     onOpenAuth: () -> Unit = {},
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val avatarPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         viewModel.uploadImage(ProfileImageKind.AVATAR, uri, context.contentResolver)
@@ -112,8 +112,10 @@ fun ProfileEditScreen(
         showDiscardSheet = true
     }
 
-    LaunchedEffect(state.message) {
-        state.message?.takeUnless { it == "Profile saved." }?.let { context.showEditFeedback(it) }
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { msg ->
+            if (msg != "Profile saved.") context.showEditFeedback(msg)
+        }
     }
 
     if (showDiscardSheet) {

@@ -43,7 +43,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,39 +64,91 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.ReferralsData
 import com.ravikisan.platform.compose.data.repository.Wave2Repository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.security.MessageDigest
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
+private const val REFERRAL_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+private fun deriveLocalReferralCode(email: String): String {
+    val normalized = email.trim().lowercase()
+    if (normalized.isEmpty()) return ""
+    val epoch2020 = 1577836800000L
+    val hours = ((System.currentTimeMillis() - epoch2020).coerceAtLeast(0L) / 3600000L) + 1048576L
+    var value = hours
+    val dateChars = CharArray(5)
+    for (i in 4 downTo 0) {
+        dateChars[i] = REFERRAL_ALPHABET[(value % 32L).toInt()]
+        value /= 32L
+    }
+    val digest = MessageDigest.getInstance("SHA-256").digest(normalized.toByteArray(Charsets.UTF_8))
+    val emailPart = StringBuilder(7)
+    for (i in 0 until 7) {
+        val b = digest[i].toInt() and 0xFF
+        emailPart.append(REFERRAL_ALPHABET[b % REFERRAL_ALPHABET.length])
+    }
+    return String(dateChars) + emailPart.toString()
+}
 
 @HiltViewModel
 class ReferralsViewModel @Inject constructor(
     private val repository: Wave2Repository,
+    private val session: SessionStore,
 ) : ViewModel() {
     data class UiState(
         val loading: Boolean = true,
         val data: ReferralsData? = null,
         val error: String? = null,
+        val offlineFallback: Boolean = false,
     )
 
     private val _state = MutableStateFlow(UiState())
-    val state: StateFlow<UiState> = _state
+    val state: StateFlow<UiState> = _state.asStateFlow()
 
     init {
-        load()
+        load(forceRefresh = false)
     }
 
-    fun load() {
+    fun load(forceRefresh: Boolean = true) {
         viewModelScope.launch {
-            _state.value = UiState(loading = true)
-            repository.loadReferrals().fold(
-                onSuccess = { _state.value = UiState(loading = false, data = it) },
-                onFailure = { _state.value = UiState(loading = false, error = it.message) },
+            _state.update { it.copy(loading = true, error = null) }
+            repository.loadReferrals(forceRefresh = forceRefresh).fold(
+                onSuccess = {
+                    _state.value = UiState(loading = false, data = it, offlineFallback = false)
+                },
+                onFailure = { err ->
+                    val email = session.getUser()?.email.orEmpty()
+                    val localCode = deriveLocalReferralCode(email)
+                    if (localCode.isNotEmpty()) {
+                        _state.value = UiState(
+                            loading = false,
+                            offlineFallback = true,
+                            data = ReferralsData(
+                                title = "Referrals",
+                                description = "Refer a friend and get 100 sparks each for Verner AI and tier content.",
+                                enabled = true,
+                                code = localCode,
+                                codeDisplay = localCode.chunked(4).joinToString(" "),
+                                inviteLink = "https://harindrasah.com.np/signup?ref=$localCode",
+                                rewardPerReferral = 100,
+                                rewardDescription = "You and your friend each get 100 sparks for Verner AI and tier content when they sign up with your code.",
+                            ),
+                        )
+                    } else {
+                        _state.value = UiState(loading = false, error = err.message ?: "Unable to load referral info")
+                    }
+                },
             )
         }
     }
@@ -109,7 +160,7 @@ fun ReferralsScreen(
     onOpenCommunitySearch: (String) -> Unit = {},
     viewModel: ReferralsViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     var copied by remember { mutableStateOf<String?>(null) }
@@ -253,6 +304,36 @@ fun ReferralsScreen(
             if (state.loading) {
                 item { RnHeroAndCardsSkeleton(cardCount = 2) }
                 return@LazyColumn
+            }
+
+            if (state.offlineFallback) {
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFFFFFBEB),
+                        border = BorderStroke(1.dp, Color(0xFFFDE68A)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Info,
+                                contentDescription = null,
+                                tint = Color(0xFFD97706),
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = "Offline — tap refresh to sync live stats.",
+                                fontSize = 12.sp,
+                                color = Color(0xFF92400E),
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
             }
 
             state.error?.let { err ->

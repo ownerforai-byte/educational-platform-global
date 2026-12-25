@@ -99,15 +99,59 @@ private fun InboxEntry.resolvedCategory(): String {
     val g = group.trim()
     val combined = "$title $body $g".lowercase()
     return when {
-        g.equals("Verner AI", true) || g.equals("Awards", true) ||
-            combined.contains("verner") || combined.contains("verner") -> "Verner AI"
-        g.equals("Progress", true) || combined.contains("weekly report") ||
-            combined.contains("streak") || combined.contains("studied") -> "Progress"
-        g.equals("Alerts", true) || combined.contains("quiz") ||
-            combined.contains("score") || combined.contains("alert") -> "Alerts"
-        g.equals("Reminders", true) -> "Reminders"
-        g.equals("Updates", true) -> "Updates"
-        else -> "Social"
+        // Alerts: sign in/out (with date & time), password change, billing, policy notices
+        g.equals("Alerts", true) ||
+            combined.contains("sign in") || combined.contains("signed in") ||
+            combined.contains("sign out") || combined.contains("signed out") ||
+            combined.contains("logged in") || combined.contains("logged out") ||
+            combined.contains("password") || combined.contains("billing") ||
+            combined.contains("payment") || combined.contains("invoice") ||
+            combined.contains("subscription") || combined.contains("policy") ||
+            combined.contains("privacy") || combined.contains("terms") ||
+            combined.contains("security") -> "Alerts"
+
+        // Social: all from community
+        g.equals("Social", true) ||
+            combined.contains("commented") || combined.contains("liked your") ||
+            combined.contains("replied") || combined.contains("mentioned") ||
+            combined.contains("followed") || combined.contains("community") ||
+            combined.contains("study space") -> "Social"
+
+        // Progress: chapter/unit completion, quiz score, badges, rank, weekly summary
+        g.equals("Progress", true) || g.equals("Awards", true) ||
+            combined.contains("progress") || combined.contains("report card") ||
+            combined.contains("analytics") || combined.contains("quiz score") ||
+            combined.contains("score") || combined.contains("badge") ||
+            combined.contains("rank") || combined.contains("leaderboard") ||
+            combined.contains("weekly summary") || combined.contains("weekly report") ||
+            combined.contains("streak") || combined.contains("chapter completed") ||
+            combined.contains("unit completed") || combined.contains("mastered") -> "Progress"
+
+        // Reminders: scheduled study sessions, unfinished lessons & tests, revision, exam/assignment countdown
+        g.equals("Reminders", true) ||
+            combined.contains("scheduled") || combined.contains("study target") ||
+            combined.contains("study session") || combined.contains("unfinished") ||
+            combined.contains("revision") || combined.contains("exam countdown") ||
+            combined.contains("countdown") || combined.contains("assignment") ||
+            combined.contains("mock exam") || combined.contains("remind") -> "Reminders"
+
+        // Updates: explicit feature additions / changelog / release announcements only
+        g.equals("Updates", true) && (
+            combined.contains("feature") || combined.contains("new release") ||
+                combined.contains("changelog") || combined.contains("what's new") ||
+                combined.contains("app update") || combined.contains("version")
+            ) -> "Updates"
+
+        // Verner AI: all study/knowledge notifications (7-min tips, concepts, Verner suggestions)
+        g.equals("Verner AI", true) ||
+            combined.contains("verner") || combined.contains("veer") ||
+            combined.contains("grammar minute") || combined.contains("neb concept") ||
+            combined.contains("conceptual depth") || combined.contains("neb board") ||
+            combined.contains("study") || combined.contains("knowledge") ||
+            combined.contains("derivation") || combined.contains("theorem") ||
+            combined.contains("ai surface") -> "Verner AI"
+
+        else -> "Verner AI"
     }
 }
 
@@ -124,25 +168,17 @@ fun NotificationsScreen(
     val owner = viewModel.owner
     val revision by DeviceInbox.revision.collectAsStateWithLifecycle()
     val local = remember(owner, revision) { DeviceInbox.entries(context, owner) }
-    val unread = state.unreadCount + local.count { it.unread }
     var filter by rememberSaveable { mutableStateOf("All") }
     var showPermission by rememberSaveable { mutableStateOf(false) }
     var showOverview by rememberSaveable { mutableStateOf(false) }
     var enabled by remember { mutableStateOf(true) }
 
-    LifecycleResumeEffect(Unit) {
-        enabled = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
-        onPauseOrDispose {}
-    }
-    LaunchedEffect(state.unreadCount, state.loading, state.error) {
-        if (!state.loading && state.error == null) onUnreadChanged(state.unreadCount)
-    }
-
     val oneYearAgo = remember { System.currentTimeMillis() - 365L * 24 * 60 * 60 * 1000 }
     var deletedKeys by rememberSaveable { mutableStateOf(setOf<String>()) }
 
-    val alerts = remember(state.items, state.locallyRead, local, deletedKeys) {
+    val alerts = remember(state.items, state.locallyRead, state.dismissedIds, local, deletedKeys) {
         (local + state.items.mapNotNull {
+            if (it.id in state.dismissedIds) return@mapNotNull null
             val isVerner = (it.actor?.fullName ?: it.actor?.username ?: "").contains("verner", ignoreCase = true) ||
                 (it.actor?.fullName ?: it.actor?.username ?: "").contains("verner", ignoreCase = true) ||
                 (it.postTitle ?: "").contains("verner", ignoreCase = true)
@@ -160,6 +196,26 @@ fun NotificationsScreen(
             .filter { it.key !in deletedKeys && it.time > 0L && it.time >= oneYearAgo }
             .distinctBy { it.key }
             .sortedByDescending { it.time }
+    }
+
+    val serverExtraUnread = if (state.nextCursor != null) {
+        (state.unreadCount - state.items.count { viewModel.isUnread(it) && it.id !in state.dismissedIds }).coerceAtLeast(0)
+    } else 0
+    val unread = remember(alerts, serverExtraUnread) {
+        alerts.count { it.unread } + serverExtraUnread
+    }
+
+    LifecycleResumeEffect(Unit) {
+        enabled = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+        if (state.error != null) viewModel.load()
+        onPauseOrDispose {}
+    }
+    val liveServerUnread = remember(state.items, state.locallyRead, state.dismissedIds, state.unreadCount, state.nextCursor) {
+        val loadedUnread = state.items.count { viewModel.isUnread(it) && it.id !in state.dismissedIds }
+        if (state.nextCursor != null) maxOf(loadedUnread, state.unreadCount) else loadedUnread
+    }
+    LaunchedEffect(liveServerUnread, state.loading, state.error) {
+        if (!state.loading && state.error == null) onUnreadChanged(liveServerUnread)
     }
 
     val visible = remember(alerts, filter) {
@@ -396,6 +452,11 @@ fun NotificationsScreen(
                                         },
                                         onDismiss = {
                                             deletedKeys = deletedKeys + alert.key
+                                            if (alert.key.startsWith("device-")) {
+                                                if (owner != null) DeviceInbox.remove(context, owner, alert.key)
+                                            } else {
+                                                viewModel.dismissNotification(alert.key)
+                                            }
                                         },
                                     )
                                 }

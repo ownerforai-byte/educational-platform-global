@@ -29,6 +29,7 @@ data class NotificationsUiState(
     val nextCursor: Long? = null,
     val endReached: Boolean = false,
     val locallyRead: Set<String> = emptySet(),
+    val dismissedIds: Set<String> = emptySet(),
 )
 
 @HiltViewModel
@@ -98,6 +99,21 @@ class NotificationsViewModel @Inject constructor(
     fun isUnread(item: SocialNotificationDto): Boolean =
         item.readAt == null && item.id !in _state.value.locallyRead
 
+    fun dismissNotification(id: String) {
+        val current = _state.value
+        val wasUnread = current.items.firstOrNull { it.id == id }?.let { isUnread(it) } == true
+        _state.value = current.copy(
+            dismissedIds = current.dismissedIds + id,
+            locallyRead = if (wasUnread) current.locallyRead + id else current.locallyRead,
+            unreadCount = if (wasUnread) (current.unreadCount - 1).coerceAtLeast(0) else current.unreadCount,
+        )
+        if (wasUnread) {
+            viewModelScope.launch {
+                runCatching { api.markNotificationsRead(MarkNotificationsReadRequest(ids = listOf(id))) }
+            }
+        }
+    }
+
     fun dismissError() {
         _state.value = _state.value.copy(error = null)
     }
@@ -111,6 +127,7 @@ class NotificationsViewModel @Inject constructor(
             body == null -> _state.value = _state.value.copy(
                 loading = false,
                 loadingMore = false,
+                unreadCount = if (replace && _state.value.items.isEmpty()) 0 else _state.value.unreadCount,
                 error = "Couldn't load notifications — check your connection",
             )
             replace -> _state.value = _state.value.copy(
@@ -120,6 +137,7 @@ class NotificationsViewModel @Inject constructor(
                 nextCursor = body.nextCursor,
                 endReached = body.nextCursor == null,
                 locallyRead = emptySet(),
+                dismissedIds = emptySet(),
             )
             else -> _state.value = _state.value.copy(
                 loadingMore = false,

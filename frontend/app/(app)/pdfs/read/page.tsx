@@ -200,7 +200,7 @@ function DocumentReader() {
             src={frameSrcFor(src)}
             title={title}
             className="h-[calc(100vh-14rem)] min-h-[480px] w-full"
-            style={{ border: 0 }}
+            style={{ border: 0, touchAction: "pan-x pan-y pinch-zoom" }}
           />
         )}
       </div>

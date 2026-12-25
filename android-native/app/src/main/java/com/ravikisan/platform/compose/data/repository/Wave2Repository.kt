@@ -1,7 +1,9 @@
 package com.ravikisan.platform.compose.data.repository
 
 import com.ravikisan.platform.compose.core.contract.*
+import com.ravikisan.platform.compose.core.network.FreshTokenResolver
 import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -16,6 +18,7 @@ class Wave2Repository @Inject constructor(
     private val api: RnApi,
     private val cache: StudyCache,
     private val json: Json,
+    private val session: SessionStore,
 ) {
     private val l1 = RnFastCache.create()
 
@@ -45,8 +48,35 @@ class Wave2Repository @Inject constructor(
         api.mobileStatus()
     }
 
-    suspend fun loadReferrals(): Result<ReferralsData> = fetchSimple("wave2:referrals") {
-        api.mobileReferrals()
+    suspend fun loadReferrals(forceRefresh: Boolean = false): Result<ReferralsData> {
+        val userId = session.getUser()?.id ?: "anon"
+        val cacheKey = "wave2:referrals:$userId"
+        if (!forceRefresh) {
+            l1.get<Any>(cacheKey, 30 * 60_000L)?.let { cached ->
+                @Suppress("UNCHECKED_CAST")
+                (cached as? ReferralsData)?.let { return Result.success(it) }
+            }
+        }
+        return try {
+            FreshTokenResolver.resolveAsync(session)
+            val response = api.mobileReferrals()
+            if (response.isSuccessful) {
+                val data = response.body()?.data
+                if (data != null) {
+                    l1.put(cacheKey, data as Any)
+                    try {
+                        cache.put(cacheKey, json.encodeToString(ReferralsData.serializer(), data), System.currentTimeMillis())
+                    } catch (_: Exception) { /* non-fatal */ }
+                    Result.success(data)
+                } else {
+                    readCache(cacheKey)
+                }
+            } else {
+                readCache(cacheKey)
+            }
+        } catch (_: Exception) {
+            readCache(cacheKey)
+        }
     }
 
     suspend fun loadSiteIndex(): Result<SiteIndexData> = fetchSimple("wave2:site-index") {

@@ -380,6 +380,11 @@ fun HomeScreen(
                               onOpenRoute = open,
                           )
                       }
+                      item(key = "exam-countdown") {
+                          com.ravikisan.platform.compose.ui.components.home.HomeExamCountdownSection(
+                              readinessPercent = state.summary?.percent ?: 0,
+                          )
+                      }
                       item { StudyTools(currentAccess, open) }
                       item {
                           GetSparksBanner(onClick = { open("/credits") })

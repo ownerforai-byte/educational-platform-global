@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet
+import com.ravikisan.platform.compose.ui.components.common.LearnTealHeader
 import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -45,18 +47,29 @@ fun LegendScreen(
     onOpenUnit: (String) -> Unit = {},
     onSignIn: () -> Unit = {},
     onGoHome: () -> Unit = {},
+    onOpenSearch: () -> Unit = {},
     viewModel: CorpusViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     var refreshKey by remember { mutableStateOf(0) }
     var query by remember { mutableStateOf("") }
+    var showDictionary by remember { mutableStateOf(false) }
     LaunchedEffect(refreshKey) { viewModel.open("legend-index", StudyAccessLevel.PLUS) }
     val subjects = state.data as? JsonArray ?: JsonArray(emptyList())
     val subject = subjectKey?.let { key -> subjects.firstOrNull { "${it.string("classSlug")}-${it.string("subjectSlug")}" == key } }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TextButton(onClick = onBack) { Text("Back") }
-        Text(subject?.string("subjectName") ?: "Concept Legends", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    if (showDictionary) {
+        DictionaryBottomSheet(onDismiss = { showDictionary = false })
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        LearnTealHeader(
+            title = subject?.string("subjectName") ?: "Concept Legends",
+            subtitle = "Definitions, formulas & exam shortcuts",
+            onOpenSearch = onOpenSearch,
+            onOpenDictionary = { showDictionary = true },
+        )
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             subject?.string("description") ?: "Definitions, formulas, confusions and exam shortcuts from the complete concept index.",
             style = MaterialTheme.typography.bodyMedium,
@@ -110,6 +123,7 @@ fun LegendScreen(
                     if (filtered.isEmpty()) item { Text("No entries match your search.", modifier = Modifier.padding(24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
+        }
         }
     }
 }

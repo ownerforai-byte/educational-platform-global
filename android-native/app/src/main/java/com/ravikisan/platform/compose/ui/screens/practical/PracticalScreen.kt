@@ -12,18 +12,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet
+import com.ravikisan.platform.compose.ui.components.common.LearnTealHeader
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -88,27 +85,31 @@ fun PracticalScreen(
     onOpenExperiment: (String, String) -> Unit = { _, _ -> },
     /** Opens the experiment's live interactive lab (website surface) in the in-app WebView. */
     onOpenLab: (String, String) -> Unit = { _, _ -> },
+    onOpenSearch: () -> Unit = {},
     viewModel: CorpusViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val bundledSubjects = remember { loadBundledPracticals(context) }
     var refreshKey by remember { mutableStateOf(0) }
+    var showDictionary by remember { mutableStateOf(false) }
     LaunchedEffect(refreshKey) { viewModel.open("practical-syllabus", StudyAccessLevel.PLUS) }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, contentDescription = "Back") }
-            Text(
-                "Practical Manuals",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
-            IconButton(onClick = { refreshKey++ }, enabled = !state.loading) {
-                Icon(Icons.Filled.Refresh, contentDescription = "Refresh")
-            }
-        }
+    if (showDictionary) {
+        DictionaryBottomSheet(onDismiss = { showDictionary = false })
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        LearnTealHeader(
+            title = "Practical Manuals",
+            subtitle = "NEB Class 11 & 12 · Lab records & viva",
+            onOpenSearch = onOpenSearch,
+            onOpenDictionary = { showDictionary = true },
+        )
+        Column(
+            Modifier.fillMaxSize().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         when {
             !hasStudyLevel(state.access, state.minLevel) -> {
                 if (state.access == StudyAccessLevel.GUEST) {
@@ -133,6 +134,7 @@ fun PracticalScreen(
                     PracticalBody(subjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment, onOpenLab)
                 }
             }
+        }
         }
     }
 }

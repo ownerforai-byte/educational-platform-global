@@ -817,7 +817,9 @@ fun RnNavHost() {
     val inboxRevision by com.ravikisan.platform.compose.data.fcm.DeviceInbox.revision.collectAsStateWithLifecycle()
     val inboxContext = androidx.compose.ui.platform.LocalContext.current
     val deviceAlerts = androidx.compose.runtime.remember(accountState.user?.id, inboxRevision) {
+        val oneYearAgo = System.currentTimeMillis() - 365L * 24 * 60 * 60 * 1000
         com.ravikisan.platform.compose.data.fcm.DeviceInbox.entries(inboxContext, accountState.user?.id)
+            .filter { it.time > 0L && it.time >= oneYearAgo }
     }
     val shellState = accountState.copy(unreadCount = accountState.unreadCount + deviceAlerts.count { it.unread })
     var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
@@ -2069,7 +2071,11 @@ fun RnNavHost() {
             ) {
                 // Website tier: /notes = plus (navigation.ts curriculumItems).
                 tierGate(Routes.NOTES_ARCHIVE, "Notes Archive") {
-                    NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
+                    NotesArchiveScreen(
+                        onOpenPractical = { navController.navigateSafely(Routes.practical()) },
+                        onOpenPracticalSubject = { slug -> navController.navigateSafely(Routes.practical(slug)) },
+                        onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
+                    )
                 }
             }
             composable(
@@ -2392,15 +2398,15 @@ fun RnNavHost() {
                 ),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practical" }),
             ) { entry ->
-                val subject = entry.arguments?.getString("subject").orEmpty().ifBlank { null }
-                val experiment = entry.arguments?.getString("experiment").orEmpty().ifBlank { null }
+                val subject = entry.arguments?.getString("subject").orEmpty().takeIf { it.isNotBlank() && !it.startsWith("{") }
+                val experiment = entry.arguments?.getString("experiment").orEmpty().takeIf { it.isNotBlank() && !it.startsWith("{") }
                 tierGate(Routes.PRACTICAL, "Practical Manuals") {
                     com.ravikisan.platform.compose.ui.screens.practical.PracticalScreen(
                         subjectSlug = subject,
                         experimentSlugParam = experiment,
                         onBack = {
                             if (subject != null) {
-                                navController.navigateSafely(Routes.PRACTICAL) { launchSingleTop = true }
+                                navController.navigateSafely(Routes.practical()) { launchSingleTop = true }
                             } else {
                                 navController.popBackSafely()
                             }
@@ -2416,6 +2422,7 @@ fun RnNavHost() {
                                 Routes.webPage("/practical/$slug/$exp", "Interactive Lab"),
                             )
                         },
+                        onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
                     )
                 }
             }
@@ -2429,6 +2436,7 @@ fun RnNavHost() {
                     onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
                 )
             }
             composable(
@@ -2451,6 +2459,7 @@ fun RnNavHost() {
                     onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
                 )
             }
             composable(

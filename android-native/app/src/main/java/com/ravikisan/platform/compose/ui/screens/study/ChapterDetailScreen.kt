@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -49,9 +52,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
@@ -232,19 +238,36 @@ fun ChapterDetailScreen(
                 // to the route's unitId while unresolved or when no syllabus
                 // unit matched.
                 val unitSegment = unit.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: unitId
+                val openTopic: (ChapterTopicItem) -> Unit = { topic ->
+                    if (bundledTopics.any { it.slug == topic.slug }) {
+                        openedTopic = topic.slug
+                    } else {
+                        onOpenTopic(classSlug, subjectSlug, unitSegment, topic.slug)
+                    }
+                }
 
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
+                        .background(Color(0xFFF4F7FA))
                         .padding(innerPadding),
                     contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     item(key = "official-syllabus") {
                         OfficialSyllabusPanelCard(
                             heading = "Official Syllabus",
                             description = "Official curriculum outline for this chapter.",
                             units = listOf(unit),
+                            onClickUnit = { topics.firstOrNull()?.let(openTopic) },
+                            onClickSyllabusTopic = { syllabusTitle, idx ->
+                                val norm = syllabusTitle.lowercase().replace(Regex("[^a-z0-9]+"), " ").trim()
+                                val matched = topics.firstOrNull { t ->
+                                    val tn = t.title.lowercase().replace(Regex("[^a-z0-9]+"), " ").trim()
+                                    tn == norm || tn.contains(norm) || norm.contains(tn)
+                                } ?: topics.getOrNull(idx) ?: topics.firstOrNull()
+                                matched?.let(openTopic)
+                            },
                         )
                     }
 
@@ -259,31 +282,33 @@ fun ChapterDetailScreen(
                         ) {
                             Column(
                                 modifier = Modifier.weight(1f),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
                                 Text(
                                     text = "Topics (${topics.size})",
-                                    style = MaterialTheme.typography.titleLarge,
+                                    fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
                                 )
                                 Text(
                                     text = "Choose a topic to open its study notes.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = Color(0xFF64748B),
                                 )
                             }
                             unit.hours?.let { hours ->
                                 Spacer(Modifier.size(12.dp))
                                 Surface(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
-                                    shape = RoundedCornerShape(100),
+                                    color = Color(0xFFE6F3F8),
+                                    shape = CircleShape,
+                                    border = BorderStroke(1.dp, Color(0xFFBAE6FD)),
                                 ) {
                                     Text(
                                         text = "$hours Hours",
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                                        fontSize = 11.5.sp,
+                                        color = Color(0xFF0B6B8A),
+                                        fontWeight = FontWeight.Bold,
                                     )
                                 }
                             }
@@ -311,15 +336,11 @@ fun ChapterDetailScreen(
                         items(topics, key = { it.slug }) { topic ->
                             TopicCard(
                                 topic = topic,
-                                onClick = {
-                                    // A bundled note opens in-app (works offline);
-                                    // otherwise the routed topic screen is used.
-                                    if (bundledTopics.any { it.slug == topic.slug }) {
-                                        openedTopic = topic.slug
-                                    } else {
-                                        onOpenTopic(classSlug, subjectSlug, unitSegment, topic.slug)
-                                    }
-                                },
+                                onClick = { openTopic(topic) },
+                                onOpenNotes = { openTopic(topic) },
+                                onOpenDiagram = { onNavigatePath("/ai/diagrams") },
+                                onOpenMindmap = { onNavigatePath("/mindmap") },
+                                onOpenFormulas = { onNavigatePath("/formulas") },
                             )
                         }
                     }
@@ -436,115 +457,166 @@ fun ChapterDetailScreen(
 private fun TopicCard(
     topic: ChapterTopicItem,
     onClick: () -> Unit,
+    onOpenNotes: () -> Unit = onClick,
+    onOpenDiagram: () -> Unit = onClick,
+    onOpenMindmap: () -> Unit = onClick,
+    onOpenFormulas: () -> Unit = onClick,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+    ) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Surface(
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
-                shape = RoundedCornerShape(100),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
+                Surface(
+                    color = Color(0xFFE6F3F8),
+                    shape = CircleShape,
+                ) {
+                    Text(
+                        text = "Topic #${topic.number}",
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        fontSize = 11.sp,
+                        color = Color(0xFF0B6B8A),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
                 Text(
-                    text = "Topic #${topic.number}",
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold,
+                    text = "Open Notes →",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF0B6B8A),
                 )
             }
 
             Text(
                 text = topic.title,
-                style = MaterialTheme.typography.titleMedium,
+                fontSize = 15.5.sp,
                 fontWeight = FontWeight.Bold,
+                color = Color(0xFF0F172A),
             )
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                FeaturePill("Concept Notes")
-                FeaturePill("3D Diagram")
-                FeaturePill("Mindmap")
-                FeaturePill("Formulas")
-            }
-
-            OutlinedButton(
-                onClick = onClick,
-                modifier = Modifier.align(Alignment.End),
-            ) {
-                Text("Open Notes →")
+                FeaturePill("Concept Notes", onClick = onOpenNotes)
+                FeaturePill("3D Diagram", onClick = onOpenDiagram)
+                FeaturePill("Mindmap", onClick = onOpenMindmap)
+                FeaturePill("Formulas", onClick = onOpenFormulas)
             }
         }
     }
 }
 
 @Composable
-private fun FeaturePill(label: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-        shape = RoundedCornerShape(100),
-    ) {
-        Text(
-            text = label,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-        )
+private fun FeaturePill(
+    label: String,
+    onClick: (() -> Unit)? = null,
+) {
+    val bg = if (onClick != null) Color(0xFFF1F5F9) else Color(0xFFE6F3F8)
+    val fg = if (onClick != null) Color(0xFF0F172A) else Color(0xFF0B6B8A)
+    val borderColor = if (onClick != null) Color(0xFFCBD5E1) else Color(0xFFBAE6FD)
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            color = bg,
+            shape = CircleShape,
+            border = BorderStroke(1.dp, borderColor),
+        ) {
+            Text(
+                text = label,
+                modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = fg,
+            )
+        }
+    } else {
+        Surface(
+            color = bg,
+            shape = CircleShape,
+            border = BorderStroke(1.dp, borderColor),
+        ) {
+            Text(
+                text = label,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = fg,
+            )
+        }
     }
 }
 
-/** Mirrors the existing curriculum syllabus panel's unit summary without changing its file-private API. */
+/** Mirrors the existing curriculum syllabus panel's unit summary with clickable unit & topic links. */
 @Composable
 private fun OfficialSyllabusPanelCard(
     heading: String,
     description: String,
     units: List<MobileUnitDto>,
+    onClickUnit: () -> Unit = {},
+    onClickSyllabusTopic: (String, Int) -> Unit = { _, _ -> },
 ) {
-    Card(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
-        colors = androidx.compose.material3.CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
-        ),
+        shape = RoundedCornerShape(16.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                heading,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF0F172A),
+            )
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color(0xFF64748B),
             )
             Spacer(Modifier.height(2.dp))
             if (units.isEmpty()) {
                 Text(
                     text = "Official syllabus has not been added for this section yet.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Color(0xFF64748B),
                 )
             } else {
                 units.forEach { syllabusUnit ->
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable(onClick = onClickUnit)
+                                .background(Color(0xFFF0F9FF))
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            // Web official-syllabus-panel parity: the BS
-                            // addition chip sits in front of its unit.
                             syllabusUnit.introducedIn?.let { year ->
                                 FeaturePill("Added in $year BS")
                             }
                             Text(
                                 text = "Unit ${syllabusUnit.order}: ${syllabusUnit.title}",
                                 modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF0B6B8A),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -553,22 +625,37 @@ private fun OfficialSyllabusPanelCard(
                             }
                             Text(
                                 text = "${syllabusUnit.topicCount} topics",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 11.sp,
+                                color = Color(0xFF475569),
                             )
                         }
-                        // Each official topic title under its unit, in
-                        // curriculum order (web panel's numbered list).
                         syllabusUnit.topics
                             .filter { it.title.isNotBlank() }
                             .sortedBy { it.order }
                             .forEachIndexed { index, topic ->
-                                Text(
-                                    text = "${index + 1}. ${topic.title}",
-                                    modifier = Modifier.padding(start = 12.dp),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable { onClickSyllabusTopic(topic.title, index) }
+                                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = "${index + 1}. ${topic.title}",
+                                        modifier = Modifier.weight(1f),
+                                        fontSize = 13.sp,
+                                        color = Color(0xFF334155),
+                                    )
+                                    Text(
+                                        text = "→",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF0B6B8A),
+                                        modifier = Modifier.padding(start = 8.dp),
+                                    )
+                                }
                             }
                     }
                 }

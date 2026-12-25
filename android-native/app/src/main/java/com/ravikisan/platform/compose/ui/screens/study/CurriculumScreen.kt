@@ -763,13 +763,186 @@ private fun SubjectHubSurface(
                                 onSignIn = { onNavigatePath("/login") },
                                 onGoHome = { onNavigatePath("/home") },
                             )
-                            SubjectHubTab.POSTS -> InlineHubTabPanel(
-                                title = "Community Posts · ${subject.name}",
-                                subtitle = "Questions, shared notes, and discussions from students studying ${subject.name}.",
-                                actionLabel = "Open Community Posts",
-                                onAction = { onNavigatePath("/community") },
+                            SubjectHubTab.POSTS -> SubjectCommunityPostsPanel(
+                                subjectName = subject.name,
+                                subjectSlug = subject.slug,
+                                onOpenCommunity = { onNavigatePath("/community") },
                             )
                             else -> Unit
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubjectCommunityPostsPanel(
+    subjectName: String,
+    subjectSlug: String,
+    onOpenCommunity: () -> Unit,
+    postsViewModel: com.ravikisan.platform.compose.ui.screens.social.CommunityPostsViewModel = hiltViewModel(),
+) {
+    val postsState by postsViewModel.state.collectAsStateWithLifecycle()
+    val subjectPosts = remember(postsState.posts, subjectName, subjectSlug) {
+        postsState.posts.filter { post ->
+            val cat = post.category.lowercase()
+            val title = post.title.lowercase()
+            val body = post.body.lowercase()
+            val slug = subjectSlug.lowercase()
+            val name = subjectName.lowercase()
+            cat.contains(slug) || cat.contains(name) || title.contains(name) || body.contains(name)
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Posts · $subjectName",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF0F172A),
+            )
+            Button(
+                onClick = onOpenCommunity,
+                shape = CircleShape,
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF0B6B8A),
+                ),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+            ) {
+                Text("Create post", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+            }
+        }
+
+        when {
+            postsState.loading && subjectPosts.isEmpty() -> {
+                RnListCardSkeleton(count = 3)
+            }
+            subjectPosts.isEmpty() -> {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 28.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            text = "No post yet",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A),
+                        )
+                        Text(
+                            text = "Be the first to share a question or note for $subjectName in Community.",
+                            fontSize = 12.5.sp,
+                            color = Color(0xFF64748B),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                        Button(
+                            onClick = onOpenCommunity,
+                            shape = CircleShape,
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF0B6B8A),
+                            ),
+                        ) {
+                            Text("Create post", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                        }
+                    }
+                }
+            }
+            else -> {
+                subjectPosts.forEach { post ->
+                    Surface(
+                        onClick = onOpenCommunity,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                val authorLabel = post.author?.fullName?.takeIf { it.isNotBlank() }
+                                    ?: post.author?.username?.takeIf { it.isNotBlank() }
+                                    ?: "Student"
+                                val handle = post.author?.username?.takeIf { it.isNotBlank() }?.let { " @$it" }.orEmpty()
+                                Text(
+                                    text = "$authorLabel$handle",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFF334155),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Surface(
+                                    shape = CircleShape,
+                                    color = Color(0xFFE6F3F8),
+                                ) {
+                                    Text(
+                                        text = post.category.replaceFirstChar { it.uppercase() },
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF0B6B8A),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                    )
+                                }
+                            }
+                            if (post.title.isNotBlank()) {
+                                Text(
+                                    text = post.title,
+                                    fontSize = 14.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF0F172A),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            if (post.body.isNotBlank()) {
+                                Text(
+                                    text = post.body,
+                                    fontSize = 13.sp,
+                                    color = Color(0xFF475569),
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = "${post.likeCount} likes",
+                                    fontSize = 11.5.sp,
+                                    color = Color(0xFF64748B),
+                                )
+                                Text(
+                                    text = "${post.commentCount} comments",
+                                    fontSize = 11.5.sp,
+                                    color = Color(0xFF64748B),
+                                )
+                            }
                         }
                     }
                 }
