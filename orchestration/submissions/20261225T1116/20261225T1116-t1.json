@@ -1,0 +1,59 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Unit 1: Units and Measurements",
+    "topic": "Dimensional Analysis"
+  },
+  "kind": "mcq",
+  "content": {
+    "question_set": [
+      {
+        "question": "The dimensional formula of Planck's constant (h) is:",
+        "options": [
+          "[ML^2T^-1]",
+          "[ML^2T^-2]",
+          "[MLT^-1]",
+          "[MLT^-2]"
+        ],
+        "correct_index": 0
+      },
+      {
+        "question": "Which of the following physical quantities has the same dimensional formula as that of Frequency (ν)?",
+        "options": [
+          "Angular velocity (ω)",
+          "Angular frequency (ω)",
+          "Time period (T)",
+          "Wave number (k)"
+        ],
+        "correct_index": 1
+      },
+      {
+        "question": "The dimensional formula of Gravitational Potential (V) is:",
+        "options": [
+          "[ML^2T^-2]",
+          "[ML^-1T^-2]",
+          "[ML^2T^-3]",
+          "[ML^0T^-2]"
+        ],
+        "correct_index": 0
+      }
+    ],
+    "answers": [
+      "[ML^2T^-1]",
+      "Angular frequency (ω)",
+      "[ML^2T^-2]"
+    ],
+    "explanations": [
+      "Planck's constant (h) is defined as energy (E) multiplied by time (t). Since Energy has dimensions [ML^2T^-2] and Time has [T], the product is [ML^2T^-1].",
+      "Frequency (ν) has the dimension [T^-1]. Angular frequency (ω) is defined as 2πν, so it also has the dimension [T^-1].",
+      "Gravitational Potential (V) is given by V = -GM/r. G has dimensions [M^-1L^3T^-2], M is [M], and r is [L]. Thus, V = [M^-1L^3T^-2] * [M] * [L^-1] = [ML^2T^-2]."
+    ]
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "glm-free",
+    "generatedAt": "2026-12-25T11:17:24.620Z"
+  },
+  "submissionId": "20261225T1116-t1"
+}

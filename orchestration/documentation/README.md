@@ -3,6 +3,14 @@
 Deterministic-first, AI-second. Nothing becomes production content without
 passing validation and SubQ 1.4 Supervisor review.
 
+## Failover
+
+Every generation call uses `chatWithFailover`: if the assigned agent fails
+(HTTP error, empty content, timeout after its internal retries), the next
+registered agent is tried, then the next, until one returns content or the
+agent list is exhausted (`ORCH_MAX_ATTEMPTS` caps it; default = all).
+The submission's `meta.generatedBy` records which agent actually produced it.
+
 ## Layout
 
 ```
@@ -27,6 +35,16 @@ orchestration/
 | subq-worker | SubQ 1.4 (separate instance, separate queue) | generation | no |
 | nvidia-free | NVIDIA NIM free tier (33 models discovered) | generation, classification | no |
 | glm-free | Z.AI GLM-4.7-Flash free tier | high-volume generation | no |
+| sybil-flint | Sybil hub `RecursiveSI/flint-v1.1` | generation, explanations | no |
+| sybil-gpt-oss | Sybil hub `openai/gpt-oss-20b` (120b via env) | reasoning tasks | no |
+| sybil-deepseek | Sybil hub `DeepSeek-V4.1-Flash` | generation, explanations | no |
+| sybil-glm53 | Sybil hub `GLM-5.3-Flash` | generation, explanations | no |
+| sybil-qwen | Sybil hub `Qwen3.6-35B-A3B` | classification, formatting | no |
+
+The Sybil hub (api.hub.sybil.com/v1) lists 118 models; the five above were
+probed live (HTTP 200) and chosen for low traffic. More can be added by
+copying a `sybil-*` block in `config/agents.json` — any `SYBIL_*_MODEL` env
+var overrides the fallback id. Credentials: `SYBIL_API_KEY` / `SYBIL_BASE_URL`.
 
 Rules enforced by the ledger (tested):
 1. Only `subq-supervisor` records APPROVED / INTEGRATED.
@@ -37,7 +55,8 @@ Rules enforced by the ledger (tested):
 ## Credentials (never committed)
 
 Env: `SUBQ_BASE_URL SUBQ_API_KEY SUBQ_MODEL`, `NVIDIA_BASE_URL NVIDIA_API_KEY NVIDIA_MODEL`,
-`ZAI_BASE_URL ZAI_API_KEY ZAI_MODEL`. Same names as GitHub Actions secrets.
+`ZAI_BASE_URL ZAI_API_KEY ZAI_MODEL`, `SYBIL_API_KEY` (base defaults to
+`https://api.hub.sybil.com/v1`). Same names as GitHub Actions secrets.
 Locally they live in `backend/.env` (gitignored); the runner does not read that file.
 
 ## Workflows
