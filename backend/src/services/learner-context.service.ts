@@ -5,8 +5,7 @@
  * store (Supabase with R2 fallback). Never throws, never leaks email/name/id,
  * and caps the injected context block tightly (<= 480 chars / ~120 tokens).
  */
-import { supabaseAdmin } from "../db/supabase.js";
-import { loadUserStateFromR2 } from "./user-state-r2.js";
+import { readUserStatePayload } from "../api/user/state.controller.js";
 import {
   EXAM_COUNTDOWNS_NAMESPACE,
   LEARNER_PROFILE_NAMESPACE,
@@ -20,26 +19,7 @@ const READ_TIMEOUT_MS = 1200;
 
 async function readNamespacePayload<T>(userId: string, namespace: string): Promise<T | null> {
   if (!userId) return null;
-  const loader = async (): Promise<T | null> => {
-    try {
-      const { data, error } = await supabaseAdmin
-        .from("user_state")
-        .select("payload")
-        .eq("user_id", userId)
-        .eq("namespace", namespace)
-        .maybeSingle();
-      if (!error && data?.payload && typeof data.payload === "object") {
-        return data.payload as T;
-      }
-    } catch {
-      /* fall through to R2 */
-    }
-    const r2 = await loadUserStateFromR2(userId, namespace).catch(() => null);
-    if (r2?.payload && typeof r2.payload === "object") {
-      return r2.payload as T;
-    }
-    return null;
-  };
+  const loader = (): Promise<T | null> => readUserStatePayload<T>(userId, namespace);
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {

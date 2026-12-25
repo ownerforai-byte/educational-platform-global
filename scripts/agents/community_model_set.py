@@ -1,14 +1,28 @@
 #!/usr/bin/env python3
-"""Writes ONE community model set (question, answer, explanation) with SubQ Savant 1.4.
+"""Writes community model sets (question, answer, explanation) using a free-model pool.
 
-Each run appends a single set to content/community/model-sets/<subject>.json and
-the workflow commits it. Subject rotates by UTC date across SUBJECTS, so every
-run covers the next subject in the cycle - a continuing pipeline, not a batch.
+Primary pool (round-robin + automatic failover per round):
+  1. Z.AI GLM Free  (`ZAI_API_KEY` / `GLM_API_KEY` / `ZHIPU_API_KEY`)
+       - Base URL: `ZAI_BASE_URL` (default https://api.z.ai/api/paas/v4)
+       - Model:    `ZAI_MODEL`    (default glm-4.7-flash)
+  2. NVIDIA NIM Free (`NVIDIA_API_KEY` / `NIM_API_KEY`)
+       - Base URL: `NVIDIA_BASE_URL` (default https://integrate.api.nvidia.com/v1)
+       - Models:   `NVIDIA_MODELS` (comma-separated) or `NVIDIA_MODEL`, defaulting
+                   to verified free NVIDIA NIM chat models
+  3. SubQ fallback (`SUBQ_API_KEY`, only when configured)
+       - Base URL: `SUBQ_BASE_URL` (default https://api.subq.ai/v1)
+       - Model:    `SUBQ_MODEL`    (default subq-savant-1.4)
+
+Each round appends a set to `content/community/model-sets/<subject>.json` (NEB) or
+`cee-<subject>.json` (CEE), deduplicating against existing questions and writing
+incrementally after every successful round.
 
 Env:
-    SUBQ_BASE_URL  (default https://api.subq.ai/v1)
-    SUBQ_API_KEY   (required)
-    SUBQ_MODEL     (default subq-savant-1.4)
+    SET_KIND       neb | cee (default neb)
+    ROUNDS         1..25 (default 1; workflows pass 25)
+    ZAI_BASE_URL, ZAI_API_KEY (or GLM_API_KEY / ZHIPU_API_KEY), ZAI_MODEL
+    NVIDIA_BASE_URL, NVIDIA_API_KEY (or NIM_API_KEY), NVIDIA_MODEL, NVIDIA_MODELS
+    SUBQ_BASE_URL, SUBQ_API_KEY, SUBQ_MODEL
 """
 import json
 import os
@@ -28,6 +42,59 @@ STRICT_JSON_REMINDER = (
     "question, answer, explanation. Do not include markdown or any text outside the JSON braces."
 )
 
+DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4"
+DEFAULT_ZAI_MODEL = "glm-4.7-flash"
+DEFAULT_NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+DEFAULT_NVIDIA_MODELS = [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+    "meta/llama-3.3-70b-instruct",
+    "qwen/qwen2.5-72b-instruct",
+    "deepseek-ai/deepseek-v3.2",
+    "mistralai/mistral-large-3-675b-instruct-2512",
+]
+DEFAULT_SUBQ_BASE_URL = "https://api.subq.ai/v1"
+DEFAULT_SUBQ_MODEL = "subq-savant-1.4"
+
+
+def _env_first(*names: str) -> str:
+    for name in names:
+        val = os.environ.get(name, "").strip()
+        if val:
+            return val
+    return ""
+
+
+def build_provider_pool() -> list[dict]:
+    """Build the ordered pool of configured free providers (+ optional SubQ fallback)."""
+    pool: list[dict] = []
+
+    zai_key = _env_first("ZAI_API_KEY", "GLM_API_KEY", "ZHIPU_API_KEY")
+    if zai_key:
+        zai_base = (_env_first("ZAI_BASE_URL", "ZAI_API_URL") or DEFAULT_ZAI_BASE_URL).rstrip("/")
+        zai_model = _env_first("ZAI_MODEL") or DEFAULT_ZAI_MODEL
+        pool.append({"provider": "zai", "base": zai_base, "key": zai_key, "model": zai_model})
+
+    nvidia_key = _env_first("NVIDIA_API_KEY", "NIM_API_KEY")
+    if nvidia_key:
+        nv_base = (_env_first("NVIDIA_BASE_URL", "NVIDIA_API_URL") or DEFAULT_NVIDIA_BASE_URL).rstrip("/")
+        models_env = _env_first("NVIDIA_MODELS")
+        if models_env:
+            nv_models = [m.strip() for m in models_env.split(",") if m.strip()]
+        else:
+            single = _env_first("NVIDIA_MODEL")
+            nv_models = [single] + [m for m in DEFAULT_NVIDIA_MODELS if m != single] if single else list(DEFAULT_NVIDIA_MODELS)
+        for m in nv_models:
+            pool.append({"provider": "nvidia", "base": nv_base, "key": nvidia_key, "model": m})
+
+    subq_key = _env_first("SUBQ_API_KEY")
+    if subq_key:
+        subq_base = (_env_first("SUBQ_BASE_URL") or DEFAULT_SUBQ_BASE_URL).rstrip("/")
+        subq_model = _env_first("SUBQ_MODEL") or DEFAULT_SUBQ_MODEL
+        pool.append({"provider": "subq", "base": subq_base, "key": subq_key, "model": subq_model})
+
+    return pool
+
 
 def _request_completion(base: str, key: str, model: str, system: str, user: str, use_json_mode: bool) -> str:
     payload = {
@@ -36,7 +103,7 @@ def _request_completion(base: str, key: str, model: str, system: str, user: str,
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-        "temperature": 1,
+        "temperature": 0.9,
         "max_tokens": 4000,
     }
     if use_json_mode:
@@ -47,7 +114,7 @@ def _request_completion(base: str, key: str, model: str, system: str, user: str,
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=300) as res:
+    with urllib.request.urlopen(req, timeout=180) as res:
         data = json.loads(res.read().decode("utf-8"))
     msg = (data.get("choices") or [{}])[0].get("message") or {}
     content = msg.get("content") or ""
@@ -77,56 +144,49 @@ def parse_set(raw: str) -> dict:
     return {k: str(data[k]).strip() for k in ("question", "answer", "explanation")}
 
 
-def generate_set(system: str, user: str) -> dict:
-    base = os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1").rstrip("/")
-    key = os.environ.get("SUBQ_API_KEY", "").strip()
-    model = os.environ.get("SUBQ_MODEL", "subq-savant-1.4").strip()
-    if not key:
-        sys.exit("community_model_set: SUBQ_API_KEY is not set")
-    use_json_mode = True
-    prompt = user
-    last_err = ""
-    last_preview = ""
-    for attempt in range(4):
-        try:
-            raw = _request_completion(base, key, model, system, prompt, use_json_mode)
-            if not raw.strip():
-                raise ValueError("empty content")
-            last_preview = " ".join(raw.split())[:240]
-            return parse_set(raw)
-        except urllib.error.HTTPError as err:
-            body_preview = ""
+def _normalize_question(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "").strip().lower())
+
+
+def generate_set_with_pool(pool: list[dict], system: str, user: str, start_idx: int) -> tuple[dict, str, str]:
+    """Try providers starting at `start_idx` (round-robin) and fail over automatically."""
+    n = len(pool)
+    errors: list[str] = []
+    for offset in range(n):
+        entry = pool[(start_idx + offset) % n]
+        provider = entry["provider"]
+        base = entry["base"]
+        key = entry["key"]
+        model = entry["model"]
+        use_json_mode = True
+        prompt = user
+        for attempt in range(2):
             try:
-                body_preview = " ".join(err.read().decode("utf-8", "replace").split())[:240]
-            except Exception:
-                pass
-            last_err = f"{err} ({body_preview})" if body_preview else str(err)
-            if use_json_mode and err.code in (400, 422):
-                use_json_mode = False
+                raw = _request_completion(base, key, model, system, prompt, use_json_mode)
+                if not raw.strip():
+                    raise ValueError("empty content")
+                parsed = parse_set(raw)
+                return parsed, provider, model
+            except urllib.error.HTTPError as err:
+                body_preview = ""
                 try:
-                    raw = _request_completion(base, key, model, system, prompt, False)
-                    if not raw.strip():
-                        raise ValueError("empty content")
-                    last_preview = " ".join(raw.split())[:240]
-                    return parse_set(raw)
-                except urllib.error.HTTPError as inner_http:
-                    inner_body = ""
-                    try:
-                        inner_body = " ".join(inner_http.read().decode("utf-8", "replace").split())[:240]
-                    except Exception:
-                        pass
-                    last_err = f"{inner_http} ({inner_body})" if inner_body else str(inner_http)
-                except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as inner:
-                    last_err = str(inner)
-                    if isinstance(inner, (ValueError, json.JSONDecodeError)):
-                        prompt = user + STRICT_JSON_REMINDER
-        except (urllib.error.URLError, TimeoutError) as err:
-            last_err = str(err)
-        except (ValueError, json.JSONDecodeError) as err:
-            last_err = str(err)
-            prompt = user + STRICT_JSON_REMINDER
-    suffix = f" (last reply preview: {last_preview!r})" if last_preview else ""
-    sys.exit(f"community_model_set: failed after 4 attempts: {last_err}{suffix}")
+                    body_preview = " ".join(err.read().decode("utf-8", "replace").split())[:180]
+                except Exception:
+                    pass
+                errors.append(f"{provider}/{model}: HTTP {err.code} {body_preview}")
+                if use_json_mode and err.code in (400, 422):
+                    use_json_mode = False
+                    continue
+                # Rate limit / auth / server error -> fail over to next model right away.
+                break
+            except (urllib.error.URLError, TimeoutError) as err:
+                errors.append(f"{provider}/{model}: {err}")
+                break
+            except (ValueError, json.JSONDecodeError) as err:
+                errors.append(f"{provider}/{model}: {err}")
+                prompt = user + STRICT_JSON_REMINDER
+                use_json_mode = False
+    raise RuntimeError("all providers failed -> " + " | ".join(errors[-6:]))
 
 
 # Each kind writes its own file family: <subject>.json (NEB) and cee-<subject>.json
@@ -153,35 +213,102 @@ def main() -> None:
     kind = os.environ.get("SET_KIND", "neb").strip().lower()
     if kind not in KINDS:
         sys.exit(f"community_model_set: unknown SET_KIND {kind!r} (use {' or '.join(KINDS)})")
+
+    pool = build_provider_pool()
+    if not pool:
+        sys.exit(
+            "community_model_set: no provider API key configured "
+            "(set ZAI_API_KEY, NVIDIA_API_KEY, or SUBQ_API_KEY)"
+        )
+
+    try:
+        rounds_raw = int(os.environ.get("ROUNDS", "1").strip() or "1")
+    except ValueError:
+        rounds_raw = 1
+    rounds = max(1, min(25, rounds_raw))
+
     spec = KINDS[kind]
+    subjects = [s for s in SUBJECTS if s != "nepali"] if kind == "cee" else list(SUBJECTS)
     day = datetime.now(timezone.utc).timetuple().tm_yday
-    if kind == "cee":
-        cee_subjects = [s for s in SUBJECTS if s != "nepali"]
-        subject = cee_subjects[day % len(cee_subjects)]
-    else:
-        subject = SUBJECTS[day % len(SUBJECTS)]
-    system = (
-        f"You are Veer, {spec['system_intro'].format(subject=subject)} of the Ravikishan learning platform, "
-        "writing one community model set for students. Standard of the best education platforms: "
-        "exact, syllabus-accurate, complete. Reply with STRICT JSON only: "
-        '{"question": string, "answer": string, "explanation": string}. '
-        f"The question is {spec['marks']}. {spec['answer_rule']} "
-        "The explanation says why it is right, step by step, first, second, third."
-    )
-    item = generate_set(system, spec["ask"].format(subject=subject))
-    item.update(
-        kind=kind,
-        subject=subject,
-        model=os.environ.get("SUBQ_MODEL", "subq-savant-1.4"),
-        createdAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / spec["file"](subject)
-    existing = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
-    existing.append(item)
-    path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"community_model_set: appended 1 {kind} set to {path.relative_to(ROOT)} (total {len(existing)})")
+    generated = 0
+    failed = 0
+    skipped_dups = 0
+
+    provider_summary = ", ".join(f"{p['provider']}:{p['model']}" for p in pool)
+    print(f"community_model_set: kind={kind} rounds={rounds} pool=[{provider_summary}]")
+
+    for round_idx in range(rounds):
+        subject = subjects[(day + round_idx) % len(subjects)]
+        path = OUT_DIR / spec["file"](subject)
+        existing = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+        seen_questions = {_normalize_question(row.get("question", "")) for row in existing if isinstance(row, dict)}
+
+        avoid_snippets = [
+            str(row.get("question", "")).strip().replace("\n", " ")[:90]
+            for row in existing[-6:]
+            if isinstance(row, dict) and row.get("question")
+        ]
+        avoid_note = (
+            "\nAvoid repeating these recent questions:\n- " + "\n- ".join(avoid_snippets)
+            if avoid_snippets
+            else ""
+        )
+
+        system = (
+            f"You are Verner, {spec['system_intro'].format(subject=subject)} of the Verner learning platform, "
+            "writing one community model set for students. Standard of the best education platforms: "
+            "exact, syllabus-accurate, complete. Reply with STRICT JSON only: "
+            '{"question": string, "answer": string, "explanation": string}. '
+            f"The question is {spec['marks']}. {spec['answer_rule']} "
+            "The explanation says why it is right, step by step, first, second, third."
+        )
+        user_prompt = (
+            spec["ask"].format(subject=subject)
+            + f" (Round {round_idx + 1}/{rounds}; pick a distinct syllabus topic.)"
+            + avoid_note
+        )
+
+        try:
+            item, provider, model = generate_set_with_pool(pool, system, user_prompt, round_idx)
+        except Exception as err:
+            failed += 1
+            print(
+                f"community_model_set: [round {round_idx + 1}/{rounds}] {kind}/{subject} FAILED: {err}",
+                file=sys.stderr,
+            )
+            continue
+
+        norm_q = _normalize_question(item["question"])
+        if norm_q in seen_questions:
+            skipped_dups += 1
+            print(
+                f"community_model_set: [round {round_idx + 1}/{rounds}] {kind}/{subject} skipped duplicate from {provider}:{model}"
+            )
+            continue
+
+        item.update(
+            kind=kind,
+            subject=subject,
+            provider=provider,
+            model=model,
+            createdAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+        existing.append(item)
+        path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        generated += 1
+        print(
+            f"community_model_set: [round {round_idx + 1}/{rounds}] appended 1 {kind} set "
+            f"to {path.relative_to(ROOT)} via {provider}:{model} (total {len(existing)})"
+        )
+
+    print(
+        f"community_model_set: done kind={kind} generated={generated} "
+        f"duplicates={skipped_dups} failed={failed}"
+    )
+    if generated == 0 and skipped_dups == 0:
+        sys.exit(f"community_model_set: 0 sets generated across {rounds} round(s)")
 
 
 if __name__ == "__main__":

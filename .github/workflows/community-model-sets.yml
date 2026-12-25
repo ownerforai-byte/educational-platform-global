@@ -1,15 +1,31 @@
 name: Community model sets
 
-# Writes ONE community model set (question, answer, explanation) per run with
-# SubQ Savant 1.4 and pushes it. The subject rotates by date, so runs build a
-# continuing library one set at a time.
+# Writes community model sets (question, answer, explanation) using the free
+# model pool: Z.AI GLM 4.7 Flash (`zai`) + NVIDIA NIM free models (`nvidia`),
+# with optional SubQ fallback (`subq`). Runs up to 25 continuous rounds on each
+# push to main (skipping bot commits to prevent loops).
 #
-# Repository secrets: SUBQ_BASE_URL, SUBQ_API_KEY, SUBQ_MODEL (same as multi-agent.yml).
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   ZAI_API_KEY      (required for GLM 4.7 Flash free)
+#   ZAI_BASE_URL     (optional, default https://api.z.ai/api/paas/v4)
+#   ZAI_MODEL        (optional, default glm-4.7-flash)
+#   NVIDIA_API_KEY   (required for NVIDIA NIM free pool)
+#   NVIDIA_BASE_URL  (optional, default https://integrate.api.nvidia.com/v1)
+#   NVIDIA_MODEL     (optional primary model override)
+#   NVIDIA_MODELS    (optional comma-separated free model list)
+#   SUBQ_BASE_URL, SUBQ_API_KEY, SUBQ_MODEL (optional fallback)
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 4 * * *" # once daily, 04:00 UTC
   workflow_dispatch:
+    inputs:
+      rounds:
+        description: "Number of continuous rounds to run (1-25)"
+        required: false
+        default: "25"
 
 permissions:
   contents: write
@@ -20,13 +36,21 @@ concurrency:
 
 jobs:
   write-set:
-    if: "!startsWith(github.event.head_commit.message, 'community set')"
+    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && github.actor != 'github-actions[bot]'"
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
+      ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
+      NVIDIA_BASE_URL: ${{ secrets.NVIDIA_BASE_URL }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+      NVIDIA_MODELS: ${{ secrets.NVIDIA_MODELS }}
       SUBQ_BASE_URL: ${{ secrets.SUBQ_BASE_URL }}
       SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
       SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
+      ROUNDS: ${{ inputs.rounds || '25' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,12 +60,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Write one NEB model set
+      - name: Write NEB model sets (25 rounds)
         run: python scripts/agents/community_model_set.py
         env:
           SET_KIND: neb
 
-      - name: Write one CEE model set
+      - name: Write CEE model sets (25 rounds)
         run: python scripts/agents/community_model_set.py
         env:
           SET_KIND: cee
@@ -56,4 +80,5 @@ jobs:
             exit 0
           fi
           git commit -m "community set $(date -u +%Y-%m-%d_%H:%M:%S)"
-          git push
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

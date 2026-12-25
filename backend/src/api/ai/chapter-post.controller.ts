@@ -754,29 +754,37 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
 /** Per-agent ceiling: a free endpoint must never stall the whole chapter. */
 const AGENT_TIMEOUT_MS = Number(process.env.CHAPTER_POST_AGENT_TIMEOUT_MS) || 80_000;
 
-/** One agent call with a hard ceiling; "" means the stage was skipped. */
-async function askAgent(provider: string, system: string, user: string): Promise<string> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    const reply = await Promise.race([
-      getService().chat(provider, [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ] satisfies AIChatMessage[]),
-      new Promise<string>((resolve) => {
-        timer = setTimeout(() => resolve(""), AGENT_TIMEOUT_MS);
-      }),
-    ]);
-    return reply.trim();
-  } catch (err) {
-    logger.warn("[chapter-post] agent skipped", {
-      provider,
-      error: err instanceof Error ? err.message : String(err),
-    });
-    return "";
-  } finally {
-    if (timer) clearTimeout(timer);
+/** One agent call with provider failover and a hard ceiling; "" means skipped. */
+async function askAgent(
+  providers: string | readonly string[],
+  system: string,
+  user: string,
+): Promise<string> {
+  const list = typeof providers === "string" ? [providers] : providers;
+  for (const provider of list) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const reply = await Promise.race([
+        getService().chat(provider, [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ] satisfies AIChatMessage[]),
+        new Promise<string>((resolve) => {
+          timer = setTimeout(() => resolve(""), AGENT_TIMEOUT_MS);
+        }),
+      ]);
+      const trimmed = reply.trim();
+      if (trimmed) return trimmed;
+    } catch (err) {
+      logger.warn("[chapter-post] agent skipped", {
+        provider,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
+  return "";
 }
 
 const TEMPLATE_AGENT_PROMPT = `You design today's NEB "Post" template for one chapter of one subject. The layout is fixed (one question box, one answer box, one diagram box per question, plus a side box and corrections); you write today's framing.
@@ -839,8 +847,8 @@ async function attachTemplate(
   const avoided = (previous?.questions ?? []).map((question) => question.prompt).join(" | ").slice(0, 1500);
   const chapterLine = `Chapter: ${paper.chapterTitle} (${input.unitId}) · Subject: ${input.subjectSlug} · Class: ${input.classSlug}\nTopics: ${input.topics.slice(0, 20).join("; ") || "official NEB scope"}\nAlready used in earlier sets (never repeat): ${avoided || "none"}`;
 
-  // 1. Template agent.
-  const templateRaw = await askAgent("nvidia", TEMPLATE_AGENT_PROMPT, chapterLine);
+  // 1. Template agent (GLM 4.7 Flash free primary, NVIDIA free failover).
+  const templateRaw = await askAgent(["zai", "nvidia", "nvidia-2"], TEMPLATE_AGENT_PROMPT, chapterLine);
   let corrections: string[] = [];
   const templateJson = extractJsonObject(templateRaw);
   if (templateJson) {
@@ -865,9 +873,13 @@ async function attachTemplate(
     section.title ||= index === 0 ? "Group A · MCQs" : index === 1 ? "Group B · Short Answer Questions" : "Group C · Long Answer Questions";
   });
 
-  // 2. Fill agents, one per section, in parallel. Every item must end up
-  // with a hint, so items an agent skipped are retried (up to two rounds).
-  const profiles = ["nvidia", "nvidia-2", "nvidia"] as const;
+  // 2. Fill agents, one per section, in parallel across GLM 4.7 Flash free +
+  // NVIDIA free with failover. Items an agent skips are retried (up to 3 attempts).
+  const profiles: ReadonlyArray<readonly string[]> = [
+    ["zai", "nvidia"],
+    ["nvidia", "zai"],
+    ["nvidia-2", "zai", "nvidia"],
+  ];
   const applyFill = (raw: string, index: number): void => {
     const json = extractJsonObject(raw);
     if (!json) return;
@@ -912,7 +924,7 @@ async function attachTemplate(
         .join("\n")}`,
     )
     .join("\n\n");
-  const verifyRaw = await askAgent("nvidia-2", VERIFY_AGENT_PROMPT, `${chapterLine}\n\n${verifyInput}`);
+  const verifyRaw = await askAgent(["nvidia", "zai", "nvidia-2"], VERIFY_AGENT_PROMPT, `${chapterLine}\n\n${verifyInput}`);
   const verifyJson = extractJsonObject(verifyRaw);
   if (verifyJson) {
     try {

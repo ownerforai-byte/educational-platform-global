@@ -60,6 +60,30 @@ async function readRow(userId: string, namespace: string): Promise<StateRow | nu
   return (data ?? null) as StateRow | null;
 }
 
+/**
+ * Shared server-side read helper for internal services (e.g. AI learner context).
+ * Keeps direct `supabaseAdmin` access contained inside `state.controller.ts`.
+ */
+export async function readUserStatePayload<T>(
+  userId: string,
+  namespace: string,
+): Promise<T | null> {
+  if (!userId || !validNamespace(namespace)) return null;
+  try {
+    const row = await readRow(userId, namespace);
+    if (row?.payload && typeof row.payload === "object") {
+      return row.payload as T;
+    }
+  } catch {
+    /* fall through to R2 */
+  }
+  const r2 = await loadUserStateFromR2(userId, namespace).catch(() => null);
+  if (r2?.payload && typeof r2.payload === "object") {
+    return r2.payload as T;
+  }
+  return null;
+}
+
 async function readRowWithFallback(
   userId: string,
   namespace: string,
