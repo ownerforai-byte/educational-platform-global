@@ -1,0 +1,53 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Mechanics",
+    "topic": "Projectile Motion"
+  },
+  "kind": "mcq",
+  "content": {
+    "instructions": "Choose the best answer for each question. Take g = 10 m/s² where required.",
+    "questions": [
+      {
+        "question": "A projectile is launched from level ground with speed u at angle θ to the horizontal. For what angle is the horizontal range maximum?",
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "answer": "45°",
+        "explanation": "The horizontal range is R = u² sin 2θ / g. It is maximum when sin 2θ = 1, i.e. 2θ = 90°, so θ = 45°."
+      },
+      {
+        "question": "A ball is projected with speed 20 m/s at 30° above the horizontal. What is the horizontal component of its velocity at the highest point?",
+        "options": [
+          "0 m/s",
+          "10 m/s",
+          "17.3 m/s",
+          "20 m/s"
+        ],
+        "answer": "17.3 m/s",
+        "explanation": "At the highest point the vertical velocity is zero, but the horizontal component remains u cos θ = 20 cos 30° = 17.3 m/s (neglecting air resistance)."
+      },
+      {
+        "question": "A projectile is fired with speed 10 m/s at 30° above the horizontal. Using g = 10 m/s², what is its time of flight?",
+        "options": [
+          "0.5 s",
+          "1.0 s",
+          "1.5 s",
+          "2.0 s"
+        ],
+        "answer": "1.0 s",
+        "explanation": "Time of flight is T = 2u sin θ / g = 2 × 10 × sin 30° / 10 = 1.0 s."
+      }
+    ]
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "subq-supervisor",
+    "generatedAt": "2026-12-25T12:04:07.347Z"
+  },
+  "submissionId": "20261225T1204-t1"
+}
