@@ -36,9 +36,10 @@ export function CommunityBoard({ view, id }: { view: BoardView; id?: string }) {
 }
 
 function CommunityBoardChrome() {
-  const { view, savedView, savedCount, signInPrompt, closeSignInPrompt } = useCommunityBoard();
+  const { user, view, savedView, savedCount, signInPrompt, closeSignInPrompt } = useCommunityBoard();
   const focus = view === "new" || view === "edit" || view === "post";
   const active = view === "mine" ? "mine" : savedView ? "saved" : "feed";
+  const signedIn = Boolean(user);
 
   let content: React.ReactNode;
   if (focus) {
@@ -49,13 +50,13 @@ function CommunityBoardChrome() {
     );
   } else if (view === "notifications") {
     content = (
-      <CommunityShell variant="timeline" active="feed" savedCount={savedCount}>
+      <CommunityShell variant="timeline" active="feed" savedCount={savedCount} signedIn={signedIn}>
         <CommunityNotificationsView />
       </CommunityShell>
     );
   } else {
     content = (
-      <CommunityShell variant="timeline" active={active} savedCount={savedCount}>
+      <CommunityShell variant="timeline" active={active} savedCount={savedCount} signedIn={signedIn}>
         <CommunityTimelineView />
       </CommunityShell>
     );

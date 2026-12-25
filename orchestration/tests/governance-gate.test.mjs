@@ -6,9 +6,10 @@
  */
 import { execFileSync } from "node:child_process";
 import { rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("../..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1").replace(/\/$/, "");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LEDGER = join(ROOT, "orchestration/audit/ledger.jsonl");
 const LEDGER_CLI = join(ROOT, "orchestration/governance/ledger.mjs");
 

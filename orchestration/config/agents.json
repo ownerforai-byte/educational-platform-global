@@ -58,14 +58,69 @@
       "can_approve_own_output": false,
       "approval_requires": "subq-supervisor",
       "task_queue": "workers"
+    },
+    "sybil-flint": {
+      "role": "worker",
+      "provider": "sybil",
+      "model_env": "SYBIL_FLINT_MODEL",
+      "model_fallback": "RecursiveSI/flint-v1.1",
+      "instance": "worker",
+      "authorities": ["generate_content", "explanations", "classification"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    },
+    "sybil-gpt-oss": {
+      "role": "worker",
+      "provider": "sybil",
+      "model_env": "SYBIL_OSS_MODEL",
+      "model_fallback": "openai/gpt-oss-20b",
+      "instance": "worker",
+      "authorities": ["generate_content", "reasoning", "classification", "self_review"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    },
+    "sybil-deepseek": {
+      "role": "worker",
+      "provider": "sybil",
+      "model_env": "SYBIL_DEEPSEEK_MODEL",
+      "model_fallback": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "instance": "worker",
+      "authorities": ["generate_content", "explanations", "classification"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    },
+    "sybil-glm53": {
+      "role": "worker",
+      "provider": "sybil",
+      "model_env": "SYBIL_GLM53_MODEL",
+      "model_fallback": "zai-org/GLM-5.3-Flash",
+      "instance": "worker",
+      "authorities": ["generate_content", "explanations", "classification"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
+    },
+    "sybil-qwen": {
+      "role": "worker",
+      "provider": "sybil",
+      "model_env": "SYBIL_QWEN_MODEL",
+      "model_fallback": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "instance": "worker",
+      "authorities": ["generate_content", "classification", "formatting"],
+      "can_approve_own_output": false,
+      "approval_requires": "subq-supervisor",
+      "task_queue": "workers"
     }
   },
   "routing": {
     "orchestration": "subq-supervisor",
     "final_review": "subq-supervisor",
-    "high_volume_generation": ["glm-free", "nvidia-free", "subq-worker"],
-    "reasoning_or_hard": ["nvidia-free", "subq-supervisor"],
-    "classification_and_formatting": ["glm-free", "nvidia-free"]
+    "high_volume_generation": ["glm-free", "sybil-flint", "sybil-deepseek", "sybil-glm53", "nvidia-free", "subq-worker"],
+    "reasoning_or_hard": ["sybil-gpt-oss", "sybil-qwen", "nvidia-free", "subq-supervisor"],
+    "classification_and_formatting": ["glm-free", "sybil-flint", "sybil-qwen", "nvidia-free"]
   },
   "governance": {
     "states": [

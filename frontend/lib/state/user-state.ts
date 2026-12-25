@@ -365,6 +365,250 @@ export const STUDY_GOALS_NAMESPACE = "study-goals";
 export const LAB_PROGRESS_NAMESPACE = "lab-progress";
 export const PREFERENCES_NAMESPACE = "preferences";
 
+export {
+  EXAM_COUNTDOWNS_NAMESPACE,
+  AI_STUDY_PLANS_NAMESPACE,
+  LEARNER_PROFILE_NAMESPACE,
+  LEARNING_EVENTS_NAMESPACE,
+} from "@/types/learner-intelligence";
+
+import {
+  LEARNER_SCHEMA_VERSION,
+  MAX_LEARNING_EVENTS,
+  PROFILE_ALGORITHM_VERSION,
+  normalizeAiStudyPlans,
+  normalizeExamCountdowns,
+  normalizeLearnerProfile,
+  normalizeLearningEvents,
+  type AiStudyPlansEnvelope,
+  type ExamCountdownRecord,
+  type ExamCountdownsEnvelope,
+  type LearnerProfileEnvelope,
+  type LearningEvent,
+  type LearningEventsEnvelope,
+  type StudyPlanRecord,
+  type StudyPlanTask,
+  type StudyTaskStatus,
+  type TopicMasteryRecord,
+} from "@/types/learner-intelligence";
+
+function maxIso(a?: string | null, b?: string | null): string {
+  const va = a ?? "";
+  const vb = b ?? "";
+  if (va >= vb && va) return va;
+  if (vb) return vb;
+  return new Date().toISOString();
+}
+
+function taskStatusRank(status: StudyTaskStatus): number {
+  if (status === "completed") return 3;
+  if (status === "skipped") return 2;
+  return 1;
+}
+
+/**
+ * Item-level conflict-safe merge for `exam_countdowns`.
+ * - Newer `updatedAt` wins (tie-break: tombstone or id-stable remote).
+ * - Tombstone (`deletedAt != null`) wins only if `deletedAt >= other.updatedAt`.
+ */
+export function mergeExamCountdowns(
+  localRaw: ExamCountdownsEnvelope,
+  remoteRaw: ExamCountdownsEnvelope | null,
+): ExamCountdownsEnvelope {
+  const local = normalizeExamCountdowns(localRaw);
+  if (!remoteRaw) return local;
+  const remote = normalizeExamCountdowns(remoteRaw);
+  const byId = new Map<string, ExamCountdownRecord>();
+  for (const item of local.items) byId.set(item.id, item);
+  for (const incoming of remote.items) {
+    const existing = byId.get(incoming.id);
+    if (!existing) {
+      byId.set(incoming.id, incoming);
+      continue;
+    }
+    const existingDeletedAt = existing.deletedAt ?? null;
+    const incomingDeletedAt = incoming.deletedAt ?? null;
+    if (existingDeletedAt && !incomingDeletedAt && existingDeletedAt >= incoming.updatedAt) {
+      continue;
+    }
+    if (incomingDeletedAt && !existingDeletedAt && incomingDeletedAt >= existing.updatedAt) {
+      byId.set(incoming.id, incoming);
+      continue;
+    }
+    if (incoming.updatedAt > existing.updatedAt) {
+      byId.set(incoming.id, incoming);
+    } else if (incoming.updatedAt === existing.updatedAt && incomingDeletedAt && !existingDeletedAt) {
+      byId.set(incoming.id, incoming);
+    }
+  }
+  const items = Array.from(byId.values()).sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    schemaVersion: Math.max(local.schemaVersion, remote.schemaVersion, LEARNER_SCHEMA_VERSION),
+    updatedAt: maxIso(local.updatedAt, remote.updatedAt),
+    items,
+  };
+}
+
+/**
+ * Conflict-safe merge for `ai_study_plans`.
+ * Deduplicates by `plan.id` and `task.id`. On tied task timestamps,
+ * status never regresses (`completed` > `skipped` > `pending`).
+ */
+export function mergeStudyPlans(
+  localRaw: AiStudyPlansEnvelope,
+  remoteRaw: AiStudyPlansEnvelope | null,
+): AiStudyPlansEnvelope {
+  const local = normalizeAiStudyPlans(localRaw);
+  if (!remoteRaw) return local;
+  const remote = normalizeAiStudyPlans(remoteRaw);
+  const byId = new Map<string, StudyPlanRecord>();
+
+  const mergeTaskList = (a: StudyPlanTask[], b: StudyPlanTask[]): StudyPlanTask[] => {
+    const tasks = new Map<string, StudyPlanTask>();
+    for (const t of a) tasks.set(t.id, t);
+    for (const incoming of b) {
+      const existing = tasks.get(incoming.id);
+      if (!existing) {
+        tasks.set(incoming.id, incoming);
+        continue;
+      }
+      const existingTs = existing.updatedAt ?? "";
+      const incomingTs = incoming.updatedAt ?? "";
+      if (incomingTs > existingTs) {
+        tasks.set(incoming.id, incoming);
+      } else if (incomingTs === existingTs && taskStatusRank(incoming.status) > taskStatusRank(existing.status)) {
+        tasks.set(incoming.id, incoming);
+      }
+    }
+    return Array.from(tasks.values()).sort((x, y) => {
+      const dateCmp = x.scheduledDate.localeCompare(y.scheduledDate);
+      return dateCmp !== 0 ? dateCmp : x.id.localeCompare(y.id);
+    });
+  };
+
+  for (const plan of local.plans) byId.set(plan.id, plan);
+  for (const incoming of remote.plans) {
+    const existing = byId.get(incoming.id);
+    if (!existing) {
+      byId.set(incoming.id, incoming);
+      continue;
+    }
+    const existingDel = existing.deletedAt ?? null;
+    const incomingDel = incoming.deletedAt ?? null;
+    if (existingDel && !incomingDel && existingDel >= incoming.updatedAt) continue;
+    const pick = incoming.updatedAt > existing.updatedAt ? incoming : existing;
+    byId.set(incoming.id, {
+      ...pick,
+      tasks: mergeTaskList(existing.tasks, incoming.tasks),
+      deletedAt: incomingDel && (!existingDel || incomingDel >= existingDel) ? incomingDel : existingDel,
+      updatedAt: maxIso(existing.updatedAt, incoming.updatedAt),
+    });
+  }
+
+  return {
+    schemaVersion: Math.max(local.schemaVersion, remote.schemaVersion, LEARNER_SCHEMA_VERSION),
+    updatedAt: maxIso(local.updatedAt, remote.updatedAt),
+    plans: Array.from(byId.values()).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+  };
+}
+
+/**
+ * Conflict-safe merge for `learner_profile`.
+ * - Scalar prefs follow last-write-wins by `updatedAt`.
+ * - `errorTaxonomy` takes deterministic `max` per counter.
+ * - `masteryByTopic` preserves max attempts/correct/repeatedMistakes/revisionCount
+ *   and newer timestamp for mastery/status/srsRetention/lastRevisedAt.
+ */
+export function mergeLearnerProfile(
+  localRaw: LearnerProfileEnvelope,
+  remoteRaw: LearnerProfileEnvelope | null,
+): LearnerProfileEnvelope {
+  const local = normalizeLearnerProfile(localRaw);
+  if (!remoteRaw) return local;
+  const remote = normalizeLearnerProfile(remoteRaw);
+  const preferRemote = remote.updatedAt > local.updatedAt;
+  const winner = preferRemote ? remote : local;
+
+  const masteryByTopic: Record<string, TopicMasteryRecord> = { ...local.masteryByTopic };
+  for (const [k, incoming] of Object.entries(remote.masteryByTopic)) {
+    const existing = masteryByTopic[k];
+    if (!existing) {
+      masteryByTopic[k] = incoming;
+      continue;
+    }
+    const newer = incoming.updatedAt >= existing.updatedAt ? incoming : existing;
+    masteryByTopic[k] = {
+      ...newer,
+      attempts: Math.max(existing.attempts, incoming.attempts),
+      correct: Math.max(existing.correct, incoming.correct),
+      repeatedMistakes: Math.max(existing.repeatedMistakes, incoming.repeatedMistakes),
+      revisionCount: Math.max(existing.revisionCount, incoming.revisionCount),
+      lastRevisedAt: maxIsoOrNull(existing.lastRevisedAt, incoming.lastRevisedAt),
+      updatedAt: maxIso(existing.updatedAt, incoming.updatedAt),
+    };
+  }
+
+  const weakTopics = Object.values(masteryByTopic)
+    .filter((m) => m.mastery < 70)
+    .sort((a, b) => a.mastery - b.mastery)
+    .slice(0, 5)
+    .map((m) => m.topic);
+
+  return {
+    schemaVersion: Math.max(local.schemaVersion, remote.schemaVersion, LEARNER_SCHEMA_VERSION),
+    updatedAt: maxIso(local.updatedAt, remote.updatedAt),
+    weakSubjects: winner.weakSubjects,
+    weakTopics: weakTopics.length > 0 ? weakTopics : winner.weakTopics,
+    errorTaxonomy: {
+      conceptual: Math.max(local.errorTaxonomy.conceptual, remote.errorTaxonomy.conceptual),
+      formula: Math.max(local.errorTaxonomy.formula, remote.errorTaxonomy.formula),
+      calculation: Math.max(local.errorTaxonomy.calculation, remote.errorTaxonomy.calculation),
+      time: Math.max(local.errorTaxonomy.time, remote.errorTaxonomy.time),
+    },
+    masteryByTopic,
+    targetExam: winner.targetExam,
+    preferredBoard: winner.preferredBoard,
+    studyMinutesPerDay: winner.studyMinutesPerDay,
+    lastActiveAt: maxIso(local.lastActiveAt, remote.lastActiveAt),
+    profileAlgorithmVersion: Math.max(
+      local.profileAlgorithmVersion,
+      remote.profileAlgorithmVersion,
+      PROFILE_ALGORITHM_VERSION,
+    ),
+  };
+}
+
+function maxIsoOrNull(a: string | null, b: string | null): string | null {
+  if (!a) return b;
+  if (!b) return a;
+  return a >= b ? a : b;
+}
+
+/**
+ * Append-only conflict-safe merge for `learning_events`.
+ * Unions by `eventId`, sorts chronologically ascending, caps at latest 500.
+ */
+export function mergeLearningEvents(
+  localRaw: LearningEventsEnvelope,
+  remoteRaw: LearningEventsEnvelope | null,
+): LearningEventsEnvelope {
+  const local = normalizeLearningEvents(localRaw);
+  if (!remoteRaw) return local;
+  const remote = normalizeLearningEvents(remoteRaw);
+  const byId = new Map<string, LearningEvent>();
+  for (const e of local.events) byId.set(e.eventId, e);
+  for (const e of remote.events) {
+    if (!byId.has(e.eventId)) byId.set(e.eventId, e);
+  }
+  const merged = Array.from(byId.values()).sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+  const capped = merged.length > MAX_LEARNING_EVENTS ? merged.slice(-MAX_LEARNING_EVENTS) : merged;
+  return {
+    schemaVersion: Math.max(local.schemaVersion, remote.schemaVersion, LEARNER_SCHEMA_VERSION),
+    updatedAt: maxIso(local.updatedAt, remote.updatedAt),
+    events: capped,
+  };
+}
+
 export type PreferencesPayload = {
   sidebarCollapsed?: boolean;
   targetGrade?: string | null;

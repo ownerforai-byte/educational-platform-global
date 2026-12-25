@@ -10,6 +10,7 @@ on:
     paths:
       - "content/**"
       - "scripts/validate-content.mjs"
+      - "scripts/audit/content-qa.mjs"
       - "scripts/content-schema-baseline.json"
       - "frontend/lib/content/schema/**"
       - "frontend/tests/lib/content/**"
@@ -19,6 +20,7 @@ on:
     paths:
       - "content/**"
       - "scripts/validate-content.mjs"
+      - "scripts/audit/content-qa.mjs"
       - "scripts/content-schema-baseline.json"
       - "frontend/lib/content/schema/**"
       - "frontend/tests/lib/content/**"
@@ -37,6 +39,8 @@ jobs:
         with:
           node-version: "22"
       - run: node scripts/validate-content.mjs
+      - name: Automated Content QA gate (LaTeX, duplicates, answer keys, baseline ratchet)
+        run: node scripts/audit/content-qa.mjs --max-errors 6
       - name: Strict schema gate (ConceptNoteSchema + baseline ratchet)
         working-directory: frontend
         run: |

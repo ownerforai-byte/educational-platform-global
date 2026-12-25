@@ -224,6 +224,13 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
     }
 
     // No baseVersion: explicit last-write-wins overwrite.
+    let payloadBytes = 0;
+    try {
+      payloadBytes = Buffer.byteLength(JSON.stringify(body.payload), "utf8");
+    } catch {
+      res.status(400).json({ error: "Invalid payload" });
+      return;
+    }
     let currentVersion = 0;
     try {
       const current = await readRow(user.id, namespace);
@@ -241,6 +248,7 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
       );
       if (error) throw error;
       await mirrorToR2(version);
+      console.info(`[user-state] sync ok ns=${namespace} v=${version} bytes=${payloadBytes}`);
       res.json({ ok: true, namespace, version, updatedAt });
     } catch (dbErr) {
       const existingR2 = await loadUserStateFromR2(user.id, namespace).catch(() => null);
@@ -256,6 +264,7 @@ router.put("/:namespace", requireAuth, async (req: Request, res: Response) => {
         userMeta,
       ).catch(() => false);
       if (!savedR2) throw dbErr;
+      console.info(`[user-state] sync r2-fallback ns=${namespace} v=${version} bytes=${payloadBytes}`);
       res.json({ ok: true, namespace, version, updatedAt });
     }
   } catch (err) {

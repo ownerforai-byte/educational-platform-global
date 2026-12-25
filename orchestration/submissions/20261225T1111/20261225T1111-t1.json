@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Kinematics",
+    "topic": "Equations of Motion"
+  },
+  "kind": "mcq",
+  "content": {
+    "question": "A stone is dropped from the top of a tower. It covers a distance of 45 m in the last second of its fall. Assuming $g = 10 \\, \text{m/s}^2$, what is the total height of the tower?",
+    "options": [
+      "100 m",
+      "125 m",
+      "150 m",
+      "200 m"
+    ],
+    "answer": "B",
+    "explanation": "Let the total time of fall be $t$ seconds. The distance covered in the last second ($s_{last}$) is given by $s_{last} = u + \frac{1}{2}a(1)^2$, where $u$ is the velocity at the start of the last second. Since the stone is dropped, $u = g(t-1) = 10(t-1)$. Substituting: $45 = 10(t-1) + 5$. Solving gives $t = 5$ seconds. The total height $H$ is calculated using $H = \frac{1}{2}gt^2 = 0.5 \times 10 \times 5^2 = 125 \\, \text{m}$."
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "glm-free",
+    "generatedAt": "2026-12-25T11:13:02.457Z"
+  },
+  "submissionId": "20261225T1111-t1"
+}

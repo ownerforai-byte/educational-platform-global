@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { isOwnerAccount } from "@/lib/owner";
 import { publicErrorMessage } from "@/lib/errors/app-error";
-import { AlertCircle, ArrowLeft, Bookmark, MessageSquare, Plus, SearchX } from "lucide-react";
+import { AlertCircle, ArrowLeft, Bookmark, LogIn, MessageSquare, Plus, SearchX } from "lucide-react";
 
 export const POLL_MS = 45_000;
 export const MAX_FILES = 4;
@@ -225,10 +225,12 @@ export function CommunityUnavailable() {
 export function FeedEmpty({
   mine,
   kind,
+  signedIn = true,
   onClearFilters,
 }: {
   mine?: boolean;
   kind?: "default" | "mine" | "saved" | "filtered";
+  signedIn?: boolean;
   onClearFilters?: () => void;
 }) {
   const resolvedKind = kind ?? (mine ? "mine" : "default");
@@ -281,10 +283,17 @@ export function FeedEmpty({
           : "Be the first to share a study note or question."}
       </p>
       <div className="pt-1">
-        <Link href="/ai/community/new" className={cn(primaryCta, "min-h-11 px-4 py-2")}>
-          <Plus className="h-4 w-4" aria-hidden />
-          New post
-        </Link>
+        {signedIn ? (
+          <Link href="/ai/community/new" className={cn(primaryCta, "min-h-11 px-4 py-2")}>
+            <Plus className="h-4 w-4" aria-hidden />
+            New post
+          </Link>
+        ) : (
+          <Link href="/login" className={cn(primaryCta, "min-h-11 px-4 py-2")}>
+            <LogIn className="h-4 w-4" aria-hidden />
+            Sign in
+          </Link>
+        )}
       </div>
     </div>
   );

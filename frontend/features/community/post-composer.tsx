@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { SessionUser } from "@/features/auth/types";
@@ -42,7 +42,6 @@ import {
   ghostLink,
   inputClass,
   primaryCta,
-  toolbarBtn,
 } from "@/features/community/community-ui";
 import { cn } from "@/lib/utils";
 import { COMMUNITY_BOT_USERNAME } from "@/lib/community-bot";
@@ -60,7 +59,6 @@ import {
   Loader2,
   Paperclip,
   Pencil,
-  Plus,
   RotateCcw,
   Send,
   Trash2,
@@ -91,6 +89,7 @@ export function PostComposer({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const bodyId = useId();
   const quotePostId = mode === "create" ? searchParams.get("quote")?.trim() || null : null;
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const draftRouteKey = mode === "edit" && initial ? `edit:${initial.id}` : "new";
@@ -346,29 +345,31 @@ export function PostComposer({
     <>
       <form
         noValidate
-        className={cn(composerShell, "space-y-4 p-4 shadow-elev-1 sm:p-5")}
+        className={cn(composerShell, "overflow-hidden space-y-5 p-4 shadow-elev-1 sm:p-6")}
       onSubmit={(event) => {
         event.preventDefault();
         void publish();
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
-        <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            {mode === "edit" ? (
+        {mode === "edit" ? (
+          <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Pencil className="h-4 w-4" aria-hidden />
-            ) : (
-              <Plus className="h-4 w-4" aria-hidden />
-            )}
-          </span>
-          {mode === "edit" ? "Edit post" : "New post"}
-        </h2>
+            </span>
+            Edit post
+          </h2>
+        ) : (
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Post details
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           {!user && !sessionLoading ? (
             <span>Sign in with a verified account to publish.</span>
           ) : draftSavedAt ? (
-            <span className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-xs text-muted-foreground">
               <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
               Draft saved on this device
             </span>
@@ -376,9 +377,11 @@ export function PostComposer({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-[1fr_9rem_9rem]">
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-[13px] font-medium text-muted-foreground">Title</span>
+      <div className="space-y-4">
+        <label className="block min-w-0 text-sm">
+          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Title
+          </span>
           <input
             value={title}
             onChange={(event) => setTitle(event.target.value)}
@@ -386,131 +389,47 @@ export function PostComposer({
             required
             placeholder="Clear question or study note title"
             aria-label="Title"
-            className={cn(inputClass, "min-h-12 py-3")}
+            className={cn(inputClass, "h-11 min-w-0 py-2.5")}
           />
         </label>
 
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-[13px] font-medium text-muted-foreground">Category</span>
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            aria-label="Category"
-            className={cn(inputClass, "min-h-12 py-3")}
-          >
-            {COMMUNITY_CATEGORIES.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label className="block min-w-0 text-sm">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Category
+            </span>
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+              aria-label="Category"
+              className={cn(inputClass, "h-11 min-w-0 py-2")}
+            >
+              {COMMUNITY_CATEGORIES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-[13px] font-medium text-muted-foreground">Type</span>
-          <select
-            value={postKind}
-            onChange={(event) => setPostKind(event.target.value as CommunityPostKind)}
-            aria-label="Post type"
-            className={cn(inputClass, "min-h-12 py-3")}
-          >
-            {COMMUNITY_POST_KINDS.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      {/* Write / Preview tabs + Formatting toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="tablist"
-          aria-label="Editor mode"
-          className="inline-flex min-h-12 items-center rounded-xl border border-border/80 bg-background p-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={editorTab === "write"}
-            onClick={() => setEditorTab("write")}
-            className={cn(
-              "min-h-9 rounded-lg px-3 text-[13px] font-medium transition-colors",
-              editorTab === "write"
-                ? "bg-primary/12 font-semibold text-primary"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            Write
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={editorTab === "preview"}
-            onClick={() => setEditorTab("preview")}
-            className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-colors",
-              editorTab === "preview"
-                ? "bg-primary/12 font-semibold text-primary"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Eye className="h-3.5 w-3.5" aria-hidden />
-            Preview
-          </button>
+          <label className="block min-w-0 text-sm">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Type
+            </span>
+            <select
+              value={postKind}
+              onChange={(event) => setPostKind(event.target.value as CommunityPostKind)}
+              aria-label="Post type"
+              className={cn(inputClass, "h-11 min-w-0 py-2")}
+            >
+              {COMMUNITY_POST_KINDS.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-
-        {editorTab === "write" ? (
-          <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Formatting">
-            <button
-              type="button"
-              className={cn(toolbarBtn, "min-h-12 py-2.5")}
-              aria-label="Bold"
-              onClick={() => insertMarkup("**", "**")}
-            >
-              <Bold className="h-3.5 w-3.5" aria-hidden />
-              Bold
-            </button>
-            <button
-              type="button"
-              className={cn(toolbarBtn, "min-h-12 py-2.5")}
-              aria-label="Italic"
-              onClick={() => insertMarkup("*", "*")}
-            >
-              <Italic className="h-3.5 w-3.5" aria-hidden />
-              Italic
-            </button>
-            <button
-              type="button"
-              className={cn(toolbarBtn, "min-h-12 py-2.5")}
-              aria-label="Heading"
-              onClick={() => insertMarkup("## ")}
-            >
-              <Heading2 className="h-3.5 w-3.5" aria-hidden />
-              Heading
-            </button>
-            <button
-              type="button"
-              className={cn(toolbarBtn, "min-h-12 py-2.5")}
-              aria-label="Bullet list"
-              onClick={() => insertMarkup("- ")}
-            >
-              <List className="h-3.5 w-3.5" aria-hidden />
-              List
-            </button>
-            <button
-              type="button"
-              className={cn(toolbarBtn, "min-h-12 py-2.5", tagged && "bg-primary/12 text-primary")}
-              aria-label="Tag bot"
-              aria-pressed={tagged}
-              onClick={() => (tagged ? tagBot() : openFromAtButton())}
-            >
-              <AtSign className="h-3.5 w-3.5" aria-hidden />
-              Mention
-            </button>
-          </div>
-        ) : null}
       </div>
 
       {quotePreview ? (
@@ -520,43 +439,147 @@ export function PostComposer({
         </div>
       ) : null}
 
-      {editorTab === "write" ? (
-        <label className="relative block text-sm">
-          <span className="mb-1.5 block text-[13px] font-medium text-muted-foreground">Body</span>
-          {mentionPanel}
-          <textarea
-            ref={bodyRef}
-            value={body}
-            onChange={(event) => {
-              setBody(event.target.value);
-              syncFromTextarea();
-            }}
-            onKeyUp={syncFromTextarea}
-            onClick={syncFromTextarea}
-            onBlur={onTextareaBlur}
-            onKeyDown={(event) => {
-              if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-                event.preventDefault();
-                void publish();
-              }
-            }}
-            rows={7}
-            maxLength={20000}
-            required
-            placeholder="Write anything. Type @ to tag Verner AI (@community-bot) for a reply."
-            aria-label="Body"
-            className={cn(inputClass, "min-h-[10rem] resize-y text-base sm:text-sm")}
-          />
+      <div className="space-y-1.5">
+        <label
+          htmlFor={bodyId}
+          className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        >
+          Body
         </label>
-      ) : (
-        <div className="min-h-[10rem] rounded-xl border border-border/80 bg-background p-4">
-          {body.trim() ? (
-            <MarkdownBody text={body} className="text-sm leading-relaxed" />
+
+        <div className="overflow-hidden rounded-xl border border-border bg-background transition-colors focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20">
+          {/* Write / Preview tabs + Formatting toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/30 px-2.5 py-2">
+            <div
+              role="tablist"
+              aria-label="Editor mode"
+              className="inline-flex items-center rounded-lg border border-border/70 bg-background p-0.5"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={editorTab === "write"}
+                onClick={() => setEditorTab("write")}
+                className={cn(
+                  "h-8 rounded-md px-3 text-xs font-semibold transition-colors",
+                  editorTab === "write"
+                    ? "bg-primary/12 text-primary"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                Write
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={editorTab === "preview"}
+                onClick={() => setEditorTab("preview")}
+                className={cn(
+                  "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors",
+                  editorTab === "preview"
+                    ? "bg-primary/12 text-primary"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Eye className="h-3.5 w-3.5" aria-hidden />
+                Preview
+              </button>
+            </div>
+
+            {editorTab === "write" ? (
+              <div className="flex flex-wrap items-center gap-1" role="toolbar" aria-label="Formatting">
+                <button
+                  type="button"
+                  className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Bold"
+                  onClick={() => insertMarkup("**", "**")}
+                >
+                  <Bold className="h-3.5 w-3.5" aria-hidden />
+                  Bold
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Italic"
+                  onClick={() => insertMarkup("*", "*")}
+                >
+                  <Italic className="h-3.5 w-3.5" aria-hidden />
+                  Italic
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Heading"
+                  onClick={() => insertMarkup("## ")}
+                >
+                  <Heading2 className="h-3.5 w-3.5" aria-hidden />
+                  Heading
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Bullet list"
+                  onClick={() => insertMarkup("- ")}
+                >
+                  <List className="h-3.5 w-3.5" aria-hidden />
+                  List
+                </button>
+                <button
+                  type="button"
+                  className={cn(
+                    "inline-flex h-8 items-center gap-1 rounded-md bg-primary/10 px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    tagged && "ring-1 ring-primary/30",
+                  )}
+                  aria-label="Tag bot"
+                  aria-pressed={tagged}
+                  onClick={() => (tagged ? tagBot() : openFromAtButton())}
+                >
+                  <AtSign className="h-3.5 w-3.5" aria-hidden />
+                  Mention
+                </button>
+              </div>
+            ) : null}
+          </div>
+
+          {editorTab === "write" ? (
+            <div className="relative">
+              {mentionPanel}
+              <textarea
+                id={bodyId}
+                ref={bodyRef}
+                value={body}
+                onChange={(event) => {
+                  setBody(event.target.value);
+                  syncFromTextarea();
+                }}
+                onKeyUp={syncFromTextarea}
+                onClick={syncFromTextarea}
+                onBlur={onTextareaBlur}
+                onKeyDown={(event) => {
+                  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                    event.preventDefault();
+                    void publish();
+                  }
+                }}
+                rows={7}
+                maxLength={20000}
+                required
+                placeholder="Write anything. Type @ to tag Verner AI (@community-bot) for a reply."
+                aria-label="Body"
+                className="block min-h-[11rem] w-full resize-y border-0 bg-transparent px-3.5 py-3 text-sm leading-relaxed outline-none placeholder:text-muted-foreground"
+              />
+            </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>
+            <div className="min-h-[11rem] px-3.5 py-3">
+              {body.trim() ? (
+                <MarkdownBody text={body} className="text-sm leading-relaxed" />
+              ) : (
+                <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
 
       <div className="block text-sm">
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted-foreground">
@@ -716,24 +739,10 @@ export function PostComposer({
         </Link>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 pt-2">
-        <button type="submit" disabled={busy || sessionLoading} className={cn(primaryCta, "min-h-12 py-3")}>
-          {busy ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              Publishing…
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden />
-              {mode === "edit" ? "Save changes" : "Publish post"}
-            </>
-          )}
-        </button>
-
+      <div className="flex flex-col-reverse gap-2.5 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-end">
         <button
           type="button"
-          className={cn(chipBtn, "min-h-12 py-2.5 text-foreground")}
+          className={cn(chipBtn, "min-h-11 justify-center py-2 text-foreground")}
           disabled={busy}
           onClick={() => {
             const dirty =
@@ -758,6 +767,20 @@ export function PostComposer({
           }}
         >
           Cancel
+        </button>
+
+        <button type="submit" disabled={busy || sessionLoading} className={cn(primaryCta, "min-h-11 px-6 py-2.5")}>
+          {busy ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              Publishing…
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden />
+              {mode === "edit" ? "Save changes" : "Publish post"}
+            </>
+          )}
         </button>
       </div>
     </form>

@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowUp,
   Loader2,
+  Lock,
+  LogIn,
   Search,
+  UserPlus,
   X,
 } from "lucide-react";
 import {
@@ -18,6 +22,8 @@ import { getSubjectVisual } from "@/lib/ui/subject-visuals";
 import {
   chipBtn,
   inputClass,
+  primaryCta,
+  surfaceCardFlat,
 } from "@/features/community/community-ui";
 import {
   CommunityBackLink,
@@ -126,9 +132,30 @@ export function CommunityFeed({
     onApplySearch(searchInput.trim());
   }
 
-  const hasActiveFilter = Boolean(appliedQuery.trim() || category || postKind || filter !== "latest");
+  const isSignedIn = Boolean(viewerId);
+  const guestFilterLocked = !isSignedIn && filter !== "latest";
+  const hasActiveFilter = Boolean(
+    appliedQuery.trim() || (isSignedIn && (category || postKind)) || filter !== "latest",
+  );
   const heading =
     mode === "mine" ? "My posts" : mode === "saved" ? "Saved posts" : "Community";
+  const guestFilterCopy: Record<
+    Exclude<CommunityFeedFilter, "latest">,
+    { title: string; description: string }
+  > = {
+    unanswered: {
+      title: "Sign in to view unanswered posts",
+      description: "Sign in to browse open questions and help other learners.",
+    },
+    following: {
+      title: "Sign in to view following",
+      description: "Sign in to see posts from classmates and educators you follow.",
+    },
+    solved: {
+      title: "Sign in to view solved posts",
+      description: "Sign in to browse questions with accepted answers.",
+    },
+  };
 
   return (
     <div className="min-w-0 flex-1 space-y-2">
@@ -141,41 +168,43 @@ export function CommunityFeed({
         ) : null}
 
         {/* Compact search bar */}
-        <form
-          className="flex items-center gap-1.5"
-          onSubmit={(event) => {
-            event.preventDefault();
-            flushSearchSubmit();
-          }}
-        >
-          <div className="relative min-w-0 flex-1">
-            <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
-              aria-hidden
-            />
-            <input
-              value={searchInput}
-              onChange={(event) => handleSearchInputChange(event.target.value)}
-              placeholder="Search posts..."
-              aria-label="Search posts"
-              className={cn(inputClass, "h-8 min-h-0 rounded-full py-1 pl-8 pr-7 text-xs")}
-            />
-            {searchInput ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchInput("");
-                  if (debounceRef.current !== null) window.clearTimeout(debounceRef.current);
-                  onApplySearch("");
-                }}
-                aria-label="Clear search"
-                className="absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <X className="h-3 w-3" aria-hidden />
-              </button>
-            ) : null}
-          </div>
-        </form>
+        {isSignedIn || filter === "latest" ? (
+          <form
+            className="flex items-center gap-1.5"
+            onSubmit={(event) => {
+              event.preventDefault();
+              flushSearchSubmit();
+            }}
+          >
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+                aria-hidden
+              />
+              <input
+                value={searchInput}
+                onChange={(event) => handleSearchInputChange(event.target.value)}
+                placeholder="Search posts..."
+                aria-label="Search posts"
+                className={cn(inputClass, "h-8 min-h-0 rounded-full py-1 pl-8 pr-7 text-xs")}
+              />
+              {searchInput ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchInput("");
+                    if (debounceRef.current !== null) window.clearTimeout(debounceRef.current);
+                    onApplySearch("");
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <X className="h-3 w-3" aria-hidden />
+                </button>
+              ) : null}
+            </div>
+          </form>
+        ) : null}
 
         {/* Full-width 4-way segmented control — never overflows on narrow screens */}
         <div
@@ -211,153 +240,192 @@ export function CommunityFeed({
           })}
         </div>
 
-        {/* Single-line horizontally scrollable type chips */}
-        <div
-          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="group"
-          aria-label="Browse by content type"
-        >
-          <button
-            type="button"
-            className={cn(
-              chipBtn,
-              "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
-              !postKind && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
-            )}
-            onClick={() => onSelectPostKind("")}
+        {/* Single-line horizontally scrollable type chips — signed-in only */}
+        {isSignedIn ? (
+          <div
+            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-label="Browse by content type"
           >
-            All types
-          </button>
-          {COMMUNITY_POST_KINDS.map((item) => (
             <button
-              key={item.id}
               type="button"
               className={cn(
                 chipBtn,
                 "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
-                postKind === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+                !postKind && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
               )}
-              onClick={() => onSelectPostKind(item.id)}
+              onClick={() => onSelectPostKind("")}
             >
-              {item.label}
+              All types
             </button>
-          ))}
-        </div>
-
-        {/* Single-line horizontally scrollable category chips */}
-        <div
-          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="group"
-          aria-label="Browse by category"
-        >
-          <button
-            type="button"
-            className={cn(
-              chipBtn,
-              "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
-              !category && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
-            )}
-            onClick={() => onSelectCategory("")}
-          >
-            All
-          </button>
-
-          {COMMUNITY_CATEGORIES.map((item) => {
-            const visual = item.id !== "general" ? getSubjectVisual(item.id) : null;
-            return (
+            {COMMUNITY_POST_KINDS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 className={cn(
                   chipBtn,
                   "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
-                  category === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+                  postKind === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
                 )}
-                onClick={() => onSelectCategory(item.id)}
+                onClick={() => onSelectPostKind(item.id)}
               >
-                {visual ? <span aria-hidden>{visual.glyph}</span> : null}
                 {item.label}
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : null}
+
+        {/* Single-line horizontally scrollable category chips — signed-in only */}
+        {isSignedIn ? (
+          <div
+            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-label="Browse by category"
+          >
+            <button
+              type="button"
+              className={cn(
+                chipBtn,
+                "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+                !category && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+              )}
+              onClick={() => onSelectCategory("")}
+            >
+              All
+            </button>
+
+            {COMMUNITY_CATEGORIES.map((item) => {
+              const visual = item.id !== "general" ? getSubjectVisual(item.id) : null;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={cn(
+                    chipBtn,
+                    "h-6 min-h-0 shrink-0 whitespace-nowrap px-2.5 py-0 text-[11px]",
+                    category === item.id && "border-[#0B6B8A] bg-[#0B6B8A]/10 text-[#0B6B8A]",
+                  )}
+                  onClick={() => onSelectCategory(item.id)}
+                >
+                  {visual ? <span aria-hidden>{visual.glyph}</span> : null}
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </header>
 
-      {/* Non-disruptive arrival banner when background poll discovers newer posts */}
-      {queuedNewCount > 0 ? (
-        <button
-          type="button"
-          onClick={onRevealQueuedPosts}
+      {guestFilterLocked ? (
+        <div
+          data-testid="community-filter-signin"
           className={cn(
-            chipBtn,
-            "min-h-11 w-full justify-center border-primary/35 bg-primary/10 text-sm font-semibold text-primary hover:bg-primary/15",
+            surfaceCardFlat,
+            "flex flex-col items-center gap-3 px-5 py-8 text-center",
           )}
         >
-          <ArrowUp className="h-4 w-4" aria-hidden />
-          Show {queuedNewCount} new {queuedNewCount === 1 ? "post" : "posts"}
-        </button>
-      ) : null}
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B6B8A]/10 text-[#0B6B8A]">
+            <Lock className="h-5 w-5" aria-hidden />
+          </span>
+          <div className="space-y-1">
+            <h2 className="text-base font-bold tracking-tight text-foreground">
+              {guestFilterCopy[filter].title}
+            </h2>
+            <p className="mx-auto max-w-sm text-sm text-muted-foreground">
+              {guestFilterCopy[filter].description}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <Link href="/login" className={cn(primaryCta, "min-h-11 px-5 py-2")}>
+              <LogIn className="h-4 w-4" aria-hidden />
+              Sign in
+            </Link>
+            <Link href="/signup" className={cn(chipBtn, "min-h-11 px-5 py-2 text-foreground")}>
+              <UserPlus className="h-4 w-4" aria-hidden />
+              Create account
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Non-disruptive arrival banner when background poll discovers newer posts */}
+          {queuedNewCount > 0 ? (
+            <button
+              type="button"
+              onClick={onRevealQueuedPosts}
+              className={cn(
+                chipBtn,
+                "min-h-11 w-full justify-center border-primary/35 bg-primary/10 text-sm font-semibold text-primary hover:bg-primary/15",
+              )}
+            >
+              <ArrowUp className="h-4 w-4" aria-hidden />
+              Show {queuedNewCount} new {queuedNewCount === 1 ? "post" : "posts"}
+            </button>
+          ) : null}
 
-      {loading && posts.length === 0 ? <CommunityLoading /> : null}
+          {loading && posts.length === 0 ? <CommunityLoading /> : null}
 
-      {!loading && posts.length === 0 && !error ? (
-        <FeedEmpty
-          kind={
-            hasActiveFilter
-              ? "filtered"
-              : mode === "saved"
-                ? "saved"
-                : mode === "mine"
-                  ? "mine"
-                  : "default"
-          }
-          onClearFilters={hasActiveFilter ? onClearAllFilters : undefined}
-        />
-      ) : null}
-
-      {posts.length > 0 ? (
-        <div className="space-y-2">
-          {posts.map((item, index) => (
-            <FeedPostRow
-              key={item.id}
-              item={item}
-              isLeading={index === 0}
-              viewerId={viewerId}
-              canModerate={canModerate}
-              aiReplyBusy={aiReplyBusyIds.has(item.id)}
-              onLike={onLike}
-              onRepost={onRepost}
-              onQuotePost={onQuotePost}
-              onToggleSave={onToggleSave}
-              onDelete={onDelete}
-              onAssistantReply={onAssistantReply}
-              onPrefetch={onPrefetchPost}
-              onRequireSignIn={onRequireSignIn}
-              {...threadPropsForPost(item.id)}
+          {!loading && posts.length === 0 && !error ? (
+            <FeedEmpty
+              kind={
+                hasActiveFilter
+                  ? "filtered"
+                  : mode === "saved"
+                    ? "saved"
+                    : mode === "mine"
+                      ? "mine"
+                      : "default"
+              }
+              signedIn={isSignedIn}
+              onClearFilters={hasActiveFilter ? onClearAllFilters : undefined}
             />
-          ))}
-        </div>
-      ) : null}
+          ) : null}
 
-      {cursor != null ? (
-        <div className="pt-1">
-          <button
-            type="button"
-            disabled={loadingMore}
-            className={cn(chipBtn, "mx-auto flex min-h-11 w-full justify-center py-2.5 text-sm sm:w-auto sm:px-6")}
-            onClick={onLoadMore}
-          >
-            {loadingMore ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                Loading…
-              </>
-            ) : (
-              "Load more posts"
-            )}
-          </button>
-        </div>
-      ) : null}
+          {posts.length > 0 ? (
+            <div className="space-y-2">
+              {posts.map((item, index) => (
+                <FeedPostRow
+                  key={item.id}
+                  item={item}
+                  isLeading={index === 0}
+                  viewerId={viewerId}
+                  canModerate={canModerate}
+                  aiReplyBusy={aiReplyBusyIds.has(item.id)}
+                  onLike={onLike}
+                  onRepost={onRepost}
+                  onQuotePost={onQuotePost}
+                  onToggleSave={onToggleSave}
+                  onDelete={onDelete}
+                  onAssistantReply={onAssistantReply}
+                  onPrefetch={onPrefetchPost}
+                  onRequireSignIn={onRequireSignIn}
+                  {...threadPropsForPost(item.id)}
+                />
+              ))}
+            </div>
+          ) : null}
+
+          {cursor != null ? (
+            <div className="pt-1">
+              <button
+                type="button"
+                disabled={loadingMore}
+                className={cn(chipBtn, "mx-auto flex min-h-11 w-full justify-center py-2.5 text-sm sm:w-auto sm:px-6")}
+                onClick={onLoadMore}
+              >
+                {loadingMore ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                    Loading…
+                  </>
+                ) : (
+                  "Load more posts"
+                )}
+              </button>
+            </div>
+          ) : null}
+        </>
+      )}
     </div>
   );
 }

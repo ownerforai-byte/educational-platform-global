@@ -44,6 +44,7 @@ import {
   buildDiagramKnowledge,
   formatDiagramKnowledgeBlock,
 } from "../../ai/media/diagram-knowledge";
+import { buildLearnerContextPrompt } from "../../services/learner-context.service.js";
 import { detectRoughInput, ROUGH_REDFLAG_REPLY } from "../../ai/profanity-guard";
 import { buildCitations, formatCitations, type AnswerCitation } from "../../ai/citations";
 import { openSseChannel, streamAnswerToStudent, type SseChannel, type StreamState } from "./stream.controller";
@@ -347,7 +348,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     const upgrade = !studyStream && !isDiagram && !diagramRequest && shouldUpgradeAcademic(lastUser, conversationTail);
     // The end-of-answer graph links are the SAME real files the model draws
     // from, fetched alongside the context so they add no extra wait.
-    const [contextBase, graphLinks, diagramKnowledge] = await Promise.all([
+    const [contextBase, graphLinks, diagramKnowledge, learnerContext] = await Promise.all([
       buildProfessorContext(lastUser, conversationTail, tier),
       diagramRequest || upgrade
         ? fetchDiagramLinks(lastUser)
@@ -367,6 +368,9 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
             chat: (turns) => aiService.ensembleChat(turns),
           })
         : Promise.resolve(null),
+      // Token-budgeted, PII-free learner profile + nearest exam countdown.
+      // Gracefully resolves to null on missing data or timeout.
+      buildLearnerContextPrompt(user.id),
     ]);
     const citations: AnswerCitation[] = diagramRequest || studyStream || upgrade ? buildCitations(lastUser) : [];
     let supplemental = "";
@@ -378,7 +382,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
         setTimeout(() => resolve(""), 1800).unref();
       })]);
     }
-    let baseContext = [contextBase, supplemental].filter(Boolean).join("\n\n");
+    let baseContext = [contextBase, learnerContext ?? "", supplemental].filter(Boolean).join("\n\n");
     // The brief rides BEFORE the final output contract, so rule 0 can name it
     // as the source of truth while the contract still has the last word.
     if (diagramKnowledge) {

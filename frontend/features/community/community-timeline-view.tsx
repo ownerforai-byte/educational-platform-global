@@ -48,58 +48,70 @@ export function CommunityTimelineView() {
     setQueuedNewPosts,
   } = ctx;
 
+  const isSignedIn = Boolean(user);
+
   return (
     <>
       <div className="overflow-hidden rounded-xl bg-[#0B6B8A] text-white shadow-sm">
-        <div className="flex items-center justify-between gap-2 px-3 py-2">
+        <div
+          className={
+            isSignedIn
+              ? "flex items-center justify-between gap-2 px-3 py-2"
+              : "flex items-center justify-between gap-2 px-3.5 py-2.5"
+          }
+        >
           <h1 className="text-base font-bold tracking-tight">Community</h1>
-          <div className="flex items-center gap-0.5">
-            <Link
-              href="/users"
-              aria-label="Find students"
-              title="Find students"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/15"
-            >
-              <Search className="h-4 w-4" aria-hidden />
+          {isSignedIn ? (
+            <div className="flex items-center gap-0.5">
+              <Link
+                href="/users"
+                aria-label="Find students"
+                title="Find students"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/15"
+              >
+                <Search className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                href="/ai/community/chat"
+                aria-label="Lounge chat"
+                title="Lounge chat"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/15"
+              >
+                <MessageSquare className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                href="/ai/community/new"
+                aria-label="New post"
+                title="New post"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0B6B8A] transition hover:bg-white/90"
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          ) : null}
+        </div>
+        {isSignedIn ? (
+          <div className="grid grid-cols-3 text-center text-xs font-bold">
+            <span className="flex flex-col items-center pt-2 text-white">
+              <span className="pb-1.5">Community</span>
+              <span className="h-[3px] w-3/4 rounded-full bg-white" />
+            </span>
+            <Link href="/users" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
+              <span className="inline-flex items-center gap-1 pb-1.5">
+                <Users className="h-3.5 w-3.5" aria-hidden />
+                Friends
+              </span>
+              <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
             </Link>
-            <Link
-              href="/ai/community/chat"
-              aria-label="Lounge chat"
-              title="Lounge chat"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition hover:bg-white/15"
-            >
-              <MessageSquare className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link
-              href="/ai/community/new"
-              aria-label="New post"
-              title="New post"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0B6B8A] transition hover:bg-white/90"
-            >
-              <Plus className="h-4 w-4" aria-hidden />
+            <Link href="/ai/community/chat" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
+              <span className="inline-flex items-center gap-1 pb-1.5">
+                <MessageSquare className="h-3.5 w-3.5" aria-hidden />
+                Chats
+              </span>
+              <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
             </Link>
           </div>
-        </div>
-        <div className="grid grid-cols-3 text-center text-xs font-bold">
-          <span className="flex flex-col items-center pt-2 text-white">
-            <span className="pb-1.5">Community</span>
-            <span className="h-[3px] w-3/4 rounded-full bg-white" />
-          </span>
-          <Link href="/users" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
-            <span className="inline-flex items-center gap-1 pb-1.5">
-              <Users className="h-3.5 w-3.5" aria-hidden />
-              Friends
-            </span>
-            <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
-          </Link>
-          <Link href="/ai/community/chat" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
-            <span className="inline-flex items-center gap-1 pb-1.5">
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden />
-              Chats
-            </span>
-            <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
-          </Link>
-        </div>
+        ) : null}
       </div>
 
       <CommunityErrorAlert error={error} />

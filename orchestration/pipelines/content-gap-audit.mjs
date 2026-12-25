@@ -10,9 +10,10 @@
  * Usage: node orchestration/pipelines/content-gap-audit.mjs [--json out.json]
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("../..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function loadJson(rel) {
   try {

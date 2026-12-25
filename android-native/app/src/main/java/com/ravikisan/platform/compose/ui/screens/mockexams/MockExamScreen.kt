@@ -74,7 +74,11 @@ fun MockExamScreen(
         return
     }
 
-    LaunchedEffect(Unit) { viewModel.init() }
+    val appContext = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.attachContext(appContext)
+        viewModel.init()
+    }
 
     // Countdown interval — stops on submit, exactly like the website effect.
     val hasPaper = state.paper != null

@@ -17,11 +17,13 @@
  * Usage: node orchestration/validation/validate-submission.mjs <file-or-dir> [--out audit.json]
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
-const ROOT = fileURLToPath(new URL("../../", import.meta.url)).replace(/[\\/]$/, "");
+// Repo root resolved from this file's location (works on Windows paths too).
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+
 
 function loadJson(rel) {
   try {

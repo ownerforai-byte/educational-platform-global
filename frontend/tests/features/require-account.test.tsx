@@ -25,7 +25,16 @@ beforeEach(() => {
 });
 
 describe("RequireAccount", () => {
-  it.each(["/class-11-notes", "/periodic-table", "/notice"])(
+  it.each([
+    "/class-11-notes",
+    "/periodic-table",
+    "/notice",
+    "/ai/community/new",
+    "/ai/community/chat",
+    "/ai/community/me",
+    "/ai/community/notifications",
+    "/ai/community/posts/post-1/edit",
+  ])(
     "locks %s for a signed-out visitor",
     (route) => {
       pathname.value = route;
@@ -51,7 +60,7 @@ describe("RequireAccount", () => {
     expect(screen.queryByTestId("account-lock")).toBeNull();
   });
 
-  it.each(["/home", "/plans", "/onboarding", "/ai/community"])(
+  it.each(["/home", "/plans", "/onboarding", "/ai/community", "/ai/community/posts/post-1"])(
     "keeps %s public",
     (route) => {
       pathname.value = route;

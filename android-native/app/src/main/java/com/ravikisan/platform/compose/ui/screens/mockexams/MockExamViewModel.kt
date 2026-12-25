@@ -1,8 +1,14 @@
 package com.ravikisan.platform.compose.ui.screens.mockexams
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.core.contract.LearningEventDto
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
+import com.ravikisan.platform.compose.data.repository.LearnerIntelligenceRepository
+import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankStore
+import com.ravikisan.platform.compose.ui.screens.practicehistory.StoredMistakeItem
+import java.time.Instant
 import com.ravikisan.platform.compose.core.logic.AssembleOptions
 import com.ravikisan.platform.compose.core.logic.EntranceQuestion
 import com.ravikisan.platform.compose.core.logic.GoalSubject
@@ -105,6 +111,12 @@ class MockExamViewModel @Inject constructor(
 
     private var pool: List<EntranceQuestion> = emptyList()
     private var bank: SubjectPyqBank? = null
+    private var appContext: Context? = null
+    private var emittedSeed: Int? = null
+
+    fun attachContext(context: Context) {
+        appContext = context.applicationContext
+    }
 
     /** Load the subject options and settle on the goal-first pick. */
     fun init() {
@@ -228,16 +240,93 @@ class MockExamViewModel @Inject constructor(
     fun tick() {
         val state = _state.value
         if (state.paper == null || state.submitted) return
-        _state.value = if (state.secondsLeft <= 1) {
-            state.copy(secondsLeft = 0, submitted = true)
+        if (state.secondsLeft <= 1) {
+            _state.value = state.copy(secondsLeft = 0, submitted = true)
+            emitMockEvents(state)
         } else {
-            state.copy(secondsLeft = state.secondsLeft - 1)
+            _state.value = state.copy(secondsLeft = state.secondsLeft - 1)
         }
     }
 
     fun submit() {
-        if (_state.value.paper == null) return
-        _state.value = _state.value.copy(submitted = true)
+        val state = _state.value
+        if (state.paper == null || state.submitted) return
+        _state.value = state.copy(submitted = true)
+        emitMockEvents(state)
+    }
+
+    private fun emitMockEvents(state: MockExamUiState) {
+        val ctx = appContext ?: return
+        val paper = state.paper ?: return
+        if (emittedSeed == paper.seed) return
+        emittedSeed = paper.seed
+        val subjectName = state.subjects.firstOrNull { it.key == state.subjectKey }?.subjectName
+            ?: state.subjectKey.ifBlank { "General" }
+        val nowIso = Instant.now().toString()
+        val mistakes = mutableListOf<StoredMistakeItem>()
+        LearnerIntelligenceRepository.loadLocal(ctx)
+        paper.objective.forEach { item ->
+            val picked = state.answers[item.id] ?: return@forEach
+            val isCorrect = picked == item.answer
+            val correctLabel = "${'A' + item.answer}. ${item.options.getOrElse(item.answer) { "" }}"
+            val chosenLabel = "${'A' + picked}. ${item.options.getOrElse(picked) { "" }}"
+            if (!isCorrect) {
+                mistakes.add(
+                    StoredMistakeItem(
+                        id = MistakeBankStore.mistakeIdFor(item.q),
+                        prompt = item.q,
+                        options = item.options,
+                        chosen = chosenLabel,
+                        correctAnswer = correctLabel,
+                        explanation = item.why,
+                        subject = subjectName,
+                        source = "Mock Exam",
+                        topic = item.exam?.takeIf { it.isNotBlank() } ?: subjectName,
+                        errorType = "conceptual",
+                    ),
+                )
+            }
+            LearnerIntelligenceRepository.recordEvent(
+                context = ctx,
+                uid = null,
+                event = LearningEventDto(
+                    eventId = "evt_mock_${paper.seed}_${item.id}",
+                    eventType = if (isCorrect) "question_correct" else "question_wrong",
+                    questionId = item.id,
+                    subject = subjectName,
+                    topic = item.exam?.takeIf { it.isNotBlank() } ?: subjectName,
+                    source = "mock_exam",
+                    errorType = if (isCorrect) null else "conceptual",
+                    timestamp = nowIso,
+                ),
+                autoSrsCandidate = if (isCorrect) null else LearnerIntelligenceRepository.AutoSrsCandidate(
+                    questionId = item.id,
+                    subject = subjectName,
+                    topic = item.exam?.takeIf { it.isNotBlank() } ?: subjectName,
+                    front = item.q,
+                    back = buildString {
+                        append(correctLabel)
+                        if (item.why.isNotBlank()) append("\n\n${item.why}")
+                    },
+                    errorType = "conceptual",
+                ),
+            )
+        }
+        if (mistakes.isNotEmpty()) {
+            MistakeBankStore.recordMistakes(ctx, null, mistakes)
+        }
+        LearnerIntelligenceRepository.recordEvent(
+            context = ctx,
+            uid = null,
+            event = LearningEventDto(
+                eventId = "evt_mock_done_${paper.seed}",
+                eventType = "exam_completed",
+                subject = subjectName,
+                topic = subjectName,
+                source = "mock_exam",
+                timestamp = nowIso,
+            ),
+        )
     }
 
     private fun paperActiveLocked(): Boolean =

@@ -15,7 +15,7 @@ type Group = { id: string; label: string; parent?: Tab; roots: string[] };
 // A descendant inherits the nearest parent, including the separate Community feed under /ai.
 const groups: Group[] = [
   { id: "planning", label: "Plan & progress", parent: "/home", roots: [
-    "/home", "/dashboard", "/onboarding", "/goals", "/planner", "/schedule", "/exam-countdown",
+    "/home", "/dashboard", "/onboarding", "/goals", "/planner", "/study-plan", "/schedule", "/exam-countdown",
     "/progress", "/analytics", "/report-card", "/streaks", "/achievements", "/certificates", "/leaderboard",
   ] },
   { id: "curriculum", label: "Curriculum", parent: "/subjects", roots: [

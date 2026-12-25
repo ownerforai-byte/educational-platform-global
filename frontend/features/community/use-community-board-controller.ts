@@ -102,6 +102,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
   const [category, setCategory] = useState("");
   const [postKind, setPostKind] = useState<CommunityPostKind | "">("");
   const [filter, setFilter] = useState<CommunityFeedFilter>("latest");
+  const effectiveCategory = user ? category : "";
+  const effectivePostKind: CommunityPostKind | "" = user ? postKind : "";
 
   // The sign-in overlay (owner 2026-11-27): a signed-out viewer who taps
   // like / comment / save / share / create gets a native-app modal —
@@ -343,6 +345,15 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
       setError("Sign in to see saved posts.");
       return;
     }
+    if (view === "feed" && listMode === "feed" && !user && filter !== "latest") {
+      if (sessionLoading) return;
+      setLoading(false);
+      setPosts([]);
+      setCursor(null);
+      setQueuedNewPosts([]);
+      setError(null);
+      return;
+    }
 
     const seq = ++listRequestSeqRef.current;
     listAbortRef.current?.abort();
@@ -352,8 +363,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
     const currentSavedIds = savedIdsKey ? savedIdsKey.split(",") : [];
     const cacheKey = feedListCacheKey(user?.id, listMode, {
       q: appliedQuery,
-      category,
-      kind: postKind,
+      category: effectiveCategory,
+      kind: effectivePostKind,
       filter,
       idsKey: listMode === "saved" ? "server-saved" : "",
     });
@@ -372,8 +383,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
 
     fetchFeedPage({
       q: appliedQuery,
-      category,
-      kind: postKind,
+      category: effectiveCategory,
+      kind: effectivePostKind,
       filter,
       mode: listMode,
       ids: currentSavedIds,
@@ -403,8 +414,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
     view,
     listMode,
     appliedQuery,
-    category,
-    postKind,
+    effectiveCategory,
+    effectivePostKind,
     filter,
     savedIdsKey,
     user,
@@ -529,10 +540,11 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
       if (commentComposerOpen || expandedPostId) return;
 
       if ((view === "feed" || (view === "mine" && user)) && listMode !== "saved" && listMode !== "trending") {
+        if (view === "feed" && !user && filter !== "latest") return;
         fetchFeedPage({
           q: appliedQuery,
-          category,
-          kind: postKind,
+          category: effectiveCategory,
+          kind: effectivePostKind,
           filter,
           mode: listMode,
           ids: [],
@@ -581,8 +593,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
     view,
     listMode,
     appliedQuery,
-    category,
-    postKind,
+    effectiveCategory,
+    effectivePostKind,
     filter,
     id,
     user,
@@ -1070,8 +1082,8 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
     const currentSavedIds = savedIdsKey ? savedIdsKey.split(",") : [];
     fetchFeedPage({
       q: appliedQuery,
-      category,
-      kind: postKind,
+      category: effectiveCategory,
+      kind: effectivePostKind,
       filter,
       mode: listMode,
       ids: currentSavedIds,
@@ -1087,7 +1099,7 @@ export function useCommunityBoardController(view: BoardView, id?: string) {
       })
       .catch((err) => setError(messageOf(err)))
       .finally(() => setLoadingMore(false));
-  }, [appliedQuery, category, postKind, cursor, fetchFeedPage, filter, listMode, loadingMore, savedIdsKey]);
+  }, [appliedQuery, effectiveCategory, effectivePostKind, cursor, fetchFeedPage, filter, listMode, loadingMore, savedIdsKey]);
 
   const handleLoadMorePerson = useCallback(() => {
     if (!id || personCursor == null || loadingMore) return;

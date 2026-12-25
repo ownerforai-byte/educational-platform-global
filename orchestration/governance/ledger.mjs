@@ -12,9 +12,10 @@
  *   node orchestration/governance/ledger.mjs list [state]
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("../..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1").replace(/\/$/, "");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LEDGER_DIR = join(ROOT, "orchestration/audit");
 const LEDGER = join(LEDGER_DIR, "ledger.jsonl");
 

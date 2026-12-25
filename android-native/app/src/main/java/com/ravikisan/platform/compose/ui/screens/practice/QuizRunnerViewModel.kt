@@ -5,7 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.MobileQuizQuestion
 import android.content.Context
+import com.ravikisan.platform.compose.core.contract.LearningEventDto
 import com.ravikisan.platform.compose.data.analytics.StudyActivityTracker
+import com.ravikisan.platform.compose.data.repository.LearnerIntelligenceRepository
 import com.ravikisan.platform.compose.ui.screens.practicehistory.MistakeBankStore
 import com.ravikisan.platform.compose.ui.screens.practicehistory.StoredMistakeItem
 import com.ravikisan.platform.compose.data.repository.PracticeHistoryRecorder
@@ -358,6 +360,54 @@ class QuizRunnerViewModel @Inject constructor(
                 )
             }
             MistakeBankStore.recordMistakes(ctx, null, wrong)
+            // Unified Learner Intelligence events + Auto-SRS bridge (deduped by questionId, cap 10)
+            val nowIso = Instant.ofEpochMilli(completedAt).toString()
+            val subjectName = attempt.subjectLabel.ifBlank { "General" }
+            LearnerIntelligenceRepository.loadLocal(ctx, null)
+            _questions.value.forEach { q ->
+                val picked = answers[q.id] ?: return@forEach
+                val isCorrect = picked == q.answerIndex
+                LearnerIntelligenceRepository.recordEvent(
+                    context = ctx,
+                    uid = null,
+                    event = LearningEventDto(
+                        eventId = "evt_quiz_${attempt.id}_${q.id}",
+                        eventType = if (isCorrect) "question_correct" else "question_wrong",
+                        questionId = q.id,
+                        subject = subjectName,
+                        topic = q.unitId.takeIf { it.isNotBlank() } ?: subjectName,
+                        source = "interactive_quiz",
+                        errorType = if (isCorrect) null else "conceptual",
+                        timestamp = nowIso,
+                    ),
+                    autoSrsCandidate = if (isCorrect) null else LearnerIntelligenceRepository.AutoSrsCandidate(
+                        questionId = q.id,
+                        subject = subjectName,
+                        topic = q.unitId.takeIf { it.isNotBlank() } ?: subjectName,
+                        front = q.stem,
+                        back = buildString {
+                            append(optionLabel(q, q.answerIndex))
+                            if (!q.explanation.isNullOrBlank()) {
+                                append("\n\n")
+                                append(q.explanation)
+                            }
+                        },
+                        errorType = "conceptual",
+                    ),
+                )
+            }
+            LearnerIntelligenceRepository.recordEvent(
+                context = ctx,
+                uid = null,
+                event = LearningEventDto(
+                    eventId = "evt_quiz_done_${attempt.id}",
+                    eventType = "quiz_completed",
+                    subject = subjectName,
+                    topic = subjectName,
+                    source = "interactive_quiz",
+                    timestamp = nowIso,
+                ),
+            )
         }
         scope.launch {
             runCatching { historyRecorder.record(attempt, quizQuestions) }

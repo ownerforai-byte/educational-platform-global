@@ -383,6 +383,7 @@ fun HomeScreen(
                       item(key = "exam-countdown") {
                           com.ravikisan.platform.compose.ui.components.home.HomeExamCountdownSection(
                               readinessPercent = state.summary?.percent ?: 0,
+                              onOpenStudyPlan = { open(com.ravikisan.platform.compose.navigation.Routes.STUDY_PLAN) },
                           )
                       }
                       item { StudyTools(currentAccess, open) }

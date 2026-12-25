@@ -18,6 +18,15 @@ import {
   type ActivityStoreData,
   type DailyActivityRecord,
 } from "@/lib/firebase/activity-tracker";
+import {
+  readExamCountdowns,
+  readLearnerProfile,
+  syncAllLearnerState,
+} from "@/lib/learner/learning-events";
+import {
+  applyForgettingCurveDecay,
+  computeExamReadiness,
+} from "@/lib/learner/mastery-engine";
 import { useJourney } from "./use-journey";
 
 function isoDate(d: Date): string {
@@ -35,6 +44,15 @@ export function AnalyticsView() {
   const { entries } = useJourney();
   const [rows, setRows] = useState<QuizHistoryRow[]>([]);
   const [activity, setActivity] = useState<ActivityStoreData>({ days: {}, longestSessionMin: 0 });
+  const [profile, setProfile] = useState(() => readLearnerProfile());
+  const [countdowns, setCountdowns] = useState(() => readExamCountdowns());
+
+  useEffect(() => {
+    void syncAllLearnerState().then(() => {
+      setProfile(readLearnerProfile());
+      setCountdowns(readExamCountdowns());
+    });
+  }, []);
 
   useEffect(() => {
     const unsub = subscribeWebActivity(user?.id, setActivity);
@@ -323,6 +341,116 @@ export function AnalyticsView() {
           </div>
         </div>
       </section>
+
+      {/* 4. Demonstrated Learning & Mastery (distinct from app activity above) */}
+      {(() => {
+        const readiness = computeExamReadiness(profile, countdowns);
+        const topics = Object.values(profile.masteryByTopic).map((m) => ({
+          ...m,
+          effective: applyForgettingCurveDecay(m.mastery, m.lastRevisedAt),
+        }));
+        const bySubject = new Map<string, number[]>();
+        for (const t of topics) {
+          const list = bySubject.get(t.subject) ?? [];
+          list.push(t.effective);
+          bySubject.set(t.subject, list);
+        }
+        const subjects = Array.from(bySubject.entries())
+          .map(([subject, vals]) => ({
+            subject,
+            avg: Math.round(vals.reduce((a, b) => a + b, 0) / vals.length),
+          }))
+          .sort((a, b) => a.avg - b.avg);
+        const weakChapters = topics
+          .filter((t) => t.effective < 70)
+          .sort((a, b) => a.effective - b.effective)
+          .slice(0, 5);
+        const tax = profile.errorTaxonomy;
+        const taxTotal = Math.max(
+          1,
+          tax.conceptual + tax.formula + tax.calculation + tax.time,
+        );
+        return (
+          <section className="rn-card-elevated rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2 font-bold text-base">
+                  <BarChart3 className="h-5 w-5 text-[#095873]" />
+                  Demonstrated Mastery
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Quiz accuracy, SRS retention &amp; forgetting-curve adjusted mastery (separate
+                  from time spent).
+                </p>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-extrabold text-[#095873]">{readiness.score}%</div>
+                <div className="text-[10px] text-muted-foreground">Exam readiness</div>
+              </div>
+            </div>
+
+            {subjects.length > 0 && (
+              <div className="space-y-2">
+                <div className="text-xs font-bold text-foreground">Subject Mastery</div>
+                {subjects.map((s) => (
+                  <div key={s.subject} className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium">{s.subject}</span>
+                      <span className="font-bold text-[#095873]">{s.avg}%</span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className={`h-full rounded-full ${
+                          s.avg >= 75
+                            ? "bg-emerald-600"
+                            : s.avg >= 50
+                              ? "bg-amber-500"
+                              : "bg-red-500"
+                        }`}
+                        style={{ width: `${s.avg}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {weakChapters.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-xs font-bold text-foreground">Chapter Weaknesses</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {weakChapters.map((c) => (
+                    <span
+                      key={`${c.subject}-${c.topic}`}
+                      className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700"
+                    >
+                      {c.topic} · {c.effective}%
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              {(
+                [
+                  ["Conceptual", tax.conceptual],
+                  ["Formula", tax.formula],
+                  ["Calculation", tax.calculation],
+                  ["Time", tax.time],
+                ] as const
+              ).map(([label, count]) => (
+                <div key={label} className="rounded-xl border bg-slate-50 p-2.5 text-center">
+                  <div className="text-sm font-extrabold text-[#095873]">{count}</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {label} ({Math.round((count / taxTotal) * 100)}%)
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

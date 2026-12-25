@@ -1,0 +1,55 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Kinematics",
+    "topic": "Equations of Motion"
+  },
+  "kind": "mcq",
+  "content": {
+    "questions": [
+      {
+        "id": 1,
+        "question": "A car accelerates uniformly from 10 m/s to 20 m/s in 5 seconds. What is the distance covered?",
+        "options": [
+          "50 m",
+          "75 m",
+          "100 m",
+          "125 m"
+        ],
+        "answer": 1,
+        "explanation": "First, find acceleration using $v = u + at$. $20 = 10 + 5a \\Rightarrow a = 2 m/s^2$. Then use $s = ut + \frac{1}{2}at^2$. $s = 10(5) + 0.5(2)(25) = 50 + 25 = 75 m$."
+      },
+      {
+        "id": 2,
+        "question": "Which equation of motion relates velocity, acceleration, and displacement without involving time?",
+        "options": [
+          "v = u + at",
+          "s = ut + 1/2 at^2",
+          "v^2 = u^2 + 2as",
+          "s = (u+v)t/2"
+        ],
+        "answer": 2,
+        "explanation": "The third equation of motion, $v^2 = u^2 + 2as$, is derived by eliminating time ($t$) from the first two equations."
+      },
+      {
+        "id": 3,
+        "question": "A ball is thrown vertically upwards. At the highest point of its motion, what is the acceleration of the ball?",
+        "options": [
+          "Zero",
+          "g (acceleration due to gravity)",
+          "2g",
+          "Depends on mass"
+        ],
+        "answer": 1,
+        "explanation": "At the highest point, the velocity becomes zero momentarily, but the acceleration remains constant and equal to the acceleration due to gravity ($g$) acting downwards."
+      }
+    ]
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "glm-free",
+    "generatedAt": "2026-12-25T11:15:01.227Z"
+  },
+  "submissionId": "20261225T1113-t1"
+}

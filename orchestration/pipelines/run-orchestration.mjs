@@ -18,12 +18,15 @@
  * Env: ORCH_BATCH_SIZE, ORCH_TASK, ORCH_MAX_TOKENS, ORCH_TIMEOUT.
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chat, discoverModels } from "../providers/provider-adapter.mjs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chat, chatWithFailover, discoverModels } from "../providers/provider-adapter.mjs";
 
-const ROOT = fileURLToPath(new URL("../../../", import.meta.url)).replace(/[\\/]$/, "");
+// Resolve from this file's own location so the repo root is correct on
+// Windows too (URL.pathname mangles drive letters and C:/ prefixes).
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, "..", "..");
 const RUN_ID = new Date().toISOString().replace(/[-:]/g, "").slice(0, 13);
 const SUB_DIR = join(ROOT, "orchestration/submissions", RUN_ID);
 const BATCH_CAP = 10;
@@ -84,7 +87,7 @@ async function assignTasks(tasks) {
         {
           role: "system",
           content:
-            "You are the SubQ supervisor for an educational content pipeline. For each task, reply with ONE line: TASK_ID WORKER_ID. Workers: glm-free, nvidia-free, subq-worker. No prose.",
+            "You are the SubQ supervisor for an educational content pipeline. For each task, reply with ONE line: TASK_ID WORKER_ID. Workers: glm-free, sybil-flint, sybil-gpt-oss, nvidia-free, subq-worker. Prefer glm-free / sybil-flint for bulk generation and sybil-gpt-oss for reasoning-heavy tasks. No prose.",
         },
         { role: "user", content: tasks.map((t) => `${t.id}: ${t.scope} — ${t.reason}`).join("\n") },
       ],
@@ -109,13 +112,14 @@ async function generateSubmission(task) {
     task.type === "explicit"
       ? `Generate NEB Grade 11/12 educational content for: ${task.reason}. Reply with strict JSON matching the submission schema: {"scope":{"class":"class-11|class-12","subject":"...","unit":"...","topic":"..."},"kind":"note|mcq|practice|explanation","content":{...},"meta":{"difficulty":"easy|medium|hard"}}. Content must be accurate, syllabus-aligned, and include explanations.`
       : `Generate one NEB syllabus-aligned educational item (note or MCQ set with answers and explanations) for ${task.scope}: ${task.reason}. Reply with strict JSON: {"scope":{"class":"class-11|class-12","subject":"...","unit":"...","topic":"..."},"kind":"note|mcq|practice|explanation","content":{...},"meta":{"difficulty":"easy|medium|hard"}}.`;
-  const text = await chat({
+  const { text, agent: usedAgent } = await chatWithFailover({
     agent: task.suggestedWorker && config.agents[task.suggestedWorker] ? task.suggestedWorker : "glm-free",
     messages: [
       { role: "system", content: "You are an educational content worker. Output strict JSON only." },
       { role: "user", content: prompt },
     ],
     maxTokens,
+    onFallback: (id, lastErr) => log(`  failover -> ${id} (previous: ${lastErr})`),
   });
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error("worker returned no JSON");
@@ -131,7 +135,7 @@ async function generateSubmission(task) {
   }
   sub.submissionId = task.id;
   sub.meta = sub.meta || {};
-  sub.meta.generatedBy = task.suggestedWorker;
+  sub.meta.generatedBy = usedAgent;
   sub.meta.generatedAt = new Date().toISOString();
   // Workers capitalize subjects freely; normalize to the registry ids.
   if (sub.scope?.subject) sub.scope.subject = sub.scope.subject.toLowerCase();

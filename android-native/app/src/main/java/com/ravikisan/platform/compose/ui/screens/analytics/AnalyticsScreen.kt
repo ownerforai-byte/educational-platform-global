@@ -55,10 +55,13 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.core.logic.LearnerIntelligenceEngine
 import com.ravikisan.platform.compose.core.logic.ProgressEntryLite
 import com.ravikisan.platform.compose.core.logic.QuizRowLite
 import com.ravikisan.platform.compose.data.analytics.LiveAnalyticsSnapshot
 import com.ravikisan.platform.compose.data.analytics.StudyActivityTracker
+import com.ravikisan.platform.compose.data.repository.LearnerIntelligenceRepository
 import com.ravikisan.platform.compose.data.repository.ProgressRepository
 import com.ravikisan.platform.compose.data.repository.toQuizRowLite
 import com.ravikisan.platform.compose.data.session.SessionStore
@@ -234,6 +237,75 @@ fun AnalyticsScreen(
             // 3. Learning Overview
             item {
                 LearningOverviewCard(snap)
+            }
+            // 4. Demonstrated Mastery, Readiness & Error Taxonomy
+            item {
+                val learnerProfile by LearnerIntelligenceRepository.profile.collectAsStateWithLifecycle()
+                val learnerCountdowns by LearnerIntelligenceRepository.countdowns.collectAsStateWithLifecycle()
+                val readiness = LearnerIntelligenceEngine.computeExamReadiness(learnerProfile, learnerCountdowns)
+                val tax = learnerProfile.errorTaxonomy
+                val taxTotal = (tax.conceptual + tax.formula + tax.calculation + tax.time).coerceAtLeast(1)
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, CardBorder),
+                    shadowElevation = 2.dp,
+                ) {
+                    Column(
+                        modifier = Modifier.padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Demonstrated Mastery", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text("Accuracy, SRS retention & decay (separate from time spent)", fontSize = 11.sp, color = Color(0xFF64748B))
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text("${readiness.score}%", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = TealDeep)
+                                Text("Readiness", fontSize = 10.sp, color = Color(0xFF64748B))
+                            }
+                        }
+                        if (learnerProfile.weakTopics.isNotEmpty()) {
+                            Text(
+                                "Weak topics: ${learnerProfile.weakTopics.take(4).joinToString(", ")}",
+                                fontSize = 12.sp,
+                                color = RedAccent,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            listOf(
+                                "Concept" to tax.conceptual,
+                                "Formula" to tax.formula,
+                                "Calc" to tax.calculation,
+                                "Time" to tax.time,
+                            ).forEach { (label, count) ->
+                                Surface(
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = Color(0xFFF8FAFC),
+                                    border = BorderStroke(1.dp, CardBorder),
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(8.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
+                                        Text("$count", fontWeight = FontWeight.ExtraBold, color = TealDeep, fontSize = 14.sp)
+                                        Text("$label ${(count * 100 / taxTotal)}%", fontSize = 9.5.sp, color = Color(0xFF64748B), maxLines = 1)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

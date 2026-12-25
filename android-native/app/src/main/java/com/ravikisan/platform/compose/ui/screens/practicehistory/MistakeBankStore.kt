@@ -44,6 +44,7 @@ data class StoredMistakeItem(
     val subject: String = "General",
     val source: String = "Quiz",
     val topic: String = "",
+    val errorType: String = "conceptual",
     val streak: Int = 0,
     val createdAt: String = "",
     val updatedAt: String = "",
@@ -107,6 +108,7 @@ object MistakeBankStore {
                             subject = (m["subject"] as? String)?.ifBlank { "General" } ?: "General",
                             source = (m["source"] as? String)?.ifBlank { "Quiz" } ?: "Quiz",
                             topic = (m["topic"] as? String).orEmpty(),
+                            errorType = (m["errorType"] as? String)?.ifBlank { "conceptual" } ?: "conceptual",
                             streak = (m["streak"] as? Number)?.toInt() ?: 0,
                             createdAt = (m["createdAt"] as? String).orEmpty(),
                             updatedAt = (m["updatedAt"] as? String).orEmpty(),
@@ -187,6 +189,7 @@ object MistakeBankStore {
                     "subject" to item.subject,
                     "source" to item.source,
                     "topic" to item.topic,
+                    "errorType" to item.errorType,
                     "streak" to item.streak,
                     "createdAt" to item.createdAt,
                     "updatedAt" to item.updatedAt,
@@ -232,6 +235,7 @@ object MistakeBankStore {
                         put("subject", item.subject)
                         put("source", item.source)
                         put("topic", item.topic)
+                        put("errorType", item.errorType)
                         put("streak", item.streak)
                         put("createdAt", item.createdAt)
                         put("updatedAt", item.updatedAt)
@@ -267,6 +271,7 @@ object MistakeBankStore {
                     subject = (o["subject"] as? JsonPrimitive)?.contentOrNull ?: "General",
                     source = (o["source"] as? JsonPrimitive)?.contentOrNull ?: "Quiz",
                     topic = (o["topic"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
+                    errorType = (o["errorType"] as? JsonPrimitive)?.contentOrNull?.ifBlank { "conceptual" } ?: "conceptual",
                     streak = (o["streak"] as? JsonPrimitive)?.intOrNull ?: 0,
                     createdAt = (o["createdAt"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
                     updatedAt = (o["updatedAt"] as? JsonPrimitive)?.contentOrNull.orEmpty(),

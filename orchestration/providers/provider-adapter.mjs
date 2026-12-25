@@ -38,6 +38,13 @@ export const PROVIDERS = {
     baseUrlEnv: "ZAI_BASE_URL",
     keyEnv: "ZAI_API_KEY",
   },
+  // Sybil hub: OpenAI-compatible gateway with 100+ open-weight models.
+  // Same key style (Bearer), no forced temperature quirk observed.
+  sybil: {
+    defaultBase: "https://api.hub.sybil.com/v1",
+    baseUrlEnv: "SYBIL_BASE_URL",
+    keyEnv: "SYBIL_API_KEY",
+  },
 };
 
 const RETRY_LIMIT = 2;
@@ -121,4 +128,26 @@ export async function chat({ agent, messages, temperature = 0.2, maxTokens = 400
     }
   }
   throw new Error(`LLM request failed for ${agent} after ${RETRY_LIMIT + 1} attempts: ${lastError}`);
+}
+
+/**
+ * Chat with automatic failover: try the requested agent, then every other
+ * registered agent in order until one returns content. Bounded by
+ * ORCH_MAX_ATTEMPTS (default: all agents). Returns { text, agent }.
+ */
+export async function chatWithFailover({ agent, messages, temperature = 0.2, maxTokens = 4000, timeoutMs, onFallback }) {
+  const registry = JSON.parse(readFileSync(fileURLToPath(new URL("../config/agents.json", import.meta.url)), "utf8"));
+  const order = [agent, ...Object.keys(registry.agents).filter((id) => id !== agent)];
+  const cap = parseInt(process.env.ORCH_MAX_ATTEMPTS || String(order.length), 10);
+  const errors = [];
+  for (const id of order.slice(0, Math.max(1, cap))) {
+    try {
+      const text = await chat({ agent: id, messages, temperature, maxTokens, timeoutMs });
+      if (id !== agent && onFallback) onFallback(id, errors.at(-1));
+      return { text, agent: id };
+    } catch (e) {
+      errors.push(`${id}: ${e.message.slice(0, 160)}`);
+    }
+  }
+  throw new Error(`all ${Math.min(cap, order.length)} agent(s) failed: ${errors.join(" | ")}`);
 }

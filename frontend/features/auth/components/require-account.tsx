@@ -12,8 +12,24 @@ const PUBLIC_PATHS = ["/home", "/plans", "/onboarding", "/ai/community"] as cons
 // /exams/ioe/mathematics, …) stay behind the account gate.
 const PUBLIC_EXACT_PATHS = ["/exams", "/exams/cee", "/exams/ioe"] as const;
 
+const PROTECTED_COMMUNITY_PATHS = [
+  "/ai/community/new",
+  "/ai/community/me",
+  "/ai/community/notifications",
+  "/ai/community/chat",
+  "/ai/community/done",
+] as const;
+
+function isProtectedSubpath(path: string): boolean {
+  if (PROTECTED_COMMUNITY_PATHS.some((p) => path === p || path.startsWith(`${p}/`))) {
+    return true;
+  }
+  return /^\/ai\/community\/posts\/[^/]+\/edit$/.test(path);
+}
+
 function isPublicPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (isProtectedSubpath(path)) return false;
   if ((PUBLIC_EXACT_PATHS as readonly string[]).includes(path)) return true;
   return PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 }

@@ -93,9 +93,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.core.contract.ExamCountdownRecord
+import com.ravikisan.platform.compose.core.contract.StudyPlanRecord
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.repository.AiStreamChunk
+import com.ravikisan.platform.compose.data.repository.LearnerIntelligenceRepository
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -169,18 +172,58 @@ object ExamCountdownStore {
         val next = _items.value + item
         _items.value = next
         persist(context, next)
+        val nowIso = Instant.now().toString()
+        LearnerIntelligenceRepository.loadLocal(context)
+        LearnerIntelligenceRepository.upsertCountdown(
+            context,
+            null,
+            ExamCountdownRecord(
+                id = item.id,
+                title = item.name,
+                subject = item.subject,
+                examType = "board",
+                calendar = if (item.bsDateLabel.isNotBlank() && item.bsDateLabel != item.adIsoDate) "BS" else "AD",
+                examDate = item.bsDateLabel.ifBlank { item.adIsoDate },
+                examDateAD = item.adIsoDate,
+                colorHex = item.colorHex,
+                isActive = true,
+                createdAt = nowIso,
+                updatedAt = nowIso,
+            ),
+        )
     }
 
     fun update(context: Context, item: ExamCountdownItem) {
         val next = _items.value.map { if (it.id == item.id) item else it }
         _items.value = next
         persist(context, next)
+        val nowIso = Instant.now().toString()
+        LearnerIntelligenceRepository.loadLocal(context)
+        LearnerIntelligenceRepository.upsertCountdown(
+            context,
+            null,
+            ExamCountdownRecord(
+                id = item.id,
+                title = item.name,
+                subject = item.subject,
+                examType = "board",
+                calendar = if (item.bsDateLabel.isNotBlank() && item.bsDateLabel != item.adIsoDate) "BS" else "AD",
+                examDate = item.bsDateLabel.ifBlank { item.adIsoDate },
+                examDateAD = item.adIsoDate,
+                colorHex = item.colorHex,
+                isActive = true,
+                createdAt = nowIso,
+                updatedAt = nowIso,
+            ),
+        )
     }
 
     fun remove(context: Context, id: String) {
         val next = _items.value.filterNot { it.id == id }
         _items.value = next
         persist(context, next)
+        LearnerIntelligenceRepository.loadLocal(context)
+        LearnerIntelligenceRepository.removeCountdown(context, null, id)
     }
 
     private fun persist(context: Context, list: List<ExamCountdownItem>) {
@@ -242,6 +285,21 @@ object StudyPlanStore {
             )
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, arr.toString()).apply()
+        val nowIso = Instant.now().toString()
+        LearnerIntelligenceRepository.loadLocal(context)
+        LearnerIntelligenceRepository.upsertPlan(
+            context,
+            null,
+            StudyPlanRecord(
+                id = plan.id,
+                title = plan.title,
+                targetExam = plan.examName,
+                markdown = plan.markdown,
+                createdAt = if (plan.createdAt > 0L) Instant.ofEpochMilli(plan.createdAt).toString() else nowIso,
+                updatedAt = nowIso,
+                status = "active",
+            ),
+        )
     }
 }
 
@@ -440,6 +498,7 @@ private val TIME_OPTIONS = listOf("5:00 AM", "6:00 AM", "7:00 AM", "4:00 PM", "5
 fun HomeExamCountdownSection(
     readinessPercent: Int,
     modifier: Modifier = Modifier,
+    onOpenStudyPlan: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -556,7 +615,7 @@ fun HomeExamCountdownSection(
         if (savedPlans.isNotEmpty()) {
             val latest = savedPlans.first()
             Surface(
-                onClick = { viewingPlan = latest },
+                onClick = { onOpenStudyPlan?.invoke() ?: run { viewingPlan = latest } },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 color = Color.White,

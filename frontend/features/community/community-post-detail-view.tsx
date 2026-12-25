@@ -34,6 +34,7 @@ import { CommentList } from "@/features/community/comment-list";
 import { CommentComposer } from "@/features/community/comment-composer";
 import { PostComposer } from "@/features/community/post-composer";
 import { MarkdownBody } from "@/features/community/markdown-body";
+import { GuestSignInNote } from "@/features/auth/components/guest-signin-note";
 import { useCommunityBoard } from "@/features/community/community-board-context";
 import {
   CommunityBackLink,
@@ -105,16 +106,29 @@ export function CommunityPostDetailView() {
   return (
     <>
       {view === "new" ? (
-        <>
-          <header className="space-y-3">
-            <CommunityBackLink href="/ai/community" label="Back to feed" />
-            <h1 className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight">
-              <Plus className="h-6 w-6 text-primary" aria-hidden />
-              New post
-            </h1>
-          </header>
-          <PostComposer user={user} sessionLoading={sessionLoading} mode="create" redirectOnSuccess />
-        </>
+        sessionLoading ? (
+          <CommunityLoading />
+        ) : !user ? (
+          <GuestSignInNote variant="embedded" />
+        ) : (
+          <>
+            <header className="space-y-3">
+              <CommunityBackLink href="/ai/community" label="Back to feed" />
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Plus className="h-5 w-5" aria-hidden />
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <h1 className="font-display text-2xl font-bold tracking-tight">New post</h1>
+                  <p className="text-sm text-muted-foreground">
+                    Share a question, study note, or tag @community-bot for help.
+                  </p>
+                </div>
+              </div>
+            </header>
+            <PostComposer user={user} sessionLoading={sessionLoading} mode="create" redirectOnSuccess />
+          </>
+        )
       ) : null}
 
       <CommunityErrorAlert error={error} />

@@ -74,6 +74,7 @@ import com.ravikisan.platform.compose.ui.screens.journal.JournalScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.GoalsScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.OnboardingScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.PlannerScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.StudyPlanHubScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.ScheduleScreen
 import com.ravikisan.platform.compose.ui.screens.srs.SrsScreen
 import com.ravikisan.platform.compose.ui.screens.mynotes.MyNotesScreen
@@ -178,6 +179,7 @@ object Routes {
     const val DASHBOARD = "dashboard"
     const val ONBOARDING = "onboarding"
     const val PLANNER = "planner"
+    const val STUDY_PLAN = "study-plan"
     const val SRS = "srs"
     const val MOCK_EXAMS = "mock-exams"
     const val ANALYTICS = "analytics"
@@ -468,6 +470,7 @@ object WebParity {
         "/journal" to Routes.JOURNAL,
         // Wave 1 â€” study tools, personal stores, readers & curriculum family
         "/planner" to Routes.PLANNER,
+        "/study-plan" to Routes.STUDY_PLAN,
         "/srs" to Routes.SRS,
         "/my-notes" to Routes.MY_NOTES,
         "/downloads" to Routes.DOWNLOADS,
@@ -2016,6 +2019,25 @@ fun RnNavHost() {
             }
 
             // â”€â”€ Wave 1 promotions (study tools, personal stores, readers, curriculum) â”€â”€
+            composable(
+                route = Routes.STUDY_PLAN,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/study-plan" }),
+            ) {
+                StudyPlanHubScreen(
+                    onBack = navigateBack,
+                    onNavigateRoute = { route ->
+                        val target = when (route) {
+                            "srs" -> Routes.SRS
+                            "formulas" -> "formulas"
+                            "mock-exams" -> Routes.MOCK_EXAMS
+                            "practice" -> Routes.PRACTICE
+                            "ai-tools" -> Routes.AI_TUTOR
+                            else -> Routes.HOME
+                        }
+                        navController.navigateSafely(target)
+                    },
+                )
+            }
             composable(
                 route = Routes.PLANNER,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/planner" }),

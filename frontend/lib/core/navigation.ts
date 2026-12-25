@@ -191,6 +191,7 @@ const primaryItems: NavItem[] = [
   { href: "/dashboard",     label: "Dashboard",          icon: LayoutDashboard, minLevel: "member" },
   { href: "/onboarding",    label: "Set Study Goals",    icon: Rocket,        minLevel: "guest" },
   { href: "/planner",       label: "Weekly Planner",     icon: Calendar,      minLevel: "plus"    },
+  { href: "/study-plan",    label: "Study Plan",         icon: Target,        minLevel: "member"  },
   { href: "/srs",           label: "Spaced Repetition",  icon: Layers,        minLevel: "plus"    },
   { href: "/mock-exams",    label: "Mock Exams",         icon: Timer,         minLevel: "pro"     },
   { href: "/analytics",     label: "Analytics",          icon: LineChart,     minLevel: "pro" },

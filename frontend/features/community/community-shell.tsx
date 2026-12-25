@@ -12,6 +12,7 @@ interface CommunityShellProps {
   variant?: CommunityShellVariant;
   active?: CommunityNavKey;
   savedCount?: number;
+  signedIn?: boolean;
   children: ReactNode;
   className?: string;
 }
@@ -21,6 +22,7 @@ export function CommunityShell({
   variant = "timeline",
   active,
   savedCount = 0,
+  signedIn = true,
   children,
   className,
 }: CommunityShellProps) {
@@ -30,6 +32,14 @@ export function CommunityShell({
   if (isFocus) {
     return (
       <div className={cn("mx-auto w-full max-w-[800px] space-y-5 px-4 py-6 sm:px-6", className)}>
+        {children}
+      </div>
+    );
+  }
+
+  if (!signedIn) {
+    return (
+      <div className={cn("mx-auto w-full max-w-[760px] space-y-2 px-3 py-3 sm:px-4", className)}>
         {children}
       </div>
     );

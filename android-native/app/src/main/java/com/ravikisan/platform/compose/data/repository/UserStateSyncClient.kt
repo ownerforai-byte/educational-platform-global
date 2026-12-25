@@ -94,6 +94,27 @@ object UserStateSyncClient {
         }
     }
 
+    suspend fun pullJsonObject(
+        api: RnApi?,
+        session: SessionStore,
+        namespace: String,
+    ): Pair<kotlinx.serialization.json.JsonObject?, Int?> {
+        if (api == null) return null to null
+        val auth = authHeader(session) ?: return null to null
+        return try {
+            val res = api.getUserState(namespace = namespace, authorization = auth)
+            if (!res.isSuccessful) return null to null
+            val body = res.body() ?: return null to null
+            val payload = body.data?.payload ?: body.payload
+            val version = body.data?.version ?: body.version
+            (payload as? kotlinx.serialization.json.JsonObject) to version
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null to null
+        }
+    }
+
     suspend fun pullArray(
         api: RnApi?,
         session: SessionStore,

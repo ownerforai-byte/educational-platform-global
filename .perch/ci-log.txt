@@ -1,0 +1,328 @@
+﻿orchestrate	Set up job	﻿2026-12-25T11:01:56.5483154Z Current runner version: '2.338.2'
+orchestrate	Set up job	2026-12-25T11:01:56.5504567Z ##[group]Runner Image Provisioner
+orchestrate	Set up job	2026-12-25T11:01:56.5505398Z Hosted Compute Agent
+orchestrate	Set up job	2026-12-25T11:01:56.5506076Z Version: 20261207.648
+orchestrate	Set up job	2026-12-25T11:01:56.5506668Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+orchestrate	Set up job	2026-12-25T11:01:56.5507397Z Build Date: 2026-12-07T12:11:09Z
+orchestrate	Set up job	2026-12-25T11:01:56.5508025Z Worker ID: {52ed5a2d-82eb-4149-9959-786d3c98c8ae}
+orchestrate	Set up job	2026-12-25T11:01:56.5508752Z Region: centralus
+orchestrate	Set up job	2026-12-25T11:01:56.5509347Z Cloud: Azure
+orchestrate	Set up job	2026-12-25T11:01:56.5510142Z ##[endgroup]
+orchestrate	Set up job	2026-12-25T11:01:56.5511480Z ##[group]Operating System
+orchestrate	Set up job	2026-12-25T11:01:56.5512076Z Ubuntu
+orchestrate	Set up job	2026-12-25T11:01:56.5512625Z 26.04.1
+orchestrate	Set up job	2026-12-25T11:01:56.5513137Z LTS
+orchestrate	Set up job	2026-12-25T11:01:56.5513994Z ##[endgroup]
+orchestrate	Set up job	2026-12-25T11:01:56.5514522Z ##[group]Runner Image
+orchestrate	Set up job	2026-12-25T11:01:56.5515153Z Image: ubuntu-26.04
+orchestrate	Set up job	2026-12-25T11:01:56.5515682Z Version: 20261214.36.1
+orchestrate	Set up job	2026-12-25T11:01:56.5516654Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+orchestrate	Set up job	2026-12-25T11:01:56.5518157Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+orchestrate	Set up job	2026-12-25T11:01:56.5519047Z ##[endgroup]
+orchestrate	Set up job	2026-12-25T11:01:56.5520377Z ##[group]GITHUB_TOKEN Permissions
+orchestrate	Set up job	2026-12-25T11:01:56.5522536Z Contents: write
+orchestrate	Set up job	2026-12-25T11:01:56.5523167Z Metadata: read
+orchestrate	Set up job	2026-12-25T11:01:56.5523820Z PullRequests: write
+orchestrate	Set up job	2026-12-25T11:01:56.5524357Z ##[endgroup]
+orchestrate	Set up job	2026-12-25T11:01:56.5526204Z Secret source: Actions
+orchestrate	Set up job	2026-12-25T11:01:56.5527073Z Cache mode: write
+orchestrate	Set up job	2026-12-25T11:01:56.5527726Z Prepare workflow directory
+orchestrate	Set up job	2026-12-25T11:01:56.6001393Z Prepare all required actions
+orchestrate	Set up job	2026-12-25T11:01:56.6082603Z Getting action download info
+orchestrate	Set up job	2026-12-25T11:01:56.9325731Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+orchestrate	Set up job	2026-12-25T11:01:57.1077293Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+orchestrate	Set up job	2026-12-25T11:01:57.2867077Z Complete job name: orchestrate
+orchestrate	Run actions/checkout@v4	﻿2026-12-25T11:01:57.3551154Z ##[group]Run actions/checkout@v4
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3552257Z with:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3552918Z   repository: ownerforai-byte/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3556639Z   token: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3557146Z   ssh-strict: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3557724Z   ssh-user: git
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3558269Z   persist-credentials: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3558865Z   clean: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3559407Z   sparse-checkout-cone-mode: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3560282Z   fetch-depth: 1
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3560871Z   fetch-tags: false
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3561729Z   show-progress: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3562290Z   lfs: false
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3562820Z   submodules: false
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3563351Z   set-safe-directory: true
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3564005Z   allow-unsafe-pr-checkout: false
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3564818Z env:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3565463Z   SUBQ_BASE_URL: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3566126Z   SUBQ_API_KEY: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3566725Z   SUBQ_MODEL: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3567402Z   NVIDIA_BASE_URL: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3568326Z   NVIDIA_API_KEY: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3568942Z   NVIDIA_MODEL: ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3569500Z   ZAI_BASE_URL: 
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3570336Z   ZAI_API_KEY: 
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3570910Z   ZAI_MODEL: 
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3571412Z   ORCH_BATCH_SIZE: 1
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3571996Z   ORCH_TASK: 
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.3572495Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4479338Z Syncing repository: ownerforai-byte/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4481961Z ##[group]Getting Git version info
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4482961Z Working directory is '/home/runner/work/educational-platform-global/educational-platform-global'
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4484270Z [command]/usr/bin/git version
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4520758Z git version 2.56.1
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4540106Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4555237Z Temporarily overriding HOME='/home/runner/work/_temp/b1508799-a952-4bf6-8ce0-01e6851b5c41' before making global git config changes
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4557929Z Adding repository directory to the temporary git global config as a safe directory
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4562061Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/educational-platform-global/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4611980Z Deleting the contents of '/home/runner/work/educational-platform-global/educational-platform-global'
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4616864Z ##[group]Initializing the repository
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4620151Z [command]/usr/bin/git init /home/runner/work/educational-platform-global/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4697432Z hint: Using 'master' as the name for the initial branch. This default branch name
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4699027Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4700584Z hint: to use in all of your new repositories, which will suppress this warning,
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4702025Z hint: call:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4702638Z hint:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4703500Z hint: 	git config --global init.defaultBranch <name>
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4704400Z hint:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4705327Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4706568Z hint: 'development'. The just-created branch can be renamed via this command:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4707642Z hint:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4708269Z hint: 	git branch -m <name>
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4709011Z hint:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4710114Z hint: Disable this message with "git config set advice.defaultBranchName false"
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4711832Z Initialized empty Git repository in /home/runner/work/educational-platform-global/educational-platform-global/.git/
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4714939Z [command]/usr/bin/git remote add origin https://github.com/ownerforai-byte/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4774752Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4777919Z ##[group]Disabling automatic garbage collection
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4780616Z [command]/usr/bin/git config --local gc.auto 0
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4800262Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4801873Z ##[group]Setting up auth
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4818677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.4865061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5218291Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5250982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5503739Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5531693Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5743593Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5779061Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5780406Z ##[group]Fetching the repository
+orchestrate	Run actions/checkout@v4	2026-12-25T11:01:57.5791712Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +62732400112211879a07f643f38dad705fc7d343:refs/remotes/origin/main
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6863687Z From https://github.com/ownerforai-byte/educational-platform-global
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6866591Z  * [new ref]           62732400112211879a07f643f38dad705fc7d343 -> origin/main
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6871142Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6872928Z ##[group]Determining the checkout info
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6874980Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6886430Z [command]/usr/bin/git sparse-checkout disable
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6934891Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6964553Z ##[group]Checking out the ref
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:02.6967199Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.7232374Z Updating files:  30% (7188/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.7559540Z Updating files:  31% (7203/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.7863814Z Updating files:  32% (7435/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.8142449Z Updating files:  33% (7668/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.8523754Z Updating files:  34% (7900/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.8778767Z Updating files:  35% (8132/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.9076759Z Updating files:  36% (8365/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.9397514Z Updating files:  37% (8597/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.9576975Z Updating files:  38% (8829/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.9746754Z Updating files:  39% (9062/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:03.9896146Z Updating files:  40% (9294/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0029907Z Updating files:  41% (9526/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0116165Z Updating files:  42% (9759/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0255388Z Updating files:  43% (9991/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0411298Z Updating files:  44% (10223/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0506810Z Updating files:  45% (10456/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0626936Z Updating files:  46% (10688/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0716852Z Updating files:  47% (10920/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0805319Z Updating files:  48% (11153/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.0890553Z Updating files:  49% (11385/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.1070062Z Updating files:  50% (11617/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.1893974Z Updating files:  51% (11850/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2006052Z Updating files:  52% (12082/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2186100Z Updating files:  53% (12315/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2302420Z Updating files:  54% (12547/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2410504Z Updating files:  55% (12779/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2491859Z Updating files:  56% (13012/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2565854Z Updating files:  57% (13244/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2628106Z Updating files:  58% (13476/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2739088Z Updating files:  59% (13709/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.2919974Z Updating files:  60% (13941/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3081795Z Updating files:  61% (14173/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3261382Z Updating files:  62% (14406/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3424618Z Updating files:  63% (14638/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3592908Z Updating files:  64% (14870/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3753505Z Updating files:  65% (15103/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.3890019Z Updating files:  66% (15335/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4025475Z Updating files:  67% (15567/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4155387Z Updating files:  68% (15800/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4257154Z Updating files:  69% (16032/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4399571Z Updating files:  70% (16264/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4663408Z Updating files:  71% (16497/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4758968Z Updating files:  72% (16729/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4877762Z Updating files:  73% (16961/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.4983860Z Updating files:  74% (17194/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5092579Z Updating files:  75% (17426/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5221677Z Updating files:  76% (17658/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5295757Z Updating files:  77% (17891/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5363735Z Updating files:  78% (18123/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5425365Z Updating files:  79% (18355/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5487891Z Updating files:  80% (18588/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5551521Z Updating files:  81% (18820/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5638834Z Updating files:  82% (19052/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.5780367Z Updating files:  83% (19285/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.7211733Z Updating files:  84% (19517/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.7294560Z Updating files:  84% (19643/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.7488317Z Updating files:  85% (19749/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.7593296Z Updating files:  86% (19982/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:04.9923830Z Updating files:  87% (20214/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.0311071Z Updating files:  88% (20446/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.0570583Z Updating files:  89% (20679/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.0860515Z Updating files:  90% (20911/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.1152652Z Updating files:  91% (21143/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.2193372Z Updating files:  92% (21376/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.3265284Z Updating files:  93% (21608/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.3491215Z Updating files:  94% (21840/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.3577057Z Updating files:  95% (22073/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.3837282Z Updating files:  96% (22305/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.4197354Z Updating files:  97% (22537/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.4503735Z Updating files:  98% (22770/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.4873951Z Updating files:  99% (23002/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.4874628Z Updating files: 100% (23234/23234)
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.4875421Z Updating files: 100% (23234/23234), done.
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.5127016Z Switched to a new branch 'main'
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.5131527Z branch 'main' set up to track 'origin/main'.
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.5187041Z ##[endgroup]
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.5230893Z [command]/usr/bin/git log -1 --format=%H
+orchestrate	Run actions/checkout@v4	2026-12-25T11:02:05.5252688Z 62732400112211879a07f643f38dad705fc7d343
+orchestrate	Run actions/setup-node@v4	﻿2026-12-25T11:02:05.5481571Z ##[group]Run actions/setup-node@v4
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5481983Z with:
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5482320Z   node-version: 22
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5482641Z   always-auth: false
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5482998Z   check-latest: false
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5485249Z   token: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5485549Z env:
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5485914Z   SUBQ_BASE_URL: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5486361Z   SUBQ_API_KEY: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5486706Z   SUBQ_MODEL: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5487147Z   NVIDIA_BASE_URL: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5487626Z   NVIDIA_API_KEY: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5488024Z   NVIDIA_MODEL: ***
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5488353Z   ZAI_BASE_URL: 
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5488669Z   ZAI_API_KEY: 
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5489009Z   ZAI_MODEL: 
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5489292Z   ORCH_BATCH_SIZE: 1
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5489667Z   ORCH_TASK: 
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.5490249Z ##[endgroup]
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.6788236Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.6792198Z (node:2115) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.6793178Z (Use `node --trace-deprecation ...` to show where the warning was created)
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:05.6794519Z ##[group]Environment details
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:06.0088906Z node: v22.24.0
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:06.0089559Z npm: 10.9.9
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:06.0090054Z yarn: 1.22.22
+orchestrate	Run actions/setup-node@v4	2026-12-25T11:02:06.0091327Z ##[endgroup]
+orchestrate	Deterministic gap audit -> task list	﻿2026-12-25T11:02:06.0201126Z ##[group]Run node orchestration/pipelines/content-gap-audit.mjs --json .perch/gap-report.json
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0202009Z ^[[36;1mnode orchestration/pipelines/content-gap-audit.mjs --json .perch/gap-report.json^[[0m
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0234777Z shell: /usr/bin/bash -e {0}
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0235248Z env:
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0235806Z   SUBQ_BASE_URL: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0236205Z   SUBQ_API_KEY: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0236590Z   SUBQ_MODEL: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0236986Z   NVIDIA_BASE_URL: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0237530Z   NVIDIA_API_KEY: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0237954Z   NVIDIA_MODEL: ***
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0238248Z   ZAI_BASE_URL: 
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0238613Z   ZAI_API_KEY: 
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0238935Z   ZAI_MODEL: 
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0239278Z   ORCH_BATCH_SIZE: 1
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0239573Z   ORCH_TASK: 
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.0240141Z ##[endgroup]
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.5908107Z wrote .perch/gap-report.json
+orchestrate	Deterministic gap audit -> task list	2026-12-25T11:02:06.5909111Z scopes: 12 · gaps: 0
+orchestrate	Run supervisor + workers	﻿2026-12-25T11:02:06.6096533Z ##[group]Run node orchestration/pipelines/run-orchestration.mjs
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6097097Z ^[[36;1mnode orchestration/pipelines/run-orchestration.mjs^[[0m
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6121030Z shell: /usr/bin/bash -e {0}
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6121458Z env:
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6121996Z   SUBQ_BASE_URL: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6122395Z   SUBQ_API_KEY: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6122728Z   SUBQ_MODEL: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6123119Z   NVIDIA_BASE_URL: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6123590Z   NVIDIA_API_KEY: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6123960Z   NVIDIA_MODEL: ***
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6124241Z   ZAI_BASE_URL: 
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6124721Z   ZAI_API_KEY: 
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6125062Z   ZAI_MODEL: 
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6125369Z   ORCH_BATCH_SIZE: 1
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6125669Z   ORCH_TASK: 
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6125972Z ##[endgroup]
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.6473565Z [orchestration 20261225T1102] 1 task(s) queued (batch cap 10)
+orchestrate	Run supervisor + workers	2026-12-25T11:02:06.8272552Z [orchestration 20261225T1102] NVIDIA free models available: 33
+orchestrate	Run supervisor + workers	2026-12-25T11:02:07.6532369Z [orchestration 20261225T1102] task 20261225T1102-t1 -> worker subq-worker
+orchestrate	Run supervisor + workers	2026-12-25T11:02:12.9697390Z [orchestration 20261225T1102] 1/1 submissions generated into /home/runner/work/educational-platform-global/orchestration/submissions/20261225T1102
+orchestrate	Governance gate self-test (always)	﻿2026-12-25T11:02:12.9784280Z ##[group]Run node orchestration/tests/governance-gate.test.mjs
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9784853Z ^[[36;1mnode orchestration/tests/governance-gate.test.mjs^[[0m
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9807652Z shell: /usr/bin/bash -e {0}
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9808034Z env:
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9808752Z   SUBQ_BASE_URL: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9809243Z   SUBQ_API_KEY: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9809537Z   SUBQ_MODEL: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9810134Z   NVIDIA_BASE_URL: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9810610Z   NVIDIA_API_KEY: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9811044Z   NVIDIA_MODEL: ***
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9811364Z   ZAI_BASE_URL: 
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9811676Z   ZAI_API_KEY: 
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9812007Z   ZAI_MODEL: 
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9812326Z   ORCH_BATCH_SIZE: 1
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9812679Z   ORCH_TASK: 
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:12.9812949Z ##[endgroup]
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.0702217Z PASS worker cannot approve its own submission
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.1550059Z PASS non-supervisor cannot approve at all
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.2458842Z PASS supervisor approval of worker work requires attestation
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.3597661Z PASS rejected submission cannot advance without reset
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.3880493Z PASS invalid state rejected
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.3881380Z 
+orchestrate	Governance gate self-test (always)	2026-12-25T11:02:13.3881897Z all governance gate checks passed
+orchestrate	Commit submissions and run report	﻿2026-12-25T11:02:13.3947706Z ##[group]Run git config user.name "content-orchestration-bot"
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3948323Z ^[[36;1mgit config user.name "content-orchestration-bot"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3948828Z ^[[36;1mgit config user.email "content-orchestration-bot@users.noreply.github.com"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3949478Z ^[[36;1m# Submissions are JSON-only; never stage the ledger (machine-local audit log).^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3950316Z ^[[36;1mgit add orchestration/submissions orchestration/documentation 2>/dev/null || true^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3950977Z ^[[36;1mgit diff --cached --quiet && { echo "Nothing to commit."; exit 0; }^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3951457Z ^[[36;1mBRANCH="content-run/$(date -u +%Y%m%d-%H%M%S)"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3951900Z ^[[36;1mgit checkout -b "$BRANCH"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3952352Z ^[[36;1mgit commit -m "content-orchestration: $(date -u +%Y-%m-%d_%H:%M:%S) ${GITHUB_SHA:0:7}"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3952792Z ^[[36;1mgit push origin "$BRANCH"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3953209Z ^[[36;1mgh pr create --title "Content run ${GITHUB_SHA:0:7}" \^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3953895Z ^[[36;1m  --body "Automated content orchestration run. Submissions await supervisor review; nothing is merged automatically." \^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3954461Z ^[[36;1m  --base main --head "$BRANCH"^[[0m
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3976812Z shell: /usr/bin/bash -e {0}
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3977225Z env:
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3977746Z   SUBQ_BASE_URL: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3978153Z   SUBQ_API_KEY: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3978609Z   SUBQ_MODEL: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3978997Z   NVIDIA_BASE_URL: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3979515Z   NVIDIA_API_KEY: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3980123Z   NVIDIA_MODEL: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3980450Z   ZAI_BASE_URL: 
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3980776Z   ZAI_API_KEY: 
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3981072Z   ZAI_MODEL: 
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3981435Z   ORCH_BATCH_SIZE: 1
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3981717Z   ORCH_TASK: 
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3983946Z   GH_TOKEN: ***
+orchestrate	Commit submissions and run report	2026-12-25T11:02:13.3984258Z ##[endgroup]
+orchestrate	Commit submissions and run report	2026-12-25T11:02:14.3347012Z Nothing to commit.
+orchestrate	Post Run actions/setup-node@v4	﻿2026-12-25T11:02:14.3465836Z Post job cleanup.
+orchestrate	Post Run actions/setup-node@v4	2026-12-25T11:02:14.4602432Z (node:2328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+orchestrate	Post Run actions/setup-node@v4	2026-12-25T11:02:14.4603376Z (Use `node --trace-deprecation ...` to show where the warning was created)
+orchestrate	Post Run actions/checkout@v4	﻿2026-12-25T11:02:14.4804726Z Post job cleanup.
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5738091Z [command]/usr/bin/git version
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5772350Z git version 2.56.1
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5819001Z Temporarily overriding HOME='/home/runner/work/_temp/2f44aa54-b9d8-42f7-a205-a33f0742e967' before making global git config changes
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5820679Z Adding repository directory to the temporary git global config as a safe directory
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5826754Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/educational-platform-global/educational-platform-global
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5864602Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.5903357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6190267Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6210872Z http.https://github.com/.extraheader
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6227639Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6254097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6554236Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+orchestrate	Post Run actions/checkout@v4	2026-12-25T11:02:14.6586738Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+orchestrate	Complete job	﻿2026-12-25T11:02:14.6961879Z Cleaning up orphan processes
+orchestrate	Complete job	2026-12-25T11:02:14.7276604Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
