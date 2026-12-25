@@ -1,0 +1,82 @@
+{
+  "scope": {
+    "class": "class-11",
+    "subject": "physics",
+    "unit": "Mechanics",
+    "topic": "Projectile Motion (Projectile fired at an angle and horizontal projectile)"
+  },
+  "kind": "mcq",
+  "content": {
+    "type": "mcq_set",
+    "title": "Projectile Motion: NEB Class 11 Physics",
+    "instructions": "Choose the best option for each question. Take g = 10 m/s^2 where required. Answers and explanations are given after each question.",
+    "questions": [
+      {
+        "id": 1,
+        "question": "At the highest point of the path of a projectile fired at an angle θ with speed u, which statement is correct?",
+        "options": {
+          "A": "Both velocity and acceleration are zero",
+          "B": "Velocity is zero but acceleration is g downwards",
+          "C": "Velocity is horizontal with magnitude u cosθ and acceleration is g downwards",
+          "D": "Velocity is vertical and acceleration is zero"
+        },
+        "answer": "C",
+        "explanation": "The vertical component of velocity becomes zero at the highest point, but the horizontal component u cosθ is unchanged because there is no horizontal acceleration (air resistance neglected). The only acceleration is g, directed vertically downwards, even at the highest point."
+      },
+      {
+        "id": 2,
+        "question": "A ball is projected with a speed of 20 m/s at 30° above the horizontal. What is its time of flight? (g = 10 m/s^2)",
+        "options": {
+          "A": "1 s",
+          "B": "2 s",
+          "C": "3.46 s",
+          "D": "4 s"
+        },
+        "answer": "B",
+        "explanation": "Time of flight T = 2u sinθ / g = (2 × 20 × sin30°) / 10 = (2 × 20 × 0.5) / 10 = 2 s."
+      },
+      {
+        "id": 3,
+        "question": "For a projectile launched and landing on the same horizontal level, the range is maximum when the angle of projection is:",
+        "options": {
+          "A": "30°",
+          "B": "45°",
+          "C": "60°",
+          "D": "90°"
+        },
+        "answer": "B",
+        "explanation": "Range R = u^2 sin2θ / g. For fixed u, R is maximum when sin2θ = 1, i.e. 2θ = 90°, so θ = 45°."
+      },
+      {
+        "id": 4,
+        "question": "Two projectiles are fired with the same speed at 30° and 60° to the horizontal from level ground. Which quantity is the same for both?",
+        "options": {
+          "A": "Maximum height",
+          "B": "Time of flight",
+          "C": "Horizontal range",
+          "D": "Vertical component of velocity at launch"
+        },
+        "answer": "C",
+        "explanation": "Range R = u^2 sin2θ / g. Since sin(2 × 30°) = sin60° and sin(2 × 60°) = sin120° = sin60°, the ranges are equal. Maximum height (u^2 sin^2θ / 2g), time of flight (2u sinθ / g) and the vertical launch velocity (u sinθ) are all larger for 60°."
+      },
+      {
+        "id": 5,
+        "question": "A stone is thrown horizontally with a speed of 10 m/s from the top of a cliff 20 m high. How far from the foot of the cliff does it land? (g = 10 m/s^2)",
+        "options": {
+          "A": "10 m",
+          "B": "20 m",
+          "C": "30 m",
+          "D": "40 m"
+        },
+        "answer": "B",
+        "explanation": "Vertical motion is independent of the horizontal velocity: h = ½gt^2, so t = √(2h/g) = √(2 × 20 / 10) = 2 s. Horizontal distance = u × t = 10 × 2 = 20 m."
+      }
+    ]
+  },
+  "meta": {
+    "difficulty": "medium",
+    "generatedBy": "subq-supervisor",
+    "generatedAt": "2026-12-25T12:07:52.346Z"
+  },
+  "submissionId": "20261225T1207-t1"
+}
