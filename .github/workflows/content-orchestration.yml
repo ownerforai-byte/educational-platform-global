@@ -86,7 +86,8 @@ jobs:
           git config user.name "content-orchestration-bot"
           git config user.email "content-orchestration-bot@users.noreply.github.com"
           # Submissions are JSON-only; never stage the ledger (machine-local audit log).
-          git add orchestration/submissions orchestration/documentation 2>/dev/null || true
+          # -f: submission dirs are otherwise ignored by the repo's content rules.
+          git add -f orchestration/submissions orchestration/documentation 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
           BRANCH="content-run/$(date -u +%Y%m%d-%H%M%S)"
           git checkout -b "$BRANCH"
