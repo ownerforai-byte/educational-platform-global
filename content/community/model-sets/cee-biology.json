@@ -222,5 +222,60 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T05:04:47Z"
+  },
+  {
+    "question": "An enzyme is assayed in the presence of a fixed concentration of a molecule that structurally resembles the substrate and binds reversibly to the enzyme's active site. Which change in the kinetic parameters of the reaction best describes this type of inhibition?\n\nA) Apparent Km increases while Vmax remains unchanged\nB) Apparent Km decreases while Vmax remains unchanged\nC) Apparent Km remains unchanged while Vmax decreases\nD) Both apparent Km and Vmax decrease equally",
+    "answer": "A) Apparent Km increases while Vmax remains unchanged",
+    "explanation": "First, the molecule described is a competitive inhibitor: because it resembles the substrate and binds reversibly at the active site, it competes directly with the true substrate for the same site on the enzyme — the classic example being malonate competing with succinate at the active site of succinate dehydrogenase. Second, since inhibitor binding and substrate binding are mutually exclusive, a sufficiently high substrate concentration can out-compete the inhibitor and fully occupy the active sites; the enzyme can therefore still attain its normal maximum velocity, so Vmax is unchanged. Third, however, more substrate is now required to reach half of that maximum velocity, so the apparent Michaelis constant (Km) increases — on a Lineweaver–Burk plot the curves share the same 1/Vmax y-intercept but show a steeper slope. Fourth, this pattern distinguishes competitive inhibition from non-competitive inhibition (in which Vmax falls while Km is unchanged) and pure uncompetitive inhibition (in which both parameters fall), so options B, C and D are eliminated.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:48:51Z"
+  },
+  {
+    "question": "In the ABO blood group system, a man with blood group O (genotype ii) marries a woman with blood group A (genotype IA i). What is the probability that their child will have blood group B?",
+    "answer": "A) 0%",
+    "explanation": "First, determine the possible gametes each parent can produce: the father (ii) can only pass the i allele, while the mother (IA i) can pass either IA or i with equal likelihood. Second, combine these gametes to list the possible offspring genotypes: IA i (resulting in blood group A) and i i (resulting in blood group O). Third, examine these genotypes for the presence of the B allele; none contain B, so blood group B cannot occur, giving a probability of 0% which corresponds to option A.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:49:57Z"
+  },
+  {
+    "question": "Which of the following best explains why the oxygen dissociation curve of haemoglobin is sigmoid (S-shaped)?",
+    "answer": "C. Binding of each O₂ molecule increases the affinity of the remaining haem groups for oxygen, so binding occurs cooperatively",
+    "explanation": "First, haemoglobin is a tetramer with four haem groups, each capable of binding one O₂ molecule. Second, the binding is cooperative: binding of the first O₂ molecule brings about a conformational change from the tense (T) state to the relaxed (R) state, which increases the affinity of the remaining haem groups for oxygen. Third, this cooperative binding gives a sigmoid (S-shaped) curve, unlike the rectangular hyperbola of monomeric myoglobin, and it also produces the characteristic shift of the curve to the right with increased CO₂, H⁺ and temperature (Bohr effect).",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:50:36Z"
+  },
+  {
+    "question": "In a large, randomly mating population at Hardy-Weinberg equilibrium, 4% of the individuals express a recessive phenotype. What percentage of the population is expected to be heterozygous?\n\nA. 16%\nB. 32%\nC. 48%\nD. 64%",
+    "answer": "B. 32%",
+    "explanation": "First, the recessive phenotype frequency equals q^2, so q^2 = 0.04 and q = 0.2. Second, since p + q = 1, the dominant allele frequency is p = 0.8. Third, the heterozygous frequency is 2pq = 2 x 0.8 x 0.2 = 0.32, i.e. 32% of the population (this assumes no selection, mutation, migration or genetic drift, and random mating).",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T05:52:45Z"
+  },
+  {
+    "question": "A researcher treats young plant seedlings with a compound that specifically inhibits microtubule polymerization. After 48 hours, root tips show arrested cell elongation and a complete halt in chromosome segregation during division. Which plant tissue type is primarily affected, and what is the direct cellular consequence of this treatment?\nA) Permanent tissue; cells undergo rapid vacuolization and lose meristematic activity.\nB) Meristematic tissue; cytokinesis fails due to absent phragmoplast, leading to multinucleate cells.\nC) Apical meristem only; cells differentiate prematurely into xylem and phloem.\nD) Lateral meristem; cells stop dividing but continue synthesizing secondary cell walls.",
+    "answer": "B) Meristematic tissue; cytokinesis fails due to absent phragmoplast, leading to multinucleate cells.",
+    "explanation": "First, microtubules are essential cytoskeletal filaments that polymerize to form the mitotic spindle for chromosome segregation and the phragmoplast for cell plate formation during plant cell cytokinesis. Second, meristematic tissues consist of undifferentiated, actively dividing cells that heavily rely on continuous microtubule assembly to complete the cell cycle. Third, blocking microtubule polymerization halts both chromosome movement and phragmoplast assembly, which directly prevents cytokinesis and results in multinucleate cells, whereas permanent tissues are already differentiated and do not undergo active division.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T05:53:52Z"
   }
 ]

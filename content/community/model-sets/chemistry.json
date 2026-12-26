@@ -179,5 +179,49 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T04:58:12Z"
+  },
+  {
+    "question": "(a) Define the half-life period of a reaction. [1]\n(b) A first-order reaction is 20% complete in 10 minutes at 25 °C. Calculate:\n(i) the rate constant of the reaction, [2]\n(ii) the half-life of the reaction, [1]\n(iii) the time required for the reaction to be 75% complete. [1]",
+    "answer": "(a) Half-life (t₁/₂) is the time required for the concentration of a reactant to fall to one-half of its initial value. [1]\n\n(b)(i) For a first-order reaction the integrated rate equation is\nk = (2.303/t) log([A]₀/[A])\n20% complete means [A] = 0.80 [A]₀, so [A]₀/[A] = 1/0.80 = 1.25\nk = (2.303/10 min) × log(1.25) = 0.2303 × 0.0969 = 0.02232 min⁻¹\nk ≈ 2.23 × 10⁻² min⁻¹ [2]\n\n(ii) t₁/₂ = 0.693/k = 0.693 ÷ (2.23 × 10⁻² min⁻¹) = 31.1 min [1]\n\n(iii) 75% complete means [A] = 0.25 [A]₀, so [A]₀/[A] = 4\nt = (2.303/k) × log 4 = (2.303/0.02232) × 0.6021 = 62.1 min\nCheck: 75% completion corresponds to exactly two half-lives, 2 × 31.1 min = 62.2 min ✓\n\nFinal results: k = 2.23 × 10⁻² min⁻¹; t₁/₂ ≈ 31.1 min; time for 75% completion ≈ 62.1 min (≈ 62 min).",
+    "explanation": "First, half-life is defined as the time for the reactant concentration to drop to half its starting value, and for a first-order reaction it is a constant independent of the initial concentration, which is why t₁/₂ = 0.693/k has no concentration term. Second, part (i) applies the integrated first-order law k = (2.303/t) log([A]₀/[A]); since 20% has reacted, 80% remains, giving the ratio [A]₀/[A] = 1/0.80 = 1.25, and log 1.25 = 0.0969, so k = 0.2303 × 0.0969 = 2.23 × 10⁻² min⁻¹ with the correct unit of reciprocal time because t is in minutes. Third, part (ii) uses t₁/₂ = 0.693/k, obtained by setting [A] = [A]₀/2 in the integrated law, giving 0.693/0.02232 = 31.1 min. Fourth, part (iii) reuses the integrated law with only 25% remaining, so [A]₀/[A] = 4 and log 4 = 0.6021, giving t = 103.2 × 0.6021 = 62.1 min; the consistency check that 75% completion equals two half-lives (2 × 31.1 min) confirms the arithmetic. All steps use consistent log values and units, so the final answers are exact and complete.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:39:10Z"
+  },
+  {
+    "question": "25.0 mL of an unknown oxalic acid (H₂C₂O₄) solution is titrated with 0.100 M KMnO₄ solution. The titration reaches the endpoint when 12.5 mL of KMnO₄ is added. (a) Write the balanced overall redox equation for the reaction. (b) Determine the molarity of the oxalic acid solution. (c) State the oxidation state of manganese in KMnO₄ and in the Mn²⁺ product.",
+    "answer": "(a) 2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O\n\n(b) Moles KMnO₄ = 0.100 M × 0.0125 L = 0.00125 mol; moles H₂C₂O₄ = (5/2) × 0.00125 mol = 0.003125 mol; Molarity = 0.003125 mol / 0.0250 L = 0.125 M\n\n(c) Mn oxidation state in KMnO₄ = +7; in Mn²⁺ = +2",
+    "explanation": "First, write the balanced redox equation by separating half‑reactions: MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O and C₂O₄²⁻ → 2 CO₂ + 2 e⁻. Multiply the oxalate half‑reaction by 5 and the permanganate half‑reaction by 2 to equalize electrons (10 e⁻), then add them to obtain 2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O. Next, calculate the moles of KMnO₄ used: 0.100 M × 0.0125 L = 0.00125 mol. From the stoichiometric ratio 2 : 5, the moles of oxalic acid are (5/2) × 0.00125 mol = 0.003125 mol. The volume of the oxalic acid solution is 25.0 mL = 0.0250 L, so its molarity is 0.003125 mol / 0.0250 L = 0.125 M. Finally, the oxidation state of manganese in KMnO₄ is +7 (since O is –2, K is +1, giving Mn = +7), and in the Mn²⁺ product it is +2.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:41:55Z"
+  },
+  {
+    "question": "The lattice energy of NaCl(s) can be determined using the Born‑Haber cycle. The following thermodynamic data are given: sublimation enthalpy of Na(s → Na(g)) = +108 kJ mol⁻¹, first ionisation enthalpy of Na(g → Na⁺(g) + e⁻) = +496 kJ mol⁻¹, bond dissociation enthalpy of Cl₂(g → 2Cl(g)) = +242 kJ mol⁻¹, electron affinity of Cl(g + e⁻ → Cl⁻(g)) = –349 kJ mol⁻¹, and the standard enthalpy of formation of NaCl(s) = –411 kJ mol⁻¹. Calculate the lattice energy (U) of NaCl(s), stating the sign convention that lattice energy is the energy released when gaseous ions combine to form the solid lattice (positive value for magnitude).",
+    "answer": "Step 1: Write the Born‑Haber energy balance for the formation of NaCl(s):\nΔH_f = ΔH_sub + IE_Na + ½ D_Cl₂ + EA_Cl + U\nwhere U is the lattice energy (energy released, taken as positive).\nStep 2: Insert the given values (note that ½ D_Cl₂ = 242/2 = +121 kJ mol⁻¹ and EA_Cl = –349 kJ mol⁻¹):\n–411 kJ mol⁻¹ = +108 kJ mol⁻¹ + 496 kJ mol⁻¹ + 121 kJ mol⁻¹ – 349 kJ mol⁻¹ + U\nStep 3: Sum the known terms:\n108 + 496 + 121 – 349 = 376 kJ mol⁻¹\nStep 4: Solve for U:\nU = –411 kJ mol⁻¹ – 376 kJ mol⁻¹ = –787 kJ mol⁻¹\nThe negative sign indicates that 787 kJ mol⁻¹ of energy is released when gaseous Na⁺ and Cl⁻ ions combine to form solid NaCl. By convention lattice energy is reported as a positive magnitude, so U = +787 kJ mol⁻¹.",
+    "explanation": "First, we set up the Born‑Haber cycle equation relating the enthalpy of formation to the sum of all steps leading to the solid lattice. Second, we substitute the numerical data, remembering to halve the Cl₂ bond dissociation energy because one mole of Cl₂ provides two moles of Cl atoms. Third, we add the contributions of sublimation, ionisation, bond breaking and electron affinity, then rearrange the equation to isolate the lattice energy. The calculation gives –787 kJ mol⁻¹, which is interpreted as 787 kJ mol⁻¹ released; reporting it as a positive value follows the usual convention for lattice energy.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:43:48Z"
+  },
+  {
+    "question": "For each of the octahedral complexes [Fe(H₂O)₆]²⁺ and [Fe(CN)₆]⁴⁻: (a) Determine the oxidation state of iron and write its d-electron configuration. [2] (b) Using crystal field theory, write the distribution of d-electrons among the t₂g and e_g orbitals and hence find the number of unpaired electrons in each complex. [2] (c) Calculate the spin-only magnetic moment of each complex. [1] (d) Identify which complex is high spin and which is low spin, and state the magnetic character (paramagnetic or diamagnetic) of each. [1] (Total: 6 marks)",
+    "answer": "SOLUTION:\n(a) Oxidation state and d-electron count:\n• [Fe(H₂O)₆]²⁺: H₂O is neutral, so x + 6(0) = +2, giving x = +2. Fe: Z = 26, [Ar]3d⁶4s² → Fe²⁺ = [Ar]3d⁶ → d⁶ system.\n• [Fe(CN)₆]⁴⁻: each CN⁻ carries −1, so x + 6(−1) = −4, giving x = +2. Fe²⁺ is again a d⁶ system.\n\n(b) Electron distribution (octahedral field, t₂g below e_g):\n• [Fe(H₂O)₆]²⁺: H₂O is a weak-field ligand, so Δo < pairing energy P. Electrons follow Hund's rule: t₂g⁴ e_g² (t₂g: ↑↓ ↑ ↑; e_g: ↑ ↑). Number of unpaired electrons, n = 4.\n• [Fe(CN)₆]⁴⁻: CN⁻ is a strong-field ligand, so Δo > P. All six electrons pair up in t₂g: t₂g⁶ e_g⁰. Number of unpaired electrons, n = 0.\n\n(c) Spin-only magnetic moment: μ = √[n(n + 2)] BM\n• [Fe(H₂O)₆]²⁺: μ = √(4 × 6) = √24 = 4.90 BM\n• [Fe(CN)₆]⁴⁻: μ = √(0 × 2) = 0 BM\n\n(d) Spin nature and magnetism:\n• [Fe(H₂O)₆]²⁺ is high spin (Δo < P, electrons occupy e_g before pairing) and is paramagnetic with μ = 4.90 BM.\n• [Fe(CN)₆]⁴⁻ is low spin (Δo > P, electrons pair in t₂g) and is diamagnetic with μ = 0 BM.\n\nFINAL RESULTS: [Fe(H₂O)₆]²⁺: d⁶, t₂g⁴e_g², 4 unpaired electrons, μ = 4.90 BM, high spin, paramagnetic. [Fe(CN)₆]⁴⁻: d⁶, t₂g⁶e_g⁰, 0 unpaired electrons, μ = 0 BM, low spin, diamagnetic.",
+    "explanation": "This question tests coordination chemistry (crystal field theory) from the Class 12 syllabus, and is solved as follows. First, both complexes contain iron in the +2 oxidation state: water is neutral so the charge of [Fe(H₂O)₆]²⁺ comes entirely from Fe, while in [Fe(CN)₆]⁴⁻ the six cyanide ions contribute −6, requiring Fe to be +2 to give the overall 4− charge. Removing the 4s electrons of Fe ([Ar]3d⁶4s²) gives the d⁶ configuration for Fe²⁺ in both cases. Second, in an octahedral field the d orbitals split into a lower t₂g set and a higher e_g set, and whether electrons pair or occupy e_g depends on the ligand: H₂O is a weak-field ligand so the splitting energy Δo is smaller than the pairing energy P, and the d⁶ electrons distribute as t₂g⁴e_g² (four unpaired), whereas CN⁻ is a strong-field ligand with Δo greater than P, so all six electrons pair in t₂g (t₂g⁶e_g⁰, zero unpaired). Third, the spin-only formula μ = √[n(n + 2)] BM converts unpaired-electron counts into moments: with n = 4, μ = √24 = 4.90 BM (paramagnetic, high spin), and with n = 0, μ = 0 BM (diamagnetic, low spin), which is exactly why ferrocyanide, [Fe(CN)₆]⁴⁻, is colourless and diamagnetic while the hexaaqua iron(II) ion is paramagnetic — a complete, mark-by-mark demonstration of CFT as required at NEB (+2) level.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:45:47Z"
   }
 ]

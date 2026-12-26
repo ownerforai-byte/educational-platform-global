@@ -198,5 +198,49 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-26T04:59:40Z"
+  },
+  {
+    "question": "एक 5 µF क्षमता भएको क्यापासिटरको सिर्‍फेसमा एउटा डाइइलेक्टरिक स्लिभ (relative permittivity εr = 4) लाई सेट गरियो पर्छ। यो क्रिया गरेपछि क्यापासिटरको नयाँ क्यापेसिटि मान कति हुनेछ? (4‑6 अंक)",
+    "answer": "C_new = εr × C_original = 4 × 5 µF = 20 µF",
+    "explanation": "पहिलो, क्यापासिटरको मूल क्यापेसिटि C_original = 5 µF भनेको बताइएको छ। अर्को, डाइइलेक्टरिक स्लिभको relative permittivity εr = 4 भनेको छ। क्यापेसिटि धेरैको स्लिभमा धेरै बढ्छ, त्यसको मतलब C_new = εr × C_original। अर्को, गुणा गर्दा C_new = 4 × 5 µF = 20 µF। त्यसलाई अन्तिम उत्तरको रूपमा लेखेको छ।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:40:56Z"
+  },
+  {
+    "question": "कुनै धातुको सतहमा तरंगदैर्घ्य 200 nm को प्रकाश किरण पार्ने गरी खसाउँदा निस्कने फोटो-इलेक्ट्रोनको अधिकतम वेग 8 × 10⁵ m/s हुन्छ। तलका पदहरू पत्ता लगाउनुहोस्: (a) धातुको कार्य फलन (work function), (b) देहली तरंगदैर्घ्य (threshold wavelength), (c) रोक्ने विभव (stopping potential)। [दिइएको: h = 6.63 × 10⁻³⁴ Js, c = 3 × 10⁸ m/s, इलेक्ट्रोनको मास mₑ = 9.1 × 10⁻³¹ kg, 1 eV = 1.6 × 10⁻¹⁹ J] (1 + 3 + 2)",
+    "answer": "दिइएको: λ = 200 nm = 2 × 10⁻⁷ m, v_max = 8 × 10⁵ m/s\n\nपद (a): कार्य फलन (φ)\nआपतित फोटोनको ऊर्जा, E = hc/λ = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(2 × 10⁻⁷)\nE = 1.989 × 10⁻²⁵ / 2 × 10⁻⁷ = 9.95 × 10⁻¹⁹ J\n\nइलेक्ट्रोनको अधिकतम गतिज ऊर्जा,\nKE_max = ½ mₑv² = ½ × 9.1 × 10⁻³¹ × (8 × 10⁵)²\nKE_max = ½ × 9.1 × 10⁻³¹ × 6.4 × 10¹¹ = 2.91 × 10⁻¹⁹ J\n\nआइन्सटाइनको फोटो-इलेक्ट्रिक समीकरणबाट,\nφ = E − KE_max = 9.95 × 10⁻¹⁹ − 2.91 × 10⁻¹⁹ = 7.04 × 10⁻¹⁹ J\nφ = 7.04 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ ≈ 4.4 eV\n\nपद (b): देहली तरंगदैर्घ्य (λ₀)\nφ = hc/λ₀ ⇒ λ₀ = hc/φ = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(7.04 × 10⁻¹⁹)\nλ₀ = 1.989 × 10⁻²⁵ / 7.04 × 10⁻¹⁹ ≈ 2.83 × 10⁻⁷ m ≈ 283 nm\n\nपद (c): रोक्ने विभव (V₀)\neV₀ = KE_max\nV₀ = KE_max/e = 2.91 × 10⁻¹⁹ / (1.6 × 10⁻¹⁹) ≈ 1.82 V\n\nउत्तर: (a) कार्य फलन φ ≈ 7.04 × 10⁻¹⁹ J (≈ 4.4 eV), (b) देहली तरंगदैर्घ्य λ₀ ≈ 283 nm, (c) रोक्ने विभव V₀ ≈ 1.82 V",
+    "explanation": "पहिलो, फोटो-इलेक्ट्रिक प्रभावमा आपतित प्रकाशको फोटोन ऊर्जा E = hc/ल = 9.95 × 10⁻¹⁹ J निकालिन्छ, किनकि 200 nm भनेको अल्ट्राभायोलेट प्रकाश हो जसले इलेक्ट्रोनलाई निकाल्न पर्याप्त ऊर्जा दिन्छ। दोस्रो, इलेक्ट्रोनको अधिकतम गतिज ऊर्जा KE_max = ½mv² = 2.91 × 10⁻¹⁹ J निकालिन्छ र आइन्सटाइनको समीकरण (फोटोन ऊर्जा = कार्य फलन + अधिकतम गतिज ऊर्जा) बाट φ = E − KE_max = 7.04 × 10⁻¹⁹ J रहेछ भन्ने कुरा पुष्टि हुन्छ; यसै φ मानबाट देहली तरंगदैर्घ्य λ₀ = hc/φ ≈ 283 nm पनि निस्कन्छ, जसको अर्थ 283 nm भन्दा लामो तरंगदैर्घ्यको प्रकाशले इलेक्ट्रोन निकाल्न सक्दैन। तेस्रो, रोक्ने विभव त्यो विभव हो जसले सबैभन्दा छिटो इलेक्ट्रोनलाई पनि रोक्ने गरी eV₀ = KE_max हुन्छ, त्यसैले V₀ = 1.82 V निस्कन्छ — यी तीनवटै मानहरू (J मा ऊर्जा, nm मा तरंगदैर्घ्य, V मा विभव) सही एकाइ र सार्थक अंकसहित फोटो-इलेक्ट्रिक समीकरणको सिद्धान्तअनुसार स्वस्थ रूपमा मिल्छन्।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:43:18Z"
+  },
+  {
+    "question": "कक्षा १२ गणित (NEB) [५ अंक]: अवकल समीकरण dy/dx + y tan x = sec x लाई y(0)=1 हुँदा हल गर्नुहोस्।",
+    "answer": "दिइएको समीकरण dy/dx + (tan x)y = sec x रूपको रेखीय अवकल समीकरण हो। यहाँ P=tan x र Q=sec x छ। Integrating factor (IF)= e^{∫tan x dx}= e^{-ln|cos x|}=sec x। अब y·IF = ∫ Q·IF dx = ∫ sec x·sec x dx = ∫ sec²x dx = tan x + C। त्यसैले y sec x = tan x + C, अर्थात् y = sin x + C cos x। y(0)=1 राख्दा 1 = 0 + C·1 ⇒ C=1। अन्तिम उत्तर: y = sin x + cos x।",
+    "explanation": "पहिलो, समीकरणलाई dy/dx + P y = Q रूपमा पहिचान गरी P=tan x, Q=sec x लिइयो। दोस्रो, IF = e^{∫P dx} = e^{∫tan x dx} = sec x निकालियो र समीकरणको दुवै पक्षलाई IF ले गुणा गरी y·IF = ∫Q·IF dx मा रूपान्तरण गरियो। तेस्रो, ∫sec²x dx = tan x + C बाट y = sin x + C cos x पाइयो र सुरुवाती सर्त y(0)=1 ले C=1 दिन्छ, त्यसैले y = sin x + cos x सही उत्तर हो।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T05:45:10Z"
+  },
+  {
+    "question": "A projectile is fired with an initial speed of 40 m/s at an angle of 30° above the horizontal. Neglect air resistance. (i) Derive the expression for the horizontal range R of the projectile. (ii) Calculate the numerical value of R. (iii) Find the maximum height attained by the projectile. (5 marks)",
+    "answer": "Derivation: Horizontal component u_x = u cosθ, vertical component u_y = u sinθ. Time of flight T = 2u sinθ / g. Range R = u_x T = u cosθ · (2u sinθ / g) = (u² sin 2θ)/g. Substituting u = 40 m/s, θ = 30°, sin 2θ = sin 60° = √3/2 ≈ 0.8660, g = 9.8 m/s² gives R = (40² × 0.8660)/9.8 = 141.4 m ≈ 141 m. Maximum height H = (u² sin²θ)/(2g) = (40² × 0.5²)/(2 × 9.8) = 20.4 m. Final results: R ≈ 141 m, H ≈ 20.4 m.",
+    "explanation": "First, decompose the initial velocity into horizontal (u cosθ) and vertical (u sinθ) components. Second, use the vertical motion equation v = u sinθ − gt; the projectile returns to the same vertical level when v = 0, giving total time of flight T = 2u sinθ / g. Third, the horizontal distance covered in time T is R = (u cosθ)·T, which simplifies to R = (u² sin 2θ)/g. Fourth, insert the given values (u = 40 m/s, θ = 30°, g = 9.8 m/s²) into this formula to obtain R = 141 m. Fifth, the maximum height occurs when the vertical velocity becomes zero; using v² = u² sin²θ − 2gH gives H = (u² sin²θ)/(2g) = 20.4 m. Both results are presented with appropriate units, satisfying the 5‑mark requirement.",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:46:51Z"
   }
 ]
