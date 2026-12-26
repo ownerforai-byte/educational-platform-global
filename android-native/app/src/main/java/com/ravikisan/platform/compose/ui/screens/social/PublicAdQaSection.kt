@@ -5,9 +5,14 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
@@ -15,15 +20,37 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.components.ads.CeeSetAdGate
+import com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import org.json.JSONObject
+
+private val RESOURCE_CLASSES = listOf(
+    "class-11" to "Class 11",
+    "class-12" to "Class 12",
+)
+
+private val RESOURCE_SUBJECTS = listOf(
+    "physics" to "Physics",
+    "chemistry" to "Chemistry",
+    "biology" to "Biology",
+    "mathematics" to "Mathematics",
+    "english" to "English",
+    "nepali" to "Nepali",
+)
 
 /**
  * Small public Q&A document bundled at `assets/public-resources/public-qa.json`
@@ -98,125 +125,153 @@ fun loadPublicQaDoc(context: Context): List<PublicQaItem> = runCatching {
 }.getOrDefault(emptyList())
 
 @Composable
-fun PublicAdQaSection(items: List<PublicQaItem>, modifier: Modifier = Modifier) {
-    if (items.isEmpty()) return
-    var selectedClass by rememberSaveable { mutableStateOf(items.first().classSlug) }
-    var selectedSubject by rememberSaveable { mutableStateOf("all") }
+fun PublicAdQaSection(
+    items: List<PublicQaItem>,
+    modifier: Modifier = Modifier,
+    footerContent: (LazyListScope.() -> Unit)? = null,
+) {
+    val context = LocalContext.current
+    var selectedClass by rememberSaveable { mutableStateOf(RESOURCE_CLASSES.first().first) }
+    var selectedSubjectIndex by rememberSaveable { mutableIntStateOf(0) }
+    var adInFlight by remember { mutableStateOf(false) }
 
-    val classOptions = remember(items) {
-        items.distinctBy { it.classSlug }.map { it.classSlug to it.classLabel }
+    LaunchedEffect(Unit) {
+        RewardedAdManager.preloadAll(context)
     }
-    val subjectOptions = remember(items, selectedClass) {
-        items.filter { it.classSlug == selectedClass }
-            .distinctBy { it.subjectSlug }
-            .map { it.subjectSlug to it.subject }
+
+    val subjectTabs = remember {
+        RESOURCE_SUBJECTS.map { (slug, label) -> SwitchableTabItem(id = slug, label = label) }
     }
-    val visible = remember(items, selectedClass, selectedSubject) {
-        items.filter {
-            it.classSlug == selectedClass && (selectedSubject == "all" || it.subjectSlug == selectedSubject)
+
+    fun switchWithRealAd(targetClass: String, targetSubjectIdx: Int): Boolean {
+        val safeIdx = targetSubjectIdx.coerceIn(0, RESOURCE_SUBJECTS.lastIndex)
+        if (targetClass == selectedClass && safeIdx == selectedSubjectIndex) return true
+        if (adInFlight) return false
+        adInFlight = true
+        var finished = false
+        CeeSetAdGate.showAdNow(context) {
+            finished = true
+            adInFlight = false
+            selectedClass = targetClass
+            selectedSubjectIndex = safeIdx
+            RewardedAdManager.preloadAll(context)
         }
+        val completedSync = finished
+        return completedSync
     }
 
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                "Public Subject Q&A Doc",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                "Questions with answers for every subject — unlocked via ad.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            classOptions.forEach { (slug, label) ->
+            RESOURCE_CLASSES.forEach { (slug, label) ->
                 FilterChip(
                     selected = selectedClass == slug,
                     onClick = {
-                        selectedClass = slug
-                        selectedSubject = "all"
+                        if (selectedClass != slug) {
+                            switchWithRealAd(slug, selectedSubjectIndex)
+                        }
                     },
                     label = { Text(label) },
                 )
             }
         }
 
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FilterChip(
-                selected = selectedSubject == "all",
-                onClick = { selectedSubject = "all" },
-                label = { Text("All subjects") },
-            )
-            subjectOptions.forEach { (slug, label) ->
-                FilterChip(
-                    selected = selectedSubject == slug,
-                    onClick = { selectedSubject = slug },
-                    label = { Text(label) },
-                )
+        SwitchableTabsContainer(
+            tabs = subjectTabs,
+            selectedIndex = selectedSubjectIndex,
+            onSelectIndex = { idx -> selectedSubjectIndex = idx },
+            canSwitch = { _, toIdx -> switchWithRealAd(selectedClass, toIdx) },
+            style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+            tabBarPaddingHorizontal = 16.dp,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        ) { pageIdx ->
+            val subjectSlug = RESOURCE_SUBJECTS[pageIdx.coerceIn(0, RESOURCE_SUBJECTS.lastIndex)].first
+            val pageItems = remember(items, selectedClass, subjectSlug) {
+                items.filter { it.classSlug == selectedClass && it.subjectSlug == subjectSlug }
             }
-        }
-
-        visible.forEach { qa ->
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                modifier = Modifier.fillMaxWidth(),
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            qa.subject,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        if (qa.unit.isNotBlank()) {
+                if (pageItems.isEmpty()) {
+                    item(key = "empty-$selectedClass-$subjectSlug") {
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
                             Text(
-                                "• ${qa.unit}",
-                                style = MaterialTheme.typography.labelSmall,
+                                "Daily contents will be added here soon.",
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(16.dp),
                             )
                         }
                     }
-                    Text(
-                        qa.question,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                    ) {
-                        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                "Answer: ${qa.answer}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            qa.steps.forEach { step ->
+                } else {
+                    items(pageItems, key = { it.id }) { qa ->
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Text(
+                                        qa.subject,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                    if (qa.unit.isNotBlank()) {
+                                        Text(
+                                            "• ${qa.unit}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
                                 Text(
-                                    "• $step",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
+                                    qa.question,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
                                 )
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                                ) {
+                                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(
+                                            "Answer: ${qa.answer}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            fontWeight = FontWeight.Medium,
+                                        )
+                                        qa.steps.forEach { step ->
+                                            Text(
+                                                "• $step",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
                 }
+                footerContent?.invoke(this)
             }
         }
     }
