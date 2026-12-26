@@ -112,5 +112,60 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T01:49:56Z"
+  },
+  {
+    "question": "A galvanic cell is constructed from the half-cells Zn²⁺(aq)|Zn(s) and Cu²⁺(aq)|Cu(s). Given that E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, what is the standard EMF of the cell, and which metal acts as the anode?\nA) +1.10 V; zinc is the anode\nB) +0.34 V; copper is the anode\nC) −1.10 V; zinc is the anode\nD) +1.10 V; copper is the anode",
+    "answer": "A) +1.10 V; zinc is the anode",
+    "explanation": "First, compare the standard reduction potentials: zinc (−0.76 V) is more negative than copper (+0.34 V), so zinc undergoes oxidation and serves as the anode, while copper is reduced at the cathode. Second, calculate the standard cell EMF using E°cell = E°cathode − E°anode = (+0.34 V) − (−0.76 V) = +1.10 V. Third, the positive EMF confirms the spontaneous cell reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s); option D is wrong because copper, with the higher reduction potential, must be the cathode, and option C is wrong because a working galvanic cell always has a positive EMF.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:02:16Z"
+  },
+  {
+    "question": "Which of the following molecules has a trigonal planar geometry around the central atom?",
+    "answer": "B, BF3",
+    "explanation": "First, examine the geometry of each option: NH3 has a trigonal pyramidal shape due to one lone pair on nitrogen. BF3 has three bonded atoms and no lone pairs on boron, giving a trigonal planar arrangement (sp2 hybridization). H2O has two lone pairs on oxygen, resulting in a bent shape. CH4 has four bonded atoms around carbon, leading to a tetrahedral geometry. Second, among the options only BF3 matches the trigonal planar description. Third, therefore the correct choice is option B, BF3.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:03:43Z"
+  },
+  {
+    "question": "Which of the following alkyl halides undergoes an SN2 reaction with aqueous NaOH at the fastest rate?\n\nA. (CH3)3CBr (tert-butyl bromide)\nB. (CH3)2CHBr (isopropyl bromide)\nC. CH3CH2Br (ethyl bromide)\nD. CH3Br (methyl bromide)",
+    "answer": "D. CH3Br (methyl bromide)",
+    "explanation": "First, the SN2 mechanism is a single-step backside attack by the nucleophile (OH−) on the carbon bearing the leaving group, so the rate depends on how easily the nucleophile can reach that carbon, i.e., on steric hindrance around the reacting carbon. Second, alkyl groups are bulky and block the backside approach; hence the reactivity order for SN2 is methyl > 1° > 2° >> 3°, making methyl bromide the least hindered and therefore the fastest substrate. Third, tert-butyl bromide (option A) is most hindered and instead reacts by the SN1 pathway, while isopropyl (B) and ethyl (C) bromides are progressively more hindered than methyl bromide, so they react more slowly; therefore option D is correct.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:04:29Z"
+  },
+  {
+    "question": "In KClO3, the oxidation state of chlorine is:",
+    "answer": "C) +5",
+    "explanation": "First, assign the known oxidation numbers: potassium is +1, each oxygen is -2. Second, write the equation for the sum of oxidation numbers in a neutral compound: (+1) + (oxidation number of Cl) + 3×(-2) = 0. Third, solve for the oxidation number of Cl: (+1) + x - 6 = 0 → x = +5, therefore the correct option is C) +5.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:05:37Z"
+  },
+  {
+    "question": "In the reaction 2NO(g) + O2(g) → 2NO2(g), the rate law is found to be rate = k[NO]²[O2]. If the concentration of NO is doubled while that of O2 is kept constant, the rate of reaction becomes:",
+    "answer": "D",
+    "explanation": "...",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:06:17Z"
   }
 ]

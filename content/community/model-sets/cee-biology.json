@@ -112,5 +112,60 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T01:50:07Z"
+  },
+  {
+    "question": "A well-watered potted plant is moved from a shaded, humid greenhouse to a sunny balcony where a steady breeze is blowing. Which of the following best explains why the rate of transpiration increases on the balcony? A. High humidity on the balcony enlarges the water-vapour gradient across the leaf surface\nB. Bright sunlight keeps stomata open and raises leaf temperature, while the breeze removes the saturated boundary layer of air\nC. The breeze supplies carbon dioxide that is directly converted into water vapour inside the leaf\nD. Reduced light intensity on the balcony increases the evaporation of water from mesophyll cells",
+    "answer": "B. Bright sunlight keeps stomata open and raises leaf temperature, while the breeze removes the saturated boundary layer of air",
+    "explanation": "First, recall the driving force of transpiration: water moves from the wet cell walls of the mesophyll into the leaf air spaces and then out through the stomata along a water-vapour concentration gradient, so anything that steepens this gradient increases the rate. Second, bright sunlight keeps the stomata open and raises the leaf temperature, which increases the evaporation of water from mesophyll surfaces and hence the vapour concentration inside the leaf. Third, the steady breeze carries away the humid boundary layer of still air that normally clings to the leaf surface, replacing it with drier air and steepening the water-vapour gradient, so transpiration rises sharply. Option A is incorrect because high humidity flattens the gradient and lowers transpiration; option C is scientifically wrong since carbon dioxide plays no role in vapour formation; option D is incorrect because the balcony is bright, not shaded, and reduced light would actually close stomata and slow evaporation.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:02:27Z"
+  },
+  {
+    "question": "In plant tissue culture, which auxin to cytokinin ratio most favours shoot formation (shoot organogenesis) from an explant?",
+    "answer": "B) Low auxin : high cytokinin",
+    "explanation": "First, in tissue culture the balance of auxin and cytokinin determines the organogenic response; high auxin promotes root formation while high cytokinin promotes shoot formation. Second, a low auxin to high cytokinin ratio creates a condition where cytokinin predominates, stimulating shoot meristem initiation. Third, therefore option B correctly describes the ratio that favours shoot development.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:03:58Z"
+  },
+  {
+    "question": "A eukaryotic mRNA has a cap at the 5' end and a poly(A) tail at the 3' end. Which statement best explains why both modifications are needed for efficient translation in the cytoplasm?",
+    "answer": "B. The 5' cap binds initiation factors that recruit the ribosome, while the poly(A) tail binds PABP and promotes circularization and mRNA stability.",
+    "explanation": "First, the 5' cap is recognized by eukaryotic initiation factors, which help recruit the small ribosomal subunit to the mRNA for translation initiation. Second, the poly(A) tail is bound by poly(A)-binding protein, which interacts with initiation factors at the cap to circularize the mRNA and enhance translation. Third, both modifications protect the mRNA from exonucleases and increase its stability, allowing repeated rounds of translation.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:04:30Z"
+  },
+  {
+    "question": "A man with blood group AB marries a woman with blood group O. Which blood groups are possible among their children?\nA. A and B only\nB. A, B, and AB only\nC. A and O only\nD. A, B, AB, and O",
+    "answer": "A. A and B only",
+    "explanation": "First, the AB father has genotype I^A I^B and produces gametes carrying either I^A or I^B. Second, the O mother has genotype ii and produces only i gametes. Third, the possible offspring genotypes are I^A i (blood group A) and I^B i (blood group B), so only A and B are possible; AB and O cannot occur in this cross.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T04:05:40Z"
+  },
+  {
+    "question": "A pharmacological agent is introduced that specifically blocks voltage-gated calcium channels in the presynaptic membrane of a motor neuron. Which of the following outcomes would be most directly observed in the postsynaptic skeletal muscle cell?\nA) Increased frequency of action potentials in the muscle fiber due to compensatory sodium channel activation\nB) Failure of neurotransmitter release, resulting in no end-plate potential and muscle relaxation\nC) Enhanced binding of acetylcholine to postsynaptic receptors, causing sustained muscle contraction\nD) Immediate degradation of neurotransmitter in the synaptic cleft, leading to rapid repolarization",
+    "answer": "B) Failure of neurotransmitter release, resulting in no end-plate potential and muscle relaxation",
+    "explanation": "First, under normal conditions, an arriving action potential opens voltage-gated calcium channels in the axon terminal, causing a rapid influx of extracellular Ca²⁺ into the presynaptic neuron. Second, this localized rise in intracellular calcium triggers synaptic vesicles containing the neurotransmitter acetylcholine to dock and fuse with the presynaptic membrane, releasing the chemical signal into the synaptic cleft via exocytosis. Third, blocking calcium entry prevents vesicle fusion and neurotransmitter release, so acetylcholine never reaches the nicotinic receptors on the motor end plate, no ion channels open to generate an end-plate potential, and the skeletal muscle cell remains unstimulated and relaxed.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T04:06:40Z"
   }
 ]

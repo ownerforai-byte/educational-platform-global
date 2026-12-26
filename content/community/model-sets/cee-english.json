@@ -130,5 +130,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T01:50:57Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: '______ time is left before the deadline, so we can still make necessary revisions, but ______ progress has been made on the literature section.'\nA) A little, little\nB) Little, a little\nC) Many, few\nD) Much, few",
+    "answer": "A) A little, little",
+    "explanation": "First, identify that both 'time' and 'progress' are uncountable nouns, which immediately eliminates options C and D as they use quantifiers reserved for countable nouns. Second, analyze the logical relationship signaled by the conjunction 'but', which requires a positive connotation in the first clause and a contrasting negative connotation in the second clause. Third, apply the grammatical rule that 'a little' expresses a positive quantity (meaning 'some'), while 'little' expresses a negative quantity (meaning 'almost none'), making option A the only grammatically and contextually correct choice.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T04:02:56Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence in reported speech: She said, \"I am writing a letter now.\" → She said that ____",
+    "answer": "B) she was writing a letter then",
+    "explanation": "This question tests reported (indirect) speech from the Class 12 grammar syllabus, requiring backshift of tense, pronoun, and time expression. First, the reporting verb 'said' is in the past, so the direct present continuous 'am writing' must backshift to past continuous 'was writing' — this confirms option B. Second, the pronoun 'I' refers to 'she', and the time expression 'now' must change to 'then' in indirect speech; option B handles both correctly ('she was writing... then'). Third, the other options fail: option A keeps the present continuous 'is writing' and 'now' with no backshift; option C shifts wrongly to simple past 'wrote', losing the ongoing action; option D uses past perfect 'had written' with the direct-speech time word 'now', which is both an over-backshift and an unchanged time marker. Hence B is the single best answer.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:04:07Z"
+  },
+  {
+    "question": "Choose the correct sentence in terms of relative clause usage. \nA) The students, who studied hard, won the competition.\nB) The students who studied hard won the competition.\nC) The students, which studied hard, won the competition.\nD) The students that studied hard, won the competition.",
+    "answer": "B) The students who studied hard won the competition.",
+    "explanation": "1. In sentence B the relative clause \"who studied hard\" is restrictive, meaning it identifies which students. 2. The clause is not set off by commas, which is correct for restrictive clauses. 3. Sentences A, C, and D misuse commas or the word \"which\"/\"that\" for a restrictive clause, so only B is correct.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T04:04:59Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'If she ___ the weather forecast, she would have carried an umbrella.'\nA) checked\nB) had checked\nC) would have checked\nD) has checked",
+    "answer": "B) had checked",
+    "explanation": "First, the main clause 'she would have carried an umbrella' follows the pattern would have + past participle, which signals a third conditional sentence describing an unrealised past situation. Second, third conditionals require the if-clause to use the past perfect form (if + had + past participle), so 'had checked' is the correct completion. Third, the other options fail this pattern: 'checked' (simple past) and 'has checked' (present perfect) do not fit a past unreal condition, while 'would have checked' incorrectly repeats the would have + participle structure inside the if-clause, which is never used there in standard third conditional sentences.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:06:02Z"
+  },
+  {
+    "question": "Which sentence uses \"fewer\" correctly? A) There are fewer information available than before. B) She has fewer friends than her brother. C) There is less water in the bottle now. D) He needs fewer time to finish the project.",
+    "answer": "B) She has fewer friends than her brother.",
+    "explanation": "First, \"fewer\" modifies countable plural nouns; option B contains \"friends\", a countable plural noun, and correctly compares two people. Second, option A uses \"information\", which is uncountable, so \"fewer\" is incorrect. Third, option C uses \"less\" with \"water\", an uncountable noun, so it does not use \"fewer\". Fourth, option D uses \"time\", also uncountable, and the correct comparative would be \"less\", not \"fewer\". Therefore, B is the only sentence that correctly applies \"fewer\".",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:07:26Z"
   }
 ]

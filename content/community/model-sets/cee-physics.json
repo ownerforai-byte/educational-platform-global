@@ -112,5 +112,60 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T01:49:56Z"
+  },
+  {
+    "question": "An airplane wing is designed such that the air speed over the top surface is greater than the air speed underneath it. According to Bernoulli's principle, what happens to the pressure on the top surface compared to the bottom surface?",
+    "answer": "B) It is lower than the pressure on the bottom surface.",
+    "explanation": "1. Bernoulli's principle states that as the speed of a fluid increases, the static pressure within the fluid decreases. 2. The principle is mathematically expressed as $P + \frac{1}{2}\rho v^2 + \rho gh = \text{constant}$. 3. Since the velocity ($v$) is higher over the top of the wing, the dynamic pressure term $\frac{1}{2}\rho v^2$ is larger there. 4. To keep the total pressure constant for a streamline, the static pressure ($P$) must be lower where the velocity is higher. 5. Consequently, the pressure on the top surface is lower than the pressure on the bottom surface, creating a net upward lift force.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T04:02:01Z"
+  },
+  {
+    "question": "In the Bohr model of the hydrogen atom, the energy of the nth orbit is given by E_n = -13.6 eV / n^2. What is the energy difference between the n=2 orbit and the n=1 orbit?\\nA) -13.6 eV\\nB) 13.6 eV\\nC) -10.2 eV\\nD) 10.2 eV",
+    "answer": "D) 10.2 eV",
+    "explanation": "First, calculate E1 = -13.6 eV / 1^2 = -13.6 eV. Second, calculate E2 = -13.6 eV / 2^2 = -13.6 eV / 4 = -3.4 eV. Third, find the difference ΔE = E2 - E1 = (-3.4) - (-13.6) = 10.2 eV, which matches option D.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:03:26Z"
+  },
+  {
+    "question": "A uniform metallic wire of resistance 5 Ω is stretched uniformly until its length becomes double its original value. Assuming no change in its resistivity, the new resistance of the wire is: A) 10 Ω B) 20 Ω C) 25 Ω D) 40 Ω",
+    "answer": "B) 20 Ω",
+    "explanation": "First, the resistance of a wire is given by R = ρL/A, where ρ is resistivity, L is length, and A is the cross-sectional area. Second, when the wire is stretched uniformly to double its length, its volume stays constant, so L becomes 2L and the cross-sectional area A becomes A/2. Third, substituting these into the formula: R' = ρ(2L)/(A/2) = 4ρL/A = 4R, so the resistance becomes four times the original value. Therefore, R' = 4 × 5 Ω = 20 Ω, which is option B. Option A (10 Ω) is incorrect because it accounts only for the doubled length and ignores the halved area.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:04:20Z"
+  },
+  {
+    "question": "For an infinitely long straight line charge with linear charge density λ (C/m), the magnitude of the electric field at a perpendicular distance r from the line is:\nA) \\(E = \\frac{\\lambda}{2\\pi \\varepsilon_0 r}\\)\nB) \\(E = \\frac{\\lambda}{4\\pi \\varepsilon_0 r^2}\\)\nC) \\(E = \\frac{2\\lambda}{\\pi \\varepsilon_0 r}\\)\nD) \\(E = \\frac{\\lambda}{\\pi \\varepsilon_0 r^2}\\)",
+    "answer": "A) \\(E = \\frac{\\lambda}{2\\pi \\varepsilon_0 r}\\)",
+    "explanation": "First, apply Gauss’s law for a cylindrical Gaussian surface of radius r and length L surrounding the line charge; the electric flux through the curved surface is E·(2πrL) because the field is radial and constant over the surface. Second, the enclosed charge is λL, so Gauss’s law gives E·(2πrL) = λL/ε0, which simplifies to E = λ/(2π ε0 r). Third, this expression matches option A and none of the other options, so A is the correct choice.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:05:21Z"
+  },
+  {
+    "question": "A simple pendulum is to be adjusted so that it completes one full oscillation in exactly 2.0 s at a place where g = 9.8 m/s². Taking π² ≈ 9.8, what length must the pendulum have? A) 0.25 m B) 0.50 m C) 1.0 m D) 2.0 m",
+    "answer": "C) 1.0 m",
+    "explanation": "First, the period of a simple pendulum follows T = 2π√(L/g), which relates the period T to the length L and acceleration due to gravity g. Second, rearranging for length gives L = gT²/(4π²). Third, substituting T = 2.0 s, g = 9.8 m/s² and π² ≈ 9.8: L = (9.8 × 2²)/(4 × 9.8) = (9.8 × 4)/(39.2) = 1.0 m. A pendulum of length about 1 m with a 2 s period is called a seconds pendulum, confirming option C.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:06:16Z"
   }
 ]
