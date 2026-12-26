@@ -773,6 +773,7 @@ fun BookmarksScreen(
                     }
                 }
             }
+            }
         }
 
         // Top floating confirmation toast ("Folder "r" created")
