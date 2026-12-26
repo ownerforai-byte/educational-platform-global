@@ -33,12 +33,15 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.DriveFileMove
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Translate
@@ -301,7 +304,10 @@ fun BookmarksScreen(
 
     var longPressedFolder by remember { mutableStateOf<BookmarkFolder?>(null) }
     var movingBookmark by remember { mutableStateOf<LocalBookmark?>(null) }
+    var viewingLocalBookmark by remember { mutableStateOf<LocalBookmark?>(null) }
+    var viewingServerBookmark by remember { mutableStateOf<MobileBookmarkDto?>(null) }
     var toastMessage by remember { mutableStateOf<String?>(null) }
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
 
     LaunchedEffect(toastMessage) {
         if (toastMessage != null) {
@@ -660,7 +666,14 @@ fun BookmarksScreen(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(14.dp))
                                     .combinedClickable(
-                                        onClick = { onOpenLocalBookmark(local) },
+                                        onClick = {
+                                            val tabKey = tabKeyForBookmark(local.kind)
+                                            if (tabKey == "meaning" || tabKey == "translation") {
+                                                viewingLocalBookmark = local
+                                            } else {
+                                                onOpenLocalBookmark(local)
+                                            }
+                                        },
                                         onLongClick = {
                                             if (folders.isNotEmpty()) movingBookmark = local
                                         },
@@ -725,7 +738,7 @@ fun BookmarksScreen(
                         items(filteredServer, key = { "srv-${it.id}" }) { item ->
                             val deleting = item.id in state.deleting
                             Surface(
-                                onClick = { onOpenBookmark(item) },
+                                onClick = { viewingServerBookmark = item },
                                 shape = RoundedCornerShape(14.dp),
                                 color = Color.White,
                                 border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
@@ -1099,6 +1112,259 @@ fun BookmarksScreen(
                             color = Color(0xFF0F172A),
                             modifier = Modifier.padding(14.dp),
                         )
+                    }
+                }
+            }
+        }
+    }
+
+    // Native in-app detail viewer for local bookmarks (meanings, translations, etc.)
+    viewingLocalBookmark?.let { local ->
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val tabDef = BOOKMARK_TABS.firstOrNull { it.key == tabKeyForBookmark(local.kind) } ?: BOOKMARK_TABS[2]
+        ModalBottomSheet(
+            onDismissRequest = { viewingLocalBookmark = null },
+            sheetState = sheetState,
+            containerColor = Color.White,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 26.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFEBF5F8)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = tabDef.icon,
+                            contentDescription = null,
+                            tint = tealPrimary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = local.title,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A),
+                        )
+                        val meta = buildList {
+                            add(tabDef.label.removeSuffix("s"))
+                            local.savedAt.substringBefore('T').takeIf { it.isNotBlank() }?.let { add(it) }
+                        }.joinToString(" · ")
+                        Text(text = meta, fontSize = 12.sp, color = Color(0xFF64748B))
+                    }
+                }
+
+                local.subtitle?.takeIf { it.isNotBlank() }?.let { bodyText ->
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = Color(0xFFF8FAFC),
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = bodyText,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            color = Color(0xFF1E293B),
+                            modifier = Modifier.padding(14.dp),
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            val textToCopy = buildString {
+                                append(local.title)
+                                local.subtitle?.takeIf { it.isNotBlank() }?.let {
+                                    append("\n")
+                                    append(it)
+                                }
+                            }
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(textToCopy))
+                            toastMessage = "Copied to clipboard"
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp), tint = tealPrimary)
+                        Spacer(Modifier.width(6.dp))
+                        Text("Copy", color = tealPrimary, fontWeight = FontWeight.SemiBold)
+                    }
+                    if (folders.isNotEmpty()) {
+                        OutlinedButton(
+                            onClick = {
+                                val target = local
+                                viewingLocalBookmark = null
+                                movingBookmark = target
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Icon(Icons.Filled.DriveFileMove, contentDescription = null, modifier = Modifier.size(16.dp), tint = tealPrimary)
+                            Spacer(Modifier.width(6.dp))
+                            Text("Folder", color = tealPrimary, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            BookmarkStore.remove(context, local.id)
+                            localBookmarks = BookmarkStore.all(context)
+                            bookmarkSync.push(context)
+                            viewingLocalBookmark = null
+                            toastMessage = "Bookmark removed"
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0xFFFECACA)),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Filled.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color(0xFFDC2626))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Remove", color = Color(0xFFDC2626), fontWeight = FontWeight.SemiBold)
+                    }
+                    Button(
+                        onClick = {
+                            val target = local
+                            viewingLocalBookmark = null
+                            onOpenLocalBookmark(target)
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = tealPrimary, contentColor = Color.White),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Open in App", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+    }
+
+    // Native in-app detail viewer for server-synced bookmarks
+    viewingServerBookmark?.let { item ->
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val title = item.resources?.title?.takeIf { it.isNotBlank() } ?: "Saved Material"
+        val type = item.resources?.type?.takeIf { it.isNotBlank() } ?: "material"
+        ModalBottomSheet(
+            onDismissRequest = { viewingServerBookmark = null },
+            sheetState = sheetState,
+            containerColor = Color.White,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 26.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFEBF5F8)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Bookmark,
+                            contentDescription = null,
+                            tint = tealPrimary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = title,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A),
+                        )
+                        val meta = buildList {
+                            add(type.replaceFirstChar { it.uppercase() })
+                            item.created_at.substringBefore('T').takeIf { it.isNotBlank() }?.let { add(it) }
+                        }.joinToString(" · ")
+                        Text(text = meta, fontSize = 12.sp, color = Color(0xFF64748B))
+                    }
+                }
+
+                item.notes?.takeIf { it.isNotBlank() }?.let { note ->
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = Color(0xFFF8FAFC),
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = note,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            color = Color(0xFF1E293B),
+                            modifier = Modifier.padding(14.dp),
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            viewModel.delete(item)
+                            viewingServerBookmark = null
+                            toastMessage = "Bookmark removed"
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0xFFFECACA)),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Filled.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color(0xFFDC2626))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Remove", color = Color(0xFFDC2626), fontWeight = FontWeight.SemiBold)
+                    }
+                    Button(
+                        onClick = {
+                            val target = item
+                            viewingServerBookmark = null
+                            onOpenBookmark(target)
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = tealPrimary, contentColor = Color.White),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Open in App", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

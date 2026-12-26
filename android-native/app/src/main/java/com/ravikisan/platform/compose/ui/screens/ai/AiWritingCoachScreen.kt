@@ -347,7 +347,7 @@ fun AiWritingCoachScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        text = "${entry.taskType} Â· ${entry.wordCount} words",
+                        text = "${entry.taskType} · ${entry.wordCount} words",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = tealPrimary,
@@ -418,7 +418,7 @@ fun AiWritingCoachScreen(
                                         color = tealPrimary,
                                     )
                                     Text(
-                                        text = "$dateText Â· ${entry.wordCount}w",
+                                        text = "$dateText · ${entry.wordCount}w",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = Color(0xFF64748B),
                                     )
@@ -504,7 +504,7 @@ fun AiWritingCoachScreen(
             }
             Column {
                 Text(
-                    text = "Paragraph hints Â· helps you rewrite...",
+                    text = "Paragraph hints · helps you rewrite...",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
                     color = Color.White.copy(alpha = 0.88f),
                 )
@@ -662,7 +662,7 @@ fun AiWritingCoachScreen(
                         modifier = Modifier.size(17.dp),
                     )
                     Text(
-                        text = "$taskType Â· Exam Formats & Templates",
+                        text = "$taskType · Exam Formats & Templates",
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF0F172A),
@@ -792,7 +792,7 @@ fun AiWritingCoachScreen(
                             listOf(
                                 "Formal Letter" to "Dear Sir/Madam,\nI am writing to draw your attention to...",
                                 "Letter to Editor" to "To The Editor,\nThrough the columns of your esteemed daily...",
-                                "News Report" to "Headline: ...\nKathmandu, Date â€” ...",
+                                "News Report" to "Headline: ...\nKathmandu, Date — ...",
                                 "Dialogue" to "Student A: ...\nStudent B: ...",
                                 "Book / Film Review" to "Title: ...\nAuthor/Director: ...\nSummary & Review: ...",
                                 "à¤¨à¥‡à¤ªà¤¾à¤²à¥€ à¤¨à¤¿à¤¬à¤¨à¥à¤§" to "à¤¶à¥€à¤°à¥à¤·à¤•: ...\nà¤ªà¤°à¤¿à¤šà¤¯: ...",
@@ -871,14 +871,14 @@ fun AiWritingCoachScreen(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = if (loading) "Analyzing Writingâ€¦" else "Analyze Writing",
+                    text = if (loading) "Analyzing Writing…" else "Analyze Writing",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (loading) {
-                AiLoadingState(label = "Reviewing structure, grammar & exam formatâ€¦")
+                AiLoadingState(label = "Reviewing structure, grammar & exam format…")
             }
 
             feedback?.let { out ->

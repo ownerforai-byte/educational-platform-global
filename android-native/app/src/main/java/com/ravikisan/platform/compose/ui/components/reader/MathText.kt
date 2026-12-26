@@ -100,8 +100,9 @@ private val BARE_MATH_ENVS = setOf(
  *  - an unclosed delimiter is emitted as literal text and scanning continues
  *  - the empty string yields an empty list; adjacent plain runs are merged
  */
-fun splitMathRuns(text: String): List<MathRun> {
-    if (text.isEmpty()) return emptyList()
+fun splitMathRuns(rawText: String): List<MathRun> {
+    if (rawText.isEmpty()) return emptyList()
+    val text = sanitizeAndWrapBareLatex(rawText)
     val runs = mutableListOf<MathRun>()
     val plain = StringBuilder()
     fun flushPlain() {

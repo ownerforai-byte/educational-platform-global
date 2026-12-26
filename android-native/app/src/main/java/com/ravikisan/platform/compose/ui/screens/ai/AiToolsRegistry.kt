@@ -25,21 +25,21 @@ data class AiDirectoryTool(
 val AI_DIRECTORY_TABS = listOf("All", "Learning", "Language", "Math & Science", "Visual Learning", "Study Tools")
 
 val AI_DIRECTORY_TOOLS = listOf(
-    AiDirectoryTool("/ai/paraphraser", "Text Paraphraser", "Language", "Rephrase sentences with alternative wording.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/writing-coach", "AI Writing Coach", "Language", "Paragraph hints, grammar feedback & exam formats.", AccessLevel.PLUS),
+    AiDirectoryTool("/ai/paraphraser", "Text Paraphraser", "Language", "Rephrase sentences with alternative wording.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/writing-coach", "AI Writing Coach", "Language", "Paragraph hints, grammar feedback & exam formats.", AccessLevel.MEMBER),
     AiDirectoryTool("/chat", "Verner Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
-    AiDirectoryTool("/ai/question-assistant", "AI Question Assistant", "Learning", "Type any doubt and get a clear step-by-step answer", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/practical-assistant", "Practical Assistant", "Math & Science", "Grade 11 & 12 Biology, Physics & Chemistry practicals with saved history.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/language-translation", "Language Translation", "Language", "Translate text between multiple languages instantly", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.PLUS),
+    AiDirectoryTool("/ai/question-assistant", "AI Question Assistant", "Learning", "Type any doubt and get a clear step-by-step answer", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/practical-assistant", "Practical Assistant", "Math & Science", "Grade 11 & 12 Biology, Physics & Chemistry practicals with saved history.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/language-translation", "Language Translation", "Language", "Translate text between multiple languages instantly", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.MEMBER),
     AiDirectoryTool("/chat/nepali", "Nepali Language Tutor", "Language", "Vyakaran, rachana and sahitya — taught in Nepali.", AccessLevel.MEMBER),
     AiDirectoryTool("/chat/grammar", "English Grammar Console", "Language", "Grammar rules, writing skill and language development.", AccessLevel.MEMBER),
-    AiDirectoryTool("/ai/deep-dive", "Concept Explainer", "Math & Science", "Break down any formula or concept.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/mindmap-generator", "Mind Map Generator", "Visual Learning", "Turn a topic into a concept map.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/vocabulary-builder", "Vocabulary Builder", "Language", "Extract and learn key words from any text.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/diagrams", "Diagram", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.PLUS),
-    AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.PLUS),
+    AiDirectoryTool("/ai/deep-dive", "Concept Explainer", "Math & Science", "Break down any formula or concept.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/mindmap-generator", "Mind Map Generator", "Visual Learning", "Turn a topic into a concept map.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/vocabulary-builder", "Vocabulary Builder", "Language", "Extract and learn key words from any text.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/diagrams", "Diagram", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.MEMBER),
+    AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.MEMBER),
     // Owner-only surfaces: the cards stay visible (as on the website) but the
     // owner console cluster owns their native destinations; until it lands
     // they render at the Owner+ rung and never navigate to a fake screen.

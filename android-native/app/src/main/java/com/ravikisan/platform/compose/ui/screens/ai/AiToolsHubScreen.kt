@@ -188,10 +188,15 @@ fun AiToolsHubScreen(
     viewModel: AiToolsHubViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     var active by rememberSaveable { mutableStateOf("All") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showSaved by rememberSaveable { mutableStateOf(false) }
     val level = accessLevelFor(state.user)
+
+    LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+    }
 
     if (showSaved) {
         SavedAiResponsesScreen(onBack = { showSaved = false })
@@ -200,6 +205,11 @@ fun AiToolsHubScreen(
 
     LaunchedEffect(Unit) { viewModel.refresh() }
     val lifecycleOwner = LocalLifecycleOwner.current
+    var revealReady by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(140L)
+        revealReady = true
+    }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh()
@@ -391,6 +401,11 @@ fun AiToolsHubScreen(
             }
         }
 
+        if (!revealReady || state.online == null) {
+            item(span = { GridItemSpan(maxLineSpan) }, key = "ai-tools-skeleton") {
+                com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton(cardCount = 4)
+            }
+        } else {
         items(visible, key = { it.href }) { tool ->
             val available = hasLevel(level, tool.minLevel)
             val route = AiClusterNav.routeForWebHref(tool.href) ?: Routes.webPage(tool.href, tool.title)
@@ -399,7 +414,10 @@ fun AiToolsHubScreen(
             Card(
                 onClick = {
                     when {
-                        available -> onNavigate(route)
+                        available -> com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                            context = context,
+                            access = level,
+                        ) { onNavigate(route) }
                         state.user == null -> onNavigate(Routes.AUTH_LOGIN)
                         else -> onNavigate(Routes.PLANS)
                     }
@@ -482,6 +500,7 @@ fun AiToolsHubScreen(
                     }
                 }
             }
+        }
         }
     }
 }

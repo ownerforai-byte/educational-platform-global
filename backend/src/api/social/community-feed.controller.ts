@@ -188,7 +188,10 @@ async function commentLikesFor(
 const postSchema = z.object({
   title: z.string().trim().min(4).max(160),
   body: z.string().trim().min(1).max(20000),
-  category: z.enum(CATEGORIES),
+  category: z.preprocess(
+    (v) => (typeof v === "string" && v.trim() ? v.trim().toLowerCase() : "general"),
+    z.enum(CATEGORIES),
+  ),
   kind: z.enum(POST_KINDS).optional().default("discussion"),
   /** Explicitly ask @Verner to reply publicly once the post is published. */
   askVeer: z.boolean().optional(),

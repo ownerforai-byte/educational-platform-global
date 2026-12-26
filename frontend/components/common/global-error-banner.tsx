@@ -9,8 +9,18 @@ export interface WebAppErrorDetail {
   kind?: "offline" | "server" | "auth" | "generic";
 }
 
+const SERVER_UNREACHABLE_RE =
+  /(server\s*unreachable|internal\s*server|service[_\s]*unavailable|bad\s*gateway|gateway\s*timeout|could\s*not\s*reach\s*server|\b50[0-9]\b)/i;
+
+function isServerUnreachableError(detail?: WebAppErrorDetail | null): boolean {
+  if (!detail) return false;
+  if (detail.kind === "server") return true;
+  return SERVER_UNREACHABLE_RE.test(detail.message ?? "");
+}
+
 export function emitAppError(message: string, kind: WebAppErrorDetail["kind"] = "generic") {
   if (typeof window === "undefined") return;
+  if (isServerUnreachableError({ message, kind })) return;
   window.dispatchEvent(new CustomEvent<WebAppErrorDetail>("rn:app-error", { detail: { message, kind } }));
 }
 
@@ -37,7 +47,8 @@ export function GlobalErrorBanner() {
     };
     const onAppError = (evt: Event) => {
       const detail = (evt as CustomEvent<WebAppErrorDetail>).detail;
-      if (detail?.message) setError(detail);
+      if (!detail?.message || isServerUnreachableError(detail)) return;
+      setError(detail);
     };
     window.addEventListener("online", onOnline);
     window.addEventListener("rn:app-error", onAppError);

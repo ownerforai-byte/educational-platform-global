@@ -16,7 +16,12 @@ import {
   shapeNebPart,
   validateNebStructure,
 } from "../../src/api/ai/chapter-post.service.js";
-import { parseJsonLeniently, repairMarks } from "../../src/api/ai/chapter-post.controller.js";
+import {
+  isLanguageSubject,
+  parseJsonLeniently,
+  repairExtraMarks,
+  repairMarks,
+} from "../../src/api/ai/chapter-post.controller.js";
 
 describe("lenient JSON parsing", () => {
   test("a complete reply parses as-is", () => {
@@ -219,6 +224,24 @@ describe("mark repair", () => {
   test("an empty set is a no-op", () => {
     expect(() => repairMarks([])).not.toThrow();
   });
+
+  test("repairExtraMarks fixes 20-mark extra (which caused 95-mark total) to 25", () => {
+    const extra = [q(5), q(5), q(10, "long-answer")];
+    const repaired = repairExtraMarks(extra);
+    expect(repaired.reduce((sum, item) => sum + item.marks, 0)).toBe(25);
+  });
+
+  test("repairExtraMarks drops extra cleanly to [] (75 total) when cap prevents 25", () => {
+    const repaired = repairExtraMarks([q(20, "long-answer")]);
+    expect(repaired).toEqual([]);
+  });
+
+  test("isLanguageSubject detects English and Nepali subjects", () => {
+    expect(isLanguageSubject("english")).toBe(true);
+    expect(isLanguageSubject("nepali-11")).toBe(true);
+    expect(isLanguageSubject("physics")).toBe(false);
+    expect(isLanguageSubject("biology")).toBe(false);
+  });
 });
 
 describe("chapter-post route pins", () => {
@@ -261,6 +284,7 @@ describe("chapter-post route pins", () => {
       "utf8",
     );
     expect(workflow).toContain("/api/ai/chapter-post/cron?");
+    expect(workflow).toContain("classes=class-11-notes,class-12-notes");
     expect(workflow).toContain('cron: "0 0 * * *"'); // 00:00 UTC daily, every chapter
     const fnSrc = readFileSync(
       path.resolve(__dirname, "../../../firebase/functions/src/index.ts"),

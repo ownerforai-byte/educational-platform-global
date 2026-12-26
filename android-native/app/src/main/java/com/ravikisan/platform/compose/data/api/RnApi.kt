@@ -283,6 +283,14 @@ interface RnApi {
         @Path("postId") postId: String,
     ): Response<CommunityPostDetailResponse> = throw UnsupportedOperationException("Fake must override communityPostDetail")
 
+    /** `DELETE /api/community/feed/{postId}` - delete a post (author or platform owner). */
+    @DELETE("api/community/feed/{postId}")
+    suspend fun deleteCommunityPost(
+        @Header("Authorization") authorization: String,
+        @Path("postId") postId: String,
+    ): Response<com.ravikisan.platform.compose.core.contract.MobileOkResponse> =
+        throw UnsupportedOperationException("Fake must override deleteCommunityPost")
+
     /** `POST /api/community/feed/{postId}/like` - toggle like on a post. */
     @POST("api/community/feed/{postId}/like")
     suspend fun toggleCommunityPostLike(
@@ -512,6 +520,16 @@ interface RnApi {
     ): Response<UserStateGetResponse> = throw UnsupportedOperationException(
         "getUserState is best-effort sync; fakes need not implement it",
     )
+
+    /** `GET /api/community/model-sets` — live CEE & NEB model sets from GitHub Actions. */
+    @GET("api/community/model-sets")
+    suspend fun communityModelSets(
+        @Query("kind") kind: String? = null,
+        @Query("subject") subject: String? = null,
+        @Query("classLevel") classLevel: String? = null,
+        @Query("limit") limit: Int? = null,
+    ): Response<com.ravikisan.platform.compose.core.contract.CommunityModelSetsResponse> =
+        throw UnsupportedOperationException("communityModelSets requires real Retrofit API")
 
     /** `PUT /api/user-state/{namespace}` — account-scoped personal state (backed by R2 + Supabase). */
     @PUT("api/user-state/{namespace}")

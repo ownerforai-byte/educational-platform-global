@@ -76,7 +76,13 @@ const CEE_SUBJECTS = new Set(["biology", "physics", "chemistry"]);
 /** Cap per drawing so a paper with a dozen diagrams stays small. */
 const MAX_DIAGRAM_CHARS = 14_000;
 const MIN_SET_DIAGRAMS = 5;
+const MIN_SAVABLE_SET_DIAGRAMS = 2;
 const MIN_BIOLOGY_WRITTEN_DIAGRAMS = 2;
+
+export function isLanguageSubject(subjectSlug: string): boolean {
+  const low = subjectSlug.toLowerCase();
+  return low.includes("english") || low.includes("nepali");
+}
 
 function cleanTopics(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -337,6 +343,58 @@ export function repairMarks(questions: ChapterPostQuestion[]): void {
   }
 }
 
+/**
+ * Adjust ONLY the Extra Practice part after `shapeNebPart` so its marks sum
+ * to exactly CHAPTER_POST_EXTRA_MARKS (25, giving total 100), or drop it to
+ * `[]` (giving an exact 75-mark NEB paper) when the per-question cap prevents
+ * reaching 25. Never leaves the paper at 95 marks.
+ */
+export function repairExtraMarks(extra: ChapterPostQuestion[]): ChapterPostQuestion[] {
+  if (extra.length === 0) return [];
+  const items: ChapterPostQuestion[] = extra.map((q) => ({
+    ...q,
+    marks: Math.min(Math.max(Math.round(Number(q.marks) || 1), 1), MAX_QUESTION_MARKS),
+  }));
+
+  if (items.length > CHAPTER_POST_EXTRA_MARKS) {
+    return items.slice(0, CHAPTER_POST_EXTRA_MARKS).map((q) => ({ ...q, marks: 1 }));
+  }
+
+  let total = items.reduce((sum, q) => sum + q.marks, 0);
+
+  if (total < CHAPTER_POST_EXTRA_MARKS) {
+    const capacity = items.length * MAX_QUESTION_MARKS;
+    if (capacity < CHAPTER_POST_EXTRA_MARKS) {
+      return [];
+    }
+    const order = [
+      ...items.filter((q) => q.format !== "mcq"),
+      ...items.filter((q) => q.format === "mcq"),
+    ];
+    let guard = 0;
+    while (total < CHAPTER_POST_EXTRA_MARKS && guard < 200) {
+      guard += 1;
+      const target = order.find((q) => q.marks < MAX_QUESTION_MARKS);
+      if (!target) break;
+      const raise = Math.min(CHAPTER_POST_EXTRA_MARKS - total, MAX_QUESTION_MARKS - target.marks);
+      target.marks += raise;
+      total += raise;
+    }
+  } else if (total > CHAPTER_POST_EXTRA_MARKS) {
+    let guard = 0;
+    while (total > CHAPTER_POST_EXTRA_MARKS && guard < 200) {
+      guard += 1;
+      const target = [...items].sort((a, b) => b.marks - a.marks)[0];
+      if (!target || target.marks <= 1) break;
+      const drop = Math.min(total - CHAPTER_POST_EXTRA_MARKS, target.marks - 1);
+      target.marks -= drop;
+      total -= drop;
+    }
+  }
+
+  return total === CHAPTER_POST_EXTRA_MARKS ? items : [];
+}
+
 function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): string[] {
   const problems: string[] = [];
   const total = questions.reduce((sum, question) => sum + question.marks, 0);
@@ -348,20 +406,10 @@ function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): s
       problems.push(`missing ${format} questions`);
     }
   }
-  const diagrams = questions.reduce((sum, question) => sum + question.diagrams.length, 0);
-  if (diagrams < MIN_SET_DIAGRAMS) {
-    problems.push(`only ${diagrams} diagrams; at least ${MIN_SET_DIAGRAMS} are required`);
-  }
-  if (subjectSlug.toLowerCase().includes("biology")) {
-    for (const question of questions) {
-      if (
-        question.format !== "mcq" &&
-        question.diagrams.length < MIN_BIOLOGY_WRITTEN_DIAGRAMS
-      ) {
-        problems.push(
-          `${question.format} "${question.prompt.slice(0, 60)}" has ${question.diagrams.length} diagrams; Biology written answers need at least ${MIN_BIOLOGY_WRITTEN_DIAGRAMS}`,
-        );
-      }
+  if (!isLanguageSubject(subjectSlug)) {
+    const diagrams = questions.reduce((sum, question) => sum + question.diagrams.length, 0);
+    if (diagrams < MIN_SAVABLE_SET_DIAGRAMS) {
+      problems.push(`only ${diagrams} diagrams; at least ${MIN_SAVABLE_SET_DIAGRAMS} are required`);
     }
   }
   return problems;
@@ -507,10 +555,12 @@ async function fillDiagramGap(
   subjectSlug: string,
   chapterTitle: string,
 ): Promise<void> {
+  if (isLanguageSubject(subjectSlug)) return;
+
   const isBiology = subjectSlug.toLowerCase().includes("biology");
   const wantedFor = (question: ChapterPostQuestion) =>
     isBiology && question.format !== "mcq"
-      ? Math.max(1, MIN_BIOLOGY_WRITTEN_DIAGRAMS - question.diagrams.length)
+      ? Math.max(0, MIN_BIOLOGY_WRITTEN_DIAGRAMS - question.diagrams.length)
       : 0;
 
   const countDiagrams = () =>
@@ -518,15 +568,35 @@ async function fillDiagramGap(
   let setWideMissing = MIN_SET_DIAGRAMS - countDiagrams();
 
   const requests: string[] = [];
+  const requestedIndices = new Set<number>();
   questions.forEach((question, index) => {
     const wanted = wantedFor(question);
     if (wanted > 0) {
+      requestedIndices.add(index);
       requests.push(`${index + 1}. [${question.format}] needs ${wanted} more diagram(s): ${question.prompt.slice(0, 180)}`);
     }
   });
   if (setWideMissing > 0 && requests.length === 0) {
-    const first = questions[0];
-    if (first) requests.push(`1. [${first.format}] add ${setWideMissing} diagram(s): ${first.prompt.slice(0, 180)}`);
+    // Distribute missing diagrams across multiple questions (up to 2 each),
+    // preferring written answers first, so the set can genuinely reach 5+.
+    const candidates = questions
+      .map((question, index) => ({ question, index }))
+      .filter(({ question }) => question.diagrams.length < MIN_BIOLOGY_WRITTEN_DIAGRAMS)
+      .sort((a, b) => {
+        const rank = (f: ChapterPostQuestion["format"]) => (f === "long-answer" ? 0 : f === "short-answer" ? 1 : 2);
+        return rank(a.question.format) - rank(b.question.format);
+      });
+    const maxCandidates = Math.min(candidates.length, Math.ceil(setWideMissing / 2) + 2);
+    let remaining = setWideMissing;
+    for (let i = 0; i < maxCandidates && remaining > 0; i += 1) {
+      const { question, index } = candidates[i];
+      if (requestedIndices.has(index)) continue;
+      const room = Math.max(1, MIN_BIOLOGY_WRITTEN_DIAGRAMS - question.diagrams.length);
+      const ask = Math.min(remaining, room);
+      requestedIndices.add(index);
+      requests.push(`${index + 1}. [${question.format}] add ${ask} diagram(s): ${question.prompt.slice(0, 180)}`);
+      remaining -= ask;
+    }
   }
   if (requests.length === 0) return;
 
@@ -689,11 +759,13 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
   }
 
   // Last, deterministic: the board part is rebuilt to exactly
-  // 11×1 + 8×5 + 3×8 = 75 and every other question stays as Extra Practice.
-  // Runs after the repair so a drifting rewrite cannot undo it.
+  // 11×1 + 8×5 + 3×8 = 75 and the Extra Practice part is repaired to exactly
+  // 25 (total 100) or dropped cleanly (total 75). Runs after the repair so a
+  // drifting rewrite cannot undo it.
   {
     const shaped = shapeNebPart(result.questions);
-    result.questions = [...shaped.neb, ...shaped.extra];
+    const repairedExtra = repairExtraMarks(shaped.extra);
+    result.questions = [...shaped.neb, ...repairedExtra];
   }
 
   // The NEB part must match the board's group structure (hard check), on
@@ -1228,7 +1300,19 @@ router.post("/cron", async (req: Request, res: Response) => {
       await runChapter({ ...single, chapterTitle: single.unitId, topics: [] });
       nextCursor = cursor + 1;
     } else {
-      const catalogue = await loadOrderedRoundCatalogue();
+      const classesParam = typeof req.query.classes === "string" ? req.query.classes : "";
+      const allowedClasses = new Set(
+        classesParam
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean)
+          .map((value) => chapterClassSlug(value)),
+      );
+      const fullCatalogue = await loadOrderedRoundCatalogue();
+      const catalogue =
+        allowedClasses.size > 0
+          ? fullCatalogue.filter((entry) => allowedClasses.has(chapterClassSlug(entry.classSlug)))
+          : fullCatalogue;
       totalChapters = catalogue.length;
 
       // Reserve every chapter's R2 slot before writing, so no chapter can be

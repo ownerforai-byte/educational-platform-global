@@ -226,6 +226,38 @@ data class UsernameCheckResponse(
     val reason: String? = null,
 )
 
+// ── /api/profile/:username (public student profile + posts + follow) ────────
+
+@Serializable
+data class PublicProfileResponse(
+    val profile: PublicProfileDto? = null,
+    val stats: ProfileStatsDto? = null,
+    val following: Boolean = false,
+    val error: String? = null,
+)
+
+@Serializable
+data class PublicProfilePostDto(
+    val id: String,
+    val title: String = "",
+    val body: String = "",
+    val category: String? = null,
+    val createdAt: String? = null,
+    val updatedAt: String? = null,
+)
+
+@Serializable
+data class PublicProfilePostsResponse(
+    val posts: List<PublicProfilePostDto> = emptyList(),
+)
+
+@Serializable
+data class FollowToggleResponse(
+    val ok: Boolean = false,
+    val following: Boolean = false,
+    val error: String? = null,
+)
+
 // ── Exam hub aggregation (REUSES existing countdown + practice + pyq DTOs) ──
 
 /**

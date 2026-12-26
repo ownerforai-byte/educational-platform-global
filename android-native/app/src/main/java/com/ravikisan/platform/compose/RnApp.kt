@@ -21,6 +21,7 @@ class RnApp : Application(), ImageLoaderFactory {
         }
         com.ravikisan.platform.compose.core.AppServiceCoordinator.registerDefaults(this)
         runCatching { ru.noties.jlatexmath.JLatexMathAndroid.init(this) }
+        runCatching { com.ravikisan.platform.compose.ui.components.ads.AppOpenAdManager.install(this) }
         createNotificationChannels()
     }
 

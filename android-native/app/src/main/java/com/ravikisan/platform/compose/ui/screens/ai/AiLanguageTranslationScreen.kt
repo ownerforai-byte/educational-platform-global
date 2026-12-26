@@ -806,7 +806,7 @@ fun AiLanguageTranslationScreen(
                         }
 
                         Text(
-                            "$resWords words  Â·  ~1 min read",
+                            "$resWords words  ·  ~1 min read",
                             fontSize = 12.sp,
                             color = Color(0xFF6B7280),
                         )

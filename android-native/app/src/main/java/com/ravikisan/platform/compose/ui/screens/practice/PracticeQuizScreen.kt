@@ -255,6 +255,9 @@ fun PracticeQuizScreen(
                                     )
                                 }
                             }
+                            item(key = "practice-quiz-ad") {
+                                com.ravikisan.platform.compose.ui.components.ads.BannerAd()
+                            }
                         }
                     }
                 }

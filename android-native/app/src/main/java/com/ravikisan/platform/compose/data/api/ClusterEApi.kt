@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.data.api
 
+import com.ravikisan.platform.compose.core.contract.FollowToggleResponse
 import com.ravikisan.platform.compose.core.contract.MobileCreditsResponse
 import com.ravikisan.platform.compose.core.contract.MobileMindmapFileResponse
 import com.ravikisan.platform.compose.core.contract.MobileMindmapsResponse
@@ -8,6 +9,8 @@ import com.ravikisan.platform.compose.core.contract.ProfileImageChangeResponse
 import com.ravikisan.platform.compose.core.contract.ProfileMeResponse
 import com.ravikisan.platform.compose.core.contract.ProfileUpdateRequest
 import com.ravikisan.platform.compose.core.contract.ProfileUpdateResponse
+import com.ravikisan.platform.compose.core.contract.PublicProfilePostsResponse
+import com.ravikisan.platform.compose.core.contract.PublicProfileResponse
 import com.ravikisan.platform.compose.core.contract.UsernameCheckResponse
 import retrofit2.Response
 import okhttp3.RequestBody
@@ -17,6 +20,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
@@ -110,4 +114,32 @@ interface ClusterEApi {
         @Query("username") username: String,
         @Header("Authorization") authorization: String? = null,
     ): Response<UsernameCheckResponse>
+
+    /** `GET /api/profile/{username}` — public student profile view. */
+    @GET("api/profile/{username}")
+    suspend fun publicProfile(
+        @Path("username") username: String,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<PublicProfileResponse>
+
+    /** `GET /api/profile/{username}/posts` — public student community posts. */
+    @GET("api/profile/{username}/posts")
+    suspend fun publicProfilePosts(
+        @Path("username") username: String,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<PublicProfilePostsResponse>
+
+    /** `POST /api/profile/{username}/follow` — follow student. */
+    @POST("api/profile/{username}/follow")
+    suspend fun followUser(
+        @Path("username") username: String,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<FollowToggleResponse>
+
+    /** `DELETE /api/profile/{username}/follow` — unfollow student. */
+    @DELETE("api/profile/{username}/follow")
+    suspend fun unfollowUser(
+        @Path("username") username: String,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<FollowToggleResponse>
 }

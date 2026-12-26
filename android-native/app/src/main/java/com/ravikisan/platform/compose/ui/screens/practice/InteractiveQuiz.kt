@@ -2,9 +2,19 @@ package com.ravikisan.platform.compose.ui.screens.practice
 
 import android.net.Uri
 import android.widget.VideoView
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -14,10 +24,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.quiz.QuizBottomNavBar
 import com.ravikisan.platform.compose.ui.components.quiz.QuizCollapsibleHero
 import com.ravikisan.platform.compose.ui.components.quiz.QuizExitConfirmSheet
@@ -52,7 +64,7 @@ private fun Header(title: String, back: () -> Unit, extra: @Composable ColumnSco
     Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(sea, Color(0xFF104565))))
         .padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = back) { Text("Ã¢â€ Â Back", color = Color.White) }
+            TextButton(onClick = back) { Text("← Back", color = Color.White) }
             Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
         extra()
@@ -82,6 +94,7 @@ private fun Action(label: String, enabled: Boolean = true, click: () -> Unit) {
 fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> String, chapter: ChapterQuiz? = null, close: () -> Unit) {
     val context = LocalContext.current
     val network by com.ravikisan.platform.compose.core.network.LiveConnectionObserver.state.collectAsState()
+    val isTrulyOffline = !network.isOnline && !network.awaitingValidation
     val prefs = remember(account) { context.getSharedPreferences("quiz-v1-$account", 0) }
     val catalog by produceState(initialValue = emptyList<com.ravikisan.platform.compose.ui.screens.notes.NoteClass>()) {
         value = withContext(Dispatchers.IO) { loadNoteIndex(context).classes.filter { it.subjects.isNotEmpty() }.sortedBy { it.slug.substringAfterLast('-').toIntOrNull() } }
@@ -93,6 +106,8 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
         mutableStateOf(chapter?.subject ?: prefs.getString("setting.subject", "") ?: "")
     }
     var chapters by rememberSaveable { mutableStateOf(listOfNotNull(chapter?.title)) }
+    var chaptersDropdownOpen by rememberSaveable { mutableStateOf(false) }
+    var chapterSearch by rememberSaveable { mutableStateOf("") }
     var lastRows by rememberSaveable { mutableStateOf(intArrayOf()) }
     var elapsed by rememberSaveable { mutableIntStateOf(0) }
     var difficulty by rememberSaveable {
@@ -160,7 +175,12 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                     put("subject", subject)
                                     put("grade", grade.substringAfterLast(' ').toInt())
                                     put("chapters", JsonArray(chapters.map { JsonPrimitive(it) }))
-                                    put("difficulty", difficulty)
+                                    val normalizedDifficulty = when (difficulty.trim().lowercase()) {
+                                        "easy" -> "Easy"
+                                        "hard" -> "Hard"
+                                        else -> "Intermediate"
+                                    }
+                                    put("difficulty", normalizedDifficulty)
                                     put("count", count)
                                 }
                                 val data = JSONObject(request(body, false))
@@ -172,14 +192,19 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                 selected = set.id
                                 page = if (video == 0) "play" else "video"
                             } catch (e: CancellationException) { throw e }
-                            catch (_: Exception) {
-                                error = "CouldnÃ¢â‚¬â„¢t generate this quiz. Check your connection and retry, or use Downloads."
+                            catch (e: Exception) {
+                                val msg = e.message.orEmpty()
+                                error = when {
+                                    msg.contains("429") -> "Please wait a few seconds before starting another quiz."
+                                    msg.contains("401") -> "Please sign in to generate a quiz."
+                                    else -> "Couldn't generate this quiz. Check your connection and retry, or use Downloads."
+                                }
                                 page = "setup"
                             }
                         }
                     }
                     page == "video" -> {
-                        Header("Verner Ã‚Â· Sponsor", { page = "play" }) {}
+                        Header("Verner · Sponsor", { page = "play" }) {}
                         AndroidView(factory = { ctx -> VideoView(ctx).apply {
                             setOnCompletionListener { page = "play" }
                             setOnErrorListener { _, _, _ -> page = "play"; true }
@@ -241,12 +266,12 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                     }
                     page == "history" || page == "downloads" -> {
                         Header(if (page == "history") "Quiz analytics" else "My downloads", { exit() }) {
-                            Text("Quizzes Ã‚Â· ${sets.size} saved offline", color = Color.White)
+                            Text("Quizzes · ${sets.size} saved offline", color = Color.White)
                         }
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             if (page == "history") {
                                 if (history.isEmpty()) Text("Finish a quiz to see your progress.")
-                                history.asReversed().forEach { Text(it.getString("title") + "   Ã‚Â·   " + it.getInt("score") + "%") }
+                                history.asReversed().forEach { Text(it.getString("title") + "   ·   " + it.getInt("score") + "%") }
                             }
                             var search by remember { mutableStateOf("") }
                             OutlinedTextField(search, { search = it }, label = { Text("Search quizzes") }, shape = round)
@@ -254,10 +279,10 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                 OutlinedCard(Modifier.fillMaxWidth(), shape = round) {
                                     Column(Modifier.padding(14.dp)) {
                                         Text(set.title, fontWeight = FontWeight.Bold)
-                                        Text("${set.questions.size} questions Ã‚Â· ${set.data.getString("difficulty")}")
+                                        Text("${set.questions.size} questions · ${set.data.getString("difficulty")}")
                                         Text(prefs.getString("rows.${set.id}", null) ?: set.stages.distinct().joinToString())
                                         val pending = prefs.contains("pending.${set.id}")
-                                        if (pending) Text("Result saved on device Ã‚Â· Waiting to sync")
+                                        if (pending) Text("Result saved on device · Waiting to sync")
                                         Row {
                                             TextButton({ retry = false; selected = set.id; page = "play" }) { Text("Play") }
                                             TextButton({ selected = set.id; page = "review" }, enabled = prefs.contains("answers." + set.id)) { Text("Review") }
@@ -281,7 +306,10 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             }
                             if (answers.length() == 0) Text("Play this quiz first.")
                             else active.questions.forEachIndexed { i, q ->
-                                Text((if (answers.optInt(i) == q.correct) "Ã¢Å“â€œ " else "Ã¢Å“â€” ") + q.prompt, fontWeight = FontWeight.Bold)
+                                MathText(
+                                    text = (if (answers.optInt(i) == q.correct) "✓ " else "✗ ") + q.prompt,
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                )
                                 Explanation(q)
                             }
                         }
@@ -290,16 +318,16 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                         Header(chapter.title, close) {}
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text("$grade Ã‚Â· $subject", color = sea)
+                            Text("$grade · $subject", color = sea)
                             Text("10 questions", style = MaterialTheme.typography.titleLarge)
                             Options(listOf("Easy", "Intermediate", "Hard"), setOf(difficulty)) { difficulty = it }
                             Text("Your first result syncs to your account. Verner receives your score, chapter progress, account ID and email by email. Replays are for practice.")
                             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
-                            if (!network.isOnline) Text("Connect to create a new quiz or try a saved one.")
-                            Action("Start chapter quiz", network.isOnline) { retry = false; error = ""; page = "loading" }
-                            sets.filter { it.title == "$grade Ã‚Â· $subject" && it.chapters == chapters }.forEach { set ->
+                            if (isTrulyOffline) Text("Connect to create a new quiz or try a saved one.")
+                            Action("Start chapter quiz", enabled = true) { retry = false; error = ""; page = "loading" }
+                            sets.filter { it.title == "$grade · $subject" && it.chapters == chapters }.forEach { set ->
                                 OutlinedButton({ selected = set.id; retry = false; page = "play" }) {
-                                    Text("Practice saved quiz Ã‚Â· " + java.util.Date(set.data.optLong("saved")))
+                                    Text("Practice saved quiz · " + java.util.Date(set.data.optLong("saved")))
                                 }
                             }
                         }
@@ -331,9 +359,9 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                     .padding(horizontal = 16.dp, vertical = 14.dp),
                                 verticalArrangement = Arrangement.spacedBy(14.dp),
                             ) {
-                                if (!network.isOnline) {
+                                if (isTrulyOffline) {
                                     Text(
-                                        "Offline Ã‚Â· Play a saved quiz in Downloads.",
+                                        "Offline · Play a saved quiz in Downloads.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = QuizThemeTokens.AmberDark,
                                     )
@@ -376,7 +404,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                                 )
                                             }
                                             Text(
-                                                "Resume Ã¢â€ â€™",
+                                                "Resume →",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = QuizThemeTokens.SkyFg,
@@ -385,7 +413,10 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                     }
                                 }
                                 QuizSectionTitle("Your Class")
-                                Options(catalog.map { it.label }, setOf(grade)) { grade = it; subject = ""; chapters = emptyList() }
+                                Options(catalog.map { it.label }, setOf(grade)) {
+                                    grade = it; subject = ""; chapters = emptyList()
+                                    chapterSearch = ""; chaptersDropdownOpen = false
+                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     TextButton({ page = "history" }) { Text("Analytics") }
                                     TextButton({ page = "downloads" }) { Text("Downloads (${sets.size})") }
@@ -396,29 +427,175 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                     onSelectSubject = { slug ->
                                         subject = course.find { it.slug == slug }?.label.orEmpty()
                                         chapters = emptyList()
+                                        chapterSearch = ""
+                                        chaptersDropdownOpen = false
                                     },
                                 )
                                 if (units.isNotEmpty()) {
+                                    val maxChapters = minOf(count, 10)
+                                    val filteredUnits = remember(units, chapterSearch) {
+                                        val q = chapterSearch.trim()
+                                        if (q.isEmpty()) units else units.filter { it.contains(q, ignoreCase = true) }
+                                    }
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
-                                        QuizSectionTitle("Chapters Ã‚Â· ${chapters.size} selected")
-                                        TextButton({ chapters = if (chapters.isEmpty()) units.take(minOf(count, 10)) else emptyList() }) {
-                                            Text(if (chapters.isNotEmpty()) "Clear" else "Mix ${minOf(count, 10, units.size)}")
+                                        QuizSectionTitle("Chapters · ${chapters.size} selected")
+                                        TextButton({
+                                            chapters = if (chapters.isEmpty()) units.take(maxChapters) else emptyList()
+                                        }) {
+                                            Text(if (chapters.isNotEmpty()) "Clear" else "Mix ${minOf(maxChapters, units.size)}")
                                         }
                                     }
-                                    units.forEach { title ->
-                                        val checked = title in chapters
-                                        OutlinedCard(
-                                            onClick = { chapters = if (checked) chapters - title else chapters + title },
-                                            enabled = checked || chapters.size < minOf(count, 10),
-                                            shape = round,
+                                    // Searchable dropdown trigger
+                                    Surface(
+                                        onClick = { chaptersDropdownOpen = !chaptersDropdownOpen },
+                                        shape = round,
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(
+                                            if (chaptersDropdownOpen) 1.5.dp else 1.dp,
+                                            if (chaptersDropdownOpen) sea else MaterialTheme.colorScheme.outlineVariant,
+                                        ),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
                                         ) {
-                                            Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                Checkbox(checked, null)
-                                                Text(title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 10.dp))
+                                            Text(
+                                                text = when (chapters.size) {
+                                                    0 -> "Select chapters..."
+                                                    1 -> chapters.first()
+                                                    else -> "${chapters.size} chapters selected"
+                                                },
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = if (chapters.isEmpty()) FontWeight.Normal else FontWeight.SemiBold,
+                                                color = if (chapters.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            Icon(
+                                                imageVector = if (chaptersDropdownOpen) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                                                contentDescription = if (chaptersDropdownOpen) "Collapse chapters" else "Expand chapters",
+                                                tint = sea,
+                                            )
+                                        }
+                                    }
+                                    if (chapters.isNotEmpty()) {
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            chapters.forEach { title ->
+                                                InputChip(
+                                                    selected = true,
+                                                    onClick = { chapters = chapters - title },
+                                                    label = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                                    trailingIcon = {
+                                                        Icon(
+                                                            Icons.Filled.Close,
+                                                            contentDescription = "Remove $title",
+                                                            modifier = Modifier.size(16.dp),
+                                                        )
+                                                    },
+                                                    shape = RoundedCornerShape(10.dp),
+                                                )
+                                            }
+                                        }
+                                    }
+                                    AnimatedVisibility(
+                                        visible = chaptersDropdownOpen,
+                                        enter = fadeIn() + expandVertically(),
+                                        exit = fadeOut() + shrinkVertically(),
+                                    ) {
+                                        Surface(
+                                            shape = round,
+                                            color = MaterialTheme.colorScheme.surface,
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                            shadowElevation = 2.dp,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.padding(12.dp),
+                                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                            ) {
+                                                OutlinedTextField(
+                                                    value = chapterSearch,
+                                                    onValueChange = { chapterSearch = it },
+                                                    placeholder = { Text("Search chapters...") },
+                                                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                                                    trailingIcon = {
+                                                        if (chapterSearch.isNotEmpty()) {
+                                                            IconButton(onClick = { chapterSearch = "" }) {
+                                                                Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                                                            }
+                                                        }
+                                                    },
+                                                    singleLine = true,
+                                                    shape = RoundedCornerShape(12.dp),
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                )
+                                                Column(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .heightIn(max = 260.dp)
+                                                        .verticalScroll(rememberScrollState()),
+                                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                                ) {
+                                                    if (filteredUnits.isEmpty()) {
+                                                        Text(
+                                                            "No chapters found for \"$chapterSearch\"",
+                                                            style = MaterialTheme.typography.bodySmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
+                                                        )
+                                                    } else {
+                                                        filteredUnits.forEach { title ->
+                                                            val checked = title in chapters
+                                                            val enabled = checked || chapters.size < maxChapters
+                                                            Row(
+                                                                modifier = Modifier
+                                                                    .fillMaxWidth()
+                                                                    .clickable(enabled = enabled) {
+                                                                        chapters = if (checked) chapters - title else chapters + title
+                                                                    }
+                                                                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                                                                verticalAlignment = Alignment.CenterVertically,
+                                                            ) {
+                                                                Checkbox(
+                                                                    checked = checked,
+                                                                    onCheckedChange = null,
+                                                                    enabled = enabled,
+                                                                )
+                                                                Text(
+                                                                    text = title,
+                                                                    style = MaterialTheme.typography.bodyMedium,
+                                                                    color = if (enabled) MaterialTheme.colorScheme.onSurface
+                                                                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                                                    modifier = Modifier.padding(start = 10.dp),
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                ) {
+                                                    Text(
+                                                        "Max $maxChapters chapters",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    )
+                                                    TextButton(onClick = { chaptersDropdownOpen = false }) {
+                                                        Text("Done", fontWeight = FontWeight.Bold, color = sea)
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -432,6 +609,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                                     onSelectDifficulty = { difficulty = it },
                                     onSelectCount = { count = it; chapters = chapters.take(it) },
                                     onSelectFormat = { format = it },
+                                    showFormatPicker = false,
                                 )
                                 Text(
                                     "Start with basics. Score 80% in a chapter to advance. Your first result syncs to your account. Replays are for practice.",
@@ -442,7 +620,7 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
                             QuizStickyStartBar(
                                 questionCount = count,
                                 generating = false,
-                                enabled = chapters.isNotEmpty() && network.isOnline,
+                                enabled = chapters.isNotEmpty(),
                                 onStart = { retry = false; error = ""; page = "loading" },
                             )
                         }
@@ -451,8 +629,8 @@ fun InteractiveQuiz(account: String, request: suspend (JsonObject, Boolean) -> S
             }
         }
     }
-    LaunchedEffect(revision, network.reconnectEpoch, network.isOnline) {
-        if (!network.isOnline) return@LaunchedEffect
+    LaunchedEffect(revision, network.reconnectEpoch, network.isOnline, network.awaitingValidation) {
+        if (!network.isOnline && !network.awaitingValidation) return@LaunchedEffect
         for ((name, value) in prefs.all.filterKeys { it.startsWith("pending.") }) {
             val id = name.removePrefix("pending.")
             try {
@@ -473,8 +651,8 @@ private fun Explanation(q: FreeQuestion) {
     Column(Modifier.fillMaxWidth().background(mint.copy(alpha = .09f), round).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Explanation", fontWeight = FontWeight.Bold)
-        Text(q.explanation)
-        Text("Correct option Ã‚Â· " + q.rightOption, fontWeight = FontWeight.Bold)
+        MathText(q.explanation)
+        MathText("Correct option · " + q.rightOption, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold))
     }
 }
 
@@ -691,7 +869,7 @@ private fun QuizResult(set: QuizSet, questions: List<FreeQuestion>, picks: List<
                 val q = questions[i]
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Q" + (i + 1) + "  " + q.prompt, fontWeight = FontWeight.Bold)
+                        MathText("Q" + (i + 1) + "  " + q.prompt, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold))
                         if (picks[i] < 0) Text("Skipped")
                         q.options.forEachIndexed { j, option ->
                             val tint = when (j) {
@@ -701,8 +879,10 @@ private fun QuizResult(set: QuizSet, questions: List<FreeQuestion>, picks: List<
                             }
                             Surface(Modifier.fillMaxWidth(), shape = round, border = BorderStroke(1.dp, tint),
                                 color = tint.copy(alpha = .08f)) {
-                                Text((when (j) { q.correct -> "Ã¢Å“â€œ "; picks[i] -> "Ã¢Å“â€” "; else -> "" }) + option,
-                                    Modifier.padding(12.dp))
+                                MathText(
+                                    (when (j) { q.correct -> "✓ "; picks[i] -> "✗ "; else -> "" }) + option,
+                                    modifier = Modifier.padding(12.dp),
+                                )
                             }
                         }
                         Explanation(q)

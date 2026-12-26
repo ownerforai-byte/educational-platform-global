@@ -67,6 +67,10 @@ import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 import { isStandaloneReaderChrome } from "@/lib/standalone-reader";
 import { renderNoteHtml } from "@/lib/content/pipeline";
 import { ensureMathDelimiters } from "@/lib/content/katex";
+import {
+  fetchCommunityModelSets,
+  type CommunityModelSetItem,
+} from "@/lib/api/community";
 
 export type CompanionTabProfile =
   | "default"
@@ -296,6 +300,7 @@ export const LANGUAGE_SYLLABUS_PRO_TAB_IDS = [
   "exam-tips",
   "journal",
   "resources",
+  "post",
 ] as const;
 
 const ALL_COMPANION_TABS: ContentTab[] = [
@@ -446,6 +451,9 @@ function ChapterPostPanel({
   const [paper, setPaper] = useState<ChapterExamPaper | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [nebSets, setNebSets] = useState<CommunityModelSetItem[]>([]);
+  const [nebLoading, setNebLoading] = useState(true);
+  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
 
   const scope = `${classSlug}/${subjectSlug}/${unitId}`;
 
@@ -480,27 +488,134 @@ function ChapterPostPanel({
     };
   }, [scope]);
 
+  // Also load the GitHub Actions NEB model sets for this subject so the Post
+  // tab has real solved questions ready immediately alongside the 75-mark paper.
+  useEffect(() => {
+    let active = true;
+    const loadSets = async () => {
+      try {
+        const res = await fetchCommunityModelSets({
+          kind: "neb",
+          subject: subjectSlug,
+          limit: 25,
+        });
+        if (active) setNebSets(res.items ?? []);
+      } catch {
+        if (active) setNebSets([]);
+      } finally {
+        if (active) setNebLoading(false);
+      }
+    };
+    void loadSets();
+    return () => {
+      active = false;
+    };
+  }, [subjectSlug]);
+
   return (
-    <div className="space-y-4">
-      <p className="text-xs text-muted-foreground print:hidden">
-        Veer-generated NEB model paper · 75 marks · written continuously, one chapter after another, and saved
-        privately in R2 · this page refreshes itself every minute
-      </p>
-      {error && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700 print:hidden">{error}</p>}
-      {isLoading && !paper ? (
-        <p className="text-sm text-muted-foreground print:hidden">Loading the saved chapter paper…</p>
-      ) : paper ? (
-        <ChapterPostPaper paper={paper} />
-      ) : (
-        <div className="space-y-1 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
-          <p className="font-semibold text-foreground">This chapter is still in the queue.</p>
-          <p>
-            Veer writes the chapter sets continuously, one chapter after another, and saves each in
-            R2. This one has not been reached yet; the page re-checks every minute, so the set
-            appears here by itself once it is written.
-          </p>
+    <div className="space-y-6">
+      <div className="space-y-4">
+        <p className="text-xs text-muted-foreground print:hidden">
+          Verner-generated NEB model paper · 75 marks · written continuously, one chapter after another, and saved
+          privately in R2 · this page refreshes itself every minute
+        </p>
+        {error && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700 print:hidden">{error}</p>}
+        {isLoading && !paper ? (
+          <p className="text-sm text-muted-foreground print:hidden">Loading the saved chapter paper…</p>
+        ) : paper ? (
+          <ChapterPostPaper paper={paper} />
+        ) : (
+          <div className="space-y-1 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
+            <p className="font-semibold text-foreground">This chapter&apos;s 75-mark paper is queued.</p>
+            <p>
+              Verner writes the chapter sets continuously, one chapter after another, and saves each in
+              R2. Check the live NEB subject model sets below while this chapter is generated.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <section className="space-y-3 border-t border-border pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-base font-bold capitalize">
+              NEB {subjectSlug.replace(/-\d+$/, "")} Model Sets
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Continuously generated Class 11 &amp; 12 solved board questions for {chapterTitle}.
+            </p>
+          </div>
+          <Link
+            href="/ai/community/sets"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          >
+            All CEE &amp; NEB sets
+            <ArrowRight className="h-3 w-3" aria-hidden />
+          </Link>
         </div>
-      )}
+
+        {nebLoading ? (
+          <p className="text-sm text-muted-foreground">Loading NEB model sets…</p>
+        ) : nebSets.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+            No NEB model sets published for this subject yet.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {nebSets.map((item, idx) => {
+              const revealed = Boolean(openAnswers[item.id]);
+              return (
+                <div key={item.id} className="rounded-xl border border-border bg-card p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-primary">
+                      NEB Set {idx + 1}
+                    </span>
+                    <span className="rounded-full bg-muted px-2 py-0.5">
+                      {item.classLevel === "class-11"
+                        ? "Class 11"
+                        : item.classLevel === "class-12"
+                          ? "Class 12"
+                          : "NEB +2"}
+                    </span>
+                    {item.createdAt && (
+                      <span>{item.createdAt.slice(0, 10)}</span>
+                    )}
+                  </div>
+                  <PostText content={item.question} className="text-sm font-medium [&_p]:my-1" />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setOpenAnswers((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                    }
+                  >
+                    {revealed ? "Hide Answer & Explanation" : "Show Answer & Explanation"}
+                  </Button>
+                  {revealed && (
+                    <div className="space-y-2 rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-sm dark:border-emerald-900 dark:bg-emerald-950/30">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                          Answer
+                        </p>
+                        <PostText content={item.answer} className="mt-0.5 [&_p]:my-1" />
+                      </div>
+                      {item.explanation && (
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                            Explanation
+                          </p>
+                          <PostText content={item.explanation} className="mt-0.5 [&_p]:my-1" />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

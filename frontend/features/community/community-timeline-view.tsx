@@ -91,11 +91,15 @@ export function CommunityTimelineView() {
           ) : null}
         </div>
         {isSignedIn ? (
-          <div className="grid grid-cols-3 text-center text-xs font-bold">
+          <div className="grid grid-cols-4 text-center text-xs font-bold">
             <span className="flex flex-col items-center pt-2 text-white">
               <span className="pb-1.5">Community</span>
               <span className="h-[3px] w-3/4 rounded-full bg-white" />
             </span>
+            <Link href="/ai/community/sets" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
+              <span className="pb-1.5">CEE sets</span>
+              <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
+            </Link>
             <Link href="/users" className="flex flex-col items-center pt-2 text-white/75 transition hover:text-white">
               <span className="inline-flex items-center gap-1 pb-1.5">
                 <Users className="h-3.5 w-3.5" aria-hidden />
@@ -111,7 +115,13 @@ export function CommunityTimelineView() {
               <span className="h-[3px] w-3/4 rounded-full bg-transparent" />
             </Link>
           </div>
-        ) : null}
+        ) : (
+          <div className="flex border-t border-white/15 px-3 py-1.5 text-xs font-semibold">
+            <Link href="/ai/community/sets" className="rounded-full bg-white/15 px-3 py-1 text-white transition hover:bg-white/25">
+              CEE &amp; NEB sets
+            </Link>
+          </div>
+        )}
       </div>
 
       <CommunityErrorAlert error={error} />

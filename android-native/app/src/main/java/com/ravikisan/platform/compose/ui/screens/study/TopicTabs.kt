@@ -95,11 +95,12 @@ val LANGUAGE_PRO_TAB_IDS: List<String> = listOf(
     "exam-tips",
     "journal",
     "resources",
+    "post",
 )
 
 /**
  * Port of `buildCompanionTabs`: language subjects (English, Nepali) get the
- * eight companion tabs only — no MCQ, numerical or entrance rails, which do
+ * nine companion tabs only — no MCQ, numerical or entrance rails, which do
  * not belong on language study; every other subject gets the full twelve.
  */
 fun topicTabsFor(subjectSlug: String): List<TopicTab> {

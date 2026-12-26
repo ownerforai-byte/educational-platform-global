@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
@@ -35,6 +37,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
@@ -44,17 +47,25 @@ import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -550,13 +561,20 @@ fun QuizChapterScopeSection(
             onClick = { onSelectScope("all") },
         )
 
-        // Chapter chip picker
+        // Collapsible searchable chapter dropdown picker
+        var chaptersExpanded by rememberSaveable { mutableStateOf(false) }
+        var chapterQuery by rememberSaveable { mutableStateOf("") }
+        val filteredUnits = remember(units, chapterQuery) {
+            val q = chapterQuery.trim()
+            if (q.isEmpty()) units else units.filter { it.title.contains(q, ignoreCase = true) }
+        }
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(
                 1.dp,
-                if (isDark) QuizThemeTokens.CardBorderDark else QuizThemeTokens.CardBorderLight,
+                if (chaptersExpanded) QuizThemeTokens.Amber
+                else if (isDark) QuizThemeTokens.CardBorderDark else QuizThemeTokens.CardBorderLight,
             ),
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -565,7 +583,9 @@ fun QuizChapterScopeSection(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { chaptersExpanded = !chaptersExpanded },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -574,59 +594,104 @@ fun QuizChapterScopeSection(
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = QuizThemeTokens.AmberDark,
+                        modifier = Modifier.weight(1f),
                     )
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = activeBg,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Text(
-                            text = if (unitCount > 0) "${selectedChapterSlugs.size} / $unitCount" else "0 / 0",
-                            style = MaterialTheme.typography.labelSmall.tabular(),
-                            fontWeight = FontWeight.Bold,
-                            color = QuizThemeTokens.AmberDark,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = activeBg,
+                        ) {
+                            Text(
+                                text = if (unitCount > 0) "${selectedChapterSlugs.size} / $unitCount" else "0 / 0",
+                                style = MaterialTheme.typography.labelSmall.tabular(),
+                                fontWeight = FontWeight.Bold,
+                                color = QuizThemeTokens.AmberDark,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            )
+                        }
+                        Icon(
+                            imageVector = if (chaptersExpanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                            contentDescription = if (chaptersExpanded) "Collapse chapters" else "Expand chapters",
+                            tint = QuizThemeTokens.AmberDark,
                         )
                     }
                 }
 
-                when {
-                    unitsLoading -> {
-                        val brush = rememberRnShimmerBrush(label = "quizUnitsShimmer")
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            RnSkeletonBox(Modifier.width(120.dp).height(34.dp), RoundedCornerShape(10.dp), brush)
-                            RnSkeletonBox(Modifier.width(136.dp).height(34.dp), RoundedCornerShape(10.dp), brush)
+                AnimatedVisibility(
+                    visible = chaptersExpanded,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    when {
+                        unitsLoading -> {
+                            val brush = rememberRnShimmerBrush(label = "quizUnitsShimmer")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                RnSkeletonBox(Modifier.width(120.dp).height(34.dp), RoundedCornerShape(10.dp), brush)
+                                RnSkeletonBox(Modifier.width(136.dp).height(34.dp), RoundedCornerShape(10.dp), brush)
+                            }
                         }
-                    }
-                    units.isEmpty() -> Text(
-                        text = "Chapters load automatically when online, or start a broad subject quiz right away.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    else -> FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        units.take(12).forEachIndexed { idx, unit ->
-                            val picked = selectedChapterSlugs.contains(unit.slug)
-                            Surface(
-                                onClick = { onToggleChapter(unit.slug) },
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (picked) activeBg else MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(
-                                    if (picked) 1.5.dp else 1.dp,
-                                    if (picked) QuizThemeTokens.Amber
-                                    else if (isDark) QuizThemeTokens.CardBorderDark else QuizThemeTokens.CardBorderLight,
-                                ),
+                        units.isEmpty() -> Text(
+                            text = "Chapters load automatically when online, or start a broad subject quiz right away.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = chapterQuery,
+                                onValueChange = { chapterQuery = it },
+                                placeholder = { Text("Search chapters...") },
+                                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                                trailingIcon = {
+                                    if (chapterQuery.isNotEmpty()) {
+                                        IconButton(onClick = { chapterQuery = "" }) {
+                                            Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                                        }
+                                    }
+                                },
+                                singleLine = true,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 260.dp)
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                Text(
-                                    text = "Ch ${idx + 1}  ${unit.title}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = if (picked) FontWeight.SemiBold else FontWeight.Normal,
-                                    color = if (picked) QuizThemeTokens.AmberDark else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
-                                )
+                                if (filteredUnits.isEmpty()) {
+                                    Text(
+                                        text = "No chapters found for \"$chapterQuery\"",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+                                    )
+                                } else {
+                                    filteredUnits.forEachIndexed { idx, unit ->
+                                        val picked = selectedChapterSlugs.contains(unit.slug)
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .background(if (picked) activeBg else Color.Transparent)
+                                                .clickable { onToggleChapter(unit.slug) }
+                                                .padding(horizontal = 6.dp, vertical = 6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Checkbox(checked = picked, onCheckedChange = null)
+                                            Text(
+                                                text = "Ch ${units.indexOf(unit).takeIf { it >= 0 }?.plus(1) ?: (idx + 1)}  ${unit.title}",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = if (picked) FontWeight.SemiBold else FontWeight.Normal,
+                                                color = if (picked) QuizThemeTokens.AmberDark else MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier.padding(start = 8.dp),
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -738,6 +803,7 @@ fun QuizSettingsCard(
     onSelectCount: (Int) -> Unit,
     onSelectFormat: (String) -> Unit,
     modifier: Modifier = Modifier,
+    showFormatPicker: Boolean = true,
 ) {
     val isDark = LocalRnDarkTheme.current
     val diffLabel = when (difficulty.lowercase()) {
@@ -817,7 +883,7 @@ fun QuizSettingsCard(
                                 Triple("intermediate", "Intermediate", QuizThemeTokens.Amber),
                                 Triple("hard", "Hard", QuizThemeTokens.Coral),
                             ).forEach { (id, label, color) ->
-                                val picked = difficulty == id
+                                val picked = difficulty.equals(id, ignoreCase = true)
                                 Surface(
                                     onClick = { onSelectDifficulty(id) },
                                     shape = RoundedCornerShape(12.dp),
@@ -890,38 +956,40 @@ fun QuizSettingsCard(
                     }
 
                     // Format chips
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Format", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            listOf(
-                                "mcq" to "Multiple Choice",
-                                "true-false" to "True / False",
-                                "fill-blank" to "Fill Blank",
-                                "short-answer" to "Short Answer",
-                                "long-answer" to "Writing Test",
-                            ).forEach { (id, label) ->
-                                val picked = format == id
-                                Surface(
-                                    onClick = { onSelectFormat(id) },
-                                    shape = CircleShape,
-                                    color = if (picked) QuizThemeTokens.TealPrimary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface,
-                                    border = BorderStroke(
-                                        1.dp,
-                                        if (picked) QuizThemeTokens.TealPrimary
-                                        else if (isDark) QuizThemeTokens.CardBorderDark else QuizThemeTokens.CardBorderLight,
-                                    ),
-                                ) {
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = if (picked) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (picked) QuizThemeTokens.TealPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                                        maxLines = 1,
-                                    )
+                    if (showFormatPicker) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("Format", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                listOf(
+                                    "mcq" to "Multiple Choice",
+                                    "true-false" to "True / False",
+                                    "fill-blank" to "Fill Blank",
+                                    "short-answer" to "Short Answer",
+                                    "long-answer" to "Writing Test",
+                                ).forEach { (id, label) ->
+                                    val picked = format == id
+                                    Surface(
+                                        onClick = { onSelectFormat(id) },
+                                        shape = CircleShape,
+                                        color = if (picked) QuizThemeTokens.TealPrimary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (picked) QuizThemeTokens.TealPrimary
+                                            else if (isDark) QuizThemeTokens.CardBorderDark else QuizThemeTokens.CardBorderLight,
+                                        ),
+                                    ) {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (picked) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (picked) QuizThemeTokens.TealPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                            maxLines = 1,
+                                        )
+                                    }
                                 }
                             }
                         }

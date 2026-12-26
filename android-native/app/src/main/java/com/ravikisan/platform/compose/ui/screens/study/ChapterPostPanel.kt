@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +53,9 @@ fun ChapterPostPanel(
     viewModel: ChapterPostViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val subjectSlug = remember(scope) {
+        scope.split("/").getOrNull(1).orEmpty().lowercase()
+    }
     var retryKey by remember(scope) { mutableIntStateOf(0) }
     LaunchedEffect(scope, retryKey) {
         viewModel.load(scope, force = retryKey > 0)
@@ -62,11 +67,11 @@ fun ChapterPostPanel(
         ) {
             RnFlashcardSkeleton()
         }
-        state.error != null -> Box(
-            modifier = modifier.fillMaxSize().padding(16.dp),
-            contentAlignment = Alignment.TopCenter,
+        state.error != null -> Column(
+            modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -86,21 +91,38 @@ fun ChapterPostPanel(
                     }
                 }
             }
+            if (subjectSlug.isNotBlank()) {
+                com.ravikisan.platform.compose.ui.screens.social.LiveModelSetsSection(
+                    kind = "neb",
+                    title = "NEB ${subjectSlug.replaceFirstChar { it.uppercase() }} Model Sets",
+                    fixedSubject = subjectSlug,
+                    limit = 20,
+                )
+            }
         }
-        state.paper == null -> Box(
-            modifier = modifier.fillMaxSize().padding(24.dp),
-            contentAlignment = Alignment.Center,
+        state.paper == null -> Column(
+            modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "No paper is ready for $chapterTitle yet — the daily chapter set is queued and will appear here once generated.",
+                text = "This chapter's 75-mark paper is queued. Check the live NEB model sets below while it is generated.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
+            if (subjectSlug.isNotBlank()) {
+                com.ravikisan.platform.compose.ui.screens.social.LiveModelSetsSection(
+                    kind = "neb",
+                    title = "NEB ${subjectSlug.replaceFirstChar { it.uppercase() }} Model Sets",
+                    fixedSubject = subjectSlug,
+                    limit = 20,
+                )
+            }
         }
         else -> ChapterPostPaperBody(
             paper = state.paper!!,
             chapterTitle = chapterTitle,
+            subjectSlug = subjectSlug,
             modifier = modifier,
         )
     }
@@ -111,6 +133,7 @@ fun ChapterPostPanel(
 private fun ChapterPostPaperBody(
     paper: com.ravikisan.platform.compose.core.contract.ChapterPostPaper,
     chapterTitle: String,
+    subjectSlug: String,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -269,6 +292,16 @@ private fun ChapterPostPaperBody(
                         }
                     }
                 }
+            }
+        }
+        if (subjectSlug.isNotBlank()) {
+            item(key = "live-neb-model-sets") {
+                com.ravikisan.platform.compose.ui.screens.social.LiveModelSetsSection(
+                    kind = "neb",
+                    title = "NEB ${subjectSlug.replaceFirstChar { it.uppercase() }} Model Sets",
+                    fixedSubject = subjectSlug,
+                    limit = 20,
+                )
             }
         }
     }

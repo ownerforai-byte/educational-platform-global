@@ -146,6 +146,22 @@ class PageAgentViewModel private constructor(
     private var fetchJob: Job? = null
     private var followUpJob: Job? = null
 
+    private fun friendlyError(err: Throwable?, fallback: String): String {
+        if (err == null) return fallback
+        val msg = err.message.orEmpty()
+        val isHostOrNetwork = err is java.net.UnknownHostException ||
+            err.cause is java.net.UnknownHostException ||
+            err is java.net.ConnectException ||
+            err is java.net.SocketTimeoutException ||
+            msg.contains("Unable to resolve host", ignoreCase = true) ||
+            msg.contains("No address associated with hostname", ignoreCase = true)
+        return if (isHostOrNetwork) {
+            "Unable to reach Verner servers. Check your internet connection and tap retry."
+        } else {
+            msg.takeIf { it.isNotBlank() } ?: fallback
+        }
+    }
+
     private fun isUserSignedIn(): Boolean = sessionStore?.isSignedIn ?: true
 
     fun onAuthChanged(signedIn: Boolean) {
@@ -513,8 +529,7 @@ class PageAgentViewModel private constructor(
                     } else {
                         val failedEntry = pendingEntry.copy(
                             loading = false,
-                            error = err.message?.takeIf { it.isNotBlank() }
-                                ?: "Could not get follow-up reply. Try again.",
+                            error = friendlyError(err, "Could not get follow-up reply. Try again."),
                         )
                         val updatedList = latest.followUps.toMutableList().apply { set(entryIndex, failedEntry) }
                         _state.value = latest.copy(
@@ -643,9 +658,7 @@ class PageAgentViewModel private constructor(
             return
         }
         val finalEntry = if (isEmpty) {
-            val errMsg = structuredError?.message?.takeIf { it.isNotBlank() }
-                ?: streamError?.message?.takeIf { it.isNotBlank() }
-                ?: "Could not get follow-up reply. Try again."
+            val errMsg = friendlyError(structuredError ?: streamError, "Could not get follow-up reply. Try again.")
             entry.copy(loading = false, streaming = false, error = errMsg)
         } else {
             entry.copy(loading = false, streaming = false)
@@ -921,8 +934,7 @@ class PageAgentViewModel private constructor(
                         _state.value = latest.copy(
                             loading = false,
                             loadingMore = false,
-                            error = err.message?.takeIf { it.isNotBlank() }
-                                ?: "Could not reach the AI Page Agent. Tap Retry.",
+                            error = friendlyError(err, "Could not reach the AI Page Agent. Tap Retry."),
                         )
                     }
                 },
@@ -1096,9 +1108,7 @@ class PageAgentViewModel private constructor(
             return
         }
         val finalError = if (!latest.requiresLogin && nothingLoaded) {
-            structuredError?.message?.takeIf { it.isNotBlank() }
-                ?: streamError?.message?.takeIf { it.isNotBlank() }
-                ?: "Could not reach the AI Page Agent. Tap Retry."
+            friendlyError(structuredError ?: streamError, "Could not reach the AI Page Agent. Tap Retry.")
         } else {
             null
         }

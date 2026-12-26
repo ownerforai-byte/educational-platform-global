@@ -279,10 +279,10 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         /**
-         * Allow screenshots/recents only in debug builds. Release builds always
-         * enforce `FLAG_SECURE` and disable recents previews.
+         * Screenshots and recents previews are enabled across both debug and
+         * release builds per owner configuration.
          */
-        val ALLOW_SCREEN_CAPTURE: Boolean = BuildConfig.DEBUG
+        const val ALLOW_SCREEN_CAPTURE: Boolean = true
 
         /** Extra keys written by [RnFirebaseMessagingService] or FCM background data. */
         const val EXTRA_NAVIGATE_TO: String = "navigateTo"

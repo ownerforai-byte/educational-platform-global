@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.data
 
+import com.ravikisan.platform.compose.core.contract.FollowToggleResponse
 import com.ravikisan.platform.compose.core.contract.MobileCreditsResponse
 import com.ravikisan.platform.compose.core.contract.MobileMindmapFileResponse
 import com.ravikisan.platform.compose.core.contract.MobileMindmapsResponse
@@ -9,6 +10,8 @@ import com.ravikisan.platform.compose.core.contract.ProfileImageKind
 import com.ravikisan.platform.compose.core.contract.ProfileMeResponse
 import com.ravikisan.platform.compose.core.contract.ProfileUpdateRequest
 import com.ravikisan.platform.compose.core.contract.ProfileUpdateResponse
+import com.ravikisan.platform.compose.core.contract.PublicProfilePostsResponse
+import com.ravikisan.platform.compose.core.contract.PublicProfileResponse
 import com.ravikisan.platform.compose.core.contract.UsernameCheckResponse
 import com.ravikisan.platform.compose.data.api.ClusterEApi
 import okhttp3.RequestBody
@@ -123,5 +126,25 @@ open class FakeClusterEApi : ClusterEApi {
     override suspend fun usernameCheck(username: String, authorization: String?): Response<UsernameCheckResponse> {
         lastAuth = authorization
         return usernameResponse ?: Response.success(UsernameCheckResponse(available = true, reason = "ok"))
+    }
+
+    override suspend fun publicProfile(username: String, authorization: String?): Response<PublicProfileResponse> {
+        lastAuth = authorization
+        return Response.success(PublicProfileResponse())
+    }
+
+    override suspend fun publicProfilePosts(username: String, authorization: String?): Response<PublicProfilePostsResponse> {
+        lastAuth = authorization
+        return Response.success(PublicProfilePostsResponse())
+    }
+
+    override suspend fun followUser(username: String, authorization: String?): Response<FollowToggleResponse> {
+        lastAuth = authorization
+        return Response.success(FollowToggleResponse(ok = true, following = true))
+    }
+
+    override suspend fun unfollowUser(username: String, authorization: String?): Response<FollowToggleResponse> {
+        lastAuth = authorization
+        return Response.success(FollowToggleResponse(ok = true, following = false))
     }
 }

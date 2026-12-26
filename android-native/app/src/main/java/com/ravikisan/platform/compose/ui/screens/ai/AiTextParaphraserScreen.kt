@@ -254,7 +254,36 @@ class AiTextParaphraserViewModel @Inject constructor(
                 message = instruction,
                 mode = "paraphraser",
             ),
-        ).map { it.reply.trim().removeSurrounding("\"") }
+        ).map { stripParaphraseLinksAndRefs(it.reply) }
+    }
+
+    private fun stripParaphraseLinksAndRefs(raw: String): String {
+        val withoutBlocks = raw
+            // Drop any appended research paper / references / sources trailer.
+            .replace(
+                Regex("(?is)\\n+\\s*(?:#+\\s*)?(?:\\*\\*)?(?:original\\s+research\\s+paper|research\\s+paper(?:\\s+references?)?|further\\s+reading|references|sources|citations)(?:\\*\\*)?\\s*:?[\\s\\S]*$"),
+                "",
+            )
+            // Unwrap markdown links [label](url) -> label.
+            .replace(Regex("\\[([^\\]]+)]\\(https?://[^)]+\\)"), "$1")
+            // Strip any remaining bare URLs.
+            .replace(Regex("https?://\\S+"), "")
+            // Drop separator lines left behind by removed trailers.
+            .replace(Regex("(?m)^\\s*(?:---|___|\\*\\*\\*)\\s*$"), "")
+        return withoutBlocks
+            .lines()
+            .filterNot { line ->
+                val l = line.trim().lowercase()
+                l.startsWith("original research paper") ||
+                    l.startsWith("source:") ||
+                    l.startsWith("sources:") ||
+                    l.startsWith("reference:") ||
+                    l.startsWith("references:")
+            }
+            .joinToString("\n")
+            .replace(Regex("\\n{3,}"), "\n\n")
+            .trim()
+            .removeSurrounding("\"")
     }
 }
 

@@ -306,11 +306,13 @@ fun HomeScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                item {
-                    HomeSearchBar(
-                        onOpenSearch = onOpenSearch,
-                        onOpenCamera = { scanOpen = true },
-                    )
+                if (currentAccess != StudyAccessLevel.GUEST) {
+                    item {
+                        HomeSearchBar(
+                            onOpenSearch = onOpenSearch,
+                            onOpenCamera = { scanOpen = true },
+                        )
+                    }
                 }
                 if (!connectionState.isOnline) {
                     item {
@@ -343,9 +345,7 @@ fun HomeScreen(
                 // Staged reveal (see visibleStage above): the desk items mount
                 // at stage 1, the subject rails at stage 2.
                 if (visibleStage >= 1) {
-                  if (currentAccess == StudyAccessLevel.GUEST || currentAccess == StudyAccessLevel.MEMBER) {
-                      item { QuizBanner(open) }
-                  }
+                  item { QuizBanner(access = currentAccess, open = open) }
                   if (currentAccess == StudyAccessLevel.GUEST) {
                       item {
                           PublicSimpleWelcomeCard(onOpenAuth = onOpenAuth)
@@ -358,6 +358,10 @@ fun HomeScreen(
                           )
                       }
                       item { MemberShortcuts(open) }
+                      item { StudyTools(currentAccess, open) }
+                      item {
+                          GetSparksBanner(onClick = { open("/credits") })
+                      }
                   } else {
                       item {
                           TodaySectionHeader()
@@ -1912,9 +1916,10 @@ private fun HomeYourProgressSection(
 
 @Composable
 private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
+    val context = LocalContext.current
     val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
-    val pro = access.rank >= StudyAccessLevel.PRO.rank
+    val gateAccess = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(access)
 
     data class StudyToolItem(
         val title: String,
@@ -1924,11 +1929,10 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
     )
 
     val tools = listOf(
-        StudyToolItem("Play a quiz", "Practise by subject and chapter", Icons.Filled.PlayCircle, "/quiz"),
         StudyToolItem("Materials", "Classmate notes, past papers & PDFs", Icons.Filled.School, "/resources"),
         StudyToolItem("Flashcards", "Quick memory cards", Icons.Filled.Style, "/srs"),
         StudyToolItem("Mistakes Bank", "Retry missed questions", Icons.Filled.ErrorOutline, "/practice/mistakes"),
-        StudyToolItem("Analytics", "Study insights & progress", Icons.Filled.TrendingUp, if (pro) "/analytics" else "/plans"),
+        StudyToolItem("Analytics", "Study insights & progress", Icons.Filled.TrendingUp, "/analytics"),
         StudyToolItem("Referrals", "Invite friends & earn sparks", Icons.Filled.Redeem, "/referrals"),
     )
 
@@ -1943,7 +1947,12 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
         )
         tools.forEach { item ->
             Surface(
-                onClick = { open(item.path) },
+                onClick = {
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                        access = gateAccess,
+                    ) { open(item.path) }
+                },
                 shape = RoundedCornerShape(16.dp),
                 color = palette.cardFill,
                 border = BorderStroke(1.dp, palette.cardBorder),
@@ -2002,8 +2011,27 @@ private fun StudyTools(access: StudyAccessLevel, open: (String) -> Unit) {
 
 @Composable
 fun GetSparksBanner(onClick: () -> Unit) {
+    val context = LocalContext.current
+    val playSuccess = com.ravikisan.platform.compose.ui.components.shell.rememberSensoryCue(
+        com.ravikisan.platform.compose.ui.components.shell.SensoryCue.SUCCESS,
+    )
+    var earnedMessage by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+    }
+
     Surface(
-        onClick = onClick,
+        onClick = {
+            com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.showRewardedOrInterstitial(
+                context = context,
+                onRewarded = { _, _ ->
+                    playSuccess()
+                    earnedMessage = true
+                },
+                onUnavailable = { onClick() },
+            )
+        },
         shape = RoundedCornerShape(18.dp),
         color = Color(0xFF0B6B8A),
         modifier = Modifier.fillMaxWidth(),
@@ -2042,7 +2070,7 @@ fun GetSparksBanner(onClick: () -> Unit) {
                     color = Color.White,
                 )
                 Text(
-                    text = "Watch a short ad → +5 sparks",
+                    text = if (earnedMessage) "+5 sparks earned!" else "Watch a short ad → +5 sparks",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     color = Color.White.copy(alpha = 0.88f),
                 )
@@ -2052,7 +2080,7 @@ fun GetSparksBanner(onClick: () -> Unit) {
                 color = Color.White.copy(alpha = 0.22f),
             ) {
                 Text(
-                    text = "+5 sparks",
+                    text = if (earnedMessage) "Earned!" else "+5 sparks",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp),
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
@@ -2064,10 +2092,22 @@ fun GetSparksBanner(onClick: () -> Unit) {
 }
 
 @Composable
-private fun QuizBanner(open: (String) -> Unit) {
-    // Deep-teal "Start a quiz" banner with balanced icon/text alignment
+private fun QuizBanner(access: StudyAccessLevel, open: (String) -> Unit) {
+    val context = LocalContext.current
+    val gateAccess = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(access)
+
+    LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+    }
+
+    // Deep-teal "Start a quiz" banner with tiered ad gate and balanced icon/text alignment
     androidx.compose.material3.Surface(
-        onClick = { open("/quiz") },
+        onClick = {
+            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                context = context,
+                access = gateAccess,
+            ) { open("/quiz") }
+        },
         shape = RoundedCornerShape(16.dp),
         color = Color.Transparent,
         shadowElevation = 2.dp,

@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "content" / "community" / "model-sets"
 SUBJECTS = ["physics", "chemistry", "biology", "mathematics", "english", "nepali"]
+CLASSES = ["class-11", "class-12"]
 TOTAL_MARKS_HINT = "NEB (+2) board style, 4-6 marks"
 STRICT_JSON_REMINDER = (
     "\n\nIMPORTANT: Reply with ONLY a single raw JSON object containing keys "
@@ -281,6 +282,8 @@ def main() -> None:
 
     for round_idx in range(rounds):
         subject = subjects[(day + round_idx) % len(subjects)]
+        class_level = CLASSES[(day + round_idx) % len(CLASSES)]
+        class_label = "Class 11" if class_level == "class-11" else "Class 12"
         path = OUT_DIR / spec["file"](subject)
         existing = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
         seen_questions = {_normalize_question(row.get("question", "")) for row in existing if isinstance(row, dict)}
@@ -298,15 +301,15 @@ def main() -> None:
 
         system = (
             f"You are Verner, {spec['system_intro'].format(subject=subject)} of the Verner learning platform, "
-            "writing one community model set for students. Standard of the best education platforms: "
+            f"writing one {class_label} NEB syllabus community model set for students. Standard of the best education platforms: "
             "exact, syllabus-accurate, complete. Reply with STRICT JSON only: "
             '{"question": string, "answer": string, "explanation": string}. '
-            f"The question is {spec['marks']}. {spec['answer_rule']} "
+            f"The question is {spec['marks']} ({class_label} scope). {spec['answer_rule']} "
             "The explanation says why it is right, step by step, first, second, third."
         )
         user_prompt = (
             spec["ask"].format(subject=subject)
-            + f" (Round {round_idx + 1}/{rounds}; pick a distinct syllabus topic.)"
+            + f" (Class: {class_label}; Round {round_idx + 1}/{rounds}; pick a distinct {class_label} syllabus topic.)"
             + avoid_note
         )
 
@@ -333,6 +336,7 @@ def main() -> None:
         item.update(
             kind=kind,
             subject=subject,
+            classLevel=class_level,
             provider=provider,
             model=model,
             createdAt=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

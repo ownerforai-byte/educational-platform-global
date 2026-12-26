@@ -22,16 +22,22 @@ const submission = z.object({
 
 router.post("/generate", requireAuth, async (req, res) => {
   const parsed = selection.safeParse(req.body);
-  if (!parsed.success || parsed.data.chapters.length > parsed.data.count) return res.sendStatus(400);
+  if (!parsed.success || parsed.data.chapters.length > parsed.data.count) {
+    return res.status(400).json({ error: "Invalid quiz selection." });
+  }
   const input = parsed.data;
   const db = getFirestore();
-  const nim = configuredFreeLlmProviders().find(p => p.spec.name === "nvidia");
-  if (!db || !nim) return res.sendStatus(503);
+  const providers = configuredFreeLlmProviders();
+  if (!db || providers.length === 0) {
+    return res.status(503).json({ error: "Quiz service is temporarily unavailable." });
+  }
   const user = (req as AuthedRequest).user;
   const owner = digest(user.id);
   const profile = db.collection("quiz_profiles").doc(owner);
   const paths = input.chapters.map(c => digest(JSON.stringify([input.grade, input.subject, c])));
-  if (new Set(paths).size !== paths.length) return res.sendStatus(400);
+  if (new Set(paths).size !== paths.length) {
+    return res.status(400).json({ error: "Duplicate chapters selected." });
+  }
   try {
     const stages = await db.runTransaction(async tx => {
       const data = (await tx.get(profile)).data() as Profile | undefined;
@@ -40,37 +46,81 @@ router.post("/generate", requireAuth, async (req, res) => {
       tx.set(profile, { lastRequest: now }, { merge: true });
       return paths.map(path => Number(data?.progress?.[path] ?? 0));
     });
-    if (!stages) return res.sendStatus(429);
-    const models = new Set([
-      process.env.NVIDIA_QUIZ_MODEL?.trim() || "nvidia/nemotron-3.5-lightning-30b-a3b",
-      process.env.NVIDIA_MODEL?.trim() || nim.spec.defaultModel,
-    ]);
+    if (!stages) {
+      return res.status(429).json({ error: "Please wait a few seconds before starting another quiz." });
+    }
+    const candidates: Array<{ provider: (typeof providers)[number]; model: string }> = [];
+    const seen = new Set<string>();
+    const pushCandidate = (provider: (typeof providers)[number], model: string) => {
+      const key = `${provider.spec.name}:${model}`;
+      if (model && !seen.has(key)) {
+        seen.add(key);
+        candidates.push({ provider, model });
+      }
+    };
+    const nim = providers.find(p => p.spec.name === "nvidia");
+    if (nim) {
+      pushCandidate(nim, process.env.NVIDIA_QUIZ_MODEL?.trim() || "nvidia/nemotron-3.5-lightning-30b-a3b");
+      pushCandidate(nim, process.env.NVIDIA_MODEL?.trim() || nim.spec.defaultModel);
+    }
+    const preferredOrder = ["zai", "openrouter", "mistral", "sambanova", "deepseek", "llm7", "ovh", "kilo"];
+    for (const name of preferredOrder) {
+      const p = providers.find(item => item.spec.name === name);
+      if (p) pushCandidate(p, p.spec.defaultModel);
+    }
+    for (const p of providers) {
+      pushCandidate(p, p.spec.defaultModel);
+    }
+
+    const promptText = quizPrompt(input, stages);
     let questions: ReturnType<typeof parseQuiz> | undefined;
-    for (const model of models) {
-      try {
-        const response = await llmFetch("nvidia", chatCompletionsUrl(nim.spec), {
-          method: "POST", signal: AbortSignal.timeout(35000),
-          headers: { Authorization: "Bearer " + nim.apiKey, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model, messages: [{ role: "user", content: quizPrompt(input, stages) }],
-            temperature: 0.35, max_tokens: 400 * input.count + 500,
-            ...(/nemotron|qwen/i.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}),
-            response_format: { type: "json_object" },
-          }),
-        });
-        if (!response.ok) continue;
-        const payload = await response.json() as { choices: {message: {content: string}}[] };
-        questions = parseQuiz(payload.choices[0].message.content, input.count, paths.length);
-        break;
-      } catch { /* Try the next NIM model for network failures or malformed output. */ }
+    for (const { provider, model } of candidates) {
+      const url = chatCompletionsUrl(provider.spec);
+      const baseBody = {
+        model,
+        messages: [{ role: "user", content: promptText }],
+        temperature: 0.35,
+        max_tokens: 400 * input.count + 500,
+        ...(/nemotron|qwen/i.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+      };
+      for (const useJsonMode of [true, false]) {
+        try {
+          const response = await llmFetch(provider.spec.name, url, {
+            method: "POST",
+            signal: AbortSignal.timeout(35000),
+            headers: {
+              ...(provider.apiKey ? { Authorization: "Bearer " + provider.apiKey } : {}),
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(useJsonMode ? { ...baseBody, response_format: { type: "json_object" } } : baseBody),
+          });
+          if (!response.ok) {
+            if (useJsonMode && response.status === 400) continue;
+            break;
+          }
+          const payload = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
+          const content = payload.choices?.[0]?.message?.content;
+          if (!content) break;
+          questions = parseQuiz(content, input.count, paths.length);
+          break;
+        } catch {
+          if (useJsonMode) continue;
+          break;
+        }
+      }
+      if (questions) break;
     }
     await flushAiEvents();
-    if (!questions) return res.sendStatus(502);
+    if (!questions) {
+      return res.status(502).json({ error: "Quiz generation timed out. Please try again." });
+    }
     const id = randomBytes(10).toString("hex");
     const ref = db.collection("quiz_sessions").doc(id);
     await ref.set({ input, owner, paths, stages, questions, created: Date.now() });
     return res.json({ id, questions, stages: stages.map(i => levels[i]) });
-  } catch { return res.sendStatus(502); }
+  } catch {
+    return res.status(502).json({ error: "Could not generate quiz right now. Please retry." });
+  }
 });
 
 router.post("/finish", requireAuth, async (req, res) => {

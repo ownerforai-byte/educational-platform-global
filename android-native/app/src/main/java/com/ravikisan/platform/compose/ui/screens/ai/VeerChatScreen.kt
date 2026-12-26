@@ -158,10 +158,18 @@ fun VeerChatScreen(
     val enhancing by viewModel.enhancing.collectAsState()
     val enhancedDraft by viewModel.enhancedDraft.collectAsState()
     val attachments by viewModel.attachments.collectAsState()
+    val currentUser by viewModel.user.collectAsState()
+    val userAccess = com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor(currentUser)
     var input by remember { mutableStateOf("") }
     var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
+    val sendWithAdGate: (String) -> Unit = { prompt ->
+        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            context = context,
+            access = userAccess,
+        ) { viewModel.send(prompt) }
+    }
 
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
@@ -195,9 +203,10 @@ fun VeerChatScreen(
     }
 
     LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
         viewModel.refresh()
         AiDraftHandoff.consumeChatAttachments().forEach(viewModel::addAttachment)
-        AiDraftHandoff.consumeChatPrompt()?.let { viewModel.send(it) }
+        AiDraftHandoff.consumeChatPrompt()?.let { sendWithAdGate(it) }
         // History handoff: opening a saved conversation from the history screen
         // lands here and loads that thread (owner 2026-12-08).
         AiDraftHandoff.consumeOpenSession()?.let { viewModel.openSession(it) }
@@ -463,7 +472,7 @@ fun VeerChatScreen(
                                         onClick = {
                                             viewModel.selectLens(label)
                                             val subjectTag = if (mode == "General") "" else " for $mode"
-                                            viewModel.send("$prompt$subjectTag")
+                                            sendWithAdGate("$prompt$subjectTag")
                                         },
                                     )
                                 }
@@ -489,7 +498,7 @@ fun VeerChatScreen(
                                                 RoundedCornerShape(14.dp),
                                             )
                                             .background(MaterialTheme.colorScheme.surface)
-                                            .clickable { viewModel.send(starter.text) }
+                                            .clickable { sendWithAdGate(starter.text) }
                                             .padding(horizontal = 12.dp, vertical = 10.dp),
                                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
@@ -520,7 +529,7 @@ fun VeerChatScreen(
                                     val start = ((day * 7) + mode.hashCode()).mod(VEER_CHAT_SUGGESTIONS.size)
                                     (0 until 8).map { VEER_CHAT_SUGGESTIONS[(start + it) % VEER_CHAT_SUGGESTIONS.size] }
                                 }.forEach { (label, prompt) ->
-                                    VeerChip(label = label, onClick = { viewModel.send(prompt) })
+                                    VeerChip(label = label, onClick = { sendWithAdGate(prompt) })
                                 }
                             }
                         }
@@ -533,17 +542,17 @@ fun VeerChatScreen(
                             message = message,
                             onRegenerate = if (isLatestAssistant && !isStreaming) {
                                 {
-                                    messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) }
+                                    messages.lastOrNull { it.role == ChatRole.USER }?.let { sendWithAdGate(it.text) }
                                 }
                             } else null,
                             onDeeper = if (isLatestAssistant && !isStreaming) {
-                                { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                                { sendWithAdGate(GO_DEEPER_INSTRUCTION) }
                             } else null,
                             onShorter = if (isLatestAssistant && !isStreaming) {
-                                { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                                { sendWithAdGate(KEEP_IT_SHORT_INSTRUCTION) }
                             } else null,
                             onSummarize = if (isLatestAssistant && !isStreaming) {
-                                { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                                { sendWithAdGate(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
                             } else null,
                             onQuizMe = if (isLatestAssistant && !isStreaming) {
                                 {
@@ -614,7 +623,7 @@ fun VeerChatScreen(
                 value = input,
                 onValueChange = { input = it },
                 onSend = {
-                    viewModel.send(input)
+                    sendWithAdGate(input)
                     input = ""
                 },
                 onStop = viewModel::stopStreaming,

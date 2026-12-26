@@ -85,6 +85,7 @@ describe("note presentation classification", () => {
       "exam-tips",
       "journal",
       "resources",
+      "post",
     ];
     expect(buildCompanionTabs("language-syllabus-pro").map((tab) => tab.id)).toEqual(languageTabs);
     // The legacy Nepali id resolves to the same language set.

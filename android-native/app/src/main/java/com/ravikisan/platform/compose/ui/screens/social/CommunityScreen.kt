@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
@@ -60,6 +61,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -198,11 +200,37 @@ fun CommunityScreen(
         when (selectedTab) {
             "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
             "CEE sets" -> {
-                com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen(
-                    onStartQuiz = { quizId -> onOpenPath("/quiz/$quizId") },
-                )
-                if (ceeSets.isNotEmpty()) {
-                    CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
+                var ceeTab by rememberSaveable { mutableStateOf("live") }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = ceeTab == "live",
+                        onClick = { ceeTab = "live" },
+                        label = { Text("Live CEE sets") },
+                    )
+                    FilterChip(
+                        selected = ceeTab == "practice",
+                        onClick = { ceeTab = "practice" },
+                        label = { Text("Practice & templates") },
+                    )
+                }
+                if (ceeTab == "live") {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        LiveModelSetsSection(
+                            kind = "cee",
+                            title = "Live CEE Model Sets",
+                            limit = 40,
+                        )
+                        if (ceeSets.isNotEmpty()) {
+                            CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
+                        }
+                    }
+                } else {
+                    com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen(
+                        onStartQuiz = { quizId -> onOpenPath("/quiz/$quizId") },
+                    )
                 }
             }
             "Resources" -> ResourcesTab(
@@ -241,6 +269,7 @@ fun CommunityScreen(
                 onSubmitComment = postsViewModel::submitComment,
                 onLikeComment = postsViewModel::toggleCommentLike,
                 onCreatePost = postsViewModel::createPost,
+                onDeletePost = postsViewModel::deletePost,
                 onClearMessage = postsViewModel::clearActionMessage,
                 onSignIn = onSignIn,
             )
@@ -278,10 +307,12 @@ private fun PostsBoard(
     onSubmitComment: (String, String, () -> Unit) -> Unit,
     onLikeComment: (String) -> Unit,
     onCreatePost: (String, String, String, Boolean, () -> Unit) -> Unit,
+    onDeletePost: (String) -> Unit,
     onClearMessage: () -> Unit,
     onSignIn: () -> Unit,
 ) {
     var showComposer by remember { mutableStateOf(false) }
+    var pendingDeletePost by remember { mutableStateOf<CommunityFeedPostDto?>(null) }
 
     LaunchedEffect(state.isSignedIn) {
         if (!state.isSignedIn && state.tab != PostsTab.NATURE) {
@@ -432,6 +463,9 @@ private fun PostsBoard(
                     PostCard(
                         onProfile = onProfile,
                         post = post,
+                        canDelete = state.canDelete(post),
+                        deleting = post.id in state.deletingPostIds,
+                        onDelete = { pendingDeletePost = post },
                         onLike = { onLike(post.id) },
                         onComment = { onOpenComments(post) },
                         onShare = { onShare(post) },
@@ -467,6 +501,29 @@ private fun PostsBoard(
             onDismiss = { if (!state.creatingPost) showComposer = false },
             onPublish = { title, body, category, askVeer ->
                 onCreatePost(title, body, category, askVeer) { showComposer = false }
+            },
+        )
+    }
+
+    pendingDeletePost?.let { target ->
+        AlertDialog(
+            onDismissRequest = { pendingDeletePost = null },
+            title = { Text("Delete post?") },
+            text = { Text("This permanently removes this post and its replies.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeletePost(target.id)
+                        pendingDeletePost = null
+                    },
+                ) {
+                    Text("Delete", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeletePost = null }) {
+                    Text("Cancel")
+                }
             },
         )
     }
@@ -1085,6 +1142,9 @@ private fun ResourcesTab(
 private fun PostCard(
     onProfile: (String) -> Unit,
     post: CommunityFeedPostDto,
+    canDelete: Boolean = false,
+    deleting: Boolean = false,
+    onDelete: () -> Unit = {},
     onLike: () -> Unit,
     onComment: () -> Unit,
     onShare: () -> Unit,
@@ -1209,6 +1269,20 @@ private fun PostCard(
                                 color = RnAccent.teal,
                             )
                         }
+                    }
+                }
+                if (canDelete) {
+                    IconButton(
+                        onClick = onDelete,
+                        enabled = !deleting,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.DeleteOutline,
+                            contentDescription = "Delete post",
+                            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
+                            modifier = Modifier.size(19.dp),
+                        )
                     }
                 }
             }

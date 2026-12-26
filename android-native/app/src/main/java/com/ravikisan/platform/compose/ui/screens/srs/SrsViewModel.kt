@@ -731,11 +731,22 @@ class SrsViewModel private constructor(
             FLASHCARD_SUBJECTS.firstOrNull { it.equals(hint, ignoreCase = true) } ?: hint
         }
         val ui = _state.value
-        val chapter = if (matchedSubject != null && ui.chapterOptions.contains(Triple(title, matchedSubject, body))) {
-            ChapterSelection(ui.chapterClass, title, matchedSubject,
-                chapterSlugs[matchedSubject] ?: flashcardSubjectSlug(matchedSubject))
+        val parsedGrade = Regex("""Class\s+(9|10|11|12)\b""").find(body)?.groupValues?.get(1)?.toIntOrNull()
+        val chapterGrade = parsedGrade ?: ui.chapterClass
+        val chapter = if (matchedSubject != null && (
+                ui.chapterOptions.contains(Triple(title, matchedSubject, body)) ||
+                    body.startsWith("Chapter:")
+                )
+        ) {
+            ChapterSelection(
+                chapterGrade,
+                title,
+                matchedSubject,
+                chapterSlugs[matchedSubject] ?: flashcardSubjectSlug(matchedSubject),
+            )
         } else null
         _state.value = ui.copy(
+            chapterClass = chapterGrade,
             selectedChapter = chapter,
             generatorNotes = body.trim().ifBlank { title.trim() },
             generatorSubject = matchedSubject ?: _state.value.generatorSubject,

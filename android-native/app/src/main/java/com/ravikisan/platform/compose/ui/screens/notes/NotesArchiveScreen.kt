@@ -331,6 +331,10 @@ private fun ArchiveList(
             }
         }
 
+        item(key = "materials-ad") {
+            com.ravikisan.platform.compose.ui.components.ads.BannerAd()
+        }
+
         if (!state.loading && groups.isEmpty()) {
             item {
                 Surface(

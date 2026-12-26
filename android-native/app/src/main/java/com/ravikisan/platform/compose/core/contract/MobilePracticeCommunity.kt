@@ -115,12 +115,16 @@ data class CommunityAuthorDto(
     val avatarUrl: String? = null,
 )
 
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 @Serializable
 data class CreateCommunityPostRequest(
     val title: String,
     val body: String,
+    @kotlinx.serialization.EncodeDefault
     val category: String = "general",
+    @kotlinx.serialization.EncodeDefault
     val kind: String = "question",
+    @kotlinx.serialization.EncodeDefault
     val askVeer: Boolean = false,
 )
 

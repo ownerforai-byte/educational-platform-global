@@ -85,7 +85,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
- * /ai/deep-dive â€” Detail. Verbatim port of
+ * /ai/deep-dive — Detail. Verbatim port of
  * `frontend/app/(app)/ai/deep-dive/page.tsx`: five subjects, class 11/12, the
  * three target depths, five presets, one optional photo (â‰¤4MB, data URL) and
  * the live `POST /api/ai/deep-dive` call. Signed-in dives persist to the
@@ -551,7 +551,7 @@ fun AiDeepDiveScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 listOf(
-                    "E = mcÂ²", "Pythagorean Theorem", "Photosynthesis",
+                    "E = mc²", "Pythagorean Theorem", "Photosynthesis",
                     "Newton's Laws", "DNA Replication", "Ohm's Law",
                     "Supply & Demand", "Natural Selection",
                 ).forEach { chip ->
@@ -677,14 +677,14 @@ fun AiDeepDiveScreen(
                     .height(48.dp),
             ) {
                 Text(
-                    text = if (state.loading) "Explainingâ€¦" else "Explain This",
+                    text = if (state.loading) "Explaining…" else "Explain This",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (state.loading) {
-                AiLoadingState(label = "Breaking down conceptâ€¦")
+                AiLoadingState(label = "Breaking down concept…")
             }
 
             state.response?.let { response ->

@@ -200,11 +200,11 @@ fun AnalyticsScreen(
             }
         },
     ) { innerPadding ->
-        if (!hasStudyLevel(state.access, StudyAccessLevel.PRO)) {
+        if (!hasStudyLevel(state.access, StudyAccessLevel.MEMBER)) {
             Box(Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
                 ProgressLockedCard(
                     title = "Analytics",
-                    description = "Study streaks, live activity graph, and your learning overview. Available on Pro.",
+                    description = "Study streaks, live activity graph, and your learning overview. Sign in to view.",
                     onGoHome = onGoHome,
                 )
             }
@@ -305,6 +305,11 @@ fun AnalyticsScreen(
                             }
                         }
                     }
+                }
+            }
+            if (state.access != StudyAccessLevel.OWNER) {
+                item(key = "analytics-ad") {
+                    com.ravikisan.platform.compose.ui.components.ads.BannerAd()
                 }
             }
         }

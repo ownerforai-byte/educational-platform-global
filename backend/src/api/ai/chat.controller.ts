@@ -345,12 +345,13 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     messages = enforceStudyWidgetForTier(messages, tier);
     const studyStream = stream && !isDiagram && !diagramRequest && !images.length
       ? studyModeFor(messages) : null;
-    const upgrade = !studyStream && !isDiagram && !diagramRequest && shouldUpgradeAcademic(lastUser, conversationTail);
+    const isParaphraser = consoleId === "paraphraser" || body?.mode === "paraphraser";
+    const upgrade = !isParaphraser && !studyStream && !isDiagram && !diagramRequest && shouldUpgradeAcademic(lastUser, conversationTail);
     // The end-of-answer graph links are the SAME real files the model draws
     // from, fetched alongside the context so they add no extra wait.
     const [contextBase, graphLinks, diagramKnowledge, learnerContext] = await Promise.all([
       buildProfessorContext(lastUser, conversationTail, tier),
-      diagramRequest || upgrade
+      !isParaphraser && (diagramRequest || upgrade)
         ? fetchDiagramLinks(lastUser)
         : Promise.resolve([] as DiagramLink[]),
       // Owner 2026-11-12: the AGENT creates the dot knowledge for THIS
@@ -372,7 +373,7 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
       // Gracefully resolves to null on missing data or timeout.
       buildLearnerContextPrompt(user.id),
     ]);
-    const citations: AnswerCitation[] = diagramRequest || studyStream || upgrade ? buildCitations(lastUser) : [];
+    const citations: AnswerCitation[] = !isParaphraser && (diagramRequest || studyStream || upgrade) ? buildCitations(lastUser) : [];
     let supplemental = "";
     if ((upgrade || studyStream) && citations.length && process.env.RAG_VECTOR_ENABLED) {
       const lookup = import("../../ai/vector-retrieval.js")
@@ -440,8 +441,8 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
     // `upgrade` gate — casual turns and answers with no web search available get
     // it too. It is appended last, after related history, verified paper
     // references and grounding citations.
-    // No paper link / citation tail on a drawing — the picture is the answer.
-    if (!isDiagram) {
+    // No paper link / citation tail on a drawing or text paraphraser output.
+    if (!isDiagram && !isParaphraser) {
       answerSuffix += originalResearchPaperLink(lastUser, verifiedPapers);
     }
 

@@ -462,11 +462,12 @@ private fun ClassHubSurface(
         subtitle = "Every subject structured in official board syllabus sequence. Access deep chapter notes, verified step-by-step derivations, rigorous mathematical proofs, and 3D virtual videos.",
     ) {
         when {
-            state.loading -> item { LoadingMessage() }
+            state.loading || (state.tree.isEmpty() && state.error == null) -> item(key = "class-hub-skeleton") {
+                RnSubjectGridSkeleton(cardCount = 4)
+            }
             state.error != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
             klass == null -> item {
-                if (state.tree.isEmpty()) LoadingMessage()
-                else ErrorMessage("This class is not in the published syllabus.", viewModel::loadTree)
+                ErrorMessage("This class is not in the published syllabus.", viewModel::loadTree)
             }
             else -> {
                 if (state.fromCache) item { OfflineMessage() }

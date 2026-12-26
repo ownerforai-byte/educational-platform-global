@@ -77,6 +77,7 @@ fun SrsScreen(
     viewModel: SrsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val today = LocalDate.now()
     var dueOnly by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var managing by remember(state.activeDeckId, state.screenMode) { mutableStateOf(false) }
@@ -92,6 +93,9 @@ fun SrsScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            com.ravikisan.platform.compose.ui.components.ads.BannerAd()
+        },
         topBar = {
             when (state.screenMode) {
                 "generator" -> FlashcardTopBar(
@@ -168,7 +172,11 @@ fun SrsScreen(
                     onOpenChapterPicker = viewModel::loadChapterOptions,
                     onOpenDownloadsPicker = { viewModel.loadDownloadedSources() },
                     onPickSource = viewModel::applyPickedSource,
-                    onGenerate = { viewModel.generateFlashcardsWithAi(today) },
+                    onGenerate = {
+                        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                            context = context,
+                        ) { viewModel.generateFlashcardsWithAi(today) }
+                    },
                 )
 
                 "deck_study" -> {

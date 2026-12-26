@@ -740,27 +740,32 @@ fun FlashcardGeneratorView(
                         shape = RoundedCornerShape(12.dp),
                         color = FlashcardTokens.tealSoftBg,
                         border = BorderStroke(1.dp, FlashcardTokens.tealPrimary.copy(alpha = 0.25f)),
-                        modifier = Modifier.clickable {
-                            onOpenChapterPicker(state.chapterClass)
-                            showChapterSheet = true
-                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable {
+                                showChapterSheet = true
+                            },
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.MenuBook,
                                 contentDescription = null,
                                 tint = FlashcardTokens.tealPrimary,
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier.size(17.dp),
                             )
+                            Spacer(Modifier.width(6.dp))
                             Text(
                                 text = "Pick App Chapter",
                                 color = FlashcardTokens.tealPrimary,
-                                style = MaterialTheme.typography.labelLarge,
+                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.5.sp),
                                 fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -768,15 +773,17 @@ fun FlashcardGeneratorView(
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, FlashcardTokens.borderSubtle),
-                        modifier = Modifier.clickable {
-                            onOpenDownloadsPicker()
-                            showDownloadsSheet = true
-                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable {
+                                onOpenDownloadsPicker()
+                                showDownloadsSheet = true
+                            },
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Check,
@@ -784,11 +791,15 @@ fun FlashcardGeneratorView(
                                 tint = FlashcardTokens.tealPrimary,
                                 modifier = Modifier.size(17.dp),
                             )
+                            Spacer(Modifier.width(6.dp))
                             Text(
                                 text = "Downloads",
                                 color = FlashcardTokens.tealPrimary,
-                                style = MaterialTheme.typography.labelLarge,
+                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.5.sp),
                                 fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }

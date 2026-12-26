@@ -117,3 +117,41 @@ export function toggleUpvote(threadId: string): Promise<CommunityUpvoteResponse>
     { method: "POST" },
   );
 }
+
+export interface CommunityModelSetItem {
+  id: string;
+  kind: "cee" | "neb";
+  subject: string;
+  classLevel: string;
+  question: string;
+  answer: string;
+  explanation: string;
+  provider: string;
+  model: string;
+  createdAt: string;
+}
+
+export interface CommunityModelSetsResponse {
+  items: CommunityModelSetItem[];
+  total: number;
+  subjects: string[];
+  kinds: string[];
+  updatedAt: string;
+}
+
+export function fetchCommunityModelSets(params?: {
+  kind?: "cee" | "neb";
+  subject?: string;
+  classLevel?: string;
+  limit?: number;
+}): Promise<CommunityModelSetsResponse> {
+  const query = new URLSearchParams();
+  if (params?.kind) query.set("kind", params.kind);
+  if (params?.subject && params.subject !== "all") query.set("subject", params.subject);
+  if (params?.classLevel && params.classLevel !== "all") query.set("classLevel", params.classLevel);
+  if (params?.limit) query.set("limit", String(params.limit));
+  const qs = query.toString();
+  return apiFetch<CommunityModelSetsResponse>(
+    `/api/community/model-sets${qs ? `?${qs}` : ""}`,
+  );
+}

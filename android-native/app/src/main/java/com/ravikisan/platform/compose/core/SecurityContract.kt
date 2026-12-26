@@ -15,7 +15,6 @@ object SecurityContract {
     /** Health-checked origins used by [com.ravikisan.platform.compose.core.network.LoadBalancerInterceptor]. */
     val LOAD_BALANCER_HOSTS: List<String> = listOf(
         "harindrasah.com.np",
-        "www.harindrasah.com.np",
     )
     
     // Auth domain for sign-in endpoints (handled at network layer)

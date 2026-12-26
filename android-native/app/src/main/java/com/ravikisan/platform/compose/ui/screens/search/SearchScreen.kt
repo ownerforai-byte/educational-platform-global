@@ -70,6 +70,7 @@ import com.ravikisan.platform.compose.data.search.InstantSearchEngine
 import com.ravikisan.platform.compose.data.search.InstantSearchHit
 import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import com.ravikisan.platform.compose.ui.components.common.RnErrorStateCard
+import com.ravikisan.platform.compose.ui.components.reader.formatInlineMathPlain
 import com.ravikisan.platform.compose.ui.components.search.SearchFilterCategory
 import com.ravikisan.platform.compose.ui.components.search.highlightSearchQuery
 import com.ravikisan.platform.compose.ui.components.search.searchCategoryStyle
@@ -131,7 +132,7 @@ private fun saveRecentHistory(context: Context, items: List<String>) {
 
 /**
  * Global instant search across Chapters, Solutions, Past Papers, Practicals,
- * Notes, and Community Posts â€” with category-accented highlighting, recent
+ * Notes, and Community Posts — with category-accented highlighting, recent
  * history, popular chips, and direct in-app routing.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -142,6 +143,7 @@ fun SearchScreen(
     onOpenChapter: (classSlug: String, subjectSlug: String, unitSlug: String) -> Unit = { _, _, _ -> },
     onOpenPractical: (subjectSlug: String, experiment: String) -> Unit = { _, _ -> },
     onOpenCommunity: () -> Unit = {},
+    onFindStudent: (handle: String) -> Unit = {},
     onPapers: (String) -> Unit = {},
     onOpenPaper: (classSlug: String, subjectSlug: String, year: Int) -> Unit = { _, _, _ -> },
     viewModel: SearchViewModel = hiltViewModel(),
@@ -200,10 +202,10 @@ fun SearchScreen(
                         UnifiedSearchItem(
                             id = "pyq-year:${subj.classSlug}:${subj.subjectSlug}:${paper.year}",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "${board}${grade} ${paper.year} BS â€” ${subj.subjectName} (${paper.questionCount} Qs)",
-                            breadcrumb = "${subj.subjectName} Â· ${paper.year} BS Â· Official CDC / NEB Archive",
+                            title = "${board}${grade} ${paper.year} BS — ${subj.subjectName} (${paper.questionCount} Qs)",
+                            breadcrumb = "${subj.subjectName} · ${paper.year} BS · Official CDC / NEB Archive",
                             badge = "Class $grade",
-                            snippet = "Full Marks: 75 Â· Pass Marks: 27 Â· Time: 3 hrs Â· ${paper.questionCount} Questions",
+                            snippet = "Full Marks: 75 · Pass Marks: 27 · Time: 3 hrs · ${paper.questionCount} Questions",
                             classSlug = subj.classSlug,
                             subjectSlug = subj.subjectSlug,
                             year = paper.year,
@@ -223,8 +225,8 @@ fun SearchScreen(
                         UnifiedSearchItem(
                             id = "pyq:${hit.classSlug}:${hit.subjectSlug}:$idx",
                             category = SearchFilterCategory.PAST_PAPERS,
-                            title = "${board}Past Papers â€” ${hit.title}",
-                            breadcrumb = "${hit.badge} Â· Official CDC / NEB Archive",
+                            title = "${board}Past Papers — ${hit.title}",
+                            breadcrumb = "${hit.badge} · Official CDC / NEB Archive",
                             badge = hit.badge.ifBlank { "Past Papers" },
                             snippet = "Browse past board questions and solutions matching \"$q\".",
                             classSlug = hit.classSlug,
@@ -233,19 +235,33 @@ fun SearchScreen(
                         )
                     }
             }
+            val trimmedHandle = q.removePrefix("@").trim()
+            val studentHits = if (ql.startsWith("@") && trimmedHandle.length >= 2 && !trimmedHandle.contains(' ')) {
+                listOf(
+                    UnifiedSearchItem(
+                        id = "student:$trimmedHandle",
+                        category = SearchFilterCategory.POSTS,
+                        title = "View student @$trimmedHandle",
+                        breadcrumb = "People · Open native student profile",
+                        badge = "Student",
+                        snippet = "Open @$trimmedHandle's profile inside the app.",
+                        unitSlug = trimmedHandle,
+                    ),
+                )
+            } else emptyList()
             val postHits = if (ql.length >= 2) {
                 listOf(
                     UnifiedSearchItem(
                         id = "post:community:$ql",
                         category = SearchFilterCategory.POSTS,
                         title = "Community doubts & discussions on \"$q\"",
-                        breadcrumb = "Community Feed Â· Ask peers & Verner",
+                        breadcrumb = "Community Feed · Ask peers & Verner",
                         badge = "Community",
                         snippet = "View student questions, shared notes, and explanations about $q.",
                     ),
                 )
             } else emptyList()
-            instant + paperHits + postHits
+            studentHits + instant + paperHits + postHits
         }
     }
 
@@ -327,7 +343,7 @@ fun SearchScreen(
                         ) {
                             if (query.isEmpty()) {
                                 Text(
-                                    text = "Search questions, chapters, papersâ€¦",
+                                    text = "Search questions, chapters, papers…",
                                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp),
                                     color = Color(0xFF94A3B8),
                                     maxLines = 1,
@@ -668,7 +684,10 @@ fun SearchScreen(
                                         }
                                     }
                                     SearchFilterCategory.PRACTICALS -> onOpenPractical(item.subjectSlug, item.unitSlug)
-                                    SearchFilterCategory.POSTS -> onOpenCommunity()
+                                    SearchFilterCategory.POSTS -> {
+                                        if (item.id.startsWith("student:")) onFindStudent(item.unitSlug)
+                                        else onOpenCommunity()
+                                    }
                                     else -> {
                                         if (item.unitSlug.isNotBlank()) {
                                             onOpenChapter(item.classSlug, item.subjectSlug, item.unitSlug)
@@ -790,7 +809,7 @@ private fun SearchResultCard(
 
                 Text(
                     text = highlightSearchQuery(
-                        text = item.title,
+                        text = formatInlineMathPlain(item.title),
                         query = query,
                         highlightBg = style.highlightBg,
                         highlightFg = style.highlightFg,
@@ -806,7 +825,7 @@ private fun SearchResultCard(
                 )
 
                 Text(
-                    text = item.breadcrumb,
+                    text = formatInlineMathPlain(item.breadcrumb),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
                     color = Color(0xFF64748B),
                     maxLines = 1,
@@ -824,7 +843,7 @@ private fun SearchResultCard(
                     ) {
                         Text(
                             text = highlightSearchQuery(
-                                text = item.snippet,
+                                text = formatInlineMathPlain(item.snippet),
                                 query = query,
                                 highlightBg = style.highlightBg,
                                 highlightFg = style.highlightFg,

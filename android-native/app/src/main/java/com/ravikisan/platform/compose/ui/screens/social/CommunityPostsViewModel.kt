@@ -52,7 +52,13 @@ data class CommunityPostsState(
     val submittingComment: Boolean = false,
     val botReplyPending: Boolean = false,
     val replyTarget: CommunityCommentDto? = null,
-)
+    val currentUserId: String? = null,
+    val isOwner: Boolean = false,
+    val deletingPostIds: Set<String> = emptySet(),
+) {
+    fun canDelete(post: CommunityFeedPostDto): Boolean =
+        isOwner || (!currentUserId.isNullOrBlank() && post.author?.id == currentUserId)
+}
 
 private const val COMMUNITY_BOT_ID = "rn-study-assistant"
 private val VEER_MENTION_REGEX = Regex("""(?:^|[^\w@])@(?:community-bot|verner(?:[-_]?ai)?)\b""", RegexOption.IGNORE_CASE)
@@ -70,7 +76,23 @@ class CommunityPostsViewModel @Inject constructor(
 
     private val cache = mutableMapOf<PostsTab, CachedPostsPage>()
 
-    private val _state = MutableStateFlow(CommunityPostsState(isSignedIn = sessionStore.isSignedIn))
+    private fun viewerIdentity(): Pair<String?, Boolean> {
+        val user = sessionStore.getUser()
+        val uid = user?.id?.trim()?.takeIf { it.isNotEmpty() }
+        val owner = user?.role?.equals("owner", ignoreCase = true) == true ||
+            user?.plan?.equals("owner", ignoreCase = true) == true
+        return uid to owner
+    }
+
+    private val _state = MutableStateFlow(
+        viewerIdentity().let { (uid, owner) ->
+            CommunityPostsState(
+                isSignedIn = sessionStore.isSignedIn,
+                currentUserId = uid,
+                isOwner = owner,
+            )
+        },
+    )
     val state: StateFlow<CommunityPostsState> = _state.asStateFlow()
 
     init { load(PostsTab.FEED) }
@@ -112,10 +134,13 @@ class CommunityPostsViewModel @Inject constructor(
 
     fun load(tab: PostsTab) {
         val cached = cache[tab]
+        val (uid, owner) = viewerIdentity()
         _state.update {
             it.copy(
                 tab = tab,
                 isSignedIn = sessionStore.isSignedIn,
+                currentUserId = uid,
+                isOwner = owner,
                 loading = cached == null,
                 refreshing = cached != null,
                 error = null,
@@ -264,6 +289,59 @@ class CommunityPostsViewModel @Inject constructor(
         }
     }
 
+    fun deletePost(postId: String) {
+        if (postId in _state.value.deletingPostIds) return
+        viewModelScope.launch {
+            val auth = resolveAuthHeader(required = true)
+            if (auth == null) {
+                _state.update { it.copy(actionMessage = "Sign in to delete posts.") }
+                return@launch
+            }
+            val cacheSnapshot = cache.toMap()
+            val postsSnapshot = _state.value.posts
+            val activeSnapshot = _state.value.activePost
+
+            cache.keys.toList().forEach { tab ->
+                val page = cache[tab] ?: return@forEach
+                cache[tab] = page.copy(posts = page.posts.filterNot { it.id == postId })
+            }
+            _state.update { s ->
+                s.copy(
+                    deletingPostIds = s.deletingPostIds + postId,
+                    posts = s.posts.filterNot { it.id == postId },
+                    activePost = s.activePost?.takeUnless { it.id == postId },
+                    actionMessage = null,
+                )
+            }
+
+            val response = runCatching { api.deleteCommunityPost(auth, postId) }.getOrNull()
+            if (response != null && response.isSuccessful) {
+                _state.update { s ->
+                    s.copy(
+                        deletingPostIds = s.deletingPostIds - postId,
+                        actionMessage = "Post deleted",
+                    )
+                }
+            } else {
+                cache.clear()
+                cache.putAll(cacheSnapshot)
+                val msg = when (response?.code()) {
+                    401 -> "Sign in to delete posts."
+                    403 -> "You can only delete your own posts."
+                    else -> "Could not delete post right now."
+                }
+                _state.update { s ->
+                    s.copy(
+                        deletingPostIds = s.deletingPostIds - postId,
+                        posts = postsSnapshot,
+                        activePost = activeSnapshot,
+                        actionMessage = msg,
+                    )
+                }
+            }
+        }
+    }
+
     fun createPost(
         title: String,
         body: String,
@@ -292,13 +370,15 @@ class CommunityPostsViewModel @Inject constructor(
             val expectVeerReply = askVeer || mentionsVeer
             _state.update { it.copy(creatingPost = true, actionMessage = null) }
 
+            val allowedCategories = setOf("general", "physics", "chemistry", "biology", "mathematics", "english", "nepali")
+            val normalizedCategory = category.trim().lowercase().let { if (it in allowedCategories) it else "general" }
             val response = runCatching {
                 api.createCommunityPost(
                     authorization = auth,
                     body = CreateCommunityPostRequest(
                         title = cleanTitle,
                         body = finalBody,
-                        category = category,
+                        category = normalizedCategory,
                         kind = if (expectVeerReply) "question" else "discussion",
                         askVeer = expectVeerReply,
                     ),
@@ -307,10 +387,20 @@ class CommunityPostsViewModel @Inject constructor(
 
             val created = response?.takeIf { it.isSuccessful }?.body()?.post
             if (created == null) {
+                val serverDetail = runCatching {
+                    val rawErr = response?.errorBody()?.string().orEmpty()
+                    if (rawErr.isNotBlank()) {
+                        org.json.JSONObject(rawErr).optString("error").takeIf { it.isNotBlank() }
+                    } else null
+                }.getOrNull()
                 _state.update {
                     it.copy(
                         creatingPost = false,
-                        actionMessage = if (response != null) "Could not publish post (${response.code()})." else "Network error while posting.",
+                        actionMessage = when {
+                            serverDetail != null -> serverDetail
+                            response != null -> "Could not publish post (${response.code()})."
+                            else -> "Network error while posting."
+                        },
                     )
                 }
                 return@launch

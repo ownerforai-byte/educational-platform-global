@@ -272,7 +272,7 @@ fun AiQuestionAssistantScreen(
             }
         }
 
-        // Config strip: General Â· Intermediate   Change v
+        // Config strip: General · Intermediate   Change v
         Surface(
             color = Color.White,
             border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
@@ -293,7 +293,7 @@ fun AiQuestionAssistantScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "$subject Â· $difficulty",
+                        "$subject · $difficulty",
                         modifier = Modifier.weight(1f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,

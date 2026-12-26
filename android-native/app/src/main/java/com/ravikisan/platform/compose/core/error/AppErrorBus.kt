@@ -43,7 +43,11 @@ object AppErrorBus {
         message: String,
         httpCode: Int? = null,
     ) {
-        if (kind == AppErrorKind.SERVER_UNREACHABLE || title.contains("Server unreachable", ignoreCase = true)) {
+        if (kind == AppErrorKind.SERVER_UNREACHABLE ||
+            httpCode in 500..599 ||
+            title.contains("Server unreachable", ignoreCase = true) ||
+            title.contains("Internal server", ignoreCase = true)
+        ) {
             return
         }
         _currentError.value = AppErrorEvent(

@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   run-cron:
-    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && github.actor != 'github-actions[bot]'"
+    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && !startsWith(github.event.head_commit.message, 'notes-complete:') && github.actor != 'github-actions[bot]'"
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -59,7 +59,7 @@ jobs:
           echo "Starting $TOTAL continuous chapter-post rounds..."
           for i in $(seq 1 "$TOTAL"); do
             echo "=== Chapter-post round $i/$TOTAL ==="
-            HTTP_CODE=$(curl -sS -X POST "${BASE%/}/api/ai/chapter-post/cron?chain=0&limit=1&parallel=1&budgetMs=0" \
+            HTTP_CODE=$(curl -sS -X POST "${BASE%/}/api/ai/chapter-post/cron?chain=0&limit=1&parallel=1&budgetMs=0&classes=class-11-notes,class-12-notes" \
               -H "x-community-bot-cron-key: $KEY" \
               -H "Content-Type: application/json" \
               -d '{}' \

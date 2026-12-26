@@ -352,6 +352,10 @@ fun ReferralsScreen(
                 }
             }
 
+            item(key = "referrals-ad") {
+                com.ravikisan.platform.compose.ui.components.ads.BannerAd()
+            }
+
             if (d != null && selectedTab == 0) {
                 // Your Referral Code card
                 val displayCode = d.code.trim().uppercase()

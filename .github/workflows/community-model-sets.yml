@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   write-set:
-    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && github.actor != 'github-actions[bot]'"
+    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && !startsWith(github.event.head_commit.message, 'notes-complete:') && github.actor != 'github-actions[bot]'"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

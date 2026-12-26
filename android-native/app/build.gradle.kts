@@ -79,8 +79,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 82
-        versionName = "1.0.023"
+        versionCode = 85
+        versionName = "1.0.026"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -112,14 +112,20 @@ android {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"$fpnvTestToken\"")
             buildConfigField("String", "WEB_ROOT", "\"${devWebRoot ?: prodWebRoot}\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "${devWebRoot != null}")
-            // AdMob: debug builds never request real ads (Google's test unit).
+            // AdMob: debug builds never request real ads (Google's test units).
             buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+            buildConfigField("String", "REWARDED_INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5354046379\"")
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
         }
         release {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"\"")
             buildConfigField("String", "WEB_ROOT", "\"$prodWebRoot\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "false")
             buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/7105807583\"")
+            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/5253949103\"")
+            buildConfigField("String", "REWARDED_INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/1398464579\"")
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/3946725963\"")
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true

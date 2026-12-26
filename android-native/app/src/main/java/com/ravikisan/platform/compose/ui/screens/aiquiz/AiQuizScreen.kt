@@ -1056,13 +1056,20 @@ fun AiQuizScreen(
                         onSelectFormat = viewModel::selectFormat,
                     )
                 }
+                item(key = "ai-quiz-ad") {
+                    com.ravikisan.platform.compose.ui.components.ads.BannerAd()
+                }
                 item { Spacer(Modifier.height(12.dp)) }
             }
             QuizStickyStartBar(
                 questionCount = state.count,
                 generating = state.generating,
                 enabled = state.subjectSlug.isNotEmpty(),
-                onStart = viewModel::generate,
+                onStart = {
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) { viewModel.generate() }
+                },
             )
         }
         return

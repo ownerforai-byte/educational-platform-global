@@ -5,6 +5,7 @@ import {
   Bell,
   Bookmark,
   GraduationCap,
+  Layers,
   MessageSquare,
   PenLine,
   Radio,
@@ -13,7 +14,7 @@ import {
 import { primaryCta } from "@/features/community/community-ui";
 import { cn } from "@/lib/utils";
 
-export type CommunityNavKey = "feed" | "saved" | "mine" | "notifications" | "spaces" | "chat";
+export type CommunityNavKey = "feed" | "sets" | "saved" | "mine" | "notifications" | "spaces" | "chat";
 
 interface NavItem {
   key: CommunityNavKey;
@@ -25,6 +26,7 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { key: "feed", label: "Public feed", href: "/ai/community", icon: MessageSquare },
+  { key: "sets", label: "CEE sets", href: "/ai/community/sets", icon: Layers },
   { key: "spaces", label: "Study spaces", href: "/community", icon: GraduationCap },
   { key: "saved", label: "Saved posts", href: "/ai/community?view=saved", icon: Bookmark },
   { key: "mine", label: "My posts", href: "/ai/community/me", icon: UserRound },
@@ -51,6 +53,7 @@ export function CommunitySubnav({
 }) {
   const shortLabels: Record<CommunityNavKey, string> = {
     feed: "Feed",
+    sets: "CEE sets",
     spaces: "Spaces",
     saved: "Saved",
     mine: "My posts",

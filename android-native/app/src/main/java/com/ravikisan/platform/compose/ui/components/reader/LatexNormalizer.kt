@@ -213,11 +213,77 @@ private val LATEX_TO_UNICODE_TOKEN: Map<String, String> = mapOf(
 )
 
 /**
+ * Fast-path repair for double- and single-encoded UTF-8 mojibake (e.g. `â€”`,
+ * `Â·`, `Ã¢â‚¬â„¢`) that may arrive from older cached payloads or API outputs.
+ */
+fun repairMojibake(raw: String): String {
+    if (raw.isEmpty() || (
+            !raw.contains('\u00c3') &&
+                !raw.contains('\u00c2') &&
+                !raw.contains('\u00e2')
+            )
+    ) {
+        return raw
+    }
+    return raw
+        .replace("\u00c3\u00a2\u00e2\u20ac\u00a0\u00c2\u0090", "\u2190")
+        .replace("\u00c3\u00a2\u00e2\u20ac\u00a0\u00e2\u20ac\u2122", "\u2192")
+        .replace("\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2", "'")
+        .replace("\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d", "\u2014")
+        .replace("\u00c3\u00a2\u00c5\u201c\u00e2\u20ac\u0153", "\u2713")
+        .replace("\u00c3\u00a2\u00c5\u201c\u00e2\u20ac\u201d", "\u2717")
+        .replace("\u00c3\u201a\u00c2\u00b7", "\u00b7")
+        .replace("\u00e2\u20ac\u201d", "\u2014")
+        .replace("\u00e2\u20ac\u201c", "\u2013")
+        .replace("\u00e2\u20ac\u2122", "\u2019")
+        .replace("\u00e2\u20ac\u02dc", "\u2018")
+        .replace("\u00e2\u20ac\u0153", "\u201c")
+        .replace("\u00e2\u20ac\u009d", "\u201d")
+        .replace("\u00e2\u20ac\u00a6", "\u2026")
+        .replace("\u00e2\u20ac\u00a2", "\u2022")
+        .replace("\u00e2\u2020\u2019", "\u2192")
+        .replace("\u00e2\u2020\u0090", "\u2190")
+        .replace("\u00e2\u0153\u201c", "\u2713")
+        .replace("\u00e2\u0153\u2014", "\u2717")
+        .replace("\u00e2\u201d\u20ac", "\u2500")
+        .replace("\u00c2\u00b7", "\u00b7")
+        .replace("\u00c2\u00b0", "\u00b0")
+        .replace("\u00c2\u00b1", "\u00b1")
+        .replace("\u00c2\u00b2", "\u00b2")
+        .replace("\u00c2\u00b3", "\u00b3")
+        .replace("\u00c2\u00a7", "\u00a7")
+        .replace("\u00c3\u2014", "\u00d7")
+        .replace("\u00c3\u00b7", "\u00f7")
+        .replace("\u00c2\u00a0", " ")
+        .replace("\u00c2 ", " ")
+}
+
+/**
+ * Formats text containing inline/display LaTeX or bare TeX commands into clean
+ * readable Unicode with mojibake repaired, for single-line / highlighted plain
+ * text surfaces such as search result cards.
+ */
+fun formatInlineMathPlain(raw: String): String {
+    val clean = repairMojibake(raw)
+    if (clean.isEmpty() || (!clean.contains('$') && !clean.contains('\\'))) return clean
+    val wrapped = sanitizeAndWrapBareLatex(clean)
+    val runs = splitMathRuns(wrapped)
+    if (runs.all { it is MathRun.Plain }) return clean
+    return runs.joinToString("") { run ->
+        when (run) {
+            is MathRun.Plain -> run.text
+            is MathRun.Inline -> latexToReadableUnicode(run.latex).ifBlank { run.latex }
+            is MathRun.Display -> latexToReadableUnicode(run.latex).ifBlank { run.latex }
+        }
+    }.replace(Regex("""[ \t]{2,}"""), " ").trim()
+}
+
+/**
  * Normalizes KaTeX / mhchem / web-authored LaTeX into clean TeX supported by
  * `ru.noties:jlatexmath-android:0.2.0`.
  */
 fun normalizeLatexForJLatexMath(raw: String): String {
-    var result = raw.trim()
+    var result = repairMojibake(raw).trim()
     if (result.isEmpty()) return ""
 
     // 1. Repair JSON double/triple-escaped command backslashes while keeping `\\` row breaks.
@@ -679,7 +745,7 @@ fun simplifyLatexFallback(normalized: String): String {
  * expression (or during invalid mid-stream syntax) — avoids dumping noisy raw TeX.
  */
 fun latexToReadableUnicode(raw: String): String {
-    var s = raw.trim()
+    var s = repairMojibake(raw).trim()
     if (s.isEmpty()) return ""
 
     // Expand \ce / \pu raw text cleanly first
@@ -694,6 +760,15 @@ fun latexToReadableUnicode(raw: String): String {
     s = replaceCommandWithArgs(s, "mathbf", 1) { (a) -> a }
     s = replaceCommandWithArgs(s, "mathit", 1) { (a) -> a }
     s = replaceCommandWithArgs(s, "mathbb", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "operatorname", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "boldsymbol", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "vec", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "hat", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "bar", 1) { (a) -> a }
+    s = replaceCommandWithArgs(s, "overline", 1) { (a) -> a }
+
+    s = STRAY_SIZING.replace(s, "")
+    s = STRAY_STYLE.replace(s, "")
 
     // Replace known TeX command tokens with Unicode glyphs
     val tokenRegex = Regex("""\\([A-Za-z]+)""")
@@ -703,13 +778,203 @@ fun latexToReadableUnicode(raw: String): String {
 
     s = s.replace("^{2}", "²").replace("^2", "²")
         .replace("^{3}", "³").replace("^3", "³")
-        .replace("^{-1}", "⁻¹")
+        .replace("^{-1}", "⁻¹").replace("^-1", "⁻¹")
+        .replace("^{0}", "⁰").replace("^{1}", "¹")
+        .replace("_{0}", "₀").replace("_0", "₀")
+        .replace("_{1}", "₁").replace("_1", "₁")
+        .replace("_{2}", "₂").replace("_2", "₂")
+        .replace("_{3}", "₃").replace("_3", "₃")
+        .replace("_{4}", "₄").replace("_4", "₄")
         .replace("""\\""", "\n")
         .replace("{", "")
         .replace("}", "")
         .replace(Regex("""[ \t]{2,}"""), " ")
 
     return s.trim()
+}
+
+private val CTRL_LATEX_REPAIRS = listOf(
+    Regex("""\u000C(?=[A-Za-z])""") to "\\f",
+    Regex("""\u0009(?=(?:imes|heta|ext|au|an|o|frac|ilde|riangle)\b)""") to "\\t",
+    Regex("""\u0008(?=(?:eta|inom|ar|egin|f)\b)""") to "\\b",
+    Regex("""\u000D(?=(?:ho|ightarrow|angle)\b)""") to "\\r",
+)
+
+private val BARE_LATEX_CMD_SET: Set<String> = setOf(
+    "frac", "dfrac", "tfrac", "sqrt", "ce", "pu", "vec", "hat", "bar", "overline",
+    "underline", "text", "mathrm", "mathbf", "mathit", "mathbb", "boldsymbol",
+    "operatorname", "boxed", "lim", "limto", "sum", "int", "prod", "sin", "cos",
+    "tan", "cot", "sec", "csc", "log", "ln", "exp", "times", "cdot", "div", "pm",
+    "mp", "le", "leq", "ge", "geq", "ne", "neq", "approx", "equiv", "propto",
+    "infty", "to", "rightarrow", "leftarrow", "leftrightarrow", "Rightarrow",
+    "Leftarrow", "Leftrightarrow", "Longrightarrow", "Longleftarrow",
+    "Longleftrightarrow", "rightleftharpoons", "implies", "impliedby", "iff",
+    "partial", "nabla", "perp", "parallel", "angle", "triangle", "degree", "circ",
+    "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta",
+    "theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "rho", "sigma",
+    "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta",
+    "Theta", "Lambda", "Xi", "Pi", "Sigma", "Phi", "Psi", "Omega",
+    "therefore", "because", "in", "notin", "subset", "subseteq", "cup", "cap",
+    "forall", "exists", "left", "right", "ddt", "ddx", "half", "eps",
+)
+
+/**
+ * Repairs accidental JSON control-char escapes inside LaTeX strings and wraps
+ * bare LaTeX commands outside math delimiters/inline code in `$...$` so
+ * [splitMathRuns] and JLaTeXMath render clean equations instead of raw TeX.
+ */
+fun sanitizeAndWrapBareLatex(raw: String): String {
+    if (raw.isEmpty()) return raw
+    var s = repairMojibake(raw)
+    for ((regex, replacement) in CTRL_LATEX_REPAIRS) {
+        s = regex.replace(s, replacement)
+    }
+    if (!s.contains('\\')) return s
+
+    val out = StringBuilder(s.length + 16)
+    var i = 0
+    while (i < s.length) {
+        val c = s[i]
+        // Keep inline code untouched.
+        if (c == '`') {
+            var tickLen = 1
+            while (i + tickLen < s.length && s[i + tickLen] == '`') tickLen++
+            val fence = "`".repeat(tickLen)
+            val close = s.indexOf(fence, i + tickLen)
+            if (close >= 0) {
+                out.append(s, i, close + tickLen)
+                i = close + tickLen
+                continue
+            }
+        }
+        // Keep existing $$...$$ untouched.
+        if (c == '$' && i + 1 < s.length && s[i + 1] == '$') {
+            val close = s.indexOf("$$", i + 2)
+            if (close >= 0) {
+                out.append(s, i, close + 2)
+                i = close + 2
+                continue
+            }
+        }
+        // Keep existing $...$ untouched.
+        if (c == '$' && !(i > 0 && s[i - 1] == '\\')) {
+            val close = findSimpleDollarClose(s, i + 1)
+            if (close >= 0) {
+                out.append(s, i, close + 1)
+                i = close + 1
+                continue
+            }
+        }
+        // Keep existing \(...\) and \[...\] untouched.
+        if (c == '\\' && i + 1 < s.length && (s[i + 1] == '(' || s[i + 1] == '[')) {
+            val close = if (s[i + 1] == '[') "\\]" else "\\)"
+            val end = s.indexOf(close, i + 2)
+            if (end >= 0) {
+                out.append(s, i, end + close.length)
+                i = end + close.length
+                continue
+            }
+        }
+        // Keep bare \begin{env}...\end{env} untouched for splitMathRuns.
+        if (c == '\\' && s.startsWith("\\begin{", i)) {
+            val nameEnd = s.indexOf('}', i + 7)
+            if (nameEnd > i + 7) {
+                val envName = s.substring(i + 7, nameEnd)
+                val endTag = "\\end{$envName}"
+                val endPos = s.indexOf(endTag, nameEnd + 1)
+                if (endPos >= 0) {
+                    out.append(s, i, endPos + endTag.length)
+                    i = endPos + endTag.length
+                    continue
+                }
+            }
+        }
+        // Keep literal \\ pairs untouched.
+        if (c == '\\' && i + 1 < s.length && s[i + 1] == '\\') {
+            out.append("\\\\")
+            i += 2
+            continue
+        }
+        // Detect a bare LaTeX command outside math delimiters and wrap it in $...$.
+        if (c == '\\' && i + 1 < s.length && s[i + 1].isLetter()) {
+            var nameEnd = i + 1
+            while (nameEnd < s.length && s[nameEnd].isLetter()) nameEnd++
+            val cmd = s.substring(i + 1, nameEnd)
+            if (cmd in BARE_LATEX_CMD_SET) {
+                var end = consumeLatexAtom(s, nameEnd)
+                // Extend through attached ^/ _ exponents and simple contiguous math chunks.
+                while (end < s.length && (s[end] == '^' || s[end] == '_')) {
+                    end = consumeScript(s, end + 1)
+                }
+                val expr = s.substring(i, end).trim()
+                if (expr.isNotEmpty()) {
+                    out.append('$').append(expr).append('$')
+                    i = end
+                    continue
+                }
+            }
+        }
+        out.append(c)
+        i++
+    }
+    return out.toString()
+}
+
+private fun findSimpleDollarClose(s: String, from: Int): Int {
+    if (from >= s.length || s[from].isWhitespace()) return -1
+    var j = from
+    while (j < s.length) {
+        if (s[j] == '\\' && j + 1 < s.length) {
+            j += 2
+            continue
+        }
+        if (s[j] == '$') {
+            val before = s[j - 1]
+            val after = s.getOrNull(j + 1)
+            if (!before.isWhitespace() && (after == null || !after.isDigit())) return j
+        }
+        j++
+    }
+    return -1
+}
+
+private fun consumeLatexAtom(s: String, start: Int): Int {
+    var cursor = start
+    // Consume optional [arg] and any attached {arg} groups (e.g. \frac{a}{b}, \sqrt[3]{x}, \ce{H2O}).
+    if (cursor < s.length && s[cursor] == '[') {
+        val close = s.indexOf(']', cursor + 1)
+        if (close > cursor) cursor = close + 1
+    }
+    var braceGroups = 0
+    while (braceGroups < 3) {
+        val afterSpaces = skipSpaces(s, cursor)
+        if (afterSpaces < s.length && s[afterSpaces] == '{') {
+            val close = findMatchingBrace(s, afterSpaces)
+            if (close >= 0) {
+                cursor = close + 1
+                braceGroups++
+                continue
+            }
+        }
+        break
+    }
+    return cursor
+}
+
+private fun consumeScript(s: String, start: Int): Int {
+    if (start >= s.length) return start
+    if (s[start] == '{') {
+        val close = findMatchingBrace(s, start)
+        return if (close >= 0) close + 1 else start
+    }
+    var j = start
+    if (s[j] == '\\' && j + 1 < s.length && s[j + 1].isLetter()) {
+        j++
+        while (j < s.length && s[j].isLetter()) j++
+        return j
+    }
+    while (j < s.length && (s[j].isLetterOrDigit() || s[j] == '+' || s[j] == '-')) j++
+    return j
 }
 
 internal fun replaceCommandWithArgs(

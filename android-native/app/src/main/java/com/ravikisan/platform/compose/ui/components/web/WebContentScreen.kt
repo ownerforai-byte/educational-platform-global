@@ -155,7 +155,7 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 2px rgba(1
 table{display:block;border-collapse:collapse}
 img,svg,video,canvas,iframe{max-width:100%}
 /* Unified global error banner, error cards & instant search dropdown styling */
-.rn-error-banner{background:#dc2626!important;color:#fff!important;font-weight:700!important}
+.rn-error-banner{display:none!important}
 .rn-error-card,[role="alert"]{border-radius:16px!important;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;padding:14px}
 html.dark .rn-error-card,html.dark [role="alert"]{border-color:rgba(248,113,113,.35);background:rgba(127,29,29,.25);color:#fecaca}
 .rn-search-dropdown{border-radius:18px!important;border:1px solid #e2e8f0;box-shadow:0 12px 28px rgba(15,23,42,.12)}

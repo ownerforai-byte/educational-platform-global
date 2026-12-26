@@ -58,7 +58,12 @@ class LoadBalancerInterceptor(
                 recordLatency(host, elapsedMs)
                 return response
             } catch (e: IOException) {
-                tripBreaker(host, now)
+                val isDnsFailure = e is java.net.UnknownHostException ||
+                    e.cause is java.net.UnknownHostException
+                val isPrimary = host == SecurityContract.API_HOST
+                // Keep alternate-host DNS failures benched for 10 min so the
+                // primary verified host is always used immediately.
+                tripBreaker(host, now, if (isDnsFailure && !isPrimary) 600_000L else 30_000L)
                 lastException = e
                 if (idx == ordered.lastIndex) throw e
             }
@@ -78,8 +83,8 @@ class LoadBalancerInterceptor(
         s.openUntilMs = 0L
     }
 
-    private fun tripBreaker(host: String, now: Long) {
+    private fun tripBreaker(host: String, now: Long, durationMs: Long = 30_000L) {
         val s = stats.getOrPut(host) { HostStats() }
-        s.openUntilMs = now + 30_000L
+        s.openUntilMs = now + durationMs
     }
 }

@@ -1,0 +1,111 @@
+name: Complete notes
+
+# Completes remaining EMPTY (placeholder) and THIN (<3 notes) concept notes
+# under content/notes/concepts/ using the same free-model pool as
+# community-model-sets.yml (Z.AI GLM, Sybil Hub, NVIDIA NIM, optional SubQ).
+# Prioritizes Class 11 & 12 first, then Class 10 down to Class 6.
+#
+# Whenever any note file changes, runs strict schema validation, rebuilds
+# derived manifests (Class 11), and refreshes frontend/public/data/content-ledger.json
+# so CI's content-schema gate stays green.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *" # daily, 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: "Number of incomplete notes to complete (1-50)"
+        required: false
+        default: "25"
+      class_filter:
+        description: "all, or comma-separated class dirs (e.g. class-11,class-12)"
+        required: false
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: complete-notes
+  cancel-in-progress: false
+
+jobs:
+  complete-notes:
+    if: "!startsWith(github.event.head_commit.message, 'community set') && !startsWith(github.event.head_commit.message, 'content-orchestration:') && !startsWith(github.event.head_commit.message, 'notes-complete:') && github.actor != 'github-actions[bot]'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
+      SYBIL_BASE_URL: ${{ secrets.SYBIL_BASE_URL }}
+      SYBIL_API_KEY: ${{ secrets.SYBIL_API_KEY }}
+      SYBIL_MODELS: ${{ secrets.SYBIL_MODELS }}
+      NVIDIA_BASE_URL: ${{ secrets.NVIDIA_BASE_URL }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+      NVIDIA_MODELS: ${{ secrets.NVIDIA_MODELS }}
+      SUBQ_BASE_URL: ${{ secrets.SUBQ_BASE_URL }}
+      SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+      SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
+      ROUNDS: ${{ inputs.rounds || '25' }}
+      CLASS_FILTER: ${{ inputs.class_filter || 'all' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Complete incomplete concept notes
+        run: python scripts/agents/complete_notes.py
+
+      - name: Check for modified concept notes
+        id: changed
+        run: |
+          if [ -n "$(git status --porcelain content/notes/concepts)" ]; then
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$(git status --porcelain content/notes/concepts/class-11 content/notes/concepts/class-12)" ]; then
+            echo "senior=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "senior=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate schema and rebuild manifests/ledger
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsx frontend/scripts/content/validate.ts --strict
+          if [ "${{ steps.changed.outputs.senior }}" = "true" ]; then
+            npx tsx frontend/scripts/content/build.ts
+            npx tsx frontend/scripts/content/ledger.ts --write
+          fi
+
+      - name: Commit and push
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          git config user.name "notes-bot"
+          git config user.email "notes-bot@users.noreply.github.com"
+          git add content/notes/concepts
+          if [ -d frontend/public/data ]; then
+            git add frontend/public/data
+          fi
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "notes-complete: $(date -u +%Y-%m-%d_%H:%M:%S)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

@@ -473,14 +473,14 @@ fun AiVocabularyBuilderScreen(
                 )
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = if (loading) "Building Vocabularyâ€¦" else "Build Vocabulary",
+                    text = if (loading) "Building Vocabulary…" else "Build Vocabulary",
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
                     fontWeight = FontWeight.Bold,
                 )
             }
 
             if (loading) {
-                AiLoadingState(label = "Extracting key words & meaningsâ€¦")
+                AiLoadingState(label = "Extracting key words & meanings…")
             }
 
             resultText?.let { vocab ->
