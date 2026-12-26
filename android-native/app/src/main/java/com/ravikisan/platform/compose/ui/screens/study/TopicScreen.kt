@@ -94,6 +94,9 @@ import com.ravikisan.platform.compose.ui.screens.mockexams.local.entranceQuestio
 import com.ravikisan.platform.compose.ui.screens.journal.JournalSyncViewModel
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
 import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
@@ -284,36 +287,22 @@ fun TopicScreen(
                     )
                 }
             }
-            ScrollableTabRow(selectedTabIndex = selectedIndex) {
-                tabs.forEachIndexed { index, tab ->
+            val topicTabItems = remember(tabs, resolvedAccess) {
+                tabs.map { tab ->
                     val locked = !hasStudyLevel(resolvedAccess, tab.minTier)
-                    Tab(
-                        selected = selectedIndex == index,
-                        onClick = { selectedTab = index },
-                        text = {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                Text(tab.label)
-                                if (locked) {
-                                    // Website locked-tab rung badge (content-tabs.tsx).
-                                    Text(
-                                        text = tab.minTier.label.uppercase(),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                    )
-                                }
-                            }
-                        },
+                    SwitchableTabItem(
+                        id = tab.id,
+                        label = tab.label,
+                        badge = if (locked) tab.minTier.label.uppercase() else null,
                     )
                 }
             }
-
-            AnimatedContent(
-                targetState = selectedIndex,
-                modifier = Modifier.weight(1f),
+            SwitchableTabsContainer(
+                tabs = topicTabItems,
+                selectedIndex = selectedIndex,
+                onSelectIndex = { selectedTab = it },
+                style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
             ) { index ->
                 val tab = tabs[index]
                 // One gate for every tab: below the tab's rung the body is the

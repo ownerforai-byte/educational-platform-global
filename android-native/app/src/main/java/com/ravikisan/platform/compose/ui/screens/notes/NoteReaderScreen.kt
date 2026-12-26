@@ -50,6 +50,9 @@ import com.ravikisan.platform.compose.core.contract.MobileTopicResourceDto
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.ui.screens.study.ChapterExtrasState
 import com.ravikisan.platform.compose.ui.screens.study.ChapterExtrasViewModel
 import com.ravikisan.platform.compose.ui.screens.study.ChapterPostPanel
@@ -140,21 +143,30 @@ fun NoteReader(
 
     MaterialTheme(colorScheme = paperScheme) {
         val scheme = MaterialTheme.colorScheme
-        Box(
-            modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.White),
-            contentAlignment = Alignment.TopCenter,
+        val readerTabs = remember(note, isOwner) { note.readerTabs(includePost = isOwner) }
+        val tabItems = remember(readerTabs, note) {
+            readerTabs.map { tab ->
+                SwitchableTabItem(
+                    id = tab,
+                    label = if (note.hasContent(tab)) tab else "$tab ·",
+                )
+            }
+        }
+        val selectedIndex = readerTabs.indexOf(activeTab).let { if (it >= 0) it else 0 }
+
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color.White),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-        LazyColumn(
-            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth).fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = RnDesign.ScreenPadding,
-                end = RnDesign.ScreenPadding,
-                top = 8.dp,
-                bottom = RnDesign.ScreenPaddingWide,
-            ),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            item(key = "bar") {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = RnDesign.ProseMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = RnDesign.ScreenPadding, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to the library")
@@ -165,156 +177,158 @@ fun NoteReader(
                         color = scheme.onSurfaceVariant,
                     )
                 }
-            }
-
-            item(key = "title") {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    note.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = scheme.onSurface,
+                )
+                if (note.summary.isNotBlank()) {
                     Text(
-                        note.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = scheme.onSurface,
+                        note.summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                    if (note.summary.isNotBlank()) {
-                        Text(
-                            note.summary,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant,
-                        )
-                    }
-                    HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
                 }
+                HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
             }
 
-            item(key = "tabs") {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(note.readerTabs(includePost = isOwner)) { tab ->
-                        FilterChip(
-                            selected = activeTab == tab,
-                            onClick = { activeTab = tab },
-                            label = {
-                                Text(
-                                    if (note.hasContent(tab)) tab else "$tab ·",
-                                    style = MaterialTheme.typography.labelSmall,
-                                )
-                            },
-                        )
-                    }
-                }
-            }
-
-            when {
-                activeTab == "MCQs" && note.mcqs.isNotEmpty() -> {
-                    items(note.mcqs, key = { "mcq:${it.question}" }) { mcq ->
-                        McqCard(mcq)
-                    }
-                }
-
-                activeTab == "Numericals" && note.exercises.isNotEmpty() -> {
-                    items(note.exercises, key = { "ex:${it.question}" }) { exercise ->
-                        ExerciseCard(exercise)
-                    }
-                }
-
-                activeTab == "Tables" -> {
-                    if (note.tables.isEmpty()) {
-                        item(key = "no-tables") { EmptyTabNotice(activeTab) }
-                    } else {
-                        items(note.tables, key = { "table:${it.caption}" }) { table ->
-                            NoteDataTable(table)
+            SwitchableTabsContainer(
+                tabs = tabItems,
+                selectedIndex = selectedIndex,
+                onSelectIndex = { idx -> activeTab = readerTabs[idx] },
+                style = SwitchableTabStyle.PILL_ROW,
+                tabBarPaddingHorizontal = RnDesign.ScreenPadding,
+                modifier = Modifier
+                    .widthIn(max = RnDesign.ProseMaxWidth)
+                    .fillMaxWidth()
+                    .weight(1f),
+            ) { pageIdx ->
+                val pageTab = readerTabs[pageIdx]
+                val pageSections = remember(note, pageTab) { note.sections.filter { it.tab == pageTab } }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = RnDesign.ScreenPadding,
+                        end = RnDesign.ScreenPadding,
+                        top = 10.dp,
+                        bottom = RnDesign.ScreenPaddingWide,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    when {
+                        pageTab == "MCQs" && note.mcqs.isNotEmpty() -> {
+                            items(note.mcqs, key = { "mcq:${it.question}" }) { mcq ->
+                                McqCard(mcq)
+                            }
                         }
-                    }
-                }
 
-                activeTab == "Diagrams" -> {
-                    item(key = "diagrams-h") { SectionLabel("Diagram") }
-                    items(note.diagrams, key = { "diagram:${it.searchQuery}" }) { diagram ->
-                        NoteDiagramCard(diagram, caption = note.title)
-                    }
-                }
+                        pageTab == "Numericals" && note.exercises.isNotEmpty() -> {
+                            items(note.exercises, key = { "ex:${it.question}" }) { exercise ->
+                                ExerciseCard(exercise)
+                            }
+                        }
 
-                activeTab == "Mindmap" -> {
-                    val mindmap = note.mindmap
-                    if (mindmap == null) {
-                        item(key = "no-mindmap") { EmptyTabNotice(activeTab) }
-                    } else {
-                        item(key = "mindmap") { MindmapCard(mindmap) }
-                    }
-                }
-
-                activeTab == "Resources" -> {
-                    item(key = "resources") {
-                        NoteResourcesShelf(
-                            state = extras,
-                            onRetry = { extrasViewModel.loadResources(classDir, subjectSlug, unitSlug) },
-                            onOpen = { resource ->
-                                when {
-                                    resource.url.startsWith("/") ->
-                                        onNavigatePath(
-                                            Routes.webPage(
-                                                "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
-                                                resource.title,
-                                            ),
-                                        )
-                                    else -> runCatching {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url)))
-                                    }
+                        pageTab == "Tables" -> {
+                            if (note.tables.isEmpty()) {
+                                item(key = "no-tables") { EmptyTabNotice(pageTab) }
+                            } else {
+                                items(note.tables, key = { "table:${it.caption}" }) { table ->
+                                    NoteDataTable(table)
                                 }
-                            },
-                        )
-                    }
-                }
+                            }
+                        }
 
-                activeTab == "Post" -> {
-                    item(key = "post") {
-                        ChapterPostPanel(
-                            chapterTitle = note.title,
-                            scope = "$track/$subjectSlug/$unitSlug",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(560.dp),
-                        )
-                    }
-                }
+                        pageTab == "Diagrams" -> {
+                            item(key = "diagrams-h") { SectionLabel("Diagram") }
+                            items(note.diagrams, key = { "diagram:${it.searchQuery}" }) { diagram ->
+                                NoteDiagramCard(diagram, caption = note.title)
+                            }
+                        }
 
-                else -> {
-                    // Unit guide (class-11 theory note for this unit), shown on the
-                    // first tab only — it is unit context, not a per-topic section.
-                    if (unitGuide != null && activeTab == note.tabs.firstOrNull()) {
-                        item(key = "guide") { UnitGuideCard(unitGuide) }
-                    }
+                        pageTab == "Mindmap" -> {
+                            val mindmap = note.mindmap
+                            if (mindmap == null) {
+                                item(key = "no-mindmap") { EmptyTabNotice(pageTab) }
+                            } else {
+                                item(key = "mindmap") { MindmapCard(mindmap) }
+                            }
+                        }
 
-                    if (sections.isEmpty()) {
-                        item(key = "empty") { EmptyTabNotice(activeTab) }
-                    } else {
-                        items(sections, key = { "sec:${it.key}" }) { section ->
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                SectionLabel(section.heading)
-                                section.items.forEach { line ->
-                                    Row(
-                                        Modifier
-                                            .fillMaxWidth()
-                                            .border(RnDesign.Hairline, scheme.outlineVariant, RnDesign.RowShape)
-                                            .background(androidx.compose.ui.graphics.Color.White, RnDesign.RowShape)
-                                            .padding(12.dp),
-                                    ) {
-                                        ChatMarkdown(content = line, highlightKeyTerms = true, modifier = Modifier.fillMaxWidth())
+                        pageTab == "Resources" -> {
+                            item(key = "resources") {
+                                NoteResourcesShelf(
+                                    state = extras,
+                                    onRetry = { extrasViewModel.loadResources(classDir, subjectSlug, unitSlug) },
+                                    onOpen = { resource ->
+                                        when {
+                                            resource.url.startsWith("/") ->
+                                                onNavigatePath(
+                                                    Routes.webPage(
+                                                        "/pdfs/read?src=${Uri.encode(resource.url)}&title=${Uri.encode(resource.title)}",
+                                                        resource.title,
+                                                    ),
+                                                )
+                                            else -> runCatching {
+                                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url)))
+                                            }
+                                        }
+                                    },
+                                )
+                            }
+                        }
+
+                        pageTab == "Post" -> {
+                            item(key = "post") {
+                                ChapterPostPanel(
+                                    chapterTitle = note.title,
+                                    scope = "$track/$subjectSlug/$unitSlug",
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(560.dp),
+                                )
+                            }
+                        }
+
+                        else -> {
+                            if (unitGuide != null && pageTab == note.tabs.firstOrNull()) {
+                                item(key = "guide") { UnitGuideCard(unitGuide) }
+                            }
+
+                            if (pageSections.isEmpty()) {
+                                item(key = "empty") { EmptyTabNotice(pageTab) }
+                            } else {
+                                items(pageSections, key = { "sec:${it.key}" }) { section ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        SectionLabel(section.heading)
+                                        section.items.forEach { line ->
+                                            Row(
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .border(RnDesign.Hairline, scheme.outlineVariant, RnDesign.RowShape)
+                                                    .background(androidx.compose.ui.graphics.Color.White, RnDesign.RowShape)
+                                                    .padding(12.dp),
+                                            ) {
+                                                ChatMarkdown(content = line, highlightKeyTerms = true, modifier = Modifier.fillMaxWidth())
+                                            }
+                                        }
                                     }
                                 }
                             }
                         }
                     }
+
+                    item(key = "foot") {
+                        Text(
+                            "Bundled with the app — this note reads without a connection.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
-
-            item(key = "foot") {
-                Text(
-                    "Bundled with the app — this note reads without a connection.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = scheme.onSurfaceVariant,
-                )
-            }
-        }
         }
     }
 }

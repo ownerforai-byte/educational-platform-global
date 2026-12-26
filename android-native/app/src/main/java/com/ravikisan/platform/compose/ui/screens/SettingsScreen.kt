@@ -85,11 +85,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -327,6 +331,20 @@ fun SettingsScreen(
         }
     }
 
+    var selectedSettingsTab by rememberSaveable { mutableIntStateOf(0) }
+    val settingsTabDefs = remember {
+        listOf(
+            "All" to null,
+            "General" to setOf("Appearance", "Sound & Haptics", "Notifications"),
+            "Study" to setOf("Study", "Tools", "For institutions"),
+            "Account" to setOf("Account", "Storage & Data", "DANGER ZONE"),
+            "About" to setOf("Follow Us", "Legal", "About"),
+        )
+    }
+    val settingsTabItems = remember(settingsTabDefs) {
+        settingsTabDefs.map { (label, _) -> SwitchableTabItem(id = label, label = label) }
+    }
+
     LaunchedEffect(searchQuery) { if (searchQuery.isNotEmpty()) listState.scrollToItem(0) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
@@ -373,14 +391,16 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            // ── Appearance ─────────────────────────────────────────────
-            if ("Appearance" in sections) item(key = "appearance") {
+        val renderSettingsList: @Composable (Set<String>?, androidx.compose.foundation.lazy.LazyListState) -> Unit = { allowed, stateForList ->
+            val visibleSections = if (allowed == null) sections else sections.filter { it in allowed }.toSet()
+            LazyColumn(
+                state = stateForList,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // ── Appearance ─────────────────────────────────────────────
+                if ("Appearance" in visibleSections) item(key = "appearance") {
                 GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
                 SettingsRow(
                     icon = Icons.Filled.Palette,
@@ -476,7 +496,7 @@ fun SettingsScreen(
             }
 
             // ── Study ──────────────────────────────────────────────────
-            if ("Study" in sections) item(key = "study") {
+            if ("Study" in visibleSections) item(key = "study") {
                 GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study") {
                 // Owner 2026-12-08: exam-date improvement — the date persists to
                 // the device goals record (and syncs to the account so the
@@ -557,7 +577,7 @@ fun SettingsScreen(
             }
 
             // ── Account ────────────────────────────────────────────────
-            if ("Account" in sections) item(key = "account") {
+            if ("Account" in visibleSections) item(key = "account") {
                 GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
                 SettingsRow(Icons.Filled.Share, RnAccent.sky, "Linked Accounts", "Google") {
                     Icon(
@@ -611,7 +631,7 @@ fun SettingsScreen(
             }
 
             // ── Notifications & accessibility ──────────────────────────
-            if ("Notifications" in sections) item(key = "notifications") {
+            if ("Notifications" in visibleSections) item(key = "notifications") {
                 GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
                 SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Study Reminders", "Daily reminder if you haven't studied") {
                     Switch(
@@ -671,7 +691,7 @@ fun SettingsScreen(
             }
 
             // ── Sound & Haptics ────────────────────────────────────────
-            if ("Sound & Haptics" in sections) item(key = "sound_haptics") {
+            if ("Sound & Haptics" in visibleSections) item(key = "sound_haptics") {
                 GroupCard(Icons.Filled.MusicNote, RnAccent.violet, "Sound & Haptics") {
                 SettingsRow(Icons.Filled.MusicNote, RnAccent.violet, "Sound Effects", "Soft click when you tap the bottom bar") {
                     Switch(
@@ -701,7 +721,7 @@ fun SettingsScreen(
             }
 
             // ── Storage & Data ─────────────────────────────────────────
-            if ("Storage & Data" in sections) item(key = "storage_data") {
+            if ("Storage & Data" in visibleSections) item(key = "storage_data") {
                 GroupCard(Icons.Filled.Smartphone, RnAccent.emerald, "Storage & Data") {
                 SettingsLink(Icons.Filled.Menu, RnAccent.emerald, "Downloads", "Offline chapters saved on device") {
                     onNavigatePath("/downloads")
@@ -738,7 +758,7 @@ fun SettingsScreen(
             }
 
             // ── For institutions ───────────────────────────────────────
-            if ("For institutions" in sections) item(key = "institutions") {
+            if ("For institutions" in visibleSections) item(key = "institutions") {
                 GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
                 SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
@@ -806,7 +826,7 @@ fun SettingsScreen(
                 }
             }
 
-            if ("Tools" in sections) {
+            if ("Tools" in visibleSections) {
                 item(key = "tools") {
                     if (toolsSeen && toolsLeftAfterSeen) {
                         ContentUnavailablePlaceholder(card = true)
@@ -824,7 +844,7 @@ fun SettingsScreen(
             }
 
             // ── Find us on (website landing page social links) ────────
-            if ("Follow Us" in sections) item(key = "follow_us") {
+            if ("Follow Us" in visibleSections) item(key = "follow_us") {
                 if (followSeen && followLeftAfterSeen) {
                     ContentUnavailablePlaceholder(card = false)
                 } else {
@@ -884,7 +904,7 @@ fun SettingsScreen(
             }
 
             // ── Legal ──────────────────────────────────────────────────
-            if ("Legal" in sections) item(key = "legal") {
+            if ("Legal" in visibleSections) item(key = "legal") {
                 GroupCard(Icons.Filled.Policy, RnAccent.sky, "Legal") {
                 val legalPages = listOf(
                     Triple("Privacy Policy", "How we handle your data", "/legal/privacy"),
@@ -919,7 +939,7 @@ fun SettingsScreen(
             }
 
             // ── DANGER ZONE ────────────────────────────────────────────
-            if ("DANGER ZONE" in sections) item(key = "danger_zone") {
+            if ("DANGER ZONE" in visibleSections) item(key = "danger_zone") {
                 GroupCard(Icons.Filled.Trash2, RnAccent.rose, "DANGER ZONE") {
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Delete Account", "Permanently delete your account and all data") {
                     if (state.user != null) {
@@ -934,7 +954,7 @@ fun SettingsScreen(
             }
 
             // ── About ──────────────────────────────────────────────────
-            if ("About" in sections) item(key = "about") {
+            if ("About" in visibleSections) item(key = "about") {
                 GroupCard(Icons.Filled.Info, RnAccent.violet, "About") {
                 SettingsRow(Icons.Filled.Info, RnAccent.sky, "App Version", "Current build") {
                     Box(
@@ -974,6 +994,26 @@ fun SettingsScreen(
                     onNavigatePath("/status")
                 }
             }
+            }
+        }
+        }
+
+        if (searchQuery.isNotBlank()) {
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                renderSettingsList(null, listState)
+            }
+        } else {
+            SwitchableTabsContainer(
+                tabs = settingsTabItems,
+                selectedIndex = selectedSettingsTab,
+                onSelectIndex = { selectedSettingsTab = it },
+                style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+                tabBarPaddingHorizontal = 0.dp,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) { pageIdx ->
+                val allowed = settingsTabDefs[pageIdx].second
+                val pageListState = if (pageIdx == 0) listState else rememberLazyListState()
+                renderSettingsList(allowed, pageListState)
             }
         }
     }

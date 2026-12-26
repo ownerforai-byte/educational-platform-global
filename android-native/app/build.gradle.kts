@@ -79,8 +79,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 88
-        versionName = "1.0.029"
+        versionCode = 89
+        versionName = "1.0.030"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -110,16 +110,25 @@ android {
                 ?: System.getenv("FPNV_TEST_TOKEN")
                 ?: ""
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"$fpnvTestToken\"")
+            // Optional debug-only chat bridge (local.properties rn.aiChatFallback
+            // or env RN_AI_CHAT_FALLBACK): when the production /api/ai endpoint
+            // still rejects the account's tier, Verner chat retries the stream
+            // against this base URL. Empty in normal builds.
+            val aiChatFallback = (localProps.getProperty("rn.aiChatFallback")
+                ?: System.getenv("RN_AI_CHAT_FALLBACK")
+                ?: "").trim().trimEnd('/')
+            buildConfigField("String", "AI_CHAT_FALLBACK_BASE", "\"$aiChatFallback\"")
             buildConfigField("String", "WEB_ROOT", "\"${devWebRoot ?: prodWebRoot}\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "${devWebRoot != null}")
-            // AdMob: debug builds never request real ads (Google's test units).
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
-            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
-            buildConfigField("String", "REWARDED_INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5354046379\"")
-            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
+            // AdMob: real production ad units on debug builds as well (owner request).
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/7105807583\"")
+            buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/5253949103\"")
+            buildConfigField("String", "REWARDED_INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/1398464579\"")
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/3946725963\"")
         }
         release {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"\"")
+            buildConfigField("String", "AI_CHAT_FALLBACK_BASE", "\"\"")
             buildConfigField("String", "WEB_ROOT", "\"$prodWebRoot\"")
             buildConfigField("boolean", "WEB_LIVE_RELOAD", "false")
             buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-7796341640674810/7105807583\"")

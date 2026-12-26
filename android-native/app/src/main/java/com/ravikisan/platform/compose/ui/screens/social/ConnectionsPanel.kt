@@ -2,6 +2,9 @@ package com.ravikisan.platform.compose.ui.screens.social
 
 import android.content.Intent
 import com.ravikisan.platform.compose.ui.components.common.DiscardChangesDialog
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.ui.components.common.showEditFeedback
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -80,36 +83,44 @@ fun SupportHub(onSignIn: () -> Unit, openPath: (String) -> Unit, onNavigateRoute
     }
     Column(Modifier.fillMaxSize()) {
         Text("Help & Support", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        // Existing tabs stay; Overview / Progress / Saved / More are added alongside.
         val tabs = listOf("Overview", "Contact us", "My tickets", "More")
-        ScrollableTabRow(
-            selectedTabIndex = tabs.indexOf(tab).coerceAtLeast(0),
-            edgePadding = 12.dp,
-            divider = {},
-        ) {
-            tabs.forEach { title ->
-                Tab(
-                    selected = tab == title,
-                    onClick = { choose(title) },
-                    text = {
-                        Text(
-                            title,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = if (tab == title) FontWeight.Bold else FontWeight.Medium,
-                        )
-                    },
-                )
-            }
-        }
-        when (tab) {
-            "Overview" -> SupportOverviewTab(
-                onNavigateRoute = onNavigateRoute,
-                onOpenTickets = { choose("My tickets") },
+        val tabItems = remember {
+            listOf(
+                SwitchableTabItem(id = "Overview", label = "Overview"),
+                SwitchableTabItem(id = "Contact us", label = "Contact us"),
+                SwitchableTabItem(id = "My tickets", label = "My tickets"),
+                SwitchableTabItem(id = "More", label = "More"),
             )
-            "More" -> SupportMoreTab(onNavigateRoute = onNavigateRoute)
-            else -> {
-                ConnectionsPanel(tab, onSignIn, openPath, { tab = it },
-                    onTicketState = { dirty, sending -> hasDraft = dirty; busy = sending })
+        }
+        SwitchableTabsContainer(
+            tabs = tabItems,
+            selectedIndex = tabs.indexOf(tab).coerceAtLeast(0),
+            onSelectIndex = { idx -> choose(tabs[idx]) },
+            style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+            canSwitch = { from, to ->
+                if (busy || from == to) {
+                    false
+                } else if (tabs[from] == "Contact us" && hasDraft) {
+                    pendingTab = tabs[to]
+                    false
+                } else {
+                    true
+                }
+            },
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        ) { pageIdx ->
+            when (tabs[pageIdx]) {
+                "Overview" -> SupportOverviewTab(
+                    onNavigateRoute = onNavigateRoute,
+                    onOpenTickets = { choose("My tickets") },
+                )
+                "More" -> SupportMoreTab(onNavigateRoute = onNavigateRoute)
+                else -> {
+                    ConnectionsPanel(
+                        tabs[pageIdx], onSignIn, openPath, { tab = it },
+                        onTicketState = { dirty, sending -> hasDraft = dirty; busy = sending },
+                    )
+                }
             }
         }
     }

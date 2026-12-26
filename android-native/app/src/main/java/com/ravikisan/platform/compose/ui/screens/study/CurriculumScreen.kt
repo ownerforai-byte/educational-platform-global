@@ -95,6 +95,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.common.RnSubjectGridSkeleton
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.web.DirectStreamWebBlock
 import com.ravikisan.platform.compose.ui.theme.subjectVisual
@@ -606,44 +609,50 @@ private fun SubjectHubSurface(
         entry.subjectSlug?.let { viewModel.loadUnits(it, activeClassSlug) }
     }
 
-    SurfaceScaffold(
-        title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" }
-            ?: (entry.subjectSlug?.replaceFirstChar { it.uppercase() } ?: "Subject"),
-        eyebrow = "NEB Curriculum Subject Hub",
-        subtitle = CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "")
-            ?: "${if (activeClassSlug.contains("12")) "Class 12" else "Class 11"} · official curriculum order",
-        onOpenSearch = { onNavigatePath("/search") },
-    ) {
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                listOf("Class 11" to "class-11-notes", "Class 12" to "class-12-notes").forEach { (label, slug) ->
-                    val selected = activeClassSlug.contains(slug.removePrefix("class-").removeSuffix("-notes"))
-                    FilterChip(
-                        selected = selected,
-                        onClick = {
-                            if (activeClassSlug != slug) {
-                                activeClassSlug = slug
-                                entry.subjectSlug?.let { viewModel.loadUnits(it, slug) }
-                            }
-                        },
-                        label = { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold) },
-                        shape = CircleShape,
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                        ),
-                    )
-                }
+    var showDictionary by remember { mutableStateOf(false) }
+    if (showDictionary) {
+        com.ravikisan.platform.compose.ui.components.common.DictionaryBottomSheet(
+            onDismiss = { showDictionary = false },
+        )
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        com.ravikisan.platform.compose.ui.components.common.LearnTealHeader(
+            title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" }
+                ?: (entry.subjectSlug?.replaceFirstChar { it.uppercase() } ?: "Subject"),
+            subtitle = "NEB Curriculum Subject Hub · " + (CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "")
+                ?: "${if (activeClassSlug.contains("12")) "Class 12" else "Class 11"} · official curriculum order"),
+            onOpenSearch = { onNavigatePath("/search") },
+            onOpenDictionary = { showDictionary = true },
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            listOf("Class 11" to "class-11-notes", "Class 12" to "class-12-notes").forEach { (label, slug) ->
+                val selected = activeClassSlug.contains(slug.removePrefix("class-").removeSuffix("-notes"))
+                FilterChip(
+                    selected = selected,
+                    onClick = {
+                        if (activeClassSlug != slug) {
+                            activeClassSlug = slug
+                            entry.subjectSlug?.let { viewModel.loadUnits(it, slug) }
+                        }
+                    },
+                    label = { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold) },
+                    shape = CircleShape,
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                )
             }
         }
         if (availableTabs.isEmpty() || displayTab == null) {
-            item {
+            Box(Modifier.fillMaxSize().padding(16.dp)) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -662,114 +671,114 @@ private fun SubjectHubSurface(
                     }
                 }
             }
-            return@SurfaceScaffold
+            return@Column
         }
-        item {
-            val selectedVisibleIndex = displayTab.index
-            ScrollableTabRow(selectedTabIndex = selectedVisibleIndex, edgePadding = 0.dp) {
-                SubjectHubTab.entries.forEach { tab ->
-                    Tab(
-                        selected = displayTab == tab,
-                        onClick = {
-                            selectedTab = tab.index
-                        },
-                        icon = {
-                            Icon(if (tab !in availableTabs) Icons.Filled.Lock else when (tab) {
-                                SubjectHubTab.CHAPTERS -> Icons.Filled.Bookmark
-                                SubjectHubTab.SYLLABUS -> Icons.Filled.Description
-                                SubjectHubTab.BOOKS -> Icons.AutoMirrored.Filled.MenuBook
-                                SubjectHubTab.MATERIALS -> Icons.Filled.LibraryBooks
-                                SubjectHubTab.MIND_MAP -> Icons.Filled.AccountTree
-                                SubjectHubTab.PRACTICALS -> Icons.Filled.Science
-                                SubjectHubTab.FORMULAS -> Icons.Filled.Functions
-                                SubjectHubTab.POSTS -> Icons.Filled.Forum
-                            }, null)
-                        },
-                        text = { Text(tab.label) },
-                    )
-                }
-            }
-        }
-        when {
-            subject == null -> item { ErrorMessage("This subject is not in the official syllabus for this class track.", null) }
-            state.unitsLoading -> item { LoadingMessage("Loading syllabus units…") }
-            state.error != null -> item { ErrorMessage(state.error.orEmpty(), { entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) } }) }
-            displayTab == SubjectHubTab.BOOKS -> {
-                if (state.unitsFromCache) item { OfflineMessage() }
-                booksTabItems(
-                    state = state,
-                    onRetry = {
-                        val cls = entry.classSlug
-                        val subj = entry.subjectSlug
-                        if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
+        val hubTabItems = remember(availableTabs) {
+            SubjectHubTab.entries.map { tab ->
+                SwitchableTabItem(
+                    id = tab.name,
+                    label = tab.label,
+                    icon = if (tab !in availableTabs) Icons.Filled.Lock else when (tab) {
+                        SubjectHubTab.CHAPTERS -> Icons.Filled.Bookmark
+                        SubjectHubTab.SYLLABUS -> Icons.Filled.Description
+                        SubjectHubTab.BOOKS -> Icons.AutoMirrored.Filled.MenuBook
+                        SubjectHubTab.MATERIALS -> Icons.Filled.LibraryBooks
+                        SubjectHubTab.MIND_MAP -> Icons.Filled.AccountTree
+                        SubjectHubTab.PRACTICALS -> Icons.Filled.Science
+                        SubjectHubTab.FORMULAS -> Icons.Filled.Functions
+                        SubjectHubTab.POSTS -> Icons.Filled.Forum
                     },
-                    onOpenFullScreen = { reading = it },
                 )
             }
-            else -> {
-                if (state.unitsFromCache) item { OfflineMessage() }
-                item {
-                    AnimatedContent(
-                        targetState = displayTab,
-                        transitionSpec = {
-                            fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
-                        },
-                        label = "subject-hub-tab",
-                    ) { tab ->
-                        when (tab) {
-                            SubjectHubTab.CHAPTERS -> ChapterHub(
-                                entry.classSlug.orEmpty(), subject.slug, subject.name,
-                                state.units, state.access, viewModel.chapterAccount(),
-                            ) { slug ->
-                                onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(subject.slug)}/${android.net.Uri.encode(slug)}")
+        }
+        SwitchableTabsContainer(
+            tabs = hubTabItems,
+            selectedIndex = displayTab.index,
+            onSelectIndex = { idx -> selectedTab = idx },
+            style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        ) { pageIdx ->
+            val pageTab = SubjectHubTab.entries.getOrNull(pageIdx) ?: displayTab
+            val pageListState = androidx.compose.foundation.lazy.rememberLazyListState()
+            com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(pageListState)
+            LazyColumn(
+                state = pageListState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                when {
+                    subject == null -> item { ErrorMessage("This subject is not in the official syllabus for this class track.", null) }
+                    state.unitsLoading -> item { LoadingMessage("Loading syllabus units…") }
+                    state.error != null -> item { ErrorMessage(state.error.orEmpty(), { entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) } }) }
+                    pageTab == SubjectHubTab.BOOKS -> {
+                        if (state.unitsFromCache) item { OfflineMessage() }
+                        booksTabItems(
+                            state = state,
+                            onRetry = {
+                                val cls = entry.classSlug
+                                val subj = entry.subjectSlug
+                                if (cls != null && subj != null) viewModel.loadBooks(cls, subj)
+                            },
+                            onOpenFullScreen = { reading = it },
+                        )
+                    }
+                    else -> {
+                        if (state.unitsFromCache) item { OfflineMessage() }
+                        item {
+                            when (pageTab) {
+                                SubjectHubTab.CHAPTERS -> ChapterHub(
+                                    entry.classSlug.orEmpty(), subject.slug, subject.name,
+                                    state.units, state.access, viewModel.chapterAccount(),
+                                ) { slug ->
+                                    onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(subject.slug)}/${android.net.Uri.encode(slug)}")
+                                }
+                                SubjectHubTab.SYLLABUS -> OfficialSyllabusPanelCard(
+                                    heading = "Complete Official Subject Syllabus",
+                                    description = "Official Curriculum Development Centre (CDC) syllabus guidelines in textbook order. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
+                                    units = state.units,
+                                    classSlug = entry.classSlug,
+                                    subjectSlug = entry.subjectSlug.orEmpty(),
+                                    onOpenUnit = { unitSlug ->
+                                        onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
+                                    },
+                                    onOpenTopic = { unitSlug, _ ->
+                                        onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
+                                    },
+                                )
+                                SubjectHubTab.MATERIALS -> InlineHubTabPanel(
+                                    title = "Theory & Materials · ${subject.name}",
+                                    subtitle = "Read structured theory notes, worked examples, and topic guides for ${subject.name}.",
+                                    actionLabel = "Open Theory Notes",
+                                    onAction = { onNavigatePath("$basePath/theory") },
+                                )
+                                SubjectHubTab.MIND_MAP -> com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen(
+                                    initialSubject = subject.slug,
+                                    embedded = true,
+                                    onOpenAuth = { onNavigatePath("/login") },
+                                )
+                                SubjectHubTab.PRACTICALS -> InlineHubTabPanel(
+                                    title = "Practicals · ${subject.name}",
+                                    subtitle = if (isScienceSubject) "NEB practical records, observations, and viva guides for ${subject.name}."
+                                    else "Practicals for ${subject.name} are coming soon.",
+                                    actionLabel = if (isScienceSubject) "Open Practicals" else null,
+                                    onAction = { onNavigatePath("/practical?subject=${android.net.Uri.encode(subject.slug)}") },
+                                )
+                                SubjectHubTab.FORMULAS -> com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen(
+                                    kind = com.ravikisan.platform.compose.ui.screens.corpus.BankKind.FORMULAS,
+                                    classDir = entry.classSlug,
+                                    subject = subject.slug,
+                                    embedded = true,
+                                    onSignIn = { onNavigatePath("/login") },
+                                    onGoHome = { onNavigatePath("/home") },
+                                )
+                                SubjectHubTab.POSTS -> SubjectCommunityPostsPanel(
+                                    subjectName = subject.name,
+                                    subjectSlug = subject.slug,
+                                    onOpenCommunity = { onNavigatePath("/community") },
+                                )
+                                else -> Unit
                             }
-                            SubjectHubTab.SYLLABUS -> OfficialSyllabusPanelCard(
-                                heading = "Complete Official Subject Syllabus",
-                                description = "Official Curriculum Development Centre (CDC) syllabus guidelines in textbook order. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
-                                units = state.units,
-                                classSlug = entry.classSlug,
-                                subjectSlug = entry.subjectSlug.orEmpty(),
-                                onOpenUnit = { unitSlug ->
-                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
-                                },
-                                // A topic opens its own note when the app ships it;
-                                // the unit screen is the fallback.
-                                onOpenTopic = { unitSlug, _ ->
-                                    onOpenUnit(unitRouteId(entry.classSlug.orEmpty(), entry.subjectSlug.orEmpty(), unitSlug))
-                                },
-                            )
-                            SubjectHubTab.MATERIALS -> InlineHubTabPanel(
-                                title = "Theory & Materials · ${subject.name}",
-                                subtitle = "Read structured theory notes, worked examples, and topic guides for ${subject.name}.",
-                                actionLabel = "Open Theory Notes",
-                                onAction = { onNavigatePath("$basePath/theory") },
-                            )
-                            SubjectHubTab.MIND_MAP -> com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen(
-                                initialSubject = subject.slug,
-                                embedded = true,
-                                onOpenAuth = { onNavigatePath("/login") },
-                            )
-                            SubjectHubTab.PRACTICALS -> InlineHubTabPanel(
-                                title = "Practicals · ${subject.name}",
-                                subtitle = if (isScienceSubject) "NEB practical records, observations, and viva guides for ${subject.name}."
-                                else "Practicals for ${subject.name} are coming soon.",
-                                actionLabel = if (isScienceSubject) "Open Practicals" else null,
-                                onAction = { onNavigatePath("/practical?subject=${android.net.Uri.encode(subject.slug)}") },
-                            )
-                            SubjectHubTab.FORMULAS -> com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen(
-                                kind = com.ravikisan.platform.compose.ui.screens.corpus.BankKind.FORMULAS,
-                                classDir = entry.classSlug,
-                                subject = subject.slug,
-                                embedded = true,
-                                onSignIn = { onNavigatePath("/login") },
-                                onGoHome = { onNavigatePath("/home") },
-                            )
-                            SubjectHubTab.POSTS -> SubjectCommunityPostsPanel(
-                                subjectName = subject.name,
-                                subjectSlug = subject.slug,
-                                onOpenCommunity = { onNavigatePath("/community") },
-                            )
-                            else -> Unit
                         }
                     }
                 }
@@ -1417,246 +1426,274 @@ private fun SubjectsSurface(
             }
         }
 
-        LazyColumn(
-            state = listState,
+        // Switchable Class 6..12 tabs (tap or swipe horizontally)
+        val classTabItems = remember {
+            CurriculumSurfaceMeta.classFilters.map { filter ->
+                SwitchableTabItem(id = filter, label = filter)
+            }
+        }
+        val selectedClassIdx = CurriculumSurfaceMeta.classFilters.indexOf(classFilter).let { if (it >= 0) it else 0 }
+
+        SwitchableTabsContainer(
+            tabs = classTabItems,
+            selectedIndex = selectedClassIdx,
+            onSelectIndex = { idx -> classFilter = CurriculumSurfaceMeta.classFilters[idx] },
+            style = SwitchableTabStyle.PILL_ROW,
+            tabBarPaddingHorizontal = 16.dp,
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 120.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-
-        // Overall Mastery Card
-        item {
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-                shadowElevation = 1.dp,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFFEE2E2)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Verified,
-                                contentDescription = null,
-                                tint = Color(0xFFDC2626),
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
-                        Text(
-                            text = "$masteredCount of ${allItems.size} subjects mastered",
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = 13.5.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                            color = Color(0xFF0F172A),
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text(
-                            text = "$overallPct% overall",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                            ).tabular(),
-                            color = if (overallPct > 0) Color(0xFF0B6B8A) else Color(0xFFDC2626),
+        ) { pageIdx ->
+            val pageClassFilter = CurriculumSurfaceMeta.classFilters[pageIdx]
+            val pageNotesSlug = CurriculumSurfaceMeta.notesSlugForFilter(pageClassFilter)
+            val pageKlass = state.tree.firstOrNull { matchesClassTrack(it.slug, pageNotesSlug) }
+            val pageLiveSubjects = pageKlass?.subjects.orEmpty()
+            val pageLowerTrack = "class-" + pageClassFilter.removePrefix("Class ").trim() + "-notes"
+            val pageLowerSubjects = remember(pageLowerTrack) {
+                LowerGradeSyllabus.classFor(pageLowerTrack)?.subjects.orEmpty()
+            }
+            val pageAllItems = remember(pageNotesSlug, pageLiveSubjects, pageLowerSubjects, pageLowerTrack, pageClassFilter, bundledChapterCounts) {
+                if (pageNotesSlug == null) {
+                    pageLowerSubjects.map { sub ->
+                        SubjectCardModel(
+                            slug = sub.slug,
+                            name = sub.name,
+                            accentKey = sub.name,
+                            classLabel = pageClassFilter,
+                            totalChapters = sub.units.size,
+                            completedChapters = 0,
+                            routePath = "/$pageLowerTrack/${sub.slug}",
                         )
                     }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFFE2E8F0)),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth((overallPct / 100f).coerceIn(0.02f, 1f))
-                                .height(4.dp)
-                                .clip(CircleShape)
-                                .background(if (overallPct > 0) Color(0xFF0B6B8A) else Color(0xFFDC2626)),
+                } else {
+                    pageLiveSubjects.map { row ->
+                        val chCount = bundledChapterCounts["$pageNotesSlug:${row.slug}"]
+                            ?: bundledChapterCounts["${pageNotesSlug.removeSuffix("-notes")}:${row.slug}"]
+                            ?: 0
+                        SubjectCardModel(
+                            slug = row.slug,
+                            name = row.name,
+                            accentKey = row.slug,
+                            classLabel = pageClassFilter,
+                            totalChapters = chCount,
+                            completedChapters = 0,
+                            routePath = "/$pageNotesSlug/${row.slug}",
                         )
                     }
                 }
             }
-        }
-
-        // Class Pill Strip
-        item {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = Color(0xFFEDF1F5),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    CurriculumSurfaceMeta.classFilters.forEach { filter ->
-                        val active = classFilter == filter
-                        Surface(
-                            onClick = { classFilter = filter },
-                            shape = RoundedCornerShape(12.dp),
-                            color = if (active) MaterialTheme.colorScheme.surface else Color.Transparent,
-                            shadowElevation = if (active) 1.dp else 0.dp,
-                        ) {
-                            Text(
-                                text = filter,
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
-                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                color = if (active) Color(0xFF0F172A) else Color(0xFF475569),
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                            )
-                        }
-                    }
-                }
+            val pageNotStartedItems = remember(pageAllItems) { pageAllItems.filter { it.progressPct == 0 } }
+            val pageFilteredItems = if (statusFilter == "Not Started") pageNotStartedItems else pageAllItems
+            val pageMasteredCount = remember(pageAllItems) { pageAllItems.count { it.progressPct >= 100 } }
+            val pageOverallPct = remember(pageAllItems) {
+                if (pageAllItems.isEmpty()) 0 else pageAllItems.sumOf { it.progressPct } / pageAllItems.size
             }
-        }
+            val pageListState = androidx.compose.foundation.lazy.rememberLazyListState()
+            com.ravikisan.platform.compose.ui.components.shell.BottomBarScrollSignal.observe(pageListState)
 
-        // All / Not Started Filter Pills
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            LazyColumn(
+                state = pageListState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 120.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                listOf(
-                    Triple("All", allItems.size, Icons.Filled.GridView),
-                    Triple("Not Started", notStartedItems.size, Icons.Outlined.Circle),
-                ).forEach { (label, count, icon) ->
-                    val selected = statusFilter == label
+                // Overall Mastery Card
+                item {
                     Surface(
-                        onClick = { statusFilter = label },
-                        shape = CircleShape,
-                        color = if (selected) Color(0xFF0B6B8A) else MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (selected) Color(0xFF0B6B8A) else Color(0xFFE2E8F0),
-                        ),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        shadowElevation = 1.dp,
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        Column(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Icon(
-                                imageVector = icon,
-                                contentDescription = null,
-                                tint = if (selected) Color.White else Color(0xFF334155),
-                                modifier = Modifier.size(15.dp),
-                            )
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (selected) Color.White else Color(0xFF0F172A),
-                            )
-                            Surface(
-                                shape = CircleShape,
-                                color = if (selected) Color.White.copy(alpha = 0.22f) else Color(0xFFF1F5F9),
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFFFEE2E2)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Verified,
+                                        contentDescription = null,
+                                        tint = Color(0xFFDC2626),
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
                                 Text(
-                                    text = "$count",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (selected) Color.White else Color(0xFF334155),
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    text = "$pageMasteredCount of ${pageAllItems.size} subjects mastered",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = 13.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                    color = Color(0xFF0F172A),
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = "$pageOverallPct% overall",
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                    ).tabular(),
+                                    color = if (pageOverallPct > 0) Color(0xFF0B6B8A) else Color(0xFFDC2626),
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(4.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFE2E8F0)),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth((pageOverallPct / 100f).coerceIn(0.02f, 1f))
+                                        .height(4.dp)
+                                        .clip(CircleShape)
+                                        .background(if (pageOverallPct > 0) Color(0xFF0B6B8A) else Color(0xFFDC2626)),
                                 )
                             }
                         }
                     }
                 }
-            }
-        }
 
-        item {
-            Text(
-                text = "${filteredItems.size} subjects",
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                color = Color(0xFF64748B),
-            )
-        }
+                // All / Not Started Filter Pills
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        listOf(
+                            Triple("All", pageAllItems.size, Icons.Filled.GridView),
+                            Triple("Not Started", pageNotStartedItems.size, Icons.Outlined.Circle),
+                        ).forEach { (label, count, icon) ->
+                            val selected = statusFilter == label
+                            Surface(
+                                onClick = { statusFilter = label },
+                                shape = CircleShape,
+                                color = if (selected) Color(0xFF0B6B8A) else MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (selected) Color(0xFF0B6B8A) else Color(0xFFE2E8F0),
+                                ),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = null,
+                                        tint = if (selected) Color.White else Color(0xFF334155),
+                                        modifier = Modifier.size(15.dp),
+                                    )
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (selected) Color.White else Color(0xFF0F172A),
+                                    )
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (selected) Color.White.copy(alpha = 0.22f) else Color(0xFFF1F5F9),
+                                    ) {
+                                        Text(
+                                            text = "$count",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp).tabular(),
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (selected) Color.White else Color(0xFF334155),
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
 
-        when {
-            state.loading && notesSlug != null -> item { LoadingMessage() }
-            state.error != null && notesSlug != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
-            filteredItems.isEmpty() -> item {
-                EmptyMessage(
-                    if (notesSlug == null) "Notes are being written — on the way."
-                    else "No subjects match this filter in $classFilter",
-                    "Try switching to All or picking another class above.",
-                )
-            }
-            else -> {
-                if (state.fromCache && notesSlug != null) item { OfflineMessage() }
-                subjectPairs("subjects:$classFilter:$statusFilter", filteredItems.size) { index, modifier ->
-                    val item = filteredItems[index]
-                    SubjectPickerCard(
-                        glyph = CurriculumSurfaceMeta.subjectGlyph(item.accentKey),
-                        name = item.name,
-                        accentKey = item.accentKey,
-                        classLabel = item.classLabel,
-                        detail = null,
-                        enabled = true,
-                        totalChapters = item.totalChapters,
-                        completedChapters = item.completedChapters,
-                        progressPct = item.progressPct,
-                        modifier = modifier,
-                        onClick = { onNavigatePath(item.routePath) },
+                item {
+                    Text(
+                        text = "${pageFilteredItems.size} subjects",
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                        color = Color(0xFF64748B),
+                    )
+                }
+
+                when {
+                    state.loading && pageNotesSlug != null -> item { LoadingMessage() }
+                    state.error != null && pageNotesSlug != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
+                    pageFilteredItems.isEmpty() -> item {
+                        EmptyMessage(
+                            if (pageNotesSlug == null) "Notes are being written — on the way."
+                            else "No subjects match this filter in $pageClassFilter",
+                            "Try switching to All or picking another class above.",
+                        )
+                    }
+                    else -> {
+                        if (state.fromCache && pageNotesSlug != null) item { OfflineMessage() }
+                        subjectPairs("subjects:$pageClassFilter:$statusFilter", pageFilteredItems.size) { index, modifier ->
+                            val item = pageFilteredItems[index]
+                            SubjectPickerCard(
+                                glyph = CurriculumSurfaceMeta.subjectGlyph(item.accentKey),
+                                name = item.name,
+                                accentKey = item.accentKey,
+                                classLabel = item.classLabel,
+                                detail = null,
+                                enabled = true,
+                                totalChapters = item.totalChapters,
+                                completedChapters = item.completedChapters,
+                                progressPct = item.progressPct,
+                                modifier = modifier,
+                                onClick = { onNavigatePath(item.routePath) },
+                            )
+                        }
+                    }
+                }
+
+                item(key = "reference") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        LearnHighlightBannerChip(
+                            title = "Class 11 Topics (NEB Priority)",
+                            subtitle = "425 NEB notes · 1-mark answer blueprints & key facts",
+                            badge = "NEB",
+                            icon = Icons.Filled.AutoAwesome,
+                            onClick = { onNavigatePath("/topics/class-11") },
+                        )
+                        LearnHighlightBannerChip(
+                            title = "Legend & Key Facts",
+                            subtitle = "High-yield definitions, laws & quick facts",
+                            badge = "Key Facts",
+                            icon = Icons.Filled.AutoAwesome,
+                            onClick = { onNavigatePath("/legend") },
+                        )
+                        LearnHighlightBannerChip(
+                            title = "Note Archives",
+                            subtitle = "Curated chapter notes & study summaries",
+                            badge = "Archives",
+                            icon = Icons.AutoMirrored.Filled.MenuBook,
+                            onClick = { onNavigatePath("/notes") },
+                        )
+                    }
+                }
+                if (state.access == StudyAccessLevel.OWNER) item(key = "offline") {
+                    CrossLinkBanner(
+                        title = "Keep a unit ready offline",
+                        detail = "Build and save an offline study pack for a subject unit on this device.",
+                        action = "Open Offline Study",
+                        onClick = { onNavigatePath("/downloads") },
                     )
                 }
             }
-        }
-
-        item(key = "reference") {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                LearnHighlightBannerChip(
-                    title = "Class 11 Topics (NEB Priority)",
-                    subtitle = "425 NEB notes · 1-mark answer blueprints & key facts",
-                    badge = "NEB",
-                    icon = Icons.Filled.AutoAwesome,
-                    onClick = { onNavigatePath("/topics/class-11") },
-                )
-                LearnHighlightBannerChip(
-                    title = "Legend & Key Facts",
-                    subtitle = "High-yield definitions, laws & quick facts",
-                    badge = "Key Facts",
-                    icon = Icons.Filled.AutoAwesome,
-                    onClick = { onNavigatePath("/legend") },
-                )
-                LearnHighlightBannerChip(
-                    title = "Note Archives",
-                    subtitle = "Curated chapter notes & study summaries",
-                    badge = "Archives",
-                    icon = Icons.AutoMirrored.Filled.MenuBook,
-                    onClick = { onNavigatePath("/notes") },
-                )
-            }
-        }
-        if (state.access == StudyAccessLevel.OWNER) item(key = "offline") {
-            CrossLinkBanner(
-                title = "Keep a unit ready offline",
-                detail = "Build and save an offline study pack for a subject unit on this device.",
-                action = "Open Offline Study",
-                onClick = { onNavigatePath("/downloads") },
-            )
-        }
         }
     }
 }

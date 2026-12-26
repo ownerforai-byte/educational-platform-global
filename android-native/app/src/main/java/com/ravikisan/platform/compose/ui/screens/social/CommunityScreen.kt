@@ -58,6 +58,9 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Share
@@ -177,102 +180,147 @@ fun CommunityScreen(
                 }
             }
         }
-        if (postsState.isSignedIn) {
-            Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary)) {
-                listOf("Posts", "Friends", "Chats").forEach { tab ->
-                    val active = selectedTab == tab || (tab == "Posts" && selectedTab in listOf("CEE sets", "Resources"))
-                    Column(
-                        Modifier.weight(1f).clickable { selectedTab = tab },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(if (tab == "Posts") "Community" else tab, modifier = Modifier.padding(vertical = 14.dp),
-                            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0.75f))
-                        Spacer(Modifier.fillMaxWidth(0.72f).height(3.dp).background(
-                            MaterialTheme.colorScheme.onPrimary.copy(alpha = if (active) 1f else 0f), CircleShape))
-                    }
-                }
+        val topTabs = remember(postsState.isSignedIn) {
+            if (postsState.isSignedIn) {
+                listOf(
+                    SwitchableTabItem(id = "Posts", label = "Community"),
+                    SwitchableTabItem(id = "Friends", label = "Friends"),
+                    SwitchableTabItem(id = "Chats", label = "Chats"),
+                    SwitchableTabItem(id = "CEE sets", label = "CEE Sets"),
+                    SwitchableTabItem(id = "Resources", label = "Resources"),
+                )
+            } else {
+                listOf(
+                    SwitchableTabItem(id = "Posts", label = "Community"),
+                    SwitchableTabItem(id = "CEE sets", label = "CEE Sets"),
+                    SwitchableTabItem(id = "Resources", label = "Resources"),
+                )
             }
         }
-        if (selectedTab == "CEE sets" || selectedTab == "Resources") {
-            TextButton(onClick = { selectedTab = "Posts" }) { Text("Back to community posts") }
-        }
-        when (selectedTab) {
-            "Friends", "Chats" -> ConnectionsPanel(selectedTab, onSignIn, onOpenPath, { selectedTab = it })
-            "CEE sets" -> {
-                var ceeTab by rememberSaveable { mutableStateOf("live") }
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FilterChip(
-                        selected = ceeTab == "live",
-                        onClick = { ceeTab = "live" },
-                        label = { Text("Live CEE sets") },
-                    )
-                    FilterChip(
-                        selected = ceeTab == "practice",
-                        onClick = { ceeTab = "practice" },
-                        label = { Text("Practice & templates") },
-                    )
-                }
-                if (ceeTab == "live") {
-                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                        LiveModelSetsSection(
-                            kind = "cee",
-                            title = "Live CEE Model Sets",
-                            limit = 100,
-                        )
-                        if (ceeSets.isNotEmpty()) {
-                            CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
+        val selectedTopIndex = topTabs.indexOfFirst { it.id == selectedTab }.let { if (it >= 0) it else 0 }
+        SwitchableTabsContainer(
+            tabs = topTabs,
+            selectedIndex = selectedTopIndex,
+            onSelectIndex = { idx -> selectedTab = topTabs[idx].id },
+            style = SwitchableTabStyle.PRIMARY_HEADER_SCROLLABLE,
+            headerContainerColor = MaterialTheme.colorScheme.primary,
+            headerContentColor = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        ) { pageIdx ->
+            when (topTabs[pageIdx].id) {
+                "Friends", "Chats" -> ConnectionsPanel(topTabs[pageIdx].id, onSignIn, onOpenPath, { selectedTab = it })
+                "CEE sets" -> {
+                    if (access.rank < StudyAccessLevel.PRO.rank) {
+                        Column(
+                            Modifier.fillMaxSize().padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Column(
+                                    Modifier.padding(20.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Text(
+                                        "CEE sets are for Pro & Owner",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                    Text(
+                                        "Live CEE sets, practice sets and templates are available on Pro and Owner plans.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        if (access == StudyAccessLevel.GUEST) {
+                                            Button(onClick = onSignIn, shape = RoundedCornerShape(10.dp)) { Text("Sign in") }
+                                        }
+                                        OutlinedButton(onClick = onOpenPlans, shape = RoundedCornerShape(10.dp)) { Text("View plans") }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        var ceeTabIdx by rememberSaveable { mutableIntStateOf(0) }
+                        val ceeSubTabs = remember {
+                            listOf(
+                                SwitchableTabItem(id = "live", label = "Live CEE sets"),
+                                SwitchableTabItem(id = "practice", label = "Practice & templates"),
+                            )
+                        }
+                        SwitchableTabsContainer(
+                            tabs = ceeSubTabs,
+                            selectedIndex = ceeTabIdx,
+                            onSelectIndex = { ceeTabIdx = it },
+                            style = SwitchableTabStyle.PILL_ROW,
+                            tabBarPaddingHorizontal = 16.dp,
+                            modifier = Modifier.fillMaxSize(),
+                        ) { subIdx ->
+                            if (subIdx == 0) {
+                                Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                                    LiveModelSetsSection(
+                                        kind = "cee",
+                                        title = "Live CEE Model Sets",
+                                        limit = 100,
+                                        isProOrOwner = access.rank >= StudyAccessLevel.PRO.rank,
+                                    )
+                                    if (ceeSets.isNotEmpty()) {
+                                        CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
+                                    }
+                                }
+                            } else {
+                                com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen(
+                                    onStartQuiz = { quizId -> onOpenPath("/quiz/$quizId") },
+                                )
+                            }
                         }
                     }
-                } else {
-                    com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen(
-                        onStartQuiz = { quizId -> onOpenPath("/quiz/$quizId") },
-                    )
                 }
+                "Resources" -> ResourcesTab(
+                    access = access,
+                    onOpenResources = onOpenResources,
+                    onOpenPath = onOpenPath,
+                    onOpenPlans = onOpenPlans,
+                    onSignIn = onSignIn,
+                )
+                else -> PostsBoard(
+                    state = postsState,
+                    access = access,
+                    onSelectTab = postsViewModel::select,
+                    onProfile = onOpenPath,
+                    onSection = { selectedTab = it },
+                    onRetry = postsViewModel::refresh,
+                    onLoadMore = postsViewModel::loadMore,
+                    onLike = postsViewModel::toggleLike,
+                    onSave = postsViewModel::toggleSave,
+                    onShare = { post ->
+                        val webOrigin = com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN
+                        val link = "$webOrigin/ai/community/posts/${post.id}"
+                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, post.title.ifBlank { "Verner Community" })
+                            putExtra(Intent.EXTRA_TEXT, "${post.title}\n\n$link")
+                        }
+                        runCatching {
+                            context.startActivity(Intent.createChooser(sendIntent, "Share post"))
+                        }
+                        postsViewModel.recordShare(post.id)
+                    },
+                    onOpenComments = postsViewModel::openComments,
+                    onCloseComments = postsViewModel::closeComments,
+                    onSetReplyTarget = postsViewModel::setReplyTarget,
+                    onSubmitComment = postsViewModel::submitComment,
+                    onLikeComment = postsViewModel::toggleCommentLike,
+                    onCreatePost = postsViewModel::createPost,
+                    onDeletePost = postsViewModel::deletePost,
+                    onClearMessage = postsViewModel::clearActionMessage,
+                    onSignIn = onSignIn,
+                )
             }
-            "Resources" -> ResourcesTab(
-                access = access,
-                onOpenResources = onOpenResources,
-                onOpenPath = onOpenPath,
-                onOpenPlans = onOpenPlans,
-                onSignIn = onSignIn,
-            )
-            else -> PostsBoard(
-                state = postsState,
-                access = access,
-                onSelectTab = postsViewModel::select,
-                onProfile = onOpenPath,
-                onSection = { selectedTab = it },
-                onRetry = postsViewModel::refresh,
-                onLoadMore = postsViewModel::loadMore,
-                onLike = postsViewModel::toggleLike,
-                onSave = postsViewModel::toggleSave,
-                onShare = { post ->
-                    val webOrigin = com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN
-                    val link = "$webOrigin/ai/community/posts/${post.id}"
-                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, post.title.ifBlank { "Verner Community" })
-                        putExtra(Intent.EXTRA_TEXT, "${post.title}\n\n$link")
-                    }
-                    runCatching {
-                        context.startActivity(Intent.createChooser(sendIntent, "Share post"))
-                    }
-                    postsViewModel.recordShare(post.id)
-                },
-                onOpenComments = postsViewModel::openComments,
-                onCloseComments = postsViewModel::closeComments,
-                onSetReplyTarget = postsViewModel::setReplyTarget,
-                onSubmitComment = postsViewModel::submitComment,
-                onLikeComment = postsViewModel::toggleCommentLike,
-                onCreatePost = postsViewModel::createPost,
-                onDeletePost = postsViewModel::deletePost,
-                onClearMessage = postsViewModel::clearActionMessage,
-                onSignIn = onSignIn,
-            )
         }
     }
 }

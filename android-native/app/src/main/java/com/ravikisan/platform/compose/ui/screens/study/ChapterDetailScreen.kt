@@ -37,6 +37,9 @@ import androidx.compose.material3.Tab
 import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.data.local.JournalEntry
 import com.ravikisan.platform.compose.ui.components.common.RnHeroAndCardsSkeleton
 import androidx.compose.material3.Scaffold
@@ -370,30 +373,22 @@ fun ChapterDetailScreen(
                         // server-side anyway).
                         val sectionIds = if (isOwner) listOf("resources", "post") else listOf("resources")
                         val selectedSection = selectedSectionId.takeIf { it in sectionIds } ?: "resources"
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            ScrollableTabRow(
-                                selectedTabIndex = sectionIds.indexOf(selectedSection).coerceAtLeast(0),
-                                edgePadding = 0.dp,
-                            ) {
-                                sectionIds.forEach { id ->
-                                    val label = if (id == "resources") "Resources" else "Post"
-                                    Tab(
-                                        selected = id == selectedSection,
-                                        onClick = { selectedSectionId = id },
-                                        text = { Text(label) },
-                                    )
-                                }
+                        val sectionTabItems = remember(sectionIds) {
+                            sectionIds.map { id ->
+                                SwitchableTabItem(
+                                    id = id,
+                                    label = if (id == "resources") "Resources" else "Post",
+                                )
                             }
-                            when (selectedSection) {
+                        }
+                        val renderSection: @Composable (String) -> Unit = { id ->
+                            when (id) {
                                 "post" -> ChapterPostPanel(
                                     chapterTitle = displayTitle,
-                                    // The backend scope is the website track slug
-                                    // (`class-11-notes/…`), normalised like
-                                    // `chapterClassSlug` server-side.
                                     scope = "${if (Regex("^class-\\\\d+$").matches(classSlug)) "$classSlug-notes" else classSlug}/$subjectSlug/$unitSegment",
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(560.dp),
+                                        .height(540.dp),
                                 )
                                 else -> Card(Modifier.fillMaxWidth()) {
                                     Column(
@@ -409,10 +404,6 @@ fun ChapterDetailScreen(
                                             state = extras,
                                             onRetry = { extrasViewModel.loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId) },
                                             onOpen = { url ->
-                                                // Site-relative documents open through the in-app web
-                                                // PDF viewer (the same route TopicScreen's Resources
-                                                // tab uses) with the CHAPTER name above them;
-                                                // external links open in the system handler.
                                                 val route = Routes.documentViewer(url, displayTitle)
                                                 if (route != null) {
                                                     onNavigatePath(route)
@@ -435,6 +426,27 @@ fun ChapterDetailScreen(
                                     }
                                 }
                             }
+                        }
+                        if (sectionIds.size > 1) {
+                            SwitchableTabsContainer(
+                                tabs = sectionTabItems,
+                                selectedIndex = sectionIds.indexOf(selectedSection).coerceAtLeast(0),
+                                onSelectIndex = { idx -> selectedSectionId = sectionIds[idx] },
+                                style = SwitchableTabStyle.SURFACE_SCROLLABLE,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(600.dp),
+                            ) { pageIdx ->
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(top = 12.dp),
+                                ) {
+                                    renderSection(sectionIds[pageIdx])
+                                }
+                            }
+                        } else {
+                            renderSection("resources")
                         }
                     }
 

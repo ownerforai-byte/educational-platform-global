@@ -91,6 +91,9 @@ import com.ravikisan.platform.compose.data.local.BookmarkSync
 import com.ravikisan.platform.compose.data.local.LocalBookmark
 import com.ravikisan.platform.compose.data.repository.ProgressRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabItem
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabStyle
+import com.ravikisan.platform.compose.ui.components.common.SwitchableTabsContainer
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
@@ -322,26 +325,9 @@ fun BookmarksScreen(
     }
 
     val tealPrimary = Color(0xFF0B6B8A)
-    val currentTab = BOOKMARK_TABS[activeTabIdx.coerceIn(0, BOOKMARK_TABS.lastIndex)]
-
-    val filteredLocals = remember(localBookmarks, currentTab.key, searchQuery, selectedFolderId) {
-        val q = searchQuery.trim().lowercase()
-        localBookmarks.filter { item ->
-            tabKeyForBookmark(item.kind) == currentTab.key &&
-                (selectedFolderId == null || item.folderId == selectedFolderId) &&
-                (q.isEmpty() || item.title.lowercase().contains(q) || (item.subtitle?.lowercase()?.contains(q) == true))
-        }
-    }
-
-    val filteredServer = remember(state.items, currentTab.key, searchQuery, selectedFolderId) {
-        if (selectedFolderId != null || currentTab.key != "material") emptyList()
-        else {
-            val q = searchQuery.trim().lowercase()
-            state.items.filter { item ->
-                val title = item.resources?.title.orEmpty().lowercase()
-                val type = item.resources?.type.orEmpty().lowercase()
-                q.isEmpty() || title.contains(q) || type.contains(q)
-            }
+    val bookmarkTabItems = remember {
+        BOOKMARK_TABS.map { tab ->
+            SwitchableTabItem(id = tab.key, label = tab.label, icon = tab.icon)
         }
     }
 
@@ -353,7 +339,7 @@ fun BookmarksScreen(
             .background(Color(0xFFF4F7FA)),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // Teal Header + 5-tab bar in one frame
+            // Teal top header
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -396,60 +382,48 @@ fun BookmarksScreen(
                         )
                     }
                 }
-
-                // 5 tabs in one frame: Meanings | Translations | Materials | Papers | Posts
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    BOOKMARK_TABS.forEachIndexed { idx, tab ->
-                        val selected = idx == activeTabIdx
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clickable { activeTabIdx = idx }
-                                .padding(top = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Icon(
-                                imageVector = tab.icon,
-                                contentDescription = tab.label,
-                                tint = if (selected) Color.White else Color.White.copy(alpha = 0.7f),
-                                modifier = Modifier.size(19.dp),
-                            )
-                            Spacer(Modifier.height(3.dp))
-                            Text(
-                                text = tab.label,
-                                fontSize = 11.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (selected) Color.White else Color.White.copy(alpha = 0.75f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth(0.68f)
-                                    .height(2.5.dp)
-                                    .background(
-                                        if (selected) Color.White else Color.Transparent,
-                                        CircleShape,
-                                    ),
-                            )
-                        }
-                    }
-                }
             }
 
-            PullToRefreshBox(
-                isRefreshing = state.loading,
-                onRefresh = {
-                    viewModel.refresh()
-                    bookmarkSync.syncAsync(context) {
-                        localBookmarks = it
-                        folders = BookmarkStore.folders(context)
+            // 5 switchable tabs in one frame: Meanings | Translations | Materials | Papers | Posts
+            SwitchableTabsContainer(
+                tabs = bookmarkTabItems,
+                selectedIndex = activeTabIdx,
+                onSelectIndex = { activeTabIdx = it },
+                style = SwitchableTabStyle.PRIMARY_HEADER_FIXED,
+                headerContainerColor = tealPrimary,
+                headerContentColor = Color.White,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) { pageIdx ->
+                val currentTab = BOOKMARK_TABS[pageIdx.coerceIn(0, BOOKMARK_TABS.lastIndex)]
+                val q = searchQuery.trim().lowercase()
+                val filteredLocals = remember(localBookmarks, currentTab.key, q, selectedFolderId) {
+                    localBookmarks.filter { item ->
+                        tabKeyForBookmark(item.kind) == currentTab.key &&
+                            (selectedFolderId == null || item.folderId == selectedFolderId) &&
+                            (q.isEmpty() || item.title.lowercase().contains(q) || (item.subtitle?.lowercase()?.contains(q) == true))
                     }
-                },
-                state = refreshState,
-                modifier = Modifier.fillMaxSize(),
-            ) {
+                }
+                val filteredServer = remember(state.items, currentTab.key, q, selectedFolderId) {
+                    if (selectedFolderId != null || currentTab.key != "material") emptyList()
+                    else state.items.filter { item ->
+                        val title = item.resources?.title.orEmpty().lowercase()
+                        val type = item.resources?.type.orEmpty().lowercase()
+                        q.isEmpty() || title.contains(q) || type.contains(q)
+                    }
+                }
+
+                PullToRefreshBox(
+                    isRefreshing = state.loading,
+                    onRefresh = {
+                        viewModel.refresh()
+                        bookmarkSync.syncAsync(context) {
+                            localBookmarks = it
+                            folders = BookmarkStore.folders(context)
+                        }
+                    },
+                    state = refreshState,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
